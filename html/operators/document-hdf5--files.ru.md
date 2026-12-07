@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L36115) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39436) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 <a id="purpose-files"></a>
 ## Файлы и драйверы
@@ -27,7 +27,7 @@
 | `es_id` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 | `flags`, `scope`, `file_info`, `config_ptr`, `intent`, `buf_ptr`, `buf_len` | Режим открытия/flush, сведения о файле и настройки cache. Буфер образа файла передают вместе с длиной. |
 
-- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36753)
+- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41996)
 
   ------------------------------------------------------------------------- function: H5Fclear_elink_file_cache
 
@@ -35,7 +35,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L36753):**
+  **Форма вызова [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41996):**
 
   ```lm2
   document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
@@ -47,7 +47,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2b44b6325e8a2c0d).
 
-- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36761)
+- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L42004)
 
   file_id), сбросив все данные в storage.
 
@@ -55,7 +55,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L36761):**
+  **Форма вызова [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L42004):**
 
   ```lm2
   document\hdf5\hdf5\H5Fclose(input_file_id)
@@ -67,7 +67,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0179c80ef62e70c2).
 
-- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50994)
+- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44859)
 
   ------------------------------------------------------------------------- function: H5Fclose_async
 
@@ -75,7 +75,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L50994):**
+  **Форма вызова [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44859):**
 
   ```lm2
   document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
@@ -87,7 +87,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5aa970d2990ba3d1).
 
-- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51375)
+- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45686)
 
   H5Fcreate() — основная function для создания файлов HDF5; он создает новый файл HDF5 с указанным именем и списками свойств.
 
@@ -99,7 +99,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L51375):**
+  **Форма вызова [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45686):**
 
   ```lm2
   document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
@@ -111,7 +111,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f5e10402092aaacd).
 
-- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49618)
+- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43798)
 
   ------------------------------------------------------------------------- function: H5Fcreate_async
 
@@ -119,7 +119,7 @@
   Ошибка: H5I_INVALID_HID.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L49618):**
+  **Форма вызова [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43798):**
 
   ```lm2
   document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
@@ -131,7 +131,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_90c3074b6fc58128).
 
-- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38998)
+- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L46225)
 
   H5Fflush() заставляет все buffer, связанные с файлом, немедленно сбрасываться в storage без удаления данных из cache.
 
@@ -141,7 +141,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L38998):**
+  **Форма вызова [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L46225):**
 
   ```lm2
   document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
@@ -153,7 +153,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bf28aff92288c49d).
 
-- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50342)
+- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43824)
 
   ------------------------------------------------------------------------- function: H5Fflush_async
 
@@ -162,7 +162,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L50342):**
+  **Форма вызова [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43824):**
 
   ```lm2
   document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
@@ -174,7 +174,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_095c461150917489).
 
-- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36711)
+- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41954)
 
   Внутренние процедуры API
 
@@ -182,7 +182,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36711):**
+  **Форма вызова [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41954):**
 
   ```lm2
   document\hdf5\hdf5\H5Fformat_convert(input_fid)
@@ -194,7 +194,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f21d069568a1b6fd).
 
-- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36723)
+- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41966)
 
   ------------------------------------------------------------------------- function: H5Fget_access_plist
 
@@ -204,7 +204,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36723):**
+  **Форма вызова [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41966):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
@@ -216,7 +216,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_54b1e1963ed19e3d).
 
-- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36731)
+- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41974)
 
   ------------------------------------------------------------------------- function: H5Fget_create_plist
 
@@ -226,7 +226,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36731):**
+  **Форма вызова [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41974):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
@@ -238,13 +238,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4ac45640f56b4e6).
 
-- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46494)
+- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54252)
 
   H5Fget_dset_no_attrs_hint() извлекает настройку подсказки об отсутствии атрибутов dataset для файла, указанного идентификатором файла \p file_id. Этот параметр используется для информирования библиотеки о необходимости создания минимизированных заголовков object dataset, когда `true.`
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L46494):**
+  **Форма вызова [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54252):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
@@ -256,13 +256,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_96dfa0f0d2d037a9).
 
-- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46715)
+- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53857)
 
   H5Fget_eoa() извлекает EOA файла и возвращает его в parameter eoa.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L46715):**
+  **Форма вызова [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53857):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
@@ -274,13 +274,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a1ebf2a970d08f18).
 
-- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45528)
+- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L53368)
 
   H5Fget_file_image() извлекает копию изображения существующего открытого файла. Эту процедуру можно использовать с файлами, открытыми с помощью драйверов виртуальных файлов (VFD) SEC2 (или POSIX), STDIO, and Core (или Memory)).
 
   **Результат:** ssize_t
 
-  **Форма вызова [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L45528):**
+  **Форма вызова [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L53368):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
@@ -292,13 +292,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb92882fddcbd555).
 
-- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45227)
+- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L55309)
 
   H5Fget_fileno() извлекает номер файла для файла, указанного идентификатором файла `file_id` и pointer `fnumber` на номер файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L45227):**
+  **Форма вызова [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L55309):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
@@ -310,13 +310,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7b5991f02a95d264).
 
-- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46829)
+- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53971)
 
   H5Fget_filesize() возвращает размер файла HDF5, указанный в file_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L46829):**
+  **Форма вызова [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53971):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
@@ -328,13 +328,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a1c158e948175af0).
 
-- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38982)
+- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L46209)
 
   H5Fget_free_sections() извлекает информацию о разделе свободного пространства для менеджера свободного пространства с type, связанным с файлом file_id. Если type — #H5FD_MEM_DEFAULT, эта процедура извлекает информацию о разделах свободного пространства для всех менеджеров свободного пространства в файле.
 
   **Результат:** Возвращает количество разделов свободного пространства для указанного менеджера свободного пространства в файле; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L38982):**
+  **Форма вызова [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L46209):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
@@ -346,7 +346,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6d0414ea3de0a5f3).
 
-- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36817)
+- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L42060)
 
   ------------------------------------------------------------------------- function: H5Fget_freespace
 
@@ -354,7 +354,7 @@
   Ошибка: -1
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L36817):**
+  **Форма вызова [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L42060):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_freespace(input_file_id)
@@ -366,13 +366,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a7c1eedb96395364).
 
-- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46127)
+- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52963)
 
   H5Fget_info1() возвращает глобальную информацию для файла, связанного с идентификатором object `obj_id` в H5F_info1_t `struct`  с именем `file_info.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L46127):**
+  **Форма вызова [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52963):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
@@ -384,13 +384,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_978780a7ee6f913d).
 
-- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46142)
+- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52979)
 
   H5Fget_info2() возвращает глобальную информацию для файла, связанного с идентификатором object `obj_id` в H5F_info2_t `struct`  с именем `file_info.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L46142):**
+  **Форма вызова [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52979):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
@@ -402,13 +402,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f31808ec218a2b06).
 
-- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47811)
+- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54907)
 
   Учитывая идентификатор открытого файла, `file_id`, H5Fget_intent()  извлекает flag предполагаемого режима доступа, передаваемый с помощью H5Fopen() при открытии файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L47811):**
+  **Форма вызова [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54907):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
@@ -420,13 +420,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_293099838c7f0f79).
 
-- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45562)
+- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52397)
 
   H5AC-cache-config-t "here". H5Fget_mdc_config()  загружает текущую конфигурацию cache метаданных в instance H5AC_cache_config_t, на который указывает parameter `config_ptr`.\n field structure H5AC_cache_config_t показаны ниже: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L45562):**
+  **Форма вызова [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52397):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
@@ -438,13 +438,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b17ea7bb213051c).
 
-- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47304)
+- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53825)
 
   hit_rate_ptr не определен, если вызов API завершается неудачно. H5Fget_mdc_hit_rate() запрашивает cache метаданных целевого файла, чтобы получить его частоту попаданий {(попадания в cache / (попадания в cache + промахи в cache))} с момента последнего сброса статистики частоты попаданий. Если к cache не обращались с момента последнего сброса статистики попадания, то частота попаданий определяется как 0.0.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L47304):**
+  **Форма вызова [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53825):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
@@ -456,13 +456,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0732832a0de3447a).
 
-- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46731)
+- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53873)
 
   H5Fget_mdc_image_info() возвращает информацию об образе cache, если он существует.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L46731):**
+  **Форма вызова [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53873):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
@@ -474,13 +474,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a83e1f550ec89891).
 
-- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46662)
+- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L54443)
 
   cache метаданных — это центральная часть библиотеки HDF5, с помощью которой выполняются все операции чтения и записи \Emph{метаданных файла}. Метаданные файла обычно невидимы для пользователя и используются библиотекой для таких целей, как поиск и индексирование данных. Метаданные файла не следует путать с метаданными пользователя, которые состоят из атрибутов, созданных пользователями и прикрепленных к object HDF5, таким как dataset, с помощью вызовов H5A API .
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L46662):**
+  **Форма вызова [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L54443):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
@@ -492,13 +492,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_21a02e824fb35fe2).
 
-- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47718)
+- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54814)
 
   H5Fget_mdc_size() запрашивает в cache метаданных целевого файла информацию о желаемом размере и возвращает эту информацию в местах, указанных parameter pointer. Если какой-либо parameter pointer равен NULL, связанные данные не возвращаются.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L47718):**
+  **Форма вызова [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54814):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
@@ -510,13 +510,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5561c4998af8dfa).
 
-- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46175)
+- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L53012)
 
   \Bold{Режимы сбоя:} Когда входной идентификатор не является идентификатором файла. Когда pointer на выходную structure равен NULL. Когда не удалось выделить memory для `retries`.
 
   **Результат:** \herr_t\n
 
-  **Форма вызова [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L46175):**
+  **Форма вызова [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L53012):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
@@ -528,13 +528,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_82c3c8e2c791a08d).
 
-- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46478)
+- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L54236)
 
   1 -- MPI доступ к файлу установлен в atomic режиме. 0 -- MPI доступ к файлу установлен в неатомарном режиме. H5Fget_mpi_atomicity() извлекает текущий режим семантики согласованности для доступа к данным для файла `file_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L46478):**
+  **Форма вызова [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L54236):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
@@ -546,13 +546,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d73e42eaccf71cb5).
 
-- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47255)
+- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53538)
 
   H5Fget_name() извлекает имя файла, которому принадлежит object \p obj_id. object может быть файл, группа, dataset, атрибут или именованный datatype.
 
   **Результат:** Возвращает длину имени файла в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L47255):**
+  **Форма вызова [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53538):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
@@ -564,7 +564,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4ef7a37741466731).
 
-- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48730)
+- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55965)
 
   Учитывая идентификатор открытого файла file_id и желаемые type и type object, H5Fget_obj_count() возвращает количество идентификаторов открытых object для файла.
 
@@ -576,7 +576,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L48730):**
+  **Форма вызова [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55965):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
@@ -588,13 +588,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_548dcee9e495addc).
 
-- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49238)
+- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L56562)
 
   ------------------------------------------------------------------------ obj_id_list Учитывая идентификатор файла `file_id` и type идентифицируемых object, type, H5Fget_obj_ids() возвращает список идентификаторов для всех открытых object HDF5, соответствующих указанным критериям.
 
   **Результат:** В случае успеха возвращает количество object, помещенных в `obj_id_list`; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L49238):**
+  **Форма вызова [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L56562):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
@@ -606,13 +606,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7be5834c5b4abfc2).
 
-- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45198)
+- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L56303)
 
   H5Fget_page_buffering_stats() извлекает статистику буферизации страниц, такую как количество обращений к метаданным и необработанным данным (`accesses`), попаданий (`hits`), промахов (`misses`), вытеснений (`evictions`) и обращений в обход страничного buffer (`bypasses`).
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L45198):**
+  **Форма вызова [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L56303):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
@@ -624,13 +624,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_24277aa8f56d16e5).
 
-- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40863)
+- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L51482)
 
   Учитывая идентификатор файла `file_id` и список свойств доступа к файлу, `fapl_id`, H5Fget_vfd_handle()  возвращает pointer на file handle из низкоуровневого драйвера файла, который в настоящее время используется библиотекой HDF5 для файлового ввода-вывода.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L40863):**
+  **Форма вызова [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L51482):**
 
   ```lm2
   document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
@@ -642,7 +642,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_87c9fbbf74e7ac55).
 
-- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41059)
+- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51727)
 
   H5Fincrement_filesize() устанавливает для EOA файла максимальное значение (EOA, EOF) + `increment.` . EOA — это адрес конца файла, хранящийся в суперблоке файла, а EOF — это фактический конец файла.
 
@@ -652,7 +652,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L41059):**
+  **Форма вызова [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51727):**
 
   ```lm2
   document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
@@ -664,7 +664,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0edb165397e99a80).
 
-- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49510)
+- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45514)
 
   H5Fis_accessible() проверяет, можно ли открыть файл, указанный \p container_name, с помощью списка свойств доступа к файлу fapl_id.
 
@@ -675,7 +675,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L49510):**
+  **Форма вызова [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45514):**
 
   ```lm2
   document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
@@ -687,7 +687,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3a7da4f202853f2c).
 
-- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38120)
+- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41350)
 
   H5Fis_hdf5() определяет, находится ли файл в format HDF5.
 
@@ -697,7 +697,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L38120):**
+  **Форма вызова [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41350):**
 
   ```lm2
   document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
@@ -709,7 +709,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b98dd3332971455f).
 
-- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44064)
+- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49558)
 
   H5Fmount() монтирует файл, указанный `child`, к object, указанному `loc` и `name`, используя свойства монтирования `plist`. Если object, указанный `loc`, является dataset, именованным datatype или атрибутом, то файл будет смонтирован в том месте, где прикреплен атрибут, dataset или именованный datatype.
 
@@ -719,7 +719,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L44064):**
+  **Форма вызова [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49558):**
 
   ```lm2
   document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
@@ -731,7 +731,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef3ff4d8979966b3).
 
-- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51334)
+- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45645)
 
   {он не тестировался и не поддерживается} для использования в приложениях. \fapl_id H5Fopen() — это основная function для доступа к существующим файлам HDF5. Эта function открывает указанный файл в указанном режиме доступа и с указанным списком свойств доступа.
 
@@ -743,7 +743,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L51334):**
+  **Форма вызова [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45645):**
 
   ```lm2
   document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
@@ -755,7 +755,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e666fdf2acb650f).
 
-- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50100)
+- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43768)
 
   ------------------------------------------------------------------------- function: H5Fopen_async
 
@@ -764,7 +764,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L50100):**
+  **Форма вызова [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43768):**
 
   ```lm2
   document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
@@ -776,7 +776,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c2aab4eb3725b1b4).
 
-- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36741)
+- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41984)
 
   H5Freopen() возвращает новый идентификатор файла для уже открытого файла HDF5, как указано в `file_id.`. Оба идентификатора совместно используют cache и другую информацию. Единственное отличие идентификаторов в том, что новый идентификатор никуда не монтируется и к нему не монтируются никакие файлы.
 
@@ -788,7 +788,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L36741):**
+  **Форма вызова [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41984):**
 
   ```lm2
   document\hdf5\hdf5\H5Freopen(input_file_id)
@@ -800,7 +800,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e8707c2b8d3af2ce).
 
-- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51014)
+- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44882)
 
   ------------------------------------------------------------------------- function: H5Freopen_async
 
@@ -809,7 +809,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L51014):**
+  **Форма вызова [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44882):**
 
   ```lm2
   document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
@@ -821,7 +821,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_23c8460eff981adf).
 
-- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36770)
+- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L42013)
 
   H5Freset_mdc_hit_rate_stats() сбрасывает счетчики статистики частоты попаданий в cache метаданных, связанном с указанным файлом.
 
@@ -829,7 +829,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L36770):**
+  **Форма вызова [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L42013):**
 
   ```lm2
   document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
@@ -841,7 +841,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_32ea39a0d9208496).
 
-- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36779)
+- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L42022)
 
   ------------------------------------------------------------------------- function: H5Freset_page_buffering_stats
 
@@ -849,7 +849,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L36779):**
+  **Форма вызова [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L42022):**
 
   ```lm2
   document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
@@ -861,7 +861,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9041e9f960c041f7).
 
-- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40050)
+- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52200)
 
   H5Fset_dset_no_attrs_hint() устанавливает настройку подсказки об отсутствии атрибутов dataset для файла, указанного идентификатором файла `file_id.`. Если boolean flag `minimize` установлен в `true`, то библиотека создаст в файле минимизированные заголовки object dataset. На {все} файлы, которые ссылаются на один и тот же файл на диске, будет действовать самая последняя настройка, независимо от идентификатора/handle файла (например, возвращаемого функцией H5Fopen()). Установив для flag минимизации значение `true`, библиотека ожидает, что в dataset не будут добавлены атрибуты — атрибуты можно добавлять, но они добавляются с сообщением продолжения, что может снизить производительность.
 
@@ -871,7 +871,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L40050):**
+  **Форма вызова [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52200):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
@@ -883,7 +883,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cda2da06944673d4).
 
-- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40032)
+- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L52182)
 
   ------------------------------------------------------------------------- function: H5Fset_latest_format
 
@@ -893,7 +893,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L40032):**
+  **Форма вызова [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L52182):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
@@ -905,7 +905,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1783cf5d672cd339).
 
-- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38942)
+- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46169)
 
   H5Fset_libver_bounds() позволяет переключить настройку границ версии для открытого файла, связанного с `file_id.`.
 
@@ -915,7 +915,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L38942):**
+  **Форма вызова [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46169):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
@@ -927,7 +927,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_656ec2b81e9be546).
 
-- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41345)
+- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53587)
 
   H5AC-cache-config-t "here". H5Fset_mdc_config()  пытается настроить cache метаданных файла в соответствии с конфигурацией, указанной в `config_ptr.` H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -937,7 +937,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L41345):**
+  **Форма вызова [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53587):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
@@ -949,7 +949,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a41738113054e937).
 
-- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40018)
+- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L52168)
 
   `1` — устанавливает доступ к файлу MPI в atomic режиме. `0` — устанавливает доступ к файлу MPI в неатомарном режиме. Мотивация H5Fset_mpi_atomicity() применима только в параллельных средах, использующих ввод-вывод MPI. function является одним из инструментов, используемых для обеспечения последовательной согласованности. Это означает, что набор операций будет вести себя так, как если бы они выполнялись в последовательном порядке, соответствующем порядку программы.
 
@@ -960,7 +960,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L40018):**
+  **Форма вызова [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L52168):**
 
   ```lm2
   document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
@@ -972,7 +972,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6dcfc9f4334ee38d).
 
-- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36787)
+- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42030)
 
   ------------------------------------------------------------------------- function: H5Fstart_mdc_logging
 
@@ -980,7 +980,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36787):**
+  **Форма вызова [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42030):**
 
   ```lm2
   document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
@@ -992,7 +992,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4391d80aec1cb003).
 
-- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36797)
+- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L42040)
 
   Убедитесь, что файл открыт с доступом на запись (#H5F_ACC_RDWR). Убедитесь, что файл открыт в последнем format библиотеки, чтобы гарантировать использование structure данных с метаданными с контрольной суммой. Убедитесь, что файл еще не отмечен в режиме записи SWMR. Включите повторные попытки чтения метаданных с контрольной суммой, чтобы исправить возможные сбои контрольной суммы из-за чтения противоречивых метаданных в неатомарной системе. Отключите использование аккумулятора библиотеки, чтобы избежать возможных проблем с упорядочиванием в неатомарной системе. Выполните очистку buffer данных и метаданных файла, чтобы установить согласованное состояние для запуска операций записи SWMR.
 
@@ -1000,7 +1000,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L36797):**
+  **Форма вызова [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L42040):**
 
   ```lm2
   document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
@@ -1012,7 +1012,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3c70323210d5de4d).
 
-- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36805)
+- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42048)
 
   ------------------------------------------------------------------------- function: H5Fstop_mdc_logging
 
@@ -1020,7 +1020,7 @@
   Неудача: отрицательная
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L36805):**
+  **Форма вызова [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42048):**
 
   ```lm2
   document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
@@ -1032,7 +1032,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b8fb12453a6f20c7).
 
-- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41642)
+- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47395)
 
   Учитывая точку монтирования, H5Funmount() отделяет файл точки монтирования от файла, смонтированного там. Эта function не закрывает ни один файл.
 
@@ -1042,7 +1042,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L41642):**
+  **Форма вызова [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47395):**
 
   ```lm2
   document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
@@ -1054,7 +1054,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ac96a1295b377f36).
 
-- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53593)
+- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58883)
 
   H5free_memory() освобождает memory, выделенную вызывающей стороной с помощью H5allocate_memory() или библиотекой HDF5 от имени вызывающей стороны.
 
@@ -1064,7 +1064,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L53593):**
+  **Форма вызова [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58883):**
 
   ```lm2
   document\hdf5\hdf5\H5free_memory(input_mem)
@@ -1085,7 +1085,7 @@
 | `dxpl_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `file`, `bufs`, `count`, `offsets`, `element_sizes`, `size`, `addr`, `buf` | Объект файлового драйвера и диапазоны физического I/O. Vector-варианты получают параллельные массивы адресов, размеров и буферов с общим count. |
 
-- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52861)
+- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56841)
 
   ------------------------------------------------------------------------- function: H5FDalloc
 
@@ -1095,7 +1095,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L52861):**
+  **Форма вызова [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56841):**
 
   ```lm2
   document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
@@ -1107,7 +1107,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8d72f55d46fa088f).
 
-- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53634)
+- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58924)
 
   ------------------------------------------------------------------------- function: H5FDclose
 
@@ -1115,7 +1115,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L53634):**
+  **Форма вызова [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58924):**
 
   ```lm2
   document\hdf5\hdf5\H5FDclose(input_file)
@@ -1127,7 +1127,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89439e4e14e4e91a).
 
-- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38031)
+- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58977)
 
   ------------------------------------------------------------------------- function: H5FDcmp
 
@@ -1137,7 +1137,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L38031):**
+  **Форма вызова [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58977):**
 
   ```lm2
   document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
@@ -1149,7 +1149,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_73579fbfae4b5cb4).
 
-- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53126)
+- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L57106)
 
   ------------------------------------------------------------------------- function: H5FDctl
 
@@ -1157,7 +1157,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L53126):**
+  **Форма вызова [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L57106):**
 
   ```lm2
   document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
@@ -1169,7 +1169,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4480abfd5fdf4fc).
 
-- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49538)
+- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45542)
 
   ------------------------------------------------------------------------- function: H5FDdelete
 
@@ -1177,7 +1177,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L49538):**
+  **Форма вызова [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45542):**
 
   ```lm2
   document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
@@ -1189,13 +1189,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_236b9e2e48942316).
 
-- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45213)
+- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L55295)
 
   Запрашивает драйвер виртуального файла (VFD) для получения flag функций. Требуется VFD hid_t , чтобы его можно было использовать до открытия файла. Например, это можно использовать для проверки того, поддерживает ли VFD SWMR.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L45213):**
+  **Форма вызова [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L55295):**
 
   ```lm2
   document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
@@ -1207,7 +1207,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22058ec1ade45192).
 
-- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53037)
+- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L57002)
 
   ------------------------------------------------------------------------- function: H5FDflush
 
@@ -1215,7 +1215,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L53037):**
+  **Форма вызова [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L57002):**
 
   ```lm2
   document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
@@ -1227,7 +1227,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_048870132a5527bd).
 
-- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52799)
+- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56779)
 
   ------------------------------------------------------------------------- function: H5FDfree
 
@@ -1235,7 +1235,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L52799):**
+  **Форма вызова [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56779):**
 
   ```lm2
   document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
@@ -1247,7 +1247,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f85278d81a2f60b7).
 
-- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52752)
+- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56732)
 
   ------------------------------------------------------------------------- function: H5FDget_eoa
 
@@ -1256,7 +1256,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L52752):**
+  **Форма вызова [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56732):**
 
   ```lm2
   document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
@@ -1268,7 +1268,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ced0e1a0ed05cfe4).
 
-- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52761)
+- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56741)
 
   ------------------------------------------------------------------------- function: H5FDget_eof
 
@@ -1278,7 +1278,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L52761):**
+  **Форма вызова [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56741):**
 
   ```lm2
   document\hdf5\hdf5\H5FDget_eof(input_file input_type)
@@ -1290,9 +1290,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6edc12effab3793).
 
-- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53105)
+- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L57026)
 
-  **Форма вызова [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L53105):**
+  **Форма вызова [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L57026):**
 
   ```lm2
   document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
@@ -1304,7 +1304,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d9ae5c7b7af512ca).
 
-- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38109)
+- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41339)
 
   ------------------------------------------------------------------------- function: H5FDis_driver_registered_by_name
 
@@ -1312,7 +1312,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38109):**
+  **Форма вызова [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41339):**
 
   ```lm2
   document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
@@ -1324,7 +1324,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8855a0a3fa85d7c4).
 
-- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36155)
+- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L39806)
 
   ------------------------------------------------------------------------- function: H5FDis_driver_registered_by_value
 
@@ -1332,7 +1332,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36155):**
+  **Форма вызова [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L39806):**
 
   ```lm2
   document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
@@ -1344,7 +1344,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_43746ce6bc63729f).
 
-- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53020)
+- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L57085)
 
   ------------------------------------------------------------------------- function: H5FDlock
 
@@ -1352,7 +1352,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L53020):**
+  **Форма вызова [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L57085):**
 
   ```lm2
   document\hdf5\hdf5\H5FDlock(input_file input_rw)
@@ -1364,13 +1364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2bba198e8043c43f).
 
-- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49577)
+- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45596)
 
   -------------------------------------------------------------------------- H5FDonion_get_revision_count() возвращает количество ревизий лукового файла. Он принимает имя файла и список свойств доступа к файлу, установленный для драйвера onion VFD.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L49577):**
+  **Форма вызова [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45596):**
 
   ```lm2
   document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
@@ -1382,7 +1382,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c739aa2e1a64c96).
 
-- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51353)
+- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45664)
 
   ------------------------------------------------------------------------- function: H5FDopen
 
@@ -1392,7 +1392,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L51353):**
+  **Форма вызова [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45664):**
 
   ```lm2
   document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
@@ -1404,9 +1404,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_46ea8d48865d8beb).
 
-- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49396)
+- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L58466)
 
-  **Форма вызова [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L49396):**
+  **Форма вызова [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L58466):**
 
   ```lm2
   document\hdf5\hdf5\H5FDquery(input_f input_flags)
@@ -1418,9 +1418,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_883daabd2fdc78ad).
 
-- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52842)
+- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56822)
 
-  **Форма вызова [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L52842):**
+  **Форма вызова [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56822):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
@@ -1432,7 +1432,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e78ecf989b7b253a).
 
-- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52967)
+- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56947)
 
   ------------------------------------------------------------------------- Цель: Это похоже на H5FDread_selection(), за исключением, указанным ниже.
 
@@ -1442,7 +1442,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52967):**
+  **Форма вызова [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56947):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
@@ -1454,9 +1454,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_592c8ef2157c1ea5).
 
-- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52992)
+- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56972)
 
-  **Форма вызова [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L52992):**
+  **Форма вызова [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56972):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1468,9 +1468,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9acd78d64188d345).
 
-- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53091)
+- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L57048)
 
-  **Форма вызова [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L53091):**
+  **Форма вызова [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L57048):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
@@ -1482,9 +1482,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_910504f3e5520467).
 
-- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53005)
+- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56985)
 
-  **Форма вызова [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L53005):**
+  **Форма вызова [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56985):**
 
   ```lm2
   document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1496,7 +1496,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6ab947ea5525b738).
 
-- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38014)
+- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58960)
 
   ------------------------------------------------------------------------- function: H5FDregister
 
@@ -1506,7 +1506,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L38014):**
+  **Форма вызова [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58960):**
 
   ```lm2
   document\hdf5\hdf5\H5FDregister(input_cls)
@@ -1518,7 +1518,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_db2f14d7e345ba5f).
 
-- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52778)
+- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56758)
 
   ------------------------------------------------------------------------- function: H5FDset_eoa
 
@@ -1527,7 +1527,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L52778):**
+  **Форма вызова [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56758):**
 
   ```lm2
   document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
@@ -1539,7 +1539,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b72f079d62fd78ef).
 
-- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47455)
+- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54551)
 
   H5FDsubfiling_get_file_mapping() извлекает имена всех физических подфайлов, которые вместе составляют логический файл HDF5, используя драйвер виртуального файла подфайла (VFD). Подфайл VFD распределяет данные файла по нескольким подфайлам для повышения производительности параллельного ввода-вывода, особенно в системах, где операции с метаданными могут стать узким местом.
 
@@ -1556,7 +1556,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L47455):**
+  **Форма вызова [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54551):**
 
   ```lm2
   document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
@@ -1568,7 +1568,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_326f1b882268d986).
 
-- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53047)
+- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L57012)
 
   ------------------------------------------------------------------------- function: H5FDtruncate
 
@@ -1576,7 +1576,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L53047):**
+  **Форма вызова [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L57012):**
 
   ```lm2
   document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
@@ -1588,7 +1588,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_057798cd6caf3c27).
 
-- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53642)
+- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58932)
 
   ------------------------------------------------------------------------- function: H5FDunlock
 
@@ -1596,7 +1596,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L53642):**
+  **Форма вызова [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58932):**
 
   ```lm2
   document\hdf5\hdf5\H5FDunlock(input_file)
@@ -1608,7 +1608,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a21d64def91eb1fc).
 
-- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36483)
+- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41726)
 
   ------------------------------------------------------------------------- function: H5FDunregister
 
@@ -1616,7 +1616,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L36483):**
+  **Форма вызова [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41726):**
 
   ```lm2
   document\hdf5\hdf5\H5FDunregister(input_driver_id)
@@ -1628,7 +1628,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e6173d185b0b6991).
 
-- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52822)
+- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56802)
 
   ------------------------------------------------------------------------- function: H5FDwrite
 
@@ -1636,7 +1636,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L52822):**
+  **Форма вызова [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56802):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
@@ -1648,7 +1648,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7f520bd8a62d2c30).
 
-- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52891)
+- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56871)
 
   ------------------------------------------------------------------------- Цель: Это похоже на H5FDwrite_selection(), за исключением, указанным ниже.
 
@@ -1658,7 +1658,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52891):**
+  **Форма вызова [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56871):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
@@ -1670,7 +1670,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_08ef8ad352e33f12).
 
-- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52919)
+- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56899)
 
   ------------------------------------------------------------------------- function: H5FDwrite_selection
 
@@ -1680,7 +1680,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L52919):**
+  **Форма вызова [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56899):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1692,9 +1692,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a7cad08330af53f8).
 
-- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53069)
+- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L57070)
 
-  **Форма вызова [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L53069):**
+  **Форма вызова [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L57070):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
@@ -1706,7 +1706,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e999d714d25a40b).
 
-- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52936)
+- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56916)
 
   ------------------------------------------------------------------------- Цель: Это похоже на H5FDwrite_selection(), за исключением, указанным ниже.
 
@@ -1716,7 +1716,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L52936):**
+  **Форма вызова [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56916):**
 
   ```lm2
   document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
@@ -1728,7 +1728,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e78c44f68bfae609).
 
-- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49524)
+- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45528)
 
   H5Fdelete() удаляет файл HDF5 `filename` со списком свойств доступа к файлу `fapl_id.`. `fapl_id` должен быть настроен с тем же соединителем VOL или VFD, который использовался для открытия файла.
 
@@ -1738,7 +1738,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L49524):**
+  **Форма вызова [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45528):**
 
   ```lm2
   document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
@@ -1763,9 +1763,9 @@
 | `req`, `es_id` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 | `connector_id`, `req`, `obj`, `args`, `loc_params`, `dset`, `attr`, `dt` | VOL-коннектор, его объект и параметры операции. Loc_params выбирает объект по принятому коннектором способу адресации; req получает асинхронный запрос там, где он создаётся. |
 
-- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51766)
+- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57564)
 
-  **Форма вызова [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L51766):**
+  **Форма вызова [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57564):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
@@ -1777,11 +1777,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_16f2938b032b2e8c).
 
-- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52656)
+- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L58114)
 
   Публичные оболочки для callback атрибутов
 
-  **Форма вызова [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L52656):**
+  **Форма вызова [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L58114):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
@@ -1793,9 +1793,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80a4f9ff660220dd).
 
-- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51984)
+- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57642)
 
-  **Форма вызова [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L51984):**
+  **Форма вызова [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57642):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -1807,9 +1807,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2028bfb99efc3f68).
 
-- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52484)
+- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L58164)
 
-  **Форма вызова [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L52484):**
+  **Форма вызова [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L58164):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
@@ -1821,9 +1821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4d26d1dac746dfac).
 
-- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52173)
+- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57831)
 
-  **Форма вызова [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L52173):**
+  **Форма вызова [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57831):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -1835,7 +1835,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_008c4943c8cc8156).
 
-- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50455)
+- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45244)
 
   ------------------------------------------------------------------------- function: H5VLattr_optional_op
 
@@ -1844,7 +1844,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50455):**
+  **Форма вызова [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45244):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
@@ -1856,9 +1856,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_988e3a5f46a37257).
 
-- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51750)
+- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57548)
 
-  **Форма вызова [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L51750):**
+  **Форма вызова [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57548):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
@@ -1870,9 +1870,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8b5250a9003afb85).
 
-- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52352)
+- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L58268)
 
-  **Форма вызова [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L52352):**
+  **Форма вызова [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L58268):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -1884,9 +1884,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c89752ae5eb321d).
 
-- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51730)
+- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L57528)
 
-  **Форма вызова [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L51730):**
+  **Форма вызова [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L57528):**
 
   ```lm2
   document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
@@ -1898,9 +1898,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5151426a08b28962).
 
-- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51891)
+- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L57444)
 
-  **Форма вызова [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L51891):**
+  **Форма вызова [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L57444):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
@@ -1912,7 +1912,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a80559f02fda19df).
 
-- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51966)
+- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57944)
 
   ------------------------------------------------------------------------- function: H5VLblob_optional
 
@@ -1920,7 +1920,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L51966):**
+  **Форма вызова [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57944):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
@@ -1932,7 +1932,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dda2e41447b4a1c3).
 
-- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51913)
+- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L57466)
 
   Открытые оболочки для callback больших двоичных объектов
 
@@ -1940,7 +1940,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L51913):**
+  **Форма вызова [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L57466):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
@@ -1952,7 +1952,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_703478808f3ca8eb).
 
-- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51948)
+- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57926)
 
   ------------------------------------------------------------------------- function: H5VLblob_specific
 
@@ -1960,7 +1960,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L51948):**
+  **Форма вызова [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57926):**
 
   ```lm2
   document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
@@ -1972,9 +1972,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6beabd0d4531427a).
 
-- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51781)
+- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57579)
 
-  **Форма вызова [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L51781):**
+  **Форма вызова [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57579):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
@@ -1986,11 +1986,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c11a254bdf6cddf9).
 
-- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52422)
+- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L58058)
 
   Публичные оболочки для callback dataset
 
-  **Форма вызова [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L52422):**
+  **Форма вызова [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L58058):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
@@ -2002,9 +2002,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d049685aa3d907a2).
 
-- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L52002)
+- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57660)
 
-  **Форма вызова [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L52002):**
+  **Форма вызова [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57660):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
@@ -2016,9 +2016,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b312ac7a2a8152ff).
 
-- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52505)
+- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L58185)
 
-  **Форма вызова [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L52505):**
+  **Форма вызова [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L58185):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
@@ -2030,9 +2030,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4aadce73a8a414b).
 
-- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52182)
+- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57840)
 
-  **Форма вызова [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L52182):**
+  **Форма вызова [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57840):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2044,7 +2044,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6ac77dfd80656afa).
 
-- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50479)
+- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45268)
 
   ------------------------------------------------------------------------- function: H5VLdataset_optional_op
 
@@ -2053,7 +2053,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50479):**
+  **Форма вызова [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45268):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
@@ -2065,9 +2065,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a6aa9e9744c9e12f).
 
-- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53413)
+- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58720)
 
-  **Форма вызова [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L53413):**
+  **Форма вызова [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58720):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
@@ -2079,9 +2079,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_20fc279d7082dd23).
 
-- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52020)
+- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57678)
 
-  **Форма вызова [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L52020):**
+  **Форма вызова [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57678):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2093,9 +2093,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8d1e72dc69b3c77e).
 
-- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53387)
+- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58694)
 
-  **Форма вызова [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L53387):**
+  **Форма вызова [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58694):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
@@ -2107,9 +2107,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d8871261f657a035).
 
-- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51796)
+- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57594)
 
-  **Форма вызова [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L51796):**
+  **Форма вызова [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57594):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
@@ -2121,11 +2121,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56a9532cd2c2d501).
 
-- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52684)
+- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L58142)
 
   Публичные оболочки для callback именованных datatype
 
-  **Форма вызова [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L52684):**
+  **Форма вызова [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L58142):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
@@ -2137,9 +2137,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e90b8f7f0868318a).
 
-- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52038)
+- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57696)
 
-  **Форма вызова [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L52038):**
+  **Форма вызова [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57696):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
@@ -2151,9 +2151,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b7634c69313d77f5).
 
-- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52547)
+- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L58227)
 
-  **Форма вызова [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L52547):**
+  **Форма вызова [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L58227):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
@@ -2165,9 +2165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_45c8981a7d2d22b3).
 
-- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52191)
+- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57849)
 
-  **Форма вызова [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L52191):**
+  **Форма вызова [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57849):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2179,7 +2179,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9ad45cb88129047a).
 
-- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50551)
+- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45340)
 
   ------------------------------------------------------------------------- function: H5VLdatatype_optional_op
 
@@ -2188,7 +2188,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50551):**
+  **Форма вызова [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45340):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
@@ -2200,9 +2200,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a225dce1d247a98).
 
-- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52056)
+- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57714)
 
-  **Форма вызова [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L52056):**
+  **Форма вызова [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57714):**
 
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2224,9 +2224,9 @@
 | `req`, `es_id` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 | `req`, `connector_id`, `args`, `obj`, `loc_params`, `file`, `grp` | VOL-коннектор, его объект и параметры операции. Loc_params выбирает объект по принятому коннектором способу адресации; req получает асинхронный запрос там, где он создаётся. |
 
-- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51811)
+- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57609)
 
-  **Форма вызова [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L51811):**
+  **Форма вызова [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57609):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
@@ -2238,11 +2238,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6b444feb6cd4609).
 
-- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51285)
+- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45707)
 
   Публичные оболочки для callback файлов
 
-  **Форма вызова [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L51285):**
+  **Форма вызова [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45707):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
@@ -2254,9 +2254,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bd0e7cc1d19e085e).
 
-- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52074)
+- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57732)
 
-  **Форма вызова [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L52074):**
+  **Форма вызова [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57732):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
@@ -2268,9 +2268,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6e30359949e3d5c0).
 
-- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51264)
+- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45725)
 
-  **Форма вызова [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L51264):**
+  **Форма вызова [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45725):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
@@ -2282,9 +2282,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a5c8f0516319148f).
 
-- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52200)
+- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57858)
 
-  **Форма вызова [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L52200):**
+  **Форма вызова [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57858):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2296,7 +2296,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e5a8633e8522b655).
 
-- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50503)
+- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45292)
 
   ------------------------------------------------------------------------- function: H5VLfile_optional_op
 
@@ -2305,7 +2305,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50503):**
+  **Форма вызова [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45292):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
@@ -2317,9 +2317,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c75d0431f650dcd6).
 
-- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52092)
+- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
-  **Форма вызова [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L52092):**
+  **Форма вызова [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57750):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2331,9 +2331,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f6106258e6a5d91c).
 
-- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51826)
+- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57624)
 
-  **Форма вызова [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L51826):**
+  **Форма вызова [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57624):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
@@ -2345,11 +2345,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d0d8a50fba89d752).
 
-- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52291)
+- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L58085)
 
   Публичные оболочки для групповых callback
 
-  **Форма вызова [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L52291):**
+  **Форма вызова [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L58085):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
@@ -2361,9 +2361,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_00b8c9d9b071fa72).
 
-- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52110)
+- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57768)
 
-  **Форма вызова [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L52110):**
+  **Форма вызова [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57768):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2375,9 +2375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33d8c79328ad73b5).
 
-- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52526)
+- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L58206)
 
-  **Форма вызова [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L52526):**
+  **Форма вызова [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L58206):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
@@ -2389,9 +2389,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_04acf8f6a76e2a3b).
 
-- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52209)
+- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57867)
 
-  **Форма вызова [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L52209):**
+  **Форма вызова [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57867):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2403,7 +2403,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_55bd20f41a78305f).
 
-- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50527)
+- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45316)
 
   ------------------------------------------------------------------------- function: H5VLgroup_optional_op
 
@@ -2412,7 +2412,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50527):**
+  **Форма вызова [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45316):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
@@ -2424,9 +2424,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_321107113d5f9211).
 
-- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52128)
+- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57786)
 
-  **Форма вызова [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L52128):**
+  **Форма вызова [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57786):**
 
   ```lm2
   document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -2438,9 +2438,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_da6239835f488c0e).
 
-- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52378)
+- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L58404)
 
-  **Форма вызова [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L52378):**
+  **Форма вызова [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L58404):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
@@ -2452,11 +2452,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d53a895324236cd5).
 
-- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53238)
+- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L57218)
 
   Публичные оболочки для callback ссылок
 
-  **Форма вызова [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L53238):**
+  **Форма вызова [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L57218):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
@@ -2468,9 +2468,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d871fff29ab39b01).
 
-- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52442)
+- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L58288)
 
-  **Форма вызова [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L52442):**
+  **Форма вызова [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L58288):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2482,9 +2482,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53f909a00e432d00).
 
-- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52391)
+- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L58417)
 
-  **Форма вызова [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L52391):**
+  **Форма вызова [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L58417):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
@@ -2496,9 +2496,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cf6529924ec851a8).
 
-- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52587)
+- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L58368)
 
-  **Форма вызова [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L52587):**
+  **Форма вызова [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L58368):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2510,7 +2510,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_380c397aaaf9f143).
 
-- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50816)
+- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44262)
 
   ------------------------------------------------------------------------- function: H5VLlink_optional_op
 
@@ -2519,7 +2519,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50816):**
+  **Форма вызова [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44262):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
@@ -2531,9 +2531,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e186570c77d33711).
 
-- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52462)
+- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L58308)
 
-  **Форма вызова [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L52462):**
+  **Форма вызова [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L58308):**
 
   ```lm2
   document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2545,7 +2545,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_950952943543010c).
 
-- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37143)
+- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42389)
 
   --------------------------------------------------------------------------- function: H5VLobject
 
@@ -2554,7 +2554,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L37143):**
+  **Форма вызова [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42389):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject(input_obj_id)
@@ -2566,9 +2566,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d60bf58590b56047).
 
-- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52627)
+- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L58027)
 
-  **Форма вызова [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L52627):**
+  **Форма вызова [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L58027):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
@@ -2580,9 +2580,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3f4c1536116a69d4).
 
-- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52311)
+- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L58328)
 
-  **Форма вызова [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L52311):**
+  **Форма вызова [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L58328):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2594,7 +2594,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d2189270d026e88d).
 
-- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46508)
+- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L54266)
 
   -------------------------------------------------------------------------- function: H5VLobject_is_native
 
@@ -2604,7 +2604,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L46508):**
+  **Форма вызова [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L54266):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
@@ -2616,11 +2616,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4463cb4502488f4c).
 
-- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52332)
+- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L58248)
 
   Публичные оболочки для callback object
 
-  **Форма вызова [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L52332):**
+  **Форма вызова [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L58248):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
@@ -2632,9 +2632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3a433bfdf96f90b9).
 
-- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52597)
+- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L58378)
 
-  **Форма вызова [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L52597):**
+  **Форма вызова [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L58378):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2646,7 +2646,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_150506db8a612b6f).
 
-- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50832)
+- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44278)
 
   ------------------------------------------------------------------------- function: H5VLobject_optional_op
 
@@ -2655,7 +2655,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L50832):**
+  **Форма вызова [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44278):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
@@ -2667,9 +2667,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9e85cccf1939f8b0).
 
-- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52567)
+- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L58348)
 
-  **Форма вызова [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L52567):**
+  **Форма вызова [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L58348):**
 
   ```lm2
   document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
@@ -2694,7 +2694,7 @@
 | `connector_id`, `obj`, `req`, `args` | VOL-коннектор, его объект и параметры операции. Loc_params выбирает объект по принятому коннектором способу адресации; req получает асинхронный запрос там, где он создаётся. |
 | `subcls`, `token`, `info`, `state`, `wrap_ctx`, `op_name`, `context`, `token_str` | Сведения/состояние коннектора, контекст обёртки и токен объекта. Cap_flags описывает возможности; op_name/op_val регистрируют или находят дополнительную операцию. |
 
-- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36427)
+- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41670)
 
   H5VLclose() закрывает идентификатор соединителя VOL. Это не влияет на списки свойств доступа к файлам, которые были определены для использования этого соединителя VOL, или файлы, которые уже открыты под этим соединителем.
 
@@ -2705,7 +2705,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L36427):**
+  **Форма вызова [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41670):**
 
   ```lm2
   document\hdf5\hdf5\H5VLclose(input_connector_id)
@@ -2717,13 +2717,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_340b47b3322d3a91).
 
-- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53581)
+- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58871)
 
   Закрывает внутреннее состояние библиотеки HDF5, отменяя эффекты H5VLopen_lib_context(). Эту function необходимо вызывать как пару \em с H5VLopen_lib_context(). Его можно вызвать до, после или независимо от H5VLfree_lib_state().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53581):**
+  **Форма вызова [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58871):**
 
   ```lm2
   document\hdf5\hdf5\H5VLclose_lib_context(input_context)
@@ -2735,7 +2735,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_170a8f1cca9eec08).
 
-- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53255)
+- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58565)
 
   Вспомогательные процедуры для авторов соединителей VOL
 
@@ -2745,7 +2745,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L53255):**
+  **Форма вызова [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58565):**
 
   ```lm2
   document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
@@ -2757,7 +2757,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a89a5e23fff8f692).
 
-- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53275)
+- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L58548)
 
   -------------------------------------------------------------------------- function: H5VLcmp_connector_info
 
@@ -2766,7 +2766,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53275):**
+  **Форма вызова [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L58548):**
 
   ```lm2
   document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
@@ -2778,7 +2778,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fc3c08e8e3b7af88).
 
-- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51428)
+- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45764)
 
   -------------------------------------------------------------------------- function: H5VLconnector_info_to_str
 
@@ -2787,7 +2787,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L51428):**
+  **Форма вызова [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45764):**
 
   ```lm2
   document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
@@ -2799,9 +2799,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_971a3283d2fb0df8).
 
-- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49591)
+- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45578)
 
-  **Форма вызова [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L49591):**
+  **Форма вызова [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45578):**
 
   ```lm2
   document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
@@ -2813,7 +2813,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b9094ce595d98a5).
 
-- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47395)
+- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L54491)
 
   Публичные оболочки для информационных field и callback
 
@@ -2822,7 +2822,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L47395):**
+  **Форма вызова [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L54491):**
 
   ```lm2
   document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
@@ -2834,9 +2834,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dd7e744ab216a22a).
 
-- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38551)
+- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43599)
 
-  **Форма вызова [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38551):**
+  **Форма вызова [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43599):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
@@ -2848,7 +2848,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_05458e8fe6b81755).
 
-- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45403)
+- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L52363)
 
   --------------------------------------------------------------------------- function: H5VLfree_connector_info
 
@@ -2857,7 +2857,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L45403):**
+  **Форма вызова [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L52363):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
@@ -2869,7 +2869,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7ffb249cc68fd3b3).
 
-- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53605)
+- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58895)
 
   --------------------------------------------------------------------------- function: H5VLfree_lib_state
 
@@ -2878,7 +2878,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53605):**
+  **Форма вызова [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58895):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfree_lib_state(input_state)
@@ -2890,7 +2890,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6b19e082e7a2df48).
 
-- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51614)
+- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57347)
 
   --------------------------------------------------------------------------- function: H5VLfree_wrap_ctx
 
@@ -2899,7 +2899,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L51614):**
+  **Форма вызова [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57347):**
 
   ```lm2
   document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
@@ -2911,9 +2911,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ee2331546198ffc7).
 
-- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47043)
+- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55114)
 
-  **Форма вызова [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L47043):**
+  **Форма вызова [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55114):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
@@ -2925,7 +2925,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c53b4b517fe62a1d).
 
-- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37119)
+- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42364)
 
   ------------------------------------------------------------------------- function: H5VLget_connector_id
 
@@ -2935,7 +2935,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L37119):**
+  **Форма вызова [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42364):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
@@ -2947,7 +2947,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b8519af9c2a2e174).
 
-- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38134)
+- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41364)
 
   H5VLget_connector_id_by_name() извлекает идентификатор зарегистрированного соединителя VOL с именем `name.`. Идентификатор должен быть закрыт с помощью H5VLclose(), когда он больше не используется.
 
@@ -2959,7 +2959,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L38134):**
+  **Форма вызова [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41364):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
@@ -2971,7 +2971,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_623068519831a2b7).
 
-- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36266)
+- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L40857)
 
   H5VLget_connector_id_by_value() извлекает идентификатор зарегистрированного соединителя VOL со значением `connector_value.`. Идентификатор необходимо будет закрыть с помощью H5VLclose().
 
@@ -2983,7 +2983,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L36266):**
+  **Форма вызова [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L40857):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
@@ -2995,13 +2995,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_904bcaf1d3e946f7).
 
-- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47220)
+- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L53502)
 
   H5VLget_connector_name() извлекает до `size` элементов имени VOL `name`, связанных с идентификатором object или файла \p id.
 
   **Результат:** Возвращает длину имени соединителя в случае успеха и отрицательное значение в случае неудачи.
 
-  **Форма вызова [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L47220):**
+  **Форма вызова [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L53502):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
@@ -3013,7 +3013,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_21116e635348ebd3).
 
-- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51685)
+- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L57483)
 
   ------------------------------------------------------------------------- function: H5VLget_file_type
 
@@ -3021,7 +3021,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L51685):**
+  **Форма вызова [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L57483):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
@@ -3033,7 +3033,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_26c57f408071e417).
 
-- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51577)
+- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L57310)
 
   Сквозные callback
 
@@ -3042,7 +3042,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L51577):**
+  **Форма вызова [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L57310):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
@@ -3054,9 +3054,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1429d40b95d78bed).
 
-- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46375)
+- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L53217)
 
-  **Форма вызова [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L46375):**
+  **Форма вызова [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L53217):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
@@ -3068,9 +3068,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_038e0a8074554e1a).
 
-- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52264)
+- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57980)
 
-  **Форма вызова [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L52264):**
+  **Форма вызова [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57980):**
 
   ```lm2
   document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
@@ -3082,7 +3082,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5c53aaa4b64fc292).
 
-- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36459)
+- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41702)
 
   Публичные оболочки для общих callback
 
@@ -3091,7 +3091,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L36459):**
+  **Форма вызова [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41702):**
 
   ```lm2
   document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
@@ -3103,9 +3103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a4b9713f5b5f5a2d).
 
-- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51411)
+- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45778)
 
-  **Форма вызова [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L51411):**
+  **Форма вызова [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45778):**
 
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
@@ -3117,11 +3117,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f8b20924e4a56ba8).
 
-- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51631)
+- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L57364)
 
   Публичные оболочки для callback самоанализа соединителя/контейнера
 
-  **Форма вызова [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L51631):**
+  **Форма вызова [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L57364):**
 
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
@@ -3133,9 +3133,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1aaf9802687b600a).
 
-- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51668)
+- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L57401)
 
-  **Форма вызова [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L51668):**
+  **Форма вызова [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L57401):**
 
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
@@ -3147,7 +3147,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_039ba775c3e05f39).
 
-- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38147)
+- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41377)
 
   H5VLis_connector_registered_by_name() проверяет, зарегистрирован ли class VOL или нет, в соответствии с указанным именем соединителя.
 
@@ -3157,7 +3157,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L38147):**
+  **Форма вызова [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41377):**
 
   ```lm2
   document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
@@ -3169,7 +3169,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5de20a957a495a65).
 
-- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36279)
+- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L40870)
 
   H5VLis_connector_registered_by_value() проверяет, зарегистрирован ли class VOL, в соответствии с указанным значением соединителя \p connector_value.
 
@@ -3179,7 +3179,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L36279):**
+  **Форма вызова [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L40870):**
 
   ```lm2
   document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
@@ -3191,7 +3191,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_458f19376f78f04a).
 
-- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40233)
+- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50901)
 
   Этот вызов API сопоставляет address файлового format до VOL haddr_t  с более общими token H5O_token_t, используемыми VOL.
 
@@ -3201,7 +3201,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L40233):**
+  **Форма вызова [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50901):**
 
   ```lm2
   document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
@@ -3213,7 +3213,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b55270eda753ab14).
 
-- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39139)
+- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46367)
 
   Этот вызов API сопоставляет общие token H5O_token_t, используемые VOL, с address собственного format файлов до VOL haddr_t .
 
@@ -3223,7 +3223,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L39139):**
+  **Форма вызова [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46367):**
 
   ```lm2
   document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
@@ -3235,13 +3235,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dbab92bf890a4b57).
 
-- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53699)
+- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L59063)
 
   Открывает новый внутренний context для библиотеки HDF5. Возвращенный context (через parameter OUT) должен быть передан в H5VLclose_lib_context(), чтобы завершить context библиотеки и освободить ресурсы.
 
   **Результат:** Возвращает неотрицательное значение, если установлен `*context`; в противном случае возвращает отрицательное значение, если `*context` не установлен.
 
-  **Форма вызова [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L53699):**
+  **Форма вызова [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L59063):**
 
   ```lm2
   document\hdf5\hdf5\H5VLopen_lib_context(input_context)
@@ -3253,11 +3253,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3a16f740cf733839).
 
-- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52219)
+- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57877)
 
   Публичные оболочки для общего callback 'optional'
 
-  **Форма вызова [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L52219):**
+  **Форма вызова [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57877):**
 
   ```lm2
   document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
@@ -3269,11 +3269,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_adff6db7a7872294).
 
-- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39534)
+- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46762)
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L39534):**
+  **Форма вызова [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46762):**
 
   ```lm2
   document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
@@ -3285,7 +3285,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fd3d3a959690a51a).
 
-- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49458)
+- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L58528)
 
   H5VLregister_connector() регистрирует новый соединитель VOL как member class уровня виртуальных object. Этот идентификатор соединителя VOL действителен до тех пор, пока библиотека не будет закрыта или регистрация соединителя не будет отменена.
 
@@ -3297,7 +3297,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L49458):**
+  **Форма вызова [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L58528):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
@@ -3309,7 +3309,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4d0f7d179939ac33).
 
-- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49495)
+- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45499)
 
   H5VLregister_connector_by_name() регистрирует новый соединитель VOL с именем `connector_name` как member class слоя виртуальных object. Этот идентификатор соединителя VOL действителен до тех пор, пока библиотека не будет закрыта или регистрация соединителя не будет отменена.
 
@@ -3321,7 +3321,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L49495):**
+  **Форма вызова [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45499):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
@@ -3333,7 +3333,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_29659db6af07c781).
 
-- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38521)
+- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43569)
 
   H5VLregister_connector_by_value() регистрирует новый соединитель VOL со значением connector_value как member class слоя виртуальных object. Этот идентификатор соединителя VOL действителен до тех пор, пока библиотека не будет закрыта или регистрация соединителя не будет отменена.
 
@@ -3345,7 +3345,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L38521):**
+  **Форма вызова [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43569):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
@@ -3357,11 +3357,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d7c2a4585359b4d6).
 
-- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38559)
+- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43607)
 
   Дополнительные операции, определяемые пользователем
 
-  **Форма вызова [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38559):**
+  **Форма вызова [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43607):**
 
   ```lm2
   document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
@@ -3373,9 +3373,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b727a36656908094).
 
-- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52250)
+- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57908)
 
-  **Форма вызова [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L52250):**
+  **Форма вызова [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57908):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
@@ -3387,7 +3387,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_970628f2909d23b6).
 
-- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51600)
+- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L57333)
 
   ------------------------------------------------------------------------- function: H5VLrequest_free
 
@@ -3396,7 +3396,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L51600):**
+  **Форма вызова [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L57333):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
@@ -3408,7 +3408,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b322478f7c98fd4).
 
-- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51650)
+- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L57383)
 
   ------------------------------------------------------------------------- function: H5VLrequest_notify
 
@@ -3417,7 +3417,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L51650):**
+  **Форма вызова [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L57383):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
@@ -3429,7 +3429,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3679b139f6876464).
 
-- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52145)
+- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57803)
 
   ------------------------------------------------------------------------- function: H5VLrequest_optional
 
@@ -3438,7 +3438,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L52145):**
+  **Форма вызова [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57803):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
@@ -3450,7 +3450,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec990e05324bf7b1).
 
-- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52155)
+- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57813)
 
   ------------------------------------------------------------------------- function: H5VLrequest_optional_op
 
@@ -3459,7 +3459,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L52155):**
+  **Форма вызова [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57813):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
@@ -3471,7 +3471,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e4d2b70f5f53ae22).
 
-- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52236)
+- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57894)
 
   ------------------------------------------------------------------------- function: H5VLrequest_specific
 
@@ -3480,7 +3480,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L52236):**
+  **Форма вызова [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57894):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
@@ -3492,11 +3492,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_08e962ef855897f1).
 
-- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51930)
+- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57997)
 
   Открытые оболочки для callback асинхронных запросов
 
-  **Форма вызова [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L51930):**
+  **Форма вызова [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57997):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
@@ -3508,7 +3508,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c54658e396da73e8).
 
-- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38226)
+- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41506)
 
   -------------------------------------------------------------------------- function: H5VLrestore_lib_state
 
@@ -3517,7 +3517,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L38226):**
+  **Форма вызова [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41506):**
 
   ```lm2
   document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
@@ -3529,11 +3529,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d9bdbe075cb01e88).
 
-- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53709)
+- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L59073)
 
   context библиотеки и процедуры состояния
 
-  **Форма вызова [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L53709):**
+  **Форма вызова [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L59073):**
 
   ```lm2
   document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
@@ -3545,7 +3545,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4044df973c9eacfb).
 
-- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36435)
+- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41678)
 
   ------------------------------------------------------------------------- function: H5VLterminate
 
@@ -3554,7 +3554,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L36435):**
+  **Форма вызова [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41678):**
 
   ```lm2
   document\hdf5\hdf5\H5VLterminate(input_connector_id)
@@ -3566,7 +3566,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5f6ee55e9c7bb960).
 
-- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51848)
+- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57966)
 
   Публичные оболочки для callback token
 
@@ -3575,7 +3575,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L51848):**
+  **Форма вызова [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57966):**
 
   ```lm2
   document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
@@ -3587,7 +3587,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_31ec4095d362f7c3).
 
-- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51522)
+- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L57255)
 
   --------------------------------------------------------------------------- function: H5VLtoken_from_str
 
@@ -3596,7 +3596,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51522):**
+  **Форма вызова [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L57255):**
 
   ```lm2
   document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
@@ -3608,7 +3608,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a8364e4429c2c005).
 
-- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51543)
+- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L57295)
 
   -------------------------------------------------------------------------- function: H5VLtoken_to_str
 
@@ -3617,7 +3617,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L51543):**
+  **Форма вызова [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L57295):**
 
   ```lm2
   document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
@@ -3629,7 +3629,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c63fa14770b6340).
 
-- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36445)
+- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41688)
 
   H5VLunregister_connector() удаляет идентификатор соединителя VOL из библиотеки. Это не влияет на списки свойств доступа к файлам, которые были определены для использования соединителя VOL, или на любые файлы, которые уже открыты с помощью этого соединителя.
 
@@ -3640,7 +3640,7 @@
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L36445):**
+  **Форма вызова [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41688):**
 
   ```lm2
   document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
@@ -3652,7 +3652,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3f096d714f712483).
 
-- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38537)
+- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43585)
 
   --------------------------------------------------------------------------- function: H5VLunregister_opt_operation
 
@@ -3661,7 +3661,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L38537):**
+  **Форма вызова [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43585):**
 
   ```lm2
   document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
@@ -3673,7 +3673,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1638030b9a4816a6).
 
-- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51586)
+- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57319)
 
   --------------------------------------------------------------------------- function: H5VLunwrap_object
 
@@ -3682,7 +3682,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51586):**
+  **Форма вызова [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57319):**
 
   ```lm2
   document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
@@ -3694,7 +3694,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e1919e81e65ac535).
 
-- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51562)
+- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57274)
 
   -------------------------------------------------------------------------- function: H5VLwrap_object
 
@@ -3703,7 +3703,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L51562):**
+  **Форма вызова [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57274):**
 
   ```lm2
   document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
@@ -3715,7 +3715,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b82158e12984eabd).
 
-- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51501)
+- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L57234)
 
   --------------------------------------------------------------------------- function: H5VLwrap_register
 
@@ -3726,7 +3726,7 @@
 
   ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L51501):**
+  **Форма вызова [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L57234):**
 
   ```lm2
   document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)

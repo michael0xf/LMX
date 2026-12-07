@@ -12,7 +12,7 @@ FFT converts a block between time and frequency representations. Spectrum analyz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-transforms"></a>
 ## Spectral transforms
@@ -31,11 +31,11 @@ Transform signals and estimate their spectral characteristics.
 | `_ascii`, `_peakval`, `_peakfreq` | Output line and peak values: level in dB and normalized frequency. |
 | `_ref`, `_div` | ASCII reference level and scale step in dB. |
 
-- [`audio\dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4155)
+- [`audio\dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5012)
 
   Disable automatic display scaling based on noise floor estimation
 
-  **Call shape [`asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4155):**
+  **Call shape [`asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5012):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
@@ -47,11 +47,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_428ca2c7d43b819d).
 
-- [`audio\dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4161)
+- [`audio\dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5018)
 
   Enable automatic display scaling based on noise floor estimation
 
-  **Call shape [`asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4161):**
+  **Call shape [`asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5018):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
@@ -63,11 +63,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e87d8b230d85c91d).
 
-- [`audio\dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4145)
+- [`audio\dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5002)
 
   Copy object including all internal objects and state
 
-  **Call shape [`asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4145):**
+  **Call shape [`asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5002):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_copy(input__q)
@@ -79,11 +79,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b753a3c055cb6de2).
 
-- [`audio\dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30491)
+- [`audio\dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L33154)
 
   Create asgram object with size _nfft
 
-  **Call shape [`asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30491):**
+  **Call shape [`asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L33154):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_create(input__nfft)
@@ -95,11 +95,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f08c4af111f090c8).
 
-- [`audio\dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4167)
+- [`audio\dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5024)
 
   Destroy asgram object, freeing all internally-allocated memory
 
-  **Call shape [`asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4167):**
+  **Call shape [`asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5024):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_destroy(input__q)
@@ -111,11 +111,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e80207c2cf98e1d9).
 
-- [`audio\dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413)
+- [`audio\dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11078)
 
   Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
 
-  **Call shape [`asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413):**
+  **Call shape [`asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11078):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
@@ -127,11 +127,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7fb065d737ce9a81).
 
-- [`audio\dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4173)
+- [`audio\dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5030)
 
   Compute spectral periodogram output from current buffer contents and print standard format to stdout
 
-  **Call shape [`asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4173):**
+  **Call shape [`asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5030):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_print(input__q)
@@ -143,11 +143,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3eefc1b52e9dd21d).
 
-- [`audio\dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12352)
+- [`audio\dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L11060)
 
   Push a single sample into the asgram object, executing internal transform as necessary.
 
-  **Call shape [`asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12352):**
+  **Call shape [`asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L11060):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_push(input__q input__x)
@@ -159,11 +159,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d98526aa7228682).
 
-- [`audio\dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4179)
+- [`audio\dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5036)
 
   Reset the internal state of the asgram object
 
-  **Call shape [`asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4179):**
+  **Call shape [`asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5036):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_reset(input__q)
@@ -175,11 +175,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b7304ebb311c7b6).
 
-- [`audio\dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12365)
+- [`audio\dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L11032)
 
   Set the display's 10 characters for output string starting from the weakest and ending with the strongest
 
-  **Call shape [`asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12365):**
+  **Call shape [`asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L11032):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
@@ -191,11 +191,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c5ea3bd5455f81e3).
 
-- [`audio\dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12380)
+- [`audio\dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11047)
 
   Set the scale and offset for spectrogram in terms of dB for display purposes
 
-  **Call shape [`asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12380):**
+  **Call shape [`asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11047):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
@@ -207,11 +207,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8fa44d6ad9781d3).
 
-- [`audio\dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12395)
+- [`audio\dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L11093)
 
   Write a block of samples to the asgram object, executing internal transforms as necessary.
 
-  **Call shape [`asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12395):**
+  **Call shape [`asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L11093):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
@@ -223,11 +223,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d6c880f55645ce2).
 
-- [`audio\dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4200)
+- [`audio\dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5067)
 
   Disable automatic display scaling based on noise floor estimation
 
-  **Call shape [`asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L4200):**
+  **Call shape [`asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5067):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
@@ -239,11 +239,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1dbb708d3c61d4ad).
 
-- [`audio\dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4206)
+- [`audio\dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5073)
 
   Enable automatic display scaling based on noise floor estimation
 
-  **Call shape [`asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L4206):**
+  **Call shape [`asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5073):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
@@ -255,11 +255,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa0ea775c6fbf8b8).
 
-- [`audio\dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4190)
+- [`audio\dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5057)
 
   Copy object including all internal objects and state
 
-  **Call shape [`asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4190):**
+  **Call shape [`asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5057):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_copy(input__q)
@@ -271,11 +271,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7d30974669dabfa).
 
-- [`audio\dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L30501)
+- [`audio\dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L33164)
 
   Create asgram object with size _nfft
 
-  **Call shape [`asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L30501):**
+  **Call shape [`asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L33164):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_create(input__nfft)
@@ -287,11 +287,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41d6a48860aaa795).
 
-- [`audio\dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4212)
+- [`audio\dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5079)
 
   Destroy asgram object, freeing all internally-allocated memory
 
-  **Call shape [`asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4212):**
+  **Call shape [`asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5079):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_destroy(input__q)
@@ -303,11 +303,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33693d269813584e).
 
-- [`audio\dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12472)
+- [`audio\dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11152)
 
   Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
 
-  **Call shape [`asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12472):**
+  **Call shape [`asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11152):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
@@ -319,11 +319,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_71b362e6ab8bc7bf).
 
-- [`audio\dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L4218)
+- [`audio\dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5085)
 
   Compute spectral periodogram output from current buffer contents and print standard format to stdout
 
-  **Call shape [`asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L4218):**
+  **Call shape [`asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5085):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_print(input__q)
@@ -335,11 +335,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_55d8a1a693c52e28).
 
-- [`audio\dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L12439)
+- [`audio\dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L11119)
 
   Push a single sample into the asgram object, executing internal transform as necessary.
 
-  **Call shape [`asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L12439):**
+  **Call shape [`asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L11119):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_push(input__q input__x)
@@ -351,11 +351,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac7ae770b40a648c).
 
-- [`audio\dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4224)
+- [`audio\dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5091)
 
   Reset the internal state of the asgram object
 
-  **Call shape [`asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4224):**
+  **Call shape [`asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5091):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_reset(input__q)
@@ -367,11 +367,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a0b89ff3962357b).
 
-- [`audio\dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12426)
+- [`audio\dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L11106)
 
   Set the display's 10 characters for output string starting from the weakest and ending with the strongest
 
-  **Call shape [`asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L12426):**
+  **Call shape [`asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L11106):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
@@ -383,11 +383,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_105a320a62faabf4).
 
-- [`audio\dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12454)
+- [`audio\dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11134)
 
   Set the scale and offset for spectrogram in terms of dB for display purposes
 
-  **Call shape [`asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12454):**
+  **Call shape [`asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L11134):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
@@ -399,11 +399,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7b565ca63f1608c0).
 
-- [`audio\dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L12487)
+- [`audio\dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L11167)
 
   Write a block of samples to the asgram object, executing internal transforms as necessary.
 
-  **Call shape [`asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L12487):**
+  **Call shape [`asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L11167):**
 
   ```lm2
   audio\dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
@@ -424,9 +424,9 @@ Transform signals and estimate their spectral characteristics.
 | `_n`, `_x`, `_y` | Transform length and input/output arrays of the appropriate type. |
 | `_dir`, `_type`, `_flags` | FFT direction or real-transform type, and planning flags. |
 
-- [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129)
+- [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L26816)
 
-  **Call shape [`fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L28129):**
+  **Call shape [`fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L26816):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
@@ -438,9 +438,9 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2513b37350325117).
 
-- [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323)
+- [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L26547)
 
-  **Call shape [`fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L28323):**
+  **Call shape [`fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L26547):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
@@ -452,11 +452,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_422888000bf8748f).
 
-- [`audio\dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L5799)
+- [`audio\dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L7184)
 
   Destroy transform and free all internally-allocated memory
 
-  **Call shape [`fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L5799):**
+  **Call shape [`fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L7184):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_destroy_plan(input__p)
@@ -468,11 +468,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bee5b53a0ec3e23).
 
-- [`audio\dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L5805)
+- [`audio\dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L7190)
 
   Run the transform on the assigned input buffer and write the result to the assigned output buffer.
 
-  **Call shape [`fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L5805):**
+  **Call shape [`fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L7190):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_execute(input__p)
@@ -484,11 +484,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f706b2572b7504a).
 
-- [`audio\dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L29640)
+- [`audio\dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L30295)
 
   Free the one-dimensional array allocated by fft_malloc.
 
-  **Call shape [`fft_free`](../../docs/core_catalog/bindings/audio.lm2#L29640):**
+  **Call shape [`fft_free`](../../docs/core_catalog/bindings/audio.lm2#L30295):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_free(input__x)
@@ -500,11 +500,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d0d630a56837f614).
 
-- [`audio\dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30457)
+- [`audio\dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L33098)
 
   Allocate a one-dimensional array similar to the ordinary malloc. The implementation may internally align the allocated memory to support some optimizations. Use the result as the input or output array argument to one of the fft_create* methods. As with the ordinary malloc, the result must be typecast to the proper type. Memory allocated by this function must be deallocated by fft_free and not by the ordinary free.
 
-  **Call shape [`fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30457):**
+  **Call shape [`fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L33098):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_malloc(input__n)
@@ -516,11 +516,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5f7374fe37ea5957).
 
-- [`audio\dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L5812)
+- [`audio\dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L7197)
 
   Print transform plan and internal strategy to stdout. This includes information on the strategy for computing large transforms with many prime factors or with large prime factors.
 
-  **Call shape [`fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L5812):**
+  **Call shape [`fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L7197):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_print_plan(input__p)
@@ -532,11 +532,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0035b709d6aa36fb).
 
-- [`audio\dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L28341)
+- [`audio\dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L26565)
 
   Perform n-point real one-dimensional FFT allocating plan internally _nfft : fft size
 
-  **Call shape [`fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L28341):**
+  **Call shape [`fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L26565):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
@@ -548,11 +548,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d72c5790164a3ce9).
 
-- [`audio\dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L28147)
+- [`audio\dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L26834)
 
   Perform n-point FFT allocating plan internally _nfft : fft size
 
-  **Call shape [`fft_run`](../../docs/core_catalog/bindings/audio.lm2#L28147):**
+  **Call shape [`fft_run`](../../docs/core_catalog/bindings/audio.lm2#L26834):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
@@ -564,11 +564,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_50517e5f08d2ce7b).
 
-- [`audio\dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L24661)
+- [`audio\dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L22402)
 
   Perform _n-point FFT shift in O(n) time and O(1) memory
 
-  **Call shape [`fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L24661):**
+  **Call shape [`fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L22402):**
 
   ```lm2
   audio\dsp\liquid_dsp\fft_shift(input__x input__n)
@@ -580,11 +580,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03287751a1c2f0f6).
 
-- [`audio\dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29615)
+- [`audio\dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29152)
 
   If using fftw library (and not overridden with configuration), clean up planner's persistent data. This must be done outside any methods as fftw uses *static memory* in its planner which cannot be cleaned up if any other function or method in the calling process creates or uses an fftw plan.
 
-  **Call shape [`liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29615):**
+  **Call shape [`liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L29152):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
@@ -606,11 +606,11 @@ Transform signals and estimate their spectral characteristics.
 | `_x`, `_y`, `_n` | Input/output blocks of `_n` samples; `_n` is selected when creating the FFT filter. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670)
+- [`audio\dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7025)
 
   Copy object including all internal objects and state
 
-  **Call shape [`fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670):**
+  **Call shape [`fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7025):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
@@ -622,11 +622,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e693d1b0bd2e33e).
 
-- [`audio\dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25056)
+- [`audio\dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22797)
 
   Create FFT-based FIR filter using external coefficients
 
-  **Call shape [`fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25056):**
+  **Call shape [`fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22797):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
@@ -638,11 +638,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ff90db47df193bc).
 
-- [`audio\dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680)
+- [`audio\dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7035)
 
   Destroy filter object and free all internal memory
 
-  **Call shape [`fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680):**
+  **Call shape [`fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7035):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
@@ -654,11 +654,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_22adffb204c33061).
 
-- [`audio\dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14562)
+- [`audio\dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13249)
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape [`fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14562):**
+  **Call shape [`fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13249):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
@@ -670,11 +670,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d748158db96e3c69).
 
-- [`audio\dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5702)
+- [`audio\dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7057)
 
   Get length of filter object's internal coefficients
 
-  **Call shape [`fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5702):**
+  **Call shape [`fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7057):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
@@ -686,11 +686,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e3b5ffac48ce8642).
 
-- [`audio\dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14546)
+- [`audio\dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13233)
 
   Get output scaling for filter
 
-  **Call shape [`fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14546):**
+  **Call shape [`fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13233):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
@@ -702,11 +702,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_02c6d247dd9c2064).
 
-- [`audio\dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5686)
+- [`audio\dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7041)
 
   Print filter object information to stdout
 
-  **Call shape [`fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5686):**
+  **Call shape [`fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7041):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_print(input__q)
@@ -718,11 +718,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bb0c7d6ffa5bad38).
 
-- [`audio\dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5692)
+- [`audio\dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7047)
 
   Reset filter object's internal buffer
 
-  **Call shape [`fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5692):**
+  **Call shape [`fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7047):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
@@ -734,11 +734,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f22d6884c775a3f3).
 
-- [`audio\dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14533)
+- [`audio\dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13220)
 
   Set output scaling for filter
 
-  **Call shape [`fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14533):**
+  **Call shape [`fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13220):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
@@ -750,11 +750,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4edc6f91eeb8cc7).
 
-- [`audio\dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5713)
+- [`audio\dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7078)
 
   Copy object including all internal objects and state
 
-  **Call shape [`fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5713):**
+  **Call shape [`fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7078):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
@@ -766,11 +766,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_191644aafb0dd948).
 
-- [`audio\dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26793)
+- [`audio\dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L21015)
 
   Create FFT-based FIR filter using external coefficients
 
-  **Call shape [`fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26793):**
+  **Call shape [`fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L21015):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
@@ -782,11 +782,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38c0ac07bf77ac4c).
 
-- [`audio\dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5723)
+- [`audio\dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7088)
 
   Destroy filter object and free all internal memory
 
-  **Call shape [`fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5723):**
+  **Call shape [`fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7088):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
@@ -798,11 +798,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c6f76b87cf4c0f5).
 
-- [`audio\dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14591)
+- [`audio\dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13291)
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape [`fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14591):**
+  **Call shape [`fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13291):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
@@ -814,11 +814,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29e05594493185c1).
 
-- [`audio\dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5745)
+- [`audio\dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7110)
 
   Get length of filter object's internal coefficients
 
-  **Call shape [`fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5745):**
+  **Call shape [`fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7110):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
@@ -830,11 +830,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8cf413be09735cc9).
 
-- [`audio\dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14604)
+- [`audio\dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13275)
 
   Get output scaling for filter
 
-  **Call shape [`fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14604):**
+  **Call shape [`fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13275):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
@@ -846,11 +846,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e480641e0979e526).
 
-- [`audio\dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5729)
+- [`audio\dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7094)
 
   Print filter object information to stdout
 
-  **Call shape [`fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5729):**
+  **Call shape [`fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7094):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_print(input__q)
@@ -862,11 +862,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e05f5eaf7360bc8b).
 
-- [`audio\dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5735)
+- [`audio\dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7100)
 
   Reset filter object's internal buffer
 
-  **Call shape [`fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5735):**
+  **Call shape [`fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7100):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
@@ -878,11 +878,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_52218d85651defdb).
 
-- [`audio\dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14575)
+- [`audio\dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13262)
 
   Set output scaling for filter
 
-  **Call shape [`fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14575):**
+  **Call shape [`fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13262):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
@@ -894,11 +894,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5b20502e0dca4f85).
 
-- [`audio\dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5756)
+- [`audio\dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7131)
 
   Copy object including all internal objects and state
 
-  **Call shape [`fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5756):**
+  **Call shape [`fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7131):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
@@ -910,11 +910,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f6b286de282662a).
 
-- [`audio\dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26807)
+- [`audio\dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L21029)
 
   Create FFT-based FIR filter using external coefficients
 
-  **Call shape [`fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26807):**
+  **Call shape [`fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L21029):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
@@ -926,11 +926,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b1a715e55c4b3205).
 
-- [`audio\dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5766)
+- [`audio\dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7141)
 
   Destroy filter object and free all internal memory
 
-  **Call shape [`fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5766):**
+  **Call shape [`fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7141):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
@@ -942,11 +942,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ff0d2e679deab40).
 
-- [`audio\dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14646)
+- [`audio\dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13333)
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape [`fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14646):**
+  **Call shape [`fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13333):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
@@ -958,11 +958,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d7c095d63f01d121).
 
-- [`audio\dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5788)
+- [`audio\dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7163)
 
   Get length of filter object's internal coefficients
 
-  **Call shape [`fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5788):**
+  **Call shape [`fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7163):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
@@ -974,11 +974,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_46dfce3a324c4bdc).
 
-- [`audio\dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14630)
+- [`audio\dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13317)
 
   Get output scaling for filter
 
-  **Call shape [`fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L14630):**
+  **Call shape [`fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13317):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
@@ -990,11 +990,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d78d57271357559d).
 
-- [`audio\dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5772)
+- [`audio\dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7147)
 
   Print filter object information to stdout
 
-  **Call shape [`fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5772):**
+  **Call shape [`fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7147):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
@@ -1006,11 +1006,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87d0d504389c96c5).
 
-- [`audio\dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5778)
+- [`audio\dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7153)
 
   Reset filter object's internal buffer
 
-  **Call shape [`fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5778):**
+  **Call shape [`fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7153):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
@@ -1022,11 +1022,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc2ca9a46b1c7709).
 
-- [`audio\dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14617)
+- [`audio\dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13304)
 
   Set output scaling for filter
 
-  **Call shape [`fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14617):**
+  **Call shape [`fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13304):**
 
   ```lm2
   audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
@@ -1051,11 +1051,11 @@ Transform signals and estimate their spectral characteristics.
 | `_freq`, `_rate` | Center frequency and sample rate used to label the scale. |
 | `_filename` | Spectrogram-output settings: filename, formatting commands, image size and number of retained time slices. |
 
-- [`audio\dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10359)
+- [`audio\dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31377)
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape [`spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10359):**
+  **Call shape [`spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31377):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_clear(input__q)
@@ -1067,11 +1067,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01d57ca092fc6f0e).
 
-- [`audio\dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10311)
+- [`audio\dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31355)
 
   Copy object including all internal objects and state
 
-  **Call shape [`spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10311):**
+  **Call shape [`spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31355):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_copy(input__q)
@@ -1083,11 +1083,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3db74b34e02afc3).
 
-- [`audio\dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27986)
+- [`audio\dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26267)
 
   Create spgram object, fully defined
 
-  **Call shape [`spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27986):**
+  **Call shape [`spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26267):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
@@ -1099,11 +1099,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dea34966cf4c1cf8).
 
-- [`audio\dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30512)
+- [`audio\dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33175)
 
   Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
 
-  **Call shape [`spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30512):**
+  **Call shape [`spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33175):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_create_default(input__nfft)
@@ -1115,11 +1115,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce1b2f962390313e).
 
-- [`audio\dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10365)
+- [`audio\dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31384)
 
   Destroy spgram object, freeing all internally-allocated memory
 
-  **Call shape [`spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10365):**
+  **Call shape [`spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31384):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_destroy(input__q)
@@ -1131,11 +1131,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8532e3db225085b8).
 
-- [`audio\dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28253)
+- [`audio\dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L26929)
 
   Estimate spectrum on input signal (create temporary object for convenience
 
-  **Call shape [`spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28253):**
+  **Call shape [`spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L26929):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
@@ -1147,11 +1147,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d980392f7cd8ddf1).
 
-- [`audio\dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21588)
+- [`audio\dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L24714)
 
   Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
 
-  **Call shape [`spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21588):**
+  **Call shape [`spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L24714):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
@@ -1163,11 +1163,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_72dc37234e9c51ce).
 
-- [`audio\dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10349)
+- [`audio\dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L31366)
 
   Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
 
-  **Call shape [`spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10349):**
+  **Call shape [`spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L31366):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_alpha(input__q)
@@ -1179,11 +1179,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_71e4e72d4346e5a4).
 
-- [`audio\dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10394)
+- [`audio\dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31417)
 
   Get delay between transforms
 
-  **Call shape [`spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10394):**
+  **Call shape [`spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31417):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_delay(input__q)
@@ -1195,11 +1195,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_105a9e4bfe694543).
 
-- [`audio\dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10400)
+- [`audio\dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L31424)
 
   Get transform (FFT) size
 
-  **Call shape [`spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10400):**
+  **Call shape [`spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L31424):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_nfft(input__q)
@@ -1211,11 +1211,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac8b3f0fbd33c658).
 
-- [`audio\dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10321)
+- [`audio\dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L31442)
 
   Get number of samples processed since reset
 
-  **Call shape [`spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10321):**
+  **Call shape [`spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L31442):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
@@ -1227,11 +1227,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3ca41acb082e711).
 
-- [`audio\dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10327)
+- [`audio\dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31449)
 
   Get number of samples processed since object was created
 
-  **Call shape [`spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10327):**
+  **Call shape [`spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31449):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
@@ -1243,11 +1243,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2bfac8ac4004515).
 
-- [`audio\dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10333)
+- [`audio\dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L31456)
 
   Get number of transforms processed since reset
 
-  **Call shape [`spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10333):**
+  **Call shape [`spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L31456):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
@@ -1259,11 +1259,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_738742fffe75dc10).
 
-- [`audio\dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10339)
+- [`audio\dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L31463)
 
   Get number of transforms processed since object was created
 
-  **Call shape [`spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10339):**
+  **Call shape [`spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L31463):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
@@ -1275,11 +1275,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06d58b8ae5e4f00c).
 
-- [`audio\dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21658)
+- [`audio\dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L24782)
 
   Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
 
-  **Call shape [`spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21658):**
+  **Call shape [`spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L24782):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
@@ -1291,11 +1291,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ebf4d6bb821cb066).
 
-- [`audio\dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21665)
+- [`audio\dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L24789)
 
   Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
 
-  **Call shape [`spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21665):**
+  **Call shape [`spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L24789):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
@@ -1307,11 +1307,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_21e764c6d4d6474c).
 
-- [`audio\dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10406)
+- [`audio\dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31431)
 
   Get length of input tapering window
 
-  **Call shape [`spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10406):**
+  **Call shape [`spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31431):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_window_len(input__q)
@@ -1323,11 +1323,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c61636140911f9d2).
 
-- [`audio\dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10371)
+- [`audio\dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31391)
 
   Get window type used for spectral estimation
 
-  **Call shape [`spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10371):**
+  **Call shape [`spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31391):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_get_wtype(input__q)
@@ -1339,11 +1339,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d232447288faaee).
 
-- [`audio\dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10377)
+- [`audio\dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31398)
 
   Print internal state of the object to stdout
 
-  **Call shape [`spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10377):**
+  **Call shape [`spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31398):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_print(input__q)
@@ -1355,11 +1355,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8e77db3457087312).
 
-- [`audio\dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21574)
+- [`audio\dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L24769)
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape [`spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21574):**
+  **Call shape [`spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L24769):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_push(input__q input__x)
@@ -1371,11 +1371,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_70773bad459c7c97).
 
-- [`audio\dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10384)
+- [`audio\dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31406)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape [`spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10384):**
+  **Call shape [`spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31406):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_reset(input__q)
@@ -1387,11 +1387,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d3c15f587737a1bb).
 
-- [`audio\dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21604)
+- [`audio\dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L24730)
 
   Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
 
-  **Call shape [`spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21604):**
+  **Call shape [`spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L24730):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
@@ -1403,11 +1403,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3a778247cd285bf).
 
-- [`audio\dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21617)
+- [`audio\dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L24743)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21617):**
+  **Call shape [`spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L24743):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
@@ -1419,11 +1419,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c365f3b5274c71ef).
 
-- [`audio\dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21630)
+- [`audio\dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L24756)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21630):**
+  **Call shape [`spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L24756):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
@@ -1435,11 +1435,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eefc709c9c0c327a).
 
-- [`audio\dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21645)
+- [`audio\dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L24804)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape [`spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21645):**
+  **Call shape [`spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L24804):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
@@ -1451,11 +1451,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66e9ab499b3a4d64).
 
-- [`audio\dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10465)
+- [`audio\dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31507)
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape [`spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10465):**
+  **Call shape [`spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31507):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_clear(input__q)
@@ -1467,11 +1467,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_53d1cdeaef07da21).
 
-- [`audio\dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10417)
+- [`audio\dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31485)
 
   Copy object including all internal objects and state
 
-  **Call shape [`spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10417):**
+  **Call shape [`spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31485):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_copy(input__q)
@@ -1483,11 +1483,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1b1256c0474952b6).
 
-- [`audio\dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L28002)
+- [`audio\dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L26283)
 
   Create spgram object, fully defined
 
-  **Call shape [`spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L28002):**
+  **Call shape [`spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L26283):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
@@ -1499,11 +1499,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6acc08ab12bbddf9).
 
-- [`audio\dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30523)
+- [`audio\dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33186)
 
   Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
 
-  **Call shape [`spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30523):**
+  **Call shape [`spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33186):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_create_default(input__nfft)
@@ -1515,11 +1515,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a684c954ce9e4092).
 
-- [`audio\dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10471)
+- [`audio\dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31514)
 
   Destroy spgram object, freeing all internally-allocated memory
 
-  **Call shape [`spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10471):**
+  **Call shape [`spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31514):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_destroy(input__q)
@@ -1531,11 +1531,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb214a5523814c2b).
 
-- [`audio\dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28449)
+- [`audio\dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L26673)
 
   Estimate spectrum on input signal (create temporary object for convenience
 
-  **Call shape [`spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L28449):**
+  **Call shape [`spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L26673):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
@@ -1547,11 +1547,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_91f2271cdd6c93ce).
 
-- [`audio\dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21679)
+- [`audio\dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L24818)
 
   Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
 
-  **Call shape [`spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L21679):**
+  **Call shape [`spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L24818):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
@@ -1563,11 +1563,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_459277fc7615c63f).
 
-- [`audio\dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10455)
+- [`audio\dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L31496)
 
   Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
 
-  **Call shape [`spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L10455):**
+  **Call shape [`spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L31496):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_alpha(input__q)
@@ -1579,11 +1579,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9283bb64ec8399eb).
 
-- [`audio\dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10500)
+- [`audio\dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31547)
 
   Get delay between transforms
 
-  **Call shape [`spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10500):**
+  **Call shape [`spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31547):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_delay(input__q)
@@ -1595,11 +1595,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c6d9e893d51a0dd5).
 
-- [`audio\dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10506)
+- [`audio\dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L31554)
 
   Get transform (FFT) size
 
-  **Call shape [`spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L10506):**
+  **Call shape [`spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L31554):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_nfft(input__q)
@@ -1611,11 +1611,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5814761dd73f879d).
 
-- [`audio\dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10427)
+- [`audio\dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L31572)
 
   Get number of samples processed since reset
 
-  **Call shape [`spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L10427):**
+  **Call shape [`spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L31572):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_num_samples(input__q)
@@ -1627,11 +1627,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_294db714bd6a5ab8).
 
-- [`audio\dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10433)
+- [`audio\dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31579)
 
   Get number of samples processed since object was created
 
-  **Call shape [`spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10433):**
+  **Call shape [`spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31579):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
@@ -1643,11 +1643,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f8918569d6a5d42).
 
-- [`audio\dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10439)
+- [`audio\dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L31586)
 
   Get number of transforms processed since reset
 
-  **Call shape [`spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L10439):**
+  **Call shape [`spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L31586):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
@@ -1659,11 +1659,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_336cdba750ba0491).
 
-- [`audio\dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10445)
+- [`audio\dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L31593)
 
   Get number of transforms processed since object was created
 
-  **Call shape [`spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L10445):**
+  **Call shape [`spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L31593):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
@@ -1675,11 +1675,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bf5488adb2045ef0).
 
-- [`audio\dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21746)
+- [`audio\dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L24885)
 
   Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
 
-  **Call shape [`spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L21746):**
+  **Call shape [`spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L24885):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
@@ -1691,11 +1691,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_da20570aab48b5b7).
 
-- [`audio\dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21753)
+- [`audio\dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L24892)
 
   Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
 
-  **Call shape [`spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L21753):**
+  **Call shape [`spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L24892):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
@@ -1707,11 +1707,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a255ad34aef6236b).
 
-- [`audio\dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10512)
+- [`audio\dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31561)
 
   Get length of input tapering window
 
-  **Call shape [`spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10512):**
+  **Call shape [`spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31561):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_window_len(input__q)
@@ -1723,11 +1723,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38f904b866f1a039).
 
-- [`audio\dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10477)
+- [`audio\dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31521)
 
   Get window type used for spectral estimation
 
-  **Call shape [`spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10477):**
+  **Call shape [`spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31521):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_get_wtype(input__q)
@@ -1739,11 +1739,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2cc43138e901210).
 
-- [`audio\dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L10483)
+- [`audio\dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L31528)
 
   Print internal state of the object to stdout
 
-  **Call shape [`spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L10483):**
+  **Call shape [`spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L31528):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_print(input__q)
@@ -1755,11 +1755,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d811b1361521ba0b).
 
-- [`audio\dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L21733)
+- [`audio\dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L24872)
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape [`spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L21733):**
+  **Call shape [`spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L24872):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_push(input__q input__x)
@@ -1771,11 +1771,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_404d8977051f863e).
 
-- [`audio\dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10490)
+- [`audio\dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31536)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape [`spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10490):**
+  **Call shape [`spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31536):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_reset(input__q)
@@ -1787,11 +1787,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f38accd45df14b92).
 
-- [`audio\dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21695)
+- [`audio\dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L24834)
 
   Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
 
-  **Call shape [`spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L21695):**
+  **Call shape [`spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L24834):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
@@ -1803,11 +1803,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_72c7d99a481faf59).
 
-- [`audio\dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21708)
+- [`audio\dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L24847)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21708):**
+  **Call shape [`spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L24847):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
@@ -1819,11 +1819,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ff9e4e38d4ea72a1).
 
-- [`audio\dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21721)
+- [`audio\dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L24860)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21721):**
+  **Call shape [`spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L24860):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
@@ -1835,11 +1835,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b8a2ca2345f2cf1).
 
-- [`audio\dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L21768)
+- [`audio\dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L24907)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape [`spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L21768):**
+  **Call shape [`spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L24907):**
 
   ```lm2
   audio\dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
@@ -1862,11 +1862,11 @@ Transform signals and estimate their spectral characteristics.
 | `_freq`, `_rate` | Center frequency and sample rate used to label the scale. |
 | `_base`, `_commands`, `_width`, `_height`, `_time` | Spectrogram-output settings: filename, formatting commands, image size and number of retained time slices. |
 
-- [`audio\dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10553)
+- [`audio\dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31634)
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape [`spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10553):**
+  **Call shape [`spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31634):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_clear(input__q)
@@ -1878,11 +1878,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa695aa70faf842e).
 
-- [`audio\dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10523)
+- [`audio\dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31614)
 
   Copy object including all internal objects and state
 
-  **Call shape [`spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10523):**
+  **Call shape [`spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31614):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_copy(input__q)
@@ -1894,11 +1894,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_db966a30738ee074).
 
-- [`audio\dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28021)
+- [`audio\dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26302)
 
   Create spwaterfall object, fully defined
 
-  **Call shape [`spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28021):**
+  **Call shape [`spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26302):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
@@ -1910,11 +1910,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe1ba1d2fa0d30f1).
 
-- [`audio\dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30469)
+- [`audio\dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33132)
 
   Create default spwaterfall object (Kaiser-Bessel window)
 
-  **Call shape [`spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30469):**
+  **Call shape [`spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33132):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
@@ -1926,11 +1926,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0a9451a6cc887e07).
 
-- [`audio\dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10559)
+- [`audio\dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31640)
 
   Destroy spwaterfall object, freeing all internally-allocated memory
 
-  **Call shape [`spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10559):**
+  **Call shape [`spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31640):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
@@ -1942,11 +1942,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_df5458cd22320585).
 
-- [`audio\dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L21794)
+- [`audio\dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L24920)
 
   Export set of files for plotting
 
-  **Call shape [`spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L21794):**
+  **Call shape [`spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L24920):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
@@ -1958,11 +1958,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8302632e9739349).
 
-- [`audio\dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10588)
+- [`audio\dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31669)
 
   Get delay between transforms used in spectral estimation
 
-  **Call shape [`spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10588):**
+  **Call shape [`spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31669):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
@@ -1974,11 +1974,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bccf116635d7b23).
 
-- [`audio\dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10594)
+- [`audio\dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L31675)
 
   Get FFT size (columns in PSD output)
 
-  **Call shape [`spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10594):**
+  **Call shape [`spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L31675):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
@@ -1990,11 +1990,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_214b82c6796f8fc6).
 
-- [`audio\dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10543)
+- [`audio\dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31697)
 
   Get number of samples processed since object was created
 
-  **Call shape [`spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10543):**
+  **Call shape [`spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31697):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
@@ -2006,11 +2006,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_45f4c7fb46b5b621).
 
-- [`audio\dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10600)
+- [`audio\dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L31681)
 
   Get number of accumulated FFTs (rows in PSD output)
 
-  **Call shape [`spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10600):**
+  **Call shape [`spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L31681):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
@@ -2022,11 +2022,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ff4b52f349bbe3f).
 
-- [`audio\dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10533)
+- [`audio\dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L31624)
 
   Get power spectral density (PSD), size: nfft x time
 
-  **Call shape [`spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10533):**
+  **Call shape [`spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L31624):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
@@ -2038,11 +2038,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_25b128b1b174af49).
 
-- [`audio\dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10606)
+- [`audio\dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31687)
 
   Get window length used in spectral estimation
 
-  **Call shape [`spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10606):**
+  **Call shape [`spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31687):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
@@ -2054,11 +2054,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a23fc6ae1c0ed948).
 
-- [`audio\dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10565)
+- [`audio\dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31646)
 
   Get window type used in spectral estimation
 
-  **Call shape [`spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10565):**
+  **Call shape [`spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31646):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
@@ -2070,11 +2070,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bfb3946a6e919f71).
 
-- [`audio\dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10571)
+- [`audio\dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31652)
 
   Print internal state of the object to stdout
 
-  **Call shape [`spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10571):**
+  **Call shape [`spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31652):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_print(input__q)
@@ -2086,11 +2086,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab556dbfac7d0e64).
 
-- [`audio\dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21781)
+- [`audio\dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L24972)
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape [`spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L21781):**
+  **Call shape [`spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L24972):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
@@ -2102,11 +2102,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_597a80c52dbf4348).
 
-- [`audio\dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10578)
+- [`audio\dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31659)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape [`spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10578):**
+  **Call shape [`spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31659):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_reset(input__q)
@@ -2118,11 +2118,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a702741dc04d2a8a).
 
-- [`audio\dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21806)
+- [`audio\dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L24932)
 
   Set commands for executing directly before 'plot' statement.
 
-  **Call shape [`spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21806):**
+  **Call shape [`spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L24932):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
@@ -2134,11 +2134,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d5bd0548b7b31bd3).
 
-- [`audio\dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21863)
+- [`audio\dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L25002)
 
   Set the canvas size. This is for display purposes only when generating the output image.
 
-  **Call shape [`spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21863):**
+  **Call shape [`spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L25002):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
@@ -2150,11 +2150,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3184edecb43f0192).
 
-- [`audio\dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21820)
+- [`audio\dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L24946)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21820):**
+  **Call shape [`spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L24946):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
@@ -2166,11 +2166,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1418d7612d579519).
 
-- [`audio\dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21833)
+- [`audio\dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L24959)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21833):**
+  **Call shape [`spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L24959):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
@@ -2182,11 +2182,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c3d035ff1c452fab).
 
-- [`audio\dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21848)
+- [`audio\dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L24987)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape [`spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21848):**
+  **Call shape [`spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L24987):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
@@ -2198,11 +2198,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_90c997c5d9dc5835).
 
-- [`audio\dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10647)
+- [`audio\dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31738)
 
   Clears the internal state of the object, but not the internal buffer
 
-  **Call shape [`spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L10647):**
+  **Call shape [`spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L31738):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_clear(input__q)
@@ -2214,11 +2214,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eaf57cd9984a5bd7).
 
-- [`audio\dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10617)
+- [`audio\dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31718)
 
   Copy object including all internal objects and state
 
-  **Call shape [`spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10617):**
+  **Call shape [`spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31718):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_copy(input__q)
@@ -2230,11 +2230,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_07e32b6cd61376d8).
 
-- [`audio\dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L28039)
+- [`audio\dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L26320)
 
   Create spwaterfall object, fully defined
 
-  **Call shape [`spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L28039):**
+  **Call shape [`spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L26320):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
@@ -2246,11 +2246,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_65971249dcc76731).
 
-- [`audio\dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30481)
+- [`audio\dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33144)
 
   Create default spwaterfall object (Kaiser-Bessel window)
 
-  **Call shape [`spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30481):**
+  **Call shape [`spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33144):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
@@ -2262,11 +2262,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_354a93103c6175f2).
 
-- [`audio\dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10653)
+- [`audio\dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31744)
 
   Destroy spwaterfall object, freeing all internally-allocated memory
 
-  **Call shape [`spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10653):**
+  **Call shape [`spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31744):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_destroy(input__q)
@@ -2278,11 +2278,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c45ca892b61a4c38).
 
-- [`audio\dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L21876)
+- [`audio\dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L25015)
 
   Export set of files for plotting
 
-  **Call shape [`spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L21876):**
+  **Call shape [`spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L25015):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
@@ -2294,11 +2294,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d1826826a9e04553).
 
-- [`audio\dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10682)
+- [`audio\dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31773)
 
   Get delay between transforms used in spectral estimation
 
-  **Call shape [`spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10682):**
+  **Call shape [`spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L31773):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
@@ -2310,11 +2310,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ad83922a0057e6d).
 
-- [`audio\dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10688)
+- [`audio\dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L31779)
 
   Get FFT size (columns in PSD output)
 
-  **Call shape [`spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L10688):**
+  **Call shape [`spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L31779):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
@@ -2326,11 +2326,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0db5670f139b53f).
 
-- [`audio\dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10637)
+- [`audio\dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31801)
 
   Get number of samples processed since object was created
 
-  **Call shape [`spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L10637):**
+  **Call shape [`spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L31801):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
@@ -2342,11 +2342,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_09bce4a3982425ab).
 
-- [`audio\dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10694)
+- [`audio\dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L31785)
 
   Get number of accumulated FFTs (rows in PSD output)
 
-  **Call shape [`spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L10694):**
+  **Call shape [`spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L31785):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
@@ -2358,11 +2358,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6da609505bda31e1).
 
-- [`audio\dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10627)
+- [`audio\dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L31728)
 
   Get power spectral density (PSD), size: nfft x time
 
-  **Call shape [`spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L10627):**
+  **Call shape [`spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L31728):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
@@ -2374,11 +2374,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2cdf5b58ceaea65d).
 
-- [`audio\dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10700)
+- [`audio\dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31791)
 
   Get window length used in spectral estimation
 
-  **Call shape [`spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L10700):**
+  **Call shape [`spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L31791):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
@@ -2390,11 +2390,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6ab6cd14982b15cd).
 
-- [`audio\dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10659)
+- [`audio\dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31750)
 
   Get window type used in spectral estimation
 
-  **Call shape [`spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L10659):**
+  **Call shape [`spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L31750):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
@@ -2406,11 +2406,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f2f5c75a3f6bc867).
 
-- [`audio\dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L10665)
+- [`audio\dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L31756)
 
   Print internal state of the object to stdout
 
-  **Call shape [`spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L10665):**
+  **Call shape [`spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L31756):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_print(input__q)
@@ -2422,11 +2422,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2067373f1d8bf1ba).
 
-- [`audio\dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L21927)
+- [`audio\dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L25066)
 
   Push a single sample into the object, executing internal transform as necessary.
 
-  **Call shape [`spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L21927):**
+  **Call shape [`spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L25066):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
@@ -2438,11 +2438,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94193981ade9ddcf).
 
-- [`audio\dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10672)
+- [`audio\dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31763)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
-  **Call shape [`spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10672):**
+  **Call shape [`spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31763):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_reset(input__q)
@@ -2454,11 +2454,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_992f9b298fbb7144).
 
-- [`audio\dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21888)
+- [`audio\dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L25027)
 
   Set commands for executing directly before 'plot' statement.
 
-  **Call shape [`spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L21888):**
+  **Call shape [`spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L25027):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
@@ -2470,11 +2470,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ac940a2fcb0c658c).
 
-- [`audio\dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21957)
+- [`audio\dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L25096)
 
   Set the canvas size. This is for display purposes only when generating the output image.
 
-  **Call shape [`spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L21957):**
+  **Call shape [`spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L25096):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
@@ -2486,11 +2486,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_849244f5dd243a73).
 
-- [`audio\dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21902)
+- [`audio\dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L25041)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L21902):**
+  **Call shape [`spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L25041):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
@@ -2502,11 +2502,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e29a38e6b1fefab0).
 
-- [`audio\dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21915)
+- [`audio\dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L25054)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
-  **Call shape [`spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L21915):**
+  **Call shape [`spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L25054):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
@@ -2518,11 +2518,11 @@ Transform signals and estimate their spectral characteristics.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c632846911db041).
 
-- [`audio\dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L21942)
+- [`audio\dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L25081)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
-  **Call shape [`spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L21942):**
+  **Call shape [`spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L25081):**
 
   ```lm2
   audio\dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)

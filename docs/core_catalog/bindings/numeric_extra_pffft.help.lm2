@@ -4,6 +4,7 @@ C99Help_numeric_extra_pffft:
     []char: component "numeric_extra:pffft"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_pffft.lmx"
     []char: methodGuide "help/numeric_extra_pffft.md#method-capi_59749e9a3e6b7a49"
     Brief:

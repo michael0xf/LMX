@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_1minus ( kad_node_t * x )
@@ -21,9 +23,9 @@ kad_node_t * kad_1minus ( kad_node_t * x )
 
 f(x) = 1 - х
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_1minus`](../ml.lm2#L1487):**
+**Форма вызова [`kad_1minus`](../ml.lm2#L1637):**
 
 ```lm2
 ml\kann\kad_1minus(input_x)
@@ -41,8 +43,10 @@ ml\kann\kad_1minus(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
@@ -50,9 +54,9 @@ kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 
 operator, принимающие два операнда
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_add`](../ml.lm2#L1571):**
+**Форма вызова [`kad_add`](../ml.lm2#L1721):**
 
 ```lm2
 ml\kann\kad_add(input_x input_y)
@@ -71,7 +75,9 @@ ml\kann\kad_add(input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_avg ( int n , kad_node_t * * x )
@@ -79,9 +85,9 @@ kad_node_t * kad_avg ( int n , kad_node_t * * x )
 
 operator, принимающие неопределенное количество операндов (например, объединение в пул)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_avg`](../ml.lm2#L685):**
+**Форма вызова [`kad_avg`](../ml.lm2#L776):**
 
 ```lm2
 ml\kann\kad_avg(input_n input_x)
@@ -99,10 +105,12 @@ ml\kann\kad_avg(input_n input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )
@@ -110,9 +118,9 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 Среднее объединение 1D
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_avg1d`](../ml.lm2#L978):**
+**Форма вызова [`kad_avg1d`](../ml.lm2#L1195):**
 
 ```lm2
 ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
@@ -130,8 +138,10 @@ ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
@@ -139,9 +149,9 @@ kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 
 двоичная кросс-энтропия для (0,1)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_bin`](../ml.lm2#L1578):**
+**Форма вызова [`kad_ce_bin`](../ml.lm2#L1728):**
 
 ```lm2
 ml\kann\kad_ce_bin(input_x input_y)
@@ -159,8 +169,10 @@ ml\kann\kad_ce_bin(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
@@ -168,9 +180,9 @@ kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 
 двоичная кросс-энтропия для (-1,1)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_bin_neg`](../ml.lm2#L1585):**
+**Форма вызова [`kad_ce_bin_neg`](../ml.lm2#L1735):**
 
 ```lm2
 ml\kann\kad_ce_bin_neg(input_x input_y)
@@ -188,8 +200,10 @@ ml\kann\kad_ce_bin_neg(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
@@ -197,9 +211,9 @@ kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 
 многоклассовая кросс-энтропия; x — предсказание, а y — истина
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_multi`](../ml.lm2#L1592):**
+**Форма вызова [`kad_ce_multi`](../ml.lm2#L1742):**
 
 ```lm2
 ml\kann\kad_ce_multi(input_x input_y)
@@ -217,17 +231,19 @@ ml\kann\kad_ce_multi(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pred` | `@c.kad_node_t` | — |
-| `truth` | `@c.kad_node_t` | — |
-| `weight` | `@c.kad_node_t` | — |
+| `pred` | `@kad_node_t` | — |
+| `truth` | `@kad_node_t` | — |
+| `weight` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , kad_node_t * weight )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_multi_weighted`](../ml.lm2#L1477):**
+**Форма вызова [`kad_ce_multi_weighted`](../ml.lm2#L1627):**
 
 ```lm2
 ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
@@ -248,16 +264,16 @@ ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@c.kad_node_t` | — |
+| `a` | `@@kad_node_t` | — |
 | `from` | `int` | — |
 
 ```c
 void kad_check_grad ( int n , kad_node_t * * a , int from )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_check_grad`](../ml.lm2#L727):**
+**Форма вызова [`kad_check_grad`](../ml.lm2#L818):**
 
 ```lm2
 ml\kann\kad_check_grad(input_n input_a input_from)
@@ -278,16 +294,18 @@ ml\kann\kad_check_grad(input_n input_a input_from)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
 | `batch_size` | `int` | — |
+
+**Тип результата LMX:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 ```
 
-**Native result:** `kad_node_t * *`.
+**Нативный результат:** `kad_node_t * *`.
 
-**Форма вызова [`kad_clone`](../ml.lm2#L761):**
+**Форма вызова [`kad_clone`](../ml.lm2#L852):**
 
 ```lm2
 ml\kann\kad_clone(input_n input_v input_batch_size)
@@ -307,8 +325,10 @@ ml\kann\kad_clone(input_n input_v input_batch_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
@@ -316,9 +336,9 @@ kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 
 f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_cmul`](../ml.lm2#L1599):**
+**Форма вызова [`kad_cmul`](../ml.lm2#L1749):**
 
 ```lm2
 ml\kann\kad_cmul(input_x input_y)
@@ -342,13 +362,15 @@ ml\kann\kad_cmul(input_x input_y)
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@@kad_node_t`.
+
 ```c
 kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 ```
 
 альтернатива API выше
 
-**Native result:** `kad_node_t * *`.
+**Нативный результат:** `kad_node_t * *`.
 
 **Форма вызова `kad_compile`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -364,7 +386,9 @@ kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 |---|---|---|
 | `n_node` | `@int` | количество узлов (out) |
 | `n_roots` | `int` | количество узлов без предшественников |
-| `roots` | `@@c.kad_node_t` | список узлов без предшественников |
+| `roots` | `@@kad_node_t` | список узлов без предшественников |
+
+**Тип результата LMX:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )
@@ -376,7 +400,7 @@ kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * r
 
 **Результат:** список узлов размером *n_node
 
-**Форма вызова [`kad_compile_array`](../ml.lm2#L1329):**
+**Форма вызова [`kad_compile_array`](../ml.lm2#L999):**
 
 ```lm2
 ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
@@ -400,13 +424,15 @@ ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_concat ( int axis , int n , ... )
 ```
 
 объединить по оси-го измерения
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_concat`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -422,7 +448,9 @@ kad_node_t * kad_concat ( int axis , int n , ... )
 |---|---|---|
 | `axis` | `int` | — |
 | `n` | `int` | — |
-| `p` | `@@c.kad_node_t` | — |
+| `p` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
@@ -430,9 +458,9 @@ kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 
 версия array concat
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_concat_array`](../ml.lm2#L621):**
+**Форма вызова [`kad_concat_array`](../ml.lm2#L692):**
 
 ```lm2
 ml\kann\kad_concat_array(input_axis input_n input_p)
@@ -456,13 +484,15 @@ ml\kann\kad_concat_array(input_axis input_n input_p)
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_const ( float * x , int n_d , ... )
 ```
 
 константа; градиенты не рассчитываются; не развернутый
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_const`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -476,10 +506,12 @@ kad_node_t * kad_const ( float * x , int n_d , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `w` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `w` | `@kad_node_t` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )
@@ -487,9 +519,9 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 
 1D-свертка с перевернутым весом
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_conv1d`](../ml.lm2#L1084):**
+**Форма вызова [`kad_conv1d`](../ml.lm2#L1301):**
 
 ```lm2
 ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
@@ -507,12 +539,14 @@ ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `w` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `w` | `@kad_node_t` | — |
 | `r_stride` | `int` | — |
 | `c_stride` | `int` | — |
 | `r_pad` | `int` | — |
 | `c_pad` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )
@@ -520,9 +554,9 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 
 2D-свертка с перевернутой весовой матрицей
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_conv2d`](../ml.lm2#L1105):**
+**Форма вызова [`kad_conv2d`](../ml.lm2#L1322):**
 
 ```lm2
 ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -541,7 +575,7 @@ ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@c.kad_node_t` | — |
+| `a` | `@@kad_node_t` | — |
 
 ```c
 void kad_delete ( int n , kad_node_t * * a )
@@ -552,9 +586,9 @@ void kad_delete ( int n , kad_node_t * * a )
 ********************************* Разное на скомпилированных графиках *
 **********************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_delete`](../ml.lm2#L655):**
+**Форма вызова [`kad_delete`](../ml.lm2#L746):**
 
 ```lm2
 ml\kann\kad_delete(input_n input_a)
@@ -574,13 +608,15 @@ ml\kann\kad_delete(input_n input_a)
 |---|---|---|
 | `d` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kad_drand ( void * d )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kad_drand`](../ml.lm2#L1439):**
+**Форма вызова [`kad_drand`](../ml.lm2#L1570):**
 
 ```lm2
 ml\kann\kad_drand(input_d)
@@ -602,13 +638,15 @@ ml\kann\kad_drand(input_d)
 |---|---|---|
 | `d` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kad_drand_normal ( void * d )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kad_drand_normal`](../ml.lm2#L1444):**
+**Форма вызова [`kad_drand_normal`](../ml.lm2#L1575):**
 
 ```lm2
 ml\kann\kad_drand_normal(input_d)
@@ -628,8 +666,10 @@ ml\kann\kad_drand_normal(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `r` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `r` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
@@ -639,9 +679,9 @@ kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 
 ******* Отбор проб *********
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_dropout`](../ml.lm2#L1559):**
+**Форма вызова [`kad_dropout`](../ml.lm2#L1709):**
 
 ```lm2
 ml\kann\kad_dropout(input_x input_r)
@@ -660,8 +700,10 @@ ml\kann\kad_dropout(input_x input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | количество узлов |
-| `a` | `@@c.kad_node_t` | список узлов |
+| `a` | `@@kad_node_t` | список узлов |
 | `from` | `int` | вычислить значение в этом узле, 0<=from<n |
+
+**Тип результата LMX:** `const_float_ptr`.
 
 ```c
 const float * kad_eval_at ( int n , kad_node_t * * a , int from )
@@ -671,7 +713,7 @@ const float * kad_eval_at ( int n , kad_node_t * * a , int from )
 
 **Результат:** pointer на значение (указывающий на kad_node_t::x, поэтому не вызывайте для него free()!)
 
-**Форма вызова [`kad_eval_at`](../ml.lm2#L715):**
+**Форма вызова [`kad_eval_at`](../ml.lm2#L806):**
 
 ```lm2
 ml\kann\kad_eval_at(input_n input_a input_from)
@@ -690,15 +732,15 @@ ml\kann\kad_eval_at(input_n input_a input_from)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@c.kad_node_t` | — |
+| `a` | `@@kad_node_t` | — |
 
 ```c
 void kad_eval_marked ( int n , kad_node_t * * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_eval_marked`](../ml.lm2#L661):**
+**Форма вызова [`kad_eval_marked`](../ml.lm2#L752):**
 
 ```lm2
 ml\kann\kad_eval_marked(input_n input_a)
@@ -718,7 +760,9 @@ ml\kann\kad_eval_marked(input_n input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_exp ( kad_node_t * x )
@@ -726,9 +770,9 @@ kad_node_t * kad_exp ( kad_node_t * x )
 
 е(х) = ехр(х)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_exp`](../ml.lm2#L1493):**
+**Форма вызова [`kad_exp`](../ml.lm2#L1643):**
 
 ```lm2
 ml\kann\kad_exp(input_x)
@@ -751,13 +795,15 @@ ml\kann\kad_exp(input_x)
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_feed ( int n_d , ... )
 ```
 
 ввод/вывод; градиенты не рассчитываются; развернутый
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_feed`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -772,7 +818,7 @@ kad_node_t * kad_feed ( int n_d , ... )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | количество узлов |
-| `a` | `@@c.kad_node_t` | список узлов |
+| `a` | `@@kad_node_t` | список узлов |
 | `from` | `int` | функциональный узел; должен быть скаляром (вычислить \nabla a[from]) |
 
 ```c
@@ -781,9 +827,9 @@ void kad_grad ( int n , kad_node_t * * a , int from )
 
 Вычислить градиент
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_grad`](../ml.lm2#L735):**
+**Форма вызова [`kad_grad`](../ml.lm2#L826):**
 
 ```lm2
 ml\kann\kad_grad(input_n input_a input_from)
@@ -801,15 +847,17 @@ ml\kann\kad_grad(input_n input_a input_from)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_kann_kann_readonly_kad_node_t_34e369b675` | — |
+| `p` | `@const_kad_node_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int kad_len ( const kad_node_t * p )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kad_len`](../ml.lm2#L416):**
+**Форма вызова [`kad_len`](../ml.lm2#L1604):**
 
 ```lm2
 ml\kann\kad_len(input_p)
@@ -829,16 +877,18 @@ ml\kann\kad_len(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `_n_node` | `@int` | — |
+
+**Тип результата LMX:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 ```
 
-**Native result:** `kad_node_t * *`.
+**Нативный результат:** `kad_node_t * *`.
 
-**Форма вызова [`kad_load`](../ml.lm2#L855):**
+**Форма вызова [`kad_load`](../ml.lm2#L923):**
 
 ```lm2
 ml\kann\kad_load(input_fp input__n_node)
@@ -858,7 +908,9 @@ ml\kann\kad_load(input_fp input__n_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_log ( kad_node_t * x )
@@ -866,9 +918,9 @@ kad_node_t * kad_log ( kad_node_t * x )
 
 е (х) = журнал (х)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_log`](../ml.lm2#L1499):**
+**Форма вызова [`kad_log`](../ml.lm2#L1649):**
 
 ```lm2
 ml\kann\kad_log(input_x)
@@ -886,8 +938,10 @@ ml\kann\kad_log(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
@@ -895,9 +949,9 @@ kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 
 f(x,y) = x * y (общее матричное произведение)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_matmul`](../ml.lm2#L1606):**
+**Форма вызова [`kad_matmul`](../ml.lm2#L1756):**
 
 ```lm2
 ml\kann\kad_matmul(input_x input_y)
@@ -916,7 +970,9 @@ ml\kann\kad_matmul(input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_max ( int n , kad_node_t * * x )
@@ -924,9 +980,9 @@ kad_node_t * kad_max ( int n , kad_node_t * * x )
 
 f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_max`](../ml.lm2#L692):**
+**Форма вызова [`kad_max`](../ml.lm2#L783):**
 
 ```lm2
 ml\kann\kad_max(input_n input_x)
@@ -944,10 +1000,12 @@ ml\kann\kad_max(input_n input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )
@@ -955,9 +1013,9 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 Максимальный пул 1D
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_max1d`](../ml.lm2#L987):**
+**Форма вызова [`kad_max1d`](../ml.lm2#L1204):**
 
 ```lm2
 ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
@@ -975,7 +1033,7 @@ ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `kernel_h` | `int` | — |
 | `kernel_w` | `int` | — |
 | `r_stride` | `int` | — |
@@ -983,15 +1041,17 @@ ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 | `r_pad` | `int` | — |
 | `c_pad` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )
 ```
 
 2D макс пулинг
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_max2d`](../ml.lm2#L1028):**
+**Форма вызова [`kad_max2d`](../ml.lm2#L1245):**
 
 ```lm2
 ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -1009,8 +1069,10 @@ ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
@@ -1018,9 +1080,9 @@ kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 
 function потерь; выходной скаляр
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_mse`](../ml.lm2#L1613):**
+**Форма вызова [`kad_mse`](../ml.lm2#L1763):**
 
 ```lm2
 ml\kann\kad_mse(input_x input_y)
@@ -1038,8 +1100,10 @@ ml\kann\kad_mse(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
@@ -1047,9 +1111,9 @@ kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 
 f(x,y) = x * y (обобщенное поэлементное произведение)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_mul`](../ml.lm2#L1620):**
+**Форма вызова [`kad_mul`](../ml.lm2#L1770):**
 
 ```lm2
 ml\kann\kad_mul(input_x input_y)
@@ -1068,15 +1132,17 @@ ml\kann\kad_mul(input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n_v` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kad_n_pivots ( int n_v , kad_node_t * * v )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kad_n_pivots`](../ml.lm2#L644):**
+**Форма вызова [`kad_n_pivots`](../ml.lm2#L735):**
 
 ```lm2
 ml\kann\kad_n_pivots(input_n_v input_v)
@@ -1096,17 +1162,17 @@ ml\kann\kad_n_pivots(input_n_v input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `n` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
 
 ```c
 void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_print_graph`](../ml.lm2#L831):**
+**Форма вызова [`kad_print_graph`](../ml.lm2#L911):**
 
 ```lm2
 ml\kann\kad_print_graph(input_fp input_n input_v)
@@ -1128,13 +1194,15 @@ ml\kann\kad_print_graph(input_fp input_n input_v)
 |---|---|---|
 | `d` | `@` | — |
 
+**Тип результата LMX:** `uint64_t`.
+
 ```c
 uint64_t kad_rand ( void * d )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kad_rand`](../ml.lm2#L1430):**
+**Форма вызова [`kad_rand`](../ml.lm2#L1584):**
 
 ```lm2
 ml\kann\kad_rand(input_d)
@@ -1154,8 +1222,10 @@ ml\kann\kad_rand(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
@@ -1163,9 +1233,9 @@ kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 
 tf.reduce_mean(x, ось)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reduce_mean`](../ml.lm2#L891):**
+**Форма вызова [`kad_reduce_mean`](../ml.lm2#L1108):**
 
 ```lm2
 ml\kann\kad_reduce_mean(input_x input_axis)
@@ -1183,8 +1253,10 @@ ml\kann\kad_reduce_mean(input_x input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
@@ -1192,9 +1264,9 @@ kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 
 уменьшение размеров
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reduce_sum`](../ml.lm2#L898):**
+**Форма вызова [`kad_reduce_sum`](../ml.lm2#L1115):**
 
 ```lm2
 ml\kann\kad_reduce_sum(input_x input_axis)
@@ -1212,7 +1284,9 @@ ml\kann\kad_reduce_sum(input_x input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_relu ( kad_node_t * x )
@@ -1220,9 +1294,9 @@ kad_node_t * kad_relu ( kad_node_t * x )
 
 f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_relu`](../ml.lm2#L1505):**
+**Форма вызова [`kad_relu`](../ml.lm2#L1655):**
 
 ```lm2
 ml\kann\kad_relu(input_x)
@@ -1240,9 +1314,11 @@ ml\kann\kad_relu(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `n_d` | `int` | — |
 | `d` | `@int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
@@ -1250,9 +1326,9 @@ kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 
 изменить форму; поведение аналогично функции reshape() TensorFlow
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reshape`](../ml.lm2#L1067):**
+**Форма вызова [`kad_reshape`](../ml.lm2#L1284):**
 
 ```lm2
 ml\kann\kad_reshape(input_x input_n_d input_d)
@@ -1270,16 +1346,18 @@ ml\kann\kad_reshape(input_x input_n_d input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reverse`](../ml.lm2#L904):**
+**Форма вызова [`kad_reverse`](../ml.lm2#L1121):**
 
 ```lm2
 ml\kann\kad_reverse(input_x input_axis)
@@ -1299,15 +1377,17 @@ ml\kann\kad_reverse(input_x input_axis)
 
 Без аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * kad_rng ( void )
 ```
 
 генератор случайных чисел
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kad_rng`](../ml.lm2#L1412):**
+**Форма вызова [`kad_rng`](../ml.lm2#L1552):**
 
 ```lm2
 ml\kann\kad_rng()
@@ -1325,7 +1405,9 @@ ml\kann\kad_rng()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sample_normal ( kad_node_t * x )
@@ -1333,9 +1415,9 @@ kad_node_t * kad_sample_normal ( kad_node_t * x )
 
 f(x) = x * r, где r взято из стандартного нормального распределения
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sample_normal`](../ml.lm2#L1511):**
+**Форма вызова [`kad_sample_normal`](../ml.lm2#L1661):**
 
 ```lm2
 ml\kann\kad_sample_normal(input_x)
@@ -1353,9 +1435,11 @@ ml\kann\kad_sample_normal(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `n_node` | `int` | — |
-| `node` | `@@c.kad_node_t` | — |
+| `node` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
@@ -1363,9 +1447,9 @@ int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 
 графический ввод/вывод
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kad_save`](../ml.lm2#L819):**
+**Форма вызова [`kad_save`](../ml.lm2#L899):**
 
 ```lm2
 ml\kann\kad_save(input_fp input_n_node input_node)
@@ -1385,16 +1469,16 @@ ml\kann\kad_save(input_fp input_n_node input_node)
 |---|---|---|
 | `n` | `int` | — |
 | `a` | `float` | — |
-| `x` | `c.lmx_kann_kann_readonly_float_70970642d3` | — |
+| `x` | `const_float_ptr` | — |
 | `y` | `@float` | — |
 
 ```c
 void kad_saxpy ( int n , float a , const float * x , float * y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_saxpy`](../ml.lm2#L606):**
+**Форма вызова [`kad_saxpy`](../ml.lm2#L677):**
 
 ```lm2
 ml\kann\kad_saxpy(input_n input_a input_x input_y)
@@ -1415,8 +1499,10 @@ ml\kann\kad_saxpy(input_n input_a input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
 | `which` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
@@ -1424,9 +1510,9 @@ kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 
 f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_select`](../ml.lm2#L775):**
+**Форма вызова [`kad_select`](../ml.lm2#L866):**
 
 ```lm2
 ml\kann\kad_select(input_n input_x input_which)
@@ -1444,7 +1530,9 @@ ml\kann\kad_select(input_n input_x input_which)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sigm ( kad_node_t * x )
@@ -1452,9 +1540,9 @@ kad_node_t * kad_sigm ( kad_node_t * x )
 
 f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sigm`](../ml.lm2#L1517):**
+**Форма вызова [`kad_sigm`](../ml.lm2#L1667):**
 
 ```lm2
 ml\kann\kad_sigm(input_x)
@@ -1472,7 +1560,9 @@ ml\kann\kad_sigm(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sin ( kad_node_t * x )
@@ -1480,9 +1570,9 @@ kad_node_t * kad_sin ( kad_node_t * x )
 
 е(х) = грех(х)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sin`](../ml.lm2#L1523):**
+**Форма вызова [`kad_sin`](../ml.lm2#L1673):**
 
 ```lm2
 ml\kann\kad_sin(input_x)
@@ -1501,7 +1591,9 @@ ml\kann\kad_sin(input_x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `c.lmx_kann_kann_kad_node_t_const_77084b9675` | — |
+| `v` | `@kad_node_t_ptr_const` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kad_size_const ( int n , kad_node_t * const * v )
@@ -1509,9 +1601,9 @@ int kad_size_const ( int n , kad_node_t * const * v )
 
 общий размер всех констант
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kad_size_const`](../ml.lm2#L562):**
+**Форма вызова [`kad_size_const`](../ml.lm2#L716):**
 
 ```lm2
 ml\kann\kad_size_const(input_n input_v)
@@ -1530,7 +1622,9 @@ ml\kann\kad_size_const(input_n input_v)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `c.lmx_kann_kann_kad_node_t_const_77084b9675` | — |
+| `v` | `@kad_node_t_ptr_const` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kad_size_var ( int n , kad_node_t * const * v )
@@ -1538,9 +1632,9 @@ int kad_size_var ( int n , kad_node_t * const * v )
 
 разные операции над скомпилированным графом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kad_size_var`](../ml.lm2#L569):**
+**Форма вызова [`kad_size_var`](../ml.lm2#L723):**
 
 ```lm2
 ml\kann\kad_size_var(input_n input_v)
@@ -1558,10 +1652,12 @@ ml\kann\kad_size_var(input_n input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
 | `start` | `int` | — |
 | `end` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
@@ -1571,9 +1667,9 @@ kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 
 ******* Разное *********
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_slice`](../ml.lm2#L962):**
+**Форма вызова [`kad_slice`](../ml.lm2#L1179):**
 
 ```lm2
 ml\kann\kad_slice(input_x input_axis input_start input_end)
@@ -1591,7 +1687,9 @@ ml\kann\kad_slice(input_x input_axis input_start input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_softmax ( kad_node_t * x )
@@ -1599,9 +1697,9 @@ kad_node_t * kad_softmax ( kad_node_t * x )
 
 f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_softmax`](../ml.lm2#L1529):**
+**Форма вызова [`kad_softmax`](../ml.lm2#L1679):**
 
 ```lm2
 ml\kann\kad_softmax(input_x)
@@ -1619,7 +1717,9 @@ ml\kann\kad_softmax(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_square ( kad_node_t * x )
@@ -1627,9 +1727,9 @@ kad_node_t * kad_square ( kad_node_t * x )
 
 operator, принимающие один операнд
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_square`](../ml.lm2#L1535):**
+**Форма вызова [`kad_square`](../ml.lm2#L1685):**
 
 ```lm2
 ml\kann\kad_square(input_x)
@@ -1648,15 +1748,15 @@ ml\kann\kad_square(input_x)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `@` | — |
-| `seed` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 void kad_srand ( void * d , uint64_t seed )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_srand`](../ml.lm2#L804):**
+**Форма вызова [`kad_srand`](../ml.lm2#L946):**
 
 ```lm2
 ml\kann\kad_srand(input_d input_seed)
@@ -1677,7 +1777,9 @@ ml\kann\kad_srand(input_d input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_stack ( int n , kad_node_t * * x )
@@ -1685,9 +1787,9 @@ kad_node_t * kad_stack ( int n , kad_node_t * * x )
 
 f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_stack`](../ml.lm2#L699):**
+**Форма вызова [`kad_stack`](../ml.lm2#L790):**
 
 ```lm2
 ml\kann\kad_stack(input_n input_x)
@@ -1705,7 +1807,9 @@ ml\kann\kad_stack(input_n input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_stdnorm ( kad_node_t * x )
@@ -1713,9 +1817,9 @@ kad_node_t * kad_stdnorm ( kad_node_t * x )
 
 нормализация слоев; применяется к последнему размеру
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_stdnorm`](../ml.lm2#L1541):**
+**Форма вызова [`kad_stdnorm`](../ml.lm2#L1691):**
 
 ```lm2
 ml\kann\kad_stdnorm(input_x)
@@ -1733,8 +1837,10 @@ ml\kann\kad_stdnorm(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
@@ -1742,9 +1848,9 @@ kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 
 f(x,y) = x - y (обобщенное поэлементное вычитание)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sub`](../ml.lm2#L1627):**
+**Форма вызова [`kad_sub`](../ml.lm2#L1777):**
 
 ```lm2
 ml\kann\kad_sub(input_x input_y)
@@ -1763,7 +1869,9 @@ ml\kann\kad_sub(input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `p` | `@@c.kad_node_t` | — |
+| `p` | `@@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_switch ( int n , kad_node_t * * p )
@@ -1771,9 +1879,9 @@ kad_node_t * kad_switch ( int n , kad_node_t * * p )
 
 вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_switch`](../ml.lm2#L673):**
+**Форма вызова [`kad_switch`](../ml.lm2#L764):**
 
 ```lm2
 ml\kann\kad_switch(input_n input_p)
@@ -1792,16 +1900,18 @@ ml\kann\kad_switch(input_n input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
 | `batch_size` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kad_sync_dim`](../ml.lm2#L748):**
+**Форма вызова [`kad_sync_dim`](../ml.lm2#L839):**
 
 ```lm2
 ml\kann\kad_sync_dim(input_n input_v input_batch_size)
@@ -1821,7 +1931,9 @@ ml\kann\kad_sync_dim(input_n input_v input_batch_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_tanh ( kad_node_t * x )
@@ -1829,9 +1941,9 @@ kad_node_t * kad_tanh ( kad_node_t * x )
 
 f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_tanh`](../ml.lm2#L1547):**
+**Форма вызова [`kad_tanh`](../ml.lm2#L1697):**
 
 ```lm2
 ml\kann\kad_tanh(input_x)
@@ -1859,9 +1971,9 @@ void kad_trap_fe ( void )
 ** Процедуры отладки ***
 ************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kad_trap_fe`](../ml.lm2#L1420):**
+**Форма вызова [`kad_trap_fe`](../ml.lm2#L1560):**
 
 ```lm2
 ml\kann\kad_trap_fe()
@@ -1880,9 +1992,11 @@ ml\kann\kad_trap_fe()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n_v` | `int` | количество узлов |
-| `v` | `@@c.kad_node_t` | список узлов |
+| `v` | `@@kad_node_t` | список узлов |
 | `new_n` | `@int` | количество узлов в развернутом графе (out) |
 | `len` | `@int` | сколько раз разворачивать, по одному на каждый поворот |
+
+**Тип результата LMX:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )
@@ -1892,7 +2006,7 @@ kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len
 
 **Результат:** список узлов в развернутом графе
 
-**Форма вызова [`kad_unroll`](../ml.lm2#L793):**
+**Форма вызова [`kad_unroll`](../ml.lm2#L884):**
 
 ```lm2
 ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
@@ -1917,13 +2031,15 @@ ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 ```
 
 определить переменную, константу или канал (заполнитель в TensorFlow)
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_var`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1939,9 +2055,9 @@ kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 |---|---|---|
 | `n` | `int` | количество переменных |
 | `h0` | `float` | скорость обучения |
-| `h` | `c.lmx_kann_kann_readonly_float_70970642d3` | скорость обучения для каждой переменной; NULL, если неприменимо |
+| `h` | `const_float_ptr` | скорость обучения для каждой переменной; NULL, если неприменимо |
 | `decay` | `float` | Распад RMSprop; используйте 0.9, если не уверены |
-| `g` | `c.lmx_kann_kann_readonly_float_70970642d3` | градиент размера n |
+| `g` | `const_float_ptr` | градиент размера n |
 | `t` | `@float` | переменные для изменения |
 | `r` | `@float` | memory размером n |
 
@@ -1955,9 +2071,9 @@ void kann_RMSprop ( int n , float h0 , const float * h , float decay , const flo
 ** @@MIN: минимизация ***
 *************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_RMSprop`](../ml.lm2#L591):**
+**Форма вызова [`kann_RMSprop`](../ml.lm2#L662):**
 
 ```lm2
 ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
@@ -1975,16 +2091,18 @@ ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `x` | `@float` | — |
+
+**Тип результата LMX:** `const_float_ptr`.
 
 ```c
 const float * kann_apply1 ( kann_t * a , float * x )
 ```
 
-**Native result:** `const float *`.
+**Нативный результат:** `const float *`.
 
-**Форма вызова [`kann_apply1`](../ml.lm2#L1285):**
+**Форма вызова [`kann_apply1`](../ml.lm2#L1470):**
 
 ```lm2
 ml\kann\kann_apply1(input_a input_x)
@@ -2004,18 +2122,20 @@ ml\kann\kann_apply1(input_a input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `x` | `@float` | — |
 | `ext_flag` | `int` | — |
 | `ext_label` | `int` | — |
+
+**Тип результата LMX:** `const_float_ptr`.
 
 ```c
 const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_label )
 ```
 
-**Native result:** `const float *`.
+**Нативный результат:** `const float *`.
 
-**Форма вызова [`kann_apply1_to`](../ml.lm2#L1301):**
+**Форма вызова [`kann_apply1_to`](../ml.lm2#L1486):**
 
 ```lm2
 ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
@@ -2035,16 +2155,18 @@ ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | — |
+| `ann` | `@const_kann_t` | — |
 | `base` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_class_error ( const kann_t * ann , int * base )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kann_class_error`](../ml.lm2#L523):**
+**Форма вызова [`kann_class_error`](../ml.lm2#L958):**
 
 ```lm2
 ml\kann\kann_class_error(input_ann input_base)
@@ -2064,16 +2186,18 @@ ml\kann\kann_class_error(input_ann input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `batch_size` | `int` | — |
+
+**Тип результата LMX:** `@kann_t`.
 
 ```c
 kann_t * kann_clone ( kann_t * a , int batch_size )
 ```
 
-**Native result:** `kann_t *`.
+**Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_clone`](../ml.lm2#L1204):**
+**Форма вызова [`kann_clone`](../ml.lm2#L1389):**
 
 ```lm2
 ml\kann\kann_clone(input_a input_batch_size)
@@ -2093,7 +2217,7 @@ ml\kann\kann_clone(input_a input_batch_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | сеть |
+| `a` | `@kann_t` | сеть |
 | `mbs` | `int` | размер мини-партии; используйте kad_sync_dim(a->n, a->v, -1) для обеспечения устойчивости к RNN |
 | `i` | `int` | узел ID |
 
@@ -2105,9 +2229,9 @@ void kann_copy_mt ( kann_t * a , int mbs , int i )
 
 В многопоточном режиме значения узлов сохраняются в kann_t::mt, но не в каждом узле. Эта function копирует значения обратно в указанный узел.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_copy_mt`](../ml.lm2#L1244):**
+**Форма вызова [`kann_copy_mt`](../ml.lm2#L1429):**
 
 ```lm2
 ml\kann\kann_copy_mt(input_a input_mbs input_i)
@@ -2125,9 +2249,11 @@ ml\kann\kann_copy_mt(input_a input_mbs input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | сеть |
+| `a` | `@kann_t` | сеть |
 | `cost_label` | `int` | требуется внешняя этикетка |
 | `cal_grad` | `int` | нужно ли вычислять градиенты |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float kann_cost ( kann_t * a , int cost_label , int cal_grad )
@@ -2137,7 +2263,7 @@ float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 
 **Результат:** стоимость
 
-**Форма вызова [`kann_cost`](../ml.lm2#L1231):**
+**Форма вызова [`kann_cost`](../ml.lm2#L1416):**
 
 ```lm2
 ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
@@ -2155,18 +2281,20 @@ ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `n` | `int` | — |
 | `x` | `@@float` | — |
 | `y` | `@@float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`kann_cost_fnn1`](../ml.lm2#L1273):**
+**Форма вызова [`kann_cost_fnn1`](../ml.lm2#L1458):**
 
 ```lm2
 ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
@@ -2186,15 +2314,15 @@ ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.kann_data_t` | — |
+| `d` | `@kann_data_t` | — |
 
 ```c
 void kann_data_free ( kann_data_t * d )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_data_free`](../ml.lm2#L1636):**
+**Форма вызова [`kann_data_free`](../ml.lm2#L1786):**
 
 ```lm2
 ml\kann\kann_data_free(input_d)
@@ -2214,15 +2342,17 @@ ml\kann\kann_data_free(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
+| `fn` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@kann_data_t`.
 
 ```c
 kann_data_t * kann_data_read ( const char * fn )
 ```
 
-**Native result:** `kann_data_t *`.
+**Нативный результат:** `kann_data_t *`.
 
-**Форма вызова [`kann_data_read`](../ml.lm2#L397):**
+**Форма вызова [`kann_data_read`](../ml.lm2#L477):**
 
 ```lm2
 ml\kann\kann_data_read(input_fn)
@@ -2242,7 +2372,7 @@ ml\kann\kann_data_read(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 
 ```c
 void kann_delete ( kann_t * a )
@@ -2250,9 +2380,9 @@ void kann_delete ( kann_t * a )
 
 удалить сеть, созданную kann_new() или kann_layer_final()
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_delete`](../ml.lm2#L1655):**
+**Форма вызова [`kann_delete`](../ml.lm2#L1805):**
 
 ```lm2
 ml\kann\kann_delete(input_a)
@@ -2270,7 +2400,7 @@ ml\kann\kann_delete(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 
 ```c
 void kann_delete_unrolled ( kann_t * a )
@@ -2278,9 +2408,9 @@ void kann_delete_unrolled ( kann_t * a )
 
 удалить сеть, созданную kann_unroll()
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_delete_unrolled`](../ml.lm2#L1661):**
+**Форма вызова [`kann_delete_unrolled`](../ml.lm2#L1811):**
 
 ```lm2
 ml\kann\kann_delete_unrolled(input_a)
@@ -2298,17 +2428,19 @@ ml\kann\kann_delete_unrolled(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
-| `ext_flag` | `c.uint32_t` | — |
+| `a` | `@kann_t` | — |
+| `ext_flag` | `uint32_t` | — |
 | `ext_label` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kann_eval`](../ml.lm2#L1137):**
+**Форма вызова [`kann_eval`](../ml.lm2#L1512):**
 
 ```lm2
 ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
@@ -2328,15 +2460,17 @@ ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_eval_out ( kann_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kann_eval_out`](../ml.lm2#L1646):**
+**Форма вызова [`kann_eval_out`](../ml.lm2#L1796):**
 
 ```lm2
 ml\kann\kann_eval_out(input_a)
@@ -2356,10 +2490,12 @@ ml\kann\kann_eval_out(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | сеть |
-| `ext_flag` | `c.uint32_t` | необходимые внешние flag |
-| `ext_label` | `c.int32_t` | требуется внешняя этикетка |
+| `a` | `@kann_t` | сеть |
+| `ext_flag` | `uint32_t` | необходимые внешние flag |
+| `ext_label` | `int32_t` | требуется внешняя этикетка |
 | `x` | `@@float` | pointer (размер равен количеству совпадающих узлов ленты) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )
@@ -2369,7 +2505,7 @@ int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float 
 
 **Результат:** количество совпадающих узлов подачи
 
-**Форма вызова [`kann_feed_bind`](../ml.lm2#L1123):**
+**Форма вызова [`kann_feed_bind`](../ml.lm2#L1530):**
 
 ```lm2
 ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
@@ -2387,9 +2523,11 @@ ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | сеть |
-| `ext_flag` | `c.uint32_t` | необходимые внешние flag |
-| `ext_label` | `c.int32_t` | требуется внешняя этикетка |
+| `a` | `@const_kann_t` | сеть |
+| `ext_flag` | `uint32_t` | необходимые внешние flag |
+| `ext_label` | `int32_t` | требуется внешняя этикетка |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
@@ -2399,7 +2537,7 @@ int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 
 **Результат:** размер>=0; -1 если не найден; -2, если обнаружено несколько
 
-**Форма вызова [`kann_feed_dim`](../ml.lm2#L502):**
+**Форма вызова [`kann_feed_dim`](../ml.lm2#L974):**
 
 ```lm2
 ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
@@ -2417,9 +2555,11 @@ ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | сеть |
-| `ext_flag` | `c.uint32_t` | необходимые внешние flag; установите 0 для соответствия всем flag |
-| `ext_label` | `c.int32_t` | требуется внешняя этикетка |
+| `a` | `@const_kann_t` | сеть |
+| `ext_flag` | `uint32_t` | необходимые внешние flag; установите 0 для соответствия всем flag |
+| `ext_label` | `int32_t` | требуется внешняя этикетка |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
@@ -2429,7 +2569,7 @@ int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 
 **Результат:** >=0, если найден; -1, если не найден; -2, если обнаружено несколько
 
-**Форма вызова [`kann_find`](../ml.lm2#L511):**
+**Форма вызова [`kann_find`](../ml.lm2#L983):**
 
 ```lm2
 ml\kann\kann_find(input_a input_ext_flag input_ext_label)
@@ -2451,13 +2591,15 @@ ml\kann\kann_find(input_a input_ext_flag input_ext_label)
 | `n` | `int` | — |
 | `g` | `@float` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 float kann_grad_clip ( float thres , int n , float * g )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`kann_grad_clip`](../ml.lm2#L549):**
+**Форма вызова [`kann_grad_clip`](../ml.lm2#L640):**
 
 ```lm2
 ml\kann\kann_grad_clip(input_thres input_n input_g)
@@ -2477,19 +2619,21 @@ ml\kann\kann_grad_clip(input_thres input_n input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n_flt` | `int` | — |
 | `k_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int stride , int pad )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_conv1d`](../ml.lm2#L1005):**
+**Форма вызова [`kann_layer_conv1d`](../ml.lm2#L1222):**
 
 ```lm2
 ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
@@ -2509,7 +2653,7 @@ ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n_flt` | `int` | — |
 | `k_rows` | `int` | — |
 | `k_cols` | `int` | — |
@@ -2518,13 +2662,15 @@ ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_p
 | `pad_r` | `int` | — |
 | `pad_c` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int k_cols , int stride_r , int stride_c , int pad_r , int pad_c )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_conv2d`](../ml.lm2#L1052):**
+**Форма вызова [`kann_layer_conv2d`](../ml.lm2#L1269):**
 
 ```lm2
 ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
@@ -2544,17 +2690,19 @@ ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.kad_node_t` | — |
+| `t` | `@kad_node_t` | — |
 | `n_out` | `int` | — |
 | `cost_type` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_cost`](../ml.lm2#L945):**
+**Форма вызова [`kann_layer_cost`](../ml.lm2#L1162):**
 
 ```lm2
 ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
@@ -2574,16 +2722,18 @@ ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dense`](../ml.lm2#L879):**
+**Форма вызова [`kann_layer_dense`](../ml.lm2#L1096):**
 
 ```lm2
 ml\kann\kann_layer_dense(input_in input_n1)
@@ -2604,17 +2754,19 @@ ml\kann\kann_layer_dense(input_in input_n1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@c.kad_node_p` | — |
-| `in` | `@c.kad_node_t` | — |
+| `par` | `@kad_node_p` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * in , int n1 )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dense2`](../ml.lm2#L1361):**
+**Форма вызова [`kann_layer_dense2`](../ml.lm2#L1031):**
 
 ```lm2
 ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
@@ -2634,16 +2786,18 @@ ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.kad_node_t` | — |
+| `t` | `@kad_node_t` | — |
 | `r` | `float` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dropout`](../ml.lm2#L867):**
+**Форма вызова [`kann_layer_dropout`](../ml.lm2#L1084):**
 
 ```lm2
 ml\kann\kann_layer_dropout(input_t input_r)
@@ -2664,17 +2818,19 @@ ml\kann\kann_layer_dropout(input_t input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@c.kad_node_p` | — |
-| `t` | `@c.kad_node_t` | — |
+| `par` | `@kad_node_p` | — |
+| `t` | `@kad_node_t` | — |
 | `r` | `float` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t * t , float r )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dropout2`](../ml.lm2#L1345):**
+**Форма вызова [`kann_layer_dropout2`](../ml.lm2#L1015):**
 
 ```lm2
 ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
@@ -2694,17 +2850,19 @@ ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_gru`](../ml.lm2#L918):**
+**Форма вызова [`kann_layer_gru`](../ml.lm2#L1135):**
 
 ```lm2
 ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
@@ -2725,18 +2883,20 @@ ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@c.kad_node_t` | — |
-| `in` | `@c.kad_node_t` | — |
-| `h0` | `@c.kad_node_t` | — |
+| `par` | `@@kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+| `h0` | `@kad_node_t` | — |
 | `rnn_flag` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_gru2`](../ml.lm2#L1393):**
+**Форма вызова [`kann_layer_gru2`](../ml.lm2#L1063):**
 
 ```lm2
 ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -2758,15 +2918,17 @@ ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 |---|---|---|
 | `n1` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_layer_input ( int n1 )
 ```
 
 общие слои
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_input`](../ml.lm2#L427):**
+**Форма вызова [`kann_layer_input`](../ml.lm2#L517):**
 
 ```lm2
 ml\kann\kann_layer_input(input_n1)
@@ -2784,15 +2946,17 @@ ml\kann\kann_layer_input(input_n1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_layernorm`](../ml.lm2#L1464):**
+**Форма вызова [`kann_layer_layernorm`](../ml.lm2#L1614):**
 
 ```lm2
 ml\kann\kann_layer_layernorm(input_in)
@@ -2813,16 +2977,18 @@ ml\kann\kann_layer_layernorm(input_in)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@c.kad_node_t` | — |
-| `in` | `@c.kad_node_t` | — |
+| `par` | `@@kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_node_t * in )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_layernorm2`](../ml.lm2#L1375):**
+**Форма вызова [`kann_layer_layernorm2`](../ml.lm2#L1045):**
 
 ```lm2
 ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
@@ -2842,17 +3008,19 @@ ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_lstm`](../ml.lm2#L925):**
+**Форма вызова [`kann_layer_lstm`](../ml.lm2#L1142):**
 
 ```lm2
 ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
@@ -2872,17 +3040,19 @@ ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_rnn`](../ml.lm2#L932):**
+**Форма вызова [`kann_layer_rnn`](../ml.lm2#L1149):**
 
 ```lm2
 ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
@@ -2903,18 +3073,20 @@ ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@c.kad_node_t` | — |
-| `in` | `@c.kad_node_t` | — |
-| `h0` | `@c.kad_node_t` | — |
+| `par` | `@@kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+| `h0` | `@kad_node_t` | — |
 | `rnn_flag` | `int` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_rnn2`](../ml.lm2#L1402):**
+**Форма вызова [`kann_layer_rnn2`](../ml.lm2#L1072):**
 
 ```lm2
 ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -2934,15 +3106,17 @@ ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
+| `fn` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@kann_t`.
 
 ```c
 kann_t * kann_load ( const char * fn )
 ```
 
-**Native result:** `kann_t *`.
+**Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_load`](../ml.lm2#L406):**
+**Форма вызова [`kann_load`](../ml.lm2#L486):**
 
 ```lm2
 ml\kann\kann_load(input_fn)
@@ -2962,15 +3136,17 @@ ml\kann\kann_load(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
+
+**Тип результата LMX:** `@kann_t`.
 
 ```c
 kann_t * kann_load_fp ( FILE * fp )
 ```
 
-**Native result:** `kann_t *`.
+**Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_load_fp`](../ml.lm2#L1454):**
+**Форма вызова [`kann_load_fp`](../ml.lm2#L1594):**
 
 ```lm2
 ml\kann\kann_load_fp(input_fp)
@@ -2990,7 +3166,7 @@ ml\kann\kann_load_fp(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `@c.kann_t` | сеть |
+| `ann` | `@kann_t` | сеть |
 | `n_threads` | `int` | количество thread; <=1, чтобы полностью отключить многопоточность |
 | `max_batch_size` | `int` | максимальный размер мини-партии; должен быть не меньше n_threads |
 
@@ -3002,9 +3178,9 @@ void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 
 KANN разбивает мини-пакет на мини-мини-пакеты $n_threads и помещает каждый из них в один thread. Пока что только kann_cost() использует преимущества многопоточности.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_mt`](../ml.lm2#L1257):**
+**Форма вызова [`kann_mt`](../ml.lm2#L1442):**
 
 ```lm2
 ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
@@ -3022,11 +3198,13 @@ ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cost` | `@c.kad_node_t` | узел стоимости (должен быть скаляром, т.е. стоимость->n_d==0) |
+| `cost` | `@kad_node_t` | узел стоимости (должен быть скаляром, т.е. стоимость->n_d==0) |
 | `n_rest` | `int` | количество других узлов без предшественников |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@kann_t`.
 
 ```c
 kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )
@@ -3054,13 +3232,15 @@ kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )
 |---|---|---|
 | `n` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_bias ( int n )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_bias`](../ml.lm2#L475):**
+**Форма вызова [`kann_new_bias`](../ml.lm2#L565):**
 
 ```lm2
 ml\kann\kann_new_bias(input_n)
@@ -3080,12 +3260,14 @@ ml\kann\kann_new_bias(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag` | `c.uint8_t` | — |
+| `flag` | `uint8_t` | — |
 | `x0_01` | `float` | — |
 | `n_d` | `int` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )
@@ -3093,7 +3275,7 @@ kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )
 
 flag может быть KAD_CONST или KAD_VAR
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kann_new_leaf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3108,19 +3290,21 @@ flag может быть KAD_CONST или KAD_VAR
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@c.kad_node_p` | — |
-| `flag` | `c.uint8_t` | — |
+| `par` | `@kad_node_p` | — |
+| `flag` | `uint8_t` | — |
 | `x0_01` | `float` | — |
 | `n_d` | `int` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , float x0_01 , int n_d , ... )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kann_new_leaf2`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3136,16 +3320,18 @@ kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag` | `c.uint8_t` | — |
+| `flag` | `uint8_t` | — |
 | `x` | `float` | — |
+
+**Тип результата LMX:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_scalar`](../ml.lm2#L535):**
+**Форма вызова [`kann_new_scalar`](../ml.lm2#L1542):**
 
 ```lm2
 ml\kann\kann_new_scalar(input_flag input_x)
@@ -3168,13 +3354,15 @@ ml\kann\kann_new_scalar(input_flag input_x)
 | `n_row` | `int` | — |
 | `n_col` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_weight ( int n_row , int n_col )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_weight`](../ml.lm2#L466):**
+**Форма вызова [`kann_new_weight`](../ml.lm2#L556):**
 
 ```lm2
 ml\kann\kann_new_weight(input_n_row input_n_col)
@@ -3198,13 +3386,15 @@ ml\kann\kann_new_weight(input_n_row input_n_col)
 | `n_in` | `int` | — |
 | `kernel_len` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_weight_conv1d`](../ml.lm2#L455):**
+**Форма вызова [`kann_new_weight_conv1d`](../ml.lm2#L545):**
 
 ```lm2
 ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
@@ -3229,13 +3419,15 @@ ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
 | `k_row` | `int` | — |
 | `k_col` | `int` | — |
 
+**Тип результата LMX:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_col )
 ```
 
-**Native result:** `kad_node_t *`.
+**Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_weight_conv2d`](../ml.lm2#L442):**
+**Форма вызова [`kann_new_weight_conv2d`](../ml.lm2#L532):**
 
 ```lm2
 ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
@@ -3255,15 +3447,15 @@ ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 
 ```c
 void kann_rnn_end ( kann_t * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_rnn_end`](../ml.lm2#L1666):**
+**Форма вызова [`kann_rnn_end`](../ml.lm2#L1816):**
 
 ```lm2
 ml\kann\kann_rnn_end(input_a)
@@ -3283,7 +3475,7 @@ ml\kann\kann_rnn_end(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | сеть |
+| `a` | `@kann_t` | сеть |
 
 ```c
 void kann_rnn_start ( kann_t * a )
@@ -3291,9 +3483,9 @@ void kann_rnn_start ( kann_t * a )
 
 Подготовьте RNN к непрерывной подаче.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_rnn_start`](../ml.lm2#L1672):**
+**Форма вызова [`kann_rnn_start`](../ml.lm2#L1822):**
 
 ```lm2
 ml\kann\kann_rnn_start(input_a)
@@ -3311,16 +3503,16 @@ ml\kann\kann_rnn_start(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
-| `ann` | `@c.kann_t` | — |
+| `fn` | `const_char_ptr` | — |
+| `ann` | `@kann_t` | — |
 
 ```c
 void kann_save ( const char * fn , kann_t * ann )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_save`](../ml.lm2#L486):**
+**Форма вызова [`kann_save`](../ml.lm2#L626):**
 
 ```lm2
 ml\kann\kann_save(input_fn input_ann)
@@ -3340,8 +3532,8 @@ ml\kann\kann_save(input_fn input_ann)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
-| `ann` | `@c.kann_t` | — |
+| `fp` | `@FILE` | — |
+| `ann` | `@kann_t` | — |
 
 ```c
 void kann_save_fp ( FILE * fp , kann_t * ann )
@@ -3353,9 +3545,9 @@ void kann_save_fp ( FILE * fp , kann_t * ann )
 ** @@IO: модель ввода-вывода ***
 *********************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_save_fp`](../ml.lm2#L843):**
+**Форма вызова [`kann_save_fp`](../ml.lm2#L935):**
 
 ```lm2
 ml\kann\kann_save_fp(input_fp input_ann)
@@ -3380,9 +3572,9 @@ ml\kann\kann_save_fp(input_fp input_ann)
 void kann_shuffle ( int n , int * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_shuffle`](../ml.lm2#L632):**
+**Форма вызова [`kann_shuffle`](../ml.lm2#L703):**
 
 ```lm2
 ml\kann\kann_shuffle(input_n input_s)
@@ -3402,7 +3594,7 @@ ml\kann\kann_shuffle(input_n input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | сеть |
+| `a` | `@kann_t` | сеть |
 | `is_train` | `int` | 0 для сети прогнозирования и ненулевое значение для обучающей сети |
 
 ```c
@@ -3411,9 +3603,9 @@ void kann_switch ( kann_t * a , int is_train )
 
 Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kann_switch`](../ml.lm2#L1215):**
+**Форма вызова [`kann_switch`](../ml.lm2#L1400):**
 
 ```lm2
 ml\kann\kann_switch(input_a input_is_train)
@@ -3431,7 +3623,7 @@ ml\kann\kann_switch(input_a input_is_train)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `@c.kann_t` | — |
+| `ann` | `@kann_t` | — |
 | `lr` | `float` | — |
 | `mini_size` | `int` | — |
 | `max_epoch` | `int` | — |
@@ -3441,13 +3633,15 @@ ml\kann\kann_switch(input_a input_is_train)
 | `_x` | `@@float` | — |
 | `_y` | `@@float` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kann_train_fnn1`](../ml.lm2#L1163):**
+**Форма вызова [`kann_train_fnn1`](../ml.lm2#L1348):**
 
 ```lm2
 ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -3467,7 +3661,7 @@ ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ann` | `@c.kann_t` | — |
+| `ann` | `@kann_t` | — |
 | `lr` | `float` | — |
 | `mini_size` | `int` | — |
 | `max_epoch` | `int` | — |
@@ -3477,6 +3671,8 @@ ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input
 | `n` | `int` | — |
 | `_x` | `@@float` | — |
 | `_y` | `@@float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
@@ -3488,9 +3684,9 @@ int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch ,
 ** @@XY: более простой API для сети с одним входом/выходом ***
 **************************************************************
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kann_train_fnn1b`](../ml.lm2#L1192):**
+**Форма вызова [`kann_train_fnn1b`](../ml.lm2#L1377):**
 
 ```lm2
 ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -3508,10 +3704,12 @@ ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | сеть |
+| `a` | `@kann_t` | сеть |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@kann_t`.
 
 ```c
 kann_t * kann_unroll ( kann_t * a , ... )
@@ -3533,16 +3731,18 @@ kann_t * kann_unroll ( kann_t * a , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `len` | `@int` | — |
+
+**Тип результата LMX:** `@kann_t`.
 
 ```c
 kann_t * kann_unroll_array ( kann_t * a , int * len )
 ```
 
-**Native result:** `kann_t *`.
+**Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_unroll_array`](../ml.lm2#L1313):**
+**Форма вызова [`kann_unroll_array`](../ml.lm2#L1498):**
 
 ```lm2
 ml\kann\kann_unroll_array(input_a input_len)

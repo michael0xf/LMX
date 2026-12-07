@@ -10,8 +10,8 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96102) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107068) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-parsing"></a>
 ## XML parsing and SAX
@@ -26,13 +26,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `enc`, `options`, `size`, `len`, `encoding`, `filename`, `URL`, `fd` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `user_data`, `userData`, `handler` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\xml\xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L96198)
+- [`document\xml\xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L107236)
 
   Convert parsed tree in EBCDIC
 
   **Result:** Any errors found during conversion.
 
-  **Call shape [`apr_xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L96198):**
+  **Call shape [`apr_xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L107236):**
 
   ```lm2
   document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
@@ -44,13 +44,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b6e55c2f95b75803).
 
-- [`document\xml\xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L96290)
+- [`document\xml\xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L107366)
 
   Create an XML parser
 
   **Result:** The new parser.
 
-  **Call shape [`apr_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L96290):**
+  **Call shape [`apr_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L107366):**
 
   ```lm2
   document\xml\apr_util\xml_parser_create(input_pool)
@@ -62,13 +62,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3692513054f2805c).
 
-- [`document\xml\xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L96278)
+- [`document\xml\xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L107354)
 
   Terminate the parsing and return the result Use apr_xml_parser_geterror() to get more error information.
 
   **Result:** Any errors found during the final stage of parsing.
 
-  **Call shape [`apr_xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L96278):**
+  **Call shape [`apr_xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L107354):**
 
   ```lm2
   document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
@@ -80,13 +80,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3281e187ff1818ce).
 
-- [`document\xml\xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L96247)
+- [`document\xml\xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L107323)
 
   Feed input into the parser Use apr_xml_parser_geterror() to get more error information.
 
   **Result:** Any errors found during parsing.
 
-  **Call shape [`apr_xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L96247):**
+  **Call shape [`apr_xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L107323):**
 
   ```lm2
   document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
@@ -98,13 +98,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_df4075d3db8503a9).
 
-- [`document\xml\xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L96263)
+- [`document\xml\xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L107339)
 
   Fetch additional error information from the parser.
 
   **Result:** The error buffer
 
-  **Call shape [`apr_xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L96263):**
+  **Call shape [`apr_xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L107339):**
 
   ```lm2
   document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
@@ -116,13 +116,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d2bcfb720127f5a8).
 
-- [`document\xml\xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L97340)
+- [`document\xml\xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L120870)
 
   Create a buffered parser input for progressive parsing.
 
   **Result:** the new parser input or NULL
 
-  **Call shape [`xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L97340):**
+  **Call shape [`xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L120870):**
 
   ```lm2
   document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
@@ -134,11 +134,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f74831ceff5d13b9).
 
-- [`document\xml\xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L107870)
+- [`document\xml\xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L119198)
 
   Same as #xmlCtxtReset
 
-  **Call shape [`xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L107870):**
+  **Call shape [`xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L119198):**
 
   ```lm2
   document\xml\libxml2\xmlClearParserCtxt(input_ctxt)
@@ -150,13 +150,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5fd554e0ee4b5d25).
 
-- [`document\xml\xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96746)
+- [`document\xml\xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117686)
 
   Creates a parser context for an XML in-memory document.
 
   **Result:** the new parser context or NULL
 
-  **Call shape [`xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96746):**
+  **Call shape [`xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117686):**
 
   ```lm2
   document\xml\libxml2\xmlCreateDocParserCtxt(input_cur)
@@ -168,13 +168,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f500708203c9a31f).
 
-- [`document\xml\xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96482)
+- [`document\xml\xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L107969)
 
   Parser context.
 
   **Result:** the new parser context or NULL
 
-  **Call shape [`xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L96482):**
+  **Call shape [`xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L107969):**
 
   ```lm2
   document\xml\libxml2\xmlCreateFileParserCtxt(input_filename)
@@ -186,13 +186,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5717018a264b2a07).
 
-- [`document\xml\xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104488)
+- [`document\xml\xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114966)
 
   Special I/O mode.
 
   **Result:** the new parser context or NULL
 
-  **Call shape [`xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104488):**
+  **Call shape [`xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114966):**
 
   ```lm2
   document\xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
@@ -204,13 +204,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6d4c7b864966de0d).
 
-- [`document\xml\xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L97978)
+- [`document\xml\xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108553)
 
   Create a parser context for an XML in-memory document. The input buffer must not contain a terminating null byte.
 
   **Result:** the new parser context or NULL
 
-  **Call shape [`xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L97978):**
+  **Call shape [`xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108553):**
 
   ```lm2
   document\xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
@@ -222,14 +222,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_18acc4dbce286e2c).
 
-- [`document\xml\xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104431)
+- [`document\xml\xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114944)
 
   Interfaces for the Push mode.
 
   **Result:** the new parser context or NULL if a memory allocation
   failed.
 
-  **Call shape [`xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104431):**
+  **Call shape [`xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114944):**
 
   ```lm2
   document\xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
@@ -241,13 +241,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f7ab8f62b26e00b).
 
-- [`document\xml\xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L98016)
+- [`document\xml\xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108591)
 
   Create a parser context for a file or URL content. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time and for file accesses
 
   **Result:** the new parser context or NULL
 
-  **Call shape [`xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L98016):**
+  **Call shape [`xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108591):**
 
   ```lm2
   document\xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
@@ -259,11 +259,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e910b7cc7d4b750d).
 
-- [`document\xml\xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L108247)
+- [`document\xml\xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L119595)
 
   Handle an out-of-memory error.
 
-  **Call shape [`xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L108247):**
+  **Call shape [`xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L119595):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtErrMemory(input_ctxt)
@@ -275,11 +275,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_613c6a6a63da9c12).
 
-- [`document\xml\xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L108178)
+- [`document\xml\xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L119526)
 
   **Result:** the dictionary.
 
-  **Call shape [`xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L108178):**
+  **Call shape [`xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L119526):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetDict(input_ctxt)
@@ -291,13 +291,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a50758b8e0351774).
 
-- [`document\xml\xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L103327)
+- [`document\xml\xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L114117)
 
   Return data from the doctype declaration.
 
   **Result:** 0 on success, -1 if argument is invalid
 
-  **Call shape [`xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L103327):**
+  **Call shape [`xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L114117):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
@@ -309,13 +309,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fefb846e6ac5eb68).
 
-- [`document\xml\xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L108189)
+- [`document\xml\xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L119537)
 
   **Result:** the parsed document or NULL if a fatal error occurred when
   parsing. The document must be freed by the caller. Resets the
   context's document to NULL.
 
-  **Call shape [`xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L108189):**
+  **Call shape [`xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L119537):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetDocument(input_ctxt)
@@ -327,13 +327,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_849f32c875a09f7d).
 
-- [`document\xml\xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L103651)
+- [`document\xml\xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L113855)
 
   Return input position.
 
   **Result:** 0 on success, -1 if arguments are invalid
 
-  **Call shape [`xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L103651):**
+  **Call shape [`xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L113855):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
@@ -345,13 +345,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0d685ed4337277c6).
 
-- [`document\xml\xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L103609)
+- [`document\xml\xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L113875)
 
   Return window into input data.
 
   **Result:** 0 on success, -1 if arguments are invalid
 
-  **Call shape [`xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L103609):**
+  **Call shape [`xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L113875):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
@@ -363,13 +363,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ee50c18225d53ca).
 
-- [`document\xml\xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106742)
+- [`document\xml\xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117466)
 
   Get the last error raised.
 
   **Result:** NULL if no error occurred or a pointer to the error
 
-  **Call shape [`xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106742):**
+  **Call shape [`xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117466):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetLastError(input_ctx)
@@ -381,13 +381,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08f3d75c26c62daf).
 
-- [`document\xml\xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L108200)
+- [`document\xml\xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L119548)
 
   Return the current node being parsed.
 
   **Result:** the current node.
 
-  **Call shape [`xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L108200):**
+  **Call shape [`xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L119548):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetNode(input_ctxt)
@@ -399,13 +399,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2da1c0dc9e8f2a55).
 
-- [`document\xml\xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L108105)
+- [`document\xml\xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L119323)
 
   Get the current options of the parser context.
 
   **Result:** the current options set in the parser context, or -1 if ctxt is NULL.
 
-  **Call shape [`xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L108105):**
+  **Call shape [`xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L119323):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetOptions(input_ctxt)
@@ -417,11 +417,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb6926f8f8195823).
 
-- [`document\xml\xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L108161)
+- [`document\xml\xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L119379)
 
   **Result:** the private application data.
 
-  **Call shape [`xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L108161):**
+  **Call shape [`xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L119379):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
@@ -433,12 +433,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2ab977c8c52a6600).
 
-- [`document\xml\xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L108228)
+- [`document\xml\xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L119576)
 
   **Result:** the SAX handler struct. This is not a copy and must not
   be freed. Handlers can be updated.
 
-  **Call shape [`xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L108228):**
+  **Call shape [`xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L119576):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
@@ -450,11 +450,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d47272a6d8696ef9).
 
-- [`document\xml\xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L108111)
+- [`document\xml\xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L119329)
 
   **Result:** the value from the standalone document declaration.
 
-  **Call shape [`xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L108111):**
+  **Call shape [`xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L119329):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
@@ -466,13 +466,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c376118e016a0b58).
 
-- [`document\xml\xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L108094)
+- [`document\xml\xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L119632)
 
   Get well-formedness and validation status after parsing. Also reports catastrophic errors which are not related to parsing like out-of-memory, I/O or other errors.
 
   **Result:** a bitmask of XML_STATUS_* flags ORed together.
 
-  **Call shape [`xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L108094):**
+  **Call shape [`xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L119632):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetStatus(input_ctxt)
@@ -484,13 +484,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c580973a04794514).
 
-- [`document\xml\xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L108168)
+- [`document\xml\xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L119386)
 
   Return user data.
 
   **Result:** the user data.
 
-  **Call shape [`xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L108168):**
+  **Call shape [`xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L119386):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetUserData(input_ctxt)
@@ -502,11 +502,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bfbb3bc77b52ed2b).
 
-- [`document\xml\xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L108082)
+- [`document\xml\xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L119516)
 
   **Result:** the version from the XML declaration.
 
-  **Call shape [`xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L108082):**
+  **Call shape [`xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L119516):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetVersion(input_ctxt)
@@ -518,11 +518,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52e247a5ea71ae38).
 
-- [`document\xml\xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L108117)
+- [`document\xml\xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L119335)
 
   **Result:** 1 if this is a HTML parser context, 0 otherwise.
 
-  **Call shape [`xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L108117):**
+  **Call shape [`xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L119335):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtIsHtml(input_ctxt)
@@ -534,13 +534,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4c934f4a13dcf4d2).
 
-- [`document\xml\xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L108124)
+- [`document\xml\xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L119342)
 
   Check whether a DTD subset is being parsed.
 
   **Result:** the subset status
 
-  **Call shape [`xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L108124):**
+  **Call shape [`xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L119342):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
@@ -552,13 +552,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3b448f701754bb5d).
 
-- [`document\xml\xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L108131)
+- [`document\xml\xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L119349)
 
   Check whether the parser is stopped.
 
   **Result:** 1 if the parser is stopped, 0 otherwise.
 
-  **Call shape [`xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L108131):**
+  **Call shape [`xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L119349):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtIsStopped(input_ctxt)
@@ -570,13 +570,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f5a4af22306ed91c).
 
-- [`document\xml\xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L103877)
+- [`document\xml\xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L114399)
 
   Parse a well-balanced chunk of XML matching the 'content' production.
 
   **Result:** a node list or NULL in case of error.
 
-  **Call shape [`xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L103877):**
+  **Call shape [`xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L114399):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
@@ -588,13 +588,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_53d5997329a80b54).
 
-- [`document\xml\xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L103798)
+- [`document\xml\xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L114320)
 
   Parse an XML document and return the resulting document tree. Takes ownership of the input object.
 
   **Result:** the resulting document tree or NULL
 
-  **Call shape [`xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L103798):**
+  **Call shape [`xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L114320):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
@@ -606,13 +606,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d221095454d3ac0).
 
-- [`document\xml\xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L108211)
+- [`document\xml\xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L119559)
 
   Pops the top parser input from the input stack
 
   **Result:** the input just removed
 
-  **Call shape [`xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L108211):**
+  **Call shape [`xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L119559):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtPopInput(input_ctxt)
@@ -624,13 +624,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0cfcf022a81ed8e2).
 
-- [`document\xml\xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L103785)
+- [`document\xml\xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L114307)
 
   Pushes a new parser input on top of the input stack
 
   **Result:** -1 in case of error, the index in the stack otherwise
 
-  **Call shape [`xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L103785):**
+  **Call shape [`xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L114307):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
@@ -642,13 +642,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1723f9dc7448adf7).
 
-- [`document\xml\xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L103262)
+- [`document\xml\xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L113948)
 
   Parse an XML in-memory document and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L103262):**
+  **Call shape [`xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L113948):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
@@ -660,13 +660,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2ebaad8662ce443c).
 
-- [`document\xml\xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L103629)
+- [`document\xml\xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L113833)
 
   Parse an XML document from a file descriptor and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L103629):**
+  **Call shape [`xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L113833):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
@@ -678,13 +678,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_478082334d440701).
 
-- [`document\xml\xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L103309)
+- [`document\xml\xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L113686)
 
   Parse an XML file from the filesystem or a global, user-defined resource loader.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L103309):**
+  **Call shape [`xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L113686):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
@@ -696,13 +696,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_49cbd5f98bbe2dfc).
 
-- [`document\xml\xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L103493)
+- [`document\xml\xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L114478)
 
   Parse an XML document from I/O functions and source and build a tree. This reuses the existing `ctxt` parser context
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L103493):**
+  **Call shape [`xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L114478):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
@@ -714,13 +714,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7464a7b7edbdd858).
 
-- [`document\xml\xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L103205)
+- [`document\xml\xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L113728)
 
   Parse an XML in-memory document and build a tree. The input buffer must not contain a terminating null byte.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L103205):**
+  **Call shape [`xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L113728):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
@@ -732,11 +732,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c7aab4296c07f3be).
 
-- [`document\xml\xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L108253)
+- [`document\xml\xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L119601)
 
   Reset a parser context
 
-  **Call shape [`xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L108253):**
+  **Call shape [`xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L119601):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtReset(input_ctxt)
@@ -748,11 +748,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_06c7e440dd579d4e).
 
-- [`document\xml\xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106790)
+- [`document\xml\xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117475)
 
   Reset the last parser error to success. This does not change the well-formedness status.
 
-  **Call shape [`xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106790):**
+  **Call shape [`xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117475):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtResetLastError(input_ctx)
@@ -764,13 +764,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_54b21f5b25ebb2f9).
 
-- [`document\xml\xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L103242)
+- [`document\xml\xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L113706)
 
   Reset a push parser context
 
   **Result:** 0 in case of success and 1 in case of error
 
-  **Call shape [`xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L103242):**
+  **Call shape [`xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L113706):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
@@ -782,11 +782,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2d45873fb3b68933).
 
-- [`document\xml\xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L103454)
+- [`document\xml\xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L114439)
 
   Installs a custom implementation to convert between character encodings.
 
-  **Call shape [`xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L103454):**
+  **Call shape [`xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L114439):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
@@ -798,11 +798,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_758a2cd4807d45e0).
 
-- [`document\xml\xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L103700)
+- [`document\xml\xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L114222)
 
   Set the dictionary. This should only be done immediately after creating a parser context.
 
-  **Call shape [`xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L103700):**
+  **Call shape [`xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L114222):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
@@ -814,11 +814,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bdbb1d41447154f7).
 
-- [`document\xml\xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L103522)
+- [`document\xml\xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114507)
 
   Register a callback function that will be called on errors and warnings. If handler is NULL, the error handler will be deactivated.
 
-  **Call shape [`xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L103522):**
+  **Call shape [`xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114507):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
@@ -830,11 +830,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d68fb219518e15ee).
 
-- [`document\xml\xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L103996)
+- [`document\xml\xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L114425)
 
   To protect against exponential entity expansion ("billion laughs"), the size of serialized output is (roughly) limited to the input size multiplied by this factor. The default value is 5.
 
-  **Call shape [`xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L103996):**
+  **Call shape [`xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L114425):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
@@ -846,14 +846,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a75e4ad7a07c8844).
 
-- [`document\xml\xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L103581)
+- [`document\xml\xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L113805)
 
   Applies the options to the parser context. Unset options are cleared.
 
   **Result:** 0 in case of success, the set of unknown or unimplemented options
   in case of error.
 
-  **Call shape [`xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L103581):**
+  **Call shape [`xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L113805):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
@@ -865,11 +865,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6be2e96d14fc783c).
 
-- [`document\xml\xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L103674)
+- [`document\xml\xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L113898)
 
   Set the private application data.
 
-  **Call shape [`xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L103674):**
+  **Call shape [`xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L113898):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
@@ -881,11 +881,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_74d277b7a3ca2acd).
 
-- [`document\xml\xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103507)
+- [`document\xml\xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114492)
 
   Installs a custom callback to load documents, DTDs or external entities.
 
-  **Call shape [`xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103507):**
+  **Call shape [`xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114492):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
@@ -897,14 +897,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_175fc8ff2c72e261).
 
-- [`document\xml\xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L103276)
+- [`document\xml\xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L114085)
 
   Set the SAX handler struct to a copy of `sax`.
 
   **Result:** 0 on success or -1 if arguments are invalid or a memory
   allocation failed.
 
-  **Call shape [`xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L103276):**
+  **Call shape [`xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L114085):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
@@ -916,14 +916,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_adde7f2dc3248436).
 
-- [`document\xml\xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L103589)
+- [`document\xml\xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L113813)
 
   Applies the options to the parser context. The following options are never cleared and can only be enabled:
 
   **Result:** 0 in case of success, the set of unknown or unimplemented options
   in case of error.
 
-  **Call shape [`xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L103589):**
+  **Call shape [`xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L113813):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
@@ -935,11 +935,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16f0e945c2a0db54).
 
-- [`document\xml\xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108259)
+- [`document\xml\xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L119607)
 
   Free all the memory used by a parser context. However the parsed document in ctxt->myDoc is not freed.
 
-  **Call shape [`xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108259):**
+  **Call shape [`xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L119607):**
 
   ```lm2
   document\xml\libxml2\xmlFreeParserCtxt(input_ctxt)
@@ -951,11 +951,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5b0080da7067e19d).
 
-- [`document\xml\xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L108302)
+- [`document\xml\xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L119662)
 
   Free up the memory used by a buffered parser input
 
-  **Call shape [`xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L108302):**
+  **Call shape [`xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L119662):**
 
   ```lm2
   document\xml\libxml2\xmlFreeParserInputBuffer(input_in)
@@ -967,9 +967,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d9f8f8272aa7b02e).
 
-- [`document\xml\xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L106339)
+- [`document\xml\xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L117024)
 
-  **Call shape [`xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L106339):**
+  **Call shape [`xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L117024):**
 
   ```lm2
   document\xml\libxml2\xmlInitGlobals()
@@ -981,11 +981,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f43fea9cd3c6ae31).
 
-- [`document\xml\xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L108319)
+- [`document\xml\xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L119679)
 
   Initialize (set to initial state) node info sequence
 
-  **Call shape [`xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L108319):**
+  **Call shape [`xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L119679):**
 
   ```lm2
   document\xml\libxml2\xmlInitNodeInfoSeq(input_seq)
@@ -997,11 +997,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dd24c7a025727aa7).
 
-- [`document\xml\xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L106607)
+- [`document\xml\xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L117262)
 
   Init/Cleanup
 
-  **Call shape [`xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L106607):**
+  **Call shape [`xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L117262):**
 
   ```lm2
   document\xml\libxml2\xmlInitParser()
@@ -1013,13 +1013,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3beece5f01d404ee).
 
-- [`document\xml\xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108138)
+- [`document\xml\xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L119356)
 
   Initialize a parser context
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108138):**
+  **Call shape [`xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L119356):**
 
   ```lm2
   document\xml\libxml2\xmlInitParserCtxt(input_ctxt)
@@ -1031,11 +1031,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c17c453176d76ac7).
 
-- [`document\xml\xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L106345)
+- [`document\xml\xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L117030)
 
   Library wide APIs.
 
-  **Call shape [`xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L106345):**
+  **Call shape [`xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L117030):**
 
   ```lm2
   document\xml\libxml2\xmlInitThreads()
@@ -1047,13 +1047,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_23330fa059ce8c0e).
 
-- [`document\xml\xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106544)
+- [`document\xml\xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117199)
 
   Parser contexts handling.
 
   **Result:** the xmlParserCtxt or NULL
 
-  **Call shape [`xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106544):**
+  **Call shape [`xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117199):**
 
   ```lm2
   document\xml\libxml2\xmlNewParserCtxt()
@@ -1065,13 +1065,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed3204719edbb5d0).
 
-- [`document\xml\xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L98971)
+- [`document\xml\xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L110544)
 
   Allocate and initialize a new SAX parser context. If userData is NULL, the parser context will be passed as user data.
 
   **Result:** the xmlParserCtxt or NULL if memory allocation failed.
 
-  **Call shape [`xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L98971):**
+  **Call shape [`xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L110544):**
 
   ```lm2
   document\xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
@@ -1083,13 +1083,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a77459f22857fce7).
 
-- [`document\xml\xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99284)
+- [`document\xml\xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109112)
 
   Create a buffered parser input for the progressive parsing for the input from a file descriptor
 
   **Result:** the new parser input or NULL
 
-  **Call shape [`xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99284):**
+  **Call shape [`xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109112):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
@@ -1101,13 +1101,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7ce094dd649808e5).
 
-- [`document\xml\xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99864)
+- [`document\xml\xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109361)
 
   Create a buffered parser input for the progressive parsing of a FILE * buffered C I/O
 
   **Result:** the new parser input or NULL
 
-  **Call shape [`xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99864):**
+  **Call shape [`xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109361):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
@@ -1119,13 +1119,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_17c3038d03c1ae06).
 
-- [`document\xml\xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L97936)
+- [`document\xml\xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108922)
 
   Create a buffered parser input for the progressive parsing of a file Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. Do an encoding check if enc == XML_CHAR_ENCODING_NONE
 
   **Result:** the new parser input or NULL
 
-  **Call shape [`xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L97936):**
+  **Call shape [`xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108922):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
@@ -1137,13 +1137,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6e2fb028737d565).
 
-- [`document\xml\xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97416)
+- [`document\xml\xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121486)
 
   Registers a callback for URI input file handling
 
   **Result:** the old value of the registration function
 
-  **Call shape [`xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97416):**
+  **Call shape [`xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121486):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
@@ -1155,13 +1155,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_029187799f4659ad).
 
-- [`document\xml\xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99148)
+- [`document\xml\xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116867)
 
   Create a buffered parser input for the progressive parsing for the input from an I/O handler
 
   **Result:** the new parser input or NULL
 
-  **Call shape [`xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99148):**
+  **Call shape [`xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116867):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
@@ -1173,13 +1173,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_255bf2c48dd7641e).
 
-- [`document\xml\xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L98141)
+- [`document\xml\xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L108718)
 
   Create a parser input buffer for parsing from a memory area.
 
   **Result:** the new parser input or NULL in case of error.
 
-  **Call shape [`xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L98141):**
+  **Call shape [`xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L108718):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
@@ -1191,13 +1191,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c326af8f7db16ae3).
 
-- [`document\xml\xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L98150)
+- [`document\xml\xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L108727)
 
   Create a parser input buffer for parsing from a memory area.
 
   **Result:** the new parser input or NULL in case of error.
 
-  **Call shape [`xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L98150):**
+  **Call shape [`xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L108727):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
@@ -1209,14 +1209,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91011754c7adca40).
 
-- [`document\xml\xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L104025)
+- [`document\xml\xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L114536)
 
   Grow up the content of the input buffer, the old data are preserved This routine handle the I18N transcoding to internal UTF-8 This routine is used when operating the parser in normal (pull) mode
 
   **Result:** the number of chars read and stored in the buffer, or -1
   in case of error.
 
-  **Call shape [`xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L104025):**
+  **Call shape [`xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L114536):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
@@ -1228,14 +1228,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ac8f86d4b9abbfb).
 
-- [`document\xml\xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L104050)
+- [`document\xml\xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L114561)
 
   Push the content of the arry in the input buffer This routine handle the I18N transcoding to internal UTF-8 This is used when operating the parser in progressive (push) mode.
 
   **Result:** the number of chars read and stored in the buffer, or -1
   in case of error.
 
-  **Call shape [`xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L104050):**
+  **Call shape [`xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L114561):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
@@ -1247,14 +1247,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_773fe6fafe523cc9).
 
-- [`document\xml\xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L104033)
+- [`document\xml\xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L114544)
 
   Same as #xmlParserInputBufferGrow.
 
   **Result:** the number of chars read and stored in the buffer, or -1
   in case of error.
 
-  **Call shape [`xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L104033):**
+  **Call shape [`xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L114544):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputBufferRead(input_in input_len)
@@ -1266,14 +1266,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a23be77ad9709db).
 
-- [`document\xml\xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L104077)
+- [`document\xml\xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L114588)
 
   This function increase the input for the parser. It tries to preserve pointers to the input buffer, and keep already read data
 
   **Result:** the amount of char read, or -1 in case of error, 0 indicate the
   end of this entity
 
-  **Call shape [`xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L104077):**
+  **Call shape [`xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L114588):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputGrow(input_in input_len)
@@ -1285,11 +1285,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d91fccfdbad40026).
 
-- [`document\xml\xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L104063)
+- [`document\xml\xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L114574)
 
   Input functions
 
-  **Call shape [`xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L104063):**
+  **Call shape [`xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L114574):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputRead(input_in input_len)
@@ -1301,11 +1301,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_249ee86a49156b47).
 
-- [`document\xml\xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L108283)
+- [`document\xml\xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L119643)
 
   This function removes used input for the parser.
 
-  **Call shape [`xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L108283):**
+  **Call shape [`xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L119643):**
 
   ```lm2
   document\xml\libxml2\xmlParserInputShrink(input_in)
@@ -1317,13 +1317,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_328781b95db59142).
 
-- [`document\xml\xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97427)
+- [`document\xml\xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121497)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97427):**
+  **Call shape [`xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121497):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
@@ -1343,13 +1343,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `URL`, `encoding`, `options`, `size`, `buffer`, `filename`, `fd`, `chunk` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `sax`, `user_data`, `ioread`, `ioclose`, `ioctx` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\xml\xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L96231)
+- [`document\xml\xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L107307)
 
   Parse a File, producing a xml_doc
 
   **Result:** Any errors found during parsing.
 
-  **Call shape [`apr_xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L96231):**
+  **Call shape [`apr_xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L107307):**
 
   ```lm2
   document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
@@ -1361,14 +1361,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_36e7bcad6e0d9fe8).
 
-- [`document\xml\xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L101790)
+- [`document\xml\xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L112363)
 
   Parse a well-balanced chunk of an XML document called by the parser The allowed sequence for the Well Balanced Chunk is the one defined by the content production in the XML grammar:
 
   **Result:** 0 if the chunk is well balanced, -1 in case of args problem and
   the parser error code otherwise
 
-  **Call shape [`xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L101790):**
+  **Call shape [`xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L112363):**
 
   ```lm2
   document\xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
@@ -1380,14 +1380,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f8d6ee9c04d019c9).
 
-- [`document\xml\xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L101839)
+- [`document\xml\xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L112387)
 
   Parse a well-balanced chunk of an XML document
 
   **Result:** 0 if the chunk is well balanced, or thehe parser error code
   otherwise.
 
-  **Call shape [`xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L101839):**
+  **Call shape [`xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L112387):**
 
   ```lm2
   document\xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
@@ -1399,13 +1399,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ceb9c5952b34456c).
 
-- [`document\xml\xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L103164)
+- [`document\xml\xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L113746)
 
   Parse a chunk of memory in push parser mode.
 
   **Result:** an xmlParserErrors code (0 on success).
 
-  **Call shape [`xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L103164):**
+  **Call shape [`xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L113746):**
 
   ```lm2
   document\xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
@@ -1417,13 +1417,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_22319693fbff3cb5).
 
-- [`document\xml\xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L96735)
+- [`document\xml\xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L117675)
 
   Basic parsing Interfaces
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L96735):**
+  **Call shape [`xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L117675):**
 
   ```lm2
   document\xml\libxml2\xmlParseDoc(input_cur)
@@ -1435,11 +1435,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_18bc299459598d7a).
 
-- [`document\xml\xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L107900)
+- [`document\xml\xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L119228)
 
   Parse a DOCTYPE declaration
 
-  **Call shape [`xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L107900):**
+  **Call shape [`xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L119228):**
 
   ```lm2
   document\xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
@@ -1451,13 +1451,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3f6addf2fab354d6).
 
-- [`document\xml\xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L108145)
+- [`document\xml\xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L119363)
 
   Less common routines and SAX interfaces
 
   **Result:** 0, -1 in case of error.
 
-  **Call shape [`xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L108145):**
+  **Call shape [`xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L119363):**
 
   ```lm2
   document\xml\libxml2\xmlParseDocument(input_ctxt)
@@ -1469,14 +1469,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_288d421a26e79d05).
 
-- [`document\xml\xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L96471)
+- [`document\xml\xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L107958)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time.
 
   **Result:** the resulting document tree if the file was wellformed,
   NULL otherwise.
 
-  **Call shape [`xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L96471):**
+  **Call shape [`xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L107958):**
 
   ```lm2
   document\xml\libxml2\xmlParseFile(input_filename)
@@ -1488,13 +1488,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1d43ad08f523e3c).
 
-- [`document\xml\xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L97964)
+- [`document\xml\xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L108539)
 
   Parse an XML in-memory block and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L97964):**
+  **Call shape [`xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L108539):**
 
   ```lm2
   document\xml\libxml2\xmlParseMemory(input_buffer input_size)
@@ -1506,13 +1506,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21d6a658ecffcfbd).
 
-- [`document\xml\xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L98422)
+- [`document\xml\xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L109909)
 
   Convenience function to parse an XML document from a zero-terminated string.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L98422):**
+  **Call shape [`xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L109909):**
 
   ```lm2
   document\xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
@@ -1524,13 +1524,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_45388286e6f224c8).
 
-- [`document\xml\xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L99236)
+- [`document\xml\xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L109021)
 
   Parse an XML from a file descriptor and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L99236):**
+  **Call shape [`xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L109021):**
 
   ```lm2
   document\xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
@@ -1542,13 +1542,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f47d8fafcd2f5c79).
 
-- [`document\xml\xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L97782)
+- [`document\xml\xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L108386)
 
   Convenience function to parse an XML file from the filesystem or a global, user-defined resource loader.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L97782):**
+  **Call shape [`xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L108386):**
 
   ```lm2
   document\xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
@@ -1560,13 +1560,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_55e741b9a069731c).
 
-- [`document\xml\xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L99108)
+- [`document\xml\xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L116827)
 
   Parse an XML document from I/O functions and context and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L99108):**
+  **Call shape [`xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L116827):**
 
   ```lm2
   document\xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
@@ -1578,13 +1578,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e07d333cda9bde2).
 
-- [`document\xml\xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L98105)
+- [`document\xml\xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L108648)
 
   Parse an XML in-memory document and build a tree. The input buffer must not contain a terminating null byte.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L98105):**
+  **Call shape [`xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L108648):**
 
   ```lm2
   document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
@@ -1605,11 +1605,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `sax`, `user_data` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 | `name`, `data`, `len`, `localname`, `prefix`, `URI`, `publicId`, `systemId` | Syntax-event data: name/namespace, text and length or attribute/namespace arrays with their counts. |
 
-- [`document\xml\xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L106322)
+- [`document\xml\xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L117007)
 
   Initialize the default SAX2 handler
 
-  **Call shape [`xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L106322):**
+  **Call shape [`xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L117007):**
 
   ```lm2
   document\xml\libxml2\xmlDefaultSAXHandlerInit()
@@ -1621,11 +1621,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9cdd0b2fd2e71cef).
 
-- [`document\xml\xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L99518)
+- [`document\xml\xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L109636)
 
   An attribute definition has been parsed
 
-  **Call shape [`xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L99518):**
+  **Call shape [`xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L109636):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
@@ -1637,11 +1637,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c84f8c462134ce35).
 
-- [`document\xml\xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L99674)
+- [`document\xml\xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109534)
 
   called when a pcdata block has been parsed
 
-  **Call shape [`xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L99674):**
+  **Call shape [`xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109534):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
@@ -1653,11 +1653,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16ca3f2e3cc30747).
 
-- [`document\xml\xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L99654)
+- [`document\xml\xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L109514)
 
   receiving some chars from the parser.
 
-  **Call shape [`xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L99654):**
+  **Call shape [`xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L109514):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
@@ -1669,11 +1669,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2884f0b5e6900a03).
 
-- [`document\xml\xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L99630)
+- [`document\xml\xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L109490)
 
   A #xmlSAX2Comment has been parsed.
 
-  **Call shape [`xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L99630):**
+  **Call shape [`xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L109490):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2Comment(input_ctx input_value)
@@ -1685,11 +1685,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9bd299b46488aa61).
 
-- [`document\xml\xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L99534)
+- [`document\xml\xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L109570)
 
   An element definition has been parsed
 
-  **Call shape [`xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L99534):**
+  **Call shape [`xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L109570):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
@@ -1701,11 +1701,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4a15997001572432).
 
-- [`document\xml\xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L106796)
+- [`document\xml\xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L117481)
 
   called when the document end has been detected.
 
-  **Call shape [`xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L106796):**
+  **Call shape [`xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L117481):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2EndDocument(input_ctx)
@@ -1717,9 +1717,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2773a702b8ac3fb3).
 
-- [`document\xml\xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L99587)
+- [`document\xml\xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L109447)
 
-  **Call shape [`xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L99587):**
+  **Call shape [`xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L109447):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
@@ -1731,9 +1731,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_462ad1d6b0014bd8).
 
-- [`document\xml\xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L99463)
+- [`document\xml\xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L109651)
 
-  **Call shape [`xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L99463):**
+  **Call shape [`xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L109651):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
@@ -1745,11 +1745,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2c95ba77a451601).
 
-- [`document\xml\xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L99478)
+- [`document\xml\xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L109666)
 
   Callback on external subset declaration.
 
-  **Call shape [`xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L99478):**
+  **Call shape [`xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L109666):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
@@ -1761,13 +1761,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4fe867711b829aee).
 
-- [`document\xml\xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L106753)
+- [`document\xml\xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117387)
 
   Provide the column number of the current parsing point.
 
   **Result:** an int
 
-  **Call shape [`xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L106753):**
+  **Call shape [`xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L117387):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
@@ -1779,13 +1779,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3590593f0b3691eb).
 
-- [`document\xml\xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L106760)
+- [`document\xml\xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117394)
 
   Provide the line number of the current parsing point.
 
   **Result:** an int
 
-  **Call shape [`xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L106760):**
+  **Call shape [`xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L117394):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
@@ -1797,9 +1797,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bce850cf11405c1f).
 
-- [`document\xml\xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L106724)
+- [`document\xml\xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L117448)
 
-  **Call shape [`xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L106724):**
+  **Call shape [`xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L117448):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetPublicId(input_ctx)
@@ -1811,13 +1811,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5aa9728af4370530).
 
-- [`document\xml\xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L106731)
+- [`document\xml\xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L117455)
 
   Provides the system ID, basically URL or filename e.g. http://www.sgmlsource.com/dtds/memo.dtd
 
   **Result:** a xmlChar *
 
-  **Call shape [`xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L106731):**
+  **Call shape [`xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L117455):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetSystemId(input_ctx)
@@ -1829,13 +1829,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_46fae306a6c4655c).
 
-- [`document\xml\xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L106767)
+- [`document\xml\xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L117401)
 
   Does this document has an external subset
 
   **Result:** 1 if true
 
-  **Call shape [`xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L106767):**
+  **Call shape [`xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L117401):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
@@ -1847,13 +1847,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb076e4e487e916c).
 
-- [`document\xml\xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L106774)
+- [`document\xml\xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L117408)
 
   Does this document has an internal subset
 
   **Result:** 1 if true
 
-  **Call shape [`xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L106774):**
+  **Call shape [`xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L117408):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
@@ -1865,9 +1865,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8e12b6f8a12e3152).
 
-- [`document\xml\xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L99661)
+- [`document\xml\xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L109521)
 
-  **Call shape [`xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L99661):**
+  **Call shape [`xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L109521):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
@@ -1879,11 +1879,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76703f33439477a9).
 
-- [`document\xml\xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L104411)
+- [`document\xml\xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L114889)
 
   Initialize the default XML SAX2 handler
 
-  **Call shape [`xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L104411):**
+  **Call shape [`xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L114889):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
@@ -1895,11 +1895,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a1ab7585f579948).
 
-- [`document\xml\xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L108452)
+- [`document\xml\xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L119812)
 
   Initialize the default HTML SAX2 handler
 
-  **Call shape [`xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L108452):**
+  **Call shape [`xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L119812):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
@@ -1911,11 +1911,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2bebeb4124c5b1a4).
 
-- [`document\xml\xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L99487)
+- [`document\xml\xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L109675)
 
   Callback on internal subset declaration.
 
-  **Call shape [`xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L99487):**
+  **Call shape [`xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L109675):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
@@ -1927,13 +1927,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_702faf2738add466).
 
-- [`document\xml\xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L106781)
+- [`document\xml\xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L117415)
 
   Is this document tagged standalone ?
 
   **Result:** 1 if true
 
-  **Call shape [`xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L106781):**
+  **Call shape [`xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L117415):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2IsStandalone(input_ctx)
@@ -1945,11 +1945,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef1057aa326b2232).
 
-- [`document\xml\xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L99401)
+- [`document\xml\xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L109614)
 
   A processing instruction has been parsed.
 
-  **Call shape [`xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L99401):**
+  **Call shape [`xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L109614):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
@@ -1961,11 +1961,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b860efe2f0ee57dc).
 
-- [`document\xml\xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L99619)
+- [`document\xml\xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L109479)
 
   called when an entity #xmlSAX2Reference is detected.
 
-  **Call shape [`xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L99619):**
+  **Call shape [`xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L109479):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2Reference(input_ctx input_name)
@@ -1977,9 +1977,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_79a068aaa8f11012).
 
-- [`document\xml\xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L99761)
+- [`document\xml\xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L109755)
 
-  **Call shape [`xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L99761):**
+  **Call shape [`xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L109755):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
@@ -1991,11 +1991,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ade1896d5c42f194).
 
-- [`document\xml\xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L106802)
+- [`document\xml\xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L117487)
 
   called when the document start being processed.
 
-  **Call shape [`xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L106802):**
+  **Call shape [`xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L117487):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2StartDocument(input_ctx)
@@ -2007,11 +2007,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ad97a0ad3060c042).
 
-- [`document\xml\xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L99549)
+- [`document\xml\xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L109744)
 
   Called when an opening tag has been processed.
 
-  **Call shape [`xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L99549):**
+  **Call shape [`xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L109744):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
@@ -2023,11 +2023,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3778c790fea0841a).
 
-- [`document\xml\xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L99428)
+- [`document\xml\xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L109711)
 
   SAX2 callback when an element start has been detected by the parser. It provides the namespace information for the element, as well as the new namespace declarations on the element.
 
-  **Call shape [`xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L99428):**
+  **Call shape [`xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L109711):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
@@ -2039,13 +2039,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c83bdf06a4b8eaf3).
 
-- [`document\xml\xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L97634)
+- [`document\xml\xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L108319)
 
   Has no effect.
 
   **Result:** 2 in case of success and -1 in case of error.
 
-  **Call shape [`xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L97634):**
+  **Call shape [`xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L108319):**
 
   ```lm2
   document\xml\libxml2\xmlSAXDefaultVersion(input_version)
@@ -2057,13 +2057,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0f70771d833b558a).
 
-- [`document\xml\xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L104312)
+- [`document\xml\xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L114983)
 
   Parse an XML in-memory document and build a tree. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L104312):**
+  **Call shape [`xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L114983):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
@@ -2075,13 +2075,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_340bdafd4a3aa3a3).
 
-- [`document\xml\xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L104366)
+- [`document\xml\xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L114804)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L104366):**
+  **Call shape [`xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L114804):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
@@ -2093,13 +2093,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_958dfeeeb90f4e54).
 
-- [`document\xml\xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L104386)
+- [`document\xml\xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L114864)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L104386):**
+  **Call shape [`xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L114864):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
@@ -2111,13 +2111,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37a81fd77de5657e).
 
-- [`document\xml\xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L104295)
+- [`document\xml\xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L114823)
 
   Parse an XML in-memory block and use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L104295):**
+  **Call shape [`xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L114823):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
@@ -2129,13 +2129,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c723d5ae2aaf4b37).
 
-- [`document\xml\xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L104333)
+- [`document\xml\xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L114844)
 
   Parse an XML in-memory block and use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L104333):**
+  **Call shape [`xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L114844):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
@@ -2147,13 +2147,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_51d15bb60bc44508).
 
-- [`document\xml\xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L104466)
+- [`document\xml\xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L114906)
 
   Parse an XML file and call the given SAX handler routines. Automatic support for ZLIB/Compress compressed document is provided
 
   **Result:** 0 in case of success or a error number otherwise
 
-  **Call shape [`xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L104466):**
+  **Call shape [`xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L114906):**
 
   ```lm2
   document\xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
@@ -2165,13 +2165,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fd33c78b4fa9750f).
 
-- [`document\xml\xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L104449)
+- [`document\xml\xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L114924)
 
   Parse an XML in-memory buffer and call the given SAX handler routines.
 
   **Result:** 0 in case of success or a error number otherwise
 
-  **Call shape [`xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L104449):**
+  **Call shape [`xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L114924):**
 
   ```lm2
   document\xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
@@ -2183,13 +2183,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12c51bd54b9b3a4a).
 
-- [`document\xml\xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L104400)
+- [`document\xml\xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L114878)
 
   Initialize the default XML SAX handler according to the version
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L104400):**
+  **Call shape [`xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L114878):**
 
   ```lm2
   document\xml\libxml2\xmlSAXVersion(input_hdlr input_version)
@@ -2209,13 +2209,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `len`, `filename`, `options` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `name`, `publicId`, `value`, `len`, `systemId`, `data` | Syntax-event data: name/namespace, text and length or attribute/namespace arrays with their counts. |
 
-- [`document\xml\xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L103904)
+- [`document\xml\xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L114099)
 
   Really core function shared with HTML parser.
 
   **Result:** the current char value and its length
 
-  **Call shape [`xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L103904):**
+  **Call shape [`xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L114099):**
 
   ```lm2
   document\xml\libxml2\xmlCurrentChar(input_ctxt input_len)
@@ -2227,11 +2227,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b77e1fd73bedeb4e).
 
-- [`document\xml\xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L107876)
+- [`document\xml\xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L119204)
 
   Skip to the next char input char.
 
-  **Call shape [`xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L107876):**
+  **Call shape [`xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L119204):**
 
   ```lm2
   document\xml\libxml2\xmlNextChar(input_ctxt)
@@ -2243,14 +2243,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_68acf4430ea3d35d).
 
-- [`document\xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L107986)
+- [`document\xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L119430)
 
   Parse a value for an attribute Note: the parser won't do substitution of entities here, this will be handled later in #xmlStringGetNodeList
 
   **Result:** the AttValue parsed or NULL. The value has to be freed by the
   caller.
 
-  **Call shape [`xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L107986):**
+  **Call shape [`xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L119430):**
 
   ```lm2
   document\xml\libxml2\xmlParseAttValue(input_ctxt)
@@ -2262,13 +2262,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_032d802dcc9febf4).
 
-- [`document\xml\xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L103944)
+- [`document\xml\xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L114157)
 
   Parse an attribute
 
   **Result:** the attribute name, and the value in *value.
 
-  **Call shape [`xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L103944):**
+  **Call shape [`xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L114157):**
 
   ```lm2
   document\xml\libxml2\xmlParseAttribute(input_ctxt input_value)
@@ -2280,11 +2280,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aebcccbcb0fbaf5b).
 
-- [`document\xml\xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L107882)
+- [`document\xml\xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L119210)
 
   Parse an attribute list declaration for an element. Always consumes '<!'.
 
-  **Call shape [`xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L107882):**
+  **Call shape [`xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L119210):**
 
   ```lm2
   document\xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
@@ -2296,13 +2296,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a473602a9e6a58a0).
 
-- [`document\xml\xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L103975)
+- [`document\xml\xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L114188)
 
   Parse the Attribute list def for an element
 
   **Result:** the attribute type
 
-  **Call shape [`xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L103975):**
+  **Call shape [`xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L114188):**
 
   ```lm2
   document\xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
@@ -2314,11 +2314,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c8d0103028b3ac22).
 
-- [`document\xml\xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L107888)
+- [`document\xml\xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L119216)
 
   Parse escaped pure raw content. Always consumes '<!['.
 
-  **Call shape [`xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L107888):**
+  **Call shape [`xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L119216):**
 
   ```lm2
   document\xml\libxml2\xmlParseCDSect(input_ctxt)
@@ -2330,9 +2330,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b2e9c2dc953020b0).
 
-- [`document\xml\xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L103534)
+- [`document\xml\xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L113758)
 
-  **Call shape [`xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L103534):**
+  **Call shape [`xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L113758):**
 
   ```lm2
   document\xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
@@ -2344,14 +2344,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4afd56e0d682b836).
 
-- [`document\xml\xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L96518)
+- [`document\xml\xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L108005)
 
   Compare the string to the encoding schemes already known. Note that the comparison is case insensitive accordingly to the section [XML] 4.3.3 Character Encoding in Entities.
 
   **Result:** one of the xmlCharEncoding values or XML_CHAR_ENCODING_NONE
   if not recognized.
 
-  **Call shape [`xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L96518):**
+  **Call shape [`xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L108005):**
 
   ```lm2
   document\xml\libxml2\xmlParseCharEncoding(input_name)
@@ -2363,13 +2363,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5dd23f32443260f6).
 
-- [`document\xml\xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L107783)
+- [`document\xml\xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L119143)
 
   Parse a numeric character reference. Always consumes '&'.
 
   **Result:** the value parsed (as an int), 0 in case of error
 
-  **Call shape [`xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L107783):**
+  **Call shape [`xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L119143):**
 
   ```lm2
   document\xml\libxml2\xmlParseCharRef(input_ctxt)
@@ -2381,11 +2381,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_53c56ad7fe277fbf).
 
-- [`document\xml\xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L107894)
+- [`document\xml\xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L119222)
 
   Parse an XML (SGML) comment. Always consumes '<!'.
 
-  **Call shape [`xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L107894):**
+  **Call shape [`xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L119222):**
 
   ```lm2
   document\xml\libxml2\xmlParseComment(input_ctxt)
@@ -2397,11 +2397,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_71764fbb3bf78f73).
 
-- [`document\xml\xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L108266)
+- [`document\xml\xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L119614)
 
   Parse XML element content. This is useful if you're only interested in custom SAX callbacks. If you want a node list, use #xmlCtxtParseContent.
 
-  **Call shape [`xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L108266):**
+  **Call shape [`xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L119614):**
 
   ```lm2
   document\xml\libxml2\xmlParseContent(input_ctxt)
@@ -2413,14 +2413,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c464709cb411a9b).
 
-- [`document\xml\xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L103931)
+- [`document\xml\xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L114144)
 
   Parse an attribute default declaration
 
   **Result:** XML_ATTRIBUTE_NONE, XML_ATTRIBUTE_REQUIRED, XML_ATTRIBUTE_IMPLIED
   or XML_ATTRIBUTE_FIXED.
 
-  **Call shape [`xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L103931):**
+  **Call shape [`xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L114144):**
 
   ```lm2
   document\xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
@@ -2432,11 +2432,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db49f1411306e706).
 
-- [`document\xml\xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L107906)
+- [`document\xml\xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L119234)
 
   Parse an XML element
 
-  **Call shape [`xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L107906):**
+  **Call shape [`xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L119234):**
 
   ```lm2
   document\xml\libxml2\xmlParseElement(input_ctxt)
@@ -2448,14 +2448,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b65a0fe961ca346a).
 
-- [`document\xml\xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L103559)
+- [`document\xml\xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L113783)
 
   Parse the declaration for a Mixed Element content The leading '(' and spaces have been skipped in #xmlParseElementContentDecl
 
   **Result:** the tree of xmlElementContent describing the element
   hierarchy.
 
-  **Call shape [`xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L103559):**
+  **Call shape [`xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L113783):**
 
   ```lm2
   document\xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
@@ -2467,13 +2467,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_489b4babbd741b4b).
 
-- [`document\xml\xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L103222)
+- [`document\xml\xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L114071)
 
   Parse the declaration for an Element content either Mixed or Children, the cases EMPTY and ANY are handled directly in #xmlParseElementDecl
 
   **Result:** an xmlElementTypeVal value or -1 on error
 
-  **Call shape [`xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L103222):**
+  **Call shape [`xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L114071):**
 
   ```lm2
   document\xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
@@ -2485,13 +2485,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ba2bc5fd8a25fab).
 
-- [`document\xml\xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107790)
+- [`document\xml\xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L119150)
 
   Parse an element declaration. Always consumes '<!'.
 
   **Result:** the type of the element, or -1 in case of error
 
-  **Call shape [`xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107790):**
+  **Call shape [`xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L119150):**
 
   ```lm2
   document\xml\libxml2\xmlParseElementDecl(input_ctxt)
@@ -2503,13 +2503,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ae2a2568e96dbcb).
 
-- [`document\xml\xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L103568)
+- [`document\xml\xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L113792)
 
   Parse the declaration for a Mixed Element content The leading '(' and spaces have been skipped in #xmlParseElementContentDecl
 
   **Result:** the list of the xmlElementContent describing the element choices
 
-  **Call shape [`xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L103568):**
+  **Call shape [`xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L113792):**
 
   ```lm2
   document\xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
@@ -2521,13 +2521,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d94fac5839a88bda).
 
-- [`document\xml\xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L107993)
+- [`document\xml\xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L119437)
 
   Parse the XML encoding name
 
   **Result:** the encoding name value or NULL
 
-  **Call shape [`xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L107993):**
+  **Call shape [`xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L119437):**
 
   ```lm2
   document\xml\libxml2\xmlParseEncName(input_ctxt)
@@ -2539,13 +2539,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_89128a469397e2b9).
 
-- [`document\xml\xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L107839)
+- [`document\xml\xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L119397)
 
   Parse the XML encoding declaration
 
   **Result:** the encoding value or NULL
 
-  **Call shape [`xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L107839):**
+  **Call shape [`xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L119397):**
 
   ```lm2
   document\xml\libxml2\xmlParseEncodingDecl(input_ctxt)
@@ -2557,11 +2557,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4dd603e72adefd47).
 
-- [`document\xml\xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L107912)
+- [`document\xml\xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L119240)
 
   Parse an end of tag
 
-  **Call shape [`xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L107912):**
+  **Call shape [`xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L119240):**
 
   ```lm2
   document\xml\libxml2\xmlParseEndTag(input_ctxt)
@@ -2573,13 +2573,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4713b08e7cd6d1eb).
 
-- [`document\xml\xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L103983)
+- [`document\xml\xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L114196)
 
   Parse an Enumerated attribute type.
 
   **Result:** XML_ATTRIBUTE_ENUMERATION or XML_ATTRIBUTE_NOTATION
 
-  **Call shape [`xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L103983):**
+  **Call shape [`xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L114196):**
 
   ```lm2
   document\xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
@@ -2591,13 +2591,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b618041504fa622e).
 
-- [`document\xml\xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L108059)
+- [`document\xml\xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L119493)
 
   Parse an Enumeration attribute type.
 
   **Result:** the enumeration attribute tree built while parsing
 
-  **Call shape [`xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L108059):**
+  **Call shape [`xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L119493):**
 
   ```lm2
   document\xml\libxml2\xmlParseEnumerationType(input_ctxt)
@@ -2609,14 +2609,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_78126ec950c7b238).
 
-- [`document\xml\xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L107798)
+- [`document\xml\xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L119158)
 
   Parse a general parsed entity An external general parsed entity is well-formed if it matches the production labeled extParsedEnt.
 
   **Result:** 0, -1 in case of error. the parser context is augmented
   as a result of the parsing.
 
-  **Call shape [`xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L107798):**
+  **Call shape [`xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L119158):**
 
   ```lm2
   document\xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
@@ -2628,7 +2628,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7474414f5607ec3c).
 
-- [`document\xml\xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L103961)
+- [`document\xml\xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L114174)
 
   Parse an External ID or a Public ID
 
@@ -2636,7 +2636,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   case publicID receives PubidLiteral, is strict is off
   it is possible to return NULL and have publicID set.
 
-  **Call shape [`xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L103961):**
+  **Call shape [`xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L114174):**
 
   ```lm2
   document\xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
@@ -2648,11 +2648,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7ccd9ecf3ffbdb4a).
 
-- [`document\xml\xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L103291)
+- [`document\xml\xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114005)
 
   Parse Markup declarations from an external subset
 
-  **Call shape [`xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L103291):**
+  **Call shape [`xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114005):**
 
   ```lm2
   document\xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
@@ -2664,14 +2664,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5abdfa982f86a8b4).
 
-- [`document\xml\xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L102597)
+- [`document\xml\xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L113108)
 
   Parse a well-balanced chunk of an XML document within the context (DTD, namespaces, etc ...) of the given node.
 
   **Result:** XML_ERR_OK if the chunk is well balanced, and the parser
   error code otherwise
 
-  **Call shape [`xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L102597):**
+  **Call shape [`xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L113108):**
 
   ```lm2
   document\xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
@@ -2683,11 +2683,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_39e2cca0473bb1e1).
 
-- [`document\xml\xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L107924)
+- [`document\xml\xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L119252)
 
   Parse markup declarations. Always consumes '<!' or '<?'.
 
-  **Call shape [`xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L107924):**
+  **Call shape [`xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L119252):**
 
   ```lm2
   document\xml\libxml2\xmlParseMarkupDecl(input_ctxt)
@@ -2699,11 +2699,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_98d5d52a9734365d).
 
-- [`document\xml\xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L107930)
+- [`document\xml\xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L119258)
 
   Parse an XML Misc* optional field.
 
-  **Call shape [`xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L107930):**
+  **Call shape [`xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L119258):**
 
   ```lm2
   document\xml\libxml2\xmlParseMisc(input_ctxt)
@@ -2715,13 +2715,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df034e26eb42f4c9).
 
-- [`document\xml\xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L107846)
+- [`document\xml\xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L119404)
 
   Generic production rules.
 
   **Result:** the Name parsed or NULL
 
-  **Call shape [`xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L107846):**
+  **Call shape [`xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L119404):**
 
   ```lm2
   document\xml\libxml2\xmlParseName(input_ctxt)
@@ -2733,13 +2733,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa3b781e9da20c74).
 
-- [`document\xml\xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L108000)
+- [`document\xml\xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L119444)
 
   Parse an XML Nmtoken.
 
   **Result:** the Nmtoken parsed or NULL
 
-  **Call shape [`xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L108000):**
+  **Call shape [`xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L119444):**
 
   ```lm2
   document\xml\libxml2\xmlParseNmtoken(input_ctxt)
@@ -2751,11 +2751,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_99a8cea03c7e5938).
 
-- [`document\xml\xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L107942)
+- [`document\xml\xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L119270)
 
   Parse a parameter entity reference.
 
-  **Call shape [`xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L107942):**
+  **Call shape [`xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L119270):**
 
   ```lm2
   document\xml\libxml2\xmlParsePEReference(input_ctxt)
@@ -2767,11 +2767,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2825f360ba645a5e).
 
-- [`document\xml\xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L107948)
+- [`document\xml\xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L119276)
 
   Parse an XML Processing Instruction.
 
-  **Call shape [`xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L107948):**
+  **Call shape [`xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L119276):**
 
   ```lm2
   document\xml\libxml2\xmlParsePI(input_ctxt)
@@ -2783,13 +2783,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d7d5b1b0965e04ca).
 
-- [`document\xml\xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L107853)
+- [`document\xml\xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L119411)
 
   Parse the name of a PI
 
   **Result:** the PITarget name or NULL
 
-  **Call shape [`xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L107853):**
+  **Call shape [`xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L119411):**
 
   ```lm2
   document\xml\libxml2\xmlParsePITarget(input_ctxt)
@@ -2801,13 +2801,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_02577243029ec963).
 
-- [`document\xml\xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L108007)
+- [`document\xml\xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L119451)
 
   Parse an XML public literal
 
   **Result:** the PubidLiteral parsed or NULL.
 
-  **Call shape [`xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L108007):**
+  **Call shape [`xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L119451):**
 
   ```lm2
   document\xml\libxml2\xmlParsePubidLiteral(input_ctxt)
@@ -2819,11 +2819,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d87fba215a57bfb).
 
-- [`document\xml\xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L107956)
+- [`document\xml\xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L119284)
 
   Parse and handle entity references in content, depending on the SAX interface, this may end-up in a call to character() if this is a CharRef, a predefined entity, if there is no reference() callback. or if the parser was asked to switch to that mode.
 
-  **Call shape [`xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L107956):**
+  **Call shape [`xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L119284):**
 
   ```lm2
   document\xml\libxml2\xmlParseReference(input_ctxt)
@@ -2835,7 +2835,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0239f065fada6152).
 
-- [`document\xml\xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L107807)
+- [`document\xml\xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L119167)
 
   Parse the XML standalone declaration
 
@@ -2845,7 +2845,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   (A standalone value of -2 means that the XML declaration was found,
   but no value was specified for the standalone attribute).
 
-  **Call shape [`xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L107807):**
+  **Call shape [`xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L119167):**
 
   ```lm2
   document\xml\libxml2\xmlParseSDDecl(input_ctxt)
@@ -2857,13 +2857,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2db342054f4fbacf).
 
-- [`document\xml\xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L107860)
+- [`document\xml\xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L119418)
 
   Parse a start tag. Always consumes '<'.
 
   **Result:** the element name parsed
 
-  **Call shape [`xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L107860):**
+  **Call shape [`xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L119418):**
 
   ```lm2
   document\xml\libxml2\xmlParseStartTag(input_ctxt)
@@ -2875,13 +2875,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c44e30a3c7322a88).
 
-- [`document\xml\xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L108014)
+- [`document\xml\xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L119458)
 
   Parse an XML Literal
 
   **Result:** the SystemLiteral parsed or NULL
 
-  **Call shape [`xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L108014):**
+  **Call shape [`xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L119458):**
 
   ```lm2
   document\xml\libxml2\xmlParseSystemLiteral(input_ctxt)
@@ -2893,11 +2893,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76f7f38a71eb7349).
 
-- [`document\xml\xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L107962)
+- [`document\xml\xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L119290)
 
   Parse an XML declaration header for external entities
 
-  **Call shape [`xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L107962):**
+  **Call shape [`xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L119290):**
 
   ```lm2
   document\xml\libxml2\xmlParseTextDecl(input_ctxt)
@@ -2909,13 +2909,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_529a9e6de7e49d0f).
 
-- [`document\xml\xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L96561)
+- [`document\xml\xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L108048)
 
   Parse an URI based on RFC 3986
 
   **Result:** a newly built xmlURI or NULL in case of error
 
-  **Call shape [`xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L96561):**
+  **Call shape [`xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L108048):**
 
   ```lm2
   document\xml\libxml2\xmlParseURI(input_str)
@@ -2927,13 +2927,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc7c0a78eb767e32).
 
-- [`document\xml\xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L98040)
+- [`document\xml\xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L108615)
 
   Parse an URI but allows to keep intact the original fragments.
 
   **Result:** a newly built xmlURI or NULL in case of error
 
-  **Call shape [`xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L98040):**
+  **Call shape [`xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L108615):**
 
   ```lm2
   document\xml\libxml2\xmlParseURIRaw(input_str input_raw)
@@ -2945,13 +2945,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_53a5a65b2479f27b).
 
-- [`document\xml\xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L105735)
+- [`document\xml\xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L116246)
 
   Parse an URI reference string based on RFC 3986 and fills in the appropriate fields of the `uri` structure
 
   **Result:** 0 or the error code
 
-  **Call shape [`xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L105735):**
+  **Call shape [`xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L116246):**
 
   ```lm2
   document\xml\libxml2\xmlParseURIReference(input_uri input_str)
@@ -2963,14 +2963,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3aa055129c004ca6).
 
-- [`document\xml\xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L98275)
+- [`document\xml\xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L108783)
 
   Parse an URI based on RFC 3986
 
   **Result:** 0 on success, an error code (typically 1) if the URI is invalid
   or -1 if a memory allocation failed.
 
-  **Call shape [`xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L98275):**
+  **Call shape [`xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L108783):**
 
   ```lm2
   document\xml\libxml2\xmlParseURISafe(input_str input_uri)
@@ -2982,13 +2982,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_65aa8b3144281e62).
 
-- [`document\xml\xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L108021)
+- [`document\xml\xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L119465)
 
   Parse the XML version.
 
   **Result:** the version string, e.g. "1.0"
 
-  **Call shape [`xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L108021):**
+  **Call shape [`xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L119465):**
 
   ```lm2
   document\xml\libxml2\xmlParseVersionInfo(input_ctxt)
@@ -3000,13 +3000,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2cf8e15e7ded02b1).
 
-- [`document\xml\xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L108028)
+- [`document\xml\xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L119472)
 
   Parse the XML version value.
 
   **Result:** the string giving the XML version number, or NULL
 
-  **Call shape [`xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L108028):**
+  **Call shape [`xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L119472):**
 
   ```lm2
   document\xml\libxml2\xmlParseVersionNum(input_ctxt)
@@ -3018,11 +3018,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_88f00d0f2121579f).
 
-- [`document\xml\xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L107968)
+- [`document\xml\xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L119296)
 
   Parse an XML declaration header
 
-  **Call shape [`xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L107968):**
+  **Call shape [`xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L119296):**
 
   ```lm2
   document\xml\libxml2\xmlParseXMLDecl(input_ctxt)
@@ -3034,11 +3034,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e464c6d035d88b68).
 
-- [`document\xml\xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L103890)
+- [`document\xml\xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L114412)
 
   Insert node info record into the sorted sequence
 
-  **Call shape [`xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L103890):**
+  **Call shape [`xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L114412):**
 
   ```lm2
   document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
@@ -3060,13 +3060,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac47c1e73e01d28e).
 
-- [`document\xml\xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L103758)
+- [`document\xml\xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L114280)
 
   Node infos.
 
   **Result:** an xmlParserNodeInfo block pointer or NULL
 
-  **Call shape [`xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L103758):**
+  **Call shape [`xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L114280):**
 
   ```lm2
   document\xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
@@ -3078,13 +3078,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_00c4de00582d642c).
 
-- [`document\xml\xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L104105)
+- [`document\xml\xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L114616)
 
   Find the index that the info record for the given node is or should be at in a sorted sequence.
 
   **Result:** a long indicating the position of the record
 
-  **Call shape [`xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L104105):**
+  **Call shape [`xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L114616):**
 
   ```lm2
   document\xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
@@ -3096,13 +3096,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e2b46f1ad5c948c).
 
-- [`document\xml\xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L96493)
+- [`document\xml\xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L107946)
 
   lookup the directory for that file
 
   **Result:** a new allocated string containing the directory, or NULL.
 
-  **Call shape [`xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L96493):**
+  **Call shape [`xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L107946):**
 
   ```lm2
   document\xml\libxml2\xmlParserGetDirectory(input_filename)
@@ -3114,11 +3114,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7cf98ca3553ff1ea).
 
-- [`document\xml\xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L107974)
+- [`document\xml\xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L119302)
 
   [69] PEReference ::= '%' Name ';'
 
-  **Call shape [`xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L107974):**
+  **Call shape [`xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L119302):**
 
   ```lm2
   document\xml\libxml2\xmlParserHandlePEReference(input_ctxt)
@@ -3130,11 +3130,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1ff42efb51dbfc52).
 
-- [`document\xml\xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L97255)
+- [`document\xml\xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L118195)
 
   Displays current context within the input content for error reporting.
 
-  **Call shape [`xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L97255):**
+  **Call shape [`xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L118195):**
 
   ```lm2
   document\xml\libxml2\xmlParserPrintFileContext(input_input)
@@ -3146,11 +3146,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_551a7e16045e4909).
 
-- [`document\xml\xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L97261)
+- [`document\xml\xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L118201)
 
   Displays the associated file and line information for the current input.
 
-  **Call shape [`xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L97261):**
+  **Call shape [`xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L118201):**
 
   ```lm2
   document\xml\libxml2\xmlParserPrintFileInfo(input_input)
@@ -3170,11 +3170,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_761414720c44c260).
 
-- [`document\xml\xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L108038)
+- [`document\xml\xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L119312)
 
   **Result:** the current xmlChar in the parser context
 
-  **Call shape [`xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L108038):**
+  **Call shape [`xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L119312):**
 
   ```lm2
   document\xml\libxml2\xmlPopInput(input_ctxt)
@@ -3186,13 +3186,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_74de7ac24dc91bc4).
 
-- [`document\xml\xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L103772)
+- [`document\xml\xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L114294)
 
   Push an input stream onto the stack.
 
   **Result:** -1 in case of error or the index in the input stack
 
-  **Call shape [`xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L103772):**
+  **Call shape [`xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L114294):**
 
   ```lm2
   document\xml\libxml2\xmlPushInput(input_ctxt input_input)
@@ -3204,13 +3204,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_24a3a0894360b599).
 
-- [`document\xml\xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L107814)
+- [`document\xml\xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L119174)
 
   other commodities shared between parser.c and parserInternals.
 
   **Result:** the number of space chars skipped
 
-  **Call shape [`xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L107814):**
+  **Call shape [`xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L119174):**
 
   ```lm2
   document\xml\libxml2\xmlSkipBlankChars(input_ctxt)
@@ -3222,9 +3222,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4422bd515303a3cd).
 
-- [`document\xml\xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L103368)
+- [`document\xml\xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L114038)
 
-  **Call shape [`xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L103368):**
+  **Call shape [`xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L114038):**
 
   ```lm2
   document\xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
@@ -3245,14 +3245,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `handler` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 | `flags`, `input`, `out`, `handler`, `size`, `enc`, `len`, `encoding` | An input buffer, encoding converter and parser settings. Flags/feature selects a capability, while limit sets the corresponding processing bound. |
 
-- [`document\xml\xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L107828)
+- [`document\xml\xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L119188)
 
   This function provides the current index of the parser relative to the start of the current entity. This function is computed in bytes from the beginning starting at zero and finishing at the size in byte of the file if parsing a file. The function is of constant cost if the input is UTF-8 but can be costly if run on non-UTF-8 input.
 
   **Result:** the index in bytes from the beginning of the entity or -1
   in case the index could not be computed.
 
-  **Call shape [`xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L107828):**
+  **Call shape [`xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L119188):**
 
   ```lm2
   document\xml\libxml2\xmlByteConsumed(input_ctxt)
@@ -3264,13 +3264,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5124a013d336b311).
 
-- [`document\xml\xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L96757)
+- [`document\xml\xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L117697)
 
   Checks that the value conforms to the LanguageID production:
 
   **Result:** 1 if correct 0 otherwise
 
-  **Call shape [`xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L96757):**
+  **Call shape [`xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L117697):**
 
   ```lm2
   document\xml\libxml2\xmlCheckLanguageID(input_lang)
@@ -3282,7 +3282,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9078109d94fd1820).
 
-- [`document\xml\xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L106466)
+- [`document\xml\xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L117081)
 
   Check whether thread-local storage could be allocated.
 
@@ -3290,7 +3290,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   allocation signals a typically fatal and irrecoverable out-of-memory
   situation. Don't call any library functions in this case.
 
-  **Call shape [`xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L106466):**
+  **Call shape [`xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L117081):**
 
   ```lm2
   document\xml\libxml2\xmlCheckThreadLocalStorage()
@@ -3302,9 +3302,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cdeb5dc85cc14de9).
 
-- [`document\xml\xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L106305)
+- [`document\xml\xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L116990)
 
-  **Call shape [`xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L106305):**
+  **Call shape [`xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L116990):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupGlobals()
@@ -3316,11 +3316,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2821737dc28b3c8a).
 
-- [`document\xml\xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L106601)
+- [`document\xml\xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L117256)
 
   Free global memory allocations.
 
-  **Call shape [`xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L106601):**
+  **Call shape [`xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L117256):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupParser()
@@ -3332,9 +3332,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5dae972afa3af06b).
 
-- [`document\xml\xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L106316)
+- [`document\xml\xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L117001)
 
-  **Call shape [`xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L106316):**
+  **Call shape [`xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L117001):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupThreads()
@@ -3346,11 +3346,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc1b3059b331af7f).
 
-- [`document\xml\xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L108313)
+- [`document\xml\xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L119673)
 
   Clear (release memory and reinitialize) node info sequence
 
-  **Call shape [`xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L108313):**
+  **Call shape [`xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L119673):**
 
   ```lm2
   document\xml\libxml2\xmlClearNodeInfoSeq(input_seq)
@@ -3362,9 +3362,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9dbc16cd9df1dd90).
 
-- [`document\xml\xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L99312)
+- [`document\xml\xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L109083)
 
-  **Call shape [`xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L99312):**
+  **Call shape [`xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L109083):**
 
   ```lm2
   document\xml\libxml2\xmlCopyChar(input_len input_out input_val)
@@ -3376,13 +3376,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb38d2c96f982aee).
 
-- [`document\xml\xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L100886)
+- [`document\xml\xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L111364)
 
   append the char value in the array
 
   **Result:** the number of xmlChar written
 
-  **Call shape [`xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L100886):**
+  **Call shape [`xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L111364):**
 
   ```lm2
   document\xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
@@ -3394,11 +3394,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_685c16ae92e5f2e8).
 
-- [`document\xml\xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L107074)
+- [`document\xml\xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L118434)
 
   Frees the DOM-wrapper context.
 
-  **Call shape [`xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L107074):**
+  **Call shape [`xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L118434):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
@@ -3410,13 +3410,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fc08511190d7549c).
 
-- [`document\xml\xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L106514)
+- [`document\xml\xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L117169)
 
   DOM-wrapper helper functions.
 
   **Result:** the xmlDOMWrapCtxt or NULL in case of an internal error.
 
-  **Call shape [`xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L106514):**
+  **Call shape [`xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L117169):**
 
   ```lm2
   document\xml\libxml2\xmlDOMWrapNewCtxt()
@@ -3428,9 +3428,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_15b14901d93f568f).
 
-- [`document\xml\xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L99688)
+- [`document\xml\xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L109812)
 
-  **Call shape [`xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L99688):**
+  **Call shape [`xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L109812):**
 
   ```lm2
   document\xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
@@ -3442,11 +3442,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d610fbd39738b99e).
 
-- [`document\xml\xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L108292)
+- [`document\xml\xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L119652)
 
   Free up an input stream.
 
-  **Call shape [`xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L108292):**
+  **Call shape [`xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L119652):**
 
   ```lm2
   document\xml\libxml2\xmlFreeInputStream(input_input)
@@ -3458,11 +3458,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ba50164d1a5d0705).
 
-- [`document\xml\xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L107483)
+- [`document\xml\xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L118843)
 
   Free a mutex.
 
-  **Call shape [`xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L107483):**
+  **Call shape [`xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L118843):**
 
   ```lm2
   document\xml\libxml2\xmlFreeMutex(input_tok)
@@ -3474,11 +3474,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_896f6b2835214e7d).
 
-- [`document\xml\xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L108388)
+- [`document\xml\xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L119748)
 
   Used to reclaim resources associated with a reentrant mutex.
 
-  **Call shape [`xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L108388):**
+  **Call shape [`xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L119748):**
 
   ```lm2
   document\xml\libxml2\xmlFreeRMutex(input_tok)
@@ -3490,14 +3490,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_26549aeba6394ce6).
 
-- [`document\xml\xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L97381)
+- [`document\xml\xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L121081)
 
   Examines if the library has been compiled with a given feature.
 
   **Result:** zero (0) if the feature does not exist or an unknown
   feature is requested, non-zero otherwise.
 
-  **Call shape [`xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L97381):**
+  **Call shape [`xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L121081):**
 
   ```lm2
   document\xml\libxml2\xmlHasFeature(input_feature)
@@ -3509,13 +3509,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_526e0055397c2431).
 
-- [`document\xml\xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L104091)
+- [`document\xml\xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114602)
 
   Use encoding handler to decode input data.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L104091):**
+  **Call shape [`xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114602):**
 
   ```lm2
   document\xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
@@ -3527,13 +3527,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_41a104c4b967de4a).
 
-- [`document\xml\xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L97481)
+- [`document\xml\xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L108166)
 
   Check whether the character is allowed by the production
 
   **Result:** 0 if not, non-zero otherwise
 
-  **Call shape [`xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L97481):**
+  **Call shape [`xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L108166):**
 
   ```lm2
   document\xml\libxml2\xmlIsLetter(input_c)
@@ -3545,13 +3545,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0dc151dc35bd3404).
 
-- [`document\xml\xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L97600)
+- [`document\xml\xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L108285)
 
   Set and return the previous value for default blanks text nodes support.
 
   **Result:** the last value for 0 for no substitution, 1 for substitution.
 
-  **Call shape [`xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L97600):**
+  **Call shape [`xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L108285):**
 
   ```lm2
   document\xml\libxml2\xmlKeepBlanksDefault(input_val)
@@ -3563,9 +3563,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1f0b12d39cc8555e).
 
-- [`document\xml\xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L97609)
+- [`document\xml\xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L108294)
 
-  **Call shape [`xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L97609):**
+  **Call shape [`xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L108294):**
 
   ```lm2
   document\xml\libxml2\xmlLineNumbersDefault(input_val)
@@ -3577,11 +3577,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e4e559cb414fb609).
 
-- [`document\xml\xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L106619)
+- [`document\xml\xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L117274)
 
   #xmlLockLibrary is used to take out a re-entrant lock on the libxml2 library.
 
-  **Call shape [`xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L106619):**
+  **Call shape [`xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L117274):**
 
   ```lm2
   document\xml\libxml2\xmlLockLibrary()
@@ -3593,11 +3593,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_423cc3f828f6f46f).
 
-- [`document\xml\xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L107489)
+- [`document\xml\xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L118849)
 
   #xmlMutexLock is used to lock a libxml2 token.
 
-  **Call shape [`xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L107489):**
+  **Call shape [`xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L118849):**
 
   ```lm2
   document\xml\libxml2\xmlMutexLock(input_tok)
@@ -3609,11 +3609,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44c9f078d73c74f5).
 
-- [`document\xml\xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L107495)
+- [`document\xml\xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L118855)
 
   #xmlMutexUnlock is used to unlock a libxml2 token.
 
-  **Call shape [`xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L107495):**
+  **Call shape [`xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L118855):**
 
   ```lm2
   document\xml\libxml2\xmlMutexUnlock(input_tok)
@@ -3625,13 +3625,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ffd88a243a1e107b).
 
-- [`document\xml\xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L103825)
+- [`document\xml\xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L114347)
 
   Create a new input stream structure encapsulating the `input` into a stream suitable for the parser.
 
   **Result:** the new input stream or NULL
 
-  **Call shape [`xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L103825):**
+  **Call shape [`xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L114347):**
 
   ```lm2
   document\xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
@@ -3643,13 +3643,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2fe969ac4644c1b8).
 
-- [`document\xml\xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L98069)
+- [`document\xml\xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L108743)
 
   Creates a new parser input to read from a file descriptor.
 
   **Result:** a new parser input or NULL if a memory allocation failed.
 
-  **Call shape [`xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L98069):**
+  **Call shape [`xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L108743):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
@@ -3661,13 +3661,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52b9a3e59feae6fa).
 
-- [`document\xml\xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L103354)
+- [`document\xml\xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L113668)
 
   Create a new input stream based on a file or an URL.
 
   **Result:** the new input stream or NULL in case of error
 
-  **Call shape [`xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L103354):**
+  **Call shape [`xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L113668):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
@@ -3679,9 +3679,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21aae1c35d76d07a).
 
-- [`document\xml\xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L97900)
+- [`document\xml\xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L108956)
 
-  **Call shape [`xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L97900):**
+  **Call shape [`xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L108956):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
@@ -3693,13 +3693,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3f0b56fbcb92f06e).
 
-- [`document\xml\xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L97708)
+- [`document\xml\xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L108511)
 
   Creates a new parser input to read from a memory area.
 
   **Result:** a new parser input or NULL if a memory allocation failed.
 
-  **Call shape [`xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L97708):**
+  **Call shape [`xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L108511):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
@@ -3711,13 +3711,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25694607fddf3ebe).
 
-- [`document\xml\xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L97744)
+- [`document\xml\xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L108493)
 
   Creates a new parser input to read from a zero-terminated string.
 
   **Result:** a new parser input or NULL if a memory allocation failed.
 
-  **Call shape [`xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L97744):**
+  **Call shape [`xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L108493):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
@@ -3729,13 +3729,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2935db306355da34).
 
-- [`document\xml\xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L97842)
+- [`document\xml\xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L108972)
 
   New input API
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L97842):**
+  **Call shape [`xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L108972):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
@@ -3747,13 +3747,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8f05b17feba362f1).
 
-- [`document\xml\xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L108218)
+- [`document\xml\xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L119566)
 
   Create a new input stream structure.
 
   **Result:** the new input stream or NULL
 
-  **Call shape [`xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L108218):**
+  **Call shape [`xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L119566):**
 
   ```lm2
   document\xml\libxml2\xmlNewInputStream(input_ctxt)
@@ -3765,13 +3765,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e92b5e6dc0cced36).
 
-- [`document\xml\xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L106534)
+- [`document\xml\xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L117189)
 
   #xmlNewMutex is used to allocate a libxml2 token struct for use in synchronizing access to data.
 
   **Result:** a new simple mutex pointer or NULL in case of error
 
-  **Call shape [`xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L106534):**
+  **Call shape [`xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L117189):**
 
   ```lm2
   document\xml\libxml2\xmlNewMutex()
@@ -3783,13 +3783,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bfc634087b6dd4c5).
 
-- [`document\xml\xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L106555)
+- [`document\xml\xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L117210)
 
   Used to allocate a reentrant mutex for use in synchronizing access to data. token_r is a re-entrant lock and thus useful for synchronizing access to data structures that may be manipulated in a recursive fashion.
 
   **Result:** the new reentrant mutex pointer or NULL in case of error
 
-  **Call shape [`xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L106555):**
+  **Call shape [`xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L117210):**
 
   ```lm2
   document\xml\libxml2\xmlNewRMutex()
@@ -3801,13 +3801,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_95f615d08066fd90).
 
-- [`document\xml\xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L103440)
+- [`document\xml\xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L113912)
 
   Input Streams.
 
   **Result:** the new input stream
 
-  **Call shape [`xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L103440):**
+  **Call shape [`xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L113912):**
 
   ```lm2
   document\xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
@@ -3819,13 +3819,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d09217854fd86464).
 
-- [`document\xml\xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L97616)
+- [`document\xml\xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L108301)
 
   Set and return the previous value for enabling pedantic warnings.
 
   **Result:** the last value for 0 for no substitution, 1 for substitution.
 
-  **Call shape [`xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L97616):**
+  **Call shape [`xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L108301):**
 
   ```lm2
   document\xml\libxml2\xmlPedanticParserDefault(input_val)
@@ -3837,11 +3837,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9cf527b7bee86fd6).
 
-- [`document\xml\xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L108394)
+- [`document\xml\xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L119754)
 
   #xmlRMutexLock is used to lock a libxml2 token_r.
 
-  **Call shape [`xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L108394):**
+  **Call shape [`xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L119754):**
 
   ```lm2
   document\xml\libxml2\xmlRMutexLock(input_tok)
@@ -3853,9 +3853,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef2b5f08ed853ab0).
 
-- [`document\xml\xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L108399)
+- [`document\xml\xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L119759)
 
-  **Call shape [`xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L108399):**
+  **Call shape [`xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L119759):**
 
   ```lm2
   document\xml\libxml2\xmlRMutexUnlock(input_tok)
@@ -3867,13 +3867,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4e2146339002990b).
 
-- [`document\xml\xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L96713)
+- [`document\xml\xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L117653)
 
   Recovery mode
 
   **Result:** the resulting document tree or NULL in case of failure
 
-  **Call shape [`xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L96713):**
+  **Call shape [`xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L117653):**
 
   ```lm2
   document\xml\libxml2\xmlRecoverDoc(input_cur)
@@ -3885,13 +3885,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_632eac82877d0a2a).
 
-- [`document\xml\xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L96446)
+- [`document\xml\xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L107935)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. In the case the document is not Well Formed, it attempts to build a tree anyway
 
   **Result:** the resulting document tree or NULL in case of failure
 
-  **Call shape [`xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L96446):**
+  **Call shape [`xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L107935):**
 
   ```lm2
   document\xml\libxml2\xmlRecoverFile(input_filename)
@@ -3903,13 +3903,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_00f00a466db71651).
 
-- [`document\xml\xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L97951)
+- [`document\xml\xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L108526)
 
   Parse an XML in-memory block and build a tree. In the case the document is not Well Formed, an attempt to build a tree is tried anyway
 
   **Result:** the resulting document tree or NULL in case of error
 
-  **Call shape [`xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L97951):**
+  **Call shape [`xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L108526):**
 
   ```lm2
   document\xml\libxml2\xmlRecoverMemory(input_buffer input_size)
@@ -3921,13 +3921,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4b162ca49abbb20e).
 
-- [`document\xml\xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L104246)
+- [`document\xml\xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L114757)
 
   Semi private function used to pass information to a parser context which are a combination of xmlRelaxNGParserFlag .
 
   **Result:** 0 if success and -1 in case of error
 
-  **Call shape [`xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L104246):**
+  **Call shape [`xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L114757):**
 
   ```lm2
   document\xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
@@ -3939,13 +3939,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_67f025d4bf08c1c7).
 
-- [`document\xml\xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L104260)
+- [`document\xml\xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L114771)
 
   Semi private function used to set the include recursion limit to a parser context. Set to 0 to use the default value.
 
   **Result:** 0 if success and -1 in case of error
 
-  **Call shape [`xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L104260):**
+  **Call shape [`xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L114771):**
 
   ```lm2
   document\xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
@@ -3957,11 +3957,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_33ef8fdb03454863).
 
-- [`document\xml\xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L103146)
+- [`document\xml\xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L113928)
 
   Setup the parser context to parse a new buffer; Clears any prior contents from the parser context. The buffer parameter must not be NULL, but the filename parameter can be
 
-  **Call shape [`xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L103146):**
+  **Call shape [`xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L113928):**
 
   ```lm2
   document\xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
@@ -3973,14 +3973,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4898bab4ef050ac4).
 
-- [`document\xml\xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L103404)
+- [`document\xml\xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L114054)
 
   Namespaces.
 
   **Result:** the local part, and prefix is updated
   to get the Prefix if any.
 
-  **Call shape [`xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L103404):**
+  **Call shape [`xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L114054):**
 
   ```lm2
   document\xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
@@ -3992,11 +3992,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8cf0e59fb9025e1b).
 
-- [`document\xml\xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L108272)
+- [`document\xml\xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L119620)
 
   Blocks further parser processing
 
-  **Call shape [`xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L108272):**
+  **Call shape [`xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L119620):**
 
   ```lm2
   document\xml\libxml2\xmlStopParser(input_ctxt)
@@ -4008,13 +4008,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e8c5be95fbc6b98).
 
-- [`document\xml\xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L103468)
+- [`document\xml\xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L114453)
 
   Use encoding specified by enum to decode input data. This overrides the encoding found in the XML declaration.
 
   **Result:** 0 in case of success, -1 otherwise
 
-  **Call shape [`xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L103468):**
+  **Call shape [`xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L114453):**
 
   ```lm2
   document\xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
@@ -4026,13 +4026,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1bf4fbe0fabbcf1).
 
-- [`document\xml\xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L103341)
+- [`document\xml\xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L113655)
 
   Use specified encoding to decode input data. This overrides the encoding found in the XML declaration.
 
   **Result:** 0 in case of success, -1 otherwise
 
-  **Call shape [`xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L103341):**
+  **Call shape [`xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L113655):**
 
   ```lm2
   document\xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
@@ -4044,13 +4044,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a113b931bab5b3e).
 
-- [`document\xml\xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L103859)
+- [`document\xml\xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L114381)
 
   Use encoding handler to decode input data.
 
   **Result:** 0 in case of success, -1 otherwise
 
-  **Call shape [`xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L103859):**
+  **Call shape [`xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L114381):**
 
   ```lm2
   document\xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
@@ -4062,13 +4062,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_27b3b1a426557c90).
 
-- [`document\xml\xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L103688)
+- [`document\xml\xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L114210)
 
   Use encoding handler to decode input data.
 
   **Result:** 0 in case of success, -1 otherwise
 
-  **Call shape [`xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L103688):**
+  **Call shape [`xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L114210):**
 
   ```lm2
   document\xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
@@ -4080,13 +4080,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59c955ebd940bd6a).
 
-- [`document\xml\xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97542)
+- [`document\xml\xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108227)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97542):**
+  **Call shape [`xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108227):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
@@ -4098,13 +4098,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_455a5058a4b89c65).
 
-- [`document\xml\xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97556)
+- [`document\xml\xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108241)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97556):**
+  **Call shape [`xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108241):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
@@ -4116,9 +4116,9 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc2e9659e030a648).
 
-- [`document\xml\xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97561)
+- [`document\xml\xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108246)
 
-  **Call shape [`xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97561):**
+  **Call shape [`xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108246):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
@@ -4130,13 +4130,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_27a21dd02a1d7452).
 
-- [`document\xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97575)
+- [`document\xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108260)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97575):**
+  **Call shape [`xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108260):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
@@ -4148,11 +4148,11 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cefbfbbfe618fab1).
 
-- [`document\xml\xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L106643)
+- [`document\xml\xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L117298)
 
   #xmlUnlockLibrary is used to release a re-entrant lock on the libxml2 library.
 
-  **Call shape [`xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L106643):**
+  **Call shape [`xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L117298):**
 
   ```lm2
   document\xml\libxml2\xmlUnlockLibrary()

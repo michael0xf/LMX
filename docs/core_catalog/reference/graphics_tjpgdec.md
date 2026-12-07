@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_tjpgdec.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L73363).
+Адаптеры: [image](../bindings/image.lm2#L83213).
 
 Версия: `R0.03 + official patch1 (2023-05-17; build view)`.
 Записей: **3**; кандидатов вызова: **2**; scalar prototypes: **0**.

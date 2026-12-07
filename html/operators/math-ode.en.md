@@ -14,7 +14,7 @@ Adaptive integration of ordinary differential equations with automatic selection
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L34891) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
+| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37567) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
 
 ## Contents
 
@@ -48,11 +48,11 @@ Create the context, configure its options and prepare the integration problem.
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0).
 
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945)
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37595)
 
   prepares a lsoda_context_t with options. use lsoda_free on the context after the context is no longer used.
 
-  **Call shape [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945):**
+  **Call shape [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37595):**
 
   ```lm2
   math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -75,11 +75,11 @@ Advance the solution of an ordinary differential equation system to a specified 
 | `y` | Mutable array of `ctx.neq` values: initial state on input, solution on output. |
 | `t`, `tout` | `t` is mutable current time, `tout` the target. Their units must match the callback’s independent variable. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932)
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L37582)
 
   integrate from t towards tout on context ctx.
 
-  **Call shape [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932):**
+  **Call shape [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L37582):**
 
   ```lm2
   math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -101,7 +101,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b: ctx
+        @math\ode\liblsoda\struct_lsoda_context_t: ctx
         @double: y
         @double: t
         double: tout
@@ -134,7 +134,7 @@ The check observes the result and output data:
 | Integrated solution e^(-1). | `0.36787944117144233 ± 0.00000001` |
 | Requested output time. | `1.0` |
 
-[LMX example](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L67) · [LMX test](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L95)
+[LMX example](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [LMX test](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
 
 Test execution status: `NOT_RUN`.
 
@@ -148,11 +148,11 @@ Reset the integrator and release its context and options.
 | `ctx` | Context to reset or release internal work storage; the context block itself remains with the caller. |
 | `opt` | Options block; `lsoda_free_opt` also frees its tolerance arrays. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900)
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37606)
 
   destory a context, notice that the memory holding the context is not freed, since it may be an auto variable on the caller's stack.
 
-  **Call shape [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900):**
+  **Call shape [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37606):**
 
   ```lm2
   math\ode\liblsoda\lsoda_free(input_ctx)
@@ -164,9 +164,9 @@ Reset the integrator and release its context and options.
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_fce998da4c5b1e9d).
 
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915)
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37621)
 
-  **Call shape [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915):**
+  **Call shape [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37621):**
 
   ```lm2
   math\ode\liblsoda\lsoda_free_opt(input_opt)
@@ -178,11 +178,11 @@ Reset the integrator and release its context and options.
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_8a5ab182ea4a8ad6).
 
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906)
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37612)
 
   To reuse a context for a different problem (not continuing the current problem!), call lsoda_reset.
 
-  **Call shape [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906):**
+  **Call shape [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37612):**
 
   ```lm2
   math\ode\liblsoda\lsoda_reset(input_ctx)

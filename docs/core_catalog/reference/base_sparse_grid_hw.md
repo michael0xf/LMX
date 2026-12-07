@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_sparse_grid_hw.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\integrate](../bindings/math.lm2#L3610).
+Адаптеры: [math\integrate](../bindings/math.lm2#L3920).
 
 Версия: `upstream-snapshot-2026-11-25`.
 Записей: **118**; кандидатов вызова: **59**; scalar prototypes: **17**.

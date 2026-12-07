@@ -12,7 +12,7 @@ Modbus обращается к битам и регистрам устройст
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L22126) | Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. |
+| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L26776) | Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. |
 
 ## Содержание
 
@@ -33,13 +33,13 @@ Modbus обращается к битам и регистрам устройст
 | `ids`, `buffers`, `ids_length`, `objects_count_out` | Extended заполняет массив IDs и соответствующие буферы строк. Ids_length — ёмкость массивов в элементах; objects_count_out получает число возвращённых объектов. |
 | `data_out`, `data_out_len`, `timeout_ms` | Raw response записывает data_out_len байтов в data_out. Timeout_ms задаёт ожидание ответа в миллисекундах. |
 
-- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L22293)
+- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L27041)
 
   Отправьте FC 01 (0x01) запрос на чтение катушек.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L22293):**
+  **Форма вызова [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L27041):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
@@ -51,13 +51,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_6333411f696f30d9).
 
-- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L22477)
+- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L27179)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы получить одно значение идентификатора object (прочитайте код устройства ID 4)
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L22477):**
+  **Форма вызова [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L27179):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
@@ -69,13 +69,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_16c74b04ce969c29).
 
-- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L22534)
+- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26903)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора базового object (прочитайте код устройства ID 1)
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L22534):**
+  **Форма вызова [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26903):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
@@ -87,13 +87,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ffb2855e26f471c4).
 
-- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L22458)
+- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L27225)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения расширенного идентификатора object (прочитайте код устройства ID 3)
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_INVALID_ARGUMENT, если buffers_count меньше количества полученных идентификаторов object, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L22458):**
+  **Форма вызова [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L27225):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
@@ -105,13 +105,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_78416b4a0135c0fb).
 
-- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L22557)
+- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26882)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора обычного object (прочитайте код устройства ID 2)
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L22557):**
+  **Форма вызова [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26882):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
@@ -123,13 +123,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_eaa752d188749f18).
 
-- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L22310)
+- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L27058)
 
   Отправьте запрос FC 02 (0x02) Чтение дискретных входов
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L22310):**
+  **Форма вызова [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L27058):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
@@ -141,13 +141,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_896bc9e7db416b69).
 
-- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L22358)
+- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L27106)
 
   Отправьте FC 20 (0x14) Чтение record файла.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L22358):**
+  **Форма вызова [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L27106):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -159,13 +159,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9e0077755d086aae).
 
-- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L22328)
+- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L27076)
 
   Отправьте запрос FC 03 (0x03) на чтение регистров временного хранения.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L22328):**
+  **Форма вызова [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L27076):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -177,13 +177,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3c2112b0822b51ca).
 
-- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L22338)
+- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L27086)
 
   Отправьте запрос FC 04 (0x04) на чтение входных регистров.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L22338):**
+  **Форма вызова [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L27086):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -195,13 +195,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_8743e02e095efe8b).
 
-- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L22382)
+- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L27130)
 
   Отправьте FC 23 (0x17) Чтение Запись нескольких регистров
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L22382):**
+  **Форма вызова [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L27130):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
@@ -213,13 +213,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_14ee930cb1545d43).
 
-- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L22513)
+- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26935)
 
   Получите необработанный ответ Modbus PDU.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L22513):**
+  **Форма вызова [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26935):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
@@ -231,11 +231,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c6ee27c00e06ebbe).
 
-- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L22172)
+- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26840)
 
   Установите timeout запроса/ответа. Если целевой instance является сервером, устанавливает timeout function nmbs_server_poll(). Если целевой instance является клиентом, устанавливает timeout ответа после отправки запроса. В случае timeout вызванный method вернет NMBS_ERROR_TIMEOUT.
 
-  **Форма вызова [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L22172):**
+  **Форма вызова [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26840):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
@@ -257,13 +257,13 @@ Modbus обращается к битам и регистрам устройст
 | `nmbs`, `address`, `quantity`, `file_number`, `record_number`, `count` | Nmbs — клиент. Address/quantity выбирает диапазон coils/registers; file_number/record_number — запись файла с count 16-битными регистрами. |
 | `coils`, `registers`, `value`, `fc`, `data`, `data_len` | Coils/registers — входные значения, value — одно значение. Raw PDU передаёт function code fc и data_len байтов data. |
 
-- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L22412)
+- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L27160)
 
   Отправка необработанного сигнала Modbus PDU. CRC on RTU будет рассчитана и отправлена этой function.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L22412):**
+  **Форма вызова [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L27160):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
@@ -275,13 +275,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_0b3db436a56508fa).
 
-- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L22257)
+- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L27023)
 
   Отправьте FC 21 (0x15) Запись файла.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L22257):**
+  **Форма вызова [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L27023):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -293,13 +293,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_79551df3b5374d3f).
 
-- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L22237)
+- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26985)
 
   Отправьте FC 15 (0x0F) Запишите несколько катушек
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L22237):**
+  **Форма вызова [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26985):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
@@ -311,13 +311,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_5869c1097fc90d25).
 
-- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L22275)
+- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L27003)
 
   Отправьте FC 16 (0x10) Запишите несколько регистров
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L22275):**
+  **Форма вызова [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L27003):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
@@ -329,13 +329,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_d598ed73619d0437).
 
-- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L22203)
+- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26951)
 
   Отправьте FC 05 (0x05) запрос на запись одной катушки.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L22203):**
+  **Форма вызова [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26951):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
@@ -347,13 +347,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_429f92611ca5076b).
 
-- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L22219)
+- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26967)
 
   Отправьте FC 06 (0x06) запрос на запись одного регистра.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L22219):**
+  **Форма вызова [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26967):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
@@ -376,11 +376,11 @@ Modbus обращается к битам и регистрам устройст
 | `address_rtu`, `address`, `timeout_ms` | Address_rtu задаёт RTU unit сервера; address у set_destination_rtu_address — адрес удалённого RTU unit. Timeout_ms ограничивает ожидание следующего байта в миллисекундах. |
 | `data`, `length`, `error` | Crc_calc читает length байтов data; error выбирает сообщение strerror. |
 
-- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L22567)
+- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L27297)
 
   Создайте новую структуру nmbs_callbacks.
 
-  **Форма вызова [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L22567):**
+  **Форма вызова [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L27297):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
@@ -392,13 +392,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_63c99a8e5a69fb81).
 
-- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L22187)
+- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26918)
 
   Создайте нового клиента Modbus.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-  **Форма вызова [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L22187):**
+  **Форма вызова [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26918):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
@@ -410,11 +410,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_fa0c996e9eac46f4).
 
-- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L22151)
+- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26819)
 
   Рассчитайте Modbus CRC некоторых данных.
 
-  **Форма вызова [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L22151):**
+  **Форма вызова [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26819):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
@@ -426,11 +426,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_bce7824b23c58671).
 
-- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L22577)
+- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
   Создайте новую структуру nmbs_platform_conf.
 
-  **Форма вызова [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L22577):**
+  **Форма вызова [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L27307):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
@@ -442,13 +442,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_148e00fd8ed9464d).
 
-- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L22432)
+- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L27199)
 
   Создайте новый сервер Modbus.
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-  **Форма вызова [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L22432):**
+  **Форма вызова [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L27199):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
@@ -460,13 +460,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c00a582f5b2df6c3).
 
-- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L22591)
+- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L27321)
 
   Обрабатывать входящие запросы к серверу. Эту function следует вызывать в цикле, чтобы обработать любой входящий запрос. Его максимальная продолжительность, в случае отсутствия полученного запроса, равна значению, установленному с помощью nmbs_set_read_timeout() (если не установлено значение < 0).
 
   **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-  **Форма вызова [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L22591):**
+  **Форма вызова [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L27321):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
@@ -478,11 +478,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_346021da5466ae43).
 
-- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L22163)
+- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26831)
 
   Установите timeout между приемом/передачей двух последовательных byte.
 
-  **Форма вызова [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L22163):**
+  **Форма вызова [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26831):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
@@ -494,11 +494,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_e5d2ecb1ab826809).
 
-- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L22489)
+- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26852)
 
   Установите pointer на argument пользовательских данных, передаваемый в callback запроса сервера.
 
-  **Форма вызова [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L22489):**
+  **Форма вызова [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26852):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
@@ -510,11 +510,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ef6d0e3a2b01d6ec).
 
-- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L22394)
+- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L27142)
 
   Установите адрес сервера-получателя следующего запроса на транспорте RTU.
 
-  **Форма вызова [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L22394):**
+  **Форма вызова [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L27142):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
@@ -526,11 +526,11 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9843b2b70f975cfa).
 
-- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L22496)
+- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26859)
 
   Установите pointer на argument пользовательских данных, передаваемый function платформы.
 
-  **Форма вызова [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L22496):**
+  **Форма вызова [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26859):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
@@ -542,13 +542,13 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c0fef3744b773109).
 
-- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L22136)
+- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L27267)
 
   Преобразование nmbs_error в string
 
   **Результат:** строковое представление ошибки
 
-  **Форма вызова [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L22136):**
+  **Форма вызова [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L27267):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_strerror(input_error)
@@ -570,10 +570,10 @@ Modbus обращается к битам и регистрам устройст
 ```lm2
 Examples:
     usage:
-        c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44: data
-        c.uint32_t: length
+        const_uint8_t_ptr: data
+        uint32_t: length
         @: arg
-        return: c.uint16_t
+        return: uint16_t
         run:
             return: net\modbus\nmbs_crc_calc(data length arg)
 ```
@@ -588,6 +588,6 @@ Examples:
 
 Проверка ожидает нативный результат: `14155`.
 
-[Пример LMX](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L71)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L72)
 
 Статус исполнения проверок: `NOT_RUN`.

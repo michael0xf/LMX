@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4616) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-optimization"></a>
 ## Поиск оптимума и генетические алгоритмы
@@ -29,13 +29,13 @@
 | `_v`, `_rank`, `_len`, `_descending` | Массив значений, выходной порядок индексов, число элементов и направление сортировки. |
 | `_u0`, `_u1` | Значения оценок, между которыми выбирает пороговая функция. |
 
-- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L22760)
+- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L15129)
 
   MODULE : оптимизация
 
   **Результат:** (_u0 > _u1) если (_minimize == 1) (_u0 < _u1) иначе
 
-  **Форма вызова [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L22760):**
+  **Форма вызова [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L15129):**
 
   ```lm2
   audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
@@ -47,11 +47,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f5e98ba5f6e6ed4a).
 
-- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L25970)
+- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L20490)
 
   сортировать значения кандидатов по index
 
-  **Форма вызова [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L25970):**
+  **Форма вызова [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L20490):**
 
   ```lm2
   audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
@@ -63,9 +63,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ef1decf81b95cb33).
 
-- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506)
+- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L30169)
 
-  **Форма вызова [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L9506):**
+  **Форма вызова [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L30169):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_copy(input__q)
@@ -77,11 +77,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c249b688db89f04c).
 
-- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18282)
+- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L17803)
 
   создать object поиска method квазиньютона
 
-  **Форма вызова [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18282):**
+  **Форма вызова [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L17803):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
@@ -93,9 +93,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4fe267c3f3eb04ec).
 
-- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529)
+- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30192)
 
-  **Форма вызова [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9529):**
+  **Форма вызова [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30192):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_destroy(input__q)
@@ -107,9 +107,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b75fc930a7858480).
 
-- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534)
+- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L30197)
 
-  **Форма вызова [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L9534):**
+  **Форма вызова [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L30197):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_execute(input__q)
@@ -121,9 +121,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_36d8471482c332e2).
 
-- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558)
+- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L30221)
 
-  **Форма вызова [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L9558):**
+  **Форма вызова [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L30221):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
@@ -135,9 +135,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ce2b1f1072463abb).
 
-- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515)
+- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L30178)
 
-  **Форма вызова [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L9515):**
+  **Форма вызова [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L30178):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
@@ -149,9 +149,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e6ea4fdc0dfed443).
 
-- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520)
+- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L30183)
 
-  **Форма вызова [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L9520):**
+  **Форма вызова [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L30183):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5bea141e2ee8acb4).
 
-- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L20222)
+- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L19375)
 
   выполнить первоначальный поиск
 
-  **Форма вызова [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L20222):**
+  **Форма вызова [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L19375):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
@@ -179,9 +179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7a61d5e36111e1d2).
 
-- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250)
+- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L19403)
 
-  **Форма вызова [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L20250):**
+  **Форма вызова [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L19403):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
@@ -193,11 +193,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_094aa5efabebdfbc).
 
-- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L20237)
+- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L19390)
 
   выполнить первоначальный поиск в определенном направлении
 
-  **Форма вызова [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L20237):**
+  **Форма вызова [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L19390):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
@@ -209,9 +209,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_25b1e0b8637cb419).
 
-- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539)
+- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L30202)
 
-  **Форма вызова [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9539):**
+  **Форма вызова [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L30202):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_print(input__q)
@@ -223,9 +223,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e65dc547f272989b).
 
-- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544)
+- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L30207)
 
-  **Форма вызова [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9544):**
+  **Форма вызова [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L30207):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_reset(input__q)
@@ -237,9 +237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d82b41198ef98a33).
 
-- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549)
+- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L30212)
 
-  **Форма вызова [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9549):**
+  **Форма вызова [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L30212):**
 
   ```lm2
   audio\dsp\liquid_dsp\qs1dsearch_step(input__q)
@@ -263,11 +263,11 @@
 | `_population_size`, `_mutation_rate` | Размер популяции и вероятность мутации. |
 | `_max_iterations`, `_target_utility`, `_utility_opt` | Лимит итераций, целевая оценка и место для найденной оценки. |
 
-- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L4744)
+- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5765)
 
   копировать внутренние характеристики существующих хромосом (все остальные внутренние parameter должны быть равны)
 
-  **Форма вызова [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L4744):**
+  **Форма вызова [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5765):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
@@ -279,11 +279,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d18214b273954ff5).
 
-- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L18675)
+- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L23451)
 
   создать object хромосомы, переменные bit/признак
 
-  **Форма вызова [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L18675):**
+  **Форма вызова [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L23451):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
@@ -295,11 +295,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0115a0f832a3024b).
 
-- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L30625)
+- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L33288)
 
   создать object хромосомы, все черты имеют одинаковое разрешение
 
-  **Форма вызова [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L30625):**
+  **Форма вызова [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L33288):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
@@ -311,11 +311,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98d48f5d0a736501).
 
-- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L4732)
+- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5753)
 
   создать object хромосомы, клонировав родителя
 
-  **Форма вызова [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L4732):**
+  **Форма вызова [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5753):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
@@ -327,11 +327,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a3d0ddd27d1e63d).
 
-- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L13068)
+- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L11751)
 
   Полученная хромосома _c представляет собой скрещивание родителей _p1 и _p2 на _threshold.
 
-  **Форма вызова [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L13068):**
+  **Форма вызова [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L11751):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
@@ -343,11 +343,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fe6de6a38f0e5944).
 
-- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4688)
+- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5709)
 
   Уничтожить object хромосомы
 
-  **Форма вызова [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4688):**
+  **Форма вызова [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5709):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_destroy(input__c)
@@ -359,11 +359,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f5414c3cf3088d77).
 
-- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L4722)
+- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5743)
 
   получить количество признаков в хромосоме
 
-  **Форма вызова [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L4722):**
+  **Форма вызова [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5743):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
@@ -375,11 +375,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_35cf56ece392f5a1).
 
-- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L13081)
+- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L11777)
 
   инициализировать хромосому integer значениями
 
-  **Форма вызова [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L13081):**
+  **Форма вызова [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L11777):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_init(input__c input__v)
@@ -391,11 +391,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cfbc6a9a220c8a4c).
 
-- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L4694)
+- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5715)
 
   Инициализирует хромосому случайным значением
 
-  **Форма вызова [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L4694):**
+  **Форма вызова [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5715):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_init_random(input__c)
@@ -407,11 +407,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_76b6164353499601).
 
-- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L13094)
+- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L11764)
 
   инициализировать хромосому значениями с плавающей запятой
 
-  **Форма вызова [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L13094):**
+  **Форма вызова [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L11764):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_initf(input__c input__v)
@@ -423,11 +423,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5d326d6322b3a846).
 
-- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L13119)
+- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L11802)
 
   Мутирует хромосому _c в _index
 
-  **Форма вызова [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L13119):**
+  **Форма вызова [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L11802):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
@@ -439,11 +439,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a5f3b1f272915e83).
 
-- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L4700)
+- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5721)
 
   Вывести значения хромосом на экран (двоичное представление)
 
-  **Форма вызова [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L4700):**
+  **Форма вызова [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5721):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_print(input__c)
@@ -455,11 +455,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e7941fccf7b6cd9e).
 
-- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L4706)
+- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5727)
 
   Вывод значений хромосом на экран (представление с плавающей запятой)
 
-  **Форма вызова [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L4706):**
+  **Форма вызова [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5727):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_printf(input__c)
@@ -471,11 +471,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_308f5d3e6855fa8a).
 
-- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L4712)
+- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5733)
 
   очистить хромосому (установить признаки на ноль)
 
-  **Форма вызова [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L4712):**
+  **Форма вызова [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5733):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_reset(input__c)
@@ -487,11 +487,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6b834b56fad854e0).
 
-- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L13131)
+- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L11814)
 
   Возвращает integer представление хромосомы
 
-  **Форма вызова [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L13131):**
+  **Форма вызова [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L11814):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_value(input__c input__index)
@@ -503,11 +503,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_01c1c0dfb9fba0ad).
 
-- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L13107)
+- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L11790)
 
   Возвращает представление хромосомы с плавающей запятой
 
-  **Форма вызова [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L13107):**
+  **Форма вызова [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L11790):**
 
   ```lm2
   audio\dsp\liquid_dsp\chromosome_valuef(input__c input__index)
@@ -519,11 +519,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fa01661c00d7d056).
 
-- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16836)
+- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L15689)
 
   Создайте простой object gasearch; parameter задаются внутри _utility : служебная function приспособленности хромосомы
 
-  **Форма вызова [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16836):**
+  **Форма вызова [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L15689):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
@@ -535,11 +535,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_29352d152dae95f3).
 
-- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L16857)
+- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L15710)
 
   Создайте object gasearch, указав parameter поиска.
 
-  **Форма вызова [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L16857):**
+  **Форма вызова [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L15710):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
@@ -551,11 +551,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e35bd3226ebf1881).
 
-- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049)
+- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9389)
 
   Уничтожить object газового поиска
 
-  **Форма вызова [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049):**
+  **Форма вызова [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9389):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_destroy(input__q)
@@ -567,11 +567,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_765cb2bf46b05db5).
 
-- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L7055)
+- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L9395)
 
   Перебрать одну эволюцию алгоритма поиска.
 
-  **Форма вызова [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L7055):**
+  **Форма вызова [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L9395):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_evolve(input__q)
@@ -583,11 +583,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9ef1287f6804543f).
 
-- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L16775)
+- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L15628)
 
   Получите оптимальную хромосому
 
-  **Форма вызова [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L16775):**
+  **Форма вызова [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L15628):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
@@ -599,11 +599,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d06a34aa2f482fe2).
 
-- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7061)
+- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9401)
 
   Распечатать внутренние parameter поиска
 
-  **Форма вызова [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7061):**
+  **Форма вызова [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9401):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_print(input__q)
@@ -615,11 +615,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9bf159d9bad7157e).
 
-- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L16803)
+- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L15656)
 
   Выполнить поиск максимального количества итераций или целевой утилиты.
 
-  **Форма вызова [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L16803):**
+  **Форма вызова [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L15656):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
@@ -631,11 +631,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2ebd265335e861eb).
 
-- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L16788)
+- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L15641)
 
   Установить частоту мутаций для object gasearch
 
-  **Форма вызова [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L16788):**
+  **Форма вызова [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L15641):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
@@ -647,11 +647,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_13e6698285f35f65).
 
-- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L16818)
+- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L15671)
 
   Установить размер совокупности/выборки
 
-  **Форма вызова [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L16818):**
+  **Форма вызова [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L15671):**
 
   ```lm2
   audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
@@ -674,11 +674,11 @@
 | `_g` | Вектор вычисленного градиента. |
 | `_max_iterations`, `_target_utility` | Условия остановки: число итераций и целевая оценка. |
 
-- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23611)
+- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19541)
 
   Создайте object поиска градиента _u: pointer служебной function
 
-  **Форма вызова [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23611):**
+  **Форма вызова [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19541):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
@@ -690,11 +690,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_718f0315d49916a6).
 
-- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7242)
+- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9642)
 
   Уничтожить object градпоиска
 
-  **Форма вызова [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7242):**
+  **Форма вызова [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9642):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_destroy(input__q)
@@ -706,11 +706,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d48ab9b984391b79).
 
-- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L17029)
+- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L15882)
 
   Выполнить поиск нескольких итераций, пока не будут выполнены критерии остановки.
 
-  **Форма вызова [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L17029):**
+  **Форма вызова [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L15882):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
@@ -722,11 +722,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0353b1db4778515c).
 
-- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7248)
+- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9648)
 
   Печатает текущий статус поиска
 
-  **Форма вызова [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L7248):**
+  **Форма вызова [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9648):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_print(input__q)
@@ -738,11 +738,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f653b3474fc45b69).
 
-- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L7233)
+- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9633)
 
   Выполните итерацию одного шага, возвращая текущую утилиту.
 
-  **Форма вызова [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L7233):**
+  **Форма вызова [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9633):**
 
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_step(input__q)
@@ -754,11 +754,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0ea29c50e10756b2).
 
-- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23593)
+- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19523)
 
   Создайте простой object qnsearch; parameter указываются внутри _get_utility : pointer служебной function
 
-  **Форма вызова [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L23593):**
+  **Форма вызова [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L19523):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
@@ -770,11 +770,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3f932a6d86775346).
 
-- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9275)
+- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29898)
 
   Уничтожить object qnsearch
 
-  **Форма вызова [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9275):**
+  **Форма вызова [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29898):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_destroy(input__g)
@@ -786,11 +786,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7ffb76280af57f9e).
 
-- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L20015)
+- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L19168)
 
   Выполнить поиск нескольких итераций, пока не будут выполнены критерии остановки.
 
-  **Форма вызова [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L20015):**
+  **Форма вызова [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L19168):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
@@ -802,11 +802,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_63282b56b529181b).
 
-- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9281)
+- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L29904)
 
   Печатает текущий статус поиска
 
-  **Форма вызова [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L9281):**
+  **Форма вызова [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L29904):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_print(input__g)
@@ -818,11 +818,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6f2d1c7838ff5316).
 
-- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9287)
+- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L29910)
 
   Сбрасывает внутреннее состояние
 
-  **Форма вызова [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L9287):**
+  **Форма вызова [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L29910):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_reset(input__g)
@@ -834,11 +834,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2ff1c8464dbe6e8b).
 
-- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9293)
+- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L29916)
 
   Выполните итерацию одного шага, возвращая текущую утилиту.
 
-  **Форма вызова [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L9293):**
+  **Форма вызова [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L29916):**
 
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_step(input__g)
@@ -858,11 +858,11 @@
 | `_v`, `_n` | Вектор из `_n` параметров тестовой функции оценки. |
 | `_userdata` | Данные, передаваемые функции оценки вызывающим алгоритмом. |
 
-- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L23558)
+- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L19488)
 
   n-мерная мультимодальная function полезности (минимум при _v = {0,0,0...}
 
-  **Форма вызова [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L23558):**
+  **Форма вызова [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L19488):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
@@ -874,11 +874,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a256ca722ef5a9f2).
 
-- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L23566)
+- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L19496)
 
   n-мерная function полезности Розенброка (минимум при _v = {1,1,1...}
 
-  **Форма вызова [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L23566):**
+  **Форма вызова [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L19496):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
@@ -890,11 +890,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cf40c698549ba71e).
 
-- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L23574)
+- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L19504)
 
   n-мерная спиральная function полезности (минимум при _v = {0,0,0...}
 
-  **Форма вызова [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L23574):**
+  **Форма вызова [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L19504):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)

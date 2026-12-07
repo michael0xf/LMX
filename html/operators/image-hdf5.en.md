@@ -10,7 +10,7 @@ Group: `image\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L59497) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66697) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 ## Contents
 
@@ -30,7 +30,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 | `buffer` | Pixels: input when creating an image and output when reading it. |
 | `width`, `height`, `planes`, `interlace`, `npals` | Dimensions, component-plane count, component layout and number of linked palettes. Information queries fill these outputs. |
 
-- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L59690)
+- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66943)
 
   ------------------------------------------------------------------------- H5IMget_image_info() gets information about an image named `dset_name` attached to the file or group specified by the identifier `loc_id.`
 
@@ -43,7 +43,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L59690):**
+  **Call shape [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66943):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
@@ -55,7 +55,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6f8c147afed5cdb).
 
-- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L59512)
+- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762)
 
   -------------------------------------------------------------------------- H5IMis_image() inquires if a dataset named `dset_name`, attached to the file or group specified by the identifier loc_id, is an image based on the HDF5 Image and Palette Specification.
 
@@ -68,7 +68,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L59512):**
+  **Call shape [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762):**
 
   ```lm2
   image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
@@ -80,7 +80,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_93f9ecfbec992cf9).
 
-- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L59664)
+- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832)
 
   -------------------------------------------------------------------------- H5IMmake_image_24bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier `loc_id.` This function defines a true color image conforming to the HDF5 Image and Palette specification. The function assumes that the image data is of the type #H5T_NATIVE_UCHAR.
 
@@ -97,7 +97,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L59664):**
+  **Call shape [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
@@ -109,7 +109,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0ade78b2fc615dd0).
 
-- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L59637)
+- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855)
 
   -------------------------------------------------------------------------- H5IMmake_image_8bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier `loc_id.` Attributes conforming to the HDF5 Image and Palette specification for an indexed image are attached to the dataset, thus identifying it as an image. The image data is of the type #H5T_NATIVE_UCHAR. An indexed image is an image in which each each pixel information storage is an index to a table palette.
 
@@ -122,7 +122,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L59637):**
+  **Call shape [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
@@ -134,7 +134,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e7e8d2ae6af030b7).
 
-- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L59614)
+- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979)
 
   -------------------------------------------------------------------------- H5IMread_image() reads a dataset named `dset_name` attached to the file or group specified by the identifier `loc_id.`
 
@@ -147,7 +147,7 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L59614):**
+  **Call shape [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979):**
 
   ```lm2
   image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
@@ -180,7 +180,7 @@ IndexedImage:
 | `pal_data`, `pal_dims` | Color array and palette dimensions: entry count and color-component count. |
 | `pal_number`, `npals` | Linked-palette index and output palette count. |
 
-- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L59729)
+- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66961)
 
   -------------------------------------------------------------------------- H5IMget_npalettes() gets the number of palettes associated to an image specified by `image_name.`
 
@@ -192,7 +192,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L59729):**
+  **Call shape [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66961):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
@@ -204,7 +204,7 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_82be4e1d59d7de7a).
 
-- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L59575)
+- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896)
 
   -------------------------------------------------------------------------- H5IMget_palette() gets the palette dataset identified by `pal_number` (a zero based index) associated to an image specified by `image_name.`
 
@@ -217,7 +217,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L59575):**
+  **Call shape [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
@@ -229,7 +229,7 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_33ab86ca06620dbb).
 
-- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L59711)
+- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876)
 
   -------------------------------------------------------------------------- H5IMget_palette_info() gets the dimensions of the palette dataset identified by `pal_number` (a zero based index) associated to an image specified by `image_name.`
 
@@ -242,7 +242,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L59711):**
+  **Call shape [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
@@ -254,7 +254,7 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_60999b6b8980e7b8).
 
-- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L59523)
+- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773)
 
   -------------------------------------------------------------------------- H5IMis_palette() inquires if a dataset named `dset_name`, attached to the file or group specified by the identifier `loc_id`, is a palette based on the HDF5 Image and Palette Specification.
 
@@ -267,7 +267,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L59523):**
+  **Call shape [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773):**
 
   ```lm2
   image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
@@ -279,7 +279,7 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a10d797a735c6e4).
 
-- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59544)
+- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794)
 
   -------------------------------------------------------------------------- H5IMlink_palette() attaches a palette named `pal_name` to an image specified by `image_name.` The image dataset may or not already have an attached palette. If it has, the array of palette references is extended to hold the reference to the new palette.
 
@@ -296,7 +296,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59544):**
+  **Call shape [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794):**
 
   ```lm2
   image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
@@ -308,7 +308,7 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2e0dcca600760f4b).
 
-- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L59596)
+- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917)
 
   -------------------------------------------------------------------------- H5IMmake_palette() creates and writes a dataset named `pal_name.` Attributes conforming to the HDF5 Image and Palette specification are attached to the dataset, thus identifying it as a palette. The palette data is of the type #H5T_NATIVE_UCHAR.
 
@@ -321,7 +321,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L59596):**
+  **Call shape [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
@@ -333,7 +333,7 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9e808d7952fd6799).
 
-- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59555)
+- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805)
 
   -------------------------------------------------------------------------- H5IMunlink_palette() detaches a palette from an image specified by `image_name.`
 
@@ -346,7 +346,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59555):**
+  **Call shape [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805):**
 
   ```lm2
   image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)

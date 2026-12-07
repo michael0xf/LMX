@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_coremqtt.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\mqtt](../bindings/net.lm2#L22679).
+Адаптеры: [net\mqtt](../bindings/net.lm2#L27409).
 
 Версия: `5.0.2`.
 Записей: **116**; кандидатов вызова: **108**; scalar prototypes: **0**.

@@ -12,7 +12,7 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-numeric"></a>
 ## Numeric and special functions
@@ -28,11 +28,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 | `_level`, `_callback`, `_context`, `_config`, `_fid` | Log settings: message threshold, callback with user data, configuration or output stream. |
 | `_i`, `_wlen` | Index and window length for auxiliary window functions. |
 
-- [`audio\dsp\liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L11605)
+- [`audio\dsp\liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8553)
 
   log Modified Bessel function of the first kind
 
-  **Call shape [`liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L11605):**
+  **Call shape [`liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8553):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
@@ -44,11 +44,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7366c55eda5af87c).
 
-- [`audio\dsp\liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L11598)
+- [`audio\dsp\liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8546)
 
   Bessel function of the first kind
 
-  **Call shape [`liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L11598):**
+  **Call shape [`liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8546):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besseljf(input__nu input__z)
@@ -60,11 +60,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a92a735acc89eea7).
 
-- [`audio\dsp\liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L11945)
+- [`audio\dsp\liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8893)
 
   Bessel function of the first kind (order zero)
 
-  **Call shape [`liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L11945):**
+  **Call shape [`liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besselj0f(input__z)
@@ -76,11 +76,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_da908e6db2bc586e).
 
-- [`audio\dsp\liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L11591)
+- [`audio\dsp\liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8539)
 
   Modified Bessel function of the first kind
 
-  **Call shape [`liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L11591):**
+  **Call shape [`liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8539):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besselif(input__nu input__z)
@@ -92,11 +92,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1e9fbb5bda1c8fc6).
 
-- [`audio\dsp\liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L11939)
+- [`audio\dsp\liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8887)
 
   Modified Bessel function of the first kind (order zero)
 
-  **Call shape [`liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L11939):**
+  **Call shape [`liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8887):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besseli0f(input__z)
@@ -108,11 +108,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94f3d58dbc1a8d14).
 
-- [`audio\dsp\liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L11458)
+- [`audio\dsp\liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L8406)
 
   Marcum Q-function (M=1)
 
-  **Call shape [`liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L11458):**
+  **Call shape [`liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L8406):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
@@ -124,11 +124,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb809efabb8a2181).
 
-- [`audio\dsp\liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L22882)
+- [`audio\dsp\liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L16729)
 
   Marcum Q-function
 
-  **Call shape [`liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L22882):**
+  **Call shape [`liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L16729):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
@@ -140,11 +140,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1f3e410cce269081).
 
-- [`audio\dsp\liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L11933)
+- [`audio\dsp\liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8881)
 
   Q function
 
-  **Call shape [`liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L11933):**
+  **Call shape [`liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8881):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_Qf(input__z)
@@ -156,11 +156,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6032ae63b353e2cf).
 
-- [`audio\dsp\liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L11951)
+- [`audio\dsp\liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8899)
 
   Gamma(z)
 
-  **Call shape [`liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L11951):**
+  **Call shape [`liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_gammaf(input__z)
@@ -172,11 +172,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_658da9d4e126f5d0).
 
-- [`audio\dsp\liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L23550)
+- [`audio\dsp\liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L19480)
 
   n-dimensional inverse Gauss utility function (minimum at _v = {0,0,0...}
 
-  **Call shape [`liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L23550):**
+  **Call shape [`liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L19480):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
@@ -188,11 +188,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bda28eaafb09468e).
 
-- [`audio\dsp\liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L11957)
+- [`audio\dsp\liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8905)
 
   MODULE : math
 
-  **Call shape [`liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L11957):**
+  **Call shape [`liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lngammaf(input__z)
@@ -204,11 +204,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_126a499af3c84399).
 
-- [`audio\dsp\liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11969)
+- [`audio\dsp\liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8917)
 
   lower incomplete gamma function
 
-  **Call shape [`liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11969):**
+  **Call shape [`liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8917):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
@@ -220,11 +220,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5398e66ac671db7b).
 
-- [`audio\dsp\liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11976)
+- [`audio\dsp\liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8924)
 
   upper incomplete gamma function
 
-  **Call shape [`liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11976):**
+  **Call shape [`liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8924):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lnuppergammaf(input__z input__alpha)
@@ -246,11 +246,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_028aff9a92fc9a9b).
 
-- [`audio\dsp\liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L18162)
+- [`audio\dsp\liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L17760)
 
   add callback with context
 
-  **Call shape [`liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L18162):**
+  **Call shape [`liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L17760):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_callback(input__q input__callback input__context input__level)
@@ -262,11 +262,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cd0c12c009d1cd5f).
 
-- [`audio\dsp\liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L18267)
+- [`audio\dsp\liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L17788)
 
   add file pointer for which to append logs; use :api:`liquid_logger_close_file` to cease appending to the file
 
-  **Call shape [`liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L18267):**
+  **Call shape [`liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L17788):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_file(input__q input__fid input__level)
@@ -278,11 +278,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_38d0f7fd4dd6071a).
 
-- [`audio\dsp\liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L18193)
+- [`audio\dsp\liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L17682)
 
   open file for appending logs, returning pointer to file handle (or NULL upon error); use :api:`liquid_logger_close_file` to cease appending to the file _fid : file handle _return : FILE pointer if file was successfully opened for writing, otherwise NULL
 
-  **Call shape [`liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L18193):**
+  **Call shape [`liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L17682):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_filename(input__q input__filename input__level)
@@ -294,11 +294,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fba2cd031025364d).
 
-- [`audio\dsp\liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L18252)
+- [`audio\dsp\liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L17773)
 
   close file and remove from callback list
 
-  **Call shape [`liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L18252):**
+  **Call shape [`liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L17773):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_close_file(input__q input__fid)
@@ -320,11 +320,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_32a3f9c0da9f80a6).
 
-- [`audio\dsp\liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7770)
+- [`audio\dsp\liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10486)
 
   destroy logger object, freeing all internal memory
 
-  **Call shape [`liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7770):**
+  **Call shape [`liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10486):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_destroy(input__q)
@@ -336,11 +336,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5f229153547284a0).
 
-- [`audio\dsp\liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L7792)
+- [`audio\dsp\liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L10508)
 
   get output configuration
 
-  **Call shape [`liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L7792):**
+  **Call shape [`liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L10508):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_config(input_q)
@@ -352,11 +352,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_125a2bb08e851ddc).
 
-- [`audio\dsp\liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L7798)
+- [`audio\dsp\liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L10514)
 
   get logging level for main display
 
-  **Call shape [`liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L7798):**
+  **Call shape [`liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L10514):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_level(input_q)
@@ -368,11 +368,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9f7a2691415b5a88).
 
-- [`audio\dsp\liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L7808)
+- [`audio\dsp\liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L10524)
 
   get the number of callbacks currently used _return : the number of callbacks currently used
 
-  **Call shape [`liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L7808):**
+  **Call shape [`liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L10524):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_callbacks(input_q)
@@ -384,11 +384,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_847ba0c6da7ad4fc).
 
-- [`audio\dsp\liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L7814)
+- [`audio\dsp\liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L10530)
 
   get the number of "debug" log events _return : the number of "debug" events logged
 
-  **Call shape [`liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L7814):**
+  **Call shape [`liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L10530):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_debug(input_q)
@@ -400,11 +400,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ecedc556b816912a).
 
-- [`audio\dsp\liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L7820)
+- [`audio\dsp\liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L10536)
 
   get the number of "error" log events _return : the number of "error" events logged
 
-  **Call shape [`liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L7820):**
+  **Call shape [`liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L10536):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_error(input_q)
@@ -416,11 +416,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b0defe42f87a078).
 
-- [`audio\dsp\liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L7826)
+- [`audio\dsp\liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L10542)
 
   get the total number of log events _return : the total number of log events
 
-  **Call shape [`liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L7826):**
+  **Call shape [`liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L10542):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_events(input_q)
@@ -432,11 +432,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6974ef998c9d0b09).
 
-- [`audio\dsp\liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L7832)
+- [`audio\dsp\liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L10548)
 
   get the number of "fatal" log events _return : the number of "fatal" events logged
 
-  **Call shape [`liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L7832):**
+  **Call shape [`liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L10548):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_fatal(input_q)
@@ -448,11 +448,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_249661479478034b).
 
-- [`audio\dsp\liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L7838)
+- [`audio\dsp\liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L10554)
 
   get the number of "info" log events _return : the number of "info" events logged
 
-  **Call shape [`liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L7838):**
+  **Call shape [`liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L10554):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_info(input_q)
@@ -464,11 +464,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a829a7ad4a11e996).
 
-- [`audio\dsp\liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L7844)
+- [`audio\dsp\liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L10560)
 
   get the number of "trace" log events _return : the number of "trace" events logged
 
-  **Call shape [`liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L7844):**
+  **Call shape [`liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L10560):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_trace(input_q)
@@ -480,11 +480,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9f38fcd6afdb1aba).
 
-- [`audio\dsp\liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L7850)
+- [`audio\dsp\liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L10566)
 
   get the number of "warning" log events _return : the number of "warning" events logged
 
-  **Call shape [`liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L7850):**
+  **Call shape [`liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L10566):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_warn(input_q)
@@ -496,11 +496,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_07a649b84593c87e).
 
-- [`audio\dsp\liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L7776)
+- [`audio\dsp\liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L10492)
 
   print logger information to stdout
 
-  **Call shape [`liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L7776):**
+  **Call shape [`liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L10492):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_print(input__q)
@@ -512,11 +512,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98062ca87ea320db).
 
-- [`audio\dsp\liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L7782)
+- [`audio\dsp\liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L10498)
 
   reset internal logger object counters, reset level, clear callbacks
 
-  **Call shape [`liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L7782):**
+  **Call shape [`liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L10498):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_reset(input__q)
@@ -528,11 +528,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b3a2c271af32cd27).
 
-- [`audio\dsp\liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L18206)
+- [`audio\dsp\liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L17695)
 
   set output display configuration
 
-  **Call shape [`liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L18206):**
+  **Call shape [`liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L17695):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
@@ -544,11 +544,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6c897ab084f60e18).
 
-- [`audio\dsp\liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L18176)
+- [`audio\dsp\liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L17665)
 
   Configure the logging object based on string. This sets both the output display as well as the level to allow for easy command-line parsing.
 
-  **Call shape [`liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L18176):**
+  **Call shape [`liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L17665):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
@@ -560,11 +560,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f02f4f86cb41ea9).
 
-- [`audio\dsp\liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L18218)
+- [`audio\dsp\liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L17707)
 
   set log level; any value below this will not be logged
 
-  **Call shape [`liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L18218):**
+  **Call shape [`liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L17707):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_level(input_q input__level)
@@ -576,11 +576,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6743c215415dce50).
 
-- [`audio\dsp\liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L18145)
+- [`audio\dsp\liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L17743)
 
   add lock function with context
 
-  **Call shape [`liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L18145):**
+  **Call shape [`liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L17743):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_lock(input__q input__callback input__context)
@@ -592,11 +592,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dfae10e75f76c60d).
 
-- [`audio\dsp\liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11983)
+- [`audio\dsp\liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8931)
 
   lower incomplete gamma function
 
-  **Call shape [`liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11983):**
+  **Call shape [`liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8931):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
@@ -608,11 +608,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c4989803c910f167).
 
-- [`audio\dsp\liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L29961)
+- [`audio\dsp\liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L32624)
 
   Triangular window
 
-  **Call shape [`liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L29961):**
+  **Call shape [`liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L32624):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_triangular(input__i input__wlen input__n)
@@ -624,11 +624,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e114ae788987a8b2).
 
-- [`audio\dsp\liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11990)
+- [`audio\dsp\liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8938)
 
   upper incomplete gamma function
 
-  **Call shape [`liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11990):**
+  **Call shape [`liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8938):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
@@ -640,11 +640,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fec19d525eeb5749).
 
-- [`audio\dsp\sincf`](../../docs/core_catalog/bindings/audio.lm2#L11744)
+- [`audio\dsp\sincf`](../../docs/core_catalog/bindings/audio.lm2#L8692)
 
   sin(pi x) / (pi x)
 
-  **Call shape [`sincf`](../../docs/core_catalog/bindings/audio.lm2#L11744):**
+  **Call shape [`sincf`](../../docs/core_catalog/bindings/audio.lm2#L8692):**
 
   ```lm2
   audio\dsp\liquid_dsp\sincf(input__x)
@@ -656,9 +656,9 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_460fee59c444a0ba).
 
-- [`audio\dsp\triangular`](../../docs/core_catalog/bindings/audio.lm2#L29968)
+- [`audio\dsp\triangular`](../../docs/core_catalog/bindings/audio.lm2#L32631)
 
-  **Call shape [`triangular`](../../docs/core_catalog/bindings/audio.lm2#L29968):**
+  **Call shape [`triangular`](../../docs/core_catalog/bindings/audio.lm2#L32631):**
 
   ```lm2
   audio\dsp\liquid_dsp\triangular(input__i input__wlen input__n)
@@ -678,11 +678,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 | `_theta`, `_n` | Array of `_n` phases in radians; `unwrap` modifies it in place to remove 2π jumps. |
 | `_v`, `_val`, `_unit`, `_scale` | Value to express with a scale factor; `_unit`/`_scale` receive the selected unit and scale. |
 
-- [`audio\dsp\liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L29771)
+- [`audio\dsp\liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L30361)
 
   convert a raw value into a metric-scaled magnitude and return the unit prefix, example: 0.01397 -> 13.97 with unit 'm'
 
-  **Call shape [`liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L29771):**
+  **Call shape [`liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L30361):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_convert_units(input__v)
@@ -694,11 +694,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_915e5fd82b4d51c5).
 
-- [`audio\dsp\liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22775)
+- [`audio\dsp\liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15159)
 
   get scale for constant, particularly for plotting purposes
 
-  **Call shape [`liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22775):**
+  **Call shape [`liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15159):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_get_scale(input__val input__unit input__scale)
@@ -710,11 +710,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0ea7408261cf456).
 
-- [`audio\dsp\liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L26330)
+- [`audio\dsp\liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L20552)
 
   nco utilities
 
-  **Call shape [`liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L26330):**
+  **Call shape [`liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L20552):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
@@ -726,11 +726,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fa32ce0658e16203).
 
-- [`audio\dsp\liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L26337)
+- [`audio\dsp\liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L20559)
 
   unwrap phase of array (advanced)
 
-  **Call shape [`liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L26337):**
+  **Call shape [`liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L20559):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
@@ -750,11 +750,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 | `_n`, `_p`, `_q`, `_base`, `_exp`, `_k`, `_x` | Integer arguments for factorization, modular exponentiation, primality or bit operations. |
 | `_factors`, `_num_factors` | Array of factors found and destination for their count. |
 
-- [`audio\dsp\liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27345)
+- [`audio\dsp\liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27000)
 
   compute number's prime factors
 
-  **Call shape [`liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27345):**
+  **Call shape [`liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27000):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
@@ -766,11 +766,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cddd8eb24e4207c8).
 
-- [`audio\dsp\liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30435)
+- [`audio\dsp\liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L33056)
 
   n!
 
-  **Call shape [`liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30435):**
+  **Call shape [`liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L33056):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_factorialf(input__n)
@@ -782,11 +782,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5e4b56cb9479d02).
 
-- [`audio\dsp\liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L30637)
+- [`audio\dsp\liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L33300)
 
   compute greatest common divisor between to integers \(p\) and \(q\)
 
-  **Call shape [`liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L30637):**
+  **Call shape [`liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L33300):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_gcd(input__p input__q)
@@ -798,11 +798,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a0e85fa013befd5a).
 
-- [`audio\dsp\liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30445)
+- [`audio\dsp\liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L33076)
 
   is number prime?
 
-  **Call shape [`liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30445):**
+  **Call shape [`liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L33076):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_is_prime(input__n)
@@ -814,11 +814,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5f1c9643ff35e5f).
 
-- [`audio\dsp\liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L29871)
+- [`audio\dsp\liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L32534)
 
   compute c = base^exp (mod n)
 
-  **Call shape [`liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L29871):**
+  **Call shape [`liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L32534):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modpow(input__base input__exp input__n)
@@ -830,11 +830,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d915f05bf47dfe11).
 
-- [`audio\dsp\liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30353)
+- [`audio\dsp\liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L33003)
 
   (n choose k) = n! / ( k! (n-k)! )
 
-  **Call shape [`liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30353):**
+  **Call shape [`liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L33003):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_nchoosek(input__n input__k)
@@ -846,11 +846,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3565e3717a48edd3).
 
-- [`audio\dsp\liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L30761)
+- [`audio\dsp\liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L33424)
 
   next power of 2 : y = ceil(log2(_x))
 
-  **Call shape [`liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L30761):**
+  **Call shape [`liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L33424):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_nextpow2(input__x)
@@ -862,11 +862,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_12e5c14ec04c7a52).
 
-- [`audio\dsp\liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30316)
+- [`audio\dsp\liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L32979)
 
   find smallest primitive root of _n
 
-  **Call shape [`liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30316):**
+  **Call shape [`liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L32979):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_primitive_root(input__n)
@@ -878,11 +878,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d5dfefec3fae9ef3).
 
-- [`audio\dsp\liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30322)
+- [`audio\dsp\liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L32985)
 
   find smallest primitive root of _n, assuming _n is prime
 
-  **Call shape [`liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30322):**
+  **Call shape [`liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L32985):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
@@ -894,11 +894,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_24ed94b6a4e1b95c).
 
-- [`audio\dsp\liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30328)
+- [`audio\dsp\liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L32991)
 
   Euler's totient function
 
-  **Call shape [`liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30328):**
+  **Call shape [`liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L32991):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_totient(input__n)
@@ -910,11 +910,11 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aa8317deb66ea162).
 
-- [`audio\dsp\liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27353)
+- [`audio\dsp\liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27008)
 
   compute number's unique prime factors
 
-  **Call shape [`liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27353):**
+  **Call shape [`liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27008):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unique_factor(input__n input__factors input__num_factors)

@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128 ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -32,7 +34,7 @@ readable, contiguous memory. However, if `len` is `0`, `data` may be
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH128`](../hash.lm2#L1186):**
+**Call shape [`XXH128`](../hash.lm2#L2021):**
 
 ```lm2
 hash\xxhash_modern\XXH128(input_data input_len input_seed)
@@ -50,8 +52,8 @@ Source: [xxhash.h:1815](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH128_canonical_t_1b52ffc280` | The `XXH128_canonical_t` pointer to be stored to. |
-| `hash` | `c.XXH128_hash_t` | The `XXH128_hash_t` to be converted. |
+| `dst` | `@XXH_NOESCAPE_XXH128_canonical_t` | The `XXH128_canonical_t` pointer to be stored to. |
+| `hash` | `XXH128_hash_t` | The `XXH128_hash_t` to be converted. |
 
 ```c
 XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t * dst , XXH128_hash_t hash )
@@ -66,7 +68,7 @@ dst must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape [`XXH128_canonicalFromHash`](../hash.lm2#L892):**
+**Call shape [`XXH128_canonicalFromHash`](../hash.lm2#L1793):**
 
 ```lm2
 hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
@@ -84,8 +86,10 @@ Source: [xxhash.h:1601](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h128_1` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Left-hand side value |
-| `h128_2` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | Right-hand side value |
+| `h128_1` | `@XXH_NOESCAPE_const_void` | Left-hand side value |
+| `h128_2` | `@XXH_NOESCAPE_const_void` | Right-hand side value |
+
+**LMX result type:** `XXH_PUREF_int`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH_NOESCAPE const void * h128_2 )
@@ -99,7 +103,7 @@ This comparator is compatible with stdlib's `qsort()`/`bsearch()`.
 =0 if `h128_1` == `h128_2`
 <0 if `h128_1`  < `h128_2`
 
-**Call shape [`XXH128_cmp`](../hash.lm2#L683):**
+**Call shape [`XXH128_cmp`](../hash.lm2#L2856):**
 
 ```lm2
 hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
@@ -117,7 +121,9 @@ Source: [xxhash.h:1582](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH128_canonical_t_e5ecab91e8` | The `XXH128_canonical_t` to convert. |
+| `src` | `@XXH_NOESCAPE_const_XXH128_canonical_t` | The `XXH128_canonical_t` to convert. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128_hashFromCanonical ( XXH_NOESCAPE const XXH128_canonical_t * src )
@@ -132,7 +138,7 @@ src must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape [`XXH128_hashFromCanonical`](../hash.lm2#L622):**
+**Call shape [`XXH128_hashFromCanonical`](../hash.lm2#L2795):**
 
 ```lm2
 hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
@@ -150,8 +156,10 @@ Source: [xxhash.h:1613](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h1` | `c.XXH128_hash_t` | The 128-bit hash value. |
-| `h2` | `c.XXH128_hash_t` | Another 128-bit hash value. |
+| `h1` | `XXH128_hash_t` | The 128-bit hash value. |
+| `h2` | `XXH128_hash_t` | Another 128-bit hash value. |
+
+**LMX result type:** `XXH_PUREF_int`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h2 )
@@ -162,7 +170,7 @@ Check equality of two XXH128_hash_t values
 **Result:** `1` if `h1` and `h2` are equal.
 `0` if they are not.
 
-**Call shape [`XXH128_isEqual`](../hash.lm2#L591):**
+**Call shape [`XXH128_isEqual`](../hash.lm2#L771):**
 
 ```lm2
 hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
@@ -180,11 +188,13 @@ Source: [xxhash.h:1571](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.XXH128_hash_t` | — |
-| `input_1` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `input_2` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `acc` | `XXH128_hash_t` | — |
+| `input_1` | `@const_xxh_u8` | — |
+| `input_2` | `@const_xxh_u8` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 * input_1 , const xxh_u8 * input_2 , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -194,7 +204,7 @@ A bit slower than XXH3_mix16B, but handles multiply by zero better.
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape [`XXH128_mix32B`](../hash.lm2#L859):**
+**Call shape [`XXH128_mix32B`](../hash.lm2#L1331):**
 
 ```lm2
 hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
@@ -212,9 +222,11 @@ Source: [xxhash.h:7060](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `const_void_ptr` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
-| `seed` | `c.XXH32_hash_t` | The 32-bit seed to alter the hash's output predictably. |
+| `seed` | `XXH32_hash_t` | The 32-bit seed to alter the hash's output predictably. |
+
+**LMX result type:** `XXH_PUREF_XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )
@@ -231,7 +243,7 @@ readable, contiguous memory. However, if `length` is `0`, `input` may be
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH32`](../hash.lm2#L1563):**
+**Call shape [`XXH32`](../hash.lm2#L1569):**
 
 ```lm2
 hash\xxhash_modern\XXH32(input_input input_length input_seed)
@@ -249,8 +261,8 @@ Source: [xxhash.h:628](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@c.XXH32_canonical_t` | The `XXH32_canonical_t` pointer to be stored to. |
-| `hash` | `c.XXH32_hash_t` | The `XXH32_hash_t` to be converted. |
+| `dst` | `@XXH32_canonical_t` | The `XXH32_canonical_t` pointer to be stored to. |
+| `hash` | `XXH32_hash_t` | The `XXH32_hash_t` to be converted. |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -265,7 +277,7 @@ dst must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape [`XXH32_canonicalFromHash`](../hash.lm2#L2140):**
+**Call shape [`XXH32_canonicalFromHash`](../hash.lm2#L1726):**
 
 ```lm2
 hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
@@ -283,10 +295,12 @@ Source: [xxhash.h:759](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u32_XXH_RESTRICT_7bbe9339e4` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `acc` | `xxh_u32_ptr_XXH_RESTRICT` | — |
+| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `align` | `c.XXH_alignment` | — |
+| `align` | `XXH_alignment` | — |
+
+**LMX result type:** `@const_xxh_u8`.
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -296,7 +310,7 @@ Consumes a block of data for XXH32().
 
 **Result:** the end input pointer.
 
-**Call shape [`XXH32_consumeLong`](../hash.lm2#L1970):**
+**Call shape [`XXH32_consumeLong`](../hash.lm2#L2578):**
 
 ```lm2
 hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
@@ -314,8 +328,8 @@ Source: [xxhash.h:3030](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `@c.XXH32_state_t` | The state to copy to. |
-| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | The state to copy from. |
+| `dst_state` | `@XXH32_state_t` | The state to copy to. |
+| `src_state` | `@const_XXH32_state_t` | The state to copy from. |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -329,7 +343,7 @@ dst_state and `src_state` must not be `NULL` and must not overlap.
 
 pre:
 
-**Call shape [`XXH32_copyState`](../hash.lm2#L2182):**
+**Call shape [`XXH32_copyState`](../hash.lm2#L1768):**
 
 ```lm2
 hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
@@ -347,6 +361,8 @@ Source: [xxhash.h:680](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 No arguments.
 
+**LMX result type:** `@XXH_MALLOCF_XXH32_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH_MALLOCF XXH32_state_t * XXH32_createState ( void )
 ```
@@ -360,7 +376,7 @@ note: Must be freed with XXH32_freeState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH32_createState`](../hash.lm2#L2240):**
+**Call shape [`XXH32_createState`](../hash.lm2#L2712):**
 
 ```lm2
 hash\xxhash_modern\XXH32_createState()
@@ -378,7 +394,9 @@ Source: [xxhash.h:656](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_state_t_6c4eefc4cf` | The state struct to calculate the hash from. |
+| `statePtr` | `@const_XXH32_state_t` | The state struct to calculate the hash from. |
+
+**LMX result type:** `XXH_PUREF_XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -397,7 +415,7 @@ digest, and update again.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH32_digest`](../hash.lm2#L707):**
+**Call shape [`XXH32_digest`](../hash.lm2#L2880):**
 
 ```lm2
 hash\xxhash_modern\XXH32_digest(input_statePtr)
@@ -415,10 +433,12 @@ Source: [xxhash.h:731](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `seed` | `c.xxh_u32` | — |
-| `align` | `c.XXH_alignment` | — |
+| `seed` | `xxh_u32` | — |
+| `align` | `XXH_alignment` | — |
+
+**LMX result type:** `XXH_PUREF_xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , size_t len , xxh_u32 seed , XXH_alignment align )
@@ -426,7 +446,7 @@ XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_endian_align ( const xxh_u8 * input , s
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Call shape [`XXH32_endian_align`](../hash.lm2#L1681):**
+**Call shape [`XXH32_endian_align`](../hash.lm2#L2308):**
 
 ```lm2
 hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
@@ -446,7 +466,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | A pointer to an `XXH32_state_t` allocated with `XXH32_createState`(). |
+| `statePtr` | `@XXH32_state_t` | A pointer to an `XXH32_state_t` allocated with `XXH32_createState`(). |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -460,7 +482,7 @@ note: `statePtr` must be allocated with XXH32_createState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH32_freeState`](../hash.lm2#L2270):**
+**Call shape [`XXH32_freeState`](../hash.lm2#L2742):**
 
 ```lm2
 hash\xxhash_modern\XXH32_freeState(input_statePtr)
@@ -478,7 +500,9 @@ Source: [xxhash.h:667](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH32_canonical_t_eb204a1660` | The `XXH32_canonical_t` to convert. |
+| `src` | `@const_XXH32_canonical_t` | The `XXH32_canonical_t` to convert. |
+
+**LMX result type:** `XXH_PUREF_XXH32_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -493,7 +517,7 @@ src must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape [`XXH32_hashFromCanonical`](../hash.lm2#L695):**
+**Call shape [`XXH32_hashFromCanonical`](../hash.lm2#L2868):**
 
 ```lm2
 hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
@@ -511,8 +535,8 @@ Source: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@c.xxh_u32` | — |
-| `seed` | `c.xxh_u32` | — |
+| `acc` | `@xxh_u32` | — |
+| `seed` | `xxh_u32` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
@@ -522,7 +546,7 @@ Sets up the initial accumulator state for XXH32().
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH32_initAccs`](../hash.lm2#L2207):**
+**Call shape [`XXH32_initAccs`](../hash.lm2#L2338):**
 
 ```lm2
 hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
@@ -540,7 +564,9 @@ Source: [xxhash.h:3016](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u32_a178787333` | — |
+| `acc` | `@const_xxh_u32` | — |
+
+**LMX result type:** `XXH_PUREF_xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
@@ -550,7 +576,7 @@ Merges the accumulator lanes together for XXH32()
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
-**Call shape [`XXH32_mergeAccs`](../hash.lm2#L759):**
+**Call shape [`XXH32_mergeAccs`](../hash.lm2#L2891):**
 
 ```lm2
 hash\xxhash_modern\XXH32_mergeAccs(input_acc)
@@ -568,8 +594,10 @@ Source: [xxhash.h:3059](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | The state struct to reset. |
-| `seed` | `c.XXH32_hash_t` | The 32-bit seed to alter the hash result predictably. |
+| `statePtr` | `@XXH32_state_t` | The state struct to reset. |
+| `seed` | `XXH32_hash_t` | The 32-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , XXH32_hash_t seed )
@@ -587,7 +615,7 @@ note: This function resets and seeds a state. Call it before `XXH32_update`().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH32_reset`](../hash.lm2#L2154):**
+**Call shape [`XXH32_reset`](../hash.lm2#L1740):**
 
 ```lm2
 hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
@@ -605,9 +633,11 @@ Source: [xxhash.h:690](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH32_state_t` | The state struct to update. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `@XXH32_state_t` | The state struct to update. |
+| `input` | `const_void_ptr` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
@@ -630,7 +660,7 @@ note: Call this to incrementally consume blocks of data.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH32_update`](../hash.lm2#L2170):**
+**Call shape [`XXH32_update`](../hash.lm2#L1756):**
 
 ```lm2
 hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
@@ -648,8 +678,10 @@ Source: [xxhash.h:708](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `data` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits ( XXH_NOESCAPE const void * data , size_t len )
@@ -669,7 +701,7 @@ defaults.
 see: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): other seeding variants
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH3_128bits`](../hash.lm2#L1235):**
+**Call shape [`XXH3_128bits`](../hash.lm2#L1992):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits(input_data input_len)
@@ -687,7 +719,9 @@ Source: [xxhash.h:1380](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | The state struct to calculate the hash from. |
+| `statePtr` | `@XXH_NOESCAPE_const_XXH3_state_t` | The state struct to calculate the hash from. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -704,7 +738,7 @@ note:
 Calling XXH3_128bits_digest() will not affect `statePtr`, so you can update,
 digest, and update again.
 
-**Call shape [`XXH3_128bits_digest`](../hash.lm2#L634):**
+**Call shape [`XXH3_128bits_digest`](../hash.lm2#L2807):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
@@ -722,12 +756,14 @@ Source: [xxhash.h:1549](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `input` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
-| `f_hl128` | `c.XXH3_hashLong128_f` | — |
+| `f_hl128` | `XXH3_hashLong128_f` | — |
+
+**LMX result type:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong128_f f_hl128 )
@@ -735,7 +771,7 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_128bits_internal ( const void * input , size
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape [`XXH3_128bits_internal`](../hash.lm2#L1547):**
+**Call shape [`XXH3_128bits_internal`](../hash.lm2#L1611):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
@@ -755,7 +791,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to reset. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -776,7 +814,7 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_128bits_reset`](../hash.lm2#L603):**
+**Call shape [`XXH3_128bits_reset`](../hash.lm2#L2776):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
@@ -794,9 +832,11 @@ Source: [xxhash.h:1462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to reset. |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -819,7 +859,7 @@ consider employing `XXH3_generateSecret()` instead (see below).
 pre:
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_128bits_reset_withSecret`](../hash.lm2#L998):**
+**Call shape [`XXH3_128bits_reset_withSecret`](../hash.lm2#L1871):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
@@ -837,10 +877,12 @@ Source: [xxhash.h:1502](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
-| `seed64` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed64` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -861,7 +903,7 @@ As stated in the contract, the correct hash result must be
 the same as XXH3_128bits_withSeed() when `length` <= XXH3_MIDSIZE_MAX.
 Results generated by this older version are wrong, hence not comparable.
 
-**Call shape [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L922):**
+**Call shape [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L1912):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
@@ -879,8 +921,10 @@ Source: [xxhash.h:2019](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to reset. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -901,7 +945,7 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_128bits_reset_withSeed`](../hash.lm2#L946):**
+**Call shape [`XXH3_128bits_reset_withSeed`](../hash.lm2#L1807):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
@@ -919,9 +963,11 @@ Source: [xxhash.h:1482](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to update. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to update. |
+| `input` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
@@ -942,7 +988,7 @@ The memory between `input` and `input` + `length` must be valid,
 readable, contiguous memory. However, if `length` is `0`, `input` may be
 `NULL`. In C++, this also must be *TriviallyCopyable*.
 
-**Call shape [`XXH3_128bits_update`](../hash.lm2#L970):**
+**Call shape [`XXH3_128bits_update`](../hash.lm2#L1843):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
@@ -960,10 +1006,12 @@ Source: [xxhash.h:1526](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -990,7 +1038,7 @@ because, when hashing _small_ inputs, only a portion of the secret is employed.
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH3_128bits_withSecret`](../hash.lm2#L1170):**
+**Call shape [`XXH3_128bits_withSecret`](../hash.lm2#L2081):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
@@ -1008,11 +1056,13 @@ Source: [xxhash.h:1419](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The memory segment to be hashed, at least `len` bytes in size. |
+| `input` | `@XXH_NOESCAPE_const_void` | The memory segment to be hashed, at least `len` bytes in size. |
 | `length` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret used to alter hash result predictably. |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret used to alter hash result predictably. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes (must be >= XXH3_SECRET_SIZE_MIN) |
-| `seed64` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed64` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOESCAPE const void * input , size_t length , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1025,7 +1075,7 @@ Calculates 128-bit seeded variant of XXH3 hash of `data.`
 
 see: XXH3_64bits_withSecretandSeed(): contract is the same.
 
-**Call shape [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L1126):**
+**Call shape [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L2149):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
@@ -1043,9 +1093,11 @@ Source: [xxhash.h:1981](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `data` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
@@ -1066,7 +1118,7 @@ While this operation is decently fast, note that it's not completely free.
 see: XXH3_128bits(), XXH3_128bits_withSecret(): other seeding variants
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH3_128bits_withSeed`](../hash.lm2#L1195):**
+**Call shape [`XXH3_128bits_withSeed`](../hash.lm2#L2030):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
@@ -1084,8 +1136,10 @@ Source: [xxhash.h:1399](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits ( XXH_NOESCAPE const void * input , size_t length )
@@ -1109,7 +1163,7 @@ see:
 XXH3_64bits_withSeed(), XXH3_64bits_withSecret(): other seeding variants
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH3_64bits`](../hash.lm2#L1248):**
+**Call shape [`XXH3_64bits`](../hash.lm2#L2005):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits(input_input input_length)
@@ -1127,7 +1181,9 @@ Source: [xxhash.h:1127](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | The state struct to calculate the hash from. |
+| `statePtr` | `@XXH_NOESCAPE_const_XXH3_state_t` | The state struct to calculate the hash from. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
@@ -1146,7 +1202,7 @@ digest, and update again.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_64bits_digest`](../hash.lm2#L645):**
+**Call shape [`XXH3_64bits_digest`](../hash.lm2#L2818):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
@@ -1164,12 +1220,14 @@ Source: [xxhash.h:1342](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
-| `f_hashLong` | `c.XXH3_hashLong64_f` | — |
+| `f_hashLong` | `XXH3_hashLong64_f` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen , XXH3_hashLong64_f f_hashLong )
@@ -1177,7 +1235,7 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_64bits_internal ( const void * XXH_RESTRICT i
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Call shape [`XXH3_64bits_internal`](../hash.lm2#L1305):**
+**Call shape [`XXH3_64bits_internal`](../hash.lm2#L1430):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
@@ -1197,7 +1255,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to reset. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
@@ -1218,7 +1278,7 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_64bits_reset`](../hash.lm2#L610):**
+**Call shape [`XXH3_64bits_reset`](../hash.lm2#L2783):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
@@ -1236,9 +1296,11 @@ Source: [xxhash.h:1250](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to reset. |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -1263,7 +1325,7 @@ consider employing `XXH3_generateSecret()` instead (see below).
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1007):**
+**Call shape [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1880):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
@@ -1281,10 +1343,12 @@ Source: [xxhash.h:1293](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
-| `seed64` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed64` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
@@ -1297,7 +1361,7 @@ Resets an `XXH3_state_t` with secret data to begin a new hash.
 
 see: XXH3_64bits_withSecretandSeed(). Contract is identical.
 
-**Call shape [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L932):**
+**Call shape [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L1922):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
@@ -1315,8 +1379,10 @@ Source: [xxhash.h:2001](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to reset. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to reset. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
@@ -1337,7 +1403,7 @@ note:
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_64bits_reset_withSeed`](../hash.lm2#L954):**
+**Call shape [`XXH3_64bits_reset_withSeed`](../hash.lm2#L1815):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
@@ -1355,9 +1421,11 @@ Source: [xxhash.h:1271](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state struct to update. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `@XXH_NOESCAPE_XXH3_state_t` | The state struct to update. |
+| `input` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
@@ -1380,7 +1448,7 @@ note: Call this to incrementally consume blocks of data.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH3_64bits_update`](../hash.lm2#L979):**
+**Call shape [`XXH3_64bits_update`](../hash.lm2#L1852):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
@@ -1398,10 +1466,12 @@ Source: [xxhash.h:1319](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )
@@ -1433,7 +1503,7 @@ because, when hashing _small_ inputs, only a portion of the secret is employed.
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH3_64bits_withSecret`](../hash.lm2#L1144):**
+**Call shape [`XXH3_64bits_withSecret`](../hash.lm2#L2098):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
@@ -1451,11 +1521,13 @@ Source: [xxhash.h:1186](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `len` bytes in size. |
+| `data` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `len` bytes in size. |
 | `len` | `size_t` | The length of `data`, in bytes. |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The secret data. |
+| `secret` | `@XXH_NOESCAPE_const_void` | The secret data. |
 | `secretSize` | `size_t` | The length of `secret`, in bytes. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  These variants generate hash values using either: - `seed` for "short" keys (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` for "large" keys (>= `XXH3_MIDSIZE_MAX`).  This generally benefits speed, compared to `_withSeed()` or `_withSecret()`. `_withSeed()` has to generate the secret on the fly for "large" keys. It's fast, but can be perceptible for "not so large" keys (< 1 KB). `_withSecret()` has to generate the masks on the fly for "small" keys, which requires more instructions than _withSeed() variants. Therefore, _withSecretandSeed variant combines the best of both worlds.  When `secret` has been generated by XXH3_generateSecret_fromSeed(), this variant produces *exactly* the same results as `_withSeed()` variant, hence offering only a pure speed benefit on "large" input, by skipping the need to regenerate the secret for every large input.  Another usage scenario is to hash the secret to a 64-bit hash value, for example with XXH3_64bits(), which then becomes the seed, and then employ both the seed and the secret in _withSecretandSeed(). On top of speed, an added benefit is that each bit in the secret has a 50% chance to swap each bit in the output, via its impact to the seed.  This is not guaranteed when using the secret directly in "small data" scenarios, because only portions of the secret are employed for small data. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  These variants generate hash values using either: - `seed` for "short" keys (< `XXH3_MIDSIZE_MAX` = 240 bytes) - `secret` for "large" keys (>= `XXH3_MIDSIZE_MAX`).  This generally benefits speed, compared to `_withSeed()` or `_withSecret()`. `_withSeed()` has to generate the secret on the fly for "large" keys. It's fast, but can be perceptible for "not so large" keys (< 1 KB). `_withSecret()` has to generate the masks on the fly for "small" keys, which requires more instructions than _withSeed() variants. Therefore, _withSecretandSeed variant combines the best of both worlds.  When `secret` has been generated by XXH3_generateSecret_fromSeed(), this variant produces *exactly* the same results as `_withSeed()` variant, hence offering only a pure speed benefit on "large" input, by skipping the need to regenerate the secret for every large input.  Another usage scenario is to hash the secret to a 64-bit hash value, for example with XXH3_64bits(), which then becomes the seed, and then employ both the seed and the secret in _withSecretandSeed(). On top of speed, an added benefit is that each bit in the secret has a 50% chance to swap each bit in the output, via its impact to the seed.  This is not guaranteed when using the secret directly in "small data" scenarios, because only portions of the secret are employed for small data. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed )
@@ -1465,7 +1537,7 @@ Calculates 64/128-bit seeded variant of XXH3 hash of `data.`
 
 **Native result:** `XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_64bits_withSecretandSeed`](../hash.lm2#L1107):**
+**Call shape [`XXH3_64bits_withSecretandSeed`](../hash.lm2#L2130):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
@@ -1483,9 +1555,11 @@ Source: [xxhash.h:1942](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSeed ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -1510,7 +1584,7 @@ While this operation is decently fast, note that it's not completely free.
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH3_64bits_withSeed`](../hash.lm2#L1210):**
+**Call shape [`XXH3_64bits_withSeed`](../hash.lm2#L2045):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
@@ -1528,9 +1602,11 @@ Source: [xxhash.h:1151](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+
+**LMX result type:** `XXH_TARGET_AVX2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1538,7 +1614,7 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_accumulate_512_avx2 ( void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Call shape [`XXH3_accumulate_512_avx2`](../hash.lm2#L1858):**
+**Call shape [`XXH3_accumulate_512_avx2`](../hash.lm2#L2399):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
@@ -1558,9 +1634,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+
+**LMX result type:** `XXH_TARGET_AVX512_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1568,7 +1646,7 @@ XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_accumulate_512_avx512 ( void * XXH_
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Call shape [`XXH3_accumulate_512_avx512`](../hash.lm2#L1871):**
+**Call shape [`XXH3_accumulate_512_avx512`](../hash.lm2#L2412):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
@@ -1588,9 +1666,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1598,7 +1676,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_lasx ( void * XXH_RESTRICT acc , const
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_512_lasx`](../hash.lm2#L1896):**
+**Call shape [`XXH3_accumulate_512_lasx`](../hash.lm2#L2437):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
@@ -1618,9 +1696,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1628,7 +1706,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_lsx ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_512_lsx`](../hash.lm2#L1903):**
+**Call shape [`XXH3_accumulate_512_lsx`](../hash.lm2#L2444):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
@@ -1648,9 +1726,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1679,7 +1757,7 @@ for the remaining 2 lanes.
 WASM's SIMD128 uses SIMDe's arm_neon.h polyfill because the intrinsics overlap
 nearly perfectly.
 
-**Call shape [`XXH3_accumulate_512_neon`](../hash.lm2#L1911):**
+**Call shape [`XXH3_accumulate_512_neon`](../hash.lm2#L2452):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
@@ -1697,9 +1775,9 @@ Source: [xxhash.h:5366](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1707,7 +1785,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_rvv ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_512_rvv`](../hash.lm2#L1918):**
+**Call shape [`XXH3_accumulate_512_rvv`](../hash.lm2#L2459):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
@@ -1727,9 +1805,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1739,7 +1817,7 @@ Processes a 64 byte block of data using the scalar path.
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_512_scalar`](../hash.lm2#L1926):**
+**Call shape [`XXH3_accumulate_512_scalar`](../hash.lm2#L2467):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
@@ -1757,9 +1835,11 @@ Source: [xxhash.h:6068](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
+
+**LMX result type:** `XXH_TARGET_SSE2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1767,7 +1847,7 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_accumulate_512_sse2 ( void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Call shape [`XXH3_accumulate_512_sse2`](../hash.lm2#L1884):**
+**Call shape [`XXH3_accumulate_512_sse2`](../hash.lm2#L2425):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
@@ -1787,9 +1867,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1797,7 +1877,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_sve ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_512_sve`](../hash.lm2#L1933):**
+**Call shape [`XXH3_accumulate_512_sve`](../hash.lm2#L2474):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
@@ -1817,9 +1897,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
@@ -1827,7 +1907,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_vsx ( void * XXH_RESTRICT acc , const 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_512_vsx`](../hash.lm2#L1940):**
+**Call shape [`XXH3_accumulate_512_vsx`](../hash.lm2#L2481):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
@@ -1847,9 +1927,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `nbStripes` | `size_t` | — |
 
 ```c
@@ -1858,7 +1938,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_sve ( xxh_u64 * XXH_RESTRICT acc , const x
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_accumulate_sve`](../hash.lm2#L2031):**
+**Call shape [`XXH3_accumulate_sve`](../hash.lm2#L2606):**
 
 ```lm2
 hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
@@ -1879,7 +1959,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | — |
-| `h128` | `c.XXH128_hash_t` | — |
+| `h128` | `XXH128_hash_t` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
@@ -1887,7 +1967,7 @@ XXH_FORCE_INLINE void XXH3_combine16 ( void * dst , XXH128_hash_t h128 )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_combine16`](../hash.lm2#L2117):**
+**Call shape [`XXH3_combine16`](../hash.lm2#L2197):**
 
 ```lm2
 hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
@@ -1907,15 +1987,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | Pointer to the 8 accumulator lanes |
-| `nbStripesSoFarPtr` | `c.lmx_text_hash_extra_xxhash_modern_size_t_XXH_RESTRICT_863a72fae1` | In/out pointer to the number of leftover stripes in the block* |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | Pointer to the 8 accumulator lanes |
+| `nbStripesSoFarPtr` | `size_t_ptr_XXH_RESTRICT` | In/out pointer to the number of leftover stripes in the block* |
 | `nbStripesPerBlock` | `size_t` | Number of stripes in a block |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | Input pointer |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input pointer |
 | `nbStripes` | `size_t` | Number of stripes to process |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | Secret pointer |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | Secret pointer |
 | `secretLimit` | `size_t` | Offset of the last block in `secret` |
-| `f_acc` | `c.XXH3_f_accumulate` | Pointer to an XXH3_accumulate implementation |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | Pointer to an XXH3_scrambleAcc implementation |
+| `f_acc` | `XXH3_f_accumulate` | Pointer to an XXH3_accumulate implementation |
+| `f_scramble` | `XXH3_f_scrambleAcc` | Pointer to an XXH3_scrambleAcc implementation |
+
+**LMX result type:** `@const_xxh_u8`.
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc , size_t * XXH_RESTRICT nbStripesSoFarPtr , size_t nbStripesPerBlock , const xxh_u8 * XXH_RESTRICT input , size_t nbStripes , const xxh_u8 * XXH_RESTRICT secret , size_t secretLimit , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -1927,7 +2009,7 @@ Unlike XXH3_hashLong_internal_loop(), this can process data that overlaps a bloc
 
 **Result:** Pointer past the end of `input` after processing
 
-**Call shape [`XXH3_consumeStripes`](../hash.lm2#L2016):**
+**Call shape [`XXH3_consumeStripes`](../hash.lm2#L2655):**
 
 ```lm2
 hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
@@ -1945,8 +2027,8 @@ Source: [xxhash.h:6679](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | The state to copy to. |
-| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH3_state_t_e8b68b75df` | The state to copy from. |
+| `dst_state` | `@XXH_NOESCAPE_XXH3_state_t` | The state to copy to. |
+| `src_state` | `@XXH_NOESCAPE_const_XXH3_state_t` | The state to copy from. |
 
 ```c
 XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH_NOESCAPE const XXH3_state_t * src_state )
@@ -1960,7 +2042,7 @@ dst_state and `src_state` must not be `NULL` and must not overlap.
 
 pre:
 
-**Call shape [`XXH3_copyState`](../hash.lm2#L904):**
+**Call shape [`XXH3_copyState`](../hash.lm2#L1827):**
 
 ```lm2
 hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
@@ -1978,13 +2060,15 @@ Source: [xxhash.h:1240](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 No arguments.
 
+**LMX result type:** `@XXH_MALLOCF_XXH3_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH_MALLOCF XXH3_state_t * XXH3_createState ( void )
 ```
 
 **Native result:** `XXH_MALLOCF XXH3_state_t *`.
 
-**Call shape [`XXH3_createState`](../hash.lm2#L2248):**
+**Call shape [`XXH3_createState`](../hash.lm2#L2720):**
 
 ```lm2
 hash\xxhash_modern\XXH3_createState()
@@ -2004,9 +2088,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@c.XXH64_hash_t` | — |
-| `state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH3_state_t_198776a194` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_unsigned_char_96da4e3411` | — |
+| `acc` | `@XXH64_hash_t` | — |
+| `state` | `@const_XXH3_state_t` | — |
+| `secret` | `const_uchar_ptr` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t * state , const unsigned char * secret )
@@ -2014,7 +2098,7 @@ XXH_FORCE_INLINE void XXH3_digest_long ( XXH64_hash_t * acc , const XXH3_state_t
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_digest_long`](../hash.lm2#L2195):**
+**Call shape [`XXH3_digest_long`](../hash.lm2#L1781):**
 
 ```lm2
 hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
@@ -2034,7 +2118,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH3_state_t` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
+| `statePtr` | `@XXH3_state_t` | A pointer to an `XXH3_state_t` allocated with `XXH3_createState`(). |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
@@ -2042,7 +2128,7 @@ XXH_PUBLIC_API XXH_errorcode XXH3_freeState ( XXH3_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH3_freeState`](../hash.lm2#L2280):**
+**Call shape [`XXH3_freeState`](../hash.lm2#L2752):**
 
 ```lm2
 hash\xxhash_modern\XXH3_freeState(input_statePtr)
@@ -2060,10 +2146,12 @@ Source: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | A writable buffer for derived high-entropy secret data. |
+| `secretBuffer` | `@XXH_NOESCAPE_void` | A writable buffer for derived high-entropy secret data. |
 | `secretSize` | `size_t` | Size of secretBuffer, in bytes.  Must be >= XXH3_SECRET_SIZE_MIN. |
-| `customSeed` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | A user-defined content. |
+| `customSeed` | `@XXH_NOESCAPE_const_void` | A user-defined content. |
 | `customSeedSize` | `size_t` | Size of customSeed, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH3_generateSecret ( XXH_NOESCAPE void * secretBuffer , size_t secretSize , XXH_NOESCAPE const void * customSeed , size_t customSeedSize )
@@ -2127,7 +2215,7 @@ Example code:
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`XXH3_generateSecret`](../hash.lm2#L1272):**
+**Call shape [`XXH3_generateSecret`](../hash.lm2#L2186):**
 
 ```lm2
 hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
@@ -2145,8 +2233,8 @@ Source: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `secretBuffer` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_void_1dd09539a9` | A writable buffer of `XXH3_SECRET_DEFAULT_SIZE` bytes |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  The generated secret can be used in combination with `*_withSecret()` and `_withSecretandSeed()` variants.  Example C++ `std::string` hash class: |
+| `secretBuffer` | `@XXH_NOESCAPE_void` | A writable buffer of `XXH3_SECRET_DEFAULT_SIZE` bytes |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably.  The generated secret can be used in combination with `*_withSecret()` and `_withSecretandSeed()` variants.  Example C++ `std::string` hash class: |
 
 ```c
 XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuffer , XXH64_hash_t seed )
@@ -2188,7 +2276,7 @@ Generate the same secret as the _withSeed() variants.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`XXH3_generateSecret_fromSeed`](../hash.lm2#L1285):**
+**Call shape [`XXH3_generateSecret_fromSeed`](../hash.lm2#L2162):**
 
 ```lm2
 hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
@@ -2206,11 +2294,13 @@ Source: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2220,7 +2310,7 @@ It's important for performance that XXH3_hashLong() is not inlined.
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_hashLong_128b_default`](../hash.lm2#L1343):**
+**Call shape [`XXH3_hashLong_128b_default`](../hash.lm2#L1410):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2238,12 +2328,14 @@ Source: [xxhash.h:7204](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+
+**LMX result type:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2251,7 +2343,7 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_internal ( const void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape [`XXH3_hashLong_128b_internal`](../hash.lm2#L1443):**
+**Call shape [`XXH3_hashLong_128b_internal`](../hash.lm2#L1530):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2271,11 +2363,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**LMX result type:** `XXH128_hash_t`.
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2288,7 +2382,7 @@ breaks -Og, this is XXH_NO_INLINE.
 
 **Native result:** `XXH3_WITH_SECRET_INLINE XXH128_hash_t`.
 
-**Call shape [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1325):**
+**Call shape [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1392):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2306,11 +2400,13 @@ Source: [xxhash.h:7217](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `input` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**LMX result type:** `XXH128_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
@@ -2320,7 +2416,7 @@ It's important for performance that XXH3_hashLong is not inlined.
 
 **Native result:** `XXH_NO_INLINE XXH128_hash_t`.
 
-**Call shape [`XXH3_hashLong_128b_withSeed`](../hash.lm2#L1505):**
+**Call shape [`XXH3_hashLong_128b_withSeed`](../hash.lm2#L1630):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2338,12 +2434,14 @@ Source: [xxhash.h:7252](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+
+**LMX result type:** `XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2351,7 +2449,7 @@ XXH_FORCE_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed_internal ( const void
 
 **Native result:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
-**Call shape [`XXH3_hashLong_128b_withSeed_internal`](../hash.lm2#L1463):**
+**Call shape [`XXH3_hashLong_128b_withSeed_internal`](../hash.lm2#L1372):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
@@ -2371,11 +2469,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2385,7 +2485,7 @@ It's preferable for performance that XXH3_hashLong is not inlined, as it results
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_hashLong_64b_default`](../hash.lm2#L1385):**
+**Call shape [`XXH3_hashLong_64b_default`](../hash.lm2#L1472):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2403,12 +2503,14 @@ Source: [xxhash.h:6382](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_RESTRICT input , size_t len , const void * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2416,7 +2518,7 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_internal ( const void * XXH_REST
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Call shape [`XXH3_hashLong_64b_internal`](../hash.lm2#L1423):**
+**Call shape [`XXH3_hashLong_64b_internal`](../hash.lm2#L1510):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2436,11 +2538,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed64` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed64` | `XXH64_hash_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2450,7 +2554,7 @@ It's important for performance to transmit secret's size (when it's static) so t
 
 **Native result:** `XXH3_WITH_SECRET_INLINE XXH64_hash_t`.
 
-**Call shape [`XXH3_hashLong_64b_withSecret`](../hash.lm2#L1365):**
+**Call shape [`XXH3_hashLong_64b_withSecret`](../hash.lm2#L1452):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2468,11 +2572,13 @@ Source: [xxhash.h:6367](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `seed` | `XXH64_hash_t` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretLen` | `size_t` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
@@ -2482,7 +2588,7 @@ It's important for performance that XXH3_hashLong is not inlined.
 
 **Native result:** `XXH_NO_INLINE XXH64_hash_t`.
 
-**Call shape [`XXH3_hashLong_64b_withSeed`](../hash.lm2#L1403):**
+**Call shape [`XXH3_hashLong_64b_withSeed`](../hash.lm2#L1490):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
@@ -2500,12 +2606,14 @@ Source: [xxhash.h:6427](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `input` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
-| `f_initSec` | `c.XXH3_f_initCustomSecret` | — |
+| `seed` | `XXH64_hash_t` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+| `f_initSec` | `XXH3_f_initCustomSecret` | — |
+
+**LMX result type:** `XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void * input , size_t len , XXH64_hash_t seed , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
@@ -2521,7 +2629,7 @@ why (uop cache maybe?), but the difference is large and easily measurable.
 
 **Native result:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
-**Call shape [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1527):**
+**Call shape [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1591):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
@@ -2539,13 +2647,13 @@ Source: [xxhash.h:6396](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -2553,7 +2661,7 @@ XXH_FORCE_INLINE void XXH3_hashLong_internal_loop ( xxh_u64 * XXH_RESTRICT acc ,
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_hashLong_internal_loop`](../hash.lm2#L2052):**
+**Call shape [`XXH3_hashLong_internal_loop`](../hash.lm2#L2627):**
 
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2573,8 +2681,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**LMX result type:** `XXH_TARGET_AVX2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2582,7 +2692,7 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_initCustomSecret_avx2 ( void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX2 void`.
 
-**Call shape [`XXH3_initCustomSecret_avx2`](../hash.lm2#L1788):**
+**Call shape [`XXH3_initCustomSecret_avx2`](../hash.lm2#L2522):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
@@ -2602,8 +2712,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**LMX result type:** `XXH_TARGET_AVX512_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2611,7 +2723,7 @@ XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_initCustomSecret_avx512 ( void * XX
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
 
-**Call shape [`XXH3_initCustomSecret_avx512`](../hash.lm2#L1799):**
+**Call shape [`XXH3_initCustomSecret_avx512`](../hash.lm2#L2533):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
@@ -2631,8 +2743,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2640,7 +2752,7 @@ XXH_FORCE_INLINE void XXH3_initCustomSecret_rvv ( void * XXH_RESTRICT customSecr
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_initCustomSecret_rvv`](../hash.lm2#L1809):**
+**Call shape [`XXH3_initCustomSecret_rvv`](../hash.lm2#L2554):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
@@ -2660,8 +2772,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2669,7 +2781,7 @@ XXH_FORCE_INLINE void XXH3_initCustomSecret_scalar ( void * XXH_RESTRICT customS
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_initCustomSecret_scalar`](../hash.lm2#L1815):**
+**Call shape [`XXH3_initCustomSecret_scalar`](../hash.lm2#L2560):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
@@ -2689,8 +2801,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customSecret` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `customSecret` | `void_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**LMX result type:** `XXH_TARGET_SSE2_void`.
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RESTRICT customSecret , xxh_u64 seed64 )
@@ -2698,7 +2812,7 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_initCustomSecret_sse2 ( void * XXH_RE
 
 **Native result:** `XXH_FORCE_INLINE XXH_TARGET_SSE2 void`.
 
-**Call shape [`XXH3_initCustomSecret_sse2`](../hash.lm2#L1777):**
+**Call shape [`XXH3_initCustomSecret_sse2`](../hash.lm2#L2544):**
 
 ```lm2
 hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
@@ -2718,10 +2832,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2731,7 +2847,7 @@ Assumption: `secret` size is >= XXH3_SECRET_SIZE_MIN
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_len_0to16_128b`](../hash.lm2#L1698):**
+**Call shape [`XXH3_len_0to16_128b`](../hash.lm2#L2225):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
@@ -2749,10 +2865,12 @@ Source: [xxhash.h:7041](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2760,7 +2878,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_0to16_64b ( const xxh_u8 * inpu
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_len_0to16_64b`](../hash.lm2#L1740):**
+**Call shape [`XXH3_len_0to16_64b`](../hash.lm2#L2267):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
@@ -2780,11 +2898,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2792,7 +2912,7 @@ XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_len_129to240_128b ( const xxh_u8 * XX
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_len_129to240_128b`](../hash.lm2#L1638):**
+**Call shape [`XXH3_len_129to240_128b`](../hash.lm2#L1678):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
@@ -2812,11 +2932,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2824,7 +2946,7 @@ XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_len_129to240_64b ( const xxh_u8 * XXH_
 
 **Native result:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_len_129to240_64b`](../hash.lm2#L1611):**
+**Call shape [`XXH3_len_129to240_64b`](../hash.lm2#L1704):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
@@ -2844,11 +2966,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2856,7 +2980,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_17to128_128b ( const xxh_u8 * 
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_len_17to128_128b`](../hash.lm2#L1647):**
+**Call shape [`XXH3_len_17to128_128b`](../hash.lm2#L1687):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
@@ -2876,11 +3000,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `secretSize` | `size_t` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
@@ -2890,7 +3016,7 @@ For mid range keys, XXH3 uses a Mum-hash variant.
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_len_17to128_64b`](../hash.lm2#L1621):**
+**Call shape [`XXH3_len_17to128_64b`](../hash.lm2#L1714):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
@@ -2908,10 +3034,12 @@ Source: [xxhash.h:4838](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2933,7 +3061,7 @@ fast for a _128-bit_ hash on 32-bit (it usually clears XXH64).
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_len_1to3_128b`](../hash.lm2#L1709):**
+**Call shape [`XXH3_len_1to3_128b`](../hash.lm2#L2236):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
@@ -2951,10 +3079,12 @@ Source: [xxhash.h:6894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -2976,7 +3106,7 @@ This adds an extra layer of strength for custom secrets.
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_len_1to3_64b`](../hash.lm2#L1749):**
+**Call shape [`XXH3_len_1to3_64b`](../hash.lm2#L2276):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
@@ -2994,10 +3124,12 @@ Source: [xxhash.h:4669](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3005,7 +3137,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_4to8_128b ( const xxh_u8 * inp
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_len_4to8_128b`](../hash.lm2#L1717):**
+**Call shape [`XXH3_len_4to8_128b`](../hash.lm2#L2244):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
@@ -3025,10 +3157,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3036,7 +3170,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_4to8_64b ( const xxh_u8 * input
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_len_4to8_64b`](../hash.lm2#L1757):**
+**Call shape [`XXH3_len_4to8_64b`](../hash.lm2#L2284):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
@@ -3056,10 +3190,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3067,7 +3203,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_9to16_128b ( const xxh_u8 * in
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
-**Call shape [`XXH3_len_9to16_128b`](../hash.lm2#L1725):**
+**Call shape [`XXH3_len_9to16_128b`](../hash.lm2#L2252):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
@@ -3087,10 +3223,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
+| `input` | `@const_xxh_u8` | — |
 | `len` | `size_t` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | — |
-| `seed` | `c.XXH64_hash_t` | — |
+| `secret` | `@const_xxh_u8` | — |
+| `seed` | `XXH64_hash_t` | — |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
@@ -3098,7 +3236,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_9to16_64b ( const xxh_u8 * inpu
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
-**Call shape [`XXH3_len_9to16_64b`](../hash.lm2#L1765):**
+**Call shape [`XXH3_len_9to16_64b`](../hash.lm2#L2292):**
 
 ```lm2
 hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
@@ -3118,9 +3256,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
-| `seed64` | `c.xxh_u64` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `seed64` | `xxh_u64` | — |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix16B ( const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , xxh_u64 seed64 )
@@ -3177,7 +3317,7 @@ use case, use a cryptographic hash or a MAC instead.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape [`XXH3_mix16B`](../hash.lm2#L1593):**
+**Call shape [`XXH3_mix16B`](../hash.lm2#L1660):**
 
 ```lm2
 hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
@@ -3195,8 +3335,10 @@ Source: [xxhash.h:4751](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_XXH_RESTRICT_53363e2673` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `acc` | `const_xxh_u64_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , const xxh_u8 * XXH_RESTRICT secret )
@@ -3204,7 +3346,7 @@ XXH_FORCE_INLINE xxh_u64 XXH3_mix2Accs ( const xxh_u64 * XXH_RESTRICT acc , cons
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape [`XXH3_mix2Accs`](../hash.lm2#L1575):**
+**Call shape [`XXH3_mix2Accs`](../hash.lm2#L1642):**
 
 ```lm2
 hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
@@ -3224,9 +3366,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `input` | `void_const_ptr_XXH_RESTRICT` | — |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
 | `lane` | `size_t` | — |
 
 ```c
@@ -3240,7 +3382,7 @@ of NEON and scalar.
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_scalarRound`](../hash.lm2#L1844):**
+**Call shape [`XXH3_scalarRound`](../hash.lm2#L2510):**
 
 ```lm2
 hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
@@ -3258,8 +3400,8 @@ Source: [xxhash.h:6042](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_void_readonly_XXH_RESTRICT_0bae068627` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `void_const_ptr_XXH_RESTRICT` | — |
 | `lane` | `size_t` | — |
 
 ```c
@@ -3268,7 +3410,7 @@ XXH_FORCE_INLINE void XXH3_scalarScrambleRound ( void * XXH_RESTRICT acc , void 
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_scalarScrambleRound`](../hash.lm2#L1828):**
+**Call shape [`XXH3_scalarScrambleRound`](../hash.lm2#L2494):**
 
 ```lm2
 hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
@@ -3288,8 +3430,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INLINE XXH_TARGET_AVX2 void XXH3_scrambleAcc_avx2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3311,8 +3453,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3351,8 +3493,8 @@ Source: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lasx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3374,8 +3516,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_lsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3397,8 +3539,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( neon ) XXH_FORCE_INLINE void XXH3_scrambleAcc_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3420,8 +3562,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scrambleAcc_rvv ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3443,8 +3585,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3454,7 +3596,7 @@ Scrambles the accumulators after a large chunk has been read
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH3_scrambleAcc_scalar`](../hash.lm2#L1952):**
+**Call shape [`XXH3_scrambleAcc_scalar`](../hash.lm2#L2385):**
 
 ```lm2
 hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
@@ -3472,8 +3614,8 @@ Source: [xxhash.h:6117](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INLINE XXH_TARGET_SSE2 void XXH3_scrambleAcc_sse2 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3495,8 +3637,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_void_XXH_RESTRICT_6f5384d012` | — |
-| `secret` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_XXH_RESTRICT_0d05ed9d6a` | — |
+| `acc` | `void_ptr_XXH_RESTRICT` | — |
+| `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
 XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scrambleAcc_vsx ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
@@ -3518,11 +3660,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH3_state_t_XXH_RESTRICT_const_73b90bd9f1` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_XXH_RESTRICT_71d4e2ea2e` | — |
+| `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `f_acc` | `c.XXH3_f_accumulate` | — |
-| `f_scramble` | `c.XXH3_f_scrambleAcc` | — |
+| `f_acc` | `XXH3_f_accumulate` | — |
+| `f_scramble` | `XXH3_f_scrambleAcc` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const state , const xxh_u8 * XXH_RESTRICT input , size_t len , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
@@ -3532,7 +3676,7 @@ This function accepts f_acc and f_scramble as function pointers, making it possi
 
 **Native result:** `XXH_FORCE_INLINE XXH_errorcode`.
 
-**Call shape [`XXH3_update`](../hash.lm2#L880):**
+**Call shape [`XXH3_update`](../hash.lm2#L1352):**
 
 ```lm2
 hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
@@ -3550,9 +3694,11 @@ Source: [xxhash.h:6737](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH3_state_t_431acc694c` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | — |
+| `state` | `@XXH_NOESCAPE_XXH3_state_t` | — |
+| `input` | `@XXH_NOESCAPE_const_void` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * state , XXH_NOESCAPE const void * input , size_t len )
@@ -3562,7 +3708,7 @@ Both XXH3_64bits_update and XXH3_128bits_update use this routine.
 
 **Native result:** `XXH_NO_INLINE XXH_errorcode`.
 
-**Call shape [`XXH3_update_regular`](../hash.lm2#L1021):**
+**Call shape [`XXH3_update_regular`](../hash.lm2#L1894):**
 
 ```lm2
 hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
@@ -3580,9 +3726,11 @@ Source: [xxhash.h:6821](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `input` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash's output predictably. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64 ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
@@ -3599,7 +3747,7 @@ readable, contiguous memory. However, if `length` is `0`, `input` may be
 
 see: `single_shot_example` "Single Shot Example" for an example.
 
-**Call shape [`XXH64`](../hash.lm2#L1219):**
+**Call shape [`XXH64`](../hash.lm2#L2054):**
 
 ```lm2
 hash\xxhash_modern\XXH64(input_input input_length input_seed)
@@ -3617,8 +3765,8 @@ Source: [xxhash.h:893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_canonical_t_1127ca4a77` | The `XXH64_canonical_t` pointer to be stored to. |
-| `hash` | `c.XXH64_hash_t` | The `XXH64_hash_t` to be converted. |
+| `dst` | `@XXH_NOESCAPE_XXH64_canonical_t` | The `XXH64_canonical_t` pointer to be stored to. |
+| `hash` | `XXH64_hash_t` | The `XXH64_hash_t` to be converted. |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3633,7 +3781,7 @@ dst must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape [`XXH64_canonicalFromHash`](../hash.lm2#L1033):**
+**Call shape [`XXH64_canonicalFromHash`](../hash.lm2#L1934):**
 
 ```lm2
 hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
@@ -3651,10 +3799,12 @@ Source: [xxhash.h:1022](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u64_XXH_RESTRICT_83034c43be` | — |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_xxh_u8_readonly_XXH_RESTRICT_525552151e` | — |
+| `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
+| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | — |
 | `len` | `size_t` | — |
-| `align` | `c.XXH_alignment` | — |
+| `align` | `XXH_alignment` | — |
+
+**LMX result type:** `@const_xxh_u8`.
 
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
@@ -3664,7 +3814,7 @@ Consumes a block of data for XXH64().
 
 **Result:** the end input pointer.
 
-**Call shape [`XXH64_consumeLong`](../hash.lm2#L1988):**
+**Call shape [`XXH64_consumeLong`](../hash.lm2#L2673):**
 
 ```lm2
 hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
@@ -3682,8 +3832,8 @@ Source: [xxhash.h:3557](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | The state to copy to. |
-| `src_state` | `c.lmx_text_hash_extra_xxhash_modern_readonly_XXH64_state_t_0a8cf01f33` | The state to copy from. |
+| `dst_state` | `@XXH_NOESCAPE_XXH64_state_t` | The state to copy to. |
+| `src_state` | `@const_XXH64_state_t` | The state to copy from. |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3697,7 +3847,7 @@ dst_state and `src_state` must not be `NULL` and must not overlap.
 
 pre:
 
-**Call shape [`XXH64_copyState`](../hash.lm2#L1075):**
+**Call shape [`XXH64_copyState`](../hash.lm2#L1976):**
 
 ```lm2
 hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
@@ -3715,6 +3865,8 @@ Source: [xxhash.h:946](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 No arguments.
 
+**LMX result type:** `@XXH_MALLOCF_XXH64_state_t`.
+
 ```c
 XXH_PUBLIC_API XXH_MALLOCF XXH64_state_t * XXH64_createState ( void )
 ```
@@ -3728,7 +3880,7 @@ note: Must be freed with XXH64_freeState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH64_createState`](../hash.lm2#L2258):**
+**Call shape [`XXH64_createState`](../hash.lm2#L2730):**
 
 ```lm2
 hash\xxhash_modern\XXH64_createState()
@@ -3746,7 +3898,9 @@ Source: [xxhash.h:921](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_state_t_eebc905978` | The state struct to calculate the hash from. |
+| `statePtr` | `@XXH_NOESCAPE_const_XXH64_state_t` | The state struct to calculate the hash from. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_digest ( XXH_NOESCAPE const XXH64_state_t * statePtr )
@@ -3765,7 +3919,7 @@ digest, and update again.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH64_digest`](../hash.lm2#L669):**
+**Call shape [`XXH64_digest`](../hash.lm2#L2842):**
 
 ```lm2
 hash\xxhash_modern\XXH64_digest(input_statePtr)
@@ -3783,10 +3937,12 @@ Source: [xxhash.h:997](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | , len , seed Directly passed from `XXH64`(). |
+| `input` | `@const_xxh_u8` | , len , seed Directly passed from `XXH64`(). |
 | `len` | `size_t` | Directly passed from `XXH64`(). (argument 2 of the source group `input, len, seed`). |
-| `seed` | `c.xxh_u64` | Directly passed from `XXH64`(). (argument 3 of the source group `input, len, seed`). |
-| `align` | `c.XXH_alignment` | Whether `input` is aligned. |
+| `seed` | `xxh_u64` | Directly passed from `XXH64`(). (argument 3 of the source group `input, len, seed`). |
+| `align` | `XXH_alignment` | Whether `input` is aligned. |
+
+**LMX result type:** `XXH_PUREF_xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , size_t len , xxh_u64 seed , XXH_alignment align )
@@ -3796,7 +3952,7 @@ The implementation for `XXH64`().
 
 **Result:** The calculated hash.
 
-**Call shape [`XXH64_endian_align`](../hash.lm2#L1665):**
+**Call shape [`XXH64_endian_align`](../hash.lm2#L2326):**
 
 ```lm2
 hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
@@ -3814,10 +3970,12 @@ Source: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hash` | `c.xxh_u64` | The hash to finalize. |
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u8_edb56fbeaa` | The pointer to the remaining input. |
+| `hash` | `xxh_u64` | The hash to finalize. |
+| `ptr` | `@const_xxh_u8` | The pointer to the remaining input. |
 | `len` | `size_t` | The remaining length, modulo 32. |
-| `align` | `c.XXH_alignment` | Whether `ptr` is aligned. |
+| `align` | `XXH_alignment` | Whether `ptr` is aligned. |
+
+**LMX result type:** `XXH_STATIC_XXH_PUREF_xxh_u64`.
 
 ```c
 XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr , size_t len , XXH_alignment align )
@@ -3833,7 +3991,7 @@ in the final mix.
 
 see: XXH32_finalize().
 
-**Call shape [`XXH64_finalize`](../hash.lm2#L2093):**
+**Call shape [`XXH64_finalize`](../hash.lm2#L2691):**
 
 ```lm2
 hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
@@ -3851,7 +4009,9 @@ Source: [xxhash.h:3622](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@c.XXH64_state_t` | A pointer to an `XXH64_state_t` allocated with `XXH64_createState`(). |
+| `statePtr` | `@XXH64_state_t` | A pointer to an `XXH64_state_t` allocated with `XXH64_createState`(). |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3865,7 +4025,7 @@ note: `statePtr` must be allocated with XXH64_createState().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH64_freeState`](../hash.lm2#L2292):**
+**Call shape [`XXH64_freeState`](../hash.lm2#L2764):**
 
 ```lm2
 hash\xxhash_modern\XXH64_freeState(input_statePtr)
@@ -3883,7 +4043,9 @@ Source: [xxhash.h:933](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_XXH64_canonical_t_7293e8857c` | The `XXH64_canonical_t` to convert. |
+| `src` | `@XXH_NOESCAPE_const_XXH64_canonical_t` | The `XXH64_canonical_t` to convert. |
+
+**LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_hashFromCanonical ( XXH_NOESCAPE const XXH64_canonical_t * src )
@@ -3898,7 +4060,7 @@ src must not be `NULL`.
 pre:
 see: `canonical_representation_example` "Canonical Representation Example"
 
-**Call shape [`XXH64_hashFromCanonical`](../hash.lm2#L657):**
+**Call shape [`XXH64_hashFromCanonical`](../hash.lm2#L2830):**
 
 ```lm2
 hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
@@ -3916,8 +4078,8 @@ Source: [xxhash.h:1035](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `@c.xxh_u64` | — |
-| `seed` | `c.xxh_u64` | — |
+| `acc` | `@xxh_u64` | — |
+| `seed` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
@@ -3927,7 +4089,7 @@ Sets up the initial accumulator state for XXH64().
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH64_initAccs`](../hash.lm2#L2219):**
+**Call shape [`XXH64_initAccs`](../hash.lm2#L2350):**
 
 ```lm2
 hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
@@ -3945,7 +4107,9 @@ Source: [xxhash.h:3543](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.lmx_text_hash_extra_xxhash_modern_readonly_xxh_u64_40217537e2` | — |
+| `acc` | `@const_xxh_u64` | — |
+
+**LMX result type:** `XXH_PUREF_xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
@@ -3955,7 +4119,7 @@ Merges the accumulator lanes together for XXH64()
 
 **Native result:** `XXH_FORCE_INLINE XXH_PUREF xxh_u64`.
 
-**Call shape [`XXH64_mergeAccs`](../hash.lm2#L770):**
+**Call shape [`XXH64_mergeAccs`](../hash.lm2#L2902):**
 
 ```lm2
 hash\xxhash_modern\XXH64_mergeAccs(input_acc)
@@ -3973,8 +4137,10 @@ Source: [xxhash.h:3595](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | The state struct to reset. |
-| `seed` | `c.XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+| `statePtr` | `@XXH_NOESCAPE_XXH64_state_t` | The state struct to reset. |
+| `seed` | `XXH64_hash_t` | The 64-bit seed to alter the hash result predictably. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH64_hash_t seed )
@@ -3992,7 +4158,7 @@ note: This function resets and seeds a state. Call it before `XXH64_update`().
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH64_reset`](../hash.lm2#L1047):**
+**Call shape [`XXH64_reset`](../hash.lm2#L1948):**
 
 ```lm2
 hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
@@ -4010,9 +4176,11 @@ Source: [xxhash.h:956](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_XXH64_state_t_eadc7d48f4` | The state struct to update. |
-| `input` | `c.lmx_text_hash_extra_xxhash_modern_XXH_NOESCAPE_readonly_void_b09fc0a443` | The block of data to be hashed, at least `length` bytes in size. |
+| `statePtr` | `@XXH_NOESCAPE_XXH64_state_t` | The state struct to update. |
+| `input` | `@XXH_NOESCAPE_const_void` | The block of data to be hashed, at least `length` bytes in size. |
 | `length` | `size_t` | The length of `input`, in bytes. |
+
+**LMX result type:** `XXH_errorcode`.
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
@@ -4035,7 +4203,7 @@ note: Call this to incrementally consume blocks of data.
 
 see: `streaming_example` "Streaming Example"
 
-**Call shape [`XXH64_update`](../hash.lm2#L1063):**
+**Call shape [`XXH64_update`](../hash.lm2#L1964):**
 
 ```lm2
 hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
@@ -4053,8 +4221,10 @@ Source: [xxhash.h:974](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.xxh_u64` | , y Numbers to be multiplied |
-| `y` | `c.xxh_u64` | Numbers to be multiplied (argument 2 of the source group `x, y`). |
+| `x` | `xxh_u64` | , y Numbers to be multiplied |
+| `y` | `xxh_u64` | Numbers to be multiplied (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
@@ -4074,7 +4244,7 @@ you may also want to write your own long multiply routine here.
 
 **Result:** 64-bit product of the low 32 bits of `x` and `y.`
 
-**Call shape [`XXH_mult32to64`](../hash.lm2#L829):**
+**Call shape [`XXH_mult32to64`](../hash.lm2#L3040):**
 
 ```lm2
 hash\xxhash_modern\XXH_mult32to64(input_x input_y)
@@ -4092,9 +4262,11 @@ Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lhs` | `c.xxh_u64` | — |
-| `rhs` | `c.xxh_u64` | — |
-| `acc` | `c.xxh_u64` | — |
+| `lhs` | `xxh_u64` | — |
+| `rhs` | `xxh_u64` | — |
+| `acc` | `xxh_u64` | — |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_u64 acc )
@@ -4114,7 +4286,7 @@ not have this penalty and does the mask automatically.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape [`XXH_mult32to64_add64`](../hash.lm2#L816):**
+**Call shape [`XXH_mult32to64_add64`](../hash.lm2#L3027):**
 
 ```lm2
 hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
@@ -4132,7 +4304,9 @@ Source: [xxhash.h:6012](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**LMX result type:** `xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
@@ -4140,7 +4314,7 @@ XXH_FORCE_INLINE xxh_u32 XXH_readBE32 ( const void * memPtr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Call shape [`XXH_readBE32`](../hash.lm2#L717):**
+**Call shape [`XXH_readBE32`](../hash.lm2#L1211):**
 
 ```lm2
 hash\xxhash_modern\XXH_readBE32(input_memPtr)
@@ -4160,7 +4334,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
@@ -4168,7 +4344,7 @@ XXH_FORCE_INLINE xxh_u64 XXH_readBE64 ( const void * memPtr )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape [`XXH_readBE64`](../hash.lm2#L732):**
+**Call shape [`XXH_readBE64`](../hash.lm2#L1226):**
 
 ```lm2
 hash\xxhash_modern\XXH_readBE64(input_memPtr)
@@ -4188,7 +4364,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**LMX result type:** `xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32 ( const void * memPtr )
@@ -4200,7 +4378,7 @@ This is ideal for older compilers which don't inline memcpy.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Call shape [`XXH_readLE32`](../hash.lm2#L723):**
+**Call shape [`XXH_readLE32`](../hash.lm2#L1217):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE32(input_memPtr)
@@ -4218,8 +4396,10 @@ Source: [xxhash.h:2855](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
-| `align` | `c.XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | — |
+| `align` | `XXH_alignment` | — |
+
+**LMX result type:** `xxh_u32`.
 
 ```c
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment align )
@@ -4227,7 +4407,7 @@ XXH_FORCE_INLINE xxh_u32 XXH_readLE32_align ( const void * ptr , XXH_alignment a
 
 **Native result:** `XXH_FORCE_INLINE xxh_u32`.
 
-**Call shape [`XXH_readLE32_align`](../hash.lm2#L1475):**
+**Call shape [`XXH_readLE32_align`](../hash.lm2#L1542):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
@@ -4247,7 +4427,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memPtr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `memPtr` | `const_void_ptr` | — |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )
@@ -4257,7 +4439,7 @@ XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape [`XXH_readLE64`](../hash.lm2#L738):**
+**Call shape [`XXH_readLE64`](../hash.lm2#L1232):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE64(input_memPtr)
@@ -4275,8 +4457,10 @@ Source: [xxhash.h:3420](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
-| `align` | `c.XXH_alignment` | — |
+| `ptr` | `const_void_ptr` | — |
+| `align` | `XXH_alignment` | — |
+
+**LMX result type:** `xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment align )
@@ -4284,7 +4468,7 @@ XXH_FORCE_INLINE xxh_u64 XXH_readLE64_align ( const void * ptr , XXH_alignment a
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64`.
 
-**Call shape [`XXH_readLE64_align`](../hash.lm2#L1486):**
+**Call shape [`XXH_readLE64_align`](../hash.lm2#L1553):**
 
 ```lm2
 hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
@@ -4304,7 +4488,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e` | — |
+| `ptr` | `const_void_ptr` | — |
+
+**LMX result type:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
@@ -4314,7 +4500,7 @@ Performs an unaligned vector load and byte swaps it on big endian.
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape [`XXH_vec_loadu`](../hash.lm2#L748):**
+**Call shape [`XXH_vec_loadu`](../hash.lm2#L1252):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_loadu(input_ptr)
@@ -4332,8 +4518,10 @@ Source: [xxhash.h:4318](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.xxh_u32x4` | — |
-| `b` | `c.xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | — |
+| `b` | `xxh_u32x4` | — |
+
+**LMX result type:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4341,7 +4529,7 @@ XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mule ( xxh_u32x4 a , xxh_u32x4 b )
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape [`XXH_vec_mule`](../hash.lm2#L793):**
+**Call shape [`XXH_vec_mule`](../hash.lm2#L2994):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_mule(input_a input_b)
@@ -4361,8 +4549,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.xxh_u32x4` | — |
-| `b` | `c.xxh_u32x4` | — |
+| `a` | `xxh_u32x4` | — |
+| `b` | `xxh_u32x4` | — |
+
+**LMX result type:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
@@ -4372,7 +4562,7 @@ Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vs
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape [`XXH_vec_mulo`](../hash.lm2#L800):**
+**Call shape [`XXH_vec_mulo`](../hash.lm2#L3001):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
@@ -4390,7 +4580,9 @@ Source: [xxhash.h:4348](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `c.xxh_u64x2` | — |
+| `val` | `xxh_u64x2` | — |
+
+**LMX result type:** `xxh_u64x2`.
 
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
@@ -4400,7 +4592,7 @@ A polyfill for POWER9's vec_revb().
 
 **Native result:** `XXH_FORCE_INLINE xxh_u64x2`.
 
-**Call shape [`XXH_vec_revb`](../hash.lm2#L840):**
+**Call shape [`XXH_vec_revb`](../hash.lm2#L3071):**
 
 ```lm2
 hash\xxhash_modern\XXH_vec_revb(input_val)
@@ -4418,6 +4610,8 @@ Source: [xxhash.h:4306](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 No arguments.
 
+**LMX result type:** `XXH_CONSTF_unsigned`.
+
 ```c
 XXH_PUBLIC_API XXH_CONSTF unsigned XXH_versionNumber ( void )
 ```
@@ -4429,7 +4623,7 @@ since the returned value comes from the library, as opposed to header file.
 
 **Result:** `XXH_VERSION_NUMBER` of the invoked library.
 
-**Call shape [`XXH_versionNumber`](../hash.lm2#L2230):**
+**Call shape [`XXH_versionNumber`](../hash.lm2#L2702):**
 
 ```lm2
 hash\xxhash_modern\XXH_versionNumber()
@@ -4447,7 +4641,9 @@ Source: [xxhash.h:555](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `c.lmx_text_hash_extra_xxhash_modern_void_const_e6a0983c88` | — |
+| `ptr` | `const_void_ptr` | — |
+
+**LMX result type:** `uint64x2_t`.
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vld1q_u64 ( void const * ptr )
@@ -4466,7 +4662,7 @@ unaligned load.
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Call shape [`XXH_vld1q_u64`](../hash.lm2#L781):**
+**Call shape [`XXH_vld1q_u64`](../hash.lm2#L1242):**
 
 ```lm2
 hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
@@ -4484,9 +4680,11 @@ Source: [xxhash.h:4134](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.uint64x2_t` | — |
-| `lhs` | `c.uint32x4_t` | — |
-| `rhs` | `c.uint32x4_t` | — |
+| `acc` | `uint64x2_t` | — |
+| `lhs` | `uint32x4_t` | — |
+| `rhs` | `uint32x4_t` | — |
+
+**LMX result type:** `uint64x2_t`.
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4496,7 +4694,7 @@ XXH_vmlal_low_u32 Assume the compiler converts this to vmlal_high_u32 on aarch64
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Call shape [`XXH_vmlal_high_u32`](../hash.lm2#L2067):**
+**Call shape [`XXH_vmlal_high_u32`](../hash.lm2#L2365):**
 
 ```lm2
 hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
@@ -4514,9 +4712,11 @@ Source: [xxhash.h:4188](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `acc` | `c.uint64x2_t` | — |
-| `lhs` | `c.uint32x4_t` | — |
-| `rhs` | `c.uint32x4_t` | — |
+| `acc` | `uint64x2_t` | — |
+| `lhs` | `uint32x4_t` | — |
+| `rhs` | `uint32x4_t` | — |
+
+**LMX result type:** `uint64x2_t`.
 
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
@@ -4530,7 +4730,7 @@ with `vmlal_u32`.
 
 **Native result:** `XXH_FORCE_INLINE uint64x2_t`.
 
-**Call shape [`XXH_vmlal_low_u32`](../hash.lm2#L2075):**
+**Call shape [`XXH_vmlal_low_u32`](../hash.lm2#L2373):**
 
 ```lm2
 hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
@@ -4549,7 +4749,7 @@ Source: [xxhash.h:4159](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | — |
-| `v64` | `c.xxh_u64` | — |
+| `v64` | `xxh_u64` | — |
 
 ```c
 XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
@@ -4557,7 +4757,7 @@ XXH_FORCE_INLINE void XXH_writeLE64 ( void * dst , xxh_u64 v64 )
 
 **Native result:** `XXH_FORCE_INLINE void`.
 
-**Call shape [`XXH_writeLE64`](../hash.lm2#L2128):**
+**Call shape [`XXH_writeLE64`](../hash.lm2#L2208):**
 
 ```lm2
 hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
@@ -4577,8 +4777,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v64` | `c.xxh_u64` | — |
+| `v64` | `xxh_u64` | — |
 | `shift` | `int` | — |
+
+**LMX result type:** `XXH_CONSTF_xxh_u64`.
 
 ```c
 XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
@@ -4588,7 +4790,7 @@ Seems to produce slightly better code on GCC for some reason.
 
 **Native result:** `XXH_FORCE_INLINE XXH_CONSTF xxh_u64`.
 
-**Call shape [`XXH_xorshift64`](../hash.lm2#L2106):**
+**Call shape [`XXH_xorshift64`](../hash.lm2#L2591):**
 
 ```lm2
 hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)

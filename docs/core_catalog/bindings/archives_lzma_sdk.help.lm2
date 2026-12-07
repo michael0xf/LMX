@@ -4,6 +4,7 @@ C99Help_archives_lzma_sdk:
     []char: component "archives:lzma_sdk"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/archives_lzma_sdk.lmx"
     []char: methodGuide "help/archives_lzma_sdk.md#method-capi_bbee104113a18a45"
     Brief:
@@ -13,8 +14,8 @@ C99Help_archives_lzma_sdk:
         []char: nativeSymbol "CrcCalc"
         []char: cDeclaration "UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )"
         []char: nativeResult "UInt32 Z7_FASTCALL"
-        []char: resultModel "c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707"
-        []char: adapterResult "c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707"
+        []char: resultModel "UInt32_Z7_FASTCALL"
+        []char: adapterResult "UInt32_Z7_FASTCALL"
         []char: version "26.06"
         []char: license "Public domain with explicit unrestricted SDK permission grant"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -47,9 +48,9 @@ C99Help_archives_lzma_sdk:
     ---
     Examples:
         usage:
-            c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3: data
+            const_void_ptr: data
             size_t: size
-            return: c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707
+            return: archive\lzma_sdk\UInt32_Z7_FASTCALL
             run:
                 return: archive\CrcCalc(data size)
     ---
@@ -61,13 +62,13 @@ C99Help_archives_lzma_sdk:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the standard CRC-32 checksum of the nine ASCII bytes 123456789."
         behavior:
-            c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3: data
+            const_void_ptr: data
             size_t: size
             return: int
             check:
-                c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3: input00_00 data
+                const_void_ptr: input00_00 data
                 size_t: input00_01 size
-                c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707: actual00 C99Help_archives_lzma_sdk\Examples\usage\run(input00_00 input00_01)
+                archive\lzma_sdk\UInt32_Z7_FASTCALL: actual00 C99Help_archives_lzma_sdk\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

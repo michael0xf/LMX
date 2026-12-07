@@ -12,7 +12,7 @@ An HTTP server connects a listening address with path handlers. A client creates
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7762) | Portable event dispatch and buffered I/O. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
 
 <a id="purpose-http"></a>
 ## HTTP servers and requests
@@ -29,13 +29,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 | `cb`, `arg`, `cb_arg`, `function`, `argument` | Set_cb/gencb installs request handlers; bevcb creates a bufferevent. The chunk callback reports completion of a reply chunk. Foreach invokes function with argument for listeners. |
 | `methods`, `content_type`, `flags`, `max_body_size`, `timeout_in_secs`, `tv` | Methods is the allowed HTTP-method mask; content_type is the default MIME type. Max_body_size limits body bytes; flags selects server behavior. Timeout uses seconds or timeval. |
 
-- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060)
+- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14473)
 
   Makes an HTTP server accept connections on the specified socket.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12060):**
+  **Call shape [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14473):**
 
   ```lm2
   net\event\libevent\evhttp_accept_socket(input_http input_fd)
@@ -47,13 +47,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c55989ab83d6f48).
 
-- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047)
+- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14486)
 
   Like evhttp_accept_socket(), but returns a handle for referencing the socket.
 
   **Result:** Handle for the socket on success, NULL on failure.
 
-  **Call shape [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12047):**
+  **Call shape [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14486):**
 
   ```lm2
   net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
@@ -65,11 +65,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bb74b73b35094a2).
 
-- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173)
+- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14309)
 
   Add a server alias to an http object. The http object can be a virtual host or the main server.
 
-  **Call shape [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12173):**
+  **Call shape [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14309):**
 
   ```lm2
   net\event\libevent\evhttp_add_server_alias(input_http input_alias)
@@ -81,13 +81,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2bd6e4f6532a56b5).
 
-- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101)
+- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14395)
 
   Adds a virtual host to the http server.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L12101):**
+  **Call shape [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14395):**
 
   ```lm2
   net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
@@ -99,11 +99,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bde3e99fb7c38eaa).
 
-- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129)
+- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L14552)
 
   The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
 
-  **Call shape [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L12129):**
+  **Call shape [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L14552):**
 
   ```lm2
   net\event\libevent\evhttp_bind_listener(input_http input_listener)
@@ -115,13 +115,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eabf091a57387b23).
 
-- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238)
+- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L14344)
 
   Binds an HTTP server on the specified address and port.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L12238):**
+  **Call shape [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L14344):**
 
   ```lm2
   net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
@@ -133,13 +133,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ca643d15856b170c).
 
-- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223)
+- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14359)
 
   Like evhttp_bind_socket(), but returns a handle for referencing the socket.
 
   **Result:** Handle for the socket on success, NULL on failure.
 
-  **Call shape [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L12223):**
+  **Call shape [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14359):**
 
   ```lm2
   net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
@@ -151,13 +151,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2a01e26d3708aa8).
 
-- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945)
+- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L16333)
 
   Get the raw file descriptor referenced by an evhttp_bound_socket.
 
   **Result:** the file descriptor used by the bound socket
 
-  **Call shape [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8945):**
+  **Call shape [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L16333):**
 
   ```lm2
   net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
@@ -169,11 +169,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d025311c594369c3).
 
-- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955)
+- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L16343)
 
   Return the listener used to implement a bound socket.
 
-  **Call shape [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L8955):**
+  **Call shape [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L16343):**
 
   ```lm2
   net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
@@ -185,11 +185,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c2a93e7f95d112a7).
 
-- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072)
+- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14564)
 
   Makes an HTTP server stop accepting connections on the specified socket
 
-  **Call shape [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L12072):**
+  **Call shape [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14564):**
 
   ```lm2
   net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
@@ -201,11 +201,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_30afa1f6ae05543a).
 
-- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161)
+- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L14297)
 
   Removes the callback for a specified URI
 
-  **Call shape [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L12161):**
+  **Call shape [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L14297):**
 
   ```lm2
   net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
@@ -217,11 +217,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f3cd0042ad3460d).
 
-- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278)
+- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L14538)
 
   Applies the function specified in the first argument to all evhttp_bound_sockets associated with "http". The user must not attempt to free or remove any connections, sockets or listeners in the callback "function".
 
-  **Call shape [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L12278):**
+  **Call shape [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L14538):**
 
   ```lm2
   net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
@@ -233,11 +233,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c26ff7340a8e52d5).
 
-- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909)
+- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L16297)
 
   Free the previously created HTTP server.
 
-  **Call shape [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L8909):**
+  **Call shape [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L16297):**
 
   ```lm2
   net\event\libevent\evhttp_free(input_http)
@@ -249,14 +249,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1c4b0d22b097ff1).
 
-- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841)
+- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L16254)
 
   Create a new HTTP server.
 
   **Result:** a pointer to a newly initialized evhttp server structure or NULL
   on error
 
-  **Call shape [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L8841):**
+  **Call shape [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L16254):**
 
   ```lm2
   net\event\libevent\evhttp_new(input_base)
@@ -268,13 +268,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_572f1648d8ca40a0).
 
-- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416)
+- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L11322)
 
   Helper function to parse out arguments in a query.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L9416):**
+  **Call shape [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L11322):**
 
   ```lm2
   net\event\libevent\evhttp_parse_query(input_uri input_headers)
@@ -286,13 +286,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2f15a2a0fee8a0fd).
 
-- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424)
+- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L11330)
 
   Helper function to parse out arguments from the query portion of an HTTP URI.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L9424):**
+  **Call shape [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L11330):**
 
   ```lm2
   net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
@@ -304,11 +304,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f00fc103fd28b9a5).
 
-- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180)
+- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14316)
 
   Remove a server alias from an http object.
 
-  **Call shape [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L12180):**
+  **Call shape [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14316):**
 
   ```lm2
   net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
@@ -320,13 +320,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f873a67c69bb23c7).
 
-- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922)
+- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L16310)
 
   Removes a virtual host from the http server.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L8922):**
+  **Call shape [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L16310):**
 
   ```lm2
   net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
@@ -338,11 +338,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d307ed394366d75a).
 
-- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478)
+- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L14646)
 
   Send an HTML error message to the client.
 
-  **Call shape [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L12478):**
+  **Call shape [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L14646):**
 
   ```lm2
   net\event\libevent\evhttp_send_error(input_req input_error input_reason)
@@ -354,11 +354,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f7ca4e19496bb2a3).
 
-- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537)
+- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L14662)
 
   Send an HTML reply to the client.
 
-  **Call shape [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L12537):**
+  **Call shape [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L14662):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
@@ -370,11 +370,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce9357ef813eeca1).
 
-- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549)
+- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L14674)
 
   Send another data chunk as part of an ongoing chunked reply.
 
-  **Call shape [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L12549):**
+  **Call shape [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L14674):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
@@ -386,11 +386,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b835b94b91ad8ca).
 
-- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506)
+- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L14690)
 
   Send another data chunk as part of an ongoing chunked reply.
 
-  **Call shape [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L12506):**
+  **Call shape [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L14690):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
@@ -402,11 +402,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d9e629ddcc3bd2c2).
 
-- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105)
+- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L16493)
 
   Complete a chunked reply, freeing the request as appropriate.
 
-  **Call shape [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L9105):**
+  **Call shape [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L16493):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_end(input_req)
@@ -418,11 +418,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc453a7502d3306f).
 
-- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464)
+- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L14632)
 
   Initiate a reply that uses Transfer-Encoding chunked.
 
-  **Call shape [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L12464):**
+  **Call shape [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L14632):**
 
   ```lm2
   net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
@@ -434,11 +434,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0b514b3eebfc27a8).
 
-- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033)
+- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L14430)
 
   Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
 
-  **Call shape [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L12033):**
+  **Call shape [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L14430):**
 
   ```lm2
   net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
@@ -450,11 +450,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e82a6e52f1b029bd).
 
-- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207)
+- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L14445)
 
   Set a callback used to create new bufferevents for connections to a given evhttp object.
 
-  **Call shape [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L12207):**
+  **Call shape [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L14445):**
 
   ```lm2
   net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
@@ -466,13 +466,13 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a859ef4368d5f671).
 
-- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148)
+- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14378)
 
   Set a callback for a specified URI
 
   **Result:** 0 on success, -1 if the callback existed already, -2 on failure
 
-  **Call shape [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12148):**
+  **Call shape [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14378):**
 
   ```lm2
   net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
@@ -484,11 +484,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_97eb7b36643214ec).
 
-- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192)
+- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L14328)
 
   Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
 
-  **Call shape [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L12192):**
+  **Call shape [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L14328):**
 
   ```lm2
   net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
@@ -500,14 +500,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d1f2062c011cdc9).
 
-- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252)
+- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14500)
 
   Set connection flags for HTTP server.
 
   **Result:** 0 on success, otherwise non zero (for example if flag doesn't
   supported).
 
-  **Call shape [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12252):**
+  **Call shape [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14500):**
 
   ```lm2
   net\event\libevent\evhttp_set_flags(input_http input_flags)
@@ -519,11 +519,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bee38a79ea80d33).
 
-- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115)
+- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L14459)
 
   Set a callback for all requests that are not caught by specific callbacks
 
-  **Call shape [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L12115):**
+  **Call shape [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L14459):**
 
   ```lm2
   net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
@@ -535,11 +535,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e09ff1a1d859d314).
 
-- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010)
+- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14407)
 
   XXX Document.
 
-  **Call shape [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12010):**
+  **Call shape [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14407):**
 
   ```lm2
   net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
@@ -551,11 +551,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a60e7e1a88893c).
 
-- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263)
+- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14511)
 
   Set the timeout for an HTTP request.
 
-  **Call shape [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12263):**
+  **Call shape [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14511):**
 
   ```lm2
   net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
@@ -567,11 +567,11 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_65418e68c6f93782).
 
-- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084)
+- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14523)
 
   Set the timeout for an HTTP request.
 
-  **Call shape [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12084):**
+  **Call shape [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14523):**
 
   ```lm2
   net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
@@ -583,14 +583,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_41f9e215b852c997).
 
-- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402)
+- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L11236)
 
   Start an HTTP server on the specified address and port
 
   **Result:** a pointer to a newly initialized evhttp server structure
   or NULL on error
 
-  **Call shape [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L9402):**
+  **Call shape [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L11236):**
 
   ```lm2
   net\event\libevent\evhttp_start(input_address input_port)
@@ -612,13 +612,13 @@ URL parsing and encoding are separate from constructing and reading request head
 | `uri`, `source_uri`, `str`, `html`, `flags`, `fragment`, `host`, `path`, `port`, `query`, `scheme`, `userinfo` | Parse reads source_uri and creates a URI object; setters assign its corresponding components. Encode/decode reads uri/str text; htmlescape reads html. Flags controls URI handling. |
 | `buf`, `limit`, `decode_plus`, `size_out`, `size`, `space_to_plus` | Join writes a URI into buf with limit-byte capacity. Decode_plus permits converting “+” to a space; size_out receives the result length. Encode reads size bytes and encodes a space as “+” when space_to_plus is set. |
 
-- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727)
+- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L14841)
 
   Adds a header to a list of existing headers.
 
   **Result:** 0 on success, -1  otherwise.
 
-  **Call shape [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L12727):**
+  **Call shape [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L14841):**
 
   ```lm2
   net\event\libevent\evhttp_add_header(input_headers input_key input_value)
@@ -630,11 +630,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a9bcb9001b826de8).
 
-- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125)
+- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L16513)
 
   Removes all headers from the header list.
 
-  **Call shape [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L9125):**
+  **Call shape [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L16513):**
 
   ```lm2
   net\event\libevent\evhttp_clear_headers(input_headers)
@@ -646,9 +646,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8d397bf731d9387).
 
-- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299)
+- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14145)
 
-  **Call shape [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12299):**
+  **Call shape [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14145):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
@@ -660,13 +660,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ba1410d6e7124574).
 
-- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960)
+- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10061)
 
   Helper function to sort of decode a URI-encoded string. Unlike evhttp_uridecode, it decodes all plus characters that appear _after_ the first question mark character, but no plusses that occur before. This is not a good way to decode URIs in whole or in part.
 
   **Result:** a newly allocated unencoded URI or NULL on failure
 
-  **Call shape [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L7960):**
+  **Call shape [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10061):**
 
   ```lm2
   net\event\libevent\evhttp_decode_uri(input_uri)
@@ -678,13 +678,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aca1b0c41c18e394).
 
-- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947)
+- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L10048)
 
   Helper function to encode a string for inclusion in a URI. All characters are replaced by their hex-escaped (%22) equivalents, except for characters explicitly unreserved by RFC3986 -- that is, ASCII alphanumeric characters, hyphen, dot, underscore, and tilde.
 
   **Result:** a newly allocated URI-encoded string or NULL on failure
 
-  **Call shape [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L7947):**
+  **Call shape [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L10048):**
 
   ```lm2
   net\event\libevent\evhttp_encode_uri(input_str)
@@ -696,14 +696,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7c8a493b0c15e0d6).
 
-- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630)
+- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L11744)
 
   Finds the value belonging to a header.
 
   **Result:** a pointer to the value for the header or NULL if the header
   could not be found.
 
-  **Call shape [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L9630):**
+  **Call shape [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L11744):**
 
   ```lm2
   net\event\libevent\evhttp_find_header(input_headers input_key)
@@ -715,13 +715,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e69be39f4123204a).
 
-- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900)
+- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L10001)
 
   Escape HTML character entities in a string.
 
   **Result:** an escaped HTML string or NULL on error
 
-  **Call shape [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L7900):**
+  **Call shape [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L10001):**
 
   ```lm2
   net\event\libevent\evhttp_htmlescape(input_html)
@@ -733,13 +733,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4ab9d71eac35d880).
 
-- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711)
+- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L14825)
 
   Removes a header from a list of existing headers.
 
   **Result:** 0 if the header was removed, -1  otherwise.
 
-  **Call shape [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L12711):**
+  **Call shape [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L14825):**
 
   ```lm2
   net\event\libevent\evhttp_remove_header(input_headers input_key)
@@ -751,11 +751,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fb1a937be8260ae5).
 
-- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149)
+- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L15546)
 
   Returns the request URI (parsed)
 
-  **Call shape [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L8149):**
+  **Call shape [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L15546):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
@@ -767,11 +767,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c29a56ba008f85b1).
 
-- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062)
+- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L16460)
 
   Returns the input headers
 
-  **Call shape [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L9062):**
+  **Call shape [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L16460):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_input_headers(input_req)
@@ -783,11 +783,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_70426f64163af811).
 
-- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068)
+- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L16466)
 
   Returns the output headers
 
-  **Call shape [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L9068):**
+  **Call shape [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L16466):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_output_headers(input_req)
@@ -799,11 +799,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea263fd03fca2bf0).
 
-- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139)
+- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L15517)
 
   Returns the request URI
 
-  **Call shape [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L8139):**
+  **Call shape [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L15517):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_uri(input_req)
@@ -815,11 +815,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd7fe4a4d98f33).
 
-- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576)
+- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L14603)
 
   Register callback for additional parsing of request headers.
 
-  **Call shape [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L12576):**
+  **Call shape [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L14603):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
@@ -831,11 +831,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dde82ef222567dd0).
 
-- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021)
+- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14418)
 
   XXX Document.
 
-  **Call shape [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L12021):**
+  **Call shape [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14418):**
 
   ```lm2
   net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
@@ -847,11 +847,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0bd1651f57b30cb7).
 
-- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115)
+- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L16503)
 
   Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
 
-  **Call shape [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L9115):**
+  **Call shape [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L16503):**
 
   ```lm2
   net\event\libevent\evhttp_uri_free(input_uri)
@@ -863,11 +863,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d5b4aa672cefdbaa).
 
-- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169)
+- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L15557)
 
   Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL if it has no fragment set
 
-  **Call shape [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L8169):**
+  **Call shape [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L15557):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_fragment(input_uri)
@@ -879,11 +879,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2945dc244802ed8d).
 
-- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177)
+- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L15565)
 
   Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
 
-  **Call shape [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L8177):**
+  **Call shape [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L15565):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_host(input_uri)
@@ -895,11 +895,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dbd4c370c500b40).
 
-- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183)
+- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L15571)
 
   Return the path part of an evhttp_uri, or NULL if it has no path set
 
-  **Call shape [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L8183):**
+  **Call shape [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L15571):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_path(input_uri)
@@ -911,11 +911,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8c22f772b9cd6324).
 
-- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212)
+- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L15600)
 
   Return the port part of an evhttp_uri, or -1 if there is no port set.
 
-  **Call shape [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L8212):**
+  **Call shape [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L15600):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_port(input_uri)
@@ -927,11 +927,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_584bc9543b27f114).
 
-- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189)
+- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L15577)
 
   Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if it has no query set
 
-  **Call shape [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L8189):**
+  **Call shape [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L15577):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_query(input_uri)
@@ -943,11 +943,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b9de77590c65db88).
 
-- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196)
+- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L15584)
 
   Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
 
-  **Call shape [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L8196):**
+  **Call shape [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L15584):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_scheme(input_uri)
@@ -959,11 +959,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_275ad9585942f592).
 
-- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202)
+- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L15590)
 
   Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
 
-  **Call shape [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L8202):**
+  **Call shape [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L15590):**
 
   ```lm2
   net\event\libevent\evhttp_uri_get_userinfo(input_uri)
@@ -975,13 +975,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b7d430b789b8bb9).
 
-- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685)
+- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L14799)
 
   Join together the uri parts from parsed data to form a URI-Reference.
 
   **Result:** an joined uri as string or NULL on error
 
-  **Call shape [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L12685):**
+  **Call shape [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L14799):**
 
   ```lm2
   net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
@@ -993,11 +993,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_11e6c46eaa259ebc).
 
-- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337)
+- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L15273)
 
   Return a new empty evhttp_uri with no fields set.
 
-  **Call shape [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L13337):**
+  **Call shape [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L15273):**
 
   ```lm2
   net\event\libevent\evhttp_uri_new()
@@ -1009,11 +1009,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c3055195b88196ac).
 
-- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921)
+- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L10022)
 
   Alias for evhttp_uri_parse_with_flags(source_uri, 0)
 
-  **Call shape [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L7921):**
+  **Call shape [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L10022):**
 
   ```lm2
   net\event\libevent\evhttp_uri_parse(input_source_uri)
@@ -1025,13 +1025,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9194d51498631c40).
 
-- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577)
+- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L11375)
 
   Helper function to parse a URI-Reference as specified by RFC3986.
 
   **Result:** uri container to hold parsed data, or NULL if there is error
 
-  **Call shape [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L9577):**
+  **Call shape [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L11375):**
 
   ```lm2
   net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
@@ -1043,11 +1043,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3e8b8c34c2a5ef50).
 
-- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697)
+- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14811)
 
   Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
 
-  **Call shape [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12697):**
+  **Call shape [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14811):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
@@ -1059,11 +1059,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95e8edce9deafbc9).
 
-- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590)
+- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L14704)
 
   Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The fragment should not include a leading "#". Returns 0 on success, -1 if fragment is not well-formed.
 
-  **Call shape [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L12590):**
+  **Call shape [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L14704):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
@@ -1075,11 +1075,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8592880e75d0027).
 
-- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603)
+- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L14717)
 
   Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
 
-  **Call shape [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L12603):**
+  **Call shape [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L14717):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_host(input_uri input_host)
@@ -1091,11 +1091,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32a14deeb59b959d).
 
-- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616)
+- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L14730)
 
   Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on success, -1 if path is not well-formed.
 
-  **Call shape [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L12616):**
+  **Call shape [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L14730):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_path(input_uri input_path)
@@ -1107,11 +1107,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_63284acaba0f8d5d).
 
-- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669)
+- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L14783)
 
   Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
 
-  **Call shape [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L12669):**
+  **Call shape [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L14783):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_port(input_uri input_port)
@@ -1123,11 +1123,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0db2fd4182333b1e).
 
-- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629)
+- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L14743)
 
   Set the query of an evhttp_uri, or clear the query if query==NULL. The query should not include a leading "?". Returns 0 on success, -1 if query is not well-formed.
 
-  **Call shape [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L12629):**
+  **Call shape [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L14743):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_query(input_uri input_query)
@@ -1139,11 +1139,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fe2099d9698240ab).
 
-- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642)
+- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L14756)
 
   Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
 
-  **Call shape [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L12642):**
+  **Call shape [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L14756):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
@@ -1155,11 +1155,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_913eed7aff7d782a).
 
-- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655)
+- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14769)
 
   Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
 
-  **Call shape [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L12655):**
+  **Call shape [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14769):**
 
   ```lm2
   net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
@@ -1171,13 +1171,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_55ef37ee5d4da2b6).
 
-- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536)
+- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L11293)
 
   Helper function to decode a URI-escaped string or HTTP parameter.
 
   **Result:** a newly allocated unencoded URI or NULL on failure
 
-  **Call shape [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L9536):**
+  **Call shape [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L11293):**
 
   ```lm2
   net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
@@ -1189,13 +1189,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d3fad805c50bd30e).
 
-- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375)
+- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L11222)
 
   As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 'size' bytes long. This allows you to encode strings that may contain 0-valued bytes.
 
   **Result:** a newly allocate URI-encoded string, or NULL on failure.
 
-  **Call shape [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L9375):**
+  **Call shape [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L11222):**
 
   ```lm2
   net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
@@ -1217,11 +1217,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 | `req`, `type`, `uri`, `cb`, `arg`, `cbarg`, `cb_arg` | Req is the request; type/uri supplies its HTTP method and path. Cb with arg/cbarg/cb_arg handles request completion, a chunk, an error, or connection closure, according to the setter. |
 | `tv`, `timeout_in_secs`, `retry_max`, `new_max_body_size` | Timeout uses timeval or integer seconds. Initial_retry_tv sets the initial retry delay; retry_max limits retries. New_max_body_size limits body bytes. |
 
-- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087)
+- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L16475)
 
   Cancels a pending HTTP request.
 
-  **Call shape [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L9087):**
+  **Call shape [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L16475):**
 
   ```lm2
   net\event\libevent\evhttp_cancel_request(input_req)
@@ -1233,14 +1233,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dd8499459c0f7981).
 
-- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720)
+- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L13879)
 
   Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
 
   **Result:** an evhttp_connection object that can be used for making requests or
   NULL on error
 
-  **Call shape [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11720):**
+  **Call shape [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L13879):**
 
   ```lm2
   net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
@@ -1252,14 +1252,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_93388c2d02ca7f83).
 
-- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740)
+- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L13855)
 
   Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
 
   **Result:** an evhttp_connection object that can be used for making requests or
   NULL on error
 
-  **Call shape [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L11740):**
+  **Call shape [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L13855):**
 
   ```lm2
   net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
@@ -1271,11 +1271,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b1371f0f91385957).
 
-- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997)
+- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L16385)
 
   Frees an http connection
 
-  **Call shape [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L8997):**
+  **Call shape [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L16385):**
 
   ```lm2
   net\event\libevent\evhttp_connection_free(input_evcon)
@@ -1287,11 +1287,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dfc597a067da642c).
 
-- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003)
+- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L16391)
 
   Disowns a given connection object
 
-  **Call shape [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L9003):**
+  **Call shape [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L16391):**
 
   ```lm2
   net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
@@ -1303,7 +1303,7 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6e39fed00f6fbf29).
 
-- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968)
+- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L16356)
 
   Get the remote address associated with this connection. extracted from getpeername() OR from nameserver.
 
@@ -1311,7 +1311,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   or connection is not connected,
   otherwise it return pointer to struct sockaddr_storage
 
-  **Call shape [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L8968):**
+  **Call shape [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L16356):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_addr(input_evcon)
@@ -1323,11 +1323,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bea85a12ccce48b0).
 
-- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013)
+- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L16401)
 
   Returns the underlying event_base for this connection
 
-  **Call shape [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L9013):**
+  **Call shape [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L16401):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_base(input_req)
@@ -1339,11 +1339,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82018826c2951d6).
 
-- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978)
+- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L16366)
 
   Return the bufferevent that an evhttp_connection is using.
 
-  **Call shape [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L8978):**
+  **Call shape [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L16366):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
@@ -1355,11 +1355,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ee680783acce6ab).
 
-- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384)
+- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L14253)
 
   Get the remote address and port associated with this connection.
 
-  **Call shape [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L12384):**
+  **Call shape [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L14253):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
@@ -1371,11 +1371,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8aad19b3b26eaf43).
 
-- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988)
+- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L16376)
 
   Return the HTTP server associated with this connection, or NULL.
 
-  **Call shape [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L8988):**
+  **Call shape [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L16376):**
 
   ```lm2
   net\event\libevent\evhttp_connection_get_server(input_evcon)
@@ -1387,11 +1387,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_002082a19f16e198).
 
-- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389)
+- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L11249)
 
   A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
 
-  **Call shape [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L9389):**
+  **Call shape [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L11249):**
 
   ```lm2
   net\event\libevent\evhttp_connection_new(input_address input_port)
@@ -1403,11 +1403,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a226a6613f60cb53).
 
-- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415)
+- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L14266)
 
   Associates an event base with the connection - can only be called on a freshly created connection object that has not been used yet.
 
-  **Call shape [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L12415):**
+  **Call shape [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L14266):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
@@ -1419,11 +1419,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_454bed15c66250e1).
 
-- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450)
+- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L14171)
 
   Set a callback for connection close.
 
-  **Call shape [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L12450):**
+  **Call shape [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L14171):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
@@ -1435,11 +1435,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efeeccb38c2a0cf7).
 
-- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323)
+- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L14183)
 
   Set family hint for DNS requests.
 
-  **Call shape [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L12323):**
+  **Call shape [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L14183):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
@@ -1451,14 +1451,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_895c80bc392058f9).
 
-- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336)
+- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14196)
 
   Set connection flags.
 
   **Result:** 0 on success, otherwise non zero (for example if flag doesn't
   supported).
 
-  **Call shape [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12336):**
+  **Call shape [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14196):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
@@ -1470,11 +1470,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82ff23275d63f4c).
 
-- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429)
+- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L14232)
 
   Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
 
-  **Call shape [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L12429):**
+  **Call shape [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L14232):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
@@ -1486,11 +1486,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_357fefcb26579f06).
 
-- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370)
+- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L14124)
 
   sets the ip address from which http connections are made
 
-  **Call shape [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L12370):**
+  **Call shape [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L14124):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
@@ -1502,11 +1502,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_35271eff872f1dc9).
 
-- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311)
+- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L14157)
 
   sets the local port from which http connections are made
 
-  **Call shape [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L12311):**
+  **Call shape [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L14157):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
@@ -1518,9 +1518,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0399a7df95b2ea8f).
 
-- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289)
+- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14135)
 
-  **Call shape [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L12289):**
+  **Call shape [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14135):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
@@ -1532,11 +1532,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1d8a18a8801fe72a).
 
-- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347)
+- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L14207)
 
   Sets the retry limit for this connection - -1 repeats indefinitely
 
-  **Call shape [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L12347):**
+  **Call shape [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L14207):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
@@ -1548,11 +1548,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0800f58d49cee447).
 
-- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358)
+- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14218)
 
   Sets the timeout in seconds for events related to this connection
 
-  **Call shape [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12358):**
+  **Call shape [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14218):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
@@ -1564,11 +1564,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f92bcee24dbc9359).
 
-- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436)
+- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14239)
 
   Sets the timeout for events related to this connection. Takes a struct timeval.
 
-  **Call shape [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L12436):**
+  **Call shape [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14239):**
 
   ```lm2
   net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
@@ -1580,13 +1580,13 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dcb9ed19dc55d4f7).
 
-- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402)
+- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L14284)
 
   Make an HTTP request over the specified connection.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L12402):**
+  **Call shape [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L14284):**
 
   ```lm2
   net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
@@ -1598,11 +1598,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6955299b877232a1).
 
-- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093)
+- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L16481)
 
   Frees the request object and removes associated events.
 
-  **Call shape [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L9093):**
+  **Call shape [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L16481):**
 
   ```lm2
   net\event\libevent\evhttp_request_free(input_req)
@@ -1614,11 +1614,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01da5910a3d4e38f).
 
-- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124)
+- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L15527)
 
   Returns the request command
 
-  **Call shape [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L8124):**
+  **Call shape [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L15527):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_command(input_req)
@@ -1630,11 +1630,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43b8199b89b4be7e).
 
-- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052)
+- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L16450)
 
   Returns the connection object associated with the request or NULL
 
-  **Call shape [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L9052):**
+  **Call shape [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L16450):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_connection(input_req)
@@ -1646,11 +1646,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01e221f9c5152015).
 
-- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026)
+- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L16414)
 
   Returns the host associated with the request. If a client sends an absolute URI, the host part of that is preferred. Otherwise, the input headers are searched for a Host: header. NULL is returned if no absolute URI or Host: header is provided.
 
-  **Call shape [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L9026):**
+  **Call shape [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L16414):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_host(input_req)
@@ -1662,11 +1662,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfb17dc50d213332).
 
-- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036)
+- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L16434)
 
   Returns the input buffer
 
-  **Call shape [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L9036):**
+  **Call shape [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L16434):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_input_buffer(input_req)
@@ -1678,11 +1678,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4016acbccf745e1a).
 
-- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042)
+- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L16440)
 
   Returns the output buffer
 
-  **Call shape [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L9042):**
+  **Call shape [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L16440):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_output_buffer(input_req)
@@ -1694,9 +1694,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4e94d138804d657e).
 
-- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158)
+- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L15536)
 
-  **Call shape [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L8158):**
+  **Call shape [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L15536):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_response_code(input_req)
@@ -1708,9 +1708,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f5b1db26f13cd9cc).
 
-- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133)
+- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L15511)
 
-  **Call shape [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L8133):**
+  **Call shape [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L15511):**
 
   ```lm2
   net\event\libevent\evhttp_request_get_response_code_line(input_req)
@@ -1722,11 +1722,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_152274f7869665cd).
 
-- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078)
+- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L16424)
 
   Returns 1 if the request is owned by the user
 
-  **Call shape [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L9078):**
+  **Call shape [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L16424):**
 
   ```lm2
   net\event\libevent\evhttp_request_is_owned(input_req)
@@ -1738,11 +1738,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb45204751b91773).
 
-- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974)
+- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L11403)
 
   Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
 
-  **Call shape [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L12974):**
+  **Call shape [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L11403):**
 
   ```lm2
   net\event\libevent\evhttp_request_new(input_cb input_arg)
@@ -1754,11 +1754,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eeac49bf6df4d820).
 
-- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099)
+- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L16487)
 
   Takes ownership of the request object
 
-  **Call shape [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L9099):**
+  **Call shape [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L16487):**
 
   ```lm2
   net\event\libevent\evhttp_request_own(input_req)
@@ -1770,11 +1770,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2c53daff04bab4c5).
 
-- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563)
+- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L14578)
 
   Enable delivery of chunks to requestor.
 
-  **Call shape [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L12563):**
+  **Call shape [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L14578):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
@@ -1786,11 +1786,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0664615b530cd24e).
 
-- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490)
+- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L14590)
 
   Set a callback for errors
 
-  **Call shape [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12490):**
+  **Call shape [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L14590):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
@@ -1802,11 +1802,11 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ec08f0282f0c5a54).
 
-- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521)
+- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L14618)
 
   Set a callback to be called on request completion of evhttp_send_* function.
 
-  **Call shape [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L12521):**
+  **Call shape [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L14618):**
 
   ```lm2
   net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)

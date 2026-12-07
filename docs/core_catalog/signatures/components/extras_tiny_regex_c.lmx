@@ -3,13 +3,13 @@
 
 C99Signatures_extras_tiny_regex_c:
     Facades:
-        re_compile :: text\tiny_regex_c\c_lmx_extras_tiny_regex_c_readonly_char_778fcfd601\pattern_to_c_re_t
-        re_match :: text\tiny_regex_c\mixed_c_lmx_extras_tiny_regex_c_readonly_char_778fcfd601_c_lmx_extra_e15ad91bdb6e\pattern_text_matchlength_to_int
-        re_matchp :: text\tiny_regex_c\mixed_c_re_t_c_lmx_extras_tiny_regex_c_readonly_char_778fcfd601_ref_int\pattern_text_matchlength_to_int
+        re_compile :: text\tiny_regex_c\const_char_ptr\pattern_to_re_t
+        re_match :: text\tiny_regex_c\mixed_const_char_ptr_const_char_ptr_ref_int\pattern_text_matchlength_to_int
+        re_matchp :: text\tiny_regex_c\mixed_re_t_const_char_ptr_ref_int\pattern_text_matchlength_to_int
     Native:
-        re_compile :: text\tiny_regex_c\c_lmx_extras_tiny_regex_c_readonly_char_778fcfd601\pattern_to_c_re_t
-        re_match :: text\tiny_regex_c\mixed_c_lmx_extras_tiny_regex_c_readonly_char_778fcfd601_c_lmx_extra_e15ad91bdb6e\pattern_text_matchlength_to_int
-        re_matchp :: text\tiny_regex_c\mixed_c_re_t_c_lmx_extras_tiny_regex_c_readonly_char_778fcfd601_ref_int\pattern_text_matchlength_to_int
+        re_compile :: text\tiny_regex_c\const_char_ptr\pattern_to_re_t
+        re_match :: text\tiny_regex_c\mixed_const_char_ptr_const_char_ptr_ref_int\pattern_text_matchlength_to_int
+        re_matchp :: text\tiny_regex_c\mixed_re_t_const_char_ptr_ref_int\pattern_text_matchlength_to_int
 
 C99SignatureIndex_extras_tiny_regex_c:
     []char: format "lmx.named-c-contracts.v1"

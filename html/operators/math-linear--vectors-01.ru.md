@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8980) | Векторы, матрицы, кватернионы и преобразования для графики. |
 
 <a id="purpose-vectors"></a>
 ## Векторы
@@ -32,11 +32,11 @@
 | `n`, `eta`, `angle`, `axis` | В отражении `n` — нормаль, в преломлении `eta` — отношение показателей преломления. `angle` измеряется в радианах; `axis` задаёт ось поворота. |
 | `mask` | `pack`/`unpack` преобразуют `len` векторов между массивами и структурами, записывая `dst`; `mask` выбирает компоненты для `swizzle`. |
 
-- [`math\linear\cross`](../../docs/core_catalog/bindings/math.lm2#L12909)
+- [`math\linear\cross`](../../docs/core_catalog/bindings/math.lm2#L27078)
 
   векторное произведение vec3
 
-  **Форма вызова [`glm_cross`](../../docs/core_catalog/bindings/math.lm2#L12909):**
+  **Форма вызова [`glm_cross`](../../docs/core_catalog/bindings/math.lm2#L27078):**
 
   ```lm2
   math\linear\cglm\cross(input_a input_b input_d)
@@ -48,13 +48,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0f4e0195964cdd9f).
 
-- [`math\linear\dot`](../../docs/core_catalog/bindings/math.lm2#L12823)
+- [`math\linear\dot`](../../docs/core_catalog/bindings/math.lm2#L26975)
 
   скалярное произведение vec3
 
   **Результат:** скалярное произведение
 
-  **Форма вызова [`glm_dot`](../../docs/core_catalog/bindings/math.lm2#L12823):**
+  **Форма вызова [`glm_dot`](../../docs/core_catalog/bindings/math.lm2#L26975):**
 
   ```lm2
   math\linear\cglm\dot(input_a input_b)
@@ -66,11 +66,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8434446e96c9cf94).
 
-- [`math\linear\normalize`](../../docs/core_catalog/bindings/math.lm2#L13332)
+- [`math\linear\normalize`](../../docs/core_catalog/bindings/math.lm2#L27501)
 
   нормализовать vec3 и сохранить результат в том же vec
 
-  **Форма вызова [`glm_normalize`](../../docs/core_catalog/bindings/math.lm2#L13332):**
+  **Форма вызова [`glm_normalize`](../../docs/core_catalog/bindings/math.lm2#L27501):**
 
   ```lm2
   math\linear\cglm\normalize(input_v)
@@ -82,11 +82,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9e2191d835b5e686).
 
-- [`math\linear\normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13075)
+- [`math\linear\normalize_to`](../../docs/core_catalog/bindings/math.lm2#L27244)
 
   нормализовать vec3 до dest
 
-  **Форма вызова [`glm_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13075):**
+  **Форма вызова [`glm_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L27244):**
 
   ```lm2
   math\linear\cglm\normalize_to(input_v input_dest)
@@ -98,13 +98,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_de69953bc6c30be9).
 
-- [`math\linear\perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L13006)
+- [`math\linear\perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27175)
 
   Классический шум Перлина
 
   **Результат:** значение шума Перлина
 
-  **Форма вызова [`glm_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L13006):**
+  **Форма вызова [`glm_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27175):**
 
   ```lm2
   math\linear\cglm\perlin_vec3(input_point)
@@ -116,11 +116,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_18a61c702d50bb2f).
 
-- [`math\linear\vec3`](../../docs/core_catalog/bindings/math.lm2#L25518)
+- [`math\linear\vec3`](../../docs/core_catalog/bindings/math.lm2#L23932)
 
   инициализировать vec3 с помощью vec4
 
-  **Форма вызова [`glm_vec3`](../../docs/core_catalog/bindings/math.lm2#L25518):**
+  **Форма вызова [`glm_vec3`](../../docs/core_catalog/bindings/math.lm2#L23932):**
 
   ```lm2
   math\linear\cglm\vec3(input_v4 input_dest)
@@ -132,11 +132,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a67e8e8e2a036190).
 
-- [`math\linear\vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13082)
+- [`math\linear\vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27251)
 
   абсолютное значение каждого элемента вектора
 
-  **Форма вызова [`glm_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13082):**
+  **Форма вызова [`glm_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27251):**
 
   ```lm2
   math\linear\cglm\vec3_abs(input_v input_dest)
@@ -148,11 +148,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8904a08b735f2191).
 
-- [`math\linear\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L12605)
+- [`math\linear\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L26774)
 
   добавить вектор в вектор b, сохранить результат в dest
 
-  **Форма вызова [`glm_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L12605):**
+  **Форма вызова [`glm_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L26774):**
 
   ```lm2
   math\linear\cglm\vec3_add(input_a input_b input_dest)
@@ -164,11 +164,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b7f20c36cf4ec81b).
 
-- [`math\linear\vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L12613)
+- [`math\linear\vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26782)
 
   добавить два вектора и добавить результат к сумме
 
-  **Форма вызова [`glm_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L12613):**
+  **Форма вызова [`glm_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26782):**
 
   ```lm2
   math\linear\cglm\vec3_addadd(input_a input_b input_dest)
@@ -180,11 +180,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ad919c47cfd36f13).
 
-- [`math\linear\vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L24865)
+- [`math\linear\vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L21614)
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + s)
 
-  **Форма вызова [`glm_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L24865):**
+  **Форма вызова [`glm_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L21614):**
 
   ```lm2
   math\linear\cglm\vec3_adds(input_v input_s input_dest)
@@ -196,11 +196,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_740cee93aa29787d).
 
-- [`math\linear\vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L12621)
+- [`math\linear\vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L26790)
 
   добавить два вектора и дополнительный результат в dest
 
-  **Форма вызова [`glm_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L12621):**
+  **Форма вызова [`glm_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L26790):**
 
   ```lm2
   math\linear\cglm\vec3_addsub(input_a input_b input_dest)
@@ -212,13 +212,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f43e9741372c2e76).
 
-- [`math\linear\vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L12855)
+- [`math\linear\vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L27007)
 
   угол между двумя векторами
 
   **Результат:** угол в радианах
 
-  **Форма вызова [`glm_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L12855):**
+  **Форма вызова [`glm_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L27007):**
 
   ```lm2
   math\linear\cglm\vec3_angle(input_a input_b)
@@ -230,13 +230,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5ac615dd1cf689f6).
 
-- [`math\linear\vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L13214)
+- [`math\linear\vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27472)
 
   конвертирует vec3 в SIMD type Apple simd_float3
 
   **Результат:** simd_float3
 
-  **Форма вызова [`glm_vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L13214):**
+  **Форма вызова [`glm_vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27472):**
 
   ```lm2
   math\linear\cglm\vec3_applesimd(input_v)
@@ -248,11 +248,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b31d317012316c7).
 
-- [`math\linear\vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26872)
+- [`math\linear\vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14933)
 
   заполнить вектор указанным значением
 
-  **Форма вызова [`glm_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26872):**
+  **Форма вызова [`glm_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14933):**
 
   ```lm2
   math\linear\cglm\vec3_broadcast(input_val input_d)
@@ -264,11 +264,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_046863e1c4168f6c).
 
-- [`math\linear\vec3_center`](../../docs/core_catalog/bindings/math.lm2#L12629)
+- [`math\linear\vec3_center`](../../docs/core_catalog/bindings/math.lm2#L26798)
 
   найти центральную точку двух векторов
 
-  **Форма вызова [`glm_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L12629):**
+  **Форма вызова [`glm_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L26798):**
 
   ```lm2
   math\linear\cglm\vec3_center(input_a input_b input_dest)
@@ -280,11 +280,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_26b0363e28aeab06).
 
-- [`math\linear\vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L24948)
+- [`math\linear\vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L21483)
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
-  **Форма вызова [`glm_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L24948):**
+  **Форма вызова [`glm_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L21483):**
 
   ```lm2
   math\linear\cglm\vec3_clamp(input_v input_minVal input_maxVal)
@@ -296,11 +296,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_60fad97bb09e1311).
 
-- [`math\linear\vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L12774)
+- [`math\linear\vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L26943)
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова [`glm_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L12774):**
+  **Форма вызова [`glm_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L26943):**
 
   ```lm2
   math\linear\cglm\vec3_copy(input_a input_dest)
@@ -312,11 +312,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23397551da1bf5bb).
 
-- [`math\linear\vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L12637)
+- [`math\linear\vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L26806)
 
   векторное произведение двух векторов (RH)
 
-  **Форма вызова [`glm_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L12637):**
+  **Форма вызова [`glm_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L26806):**
 
   ```lm2
   math\linear\cglm\vec3_cross(input_a input_b input_dest)
@@ -328,11 +328,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5985de1a3cb85e46).
 
-- [`math\linear\vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L12645)
+- [`math\linear\vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L26814)
 
   векторное произведение двух векторов (RH) и нормализовать результат
 
-  **Форма вызова [`glm_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L12645):**
+  **Форма вызова [`glm_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L26814):**
 
   ```lm2
   math\linear\cglm\vec3_crossn(input_a input_b input_dest)
@@ -344,13 +344,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e02c7beccbdd593b).
 
-- [`math\linear\vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L12863)
+- [`math\linear\vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L27015)
 
   расстояние между двумя векторами
 
   **Результат:** расстояние возврата
 
-  **Форма вызова [`glm_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L12863):**
+  **Форма вызова [`glm_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L27015):**
 
   ```lm2
   math\linear\cglm\vec3_distance(input_a input_b)
@@ -362,13 +362,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c67a8de2589fa0a0).
 
-- [`math\linear\vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L12871)
+- [`math\linear\vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L27023)
 
   квадрат расстояния между двумя векторами
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова [`glm_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L12871):**
+  **Форма вызова [`glm_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L27023):**
 
   ```lm2
   math\linear\cglm\vec3_distance2(input_a input_b)
@@ -380,11 +380,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c064b1b590ea545d).
 
-- [`math\linear\vec3_div`](../../docs/core_catalog/bindings/math.lm2#L12653)
+- [`math\linear\vec3_div`](../../docs/core_catalog/bindings/math.lm2#L26822)
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова [`glm_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L12653):**
+  **Форма вызова [`glm_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L26822):**
 
   ```lm2
   math\linear\cglm\vec3_div(input_a input_b input_dest)
@@ -396,11 +396,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b51dbd9c87aabbf1).
 
-- [`math\linear\vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L24873)
+- [`math\linear\vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L21622)
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова [`glm_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L24873):**
+  **Форма вызова [`glm_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L21622):**
 
   ```lm2
   math\linear\cglm\vec3_divs(input_v input_s input_dest)
@@ -412,13 +412,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_205546adc3801bb1).
 
-- [`math\linear\vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L12879)
+- [`math\linear\vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L27031)
 
   скалярное произведение vec3
 
   **Результат:** скалярное произведение
 
-  **Форма вызова [`glm_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L12879):**
+  **Форма вызова [`glm_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L27031):**
 
   ```lm2
   math\linear\cglm\vec3_dot(input_a input_b)
@@ -430,11 +430,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5556b3ac3b0eead1).
 
-- [`math\linear\vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L24693)
+- [`math\linear\vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L21421)
 
   проверьте, равен ли вектор значению (без эпсилон)
 
-  **Форма вызова [`glm_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L24693):**
+  **Форма вызова [`glm_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L21421):**
 
   ```lm2
   math\linear\cglm\vec3_eq(input_v input_val)
@@ -446,11 +446,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d0a82037cbbaf9f6).
 
-- [`math\linear\vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L13161)
+- [`math\linear\vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27330)
 
   проверить, равны ли member вектора (без эпсилона)
 
-  **Форма вызова [`glm_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L13161):**
+  **Форма вызова [`glm_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27330):**
 
   ```lm2
   math\linear\cglm\vec3_eq_all(input_v)
@@ -462,11 +462,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ec13178c215d2893).
 
-- [`math\linear\vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L24700)
+- [`math\linear\vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L21428)
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
-  **Форма вызова [`glm_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L24700):**
+  **Форма вызова [`glm_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L21428):**
 
   ```lm2
   math\linear\cglm\vec3_eq_eps(input_v input_val)
@@ -478,11 +478,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c5608425758860b6).
 
-- [`math\linear\vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L12786)
+- [`math\linear\vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L26955)
 
   проверить, равен ли вектор другому (без эпсилона)
 
-  **Форма вызова [`glm_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L12786):**
+  **Форма вызова [`glm_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L26955):**
 
   ```lm2
   math\linear\cglm\vec3_eqv(input_a input_b)
@@ -494,11 +494,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e436724437abefb8).
 
-- [`math\linear\vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12793)
+- [`math\linear\vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L26962)
 
   проверьте, равен ли вектор другому (с эпсилоном)
 
-  **Форма вызова [`glm_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12793):**
+  **Форма вызова [`glm_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L26962):**
 
   ```lm2
   math\linear\cglm\vec3_eqv_eps(input_a input_b)
@@ -510,11 +510,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6009df783d955fa5).
 
-- [`math\linear\vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L12990)
+- [`math\linear\vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27159)
 
   вектор, указывающий в том же направлении, что и другой
 
-  **Форма вызова [`glm_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L12990):**
+  **Форма вызова [`glm_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27159):**
 
   ```lm2
   math\linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
@@ -526,11 +526,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fb063a7291c0b218).
 
-- [`math\linear\vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L24734)
+- [`math\linear\vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L21462)
 
   заполнить вектор указанным значением
 
-  **Форма вызова [`glm_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L24734):**
+  **Форма вызова [`glm_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L21462):**
 
   ```lm2
   math\linear\cglm\vec3_fill(input_v input_val)
@@ -542,11 +542,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b251256da5296e51).
 
-- [`math\linear\vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13089)
+- [`math\linear\vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27258)
 
   пол каждого векторного элемента
 
-  **Форма вызова [`glm_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13089):**
+  **Форма вызова [`glm_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27258):**
 
   ```lm2
   math\linear\cglm\vec3_floor(input_v input_dest)
@@ -558,11 +558,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ec7e5a000dba1d72).
 
-- [`math\linear\vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13096)
+- [`math\linear\vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27265)
 
   дробная часть каждого элемента вектора
 
-  **Форма вызова [`glm_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13096):**
+  **Форма вызова [`glm_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27265):**
 
   ```lm2
   math\linear\cglm\vec3_fract(input_v input_dest)
@@ -574,13 +574,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fb7789bb101153ef).
 
-- [`math\linear\vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L13260)
+- [`math\linear\vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27394)
 
   векторное сокращение путем суммирования
 
   **Результат:** сумма всех элементов вектора
 
-  **Форма вызова [`glm_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L13260):**
+  **Форма вызова [`glm_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27394):**
 
   ```lm2
   math\linear\cglm\vec3_hadd(input_v)
@@ -592,11 +592,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c7d59a88860f5568).
 
-- [`math\linear\vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L13167)
+- [`math\linear\vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27336)
 
   проверьте, является ли один из элементов INFINITY, вы должны использовать его только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова [`glm_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L13167):**
+  **Форма вызова [`glm_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27336):**
 
   ```lm2
   math\linear\cglm\vec3_isinf(input_v)
@@ -608,11 +608,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b3dfecbb23ba014b).
 
-- [`math\linear\vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L13173)
+- [`math\linear\vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27342)
 
   проверьте, является ли один из элементов NaN (а не числом), вы должны использовать это только в режиме DEBUG или в очень критических утверждениях
 
-  **Форма вызова [`glm_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L13173):**
+  **Форма вызова [`glm_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27342):**
 
   ```lm2
   math\linear\cglm\vec3_isnan(input_v)
@@ -624,11 +624,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ae830a1173954ce2).
 
-- [`math\linear\vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L13179)
+- [`math\linear\vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27348)
 
   проверьте, все ли элементы действительны. Номер следует использовать только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова [`glm_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L13179):**
+  **Форма вызова [`glm_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27348):**
 
   ```lm2
   math\linear\cglm\vec3_isvalid(input_v)
@@ -640,11 +640,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b56c23bbbac53880).
 
-- [`math\linear\vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L24392)
+- [`math\linear\vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22090)
 
   линейная интерполяция между двумя векторами
 
-  **Форма вызова [`glm_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L24392):**
+  **Форма вызова [`glm_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22090):**
 
   ```lm2
   math\linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
@@ -656,11 +656,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c029e58fa25ea05b).
 
-- [`math\linear\vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24401)
+- [`math\linear\vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22099)
 
   линейная интерполяция между двумя векторами (с фиксированием)
 
-  **Форма вызова [`glm_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24401):**
+  **Форма вызова [`glm_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22099):**
 
   ```lm2
   math\linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
@@ -672,11 +672,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_36732bb8037a85cb).
 
-- [`math\linear\vec3_make`](../../docs/core_catalog/bindings/math.lm2#L18243)
+- [`math\linear\vec3_make`](../../docs/core_catalog/bindings/math.lm2#L13916)
 
   Создать трехмерный вектор из pointer
 
-  **Форма вызова [`glm_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L18243):**
+  **Форма вызова [`glm_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L13916):**
 
   ```lm2
   math\linear\cglm\vec3_make(input_src input_dest)
@@ -688,11 +688,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5ca1f5037a3b5ea3).
 
-- [`math\linear\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L13266)
+- [`math\linear\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27400)
 
   максимальное значение вектора
 
-  **Форма вызова [`glm_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L13266):**
+  **Форма вызова [`glm_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27400):**
 
   ```lm2
   math\linear\cglm\vec3_max(input_v)
@@ -704,11 +704,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2aeda8b71dd3be6d).
 
-- [`math\linear\vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12661)
+- [`math\linear\vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L26830)
 
   добавить максимум два вектора в результат/назначение
 
-  **Форма вызова [`glm_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12661):**
+  **Форма вызова [`glm_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L26830):**
 
   ```lm2
   math\linear\cglm\vec3_maxadd(input_a input_b input_dest)
@@ -720,11 +720,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ae89655f9cedbeca).
 
-- [`math\linear\vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12669)
+- [`math\linear\vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L26838)
 
   субмакс. из двух векторов для результата/назначения
 
-  **Форма вызова [`glm_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12669):**
+  **Форма вызова [`glm_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L26838):**
 
   ```lm2
   math\linear\cglm\vec3_maxsub(input_a input_b input_dest)
@@ -736,11 +736,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4bf1f2a7716b98f3).
 
-- [`math\linear\vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L12677)
+- [`math\linear\vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L26846)
 
   максимальные значения векторов
 
-  **Форма вызова [`glm_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L12677):**
+  **Форма вызова [`glm_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L26846):**
 
   ```lm2
   math\linear\cglm\vec3_maxv(input_a input_b input_dest)
@@ -752,11 +752,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4920bb0f377ad3d0).
 
-- [`math\linear\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L13272)
+- [`math\linear\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27406)
 
   минимальное значение вектора
 
-  **Форма вызова [`glm_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L13272):**
+  **Форма вызова [`glm_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27406):**
 
   ```lm2
   math\linear\cglm\vec3_min(input_v)
@@ -768,11 +768,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3b9e6ff7bccba406).
 
-- [`math\linear\vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L12685)
+- [`math\linear\vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L26854)
 
   добавить минимум двух векторов в результат/назначение
 
-  **Форма вызова [`glm_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L12685):**
+  **Форма вызова [`glm_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L26854):**
 
   ```lm2
   math\linear\cglm\vec3_minadd(input_a input_b input_dest)
@@ -784,11 +784,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ba022b5bf57e9709).
 
-- [`math\linear\vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L12693)
+- [`math\linear\vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L26862)
 
   субминимум двух векторов для результата/назначения
 
-  **Форма вызова [`glm_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L12693):**
+  **Форма вызова [`glm_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L26862):**
 
   ```lm2
   math\linear\cglm\vec3_minsub(input_a input_b input_dest)
@@ -800,11 +800,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_61662b11829601e5).
 
-- [`math\linear\vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L12701)
+- [`math\linear\vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L26870)
 
   минимальные значения векторов
 
-  **Форма вызова [`glm_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L12701):**
+  **Форма вызова [`glm_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L26870):**
 
   ```lm2
   math\linear\cglm\vec3_minv(input_a input_b input_dest)
@@ -816,11 +816,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_044481e0ded78687).
 
-- [`math\linear\vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L24410)
+- [`math\linear\vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22108)
 
   линейная интерполяция между двумя векторами
 
-  **Форма вызова [`glm_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L24410):**
+  **Форма вызова [`glm_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22108):**
 
   ```lm2
   math\linear\cglm\vec3_mix(input_from input_to input_t input_dest)
@@ -832,11 +832,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bb174a703748a722).
 
-- [`math\linear\vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L24419)
+- [`math\linear\vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22117)
 
   линейная интерполяция между двумя векторами (с фиксированием)
 
-  **Форма вызова [`glm_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L24419):**
+  **Форма вызова [`glm_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22117):**
 
   ```lm2
   math\linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
@@ -848,11 +848,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3af55615c0c16659).
 
-- [`math\linear\vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L24881)
+- [`math\linear\vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L21630)
 
   mod каждого элемента вектора, результат записывается в dest (dest = v % s)
 
-  **Форма вызова [`glm_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L24881):**
+  **Форма вызова [`glm_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L21630):**
 
   ```lm2
   math\linear\cglm\vec3_mods(input_v input_s input_dest)
@@ -864,11 +864,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eae2402cdb32b6df).
 
-- [`math\linear\vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L12709)
+- [`math\linear\vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L26878)
 
   умножить два вектора (покомпонентное умножение)
 
-  **Форма вызова [`glm_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L12709):**
+  **Форма вызова [`glm_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L26878):**
 
   ```lm2
   math\linear\cglm\vec3_mul(input_a input_b input_dest)
@@ -880,11 +880,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8eb0932934ac6356).
 
-- [`math\linear\vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L12717)
+- [`math\linear\vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L26886)
 
   mul двух векторов и добавить результат в dest
 
-  **Форма вызова [`glm_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L12717):**
+  **Форма вызова [`glm_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L26886):**
 
   ```lm2
   math\linear\cglm\vec3_muladd(input_a input_b input_dest)
@@ -896,11 +896,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_579248bb9f1729b4).
 
-- [`math\linear\vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L24769)
+- [`math\linear\vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L21518)
 
   вектор mul со скаляром и добавить результат к сумме
 
-  **Форма вызова [`glm_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L24769):**
+  **Форма вызова [`glm_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L21518):**
 
   ```lm2
   math\linear\cglm\vec3_muladds(input_a input_s input_dest)
@@ -912,11 +912,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a4b18dc124658d3a).
 
-- [`math\linear\vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12725)
+- [`math\linear\vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L26894)
 
   mul двух векторов и дополнительный результат в dest
 
-  **Форма вызова [`glm_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12725):**
+  **Форма вызова [`glm_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L26894):**
 
   ```lm2
   math\linear\cglm\vec3_mulsub(input_a input_b input_dest)
@@ -928,11 +928,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_725dd3440d3989b6).
 
-- [`math\linear\vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L24777)
+- [`math\linear\vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L21526)
 
   вектор mul со скаляром и дополнительным результатом для dest
 
-  **Форма вызова [`glm_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L24777):**
+  **Форма вызова [`glm_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L21526):**
 
   ```lm2
   math\linear\cglm\vec3_mulsubs(input_a input_s input_dest)
@@ -944,11 +944,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a3dca2dd6b6dfb7).
 
-- [`math\linear\vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L13338)
+- [`math\linear\vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27507)
 
   отрицание векторных компонентов
 
-  **Форма вызова [`glm_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L13338):**
+  **Форма вызова [`glm_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27507):**
 
   ```lm2
   math\linear\cglm\vec3_negate(input_v)
@@ -960,11 +960,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8b992572c9b0bb1b).
 
-- [`math\linear\vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L13103)
+- [`math\linear\vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L27272)
 
   инвертировать компоненты вектора и сохранить результат в dest
 
-  **Форма вызова [`glm_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L13103):**
+  **Форма вызова [`glm_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L27272):**
 
   ```lm2
   math\linear\cglm\vec3_negate_to(input_v input_dest)
@@ -976,13 +976,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b48333a733a576f3).
 
-- [`math\linear\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L13279)
+- [`math\linear\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27413)
 
   евклидова норма (величина), также называемая нормой L2, это даст величину вектора в евклидовом пространстве.
 
   **Результат:** норма
 
-  **Форма вызова [`glm_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L13279):**
+  **Форма вызова [`glm_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27413):**
 
   ```lm2
   math\linear\cglm\vec3_norm(input_v)
@@ -994,13 +994,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b876ce0b9907a0ae).
 
-- [`math\linear\vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L13286)
+- [`math\linear\vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27420)
 
   норма * норма (величина) vec
 
   **Результат:** норма * норма
 
-  **Форма вызова [`glm_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L13286):**
+  **Форма вызова [`glm_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27420):**
 
   ```lm2
   math\linear\cglm\vec3_norm2(input_v)
@@ -1012,13 +1012,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b923e3ac2a9afff7).
 
-- [`math\linear\vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L13294)
+- [`math\linear\vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27428)
 
   норма бесконечности vec3 Также известна как максимальная норма. Норма бесконечности — это наибольшая величина среди каждого элемента вектора. Он рассчитывается как максимальное из абсолютных значений компонент вектора.
 
   **Результат:** норма бесконечности
 
-  **Форма вызова [`glm_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L13294):**
+  **Форма вызова [`glm_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27428):**
 
   ```lm2
   math\linear\cglm\vec3_norm_inf(input_v)
@@ -1030,13 +1030,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_63f92a185085b8ca).
 
-- [`math\linear\vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L13303)
+- [`math\linear\vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27437)
 
   L1 норма vec3 Также известна как норма Манхэттенского расстояния или норма такси. L1 Норма — это сумма величин векторов в пространстве. Он рассчитывается как сумма абсолютных значений компонент вектора. В этой норме все компоненты вектора имеют одинаковый вес.
 
   **Результат:** L1 норма
 
-  **Форма вызова [`glm_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L13303):**
+  **Форма вызова [`glm_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27437):**
 
   ```lm2
   math\linear\cglm\vec3_norm_one(input_v)
@@ -1048,11 +1048,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_90f093f1568a00e9).
 
-- [`math\linear\vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L13344)
+- [`math\linear\vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27513)
 
   нормализовать vec3 и сохранить результат в том же vec
 
-  **Форма вызова [`glm_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L13344):**
+  **Форма вызова [`glm_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27513):**
 
   ```lm2
   math\linear\cglm\vec3_normalize(input_v)
@@ -1064,11 +1064,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a9bb78acc7adb32).
 
-- [`math\linear\vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13110)
+- [`math\linear\vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L27279)
 
   нормализовать vec3 до dest
 
-  **Форма вызова [`glm_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13110):**
+  **Форма вызова [`glm_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L27279):**
 
   ```lm2
   math\linear\cglm\vec3_normalize_to(input_v input_dest)
@@ -1080,11 +1080,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9c668b3a072004c8).
 
-- [`math\linear\vec3_one`](../../docs/core_catalog/bindings/math.lm2#L13350)
+- [`math\linear\vec3_one`](../../docs/core_catalog/bindings/math.lm2#L27519)
 
   сделать вектор одним
 
-  **Форма вызова [`glm_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L13350):**
+  **Форма вызова [`glm_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L27519):**
 
   ```lm2
   math\linear\cglm\vec3_one(input_v)
@@ -1096,11 +1096,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a3b4c0a2f84e11bb).
 
-- [`math\linear\vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L13117)
+- [`math\linear\vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27286)
 
   возможный ортогональный/перпендикулярный вектор
 
-  **Форма вызова [`glm_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L13117):**
+  **Форма вызова [`glm_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27286):**
 
   ```lm2
   math\linear\cglm\vec3_ortho(input_v input_dest)
@@ -1112,9 +1112,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3885261e5d4a4557).
 
-- [`math\linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L23566)
+- [`math\linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L21408)
 
-  **Форма вызова [`glm_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L23566):**
+  **Форма вызова [`glm_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L21408):**
 
   ```lm2
   math\linear\cglm\vec3_print(input_vec input_ostream)
@@ -1126,11 +1126,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_075c27239ea6f3be).
 
-- [`math\linear\vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L12733)
+- [`math\linear\vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L26902)
 
   проецировать вектор на вектор b
 
-  **Форма вызова [`glm_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L12733):**
+  **Форма вызова [`glm_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L26902):**
 
   ```lm2
   math\linear\cglm\vec3_proj(input_a input_b input_dest)
@@ -1142,11 +1142,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_465eea2101facc4c).
 
-- [`math\linear\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L13151)
+- [`math\linear\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27320)
 
   вектор отражения с использованием падающего луча и нормали к поверхности
 
-  **Форма вызова [`glm_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L13151):**
+  **Форма вызова [`glm_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27320):**
 
   ```lm2
   math\linear\cglm\vec3_reflect(input_v input_n input_dest)
@@ -1158,13 +1158,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_abc6058923b99acc).
 
-- [`math\linear\vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L24477)
+- [`math\linear\vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22175)
 
   вычисляет вектор преломления для вектора падения и нормали к поверхности.
 
   **Результат:** true, если происходит рефракция; false, если происходит полное внутреннее отражение.
 
-  **Форма вызова [`glm_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L24477):**
+  **Форма вызова [`glm_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22175):**
 
   ```lm2
   math\linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
@@ -1176,11 +1176,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_17d5a06bb5fac1a2).
 
-- [`math\linear\vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L24817)
+- [`math\linear\vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21566)
 
   повернуть vec3 вокруг оси на угол, используя формулу вращения Родригеса
 
-  **Форма вызова [`glm_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L24817):**
+  **Форма вызова [`glm_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21566):**
 
   ```lm2
   math\linear\cglm\vec3_rotate(input_v input_angle input_axis)
@@ -1192,11 +1192,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_102920dc93621ae7).
 
-- [`math\linear\vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19643)
+- [`math\linear\vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L17057)
 
   применить матрицу вращения к вектору
 
-  **Форма вызова [`glm_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19643):**
+  **Форма вызова [`glm_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L17057):**
 
   ```lm2
   math\linear\cglm\vec3_rotate_m3(input_m input_v input_dest)
@@ -1208,11 +1208,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b666ed1bcfad00f1).
 
-- [`math\linear\vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L21114)
+- [`math\linear\vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18969)
 
   применить матрицу вращения к вектору
 
-  **Форма вызова [`glm_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L21114):**
+  **Форма вызова [`glm_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18969):**
 
   ```lm2
   math\linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
@@ -1224,11 +1224,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b158750a9c5a513e).
 
-- [`math\linear\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L24889)
+- [`math\linear\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21638)
 
   умножить/масштабировать вектор vec3 со скаляром: результат = v * s
 
-  **Форма вызова [`glm_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L24889):**
+  **Форма вызова [`glm_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21638):**
 
   ```lm2
   math\linear\cglm\vec3_scale(input_v input_s input_dest)
@@ -1240,11 +1240,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dbb776f86d1a4db8).
 
-- [`math\linear\vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L24897)
+- [`math\linear\vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21646)
 
   сделайте векторный масштаб vec3, как указано: результат = единица (v) * s
 
-  **Форма вызова [`glm_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L24897):**
+  **Форма вызова [`glm_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21646):**
 
   ```lm2
   math\linear\cglm\vec3_scale_as(input_v input_s input_dest)
@@ -1256,11 +1256,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4ddb6f54dd68cbd4).
 
-- [`math\linear\vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L13124)
+- [`math\linear\vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27293)
 
   получить знак bit 32 float как +1, -1, 0
 
-  **Форма вызова [`glm_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L13124):**
+  **Форма вызова [`glm_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27293):**
 
   ```lm2
   math\linear\cglm\vec3_sign(input_v input_dest)
@@ -1272,11 +1272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_50549ce0840bbd17).
 
-- [`math\linear\vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24428)
+- [`math\linear\vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22126)
 
   гладкая интерполяция Эрмита между двумя векторами
 
-  **Форма вызова [`glm_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24428):**
+  **Форма вызова [`glm_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22126):**
 
   ```lm2
   math\linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
@@ -1288,11 +1288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e80a03a244dee8ac).
 
-- [`math\linear\vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24437)
+- [`math\linear\vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22135)
 
   гладкая интерполяция Эрмита между двумя векторами (с фиксированием)
 
-  **Форма вызова [`glm_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24437):**
+  **Форма вызова [`glm_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22135):**
 
   ```lm2
   math\linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
@@ -1304,11 +1304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1a90baa609697a98).
 
-- [`math\linear\vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L12947)
+- [`math\linear\vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27116)
 
   пороговая function с плавным переходом
 
-  **Форма вызова [`glm_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L12947):**
+  **Форма вызова [`glm_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27116):**
 
   ```lm2
   math\linear\cglm\vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
@@ -1320,11 +1320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_72ead695e142c490).
 
-- [`math\linear\vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27108)
+- [`math\linear\vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14531)
 
   пороговая function с плавным переходом (одномерная)
 
-  **Форма вызова [`glm_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27108):**
+  **Форма вызова [`glm_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14531):**
 
   ```lm2
   math\linear\cglm\vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
@@ -1336,11 +1336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f1e434cd9bca6222).
 
-- [`math\linear\vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L13131)
+- [`math\linear\vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27300)
 
   квадратный корень из каждого элемента вектора
 
-  **Форма вызова [`glm_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L13131):**
+  **Форма вызова [`glm_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27300):**
 
   ```lm2
   math\linear\cglm\vec3_sqrt(input_v input_dest)
@@ -1352,11 +1352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_885a7d6960637883).
 
-- [`math\linear\vec3_step`](../../docs/core_catalog/bindings/math.lm2#L12967)
+- [`math\linear\vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27136)
 
   пороговая function
 
-  **Форма вызова [`glm_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L12967):**
+  **Форма вызова [`glm_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27136):**
 
   ```lm2
   math\linear\cglm\vec3_step(input_edge input_x input_dest)
@@ -1368,11 +1368,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_96f41faf3dde2f89).
 
-- [`math\linear\vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L24797)
+- [`math\linear\vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21546)
 
   пороговое значение с *вектором* в качестве порогового условия: (x <edge[i]) ? 0.0 : 1.0
 
-  **Форма вызова [`glm_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L24797):**
+  **Форма вызова [`glm_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21546):**
 
   ```lm2
   math\linear\cglm\vec3_stepr(input_edge input_x input_dest)
@@ -1384,11 +1384,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_522f202e56072cc3).
 
-- [`math\linear\vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26893)
+- [`math\linear\vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14954)
 
   пороговое значение каждого элемента вектора со скалярным условием: (x[i] < ребро) ? 0.0 : 1.0
 
-  **Форма вызова [`glm_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26893):**
+  **Форма вызова [`glm_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14954):**
 
   ```lm2
   math\linear\cglm\vec3_steps(input_edge input_x input_dest)
@@ -1400,11 +1400,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d1f8411a9ae92dc2).
 
-- [`math\linear\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L12741)
+- [`math\linear\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26910)
 
   вычесть вектор b из векторного хранилища результата в dest
 
-  **Форма вызова [`glm_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L12741):**
+  **Форма вызова [`glm_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26910):**
 
   ```lm2
   math\linear\cglm\vec3_sub(input_a input_b input_dest)
@@ -1416,11 +1416,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_788401d6d0fab3e0).
 
-- [`math\linear\vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L12749)
+- [`math\linear\vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26918)
 
   под два вектора и добавить результат в dest
 
-  **Форма вызова [`glm_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L12749):**
+  **Форма вызова [`glm_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26918):**
 
   ```lm2
   math\linear\cglm\vec3_subadd(input_a input_b input_dest)
@@ -1432,11 +1432,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c8766349b6ed76c6).
 
-- [`math\linear\vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L24905)
+- [`math\linear\vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21654)
 
   вычесть скаляр из вектора v, сохранить результат в dest (d = v - s)
 
-  **Форма вызова [`glm_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L24905):**
+  **Форма вызова [`glm_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21654):**
 
   ```lm2
   math\linear\cglm\vec3_subs(input_v input_s input_dest)
@@ -1448,11 +1448,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2af3ed9b5d7ff9ab).
 
-- [`math\linear\vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L12757)
+- [`math\linear\vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26926)
 
   под два вектора и подрезультат к dest
 
-  **Форма вызова [`glm_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L12757):**
+  **Форма вызова [`glm_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26926):**
 
   ```lm2
   math\linear\cglm\vec3_subsub(input_a input_b input_dest)
@@ -1464,11 +1464,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4f54ba71568cacfe).
 
-- [`math\linear\vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L12896)
+- [`math\linear\vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L27065)
 
   поменять местами два вектора
 
-  **Форма вызова [`glm_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L12896):**
+  **Форма вызова [`glm_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L27065):**
 
   ```lm2
   math\linear\cglm\vec3_swap(input_a input_b)
@@ -1480,11 +1480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2be73a02bd30beae).
 
-- [`math\linear\vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L24969)
+- [`math\linear\vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21723)
 
   Компоненты вектора Swizzle
 
-  **Форма вызова [`glm_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L24969):**
+  **Форма вызова [`glm_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21723):**
 
   ```lm2
   math\linear\cglm\vec3_swizzle(input_v input_mask input_dest)
@@ -1496,11 +1496,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac50ac16bd66dc10).
 
-- [`math\linear\vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L13356)
+- [`math\linear\vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27525)
 
   сделать вектор нулевым
 
-  **Форма вызова [`glm_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L13356):**
+  **Форма вызова [`glm_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27525):**
 
   ```lm2
   math\linear\cglm\vec3_zero(input_v)
@@ -1521,11 +1521,11 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `val`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\ivec2`](../../docs/core_catalog/bindings/math.lm2#L17847)
+- [`math\linear\ivec2`](../../docs/core_catalog/bindings/math.lm2#L15082)
 
   инициализировать ivec2, используя vec3 или vec4
 
-  **Форма вызова [`glm_ivec2`](../../docs/core_catalog/bindings/math.lm2#L17847):**
+  **Форма вызова [`glm_ivec2`](../../docs/core_catalog/bindings/math.lm2#L15082):**
 
   ```lm2
   math\linear\cglm\ivec2(input_v input_dest)
@@ -1537,11 +1537,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac82061cb7b1de07).
 
-- [`math\linear\ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8195)
+- [`math\linear\ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10759)
 
   абсолютное значение v
 
-  **Форма вызова [`glm_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8195):**
+  **Форма вызова [`glm_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10759):**
 
   ```lm2
   math\linear\cglm\ivec2_abs(input_v input_dest)
@@ -1553,11 +1553,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_89838cdba260378e).
 
-- [`math\linear\ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L7944)
+- [`math\linear\ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10508)
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L7944):**
+  **Форма вызова [`glm_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10508):**
 
   ```lm2
   math\linear\cglm\ivec2_add(input_a input_b input_dest)
@@ -1569,11 +1569,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5164138d0063881d).
 
-- [`math\linear\ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L7952)
+- [`math\linear\ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10516)
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
-  **Форма вызова [`glm_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L7952):**
+  **Форма вызова [`glm_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10516):**
 
   ```lm2
   math\linear\cglm\ivec2_addadd(input_a input_b input_dest)
@@ -1585,11 +1585,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3c56971d7329bed5).
 
-- [`math\linear\ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L16893)
+- [`math\linear\ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15227)
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
-  **Форма вызова [`glm_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L16893):**
+  **Форма вызова [`glm_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15227):**
 
   ```lm2
   math\linear\cglm\ivec2_addadds(input_a input_s input_dest)
@@ -1601,11 +1601,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a7f8252426f006df).
 
-- [`math\linear\ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L16974)
+- [`math\linear\ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15308)
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L16974):**
+  **Форма вызова [`glm_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15308):**
 
   ```lm2
   math\linear\cglm\ivec2_adds(input_v input_s input_dest)
@@ -1617,11 +1617,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aea946a7e096521e).
 
-- [`math\linear\ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L7960)
+- [`math\linear\ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10524)
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L7960):**
+  **Форма вызова [`glm_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10524):**
 
   ```lm2
   math\linear\cglm\ivec2_addsub(input_a input_b input_dest)
@@ -1633,11 +1633,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1bba2f0366482984).
 
-- [`math\linear\ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16901)
+- [`math\linear\ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15235)
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16901):**
+  **Форма вызова [`glm_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15235):**
 
   ```lm2
   math\linear\cglm\ivec2_addsubs(input_a input_s input_dest)
@@ -1649,11 +1649,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_36bb0e966056cc47).
 
-- [`math\linear\ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17019)
+- [`math\linear\ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15171)
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
-  **Форма вызова [`glm_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17019):**
+  **Форма вызова [`glm_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15171):**
 
   ```lm2
   math\linear\cglm\ivec2_clamp(input_v input_minVal input_maxVal)
@@ -1665,11 +1665,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b55b5a06b04b095d).
 
-- [`math\linear\ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L8089)
+- [`math\linear\ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10653)
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова [`glm_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L8089):**
+  **Форма вызова [`glm_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10653):**
 
   ```lm2
   math\linear\cglm\ivec2_copy(input_a input_dest)
@@ -1681,13 +1681,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_46fd903055b3620e).
 
-- [`math\linear\ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8162)
+- [`math\linear\ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10715)
 
   перекрестное произведение ivec2
 
   **Результат:** Z-компонент векторного произведения
 
-  **Форма вызова [`glm_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8162):**
+  **Форма вызова [`glm_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10715):**
 
   ```lm2
   math\linear\cglm\ivec2_cross(input_a input_b)
@@ -1699,13 +1699,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db0ce1231c40ee20).
 
-- [`math\linear\ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8131)
+- [`math\linear\ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10684)
 
   расстояние между двумя векторами
 
   **Результат:** расстояние возврата
 
-  **Форма вызова [`glm_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8131):**
+  **Форма вызова [`glm_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10684):**
 
   ```lm2
   math\linear\cglm\ivec2_distance(input_a input_b)
@@ -1717,13 +1717,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0713727b1eba3e48).
 
-- [`math\linear\ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8170)
+- [`math\linear\ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10723)
 
   квадрат расстояния между двумя векторами
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова [`glm_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8170):**
+  **Форма вызова [`glm_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10723):**
 
   ```lm2
   math\linear\cglm\ivec2_distance2(input_a input_b)
@@ -1735,11 +1735,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c52d0a5f7fc939de).
 
-- [`math\linear\ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L7968)
+- [`math\linear\ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10532)
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова [`glm_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L7968):**
+  **Форма вызова [`glm_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10532):**
 
   ```lm2
   math\linear\cglm\ivec2_div(input_a input_b input_dest)
@@ -1751,11 +1751,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e7556832d441832a).
 
-- [`math\linear\ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L16982)
+- [`math\linear\ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15316)
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова [`glm_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L16982):**
+  **Форма вызова [`glm_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15316):**
 
   ```lm2
   math\linear\cglm\ivec2_divs(input_v input_s input_dest)
@@ -1767,13 +1767,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7cbc7ae29bee6e01).
 
-- [`math\linear\ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8178)
+- [`math\linear\ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10731)
 
   ivec2 скалярное произведение
 
   **Результат:** скалярное произведение
 
-  **Форма вызова [`glm_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8178):**
+  **Форма вызова [`glm_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10731):**
 
   ```lm2
   math\linear\cglm\ivec2_dot(input_a input_b)
@@ -1785,11 +1785,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bbd7383ce32b8f69).
 
-- [`math\linear\ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L16809)
+- [`math\linear\ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L15122)
 
   проверьте, равен ли вектор значению
 
-  **Форма вызова [`glm_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L16809):**
+  **Форма вызова [`glm_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L15122):**
 
   ```lm2
   math\linear\cglm\ivec2_eq(input_v input_val)
@@ -1801,11 +1801,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c204324e3cc14bcf).
 
-- [`math\linear\ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8101)
+- [`math\linear\ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10665)
 
   проверить, равен ли вектор другому
 
-  **Форма вызова [`glm_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8101):**
+  **Форма вызова [`glm_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10665):**
 
   ```lm2
   math\linear\cglm\ivec2_eqv(input_a input_b)
@@ -1817,11 +1817,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cbfcd71271582377).
 
-- [`math\linear\ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16837)
+- [`math\linear\ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L15150)
 
   заполнить вектор указанным значением
 
-  **Форма вызова [`glm_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16837):**
+  **Форма вызова [`glm_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L15150):**
 
   ```lm2
   math\linear\cglm\ivec2_fill(input_v input_val)
@@ -1833,11 +1833,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1256b484423f7f99).
 
-- [`math\linear\ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L7976)
+- [`math\linear\ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10540)
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова [`glm_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L7976):**
+  **Форма вызова [`glm_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10540):**
 
   ```lm2
   math\linear\cglm\ivec2_maxadd(input_a input_b input_dest)
@@ -1849,11 +1849,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6066dae70e6b4b93).
 
-- [`math\linear\ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L7984)
+- [`math\linear\ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10548)
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова [`glm_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L7984):**
+  **Форма вызова [`glm_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10548):**
 
   ```lm2
   math\linear\cglm\ivec2_maxsub(input_a input_b input_dest)
@@ -1865,11 +1865,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1f5c1809f98e3fa4).
 
-- [`math\linear\ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L7992)
+- [`math\linear\ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10556)
 
   установите каждый member dest на большее из векторов a и b
 
-  **Форма вызова [`glm_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L7992):**
+  **Форма вызова [`glm_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10556):**
 
   ```lm2
   math\linear\cglm\ivec2_maxv(input_a input_b input_dest)
@@ -1881,11 +1881,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4c2c73d28ae29fac).
 
-- [`math\linear\ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L8000)
+- [`math\linear\ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10564)
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова [`glm_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L8000):**
+  **Форма вызова [`glm_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10564):**
 
   ```lm2
   math\linear\cglm\ivec2_minadd(input_a input_b input_dest)
@@ -1897,11 +1897,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_41eaeff61065f25f).
 
-- [`math\linear\ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L8008)
+- [`math\linear\ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10572)
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова [`glm_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L8008):**
+  **Форма вызова [`glm_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10572):**
 
   ```lm2
   math\linear\cglm\ivec2_minsub(input_a input_b input_dest)
@@ -1913,11 +1913,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d28f5bb319fa2d6e).
 
-- [`math\linear\ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L8016)
+- [`math\linear\ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10580)
 
   установите каждый member dest на меньший из векторов a и b
 
-  **Форма вызова [`glm_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L8016):**
+  **Форма вызова [`glm_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10580):**
 
   ```lm2
   math\linear\cglm\ivec2_minv(input_a input_b input_dest)
@@ -1929,11 +1929,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_11a99095528e59ab).
 
-- [`math\linear\ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L8024)
+- [`math\linear\ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10588)
 
   вектор mod с другим покомпонентным модулем: d = a % b
 
-  **Форма вызова [`glm_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L8024):**
+  **Форма вызова [`glm_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10588):**
 
   ```lm2
   math\linear\cglm\ivec2_mod(input_a input_b input_dest)
@@ -1945,11 +1945,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1fa03c15516340f3).
 
-- [`math\linear\ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L8032)
+- [`math\linear\ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10596)
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L8032):**
+  **Форма вызова [`glm_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10596):**
 
   ```lm2
   math\linear\cglm\ivec2_mul(input_a input_b input_dest)
@@ -1961,11 +1961,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9adc18c63aaed0a0).
 
-- [`math\linear\ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L8040)
+- [`math\linear\ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10604)
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
-  **Форма вызова [`glm_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L8040):**
+  **Форма вызова [`glm_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10604):**
 
   ```lm2
   math\linear\cglm\ivec2_muladd(input_a input_b input_dest)
@@ -1977,11 +1977,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6ad72fadc9cfe2df).
 
-- [`math\linear\ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L16909)
+- [`math\linear\ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15243)
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
-  **Форма вызова [`glm_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L16909):**
+  **Форма вызова [`glm_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15243):**
 
   ```lm2
   math\linear\cglm\ivec2_muladds(input_a input_s input_dest)
@@ -1993,11 +1993,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3bb266e3ba71c902).
 
-- [`math\linear\ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8048)
+- [`math\linear\ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10612)
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
-  **Форма вызова [`glm_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8048):**
+  **Форма вызова [`glm_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10612):**
 
   ```lm2
   math\linear\cglm\ivec2_mulsub(input_a input_b input_dest)
@@ -2009,11 +2009,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_923b897375134df5).
 
-- [`math\linear\ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16917)
+- [`math\linear\ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15251)
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
-  **Форма вызова [`glm_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16917):**
+  **Форма вызова [`glm_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15251):**
 
   ```lm2
   math\linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
@@ -2025,11 +2025,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_35a10e0c239c45fb).
 
-- [`math\linear\ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L8214)
+- [`math\linear\ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10778)
 
   установить все member [v] в одно
 
-  **Форма вызова [`glm_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L8214):**
+  **Форма вызова [`glm_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10778):**
 
   ```lm2
   math\linear\cglm\ivec2_one(input_v)
@@ -2041,9 +2041,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_326ff72bd56f6008).
 
-- [`math\linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L16796)
+- [`math\linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L15109)
 
-  **Форма вызова [`glm_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L16796):**
+  **Форма вызова [`glm_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L15109):**
 
   ```lm2
   math\linear\cglm\ivec2_print(input_vec input_ostream)
@@ -2055,11 +2055,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3651fe38bc869034).
 
-- [`math\linear\ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L16990)
+- [`math\linear\ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15324)
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L16990):**
+  **Форма вызова [`glm_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15324):**
 
   ```lm2
   math\linear\cglm\ivec2_scale(input_v input_s input_dest)
@@ -2071,11 +2071,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2372f2257055a54d).
 
-- [`math\linear\ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L8056)
+- [`math\linear\ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10620)
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L8056):**
+  **Форма вызова [`glm_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10620):**
 
   ```lm2
   math\linear\cglm\ivec2_sub(input_a input_b input_dest)
@@ -2087,11 +2087,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_31f3cb8016c420b8).
 
-- [`math\linear\ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L8064)
+- [`math\linear\ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10628)
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L8064):**
+  **Форма вызова [`glm_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10628):**
 
   ```lm2
   math\linear\cglm\ivec2_subadd(input_a input_b input_dest)
@@ -2103,11 +2103,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b7ae2ae386191809).
 
-- [`math\linear\ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L16925)
+- [`math\linear\ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15259)
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L16925):**
+  **Форма вызова [`glm_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15259):**
 
   ```lm2
   math\linear\cglm\ivec2_subadds(input_a input_s input_dest)
@@ -2119,11 +2119,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_097a0a523bfe7c58).
 
-- [`math\linear\ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L16998)
+- [`math\linear\ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15332)
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L16998):**
+  **Форма вызова [`glm_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15332):**
 
   ```lm2
   math\linear\cglm\ivec2_subs(input_v input_s input_dest)
@@ -2135,11 +2135,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eee87348465f8b1b).
 
-- [`math\linear\ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L8072)
+- [`math\linear\ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10636)
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L8072):**
+  **Форма вызова [`glm_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10636):**
 
   ```lm2
   math\linear\cglm\ivec2_subsub(input_a input_b input_dest)
@@ -2151,11 +2151,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_18e2112b4c12470c).
 
-- [`math\linear\ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16933)
+- [`math\linear\ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15267)
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16933):**
+  **Форма вызова [`glm_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15267):**
 
   ```lm2
   math\linear\cglm\ivec2_subsubs(input_a input_s input_dest)
@@ -2167,11 +2167,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2068944cfe82280b).
 
-- [`math\linear\ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L8220)
+- [`math\linear\ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10784)
 
   установить все member [v] в ноль
 
-  **Форма вызова [`glm_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L8220):**
+  **Форма вызова [`glm_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10784):**
 
   ```lm2
   math\linear\cglm\ivec2_zero(input_v)
@@ -2192,11 +2192,11 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `val`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\ivec3`](../../docs/core_catalog/bindings/math.lm2#L17535)
+- [`math\linear\ivec3`](../../docs/core_catalog/bindings/math.lm2#L16130)
 
   инициализировать ivec3 с помощью ivec4
 
-  **Форма вызова [`glm_ivec3`](../../docs/core_catalog/bindings/math.lm2#L17535):**
+  **Форма вызова [`glm_ivec3`](../../docs/core_catalog/bindings/math.lm2#L16130):**
 
   ```lm2
   math\linear\cglm\ivec3(input_v4 input_dest)
@@ -2208,11 +2208,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0ea4629b008bbd46).
 
-- [`math\linear\ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8768)
+- [`math\linear\ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11396)
 
   абсолютное значение v
 
-  **Форма вызова [`glm_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8768):**
+  **Форма вызова [`glm_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11396):**
 
   ```lm2
   math\linear\cglm\ivec3_abs(input_v input_dest)
@@ -2224,11 +2224,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e76fdd31feb5a723).
 
-- [`math\linear\ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8531)
+- [`math\linear\ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11159)
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8531):**
+  **Форма вызова [`glm_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11159):**
 
   ```lm2
   math\linear\cglm\ivec3_add(input_a input_b input_dest)
@@ -2240,11 +2240,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6333e127491c9d2b).
 
-- [`math\linear\ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8539)
+- [`math\linear\ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11167)
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
-  **Форма вызова [`glm_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8539):**
+  **Форма вызова [`glm_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11167):**
 
   ```lm2
   math\linear\cglm\ivec3_addadd(input_a input_b input_dest)
@@ -2256,11 +2256,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6b1971be0e2c05c7).
 
-- [`math\linear\ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17242)
+- [`math\linear\ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15628)
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
-  **Форма вызова [`glm_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17242):**
+  **Форма вызова [`glm_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15628):**
 
   ```lm2
   math\linear\cglm\ivec3_addadds(input_a input_s input_dest)
@@ -2272,11 +2272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eba3cd3391e0eb6e).
 
-- [`math\linear\ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17323)
+- [`math\linear\ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15709)
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17323):**
+  **Форма вызова [`glm_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15709):**
 
   ```lm2
   math\linear\cglm\ivec3_adds(input_v input_s input_dest)
@@ -2288,11 +2288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7171d61dd77e5fbb).
 
-- [`math\linear\ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8547)
+- [`math\linear\ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11175)
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8547):**
+  **Форма вызова [`glm_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11175):**
 
   ```lm2
   math\linear\cglm\ivec3_addsub(input_a input_b input_dest)
@@ -2304,11 +2304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7060b285e2a81845).
 
-- [`math\linear\ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17250)
+- [`math\linear\ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15636)
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17250):**
+  **Форма вызова [`glm_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15636):**
 
   ```lm2
   math\linear\cglm\ivec3_addsubs(input_a input_s input_dest)
@@ -2320,11 +2320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_20d94f16b57064a2).
 
-- [`math\linear\ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17389)
+- [`math\linear\ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15572)
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
-  **Форма вызова [`glm_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17389):**
+  **Форма вызова [`glm_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15572):**
 
   ```lm2
   math\linear\cglm\ivec3_clamp(input_v input_minVal input_maxVal)
@@ -2336,11 +2336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_716f2f9136df255e).
 
-- [`math\linear\ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L8676)
+- [`math\linear\ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L11304)
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова [`glm_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L8676):**
+  **Форма вызова [`glm_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L11304):**
 
   ```lm2
   math\linear\cglm\ivec3_copy(input_a input_dest)
@@ -2352,13 +2352,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b31a6244c3d16522).
 
-- [`math\linear\ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8718)
+- [`math\linear\ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11335)
 
   расстояние между двумя векторами
 
   **Результат:** расстояние возврата
 
-  **Форма вызова [`glm_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8718):**
+  **Форма вызова [`glm_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11335):**
 
   ```lm2
   math\linear\cglm\ivec3_distance(input_a input_b)
@@ -2370,13 +2370,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7eb37bb20dba91d6).
 
-- [`math\linear\ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8743)
+- [`math\linear\ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11360)
 
   квадрат расстояния между двумя векторами
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова [`glm_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8743):**
+  **Форма вызова [`glm_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11360):**
 
   ```lm2
   math\linear\cglm\ivec3_distance2(input_a input_b)
@@ -2388,11 +2388,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bac5aaa0065f568f).
 
-- [`math\linear\ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8555)
+- [`math\linear\ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11183)
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова [`glm_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8555):**
+  **Форма вызова [`glm_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11183):**
 
   ```lm2
   math\linear\cglm\ivec3_div(input_a input_b input_dest)
@@ -2404,11 +2404,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f73f04d06ab6ecd4).
 
-- [`math\linear\ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17331)
+- [`math\linear\ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15717)
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова [`glm_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17331):**
+  **Форма вызова [`glm_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15717):**
 
   ```lm2
   math\linear\cglm\ivec3_divs(input_v input_s input_dest)
@@ -2420,13 +2420,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c529f2855e42b39f).
 
-- [`math\linear\ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8751)
+- [`math\linear\ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11368)
 
   ivec3 скалярное произведение
 
   **Результат:** скалярное произведение
 
-  **Форма вызова [`glm_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8751):**
+  **Форма вызова [`glm_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11368):**
 
   ```lm2
   math\linear\cglm\ivec3_dot(input_a input_b)
@@ -2438,11 +2438,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9aee21e673a1bc4b).
 
-- [`math\linear\ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17158)
+- [`math\linear\ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15523)
 
   проверьте, равен ли вектор значению
 
-  **Форма вызова [`glm_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17158):**
+  **Форма вызова [`glm_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15523):**
 
   ```lm2
   math\linear\cglm\ivec3_eq(input_v input_val)
@@ -2454,11 +2454,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d40785b278c850fe).
 
-- [`math\linear\ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8688)
+- [`math\linear\ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11316)
 
   проверить, равен ли вектор другому
 
-  **Форма вызова [`glm_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8688):**
+  **Форма вызова [`glm_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11316):**
 
   ```lm2
   math\linear\cglm\ivec3_eqv(input_a input_b)
@@ -2470,11 +2470,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5c502d34ce941ebe).
 
-- [`math\linear\ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L17186)
+- [`math\linear\ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L15551)
 
   заполнить вектор указанным значением
 
-  **Форма вызова [`glm_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L17186):**
+  **Форма вызова [`glm_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L15551):**
 
   ```lm2
   math\linear\cglm\ivec3_fill(input_v input_val)
@@ -2486,11 +2486,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9eb187898786cb59).
 
-- [`math\linear\ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8563)
+- [`math\linear\ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11191)
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова [`glm_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8563):**
+  **Форма вызова [`glm_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11191):**
 
   ```lm2
   math\linear\cglm\ivec3_maxadd(input_a input_b input_dest)
@@ -2502,11 +2502,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_860eb00e06469abf).
 
-- [`math\linear\ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8571)
+- [`math\linear\ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11199)
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова [`glm_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8571):**
+  **Форма вызова [`glm_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11199):**
 
   ```lm2
   math\linear\cglm\ivec3_maxsub(input_a input_b input_dest)
@@ -2518,11 +2518,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d211c917c0edf1a6).
 
-- [`math\linear\ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8579)
+- [`math\linear\ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11207)
 
   установите каждый member dest на большее из векторов a и b
 
-  **Форма вызова [`glm_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8579):**
+  **Форма вызова [`glm_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11207):**
 
   ```lm2
   math\linear\cglm\ivec3_maxv(input_a input_b input_dest)
@@ -2534,11 +2534,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f246f51f20e7d322).
 
-- [`math\linear\ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8587)
+- [`math\linear\ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11215)
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова [`glm_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8587):**
+  **Форма вызова [`glm_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11215):**
 
   ```lm2
   math\linear\cglm\ivec3_minadd(input_a input_b input_dest)
@@ -2550,11 +2550,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_332ed961106cfbf3).
 
-- [`math\linear\ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8595)
+- [`math\linear\ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11223)
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова [`glm_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8595):**
+  **Форма вызова [`glm_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11223):**
 
   ```lm2
   math\linear\cglm\ivec3_minsub(input_a input_b input_dest)
@@ -2566,11 +2566,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7cb1115ae831ccd3).
 
-- [`math\linear\ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8603)
+- [`math\linear\ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11231)
 
   установите каждый member dest на меньший из векторов a и b
 
-  **Форма вызова [`glm_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8603):**
+  **Форма вызова [`glm_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11231):**
 
   ```lm2
   math\linear\cglm\ivec3_minv(input_a input_b input_dest)
@@ -2582,11 +2582,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f0a081dd80f6fa85).
 
-- [`math\linear\ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8611)
+- [`math\linear\ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11239)
 
   Поэлементная операция по модулю над векторами ivec3: dest = a % b
 
-  **Форма вызова [`glm_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8611):**
+  **Форма вызова [`glm_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11239):**
 
   ```lm2
   math\linear\cglm\ivec3_mod(input_a input_b input_dest)
@@ -2598,11 +2598,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_00c347d3c173b10d).
 
-- [`math\linear\ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8619)
+- [`math\linear\ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11247)
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8619):**
+  **Форма вызова [`glm_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11247):**
 
   ```lm2
   math\linear\cglm\ivec3_mul(input_a input_b input_dest)
@@ -2614,11 +2614,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d20cff28cc384a9f).
 
-- [`math\linear\ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8627)
+- [`math\linear\ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11255)
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
-  **Форма вызова [`glm_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8627):**
+  **Форма вызова [`glm_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11255):**
 
   ```lm2
   math\linear\cglm\ivec3_muladd(input_a input_b input_dest)
@@ -2630,11 +2630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fbef0625e02af51b).
 
-- [`math\linear\ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17258)
+- [`math\linear\ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15644)
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
-  **Форма вызова [`glm_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17258):**
+  **Форма вызова [`glm_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15644):**
 
   ```lm2
   math\linear\cglm\ivec3_muladds(input_a input_s input_dest)
@@ -2646,11 +2646,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6aa7c2d128f861e0).
 
-- [`math\linear\ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8635)
+- [`math\linear\ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11263)
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
-  **Форма вызова [`glm_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8635):**
+  **Форма вызова [`glm_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11263):**
 
   ```lm2
   math\linear\cglm\ivec3_mulsub(input_a input_b input_dest)
@@ -2662,11 +2662,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_66075354957bb1b3).
 
-- [`math\linear\ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17266)
+- [`math\linear\ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15652)
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
-  **Форма вызова [`glm_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17266):**
+  **Форма вызова [`glm_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15652):**
 
   ```lm2
   math\linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
@@ -2678,13 +2678,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7eee04e2fcd7ba14).
 
-- [`math\linear\ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L8789)
+- [`math\linear\ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11417)
 
   евклидова норма (величина), также называемая нормой L2, это даст величину вектора в евклидовом пространстве.
 
   **Результат:** норма
 
-  **Форма вызова [`glm_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L8789):**
+  **Форма вызова [`glm_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11417):**
 
   ```lm2
   math\linear\cglm\ivec3_norm(input_v)
@@ -2696,13 +2696,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7b8a3b71460854ec).
 
-- [`math\linear\ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L8796)
+- [`math\linear\ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11424)
 
   норма * норма (величина) vec
 
   **Результат:** норма * норма
 
-  **Форма вызова [`glm_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L8796):**
+  **Форма вызова [`glm_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11424):**
 
   ```lm2
   math\linear\cglm\ivec3_norm2(input_v)
@@ -2714,11 +2714,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f745c705d963c51f).
 
-- [`math\linear\ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L8815)
+- [`math\linear\ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L11443)
 
   установить все member [v] в одно
 
-  **Форма вызова [`glm_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L8815):**
+  **Форма вызова [`glm_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L11443):**
 
   ```lm2
   math\linear\cglm\ivec3_one(input_v)
@@ -2730,9 +2730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8fe8a99a78a9d81b).
 
-- [`math\linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L17145)
+- [`math\linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15510)
 
-  **Форма вызова [`glm_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L17145):**
+  **Форма вызова [`glm_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15510):**
 
   ```lm2
   math\linear\cglm\ivec3_print(input_vec input_ostream)
@@ -2744,11 +2744,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ec03bd9128410dbc).
 
-- [`math\linear\ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17339)
+- [`math\linear\ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15725)
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17339):**
+  **Форма вызова [`glm_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15725):**
 
   ```lm2
   math\linear\cglm\ivec3_scale(input_v input_s input_dest)
@@ -2760,11 +2760,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fca18ee1ab7b7ae5).
 
-- [`math\linear\ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8643)
+- [`math\linear\ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11271)
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8643):**
+  **Форма вызова [`glm_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11271):**
 
   ```lm2
   math\linear\cglm\ivec3_sub(input_a input_b input_dest)
@@ -2776,11 +2776,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b7f00bd5431d8a9e).
 
-- [`math\linear\ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8651)
+- [`math\linear\ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11279)
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8651):**
+  **Форма вызова [`glm_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11279):**
 
   ```lm2
   math\linear\cglm\ivec3_subadd(input_a input_b input_dest)
@@ -2792,11 +2792,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_106465eb7602c8fd).
 
-- [`math\linear\ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17274)
+- [`math\linear\ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15660)
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17274):**
+  **Форма вызова [`glm_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15660):**
 
   ```lm2
   math\linear\cglm\ivec3_subadds(input_a input_s input_dest)
@@ -2808,11 +2808,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4185b1021f83f22d).
 
-- [`math\linear\ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17347)
+- [`math\linear\ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15733)
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17347):**
+  **Форма вызова [`glm_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15733):**
 
   ```lm2
   math\linear\cglm\ivec3_subs(input_v input_s input_dest)
@@ -2824,11 +2824,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bb9c94bc047110a2).
 
-- [`math\linear\ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8659)
+- [`math\linear\ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11287)
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8659):**
+  **Форма вызова [`glm_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11287):**
 
   ```lm2
   math\linear\cglm\ivec3_subsub(input_a input_b input_dest)
@@ -2840,11 +2840,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_08e5ba41cfac1180).
 
-- [`math\linear\ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17282)
+- [`math\linear\ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15668)
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17282):**
+  **Форма вызова [`glm_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15668):**
 
   ```lm2
   math\linear\cglm\ivec3_subsubs(input_a input_s input_dest)
@@ -2856,11 +2856,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eac7c2f622ab7845).
 
-- [`math\linear\ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L8821)
+- [`math\linear\ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L11449)
 
   установить все member [v] в ноль
 
-  **Форма вызова [`glm_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L8821):**
+  **Форма вызова [`glm_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L11449):**
 
   ```lm2
   math\linear\cglm\ivec3_zero(input_v)
@@ -2881,11 +2881,11 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\ivec4`](../../docs/core_catalog/bindings/math.lm2#L17368)
+- [`math\linear\ivec4`](../../docs/core_catalog/bindings/math.lm2#L15754)
 
   инициализировать ivec4 с помощью ivec3
 
-  **Форма вызова [`glm_ivec4`](../../docs/core_catalog/bindings/math.lm2#L17368):**
+  **Форма вызова [`glm_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15754):**
 
   ```lm2
   math\linear\cglm\ivec4(input_v3 input_last input_dest)
@@ -2897,11 +2897,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_acea7d827a5919b5).
 
-- [`math\linear\ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9310)
+- [`math\linear\ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L12001)
 
   абсолютное значение v
 
-  **Форма вызова [`glm_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9310):**
+  **Форма вызова [`glm_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L12001):**
 
   ```lm2
   math\linear\cglm\ivec4_abs(input_v input_dest)
@@ -2913,11 +2913,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1843fa4e4c99c36c).
 
-- [`math\linear\ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9126)
+- [`math\linear\ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11817)
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9126):**
+  **Форма вызова [`glm_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11817):**
 
   ```lm2
   math\linear\cglm\ivec4_add(input_a input_b input_dest)
@@ -2929,11 +2929,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e61a104db4653919).
 
-- [`math\linear\ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9134)
+- [`math\linear\ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11825)
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
-  **Форма вызова [`glm_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9134):**
+  **Форма вызова [`glm_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11825):**
 
   ```lm2
   math\linear\cglm\ivec4_addadd(input_a input_b input_dest)
@@ -2945,11 +2945,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_204d733b80ed920b).
 
-- [`math\linear\ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17602)
+- [`math\linear\ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L16022)
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
-  **Форма вызова [`glm_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17602):**
+  **Форма вызова [`glm_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L16022):**
 
   ```lm2
   math\linear\cglm\ivec4_addadds(input_a input_s input_dest)
@@ -2961,11 +2961,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f54b61fb1f3cc85c).
 
-- [`math\linear\ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17676)
+- [`math\linear\ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L16096)
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17676):**
+  **Форма вызова [`glm_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L16096):**
 
   ```lm2
   math\linear\cglm\ivec4_adds(input_v input_s input_dest)
@@ -2977,11 +2977,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7a6fd84797a4533f).
 
-- [`math\linear\ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9142)
+- [`math\linear\ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11833)
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9142):**
+  **Форма вызова [`glm_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11833):**
 
   ```lm2
   math\linear\cglm\ivec4_addsub(input_a input_b input_dest)
@@ -2993,11 +2993,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a8133f8d9db25652).
 
-- [`math\linear\ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17610)
+- [`math\linear\ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16030)
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17610):**
+  **Форма вызова [`glm_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16030):**
 
   ```lm2
   math\linear\cglm\ivec4_addsubs(input_a input_s input_dest)
@@ -3009,11 +3009,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_00c35b36a9b49c3c).
 
-- [`math\linear\ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17713)
+- [`math\linear\ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15966)
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
-  **Форма вызова [`glm_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17713):**
+  **Форма вызова [`glm_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15966):**
 
   ```lm2
   math\linear\cglm\ivec4_clamp(input_v input_minVal input_maxVal)
@@ -3025,11 +3025,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ebc145abeb5fe912).
 
-- [`math\linear\ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L9255)
+- [`math\linear\ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11946)
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова [`glm_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L9255):**
+  **Форма вызова [`glm_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11946):**
 
   ```lm2
   math\linear\cglm\ivec4_copy(input_a input_dest)
@@ -3041,13 +3041,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7eaea3117288b2f5).
 
-- [`math\linear\ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9274)
+- [`math\linear\ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11965)
 
   расстояние между двумя векторами
 
   **Результат:** расстояние возврата
 
-  **Форма вызова [`glm_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9274):**
+  **Форма вызова [`glm_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11965):**
 
   ```lm2
   math\linear\cglm\ivec4_distance(input_a input_b)
@@ -3059,13 +3059,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f9eb8dcdc35706b4).
 
-- [`math\linear\ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9293)
+- [`math\linear\ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11984)
 
   квадрат расстояния между двумя векторами
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова [`glm_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9293):**
+  **Форма вызова [`glm_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11984):**
 
   ```lm2
   math\linear\cglm\ivec4_distance2(input_a input_b)
@@ -3077,11 +3077,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c1aa4ddfee64e75d).
 
-- [`math\linear\ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9150)
+- [`math\linear\ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11841)
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова [`glm_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9150):**
+  **Форма вызова [`glm_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11841):**
 
   ```lm2
   math\linear\cglm\ivec4_maxadd(input_a input_b input_dest)
@@ -3093,11 +3093,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a8a561c1e0ba023a).
 
-- [`math\linear\ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9158)
+- [`math\linear\ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11849)
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова [`glm_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9158):**
+  **Форма вызова [`glm_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11849):**
 
   ```lm2
   math\linear\cglm\ivec4_maxsub(input_a input_b input_dest)
@@ -3109,11 +3109,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_26b1855cece213b5).
 
-- [`math\linear\ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9166)
+- [`math\linear\ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11857)
 
   установите каждый member dest на большее из векторов a и b
 
-  **Форма вызова [`glm_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9166):**
+  **Форма вызова [`glm_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11857):**
 
   ```lm2
   math\linear\cglm\ivec4_maxv(input_a input_b input_dest)
@@ -3125,11 +3125,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9f180399108fcb79).
 
-- [`math\linear\ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9174)
+- [`math\linear\ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11865)
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
-  **Форма вызова [`glm_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9174):**
+  **Форма вызова [`glm_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11865):**
 
   ```lm2
   math\linear\cglm\ivec4_minadd(input_a input_b input_dest)
@@ -3141,11 +3141,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fb36bdee07c4d64d).
 
-- [`math\linear\ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9182)
+- [`math\linear\ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11873)
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
-  **Форма вызова [`glm_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9182):**
+  **Форма вызова [`glm_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11873):**
 
   ```lm2
   math\linear\cglm\ivec4_minsub(input_a input_b input_dest)
@@ -3157,11 +3157,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_04bd76197bea806a).
 
-- [`math\linear\ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9190)
+- [`math\linear\ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11881)
 
   установите каждый member dest на меньший из векторов a и b
 
-  **Форма вызова [`glm_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9190):**
+  **Форма вызова [`glm_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11881):**
 
   ```lm2
   math\linear\cglm\ivec4_minv(input_a input_b input_dest)
@@ -3173,11 +3173,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ef1835e47bef66ff).
 
-- [`math\linear\ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9198)
+- [`math\linear\ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11889)
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9198):**
+  **Форма вызова [`glm_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11889):**
 
   ```lm2
   math\linear\cglm\ivec4_mul(input_a input_b input_dest)
@@ -3189,11 +3189,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_162d608a37e454f5).
 
-- [`math\linear\ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9206)
+- [`math\linear\ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11897)
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
-  **Форма вызова [`glm_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9206):**
+  **Форма вызова [`glm_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11897):**
 
   ```lm2
   math\linear\cglm\ivec4_muladd(input_a input_b input_dest)
@@ -3205,11 +3205,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c8ebc65d21e1f5fd).
 
-- [`math\linear\ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17618)
+- [`math\linear\ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L16038)
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
-  **Форма вызова [`glm_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17618):**
+  **Форма вызова [`glm_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L16038):**
 
   ```lm2
   math\linear\cglm\ivec4_muladds(input_a input_s input_dest)
@@ -3221,11 +3221,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5d61f0b0a391dfe).
 
-- [`math\linear\ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9214)
+- [`math\linear\ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11905)
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
-  **Форма вызова [`glm_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9214):**
+  **Форма вызова [`glm_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11905):**
 
   ```lm2
   math\linear\cglm\ivec4_mulsub(input_a input_b input_dest)
@@ -3237,11 +3237,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c8e0688d1ee8dfa1).
 
-- [`math\linear\ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17626)
+- [`math\linear\ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16046)
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
-  **Форма вызова [`glm_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17626):**
+  **Форма вызова [`glm_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16046):**
 
   ```lm2
   math\linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
@@ -3253,11 +3253,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f5155b973083b486).
 
-- [`math\linear\ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L9329)
+- [`math\linear\ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L12020)
 
   установить все member [v] в одно
 
-  **Форма вызова [`glm_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L9329):**
+  **Форма вызова [`glm_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L12020):**
 
   ```lm2
   math\linear\cglm\ivec4_one(input_v)
@@ -3269,9 +3269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_466cd8b3ee34ba2e).
 
-- [`math\linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L17546)
+- [`math\linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L15945)
 
-  **Форма вызова [`glm_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L17546):**
+  **Форма вызова [`glm_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L15945):**
 
   ```lm2
   math\linear\cglm\ivec4_print(input_vec input_ostream)
@@ -3283,11 +3283,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4a96c8a9760d93d8).
 
-- [`math\linear\ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17684)
+- [`math\linear\ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L16104)
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17684):**
+  **Форма вызова [`glm_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L16104):**
 
   ```lm2
   math\linear\cglm\ivec4_scale(input_v input_s input_dest)
@@ -3299,11 +3299,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_95befbe790832486).
 
-- [`math\linear\ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9222)
+- [`math\linear\ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11913)
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9222):**
+  **Форма вызова [`glm_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11913):**
 
   ```lm2
   math\linear\cglm\ivec4_sub(input_a input_b input_dest)
@@ -3315,11 +3315,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_785299f87000ce49).
 
-- [`math\linear\ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9230)
+- [`math\linear\ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11921)
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9230):**
+  **Форма вызова [`glm_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11921):**
 
   ```lm2
   math\linear\cglm\ivec4_subadd(input_a input_b input_dest)
@@ -3331,11 +3331,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3f5e88a88975a92b).
 
-- [`math\linear\ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17634)
+- [`math\linear\ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L16054)
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17634):**
+  **Форма вызова [`glm_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L16054):**
 
   ```lm2
   math\linear\cglm\ivec4_subadds(input_a input_s input_dest)
@@ -3347,11 +3347,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a78eb4016c1ed281).
 
-- [`math\linear\ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17692)
+- [`math\linear\ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L16112)
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
-  **Форма вызова [`glm_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17692):**
+  **Форма вызова [`glm_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L16112):**
 
   ```lm2
   math\linear\cglm\ivec4_subs(input_v input_s input_dest)
@@ -3363,11 +3363,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac4ac7194066c5c6).
 
-- [`math\linear\ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9238)
+- [`math\linear\ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11929)
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9238):**
+  **Форма вызова [`glm_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11929):**
 
   ```lm2
   math\linear\cglm\ivec4_subsub(input_a input_b input_dest)
@@ -3379,11 +3379,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5b37a2cceaa4fd3).
 
-- [`math\linear\ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17642)
+- [`math\linear\ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16062)
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
-  **Форма вызова [`glm_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17642):**
+  **Форма вызова [`glm_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16062):**
 
   ```lm2
   math\linear\cglm\ivec4_subsubs(input_a input_s input_dest)
@@ -3395,11 +3395,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4f81d0fea0116127).
 
-- [`math\linear\ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L9335)
+- [`math\linear\ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L12026)
 
   установить все member [v] в ноль
 
-  **Форма вызова [`glm_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L9335):**
+  **Форма вызова [`glm_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L12026):**
 
   ```lm2
   math\linear\cglm\ivec4_zero(input_v)
@@ -3423,13 +3423,13 @@
 | `n`, `eta`, `angle` | В отражении `n` — нормаль, в преломлении `eta` — отношение показателей преломления. `angle` измеряется в радианах; `axis` задаёт ось поворота. |
 | `mask` | `pack`/`unpack` преобразуют `len` векторов между массивами и структурами, записывая `dst`; `mask` выбирает компоненты для `swizzle`. |
 
-- [`math\linear\perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L11901)
+- [`math\linear\perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25824)
 
   Классический шум Перлина
 
   **Результат:** значение шума Перлина
 
-  **Форма вызова [`glm_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L11901):**
+  **Форма вызова [`glm_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25824):**
 
   ```lm2
   math\linear\cglm\perlin_vec2(input_point)
@@ -3441,11 +3441,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ff83dca358632db).
 
-- [`math\linear\vec2`](../../docs/core_catalog/bindings/math.lm2#L17829)
+- [`math\linear\vec2`](../../docs/core_catalog/bindings/math.lm2#L14880)
 
   инициализировать vec2, используя другой вектор
 
-  **Форма вызова [`glm_vec2`](../../docs/core_catalog/bindings/math.lm2#L17829):**
+  **Форма вызова [`glm_vec2`](../../docs/core_catalog/bindings/math.lm2#L14880):**
 
   ```lm2
   math\linear\cglm\vec2(input_v input_dest)
@@ -3457,11 +3457,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2b0d827d90cb424d).
 
-- [`math\linear\vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L11942)
+- [`math\linear\vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25865)
 
   абсолютное значение v
 
-  **Форма вызова [`glm_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L11942):**
+  **Форма вызова [`glm_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25865):**
 
   ```lm2
   math\linear\cglm\vec2_abs(input_v input_dest)
@@ -3473,11 +3473,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4ea4abd893f7b841).
 
-- [`math\linear\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L11583)
+- [`math\linear\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25506)
 
   добавить вектор в вектор b, сохранить результат в dest
 
-  **Форма вызова [`glm_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L11583):**
+  **Форма вызова [`glm_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25506):**
 
   ```lm2
   math\linear\cglm\vec2_add(input_a input_b input_dest)
@@ -3489,11 +3489,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_796cab86fbac86c2).
 
-- [`math\linear\vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L11591)
+- [`math\linear\vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25514)
 
   добавить два вектора и добавить результат к сумме
 
-  **Форма вызова [`glm_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L11591):**
+  **Форма вызова [`glm_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25514):**
 
   ```lm2
   math\linear\cglm\vec2_addadd(input_a input_b input_dest)
@@ -3505,11 +3505,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_21e3e73f734f7c1f).
 
-- [`math\linear\vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23249)
+- [`math\linear\vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20618)
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + s)
 
-  **Форма вызова [`glm_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23249):**
+  **Форма вызова [`glm_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20618):**
 
   ```lm2
   math\linear\cglm\vec2_adds(input_v input_s input_dest)
@@ -3521,11 +3521,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1fff91b822e3e2ba).
 
-- [`math\linear\vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L11599)
+- [`math\linear\vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25522)
 
   добавить два вектора и дополнительный результат в dest
 
-  **Форма вызова [`glm_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L11599):**
+  **Форма вызова [`glm_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25522):**
 
   ```lm2
   math\linear\cglm\vec2_addsub(input_a input_b input_dest)
@@ -3537,11 +3537,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_685945d35b2db017).
 
-- [`math\linear\vec2_center`](../../docs/core_catalog/bindings/math.lm2#L11607)
+- [`math\linear\vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25530)
 
   найти центральную точку двух векторов
 
-  **Форма вызова [`glm_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L11607):**
+  **Форма вызова [`glm_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25530):**
 
   ```lm2
   math\linear\cglm\vec2_center(input_a input_b input_dest)
@@ -3553,11 +3553,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0950b036650b417a).
 
-- [`math\linear\vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23310)
+- [`math\linear\vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487)
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
-  **Форма вызова [`glm_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23310):**
+  **Форма вызова [`glm_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487):**
 
   ```lm2
   math\linear\cglm\vec2_clamp(input_v input_minval input_maxval)
@@ -3569,11 +3569,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7758e515a6a6037d).
 
-- [`math\linear\vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L11750)
+- [`math\linear\vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25673)
 
   рассматривайте вектор как комплексное число и сопрягайте его как таковое.
 
-  **Форма вызова [`glm_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L11750):**
+  **Форма вызова [`glm_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25673):**
 
   ```lm2
   math\linear\cglm\vec2_complex_conjugate(input_a input_dest)
@@ -3585,11 +3585,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_12853873f2170d65).
 
-- [`math\linear\vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L11615)
+- [`math\linear\vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25538)
 
   рассматривать векторы как комплексные числа и делить их как таковые.
 
-  **Форма вызова [`glm_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L11615):**
+  **Форма вызова [`glm_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25538):**
 
   ```lm2
   math\linear\cglm\vec2_complex_div(input_a input_b input_dest)
@@ -3601,11 +3601,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5255d73b5d73275).
 
-- [`math\linear\vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L11623)
+- [`math\linear\vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25546)
 
   относитесь к векторам как к комплексным числам и умножайте их как таковые.
 
-  **Форма вызова [`glm_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L11623):**
+  **Форма вызова [`glm_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25546):**
 
   ```lm2
   math\linear\cglm\vec2_complex_mul(input_a input_b input_dest)
@@ -3617,11 +3617,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f53a728f7cefdad9).
 
-- [`math\linear\vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L11757)
+- [`math\linear\vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L25680)
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова [`glm_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L11757):**
+  **Форма вызова [`glm_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L25680):**
 
   ```lm2
   math\linear\cglm\vec2_copy(input_a input_dest)
@@ -3633,13 +3633,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8671ddb867a3ec15).
 
-- [`math\linear\vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L11824)
+- [`math\linear\vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25736)
 
   векторное произведение vec2
 
   **Результат:** Z-компонент векторного произведения
 
-  **Форма вызова [`glm_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L11824):**
+  **Форма вызова [`glm_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25736):**
 
   ```lm2
   math\linear\cglm\vec2_cross(input_a input_b)
@@ -3651,13 +3651,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fc6d5709c28170d6).
 
-- [`math\linear\vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L11832)
+- [`math\linear\vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25744)
 
   расстояние между двумя векторами
 
   **Результат:** расстояние возврата
 
-  **Форма вызова [`glm_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L11832):**
+  **Форма вызова [`glm_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25744):**
 
   ```lm2
   math\linear\cglm\vec2_distance(input_a input_b)
@@ -3669,13 +3669,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f1604a7f1ca46639).
 
-- [`math\linear\vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L11840)
+- [`math\linear\vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25752)
 
   квадрат расстояния между двумя векторами
 
   **Результат:** возвращает квадрат расстояния (расстояние * расстояние)
 
-  **Форма вызова [`glm_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L11840):**
+  **Форма вызова [`glm_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25752):**
 
   ```lm2
   math\linear\cglm\vec2_distance2(input_a input_b)
@@ -3687,11 +3687,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_53016d5fc778222b).
 
-- [`math\linear\vec2_div`](../../docs/core_catalog/bindings/math.lm2#L11631)
+- [`math\linear\vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25554)
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова [`glm_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L11631):**
+  **Форма вызова [`glm_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25554):**
 
   ```lm2
   math\linear\cglm\vec2_div(input_a input_b input_dest)
@@ -3703,11 +3703,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_15a14a82ac437470).
 
-- [`math\linear\vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23257)
+- [`math\linear\vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20626)
 
   вектор div со скаляром: d = v/s
 
-  **Форма вызова [`glm_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23257):**
+  **Форма вызова [`glm_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20626):**
 
   ```lm2
   math\linear\cglm\vec2_divs(input_v input_s input_dest)
@@ -3719,13 +3719,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5c61563e829bccc).
 
-- [`math\linear\vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L11848)
+- [`math\linear\vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25760)
 
   скалярное произведение vec2
 
   **Результат:** скалярное произведение
 
-  **Форма вызова [`glm_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L11848):**
+  **Форма вызова [`glm_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25760):**
 
   ```lm2
   math\linear\cglm\vec2_dot(input_a input_b)
@@ -3737,11 +3737,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a032ce975e6f5efc).
 
-- [`math\linear\vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23083)
+- [`math\linear\vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20431)
 
   проверьте, равен ли вектор значению (без эпсилон)
 
-  **Форма вызова [`glm_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23083):**
+  **Форма вызова [`glm_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20431):**
 
   ```lm2
   math\linear\cglm\vec2_eq(input_v input_val)
@@ -3753,11 +3753,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d0b5eb473aae4e54).
 
-- [`math\linear\vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L12014)
+- [`math\linear\vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L25937)
 
   проверить, равны ли member вектора (без эпсилона)
 
-  **Форма вызова [`glm_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L12014):**
+  **Форма вызова [`glm_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L25937):**
 
   ```lm2
   math\linear\cglm\vec2_eq_all(input_v)
@@ -3769,11 +3769,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4a8b644b757722fd).
 
-- [`math\linear\vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23090)
+- [`math\linear\vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20438)
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
-  **Форма вызова [`glm_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23090):**
+  **Форма вызова [`glm_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20438):**
 
   ```lm2
   math\linear\cglm\vec2_eq_eps(input_v input_val)
@@ -3785,11 +3785,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ebde96948e034196).
 
-- [`math\linear\vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L11769)
+- [`math\linear\vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25692)
 
   проверить, равен ли вектор другому (без эпсилона)
 
-  **Форма вызова [`glm_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L11769):**
+  **Форма вызова [`glm_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25692):**
 
   ```lm2
   math\linear\cglm\vec2_eqv(input_a input_b)
@@ -3801,11 +3801,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8cb20ee498a54e33).
 
-- [`math\linear\vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L11776)
+- [`math\linear\vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25699)
 
   проверьте, равен ли вектор другому (с эпсилоном)
 
-  **Форма вызова [`glm_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L11776):**
+  **Форма вызова [`glm_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25699):**
 
   ```lm2
   math\linear\cglm\vec2_eqv_eps(input_a input_b)
@@ -3817,11 +3817,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_54df2cc3030fc1ed).
 
-- [`math\linear\vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L23118)
+- [`math\linear\vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L20466)
 
   заполнить вектор указанным значением
 
-  **Форма вызова [`glm_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L23118):**
+  **Форма вызова [`glm_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L20466):**
 
   ```lm2
   math\linear\cglm\vec2_fill(input_v input_val)
@@ -3833,11 +3833,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cc7a1b06c74b6230).
 
-- [`math\linear\vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L11949)
+- [`math\linear\vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25872)
 
   пол каждого векторного элемента
 
-  **Форма вызова [`glm_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L11949):**
+  **Форма вызова [`glm_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25872):**
 
   ```lm2
   math\linear\cglm\vec2_floor(input_v input_dest)
@@ -3849,11 +3849,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7e77f12a9bac9634).
 
-- [`math\linear\vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L11956)
+- [`math\linear\vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25879)
 
   дробная часть каждого элемента вектора
 
-  **Форма вызова [`glm_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L11956):**
+  **Форма вызова [`glm_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25879):**
 
   ```lm2
   math\linear\cglm\vec2_fract(input_v input_dest)
@@ -3865,11 +3865,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b346081db6c84ab9).
 
-- [`math\linear\vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L12020)
+- [`math\linear\vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L25943)
 
   проверьте, является ли один из элементов INFINITY, вы должны использовать его только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова [`glm_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L12020):**
+  **Форма вызова [`glm_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L25943):**
 
   ```lm2
   math\linear\cglm\vec2_isinf(input_v)
@@ -3881,11 +3881,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a512f00c6e19c426).
 
-- [`math\linear\vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L12026)
+- [`math\linear\vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L25949)
 
   проверьте, является ли один из элементов NaN (а не числом), вы должны использовать это только в режиме DEBUG или в очень критических утверждениях
 
-  **Форма вызова [`glm_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L12026):**
+  **Форма вызова [`glm_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L25949):**
 
   ```lm2
   math\linear\cglm\vec2_isnan(input_v)
@@ -3897,11 +3897,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a258933b957af22).
 
-- [`math\linear\vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L12032)
+- [`math\linear\vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25955)
 
   проверьте, все ли элементы действительны. Номер следует использовать только в режиме DEBUG или при очень критических утверждениях.
 
-  **Форма вызова [`glm_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L12032):**
+  **Форма вызова [`glm_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25955):**
 
   ```lm2
   math\linear\cglm\vec2_isvalid(input_v)
@@ -3913,11 +3913,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e16742566e886bee).
 
-- [`math\linear\vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23038)
+- [`math\linear\vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20726)
 
   линейная интерполяция между двумя векторами
 
-  **Форма вызова [`glm_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23038):**
+  **Форма вызова [`glm_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20726):**
 
   ```lm2
   math\linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
@@ -3929,11 +3929,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f9111b7408eb4e42).
 
-- [`math\linear\vec2_make`](../../docs/core_catalog/bindings/math.lm2#L18225)
+- [`math\linear\vec2_make`](../../docs/core_catalog/bindings/math.lm2#L13898)
 
   Создать двумерный вектор из pointer
 
-  **Форма вызова [`glm_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L18225):**
+  **Форма вызова [`glm_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L13898):**
 
   ```lm2
   math\linear\cglm\vec2_make(input_src input_dest)
@@ -3945,11 +3945,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2ac70cd84b82a384).
 
-- [`math\linear\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L12052)
+- [`math\linear\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L25975)
 
   максимальное значение вектора
 
-  **Форма вызова [`glm_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L12052):**
+  **Форма вызова [`glm_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L25975):**
 
   ```lm2
   math\linear\cglm\vec2_max(input_v)
@@ -3961,11 +3961,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1053f417003b7c70).
 
-- [`math\linear\vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11639)
+- [`math\linear\vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25562)
 
   добавить максимум два вектора в результат/назначение
 
-  **Форма вызова [`glm_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11639):**
+  **Форма вызова [`glm_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25562):**
 
   ```lm2
   math\linear\cglm\vec2_maxadd(input_a input_b input_dest)
@@ -3977,11 +3977,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a2fce02890a8bce3).
 
-- [`math\linear\vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11647)
+- [`math\linear\vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25570)
 
   субмакс. из двух векторов для результата/назначения
 
-  **Форма вызова [`glm_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11647):**
+  **Форма вызова [`glm_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25570):**
 
   ```lm2
   math\linear\cglm\vec2_maxsub(input_a input_b input_dest)
@@ -3993,11 +3993,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d2134ceebba6259d).
 
-- [`math\linear\vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L11655)
+- [`math\linear\vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25578)
 
   максимальные значения векторов
 
-  **Форма вызова [`glm_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L11655):**
+  **Форма вызова [`glm_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25578):**
 
   ```lm2
   math\linear\cglm\vec2_maxv(input_a input_b input_dest)
@@ -4009,11 +4009,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_add03bebdb976aa0).
 
-- [`math\linear\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L12058)
+- [`math\linear\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L25981)
 
   минимальное значение вектора
 
-  **Форма вызова [`glm_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L12058):**
+  **Форма вызова [`glm_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L25981):**
 
   ```lm2
   math\linear\cglm\vec2_min(input_v)
@@ -4025,11 +4025,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3ac602afb9d666d7).
 
-- [`math\linear\vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L11663)
+- [`math\linear\vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25586)
 
   добавить минимум двух векторов в результат/назначение
 
-  **Форма вызова [`glm_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L11663):**
+  **Форма вызова [`glm_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25586):**
 
   ```lm2
   math\linear\cglm\vec2_minadd(input_a input_b input_dest)
@@ -4041,11 +4041,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9040ea1d7aa73c91).
 
-- [`math\linear\vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L11671)
+- [`math\linear\vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25594)
 
   субминимум двух векторов для результата/назначения
 
-  **Форма вызова [`glm_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L11671):**
+  **Форма вызова [`glm_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25594):**
 
   ```lm2
   math\linear\cglm\vec2_minsub(input_a input_b input_dest)
@@ -4057,11 +4057,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7c465dc7a59cfce0).
 
-- [`math\linear\vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L11679)
+- [`math\linear\vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25602)
 
   минимальные значения векторов
 
-  **Форма вызова [`glm_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L11679):**
+  **Форма вызова [`glm_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25602):**
 
   ```lm2
   math\linear\cglm\vec2_minv(input_a input_b input_dest)
@@ -4073,11 +4073,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_99f4c6bd87597cb4).
 
-- [`math\linear\vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23265)
+- [`math\linear\vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20634)
 
   mod каждого элемента вектора, результат записывается в dest (dest = v % s)
 
-  **Форма вызова [`glm_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23265):**
+  **Форма вызова [`glm_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20634):**
 
   ```lm2
   math\linear\cglm\vec2_mods(input_v input_s input_dest)
@@ -4089,11 +4089,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_95614fda92aa5278).
 
-- [`math\linear\vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L11687)
+- [`math\linear\vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25610)
 
   умножить два вектора (покомпонентное умножение)
 
-  **Форма вызова [`glm_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L11687):**
+  **Форма вызова [`glm_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25610):**
 
   ```lm2
   math\linear\cglm\vec2_mul(input_a input_b input_dest)
@@ -4105,11 +4105,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c12bd6c988061c7d).
 
-- [`math\linear\vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L11695)
+- [`math\linear\vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25618)
 
   mul двух векторов и добавить результат в dest
 
-  **Форма вызова [`glm_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L11695):**
+  **Форма вызова [`glm_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25618):**
 
   ```lm2
   math\linear\cglm\vec2_muladd(input_a input_b input_dest)
@@ -4121,11 +4121,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3b5e772d5612d3e7).
 
-- [`math\linear\vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23146)
+- [`math\linear\vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20515)
 
   вектор mul со скаляром и добавить результат к сумме
 
-  **Форма вызова [`glm_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23146):**
+  **Форма вызова [`glm_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20515):**
 
   ```lm2
   math\linear\cglm\vec2_muladds(input_a input_s input_dest)
@@ -4137,11 +4137,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5b5277784cb3ca0b).
 
-- [`math\linear\vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11703)
+- [`math\linear\vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25626)
 
   mul двух векторов и дополнительный результат в dest
 
-  **Форма вызова [`glm_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11703):**
+  **Форма вызова [`glm_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25626):**
 
   ```lm2
   math\linear\cglm\vec2_mulsub(input_a input_b input_dest)
@@ -4153,11 +4153,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5a9d58cf157aa5c).
 
-- [`math\linear\vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23154)
+- [`math\linear\vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20523)
 
   вектор mul со скаляром и дополнительным результатом для суммирования
 
-  **Форма вызова [`glm_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23154):**
+  **Форма вызова [`glm_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20523):**
 
   ```lm2
   math\linear\cglm\vec2_mulsubs(input_a input_s input_dest)
@@ -4169,11 +4169,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5394961ad4412744).
 
-- [`math\linear\vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12094)
+- [`math\linear\vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L26017)
 
   отрицание векторных компонентов
 
-  **Форма вызова [`glm_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12094):**
+  **Форма вызова [`glm_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L26017):**
 
   ```lm2
   math\linear\cglm\vec2_negate(input_v)
@@ -4185,11 +4185,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0c6361825e2afd6d).
 
-- [`math\linear\vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L11963)
+- [`math\linear\vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L25886)
 
   инвертировать компоненты вектора и сохранить результат в dest
 
-  **Форма вызова [`glm_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L11963):**
+  **Форма вызова [`glm_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L25886):**
 
   ```lm2
   math\linear\cglm\vec2_negate_to(input_v input_dest)
@@ -4201,13 +4201,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9c53acdb17501659).
 
-- [`math\linear\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12123)
+- [`math\linear\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L26046)
 
   норма (величина) vec2
 
   **Результат:** норма
 
-  **Форма вызова [`glm_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12123):**
+  **Форма вызова [`glm_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L26046):**
 
   ```lm2
   math\linear\cglm\vec2_norm(input_vec)
@@ -4219,13 +4219,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a028f3301369c1d8).
 
-- [`math\linear\vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12065)
+- [`math\linear\vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25988)
 
   норма * норма (величина) vec
 
   **Результат:** норма * норма
 
-  **Форма вызова [`glm_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12065):**
+  **Форма вызова [`glm_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25988):**
 
   ```lm2
   math\linear\cglm\vec2_norm2(input_v)
@@ -4237,11 +4237,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4cfeb91638383d19).
 
-- [`math\linear\vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12100)
+- [`math\linear\vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L26023)
 
   нормализовать вектор и сохранить результат в том же векторе
 
-  **Форма вызова [`glm_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12100):**
+  **Форма вызова [`glm_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L26023):**
 
   ```lm2
   math\linear\cglm\vec2_normalize(input_v)
@@ -4253,11 +4253,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_06629f3df06bda1d).
 
-- [`math\linear\vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L11970)
+- [`math\linear\vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25893)
 
   нормализовать вектор до dest
 
-  **Форма вызова [`glm_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L11970):**
+  **Форма вызова [`glm_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25893):**
 
   ```lm2
   math\linear\cglm\vec2_normalize_to(input_v input_dest)
@@ -4269,11 +4269,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_57dfbf894ffabc64).
 
-- [`math\linear\vec2_one`](../../docs/core_catalog/bindings/math.lm2#L12106)
+- [`math\linear\vec2_one`](../../docs/core_catalog/bindings/math.lm2#L26029)
 
   сделать вектор одним
 
-  **Форма вызова [`glm_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L12106):**
+  **Форма вызова [`glm_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L26029):**
 
   ```lm2
   math\linear\cglm\vec2_one(input_v)
@@ -4285,9 +4285,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fe8eae2de0eacdb6).
 
-- [`math\linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L22967)
+- [`math\linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20418)
 
-  **Форма вызова [`glm_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L22967):**
+  **Форма вызова [`glm_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20418):**
 
   ```lm2
   math\linear\cglm\vec2_print(input_vec input_ostream)
@@ -4299,11 +4299,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1a4e29a09707a731).
 
-- [`math\linear\vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L12004)
+- [`math\linear\vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25927)
 
   вектор отражения с использованием падающего луча и нормали к поверхности
 
-  **Форма вызова [`glm_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L12004):**
+  **Форма вызова [`glm_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25927):**
 
   ```lm2
   math\linear\cglm\vec2_reflect(input_v input_n input_dest)
@@ -4315,13 +4315,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_13df33954609e8ea).
 
-- [`math\linear\vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23055)
+- [`math\linear\vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20743)
 
   вычисляет вектор преломления для вектора падения и нормали к поверхности.
 
   **Результат:** true, если происходит рефракция; false, если происходит полное внутреннее отражение.
 
-  **Форма вызова [`glm_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23055):**
+  **Форма вызова [`glm_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20743):**
 
   ```lm2
   math\linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
@@ -4333,11 +4333,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_31b8780b5a5b79e9).
 
-- [`math\linear\vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23194)
+- [`math\linear\vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20563)
 
   повернуть vec2 вокруг начала координат на угол (CCW: против часовой стрелки)
 
-  **Форма вызова [`glm_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23194):**
+  **Форма вызова [`glm_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20563):**
 
   ```lm2
   math\linear\cglm\vec2_rotate(input_v input_angle input_dest)
@@ -4349,11 +4349,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_236d1e18a7f77ceb).
 
-- [`math\linear\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23273)
+- [`math\linear\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20642)
 
   вектор умножения/масштабирования со скаляром: результат = v * s
 
-  **Форма вызова [`glm_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23273):**
+  **Форма вызова [`glm_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20642):**
 
   ```lm2
   math\linear\cglm\vec2_scale(input_v input_s input_dest)
@@ -4365,11 +4365,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_995b7a6f2281016a).
 
-- [`math\linear\vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23281)
+- [`math\linear\vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650)
 
   масштабировать как указанный вектор: результат = единица (v) * с
 
-  **Форма вызова [`glm_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23281):**
+  **Форма вызова [`glm_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650):**
 
   ```lm2
   math\linear\cglm\vec2_scale_as(input_v input_s input_dest)
@@ -4381,11 +4381,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_184533f317a1eb58).
 
-- [`math\linear\vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L11977)
+- [`math\linear\vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L25900)
 
   получить знак bit 32 float как +1, -1, 0
 
-  **Форма вызова [`glm_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L11977):**
+  **Форма вызова [`glm_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L25900):**
 
   ```lm2
   math\linear\cglm\vec2_sign(input_v input_dest)
@@ -4397,11 +4397,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_845abc0de66baa34).
 
-- [`math\linear\vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L11984)
+- [`math\linear\vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L25907)
 
   квадратный корень из каждого элемента вектора
 
-  **Форма вызова [`glm_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L11984):**
+  **Форма вызова [`glm_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L25907):**
 
   ```lm2
   math\linear\cglm\vec2_sqrt(input_v input_dest)
@@ -4413,11 +4413,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cef6056245112e08).
 
-- [`math\linear\vec2_step`](../../docs/core_catalog/bindings/math.lm2#L11885)
+- [`math\linear\vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25808)
 
   пороговая function
 
-  **Форма вызова [`glm_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L11885):**
+  **Форма вызова [`glm_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25808):**
 
   ```lm2
   math\linear\cglm\vec2_step(input_edge input_x input_dest)
@@ -4429,11 +4429,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_348a30150cb08272).
 
-- [`math\linear\vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23174)
+- [`math\linear\vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20543)
 
   пороговое значение с *вектором* в качестве порогового условия: (x <edge[i]) ? 0.0 : 1.0
 
-  **Форма вызова [`glm_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23174):**
+  **Форма вызова [`glm_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20543):**
 
   ```lm2
   math\linear\cglm\vec2_stepr(input_edge input_x input_dest)
@@ -4445,11 +4445,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_70744632611b697d).
 
-- [`math\linear\vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26842)
+- [`math\linear\vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14901)
 
   пороговое значение каждого элемента вектора со скалярным условием: (x[i] < ребро) ? 0.0 : 1.0
 
-  **Форма вызова [`glm_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26842):**
+  **Форма вызова [`glm_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14901):**
 
   ```lm2
   math\linear\cglm\vec2_steps(input_edge input_x input_dest)
@@ -4461,11 +4461,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_acd1dce4430408e1).
 
-- [`math\linear\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L11711)
+- [`math\linear\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25634)
 
   вычесть вектор b из векторного хранилища результата в dest
 
-  **Форма вызова [`glm_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L11711):**
+  **Форма вызова [`glm_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25634):**
 
   ```lm2
   math\linear\cglm\vec2_sub(input_a input_b input_dest)
@@ -4477,11 +4477,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2be91ccd5dc673dd).
 
-- [`math\linear\vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L11719)
+- [`math\linear\vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25642)
 
   под два вектора и добавить результат в dest
 
-  **Форма вызова [`glm_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L11719):**
+  **Форма вызова [`glm_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25642):**
 
   ```lm2
   math\linear\cglm\vec2_subadd(input_a input_b input_dest)
@@ -4493,11 +4493,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7213a5235147e653).
 
-- [`math\linear\vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23289)
+- [`math\linear\vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20658)
 
   вычесть скаляр из вектора v, сохранить результат в dest (d = v - s)
 
-  **Форма вызова [`glm_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23289):**
+  **Форма вызова [`glm_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20658):**
 
   ```lm2
   math\linear\cglm\vec2_subs(input_v input_s input_dest)
@@ -4509,11 +4509,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_22df6b0e29aee6f7).
 
-- [`math\linear\vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L11727)
+- [`math\linear\vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25650)
 
   под два вектора и подрезультат к dest
 
-  **Форма вызова [`glm_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L11727):**
+  **Форма вызова [`glm_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25650):**
 
   ```lm2
   math\linear\cglm\vec2_subsub(input_a input_b input_dest)
@@ -4525,11 +4525,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bd578dee95e3a8e2).
 
-- [`math\linear\vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L11865)
+- [`math\linear\vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L25788)
 
   поменять местами два вектора
 
-  **Форма вызова [`glm_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L11865):**
+  **Форма вызова [`glm_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L25788):**
 
   ```lm2
   math\linear\cglm\vec2_swap(input_a input_b)
@@ -4541,11 +4541,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c103b6e88a79d26f).
 
-- [`math\linear\vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23331)
+- [`math\linear\vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20679)
 
   Компоненты вектора Swizzle
 
-  **Форма вызова [`glm_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23331):**
+  **Форма вызова [`glm_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20679):**
 
   ```lm2
   math\linear\cglm\vec2_swizzle(input_v input_mask input_dest)
@@ -4557,11 +4557,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5331241c5cc408e2).
 
-- [`math\linear\vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L12112)
+- [`math\linear\vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L26035)
 
   сделать вектор нулевым
 
-  **Форма вызова [`glm_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L12112):**
+  **Форма вызова [`glm_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L26035):**
 
   ```lm2
   math\linear\cglm\vec2_zero(input_v)
@@ -4582,13 +4582,13 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `val`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L14555)
+- [`math\linear\perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28993)
 
   Классический шум Перлина
 
   **Результат:** значение шума Перлина
 
-  **Форма вызова [`glm_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L14555):**
+  **Форма вызова [`glm_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28993):**
 
   ```lm2
   math\linear\cglm\perlin_vec4(input_point)
@@ -4600,11 +4600,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_35a2e3dae8c83f74).
 
-- [`math\linear\plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L14539)
+- [`math\linear\plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28977)
 
   нормализует самолет
 
-  **Форма вызова [`glm_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L14539):**
+  **Форма вызова [`glm_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28977):**
 
   ```lm2
   math\linear\cglm\plane_normalize(input_plane)
@@ -4616,11 +4616,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a110e2a5ddab22ef).
 
-- [`math\linear\vec4`](../../docs/core_catalog/bindings/math.lm2#L24927)
+- [`math\linear\vec4`](../../docs/core_catalog/bindings/math.lm2#L21676)
 
   инициализировать vec4 с помощью vec3
 
-  **Форма вызова [`glm_vec4`](../../docs/core_catalog/bindings/math.lm2#L24927):**
+  **Форма вызова [`glm_vec4`](../../docs/core_catalog/bindings/math.lm2#L21676):**
 
   ```lm2
   math\linear\cglm\vec4(input_v3 input_last input_dest)
@@ -4632,11 +4632,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fd4614473f9ea3bf).
 
-- [`math\linear\vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L14679)
+- [`math\linear\vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29117)
 
   абсолютное значение каждого элемента вектора
 
-  **Форма вызова [`glm_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L14679):**
+  **Форма вызова [`glm_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29117):**
 
   ```lm2
   math\linear\cglm\vec4_abs(input_v input_dest)
@@ -4648,11 +4648,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c7de10622b378050).
 
-- [`math\linear\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L14242)
+- [`math\linear\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28680)
 
   добавить вектор b в результат векторного сохранения в dest
 
-  **Форма вызова [`glm_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L14242):**
+  **Форма вызова [`glm_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28680):**
 
   ```lm2
   math\linear\cglm\vec4_add(input_a input_b input_dest)
@@ -4664,11 +4664,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e63f1be771b0ec4e).
 
-- [`math\linear\vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14250)
+- [`math\linear\vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28688)
 
   добавить два вектора и добавить результат к сумме
 
-  **Форма вызова [`glm_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14250):**
+  **Форма вызова [`glm_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28688):**
 
   ```lm2
   math\linear\cglm\vec4_addadd(input_a input_b input_dest)
@@ -4680,11 +4680,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2134a2ec2f54d3dd).
 
-- [`math\linear\vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L25834)
+- [`math\linear\vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23775)
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + vec(s))
 
-  **Форма вызова [`glm_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L25834):**
+  **Форма вызова [`glm_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23775):**
 
   ```lm2
   math\linear\cglm\vec4_adds(input_v input_s input_dest)
@@ -4696,11 +4696,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f0b484d190e028af).
 
-- [`math\linear\vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14258)
+- [`math\linear\vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28696)
 
   добавить два вектора и дополнительный результат в dest
 
-  **Форма вызова [`glm_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14258):**
+  **Форма вызова [`glm_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28696):**
 
   ```lm2
   math\linear\cglm\vec4_addsub(input_a input_b input_dest)
@@ -4712,13 +4712,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ac014b551fa2443c).
 
-- [`math\linear\vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L14818)
+- [`math\linear\vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L29345)
 
   конвертирует vec4 в SIMD type Apple simd_float4
 
   **Результат:** simd_float4
 
-  **Форма вызова [`glm_vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L14818):**
+  **Форма вызова [`glm_vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L29345):**
 
   ```lm2
   math\linear\cglm\vec4_applesimd(input_v)
@@ -4730,11 +4730,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3bf2007f369c34b6).
 
-- [`math\linear\vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26966)
+- [`math\linear\vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L15029)
 
   заполнить вектор указанным значением
 
-  **Форма вызова [`glm_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26966):**
+  **Форма вызова [`glm_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L15029):**
 
   ```lm2
   math\linear\cglm\vec4_broadcast(input_val input_d)
@@ -4746,11 +4746,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3eae280491b202bd).
 
-- [`math\linear\vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L25895)
+- [`math\linear\vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23664)
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
-  **Форма вызова [`glm_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L25895):**
+  **Форма вызова [`glm_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23664):**
 
   ```lm2
   math\linear\cglm\vec4_clamp(input_v input_minVal input_maxVal)
@@ -4762,11 +4762,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_96adc36d7ec682cf).
 
-- [`math\linear\vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L14686)
+- [`math\linear\vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29124)
 
   скопировать все member [a] в [dest]
 
-  **Форма вызова [`glm_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L14686):**
+  **Форма вызова [`glm_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29124):**
 
   ```lm2
   math\linear\cglm\vec4_copy(input_v input_dest)
@@ -4778,11 +4778,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_56a52b99364ea380).
 
-- [`math\linear\vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L25477)
+- [`math\linear\vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23891)
 
   скопировать первые элементы 3 из [a] в [dest]
 
-  **Форма вызова [`glm_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L25477):**
+  **Форма вызова [`glm_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23891):**
 
   ```lm2
   math\linear\cglm\vec4_copy3(input_a input_dest)
@@ -4794,11 +4794,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9fe0a43dd3e8811d).
 
-- [`math\linear\vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L26949)
+- [`math\linear\vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L15012)
 
   помощник для заполнения vec4 как [S^3, S^2, S, 1]
 
-  **Форма вызова [`glm_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L26949):**
+  **Форма вызова [`glm_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L15012):**
 
   ```lm2
   math\linear\cglm\vec4_cubic(input_s input_dest)
@@ -4810,13 +4810,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8c25a7133f1ced3a).
 
-- [`math\linear\vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L14429)
+- [`math\linear\vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28850)
 
   расстояние между двумя векторами
 
   **Результат:** расстояние возврата
 
-  **Форма вызова [`glm_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L14429):**
+  **Форма вызова [`glm_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28850):**
 
   ```lm2
   math\linear\cglm\vec4_distance(input_a input_b)
@@ -4828,13 +4828,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4530d5534c8eb129).
 
-- [`math\linear\vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L14437)
+- [`math\linear\vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28858)
 
   квадрат расстояния между двумя векторами
 
   **Результат:** возвращает квадрат расстояния
 
-  **Форма вызова [`glm_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L14437):**
+  **Форма вызова [`glm_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28858):**
 
   ```lm2
   math\linear\cglm\vec4_distance2(input_a input_b)
@@ -4846,11 +4846,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c4fb5bbd0e993cb9).
 
-- [`math\linear\vec4_div`](../../docs/core_catalog/bindings/math.lm2#L14266)
+- [`math\linear\vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28704)
 
   вектор div с другим покомпонентным делением: d = a/b
 
-  **Форма вызова [`glm_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L14266):**
+  **Форма вызова [`glm_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28704):**
 
   ```lm2
   math\linear\cglm\vec4_div(input_a input_b input_dest)
@@ -4862,11 +4862,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dd8f8c6ec3070dfa).
 
-- [`math\linear\vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L25842)
+- [`math\linear\vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23783)
 
   Вектор div vec4 со скаляром: d = v/s
 
-  **Форма вызова [`glm_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L25842):**
+  **Форма вызова [`glm_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23783):**
 
   ```lm2
   math\linear\cglm\vec4_divs(input_v input_s input_dest)
@@ -4878,13 +4878,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eb66fdfff0f0ced5).
 
-- [`math\linear\vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L14445)
+- [`math\linear\vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28866)
 
   скалярное произведение vec4
 
   **Результат:** скалярное произведение
 
-  **Форма вызова [`glm_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L14445):**
+  **Форма вызова [`glm_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28866):**
 
   ```lm2
   math\linear\cglm\vec4_dot(input_a input_b)
@@ -4896,11 +4896,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5458f2d7d028932).
 
-- [`math\linear\vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L25682)
+- [`math\linear\vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23602)
 
   проверьте, равен ли вектор значению (без эпсилон)
 
-  **Форма вызова [`glm_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L25682):**
+  **Форма вызова [`glm_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23602):**
 
   ```lm2
   math\linear\cglm\vec4_eq(input_v input_val)
@@ -4912,11 +4912,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bbbe7bc59ef669c7).
 
-- [`math\linear\vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14765)
+- [`math\linear\vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29203)
 
   проверить, равны ли member вектора (без эпсилона)
 
-  **Форма вызова [`glm_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14765):**
+  **Форма вызова [`glm_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29203):**
 
   ```lm2
   math\linear\cglm\vec4_eq_all(input_v)
@@ -4928,11 +4928,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ff8d2226f3c05116).
 
-- [`math\linear\vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25689)
+- [`math\linear\vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23609)
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
-  **Форма вызова [`glm_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25689):**
+  **Форма вызова [`glm_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23609):**
 
   ```lm2
   math\linear\cglm\vec4_eq_eps(input_v input_val)

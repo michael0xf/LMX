@@ -4,6 +4,7 @@ C99Help_media_TinySoundFont:
     []char: component "media:TinySoundFont"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_TinySoundFont.lmx"
     []char: methodGuide "help/media_TinySoundFont.md#method-capi_8f224458342e90f4"
     Brief:
@@ -13,8 +14,8 @@ C99Help_media_TinySoundFont:
         []char: nativeSymbol "tml_load_memory"
         []char: cDeclaration "TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )"
         []char: nativeResult "TMLDEF tml_message *"
-        []char: resultModel "c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
-        []char: adapterResult "c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5"
+        []char: resultModel "@TMLDEF_tml_message"
+        []char: adapterResult "@TMLDEF_tml_message"
         []char: version "header v0.9; pinned commit"
         []char: license "MIT (TinySoundFont); Zlib (TinyMidiLoader, embedded in tml.h)"
         []char: nativeAvailability "native_selected_profile_link_checked"
@@ -45,9 +46,9 @@ C99Help_media_TinySoundFont:
     ---
     Examples:
         usage:
-            c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: buffer
+            const_void_ptr: buffer
             int: size
-            return: c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
+            return: @audio\TinySoundFont\TMLDEF_tml_message
             run:
                 return: audio\tml_load_memory(buffer size)
     ---
@@ -59,13 +60,13 @@ C99Help_media_TinySoundFont:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Reject fourteen zero bytes as an invalid MThd header."
         behavior:
-            c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: buffer
+            const_void_ptr: buffer
             int: size
             return: int
             check:
-                c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: input00_00 buffer
+                const_void_ptr: input00_00 buffer
                 int: input00_01 size
-                c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5: actual00 C99Help_media_TinySoundFont\Examples\usage\run(input00_00 input00_01)
+                @audio\TinySoundFont\TMLDEF_tml_message: actual00 C99Help_media_TinySoundFont\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

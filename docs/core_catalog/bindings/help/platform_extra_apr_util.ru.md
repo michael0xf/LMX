@@ -14,7 +14,9 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plain_dst` | `@char` | string назначения для обычного текста |
-| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Закодированная string |
+| `coded_src` | `const_char_ptr` | Закодированная string |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_src )
@@ -24,7 +26,7 @@ APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_sr
 
 **Результат:** длина простой текстовой string
 
-**Форма вызова [`apr_base64_decode`](../document.lm2#L557):**
+**Форма вызова [`apr_base64_decode`](../document.lm2#L583):**
 
 ```lm2
 document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
@@ -42,8 +44,10 @@ document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plain_dst` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | string назначения для обычного текста |
-| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Закодированная string |
+| `plain_dst` | `@uchar` | string назначения для обычного текста |
+| `coded_src` | `const_char_ptr` | Закодированная string |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const char * coded_src )
@@ -53,7 +57,7 @@ APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const
 
 **Результат:** длина простой текстовой string
 
-**Форма вызова [`apr_base64_decode_binary`](../document.lm2#L543):**
+**Форма вызова [`apr_base64_decode_binary`](../document.lm2#L629):**
 
 ```lm2
 document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
@@ -71,7 +75,9 @@ document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Закодированная string |
+| `coded_src` | `const_char_ptr` | Закодированная string |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
@@ -81,7 +87,7 @@ APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
 
 **Результат:** максимальная требуемая длина buffer для простой текстовой string
 
-**Форма вызова [`apr_base64_decode_len`](../document.lm2#L517):**
+**Форма вызова [`apr_base64_decode_len`](../document.lm2#L557):**
 
 ```lm2
 document\binary\apr_util\base64_decode_len(input_coded_src)
@@ -100,8 +106,10 @@ document\binary\apr_util\base64_decode_len(input_coded_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `coded_dst` | `@char` | string назначения для закодированной string. |
-| `plain_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Исходная string в виде обычного текста |
+| `plain_src` | `const_char_ptr` | Исходная string в виде обычного текста |
 | `len_plain_src` | `int` | Длина простой текстовой string |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_src , int len_plain_src )
@@ -111,7 +119,7 @@ APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_sr
 
 **Результат:** длина закодированной string
 
-**Форма вызова [`apr_base64_encode`](../document.lm2#L573):**
+**Форма вызова [`apr_base64_encode`](../document.lm2#L599):**
 
 ```lm2
 document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
@@ -130,8 +138,10 @@ document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `coded_dst` | `@char` | string назначения для закодированной string. |
-| `plain_src` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Исходная string в виде обычного текста |
+| `plain_src` | `const_uchar_ptr` | Исходная string в виде обычного текста |
 | `len_plain_src` | `int` | Длина простой текстовой string |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned char * plain_src , int len_plain_src )
@@ -141,7 +151,7 @@ APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned
 
 **Результат:** длина закодированной string
 
-**Форма вызова [`apr_base64_encode_binary`](../document.lm2#L589):**
+**Форма вызова [`apr_base64_encode_binary`](../document.lm2#L615):**
 
 ```lm2
 document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
@@ -161,6 +171,8 @@ document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src in
 |---|---|---|
 | `len` | `int` | длина незакодированной string. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 APU_DECLARE ( int ) apr_base64_encode_len ( int len )
 ```
@@ -169,7 +181,7 @@ APU_DECLARE ( int ) apr_base64_encode_len ( int len )
 
 **Результат:** длина string после ее кодирования, включая завершающий \0
 
-**Форма вызова [`apr_base64_encode_len`](../document.lm2#L529):**
+**Форма вызова [`apr_base64_encode_len`](../document.lm2#L569):**
 
 ```lm2
 document\binary\apr_util\base64_encode_len(input_len)
@@ -187,12 +199,14 @@ document\binary\apr_util\base64_encode_len(input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pw` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
-| `count` | `unsigned` | Стоимость кодирования, возможные значения от 4 до 31. |
-| `salt` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | pointer на двоичные данные, которые будут использоваться в качестве соли для кодирования. |
-| `salt_len` | `c.apr_size_t` | Размер данных соли (должен быть >= 16) |
+| `pw` | `const_char_ptr` | — |
+| `count` | `uint` | Стоимость кодирования, возможные значения от 4 до 31. |
+| `salt` | `const_uchar_ptr` | pointer на двоичные данные, которые будут использоваться в качестве соли для кодирования. |
+| `salt_len` | `apr_size_t` | Размер данных соли (должен быть >= 16) |
 | `out` | `@char` | string для хранения закодированного пароля. |
-| `out_len` | `c.apr_size_t` | Размер buffer результатов (должен быть >= 61) |
+| `out_len` | `apr_size_t` | Размер buffer результатов (должен быть >= 61) |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int count , const unsigned char * salt , apr_size_t salt_len , char * out , apr_size_t out_len )
@@ -200,9 +214,9 @@ APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int 
 
 Зашифруйте пароль с помощью алгоритма bcrypt
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_bcrypt_encode`](../hash.lm2#L74):**
+**Форма вызова [`apr_bcrypt_encode`](../hash.lm2#L154):**
 
 ```lm2
 hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
@@ -222,15 +236,17 @@ hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input
 |---|---|---|
 | `data` | `@` | Бригада ведер для уборки |
 
+**Тип результата LMX:** `apr_status_t`.
+
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
 ```
 
 опустошить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады. Это похоже на apr_brigade_destroy(), за исключением того, что он не отменяет регистрацию function очистки пула бригады. Обычно вам следует использовать apr_brigade_destroy(). Эта function может быть полезна в ситуациях, когда у вас есть одна бригада, которую вы хотите использовать повторно много раз, уничтожая все сегменты в бригаде и добавляя в нее новые сегменты позже.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_cleanup`](../seq.lm2#L1615):**
+**Форма вызова [`apr_brigade_cleanup`](../seq.lm2#L1966):**
 
 ```lm2
 seq\apr_util\brigade_cleanup(input_data)
@@ -248,8 +264,10 @@ seq\apr_util\brigade_cleanup(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Бассейн для связи с бригадой.  Данные не выделяются из пула, но регистрируется очистка. |
-| `list` | `@c.apr_bucket_alloc_t` | allocator сегментов, который нужно использовать |
+| `p` | `@apr_pool_t` | Бассейн для связи с бригадой.  Данные не выделяются из пула, но регистрируется очистка. |
+| `list` | `@apr_bucket_alloc_t` | allocator сегментов, который нужно использовать |
+
+**Тип результата LMX:** `@apr_bucket_brigade`.
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_bucket_alloc_t * list )
@@ -259,7 +277,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_b
 
 **Результат:** Бригада пустых ведер
 
-**Форма вызова [`apr_brigade_create`](../seq.lm2#L1421):**
+**Форма вызова [`apr_brigade_create`](../seq.lm2#L1772):**
 
 ```lm2
 seq\apr_util\brigade_create(input_p input_list)
@@ -277,7 +295,9 @@ seq\apr_util\brigade_create(input_p input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер для уничтожения |
+| `b` | `@apr_bucket_brigade` | Бригада ведер для уничтожения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
@@ -285,9 +305,9 @@ APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
 
 уничтожить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_destroy`](../seq.lm2#L1716):**
+**Форма вызова [`apr_brigade_destroy`](../seq.lm2#L2067):**
 
 ```lm2
 seq\apr_util\brigade_destroy(input_b)
@@ -305,9 +325,11 @@ seq\apr_util\brigade_destroy(input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `@c.apr_bucket_brigade` | Бригада ведер для создания char* из |
+| `bb` | `@apr_bucket_brigade` | Бригада ведер для создания char* из |
 | `c` | `@char` | char* для записи. |
-| `len` | `@c.apr_size_t` | Максимальная длина array char. В ответ это фактическая длина array char. |
+| `len` | `@apr_size_t` | Максимальная длина array char. В ответ это фактическая длина array char. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , char * c , apr_size_t * len )
@@ -315,9 +337,9 @@ APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , cha
 
 Возьмите бригаду ведра и сохраните данные в плоском char*.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_flatten`](../seq.lm2#L1055):**
+**Форма вызова [`apr_brigade_flatten`](../seq.lm2#L1442):**
 
 ```lm2
 seq\apr_util\brigade_flatten(input_bb input_c input_len)
@@ -335,11 +357,13 @@ seq\apr_util\brigade_flatten(input_bb input_c input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `@c.apr_bucket_brigade` | бригада для включения в |
-| `f` | `@c.apr_file_t` | файл для вставки |
-| `start` | `c.apr_off_t` | offset начала сегмента |
-| `len` | `c.apr_off_t` | длина сегмента файла для вставки |
-| `p` | `@c.apr_pool_t` | пул, из которого выделяются файловые сегменты |
+| `bb` | `@apr_bucket_brigade` | бригада для включения в |
+| `f` | `@apr_file_t` | файл для вставки |
+| `start` | `apr_off_t` | offset начала сегмента |
+| `len` | `apr_off_t` | длина сегмента файла для вставки |
+| `p` | `@apr_pool_t` | пул, из которого выделяются файловые сегменты |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb , apr_file_t * f , apr_off_t start , apr_off_t len , apr_pool_t * p )
@@ -349,7 +373,7 @@ APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb ,
 
 **Результат:** последнее ведро вставлено
 
-**Форма вызова [`apr_brigade_insert_file`](../seq.lm2#L1039):**
+**Форма вызова [`apr_brigade_insert_file`](../seq.lm2#L1426):**
 
 ```lm2
 seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
@@ -367,9 +391,11 @@ seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `@c.apr_bucket_brigade` | Бригада для расчета длины |
+| `bb` | `@apr_bucket_brigade` | Бригада для расчета длины |
 | `read_all` | `int` | Чтение сегментов неизвестной длины для принудительного определения размера |
-| `length` | `@c.apr_off_t` | Возвращает длину бригады (до конца или до ошибки чтения сегмента) или -1, если в бригаде есть сегменты неопределенной длины, а read_all — 0. |
+| `length` | `@apr_off_t` | Возвращает длину бригады (до конца или до ошибки чтения сегмента) или -1, если в бригаде есть сегменты неопределенной длины, а read_all — 0. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int read_all , apr_off_t * length )
@@ -377,9 +403,9 @@ APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int 
 
 Возвращает общую длину бригады.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_length`](../seq.lm2#L966):**
+**Форма вызова [`apr_brigade_length`](../seq.lm2#L1353):**
 
 ```lm2
 seq\apr_util\brigade_length(input_bb input_read_all input_length)
@@ -397,9 +423,11 @@ seq\apr_util\brigade_length(input_bb input_read_all input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада по разделу |
-| `point` | `c.apr_off_t` | offset, по которому можно разделить бригаду |
-| `after_point` | `@@c.apr_bucket` | Возвращает pointer на первый сегмент после раздела |
+| `b` | `@apr_bucket_brigade` | Бригада по разделу |
+| `point` | `apr_off_t` | offset, по которому можно разделить бригаду |
+| `after_point` | `@@apr_bucket` | Возвращает pointer на первый сегмент после раздела |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , apr_off_t point , apr_bucket * * after_point )
@@ -409,7 +437,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , ap
 
 **Результат:** APR_SUCCESS при успехе, APR_INCOMPLETE, если содержимое бригады было короче `point`, или error code.
 
-**Форма вызова [`apr_brigade_partition`](../seq.lm2#L933):**
+**Форма вызова [`apr_brigade_partition`](../seq.lm2#L1337):**
 
 ```lm2
 seq\apr_util\brigade_partition(input_b input_point input_after_point)
@@ -427,10 +455,12 @@ seq\apr_util\brigade_partition(input_b input_point input_after_point)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `@c.apr_bucket_brigade` | Бригада ведер для создания array char из |
+| `bb` | `@apr_bucket_brigade` | Бригада ведер для создания array char из |
 | `c` | `@@char` | По возвращении выделенный array char |
-| `len` | `@c.apr_size_t` | Возвращается длина array char. |
-| `pool` | `@c.apr_pool_t` | Пул, из которого будет выделена string. |
+| `len` | `@apr_size_t` | Возвращается длина array char. |
+| `pool` | `@apr_pool_t` | Пул, из которого будет выделена string. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , char * * c , apr_size_t * len , apr_pool_t * pool )
@@ -438,9 +468,9 @@ APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , ch
 
 Создает выделенную пулом string, представляющую бригаду с плоским сегментом.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_pflatten`](../seq.lm2#L1072):**
+**Форма вызова [`apr_brigade_pflatten`](../seq.lm2#L1459):**
 
 ```lm2
 seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
@@ -458,13 +488,15 @@ seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада, куда написать |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада, куда написать |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `fmt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | format string для записи |
+| `fmt` | `const_char_ptr` | format string для записи |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , ... ) __attribute__ ( ( format ( printf , 4 , 5 ) ) )
@@ -486,10 +518,12 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `c` | `c.lmx_platform_extra_apr_util_readonly_char_59037ec0e1` | Персонаж, которого нужно добавить |
+| `c` | `const_char` | Персонаж, которого нужно добавить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char c )
@@ -499,7 +533,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_bri
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_putc`](../seq.lm2#L896):**
+**Форма вызова [`apr_brigade_putc`](../seq.lm2#L1222):**
 
 ```lm2
 seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
@@ -517,10 +551,12 @@ seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bb` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `bb` | `@apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, которую нужно добавить |
+| `str` | `const_char_ptr` | string, которую нужно добавить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_brigade_flush flush , void * ctx , const char * str )
@@ -530,7 +566,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_br
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_puts`](../seq.lm2#L818):**
+**Форма вызова [`apr_brigade_puts`](../seq.lm2#L1240):**
 
 ```lm2
 seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
@@ -548,12 +584,14 @@ seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , ... )
@@ -575,8 +613,10 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада раскололась |
-| `e` | `@c.apr_bucket` | Первое ведро, которое нужно переместить |
+| `b` | `@apr_bucket_brigade` | Бригада раскололась |
+| `e` | `@apr_bucket` | Первое ведро, которое нужно переместить |
+
+**Тип результата LMX:** `@apr_bucket_brigade`.
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b , apr_bucket * e )
@@ -588,7 +628,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b 
 
 предупреждение: обратите внимание, что эта function всегда выделяет новую бригаду, поэтому следует тщательно учитывать потребление memory.
 
-**Форма вызова [`apr_brigade_split`](../seq.lm2#L981):**
+**Форма вызова [`apr_brigade_split`](../seq.lm2#L1368):**
 
 ```lm2
 seq\apr_util\brigade_split(input_b input_e)
@@ -606,9 +646,11 @@ seq\apr_util\brigade_split(input_b input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада раскололась |
-| `e` | `@c.apr_bucket` | Первое ведро, которое нужно переместить |
-| `a` | `@c.apr_bucket_brigade` | Бригада, которую следует использовать для получения результата, или NULL, если должна быть создана новая бригада. Бригада `a` будет очищена, если она не пуста. |
+| `b` | `@apr_bucket_brigade` | Бригада раскололась |
+| `e` | `@apr_bucket` | Первое ведро, которое нужно переместить |
+| `a` | `@apr_bucket_brigade` | Бригада, которую следует использовать для получения результата, или NULL, если должна быть создана новая бригада. Бригада `a` будет очищена, если она не пуста. |
+
+**Тип результата LMX:** `@apr_bucket_brigade`.
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade * b , apr_bucket * e , apr_bucket_brigade * a )
@@ -620,7 +662,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade *
 
 предупреждение: обратите внимание, что эта function выделяет новую бригаду, если `a` равен NULL, поэтому следует тщательно учитывать потребление memory.
 
-**Форма вызова [`apr_brigade_split_ex`](../seq.lm2#L1018):**
+**Форма вызова [`apr_brigade_split_ex`](../seq.lm2#L1405):**
 
 ```lm2
 seq\apr_util\brigade_split_ex(input_b input_e input_a)
@@ -638,10 +680,12 @@ seq\apr_util\brigade_split_ex(input_b input_e input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bbOut` | `@c.apr_bucket_brigade` | Бригада ведер, к которой будет добавлена строка LF. |
-| `bbIn` | `@c.apr_bucket_brigade` | Входная бригада для поиска LF-линии. |
-| `block` | `c.apr_read_type_e` | Режим блокировки, который будет использоваться для разделения линии. |
-| `maxbytes` | `c.apr_off_t` | Максимальное количество byte для чтения.  Если такое количество byte отображается без LF, бригада будет содержать неполную строку. |
+| `bbOut` | `@apr_bucket_brigade` | Бригада ведер, к которой будет добавлена строка LF. |
+| `bbIn` | `@apr_bucket_brigade` | Входная бригада для поиска LF-линии. |
+| `block` | `apr_read_type_e` | Режим блокировки, который будет использоваться для разделения линии. |
+| `maxbytes` | `apr_off_t` | Максимальное количество byte для чтения.  Если такое количество byte отображается без LF, бригада будет содержать неполную строку. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut , apr_bucket_brigade * bbIn , apr_read_type_e block , apr_off_t maxbytes )
@@ -649,9 +693,9 @@ APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut
 
 Разделите бригаду, чтобы она представляла одну линию LF.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_split_line`](../seq.lm2#L999):**
+**Форма вызова [`apr_brigade_split_line`](../seq.lm2#L1386):**
 
 ```lm2
 seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
@@ -669,9 +713,11 @@ seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbyte
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер для создания iovec из |
-| `vec` | `c.lmx_platform_extra_apr_util_struct_iovec_f677f14512` | Iovec для создания |
+| `b` | `@apr_bucket_brigade` | Бригада ведер для создания iovec из |
+| `vec` | `@struct_iovec` | Iovec для создания |
 | `nvec` | `@int` | Количество элементов в файле iovec. В ответ это количество фактически заполненных элементов iovec. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , struct iovec * vec , int * nvec )
@@ -679,9 +725,9 @@ APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , str
 
 Создайте iovec элементов в bucket_brigade... и верните количество использованных элементов. Это полезно для эффективной записи в файл или в сеть.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_to_iovec`](../seq.lm2#L950):**
+**Форма вызова [`apr_brigade_to_iovec`](../seq.lm2#L1476):**
 
 ```lm2
 seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
@@ -699,11 +745,13 @@ seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада, куда написать |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада, куда написать |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `fmt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | format string для записи |
-| `va` | `c.va_list` | argument для заполнения format |
+| `fmt` | `const_char_ptr` | format string для записи |
+| `va` | `va_list` | argument для заполнения format |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , va_list va )
@@ -713,7 +761,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_vprintf`](../seq.lm2#L838):**
+**Форма вызова [`apr_brigade_vprintf`](../seq.lm2#L1280):**
 
 ```lm2
 seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
@@ -731,10 +779,12 @@ seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `va` | `c.va_list` | Список string для добавления |
+| `va` | `va_list` | Список string для добавления |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , va_list va )
@@ -744,7 +794,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr
 
 **Результат:** APR_SUCCESS или error code.
 
-**Форма вызова [`apr_brigade_vputstrs`](../seq.lm2#L914):**
+**Форма вызова [`apr_brigade_vputstrs`](../seq.lm2#L1318):**
 
 ```lm2
 seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
@@ -762,11 +812,13 @@ seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, которую нужно добавить |
-| `nbyte` | `c.apr_size_t` | Количество byte для записи |
+| `str` | `const_char_ptr` | string, которую нужно добавить |
+| `nbyte` | `apr_size_t` | Количество byte для записи |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * str , apr_size_t nbyte )
@@ -782,7 +834,7 @@ function apr_brigade_write пытается эффективно обрабат�
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_write`](../seq.lm2#L878):**
+**Форма вызова [`apr_brigade_write`](../seq.lm2#L1260):**
 
 ```lm2
 seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
@@ -800,11 +852,13 @@ seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
-| `flush` | `c.apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
+| `b` | `@apr_bucket_brigade` | Бригада ведер, которую нужно добавить |
+| `flush` | `apr_brigade_flush` | function сброса, которую следует использовать, если бригада заполнена. |
 | `ctx` | `@` | structure для передачи в function сброса |
-| `vec` | `c.lmx_platform_extra_apr_util_readonly_struct_iovec_d6b4752ae8` | Добавляемые string (адрес плюс длина для каждой) |
-| `nvec` | `c.apr_size_t` | Количество записей в iovec |
+| `vec` | `@const_struct_iovec` | Добавляемые string (адрес плюс длина для каждой) |
+| `nvec` | `apr_size_t` | Количество записей в iovec |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const struct iovec * vec , apr_size_t nvec )
@@ -814,7 +868,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_b
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_writev`](../seq.lm2#L858):**
+**Форма вызова [`apr_brigade_writev`](../seq.lm2#L1300):**
 
 ```lm2
 seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
@@ -832,8 +886,10 @@ seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `c.apr_size_t` | Сумма для выделения. |
-| `list` | `@c.apr_bucket_alloc_t` | allocator, из которого выделяется memory. |
+| `size` | `apr_size_t` | Сумма для выделения. |
+| `list` | `@apr_bucket_alloc_t` | allocator, из которого выделяется memory. |
+
+**Тип результата LMX:** `@`.
 
 ```c
 APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_alloc_t * list )
@@ -841,9 +897,9 @@ APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_al
 
 Выделите memory для использования сегментами.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`apr_bucket_alloc`](../seq.lm2#L721):**
+**Форма вызова [`apr_bucket_alloc`](../seq.lm2#L1072):**
 
 ```lm2
 seq\apr_util\bucket_alloc(input_size input_list)
@@ -861,8 +917,10 @@ seq\apr_util\bucket_alloc(input_size input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@c.apr_bucket_alloc_t` | allocator, из которого будет выделена memory. |
-| `size` | `c.apr_size_t` | Запрошенный размер. |
+| `list` | `@apr_bucket_alloc_t` | allocator, из которого будет выделена memory. |
+| `size` | `apr_size_t` | Запрошенный размер. |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_alloc_t * list , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -872,7 +930,7 @@ APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_al
 
 **Результат:** Соответствующий размер с выравниванием/настилом.
 
-**Форма вызова [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L800):**
+**Форма вызова [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L1151):**
 
 ```lm2
 seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
@@ -890,7 +948,9 @@ seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Базовый apr_allocator_t этого пула используется для выделения memory для allocator сегментов.  Когда пул уничтожается, процедура очистки allocator сегментов освобождает всю выделенную из него memory. |
+| `p` | `@apr_pool_t` | Базовый apr_allocator_t этого пула используется для выделения memory для allocator сегментов.  Когда пул уничтожается, процедура очистки allocator сегментов освобождает всю выделенную из него memory. |
+
+**Тип результата LMX:** `@apr_bucket_alloc_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t * p )
@@ -898,11 +958,11 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t
 
 Создайте allocator сегментов. Причина, по которой allocator получает свою memory из пула apr_allocator_t, а не из самого пула, заключается в том, что allocator сегментов освобождает большие блоки memory обратно allocator, когда он закончит с ними, тем самым предотвращая рост объема memory, который произошел бы, если бы мы выделили memory из пула.
 
-**Native result:** `apr_bucket_alloc_t *`.
+**Нативный результат:** `apr_bucket_alloc_t *`.
 
 предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
 
-**Форма вызова [`apr_bucket_alloc_create`](../seq.lm2#L1731):**
+**Форма вызова [`apr_bucket_alloc_create`](../seq.lm2#L2082):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create(input_p)
@@ -920,7 +980,9 @@ seq\apr_util\bucket_alloc_create(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | Этот apr_allocator_t используется для выделения как allocator сегментов, так и всей memory, выделяемой allocator сегментов.  Вызывающая сторона несет ответственность за уничтожение allocator сегментов и apr_allocator_t — никаких автоматических очисток не произойдет. |
+| `allocator` | `@apr_allocator_t` | Этот apr_allocator_t используется для выделения как allocator сегментов, так и всей memory, выделяемой allocator сегментов.  Вызывающая сторона несет ответственность за уничтожение allocator сегментов и apr_allocator_t — никаких автоматических очисток не произойдет. |
+
+**Тип результата LMX:** `@apr_bucket_alloc_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_allocator_t * allocator )
@@ -928,11 +990,11 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_all
 
 Создайте allocator сегментов.
 
-**Native result:** `apr_bucket_alloc_t *`.
+**Нативный результат:** `apr_bucket_alloc_t *`.
 
 предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
 
-**Форма вызова [`apr_bucket_alloc_create_ex`](../seq.lm2#L1653):**
+**Форма вызова [`apr_bucket_alloc_create_ex`](../seq.lm2#L2004):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create_ex(input_allocator)
@@ -950,7 +1012,7 @@ seq\apr_util\bucket_alloc_create_ex(input_allocator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@c.apr_bucket_alloc_t` | allocator, который будет уничтожен |
+| `list` | `@apr_bucket_alloc_t` | allocator, который будет уничтожен |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list )
@@ -958,9 +1020,9 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list
 
 Уничтожить allocator сегментов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_bucket_alloc_destroy`](../seq.lm2#L1704):**
+**Форма вызова [`apr_bucket_alloc_destroy`](../seq.lm2#L2055):**
 
 ```lm2
 seq\apr_util\bucket_alloc_destroy(input_list)
@@ -978,8 +1040,10 @@ seq\apr_util\bucket_alloc_destroy(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.apr_bucket` | Ведро для копирования |
-| `c` | `@@c.apr_bucket` | Возвращает pointer на новый сегмент |
+| `e` | `@apr_bucket` | Ведро для копирования |
+| `c` | `@@apr_bucket` | Возвращает pointer на новый сегмент |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , apr_bucket * * c )
@@ -989,7 +1053,7 @@ function-заполнитель, которая означает, что functio
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова [`apr_bucket_copy_notimpl`](../seq.lm2#L1350):**
+**Форма вызова [`apr_bucket_copy_notimpl`](../seq.lm2#L1701):**
 
 ```lm2
 seq\apr_util\bucket_copy_notimpl(input_e input_c)
@@ -1015,9 +1079,9 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
 
 function-заполнитель, которая означает, что для уничтожения этого контейнера не нужно делать ничего особенного. Это касается только сегментов, которые либо не имеют данных (корзины метаданных), либо сегментов, pointer данных которых указывает на что-то, что не является structure, зависящей от type сегмента, как в случае с простыми сегментами, где данные указывают на string, и сегментами канала, где данные указывают непосредственно на apr_file_t.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_bucket_destroy_noop`](../seq.lm2#L1640):**
+**Форма вызова [`apr_bucket_destroy_noop`](../seq.lm2#L1991):**
 
 ```lm2
 seq\apr_util\bucket_destroy_noop(input_data)
@@ -1035,7 +1099,9 @@ seq\apr_util\bucket_destroy_noop(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
@@ -1045,7 +1111,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_eos_create`](../seq.lm2#L1687):**
+**Форма вызова [`apr_bucket_eos_create`](../seq.lm2#L2038):**
 
 ```lm2
 seq\apr_util\bucket_eos_create(input_list)
@@ -1063,7 +1129,9 @@ seq\apr_util\bucket_eos_create(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро EOS. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро EOS. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
@@ -1073,7 +1141,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_eos_make`](../seq.lm2#L1666):**
+**Форма вызова [`apr_bucket_eos_make`](../seq.lm2#L2017):**
 
 ```lm2
 seq\apr_util\bucket_eos_make(input_b)
@@ -1091,11 +1159,13 @@ seq\apr_util\bucket_eos_make(input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `@c.apr_file_t` | Файл, который нужно поместить в корзину |
-| `offset` | `c.apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
-| `len` | `c.apr_size_t` | Объем данных в интересующем нас файле |
-| `p` | `@c.apr_pool_t` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `fd` | `@apr_file_t` | Файл, который нужно поместить в корзину |
+| `offset` | `apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
+| `len` | `apr_size_t` | Объем данных в интересующем нас файле |
+| `p` | `@apr_pool_t` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p , apr_bucket_alloc_t * list )
@@ -1105,7 +1175,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_file_create`](../seq.lm2#L1374):**
+**Форма вызова [`apr_bucket_file_create`](../seq.lm2#L1725):**
 
 ```lm2
 seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
@@ -1123,8 +1193,10 @@ seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_li
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Ведро |
+| `b` | `@apr_bucket` | Ведро |
 | `enabled` | `int` | Следует ли включать отображение memory |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int enabled )
@@ -1134,7 +1206,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int 
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-**Форма вызова [`apr_bucket_file_enable_mmap`](../seq.lm2#L1201):**
+**Форма вызова [`apr_bucket_file_enable_mmap`](../seq.lm2#L1552):**
 
 ```lm2
 seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
@@ -1152,11 +1224,13 @@ seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро FILE. |
-| `fd` | `@c.apr_file_t` | Файл, который нужно поместить в корзину |
-| `offset` | `c.apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
-| `len` | `c.apr_size_t` | Объем данных в интересующем нас файле |
-| `p` | `@c.apr_pool_t` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро FILE. |
+| `fd` | `@apr_file_t` | Файл, который нужно поместить в корзину |
+| `offset` | `apr_off_t` | offset, с которого начинаются интересующие данные в файле. |
+| `len` | `apr_size_t` | Объем данных в интересующем нас файле |
+| `p` | `@apr_pool_t` | Пул, в котором должны создаваться любые необходимые structure при чтении из этой файловой корзины. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p )
@@ -1166,7 +1240,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_file_make`](../seq.lm2#L1256):**
+**Форма вызова [`apr_bucket_file_make`](../seq.lm2#L1607):**
 
 ```lm2
 seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
@@ -1184,8 +1258,10 @@ seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Ведро |
-| `size` | `c.apr_size_t` | Размер выделенных buffer |
+| `b` | `@apr_bucket` | Ведро |
+| `size` | `apr_size_t` | Размер выделенных buffer |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr_size_t size )
@@ -1195,7 +1271,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-**Форма вызова [`apr_bucket_file_set_buf_size`](../seq.lm2#L1112):**
+**Форма вызова [`apr_bucket_file_set_buf_size`](../seq.lm2#L1191):**
 
 ```lm2
 seq\apr_util\bucket_file_set_buf_size(input_b input_size)
@@ -1213,7 +1289,9 @@ seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list )
@@ -1223,7 +1301,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_flush_create`](../seq.lm2#L1695):**
+**Форма вызова [`apr_bucket_flush_create`](../seq.lm2#L2046):**
 
 ```lm2
 seq\apr_util\bucket_flush_create(input_list)
@@ -1241,7 +1319,9 @@ seq\apr_util\bucket_flush_create(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро FLUSH. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро FLUSH. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
@@ -1251,7 +1331,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_flush_make`](../seq.lm2#L1674):**
+**Форма вызова [`apr_bucket_flush_make`](../seq.lm2#L2025):**
 
 ```lm2
 seq\apr_util\bucket_flush_make(input_b)
@@ -1277,9 +1357,9 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
 
 Свободная memory, ранее выделенная с помощью apr_bucket_alloc().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_bucket_free`](../seq.lm2#L1602):**
+**Форма вызова [`apr_bucket_free`](../seq.lm2#L1953):**
 
 ```lm2
 seq\apr_util\bucket_free(input_block)
@@ -1297,10 +1377,12 @@ seq\apr_util\bucket_free(input_block)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
-| `nbyte` | `c.apr_size_t` | Размер buffer для вставки. |
-| `free_func` | `c.lmx_platform_extra_apr_util_void_void_data_ccdceb29b8` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `const_char_ptr` | buffer для вставки в корзину |
+| `nbyte` | `apr_size_t` | Размер buffer для вставки. |
+| `free_func` | `apr_bucket_heap_create_free_func_callback` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) , apr_bucket_alloc_t * list )
@@ -1310,7 +1392,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_siz
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_heap_create`](../seq.lm2#L742):**
+**Форма вызова [`apr_bucket_heap_create`](../seq.lm2#L1093):**
 
 ```lm2
 seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
@@ -1328,10 +1410,12 @@ seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро HEAP. |
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
-| `nbyte` | `c.apr_size_t` | Размер buffer для вставки. |
-| `free_func` | `c.lmx_platform_extra_apr_util_void_void_data_ccdceb29b8` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро HEAP. |
+| `buf` | `const_char_ptr` | buffer для вставки в корзину |
+| `nbyte` | `apr_size_t` | Размер buffer для вставки. |
+| `free_func` | `apr_bucket_heap_make_free_func_callback` | function, используемая для освобождения данных; NULL указывает, что сегмент должен сделать копию данных. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) )
@@ -1341,7 +1425,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_heap_make`](../seq.lm2#L1144):**
+**Форма вызова [`apr_bucket_heap_make`](../seq.lm2#L1520):**
 
 ```lm2
 seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
@@ -1359,9 +1443,11 @@ seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
-| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `const_char_ptr` | Данные для вставки в корзину |
+| `nbyte` | `apr_size_t` | Размер данных для вставки. |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
@@ -1371,7 +1457,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_immortal_create`](../seq.lm2#L776):**
+**Форма вызова [`apr_bucket_immortal_create`](../seq.lm2#L1109):**
 
 ```lm2
 seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
@@ -1389,9 +1475,11 @@ seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро IMMORTAL. |
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
-| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро IMMORTAL. |
+| `buf` | `const_char_ptr` | Данные для вставки в корзину |
+| `nbyte` | `apr_size_t` | Размер данных для вставки. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
@@ -1401,7 +1489,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const c
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_immortal_make`](../seq.lm2#L1178):**
+**Форма вызова [`apr_bucket_immortal_make`](../seq.lm2#L1492):**
 
 ```lm2
 seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
@@ -1419,10 +1507,12 @@ seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.apr_mmap_t` | mmap для вставки в корзину |
-| `start` | `c.apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
-| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `mm` | `@apr_mmap_t` | mmap для вставки в корзину |
+| `start` | `apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
+| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_t start , apr_size_t length , apr_bucket_alloc_t * list )
@@ -1432,7 +1522,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_mmap_create`](../seq.lm2#L1406):**
+**Форма вызова [`apr_bucket_mmap_create`](../seq.lm2#L1757):**
 
 ```lm2
 seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
@@ -1450,10 +1540,12 @@ seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро MMAP. |
-| `mm` | `@c.apr_mmap_t` | mmap для вставки в корзину |
-| `start` | `c.apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
-| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро MMAP. |
+| `mm` | `@apr_mmap_t` | mmap для вставки в корзину |
+| `start` | `apr_off_t` | offset первого byte в mmap, к которому относится этот сегмент. |
+| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t * mm , apr_off_t start , apr_size_t length )
@@ -1463,7 +1555,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_mmap_make`](../seq.lm2#L1274):**
+**Форма вызова [`apr_bucket_mmap_make`](../seq.lm2#L1625):**
 
 ```lm2
 seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
@@ -1481,8 +1573,10 @@ seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thispipe` | `@c.apr_file_t` | Труба, которую нужно положить в ведро |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `thispipe` | `@apr_file_t` | Труба, которую нужно положить в ведро |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , apr_bucket_alloc_t * list )
@@ -1492,7 +1586,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , ap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pipe_create`](../seq.lm2#L1388):**
+**Форма вызова [`apr_bucket_pipe_create`](../seq.lm2#L1739):**
 
 ```lm2
 seq\apr_util\bucket_pipe_create(input_thispipe input_list)
@@ -1510,8 +1604,10 @@ seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро PIPE. |
-| `thispipe` | `@c.apr_file_t` | Труба, которую нужно положить в ведро |
+| `b` | `@apr_bucket` | Из ковша сделать ведро PIPE. |
+| `thispipe` | `@apr_file_t` | Труба, которую нужно положить в ведро |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t * thispipe )
@@ -1521,7 +1617,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pipe_make`](../seq.lm2#L1235):**
+**Форма вызова [`apr_bucket_pipe_make`](../seq.lm2#L1586):**
 
 ```lm2
 seq\apr_util\bucket_pipe_make(input_b input_thispipe)
@@ -1539,10 +1635,12 @@ seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
-| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
-| `pool` | `@c.apr_pool_t` | Пул, из которого была выделена memory |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `const_char_ptr` | buffer для вставки в корзину |
+| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `pool` | `@apr_pool_t` | Пул, из которого была выделена memory |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_size_t length , apr_pool_t * pool , apr_bucket_alloc_t * list )
@@ -1552,7 +1650,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_siz
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pool_create`](../seq.lm2#L760):**
+**Форма вызова [`apr_bucket_pool_create`](../seq.lm2#L1136):**
 
 ```lm2
 seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
@@ -1570,10 +1668,12 @@ seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Ведро, которое можно превратить в ведро для бассейна |
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer для вставки в корзину |
-| `length` | `c.apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
-| `pool` | `@c.apr_pool_t` | Пул, из которого была выделена memory |
+| `b` | `@apr_bucket` | Ведро, которое можно превратить в ведро для бассейна |
+| `buf` | `const_char_ptr` | buffer для вставки в корзину |
+| `length` | `apr_size_t` | Количество byte, на которые ссылается этот сегмент. |
+| `pool` | `@apr_pool_t` | Пул, из которого была выделена memory |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char * buf , apr_size_t length , apr_pool_t * pool )
@@ -1583,7 +1683,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pool_make`](../seq.lm2#L1162):**
+**Форма вызова [`apr_bucket_pool_make`](../seq.lm2#L1538):**
 
 ```lm2
 seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
@@ -1601,8 +1701,10 @@ seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.apr_bucket` | Ведро, которое нужно отложить |
-| `pool` | `@c.apr_pool_t` | Пул, определяющий желаемое lifetime данных сегмента. |
+| `data` | `@apr_bucket` | Ведро, которое нужно отложить |
+| `pool` | `@apr_pool_t` | Пул, определяющий желаемое lifetime данных сегмента. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data , apr_pool_t * pool )
@@ -1612,7 +1714,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data
 
 **Результат:** APR_SUCCESS
 
-**Форма вызова [`apr_bucket_setaside_noop`](../seq.lm2#L1290):**
+**Форма вызова [`apr_bucket_setaside_noop`](../seq.lm2#L1641):**
 
 ```lm2
 seq\apr_util\bucket_setaside_noop(input_data input_pool)
@@ -1630,8 +1732,10 @@ seq\apr_util\bucket_setaside_noop(input_data input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.apr_bucket` | Ведро, которое нужно отложить |
-| `pool` | `@c.apr_pool_t` | Пул, определяющий желаемое lifetime данных сегмента. |
+| `data` | `@apr_bucket` | Ведро, которое нужно отложить |
+| `pool` | `@apr_pool_t` | Пул, определяющий желаемое lifetime данных сегмента. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * data , apr_pool_t * pool )
@@ -1641,7 +1745,7 @@ function-заполнитель, которая означает, что functio
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова [`apr_bucket_setaside_notimpl`](../seq.lm2#L1298):**
+**Форма вызова [`apr_bucket_setaside_notimpl`](../seq.lm2#L1649):**
 
 ```lm2
 seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
@@ -1659,8 +1763,10 @@ seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.apr_bucket` | Ведро для копирования |
-| `b` | `@@c.apr_bucket` | Возвращает pointer на новый сегмент |
+| `a` | `@apr_bucket` | Ведро для копирования |
+| `b` | `@@apr_bucket` | Возвращает pointer на новый сегмент |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , apr_bucket * * b )
@@ -1670,7 +1776,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , ap
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_shared_copy`](../seq.lm2#L1327):**
+**Форма вызова [`apr_bucket_shared_copy`](../seq.lm2#L1678):**
 
 ```lm2
 seq\apr_util\bucket_shared_copy(input_a input_b)
@@ -1690,6 +1796,8 @@ seq\apr_util\bucket_shared_copy(input_a input_b)
 |---|---|---|
 | `data` | `@` | pointer личных данных из корзины, которую нужно уничтожить. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
 ```
@@ -1698,7 +1806,7 @@ APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
 
 **Результат:** TRUE или FALSE; TRUE , если reference count теперь равен нулю, что указывает на то, что сам общий ресурс может быть уничтожен вызывающим объектом.
 
-**Форма вызова [`apr_bucket_shared_destroy`](../seq.lm2#L1628):**
+**Форма вызова [`apr_bucket_shared_destroy`](../seq.lm2#L1979):**
 
 ```lm2
 seq\apr_util\bucket_shared_destroy(input_data)
@@ -1716,10 +1824,12 @@ seq\apr_util\bucket_shared_destroy(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Бакет для инициализации |
+| `b` | `@apr_bucket` | Бакет для инициализации |
 | `data` | `@` | pointer на частную structure данных со reference count в начале. |
-| `start` | `c.apr_off_t` | Начало данных в сегменте относительно pointer частной базы. |
-| `length` | `c.apr_size_t` | Длина данных в сегменте |
+| `start` | `apr_off_t` | Начало данных в сегменте относительно pointer частной базы. |
+| `length` | `apr_size_t` | Длина данных в сегменте |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * data , apr_off_t start , apr_size_t length )
@@ -1729,7 +1839,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * da
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_shared_make`](../seq.lm2#L1221):**
+**Форма вызова [`apr_bucket_shared_make`](../seq.lm2#L1572):**
 
 ```lm2
 seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
@@ -1747,8 +1857,10 @@ seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Ведро, которое нужно разделить |
-| `point` | `c.apr_size_t` | offset первого byte в новом сегменте |
+| `b` | `@apr_bucket` | Ведро, которое нужно разделить |
+| `point` | `apr_size_t` | offset первого byte в новом сегменте |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , apr_size_t point )
@@ -1758,7 +1870,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , a
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_shared_split`](../seq.lm2#L1088):**
+**Форма вызова [`apr_bucket_shared_split`](../seq.lm2#L1167):**
 
 ```lm2
 seq\apr_util\bucket_shared_split(input_b input_point)
@@ -1776,8 +1888,10 @@ seq\apr_util\bucket_shared_split(input_b input_point)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.apr_bucket` | Ведро для копирования |
-| `b` | `@@c.apr_bucket` | Возвращает pointer на новый сегмент |
+| `a` | `@apr_bucket` | Ведро для копирования |
+| `b` | `@@apr_bucket` | Возвращает pointer на новый сегмент |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , apr_bucket * * b )
@@ -1787,7 +1901,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , ap
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_simple_copy`](../seq.lm2#L1337):**
+**Форма вызова [`apr_bucket_simple_copy`](../seq.lm2#L1688):**
 
 ```lm2
 seq\apr_util\bucket_simple_copy(input_a input_b)
@@ -1805,8 +1919,10 @@ seq\apr_util\bucket_simple_copy(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Ведро, которое нужно разделить |
-| `point` | `c.apr_size_t` | offset первого byte в новом сегменте |
+| `b` | `@apr_bucket` | Ведро, которое нужно разделить |
+| `point` | `apr_size_t` | offset первого byte в новом сегменте |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , apr_size_t point )
@@ -1816,7 +1932,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , a
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_simple_split`](../seq.lm2#L1098):**
+**Форма вызова [`apr_bucket_simple_split`](../seq.lm2#L1177):**
 
 ```lm2
 seq\apr_util\bucket_simple_split(input_b input_point)
@@ -1834,8 +1950,10 @@ seq\apr_util\bucket_simple_split(input_b input_point)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thissock` | `@c.apr_socket_t` | Розетка для установки в ведро |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `thissock` | `@apr_socket_t` | Розетка для установки в ведро |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock , apr_bucket_alloc_t * list )
@@ -1845,7 +1963,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_socket_create`](../seq.lm2#L1545):**
+**Форма вызова [`apr_bucket_socket_create`](../seq.lm2#L1896):**
 
 ```lm2
 seq\apr_util\bucket_socket_create(input_thissock input_list)
@@ -1863,8 +1981,10 @@ seq\apr_util\bucket_socket_create(input_thissock input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро SOCKET. |
-| `thissock` | `@c.apr_socket_t` | Розетка для установки в ведро |
+| `b` | `@apr_bucket` | Из ковша сделать ведро SOCKET. |
+| `thissock` | `@apr_socket_t` | Розетка для установки в ведро |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socket_t * thissock )
@@ -1874,7 +1994,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socke
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_socket_make`](../seq.lm2#L1312):**
+**Форма вызова [`apr_bucket_socket_make`](../seq.lm2#L1663):**
 
 ```lm2
 seq\apr_util\bucket_socket_make(input_b input_thissock)
@@ -1892,8 +2012,10 @@ seq\apr_util\bucket_socket_make(input_b input_thissock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.apr_bucket` | Ведро, которое нужно разделить |
-| `point` | `c.apr_size_t` | Место для разделения ведра |
+| `data` | `@apr_bucket` | Ведро, которое нужно разделить |
+| `point` | `apr_size_t` | Место для разделения ведра |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data , apr_size_t point )
@@ -1903,7 +2025,7 @@ function-заполнитель, которая означает, что functio
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова [`apr_bucket_split_notimpl`](../seq.lm2#L1125):**
+**Форма вызова [`apr_bucket_split_notimpl`](../seq.lm2#L1204):**
 
 ```lm2
 seq\apr_util\bucket_split_notimpl(input_data input_point)
@@ -1921,9 +2043,11 @@ seq\apr_util\bucket_split_notimpl(input_data input_point)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
-| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
-| `list` | `@c.apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+| `buf` | `const_char_ptr` | Данные для вставки в корзину |
+| `nbyte` | `apr_size_t` | Размер данных для вставки. |
+| `list` | `@apr_bucket_alloc_t` | Список свободных мест, из которого следует выделить этот сегмент |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
@@ -1933,7 +2057,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , ap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_transient_create`](../seq.lm2#L785):**
+**Форма вызова [`apr_bucket_transient_create`](../seq.lm2#L1118):**
 
 ```lm2
 seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
@@ -1951,9 +2075,11 @@ seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `@c.apr_bucket` | Из ковша сделать ведро TRANSIENT. |
-| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для вставки в корзину |
-| `nbyte` | `c.apr_size_t` | Размер данных для вставки. |
+| `b` | `@apr_bucket` | Из ковша сделать ведро TRANSIENT. |
+| `buf` | `const_char_ptr` | Данные для вставки в корзину |
+| `nbyte` | `apr_size_t` | Размер данных для вставки. |
+
+**Тип результата LMX:** `@apr_bucket`.
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
@@ -1963,7 +2089,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_transient_make`](../seq.lm2#L1187):**
+**Форма вызова [`apr_bucket_transient_make`](../seq.lm2#L1501):**
 
 ```lm2
 seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
@@ -1981,7 +2107,9 @@ seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
+| `ctx` | `@apr_crypto_block_t` | Используемый context блока. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx )
@@ -1993,7 +2121,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx
 
 Примечание. После очистки context можно использовать повторно, если это необходимо.
 
-**Форма вызова [`apr_crypto_block_cleanup`](../crypto.lm2#L338):**
+**Форма вызова [`apr_crypto_block_cleanup`](../crypto.lm2#L455):**
 
 ```lm2
 crypto\apr_util\crypto_block_cleanup(input_ctx)
@@ -2011,11 +2139,13 @@ crypto\apr_util\crypto_block_cleanup(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_6c7ff6e4bd` | Адрес buffer, в который будут записываться данные, см. примечание. |
-| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
-| `in` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Адрес buffer для чтения. |
-| `inlen` | `c.apr_size_t` | Длина buffer для чтения. |
-| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
+| `out` | `@@uchar` | Адрес buffer, в который будут записываться данные, см. примечание. |
+| `outlen` | `@apr_size_t` | Здесь будет записана длина вывода. |
+| `in` | `const_uchar_ptr` | Адрес buffer для чтения. |
+| `inlen` | `apr_size_t` | Длина buffer для чтения. |
+| `ctx` | `@apr_crypto_block_t` | Используемый context блока. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
@@ -2027,7 +2157,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , 
 
 примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_decrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
 
-**Форма вызова [`apr_crypto_block_decrypt`](../crypto.lm2#L100):**
+**Форма вызова [`apr_crypto_block_decrypt`](../crypto.lm2#L403):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -2045,9 +2175,11 @@ crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
-| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
-| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
+| `out` | `@uchar` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
+| `outlen` | `@apr_size_t` | Здесь будет записана длина вывода. |
+| `ctx` | `@apr_crypto_block_t` | Используемый context блока. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
@@ -2061,7 +2193,7 @@ APR_ENOTIMPL, если не реализовано.
 
 Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_decrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_decrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_decrypt_init().
 
-**Форма вызова [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L129):**
+**Форма вызова [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L432):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
@@ -2079,11 +2211,13 @@ crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@@c.apr_crypto_block_t` | Возвращен context блока, см. примечание. |
-| `blockSize` | `@c.apr_size_t` | Размер блока шифра. |
-| `iv` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Необязательный вектор инициализации. |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_t_f9b050c548` | Ключевая structure для использования. |
-| `p` | `@c.apr_pool_t` | Бассейн для использования. |
+| `ctx` | `@@apr_crypto_block_t` | Возвращен context блока, см. примечание. |
+| `blockSize` | `@apr_size_t` | Размер блока шифра. |
+| `iv` | `const_uchar_ptr` | Необязательный вектор инициализации. |
+| `key` | `@const_apr_crypto_key_t` | Ключевая structure для использования. |
+| `p` | `@apr_pool_t` | Бассейн для использования. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t * * ctx , apr_size_t * blockSize , const unsigned char * iv , const apr_crypto_key_t * key , apr_pool_t * p )
@@ -2097,7 +2231,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t 
 Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
 *ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
 
-**Форма вызова [`apr_crypto_block_decrypt_init`](../crypto.lm2#L212):**
+**Форма вызова [`apr_crypto_block_decrypt_init`](../crypto.lm2#L234):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
@@ -2115,11 +2249,13 @@ crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_6c7ff6e4bd` | Адрес buffer, в который будут записываться данные, см. примечание. |
-| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
-| `in` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Адрес buffer для чтения. |
-| `inlen` | `c.apr_size_t` | Длина buffer для чтения. |
-| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
+| `out` | `@@uchar` | Адрес buffer, в который будут записываться данные, см. примечание. |
+| `outlen` | `@apr_size_t` | Здесь будет записана длина вывода. |
+| `in` | `const_uchar_ptr` | Адрес buffer для чтения. |
+| `inlen` | `apr_size_t` | Длина buffer для чтения. |
+| `ctx` | `@apr_crypto_block_t` | Используемый context блока. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
@@ -2131,7 +2267,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , 
 
 примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_encrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
 
-**Форма вызова [`apr_crypto_block_encrypt`](../crypto.lm2#L111):**
+**Форма вызова [`apr_crypto_block_encrypt`](../crypto.lm2#L414):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -2149,9 +2285,11 @@ crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
-| `outlen` | `@c.apr_size_t` | Здесь будет записана длина вывода. |
-| `ctx` | `@c.apr_crypto_block_t` | Используемый context блока. |
+| `out` | `@uchar` | Адрес buffer, в который будут записываться данные. Этот buffer должен уже существовать, и обычно это тот же buffer, который используется apr_evp_crypt(). См. примечание. |
+| `outlen` | `@apr_size_t` | Здесь будет записана длина вывода. |
+| `ctx` | `@apr_crypto_block_t` | Используемый context блока. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
@@ -2165,7 +2303,7 @@ APR_ENOTIMPL, если не реализовано.
 
 Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_encrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_encrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_encrypt_init().
 
-**Форма вызова [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L140):**
+**Форма вызова [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L443):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
@@ -2183,11 +2321,13 @@ crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@@c.apr_crypto_block_t` | Возвращен context блока, см. примечание. |
-| `iv` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_80f568dca7` | Необязательный вектор инициализации. Если указан buffer NULL, IV будет создан случайным образом в пространстве, выделенном из пула. Если указанный buffer не NULL, будет использоваться IV в buffer. |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_t_f9b050c548` | Ключевая structure для использования. |
-| `blockSize` | `@c.apr_size_t` | Размер блока шифра. |
-| `p` | `@c.apr_pool_t` | Бассейн для использования. |
+| `ctx` | `@@apr_crypto_block_t` | Возвращен context блока, см. примечание. |
+| `iv` | `const_uchar_ptr_ptr` | Необязательный вектор инициализации. Если указан buffer NULL, IV будет создан случайным образом в пространстве, выделенном из пула. Если указанный buffer не NULL, будет использоваться IV в buffer. |
+| `key` | `@const_apr_crypto_key_t` | Ключевая structure для использования. |
+| `blockSize` | `@apr_size_t` | Размер блока шифра. |
+| `p` | `@apr_pool_t` | Бассейн для использования. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t * * ctx , const unsigned char * * iv , const apr_crypto_key_t * key , apr_size_t * blockSize , apr_pool_t * p )
@@ -2201,7 +2341,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t 
 Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
 *ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
 
-**Форма вызова [`apr_crypto_block_encrypt_init`](../crypto.lm2#L191):**
+**Форма вызова [`apr_crypto_block_encrypt_init`](../crypto.lm2#L213):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
@@ -2219,7 +2359,9 @@ crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.apr_crypto_t` | context, который нужно использовать. |
+| `f` | `@apr_crypto_t` | context, который нужно использовать. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
@@ -2231,7 +2373,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
 
 Примечание. После очистки context можно использовать повторно, если это необходимо.
 
-**Форма вызова [`apr_crypto_cleanup`](../crypto.lm2#L350):**
+**Форма вызова [`apr_crypto_cleanup`](../crypto.lm2#L467):**
 
 ```lm2
 crypto\apr_util\crypto_cleanup(input_f)
@@ -2249,9 +2391,11 @@ crypto\apr_util\crypto_cleanup(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | - пул для регистрации очистки |
+| `pool` | `@apr_pool_t` | - пул для регистрации очистки |
 | `buffer` | `@` | - buffer для обнуления |
-| `size` | `c.apr_size_t` | - размер buffer для обнуления |
+| `size` | `apr_size_t` | - размер buffer для обнуления |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffer , apr_size_t size )
@@ -2259,9 +2403,9 @@ APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffe
 
 Обнуление buffer, предоставляемого при очистке пула.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_crypto_clear`](../crypto.lm2#L168):**
+**Форма вызова [`apr_crypto_clear`](../crypto.lm2#L190):**
 
 ```lm2
 crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
@@ -2279,7 +2423,9 @@ crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - Используемый драйвер. |
+| `driver` | `@const_apr_crypto_driver_t` | - Используемый драйвер. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t * driver )
@@ -2289,7 +2435,7 @@ APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t 
 
 **Результат:** Имя водителя.
 
-**Форма вызова [`apr_crypto_driver_name`](../crypto.lm2#L28):**
+**Форма вызова [`apr_crypto_driver_name`](../crypto.lm2#L502):**
 
 ```lm2
 crypto\apr_util\crypto_driver_name(input_driver)
@@ -2307,9 +2453,11 @@ crypto\apr_util\crypto_driver_name(input_driver)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf1` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | - первый buffer для сравнения |
-| `buf2` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | - второй buffer для сравнения |
-| `size` | `c.apr_size_t` | - размер buffer для сравнения |
+| `buf1` | `const_void_ptr` | - первый buffer для сравнения |
+| `buf2` | `const_void_ptr` | - второй buffer для сравнения |
+| `size` | `apr_size_t` | - размер buffer для сравнения |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , apr_size_t size )
@@ -2319,7 +2467,7 @@ APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , 
 
 **Результат:** 1, если buffer равны, 0 в противном случае.
 
-**Форма вызова [`apr_crypto_equals`](../crypto.lm2#L80):**
+**Форма вызова [`apr_crypto_equals`](../crypto.lm2#L162):**
 
 ```lm2
 crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
@@ -2337,8 +2485,10 @@ crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `c.lmx_platform_extra_apr_util_readonly_apu_err_t_576cf8ed8f` | - structure результата |
-| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - pointer context |
+| `result` | `@@const_apu_err_t` | - structure результата |
+| `f` | `@const_apr_crypto_t` | - pointer context |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , const apr_crypto_t * f )
@@ -2348,7 +2498,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , con
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова [`apr_crypto_error`](../crypto.lm2#L63):**
+**Форма вызова [`apr_crypto_error`](../crypto.lm2#L383):**
 
 ```lm2
 crypto\apr_util\crypto_error(input_result input_f)
@@ -2366,8 +2516,10 @@ crypto\apr_util\crypto_error(input_result input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `modes` | `@@c.apr_hash_t` | - хеш-таблица ключевых режимов, привязанных к константам. |
-| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - context шифрования |
+| `modes` | `@@apr_hash_t` | - хеш-таблица ключевых режимов, привязанных к константам. |
+| `f` | `@const_apr_crypto_t` | - context шифрования |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * modes , const apr_crypto_t * f )
@@ -2377,7 +2529,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * mod
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова [`apr_crypto_get_block_key_modes`](../crypto.lm2#L312):**
+**Форма вызова [`apr_crypto_get_block_key_modes`](../crypto.lm2#L334):**
 
 ```lm2
 crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -2395,8 +2547,10 @@ crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `types` | `@@c.apr_hash_t` | - хэш-таблица type ключей, привязанных к константам. |
-| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - context шифрования |
+| `types` | `@@apr_hash_t` | - хэш-таблица type ключей, привязанных к константам. |
+| `f` | `@const_apr_crypto_t` | - context шифрования |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * types , const apr_crypto_t * f )
@@ -2406,7 +2560,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * typ
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова [`apr_crypto_get_block_key_types`](../crypto.lm2#L326):**
+**Форма вызова [`apr_crypto_get_block_key_types`](../crypto.lm2#L348):**
 
 ```lm2
 crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -2424,11 +2578,13 @@ crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_56b7960931` | - pointer на структуру драйвера. |
-| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - имя водителя |
-| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - array parameter инициализации |
-| `result` | `c.lmx_platform_extra_apr_util_readonly_apu_err_t_576cf8ed8f` | - результат и сообщение об ошибке при сбое |
-| `pool` | `@c.apr_pool_t` | - (процессный) пул для регистрации очистки |
+| `driver` | `@@const_apr_crypto_driver_t` | - pointer на структуру драйвера. |
+| `name` | `const_char_ptr` | - имя водителя |
+| `params` | `const_char_ptr` | - array parameter инициализации |
+| `result` | `@@const_apu_err_t` | - результат и сообщение об ошибке при сбое |
+| `pool` | `@apr_pool_t` | - (процессный) пул для регистрации очистки |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_driver ( const apr_crypto_driver_t * * driver , const char * name , const char * params , const apu_err_t * * result , apr_pool_t * pool )
@@ -2441,7 +2597,7 @@ OpenSSL: в настоящее время параметры не поддерж
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-**Форма вызова [`apr_crypto_get_driver`](../crypto.lm2#L49):**
+**Форма вызова [`apr_crypto_get_driver`](../crypto.lm2#L369):**
 
 ```lm2
 crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
@@ -2459,7 +2615,9 @@ crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_res
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | - пул для регистрации любых очисток при завершении работы и т. д. |
+| `pool` | `@apr_pool_t` | - пул для регистрации любых очисток при завершении работы и т. д. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
@@ -2469,7 +2627,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
 
 **Результат:** APR_NOTIMPL в случае отсутствия поддержки шифрования.
 
-**Форма вызова [`apr_crypto_init`](../crypto.lm2#L362):**
+**Форма вызова [`apr_crypto_init`](../crypto.lm2#L479):**
 
 ```lm2
 crypto\apr_util\crypto_init(input_pool)
@@ -2487,10 +2645,12 @@ crypto\apr_util\crypto_init(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `@@c.apr_crypto_key_t` | Ключ вернулся, см. примечание. |
-| `rec` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_rec_t_363c858ed8` | Ключевая record, из которой будет получен ключ. |
-| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | context, который нужно использовать. |
-| `p` | `@c.apr_pool_t` | Бассейн для использования. |
+| `key` | `@@apr_crypto_key_t` | Ключ вернулся, см. примечание. |
+| `rec` | `@const_apr_crypto_key_rec_t` | Ключевая record, из которой будет получен ключ. |
+| `f` | `@const_apr_crypto_t` | context, который нужно использовать. |
+| `p` | `@apr_pool_t` | Бассейн для использования. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_key ( apr_crypto_key_t * * key , const apr_crypto_key_rec_t * rec , const apr_crypto_t * f , apr_pool_t * p )
@@ -2504,7 +2664,7 @@ APR_ENOTIMPL, если не реализовано.
 Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
 *ключ не NULL, *ключ должен указывать на ранее созданную structure.
 
-**Форма вызова [`apr_crypto_key`](../crypto.lm2#L234):**
+**Форма вызова [`apr_crypto_key`](../crypto.lm2#L297):**
 
 ```lm2
 crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -2522,10 +2682,12 @@ crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@@c.apr_crypto_t` | - здесь будет записан pointer context |
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - драйвер для использования |
-| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - array ключевых parameter |
-| `pool` | `@c.apr_pool_t` | - пул процессов |
+| `f` | `@@apr_crypto_t` | - здесь будет записан pointer context |
+| `driver` | `@const_apr_crypto_driver_t` | - драйвер для использования |
+| `params` | `const_char_ptr` | - array ключевых parameter |
+| `pool` | `@apr_pool_t` | - пул процессов |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_crypto_driver_t * driver , const char * params , apr_pool_t * pool )
@@ -2535,7 +2697,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_cr
 
 **Результат:** APR_EINVAL, если f, driver или pool равен NULL. APR_ENOENGINE, если указанный криптографический механизм не существует. APR_EINITENGINE, если этот механизм невозможно инициализировать.
 
-**Форма вызова [`apr_crypto_make`](../crypto.lm2#L297):**
+**Форма вызова [`apr_crypto_make`](../crypto.lm2#L319):**
 
 ```lm2
 crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
@@ -2554,7 +2716,9 @@ crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@` | - buffer для обнуления |
-| `size` | `c.apr_size_t` | - размер buffer для обнуления |
+| `size` | `apr_size_t` | - размер buffer для обнуления |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t size )
@@ -2562,9 +2726,9 @@ APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t siz
 
 Обнулить переданный buffer так, чтобы compiler не мог удалить это обнуление при оптимизации.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_crypto_memzero`](../crypto.lm2#L153):**
+**Форма вызова [`apr_crypto_memzero`](../crypto.lm2#L175):**
 
 ```lm2
 crypto\apr_util\crypto_memzero(input_buffer input_size)
@@ -2582,18 +2746,20 @@ crypto\apr_util\crypto_memzero(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `@@c.apr_crypto_key_t` | Ключ вернулся, см. примечание. |
-| `ivSize` | `@c.apr_size_t` | Размер вектора инициализации будет возвращен в зависимости от того, подходит ли IV для этого type шифрования. |
-| `pass` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Используемая парольная фраза. |
-| `passLen` | `c.apr_size_t` | Длина парольной фразы в byte |
-| `salt` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Соль, которую можно использовать. |
-| `saltLen` | `c.apr_size_t` | Длина соли в byte |
-| `type` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_block_key_type_e_5754522455` | 3DES_192, AES_128, AES_192, AES_256. |
-| `mode` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_block_key_mode_e_cb073f716e` | Электронная кодовая книга/цепочка блоков шифров. |
-| `doPad` | `c.lmx_platform_extra_apr_util_readonly_int_74f5de256b` | Подложите при необходимости. |
-| `iterations` | `c.lmx_platform_extra_apr_util_readonly_int_74f5de256b` | Количество итераций для использования в алгоритме |
-| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | context, который нужно использовать. |
-| `p` | `@c.apr_pool_t` | Бассейн для использования. |
+| `key` | `@@apr_crypto_key_t` | Ключ вернулся, см. примечание. |
+| `ivSize` | `@apr_size_t` | Размер вектора инициализации будет возвращен в зависимости от того, подходит ли IV для этого type шифрования. |
+| `pass` | `const_char_ptr` | Используемая парольная фраза. |
+| `passLen` | `apr_size_t` | Длина парольной фразы в byte |
+| `salt` | `const_uchar_ptr` | Соль, которую можно использовать. |
+| `saltLen` | `apr_size_t` | Длина соли в byte |
+| `type` | `const_apr_crypto_block_key_type_e` | 3DES_192, AES_128, AES_192, AES_256. |
+| `mode` | `const_apr_crypto_block_key_mode_e` | Электронная кодовая книга/цепочка блоков шифров. |
+| `doPad` | `const_int` | Подложите при необходимости. |
+| `iterations` | `const_int` | Количество итераций для использования в алгоритме |
+| `f` | `@const_apr_crypto_t` | context, который нужно использовать. |
+| `p` | `@apr_pool_t` | Бассейн для использования. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_passphrase ( apr_crypto_key_t * * key , apr_size_t * ivSize , const char * pass , apr_size_t passLen , const unsigned char * salt , apr_size_t saltLen , const apr_crypto_block_key_type_e type , const apr_crypto_block_key_mode_e mode , const int doPad , const int iterations , const apr_crypto_t * f , apr_pool_t * p )
@@ -2626,7 +2792,9 @@ crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - драйвер для использования |
+| `driver` | `@const_apr_crypto_driver_t` | - драйвер для использования |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * driver )
@@ -2638,7 +2806,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * d
 
 Примечание. Ожидается, что после завершения работы function инициализации можно будет вызвать снова.
 
-**Форма вызова [`apr_crypto_shutdown`](../crypto.lm2#L17):**
+**Форма вызова [`apr_crypto_shutdown`](../crypto.lm2#L491):**
 
 ```lm2
 crypto\apr_util\crypto_shutdown(input_driver)
@@ -2656,8 +2824,10 @@ crypto\apr_util\crypto_shutdown(input_driver)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string для сравнения |
-| `mask` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Символы mask (произвольный максимум — символы 256):  '\@' – заглавная буква '\$' – строчная буква '\&' – шестнадцатеричная цифра '#' – цифра '~' – цифра или пробел '*' – проглотить оставшиеся символы |
+| `data` | `const_char_ptr` | string для сравнения |
+| `mask` | `const_char_ptr` | Символы mask (произвольный максимум — символы 256):  '\@' – заглавная буква '\$' – строчная буква '\&' – шестнадцатеричная цифра '#' – цифра '~' – цифра или пробел '*' – проглотить оставшиеся символы |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
@@ -2667,7 +2837,7 @@ APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
 
 **Результат:** 1, если string совпадает, 0 в противном случае.
 
-**Форма вызова [`apr_date_checkmask`](../os.lm2#L11318):**
+**Форма вызова [`apr_date_checkmask`](../os.lm2#L13987):**
 
 ```lm2
 os\time\apr_util\date_checkmask(input_data input_mask)
@@ -2685,7 +2855,9 @@ os\time\apr_util\date_checkmask(input_data input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `date` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Дата в одном из трех format, указанных выше. |
+| `date` | `const_char_ptr` | Дата в одном из трех format, указанных выше. |
+
+**Тип результата LMX:** `apr_time_t`.
 
 ```c
 APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
@@ -2699,7 +2871,7 @@ Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
 
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-**Форма вызова [`apr_date_parse_http`](../os.lm2#L11330):**
+**Форма вызова [`apr_date_parse_http`](../os.lm2#L13999):**
 
 ```lm2
 os\time\apr_util\date_parse_http(input_date)
@@ -2717,7 +2889,9 @@ os\time\apr_util\date_parse_http(input_date)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `date` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Дата в одном из format выше |
+| `date` | `const_char_ptr` | Дата в одном из format выше |
+
+**Тип результата LMX:** `apr_time_t`.
 
 ```c
 APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
@@ -2736,7 +2910,7 @@ Sun Nov 6 08:49:37 1994       ; ANSI C format asctime() Sun, 6 ноя 1994 08:49
 
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L11339):**
+**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L14008):**
 
 ```lm2
 os\time\apr_util\date_parse_rfc(input_date)
@@ -2754,9 +2928,11 @@ os\time\apr_util\date_parse_rfc(input_date)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - соединение для проверки |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - соединение для проверки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle )
@@ -2766,7 +2942,7 @@ check_conn: проверить состояние подключения к ба
 
 **Результат:** APR_SUCCESS или ошибка
 
-**Форма вызова [`apr_dbd_check_conn`](../db.lm2#L17799):**
+**Форма вызова [`apr_dbd_check_conn`](../db.lm2#L21676):**
 
 ```lm2
 db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
@@ -2784,8 +2960,10 @@ db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - структура драйвера. |
-| `handle` | `@c.apr_dbd_t` | - ручка для закрытия |
+| `driver` | `@const_apr_dbd_driver_t` | - структура драйвера. |
+| `handle` | `@apr_dbd_t` | - ручка для закрытия |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
@@ -2795,7 +2973,7 @@ apr_dbd_close: закрыть соединение с серверной час�
 
 **Результат:** APR_SUCCESS для статуса успеха или ошибки.
 
-**Форма вызова [`apr_dbd_close`](../db.lm2#L17593):**
+**Форма вызова [`apr_dbd_close`](../db.lm2#L21506):**
 
 ```lm2
 db\sql\apr_util\dbd_close(input_driver input_handle)
@@ -2813,11 +2991,13 @@ db\sql\apr_util\dbd_close(input_driver input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `row` | `@c.apr_dbd_row_t` | - pointer строки |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `row` | `@apr_dbd_row_t` | - pointer строки |
 | `col` | `int` | - номер записи |
-| `type` | `c.apr_dbd_type_e` | - type данных, которые нужно получить |
+| `type` | `apr_dbd_type_e` | - type данных, которые нужно получить |
 | `data` | `@` | - pointer на данные, выделенные вызывающим объектом |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver , apr_dbd_row_t * row , int col , apr_dbd_type_e type , void * data )
@@ -2827,7 +3007,7 @@ apr_dbd_datum_get: получить двоичную запись из стро�
 
 **Результат:** APR_SUCCESS в случае успеха, APR_ENOENT, если данные NULL или APR_EGENERAL.
 
-**Форма вызова [`apr_dbd_datum_get`](../db.lm2#L17899):**
+**Форма вызова [`apr_dbd_datum_get`](../db.lm2#L21492):**
 
 ```lm2
 db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
@@ -2845,9 +3025,11 @@ db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `handle` | `@apr_dbd_t` | - связь |
 | `errnum` | `int` | - error code из операции, которая вернула ошибку |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_error ( const apr_dbd_driver_t * driver , apr_dbd_t * handle , int errnum )
@@ -2857,7 +3039,7 @@ apr_dbd_error: получить текущее сообщение об ошиб�
 
 **Результат:** текущее сообщение об ошибке базы данных или сообщение об errnum (зависит от реализации, игнорируется ли errnum)
 
-**Форма вызова [`apr_dbd_error`](../db.lm2#L17916):**
+**Форма вызова [`apr_dbd_error`](../db.lm2#L21536):**
 
 ```lm2
 db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
@@ -2875,10 +3057,12 @@ db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - пул для распределения результата |
-| `string` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - string для выхода |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - пул для распределения результата |
+| `string` | `const_char_ptr` | - string для выхода |
+| `handle` | `@apr_dbd_t` | - связь |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * string , apr_dbd_t * handle )
@@ -2888,7 +3072,7 @@ apr_dbd_escape: экранируйте string, чтобы ее можно был
 
 **Результат:** сбежавшая, безопасная string
 
-**Форма вызова [`apr_dbd_escape`](../db.lm2#L17624):**
+**Форма вызова [`apr_dbd_escape`](../db.lm2#L21602):**
 
 ```lm2
 db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
@@ -2906,9 +3090,11 @@ db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | - (процессный) пул для регистрации очистки |
-| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - имя водителя |
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_e4fdbdde14` | - pointer на структуру драйвера. |
+| `pool` | `@apr_pool_t` | - (процессный) пул для регистрации очистки |
+| `name` | `const_char_ptr` | - имя водителя |
+| `driver` | `@@const_apr_dbd_driver_t` | - pointer на структуру драйвера. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_get_driver ( apr_pool_t * pool , const char * name , const apr_dbd_driver_t * * driver )
@@ -2918,7 +3104,7 @@ apr_dbd_get_driver: получить структуру драйвера для 
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-**Форма вызова [`apr_dbd_get_driver`](../db.lm2#L18048):**
+**Форма вызова [`apr_dbd_get_driver`](../db.lm2#L21418):**
 
 ```lm2
 db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
@@ -2936,9 +3122,11 @@ db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `row` | `@c.apr_dbd_row_t` | - pointer строки |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `row` | `@apr_dbd_row_t` | - pointer строки |
 | `col` | `int` | - номер записи |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_get_entry ( const apr_dbd_driver_t * driver , apr_dbd_row_t * row , int col )
@@ -2948,7 +3136,7 @@ apr_dbd_get_entry: получить запись из строки
 
 **Результат:** значение из строки или NULL, если столбец выходит за пределы.
 
-**Форма вызова [`apr_dbd_get_entry`](../db.lm2#L17997):**
+**Форма вызова [`apr_dbd_get_entry`](../db.lm2#L21472):**
 
 ```lm2
 db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
@@ -2966,9 +3154,11 @@ db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `res` | `@c.apr_dbd_results_t` | - pointer набора результатов |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `res` | `@apr_dbd_results_t` | - pointer набора результатов |
 | `col` | `int` | - номер записи |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_get_name ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res , int col )
@@ -2978,7 +3168,7 @@ apr_dbd_get_name: получить имя записи из набора рез�
 
 **Результат:** имя записи или NULL, если столбец выходит за пределы.
 
-**Форма вызова [`apr_dbd_get_name`](../db.lm2#L18013):**
+**Форма вызова [`apr_dbd_get_name`](../db.lm2#L21456):**
 
 ```lm2
 db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
@@ -2996,11 +3186,13 @@ db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - пул для выделения строки |
-| `res` | `@c.apr_dbd_results_t` | - pointer набора результатов |
-| `row` | `@@c.apr_dbd_row_t` | - pointer на pointer строки.  При входе может указывать на NULL. |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - пул для выделения строки |
+| `res` | `@apr_dbd_results_t` | - pointer набора результатов |
+| `row` | `@@apr_dbd_row_t` | - pointer на pointer строки.  При входе может указывать на NULL. |
 | `rownum` | `int` | - номер строки (считая от 1), либо -1 для "next row". Игнорируется, если произвольный доступ не поддерживается. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_get_row ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_results_t * res , apr_dbd_row_t * * row , int rownum )
@@ -3010,7 +3202,7 @@ apr_dbd_get_row: получить строку из набора результ�
 
 **Результат:** 0 — успех, -1 — число строк выходит за пределы допустимого диапазона или данные завершены.
 
-**Форма вызова [`apr_dbd_get_row`](../db.lm2#L17839):**
+**Форма вызова [`apr_dbd_get_row`](../db.lm2#L21660):**
 
 ```lm2
 db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
@@ -3028,7 +3220,9 @@ db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_ro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | - пул для регистрации любых очисток при завершении работы и т. д. |
+| `pool` | `@apr_pool_t` | - пул для регистрации любых очисток при завершении работы и т. д. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
@@ -3036,9 +3230,9 @@ APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
 
 apr_dbd_init: выполнить однократную инициализацию. Звоните только один раз.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbd_init`](../db.lm2#L18059):**
+**Форма вызова [`apr_dbd_init`](../db.lm2#L21881):**
 
 ```lm2
 db\sql\apr_util\dbd_init(input_pool)
@@ -3056,7 +3250,9 @@ db\sql\apr_util\dbd_init(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
@@ -3066,7 +3262,7 @@ apr_dbd_name: узнать имя драйвера
 
 **Результат:** - имя
 
-**Форма вызова [`apr_dbd_name`](../db.lm2#L17579):**
+**Форма вызова [`apr_dbd_name`](../db.lm2#L21893):**
 
 ```lm2
 db\sql\apr_util\dbd_name(input_driver)
@@ -3084,8 +3280,10 @@ db\sql\apr_util\dbd_name(input_driver)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `handle` | `@c.apr_dbd_t` | - Ручка apr_dbd |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `handle` | `@apr_dbd_t` | - Ручка apr_dbd |
+
+**Тип результата LMX:** `@`.
 
 ```c
 APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
@@ -3095,7 +3293,7 @@ apr_dbd_native_handle: получить собственный handle базов
 
 **Результат:** - родная ручка
 
-**Форма вызова [`apr_dbd_native_handle`](../db.lm2#L17606):**
+**Форма вызова [`apr_dbd_native_handle`](../db.lm2#L21519):**
 
 ```lm2
 db\sql\apr_util\dbd_native_handle(input_driver input_handle)
@@ -3113,8 +3311,10 @@ db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `res` | `@c.apr_dbd_results_t` | - набор результатов. |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `res` | `@apr_dbd_results_t` | - набор результатов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
@@ -3124,7 +3324,7 @@ apr_dbd_num_cols: получить количество столбцов в на
 
 **Результат:** количество столбцов
 
-**Форма вызова [`apr_dbd_num_cols`](../db.lm2#L17775):**
+**Форма вызова [`apr_dbd_num_cols`](../db.lm2#L21432):**
 
 ```lm2
 db\sql\apr_util\dbd_num_cols(input_driver input_res)
@@ -3142,8 +3342,10 @@ db\sql\apr_util\dbd_num_cols(input_driver input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `res` | `@c.apr_dbd_results_t` | - набор результатов. |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `res` | `@apr_dbd_results_t` | - набор результатов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
@@ -3153,7 +3355,7 @@ apr_dbd_num_tuples: получить количество строк в набо
 
 **Результат:** количество строк или -1, если результаты асинхронные
 
-**Форма вызова [`apr_dbd_num_tuples`](../db.lm2#L17783):**
+**Форма вызова [`apr_dbd_num_tuples`](../db.lm2#L21440):**
 
 ```lm2
 db\sql\apr_util\dbd_num_tuples(input_driver input_res)
@@ -3171,10 +3373,12 @@ db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - структура драйвера. |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - argument драйвера (зависят от реализации) |
-| `handle` | `@@c.apr_dbd_t` | - pointer на handle возврата |
+| `driver` | `@const_apr_dbd_driver_t` | - структура драйвера. |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `params` | `const_char_ptr` | - argument драйвера (зависят от реализации) |
+| `handle` | `@@apr_dbd_t` | - pointer на handle возврата |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_open ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle )
@@ -3186,7 +3390,7 @@ apr_dbd_open: открыть соединение с серверной част
 
 см.: apr_dbd_open_ex
 
-**Форма вызова [`apr_dbd_open`](../db.lm2#L18031):**
+**Форма вызова [`apr_dbd_open`](../db.lm2#L21640):**
 
 ```lm2
 db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
@@ -3204,11 +3408,13 @@ db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - структура драйвера. |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - argument драйвера (зависят от реализации) |
-| `handle` | `@@c.apr_dbd_t` | - pointer на handle возврата |
-| `error` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - описательная ошибка. |
+| `driver` | `@const_apr_dbd_driver_t` | - структура драйвера. |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `params` | `const_char_ptr` | - argument драйвера (зависят от реализации) |
+| `handle` | `@@apr_dbd_t` | - pointer на handle возврата |
+| `error` | `const_char_ptr_ptr` | - описательная ошибка. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_open_ex ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle , const char * * error )
@@ -3226,7 +3432,7 @@ MySQL: параметры могут иметь ключи "host", "port", "user
 
 **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
-**Форма вызова [`apr_dbd_open_ex`](../db.lm2#L17819):**
+**Форма вызова [`apr_dbd_open_ex`](../db.lm2#L21622):**
 
 ```lm2
 db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
@@ -3244,12 +3450,14 @@ db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
 | `nrows` | `@int` | - количество затронутых строк. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
-| `args` | `c.lmx_platform_extra_apr_util_readonly_void_6a5772359d` | - двоичные аргументы для подготовленного оператора |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `args` | `const_void_ptr_ptr` | - двоичные аргументы для подготовленного оператора |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , const void * * args )
@@ -3259,7 +3467,7 @@ apr_dbd_pbquery: запрос с использованием подготовл
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pbquery`](../db.lm2#L17761):**
+**Форма вызова [`apr_dbd_pbquery`](../db.lm2#L21763):**
 
 ```lm2
 db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
@@ -3277,13 +3485,15 @@ db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
+| `res` | `@@apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
-| `args` | `c.lmx_platform_extra_apr_util_readonly_void_6a5772359d` | - двоичные аргументы для подготовленного оператора |
+| `args` | `const_void_ptr_ptr` | - двоичные аргументы для подготовленного оператора |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , const void * * args )
@@ -3293,7 +3503,7 @@ apr_dbd_pbselect: выберите, используя подготовленн�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pbselect`](../db.lm2#L17981):**
+**Форма вызова [`apr_dbd_pbselect`](../db.lm2#L21805):**
 
 ```lm2
 db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
@@ -3311,13 +3521,15 @@ db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
 | `nrows` | `@int` | - количество затронутых строк. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `nargs` | `int` | - игнорируется (только для обратной совместимости) |
-| `args` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - аргументы подготовленного оператора |
+| `args` | `const_char_ptr_ptr` | - аргументы подготовленного оператора |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , int nargs , const char * * args )
@@ -3327,7 +3539,7 @@ apr_dbd_pquery: запрос с использованием подготовл�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pquery`](../db.lm2#L17863):**
+**Форма вызова [`apr_dbd_pquery`](../db.lm2#L21741):**
 
 ```lm2
 db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
@@ -3345,12 +3557,14 @@ db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - пул для распределения результата |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `query` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - запрос SQL |
-| `label` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - Ярлык для подготовленного заявления. используйте NULL для временных подготовленных операторов (например, в запросе в httpd) |
-| `statement` | `@@c.apr_dbd_prepared_t` | - заявление подготовить.  Может указывать на ноль при входе. |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - пул для распределения результата |
+| `handle` | `@apr_dbd_t` | - связь |
+| `query` | `const_char_ptr` | - запрос SQL |
+| `label` | `const_char_ptr` | - Ярлык для подготовленного заявления. используйте NULL для временных подготовленных операторов (например, в запросе в httpd) |
+| `statement` | `@@apr_dbd_prepared_t` | - заявление подготовить.  Может указывать на ноль при входе. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * query , const char * label , apr_dbd_prepared_t * * statement )
@@ -3369,7 +3583,7 @@ INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_prepare`](../db.lm2#L17663):**
+**Форма вызова [`apr_dbd_prepare`](../db.lm2#L21717):**
 
 ```lm2
 db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
@@ -3387,14 +3601,16 @@ db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
+| `res` | `@@apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
 | `nargs` | `int` | - игнорируется (только для обратной совместимости) |
-| `args` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - аргументы подготовленного оператора |
+| `args` | `const_char_ptr_ptr` | - аргументы подготовленного оператора |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , int nargs , const char * * args )
@@ -3404,7 +3620,7 @@ apr_dbd_pselect: выберите с помощью подготовленног
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pselect`](../db.lm2#L17689):**
+**Форма вызова [`apr_dbd_pselect`](../db.lm2#L21854):**
 
 ```lm2
 db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
@@ -3422,14 +3638,16 @@ db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
 | `nrows` | `@int` | - количество затронутых строк. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
@@ -3453,15 +3671,17 @@ apr_dbd_pvbquery: запрос с использованием подготов�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
+| `res` | `@@apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
@@ -3485,14 +3705,16 @@ apr_dbd_pvbselect: выберите, используя подготовленн
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
 | `nrows` | `@int` | - количество затронутых строк. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
@@ -3516,15 +3738,17 @@ apr_dbd_pvquery: запрос с использованием подготовл
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `res` | `@@c.apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
-| `statement` | `@c.apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
+| `res` | `@@apr_dbd_results_t` | - pointer на результаты запроса.  При входе может указывать на NULL. |
+| `statement` | `@apr_dbd_prepared_t` | - подготовленный оператор для выполнения |
 | `random` | `int` | - Поддерживать ли произвольный доступ к результатам |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
@@ -3548,10 +3772,12 @@ apr_dbd_pvselect: выберите с помощью подготовленно�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `handle` | `@c.apr_dbd_t` | - связь |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `handle` | `@apr_dbd_t` | - связь |
 | `nrows` | `@int` | - количество затронутых строк. |
-| `statement` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - оператор SQL для выполнения |
+| `statement` | `const_char_ptr` | - оператор SQL для выполнения |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t * handle , int * nrows , const char * statement )
@@ -3561,7 +3787,7 @@ apr_dbd_query: выполнить запрос SQL, который не возв
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_query`](../db.lm2#L17739):**
+**Форма вызова [`apr_dbd_query`](../db.lm2#L21554):**
 
 ```lm2
 db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
@@ -3579,12 +3805,14 @@ db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - пул для распределения набора результатов |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `res` | `@@c.apr_dbd_results_t` | - pointer на pointer набора результатов.  При входе может указывать на NULL. |
-| `statement` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - оператор SQL для выполнения |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - пул для распределения набора результатов |
+| `handle` | `@apr_dbd_t` | - связь |
+| `res` | `@@apr_dbd_results_t` | - pointer на pointer набора результатов.  При входе может указывать на NULL. |
+| `statement` | `const_char_ptr` | - оператор SQL для выполнения |
 | `random` | `int` | - 1 для поддержки произвольного доступа к результатам (поиск любой строки); 0 для поддержки только циклического перебора результатов по порядку (асинхронный доступ — быстрее) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_select ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , const char * statement , int random )
@@ -3594,7 +3822,7 @@ apr_dbd_select: выполнить запрос SQL, который возвра
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_select`](../db.lm2#L17957):**
+**Форма вызова [`apr_dbd_select`](../db.lm2#L21828):**
 
 ```lm2
 db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
@@ -3612,10 +3840,12 @@ db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - рабочий бассейн |
-| `handle` | `@c.apr_dbd_t` | - связь |
-| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - база данных для выбора |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - рабочий бассейн |
+| `handle` | `@apr_dbd_t` | - связь |
+| `name` | `const_char_ptr` | - база данных для выбора |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * name )
@@ -3625,7 +3855,7 @@ apr_dbd_set_dbname: выберите имя базы данных. Может б
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_set_dbname`](../db.lm2#L17721):**
+**Форма вызова [`apr_dbd_set_dbname`](../db.lm2#L21694):**
 
 ```lm2
 db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
@@ -3643,9 +3873,11 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | — |
-| `trans` | `@c.apr_dbd_transaction_t` | - сделка. |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | — |
+| `trans` | `@apr_dbd_transaction_t` | - сделка. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_transaction_t * trans )
@@ -3655,7 +3887,7 @@ apr_dbd_transaction_end: завершить транзакцию (фиксаци
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_transaction_end`](../db.lm2#L17879):**
+**Форма вызова [`apr_dbd_transaction_end`](../db.lm2#L21870):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
@@ -3673,8 +3905,10 @@ db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `trans` | `@c.apr_dbd_transaction_t` | - сделка |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `trans` | `@apr_dbd_transaction_t` | - сделка |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driver , apr_dbd_transaction_t * trans )
@@ -3684,7 +3918,7 @@ apr_dbd_transaction_mode_get: получить режим транзакции
 
 **Результат:** способ транзакции
 
-**Форма вызова [`apr_dbd_transaction_mode_get`](../db.lm2#L17703):**
+**Форма вызова [`apr_dbd_transaction_mode_get`](../db.lm2#L21568):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
@@ -3702,9 +3936,11 @@ db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `trans` | `@c.apr_dbd_transaction_t` | - сделка |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `trans` | `@apr_dbd_transaction_t` | - сделка |
 | `mode` | `int` | - новый режим транзакции |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_mode_set ( const apr_dbd_driver_t * driver , apr_dbd_transaction_t * trans , int mode )
@@ -3714,7 +3950,7 @@ apr_dbd_transaction_mode_set: установить режим транзакци
 
 **Результат:** режим транзакции, действующий после звонка
 
-**Форма вызова [`apr_dbd_transaction_mode_set`](../db.lm2#L17640):**
+**Форма вызова [`apr_dbd_transaction_mode_set`](../db.lm2#L21584):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
@@ -3732,10 +3968,12 @@ db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - водитель |
-| `pool` | `@c.apr_pool_t` | - пул для использования сообщений об ошибках (если таковые имеются). |
-| `handle` | `@c.apr_dbd_t` | - соединение с БД |
-| `trans` | `@@c.apr_dbd_transaction_t` | - ptr к транзакции.  Может быть нулевым при входе |
+| `driver` | `@const_apr_dbd_driver_t` | - водитель |
+| `pool` | `@apr_pool_t` | - пул для использования сообщений об ошибках (если таковые имеются). |
+| `handle` | `@apr_dbd_t` | - соединение с БД |
+| `trans` | `@@apr_dbd_transaction_t` | - ptr к транзакции.  Может быть нулевым при входе |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_transaction_t * * trans )
@@ -3747,7 +3985,7 @@ apr_dbd_transaction_start: начать транзакцию. Может быт�
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_transaction_start`](../db.lm2#L17934):**
+**Форма вызова [`apr_dbd_transaction_start`](../db.lm2#L21781):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
@@ -3765,7 +4003,7 @@ db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных, которую нужно закрыть |
+| `dbm` | `@apr_dbm_t` | База данных, которую нужно закрыть |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
@@ -3773,9 +4011,9 @@ APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
 
 Закройте файл dbm, ранее открытый apr_dbm_open.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_dbm_close`](../db.lm2#L655):**
+**Форма вызова [`apr_dbm_close`](../db.lm2#L845):**
 
 ```lm2
 db\apr_util\dbm_close(input_dbm)
@@ -3793,8 +4031,10 @@ db\apr_util\dbm_close(input_dbm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `key` | `c.apr_datum_t` | Ключевые данные record, которую нужно удалить |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `key` | `apr_datum_t` | Ключевые данные record, которую нужно удалить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key )
@@ -3802,9 +4042,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key 
 
 Удаление значения record dbm по ключу Удаление несуществующей record не является ошибкой.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_delete`](../db.lm2#L70):**
+**Форма вызова [`apr_dbm_delete`](../db.lm2#L260):**
 
 ```lm2
 db\apr_util\dbm_delete(input_dbm input_key)
@@ -3822,8 +4062,10 @@ db\apr_util\dbm_delete(input_dbm input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `key` | `c.apr_datum_t` | Данные, описывающие ключ к тестированию |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `key` | `apr_datum_t` | Данные, описывающие ключ к тестированию |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
@@ -3831,9 +4073,9 @@ APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
 
 Поиск ключа в базе данных
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_dbm_exists`](../db.lm2#L82):**
+**Форма вызова [`apr_dbm_exists`](../db.lm2#L272):**
 
 ```lm2
 db\apr_util\dbm_exists(input_dbm input_key)
@@ -3851,9 +4093,11 @@ db\apr_util\dbm_exists(input_dbm input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `key` | `c.apr_datum_t` | Ключевые данные для поиска этой record |
-| `pvalue` | `@c.apr_datum_t` | Данные значения, полученные для этой record |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `key` | `apr_datum_t` | Ключевые данные для поиска этой record |
+| `pvalue` | `@apr_datum_t` | Данные значения, полученные для этой record |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t * pvalue )
@@ -3861,9 +4105,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key ,
 
 Получить значение record dbm по ключу
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_fetch`](../db.lm2#L112):**
+**Форма вызова [`apr_dbm_fetch`](../db.lm2#L302):**
 
 ```lm2
 db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
@@ -3881,8 +4125,10 @@ db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `pkey` | `@c.apr_datum_t` | Ключевые данные первой record |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `pkey` | `@apr_datum_t` | Ключевые данные первой record |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
@@ -3890,9 +4136,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * 
 
 Получить первый ключ record из базы данных
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_firstkey`](../db.lm2#L125):**
+**Форма вызова [`apr_dbm_firstkey`](../db.lm2#L315):**
 
 ```lm2
 db\apr_util\dbm_firstkey(input_dbm input_pkey)
@@ -3910,8 +4156,8 @@ db\apr_util\dbm_firstkey(input_dbm input_pkey)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `data` | `c.apr_datum_t` | Данные для освобождения. |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `data` | `apr_datum_t` | Данные для освобождения. |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
@@ -3919,9 +4165,9 @@ APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
 
 Заранее выбросьте всю memory, связанную с apr_datum_t.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_dbm_freedatum`](../db.lm2#L58):**
+**Форма вызова [`apr_dbm_freedatum`](../db.lm2#L248):**
 
 ```lm2
 db\apr_util\dbm_freedatum(input_dbm input_data)
@@ -3939,10 +4185,10 @@ db\apr_util\dbm_freedatum(input_dbm input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Пул для распределения used1 и used2. |
-| `pathname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Путь, на основе которого создаются используемые имена. |
-| `used1` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Первое имя пути, используемое реализацией apr_dbm. |
-| `used2` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
+| `pool` | `@apr_pool_t` | Пул для распределения used1 и used2. |
+| `pathname` | `const_char_ptr` | Путь, на основе которого создаются используемые имена. |
+| `used1` | `const_char_ptr_ptr` | Первое имя пути, используемое реализацией apr_dbm. |
+| `used2` | `const_char_ptr_ptr` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pathname , const char * * used1 , const char * * used2 )
@@ -3950,9 +4196,9 @@ APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pa
 
 Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_dbm_get_usednames`](../db.lm2#L489):**
+**Форма вызова [`apr_dbm_get_usednames`](../db.lm2#L665):**
 
 ```lm2
 db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
@@ -3970,11 +4216,13 @@ db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Пул для распределения used1 и used2. |
-| `type` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | type DBM, о котором вам нужна информация @see apr_dbm_open_ex. |
-| `pathname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Путь, на основе которого создаются используемые имена. |
-| `used1` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Первое имя пути, используемое реализацией apr_dbm. |
-| `used2` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
+| `pool` | `@apr_pool_t` | Пул для распределения used1 и used2. |
+| `type` | `const_char_ptr` | type DBM, о котором вам нужна информация @see apr_dbm_open_ex. |
+| `pathname` | `const_char_ptr` | Путь, на основе которого создаются используемые имена. |
+| `used1` | `const_char_ptr_ptr` | Первое имя пути, используемое реализацией apr_dbm. |
+| `used2` | `const_char_ptr_ptr` | Второе имя пути, используемое apr_dbm. Если в конкретной реализации используется только один файл, ему будет присвоено значение NULL. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , const char * type , const char * pathname , const char * * used1 , const char * * used2 )
@@ -3984,7 +4232,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , cons
 
 **Результат:** Ошибка, если указанный type недействителен.
 
-**Форма вызова [`apr_dbm_get_usednames_ex`](../db.lm2#L445):**
+**Форма вызова [`apr_dbm_get_usednames_ex`](../db.lm2#L646):**
 
 ```lm2
 db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
@@ -4002,10 +4250,12 @@ db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
+| `dbm` | `@apr_dbm_t` | База данных |
 | `errcode` | `@int` | Значение ошибки, специфичное для DBM (для ведения журнала). Если это не требуется, это может быть NULL. |
 | `errbuf` | `@char` | Место для хранения текста ошибки |
-| `errbufsize` | `c.apr_size_t` | Размер предоставленного buffer |
+| `errbufsize` | `apr_size_t` | Размер предоставленного buffer |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char * errbuf , apr_size_t errbufsize )
@@ -4015,7 +4265,7 @@ APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char
 
 **Результат:** parameter errbuf для удобства.
 
-**Форма вызова [`apr_dbm_geterror`](../db.lm2#L150):**
+**Форма вызова [`apr_dbm_geterror`](../db.lm2#L340):**
 
 ```lm2
 db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
@@ -4033,8 +4283,10 @@ db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `pkey` | `@c.apr_datum_t` | Ключевые данные следующей record |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `pkey` | `@apr_datum_t` | Ключевые данные следующей record |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
@@ -4042,9 +4294,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * p
 
 Получить следующий ключ record из базы данных
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_nextkey`](../db.lm2#L132):**
+**Форма вызова [`apr_dbm_nextkey`](../db.lm2#L322):**
 
 ```lm2
 db\apr_util\dbm_nextkey(input_dbm input_pkey)
@@ -4062,11 +4314,13 @@ db\apr_util\dbm_nextkey(input_dbm input_pkey)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@@c.apr_dbm_t` | Недавно открытая база данных |
-| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя файла dbm, который нужно открыть. |
-| `mode` | `c.apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
-| `perm` | `c.apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
-| `cntxt` | `@c.apr_pool_t` | Пул, который будет использоваться при создании базы данных |
+| `dbm` | `@@apr_dbm_t` | Недавно открытая база данных |
+| `name` | `const_char_ptr` | Имя файла dbm, который нужно открыть. |
+| `mode` | `apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
+| `perm` | `apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
+| `cntxt` | `@apr_pool_t` | Пул, который будет использоваться при создании базы данных |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
@@ -4074,9 +4328,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * nam
 
 Откройте файл dbm по имени файла. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_open`](../db.lm2#L622):**
+**Форма вызова [`apr_dbm_open`](../db.lm2#L785):**
 
 ```lm2
 db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
@@ -4094,12 +4348,14 @@ db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@@c.apr_dbm_t` | Недавно открытая база данных |
-| `type` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | type DBM (не все могут быть доступны во время выполнения)  db для файлов Berkeley DB gdbm для файлов GDBM ndbm для файлов NDBM sdbm для файлов SDBM (всегда доступен) default для type DBM по умолчанию |
-| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя файла dbm, который нужно открыть. |
-| `mode` | `c.apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
-| `perm` | `c.apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
-| `cntxt` | `@c.apr_pool_t` | Пул, который будет использоваться при создании базы данных |
+| `dbm` | `@@apr_dbm_t` | Недавно открытая база данных |
+| `type` | `const_char_ptr` | type DBM (не все могут быть доступны во время выполнения)  db для файлов Berkeley DB gdbm для файлов GDBM ndbm для файлов NDBM sdbm для файлов SDBM (всегда доступен) default для type DBM по умолчанию |
+| `name` | `const_char_ptr` | Имя файла dbm, который нужно открыть. |
+| `mode` | `apr_int32_t` | Значение flag  APR_DBM_READONLY открыт для доступа read-only APR_DBM_READWRITE открыт для доступа read-write APR_DBM_RWCREATE открыт для чтения/записи, при необходимости создайте APR_DBM_RWTRUNC открыт для чтения/записи, обрежьте, если он уже существует |
+| `perm` | `apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
+| `cntxt` | `@apr_pool_t` | Пул, который будет использоваться при создании базы данных |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * type , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
@@ -4107,9 +4363,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * 
 
 Откройте файл dbm по имени файла и type DBM. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов. В apr-util 0.9 и 1.x type arg был нечувствителен к регистру. Это было крайне неэффективно, и начиная с 2.x имя базы данных должно быть указано в правильном регистре (нижний регистр для всех связанных поставщиков).
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_open_ex`](../db.lm2#L600):**
+**Форма вызова [`apr_dbm_open_ex`](../db.lm2#L812):**
 
 ```lm2
 db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
@@ -4127,9 +4383,11 @@ db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dbm` | `@c.apr_dbm_t` | База данных |
-| `key` | `c.apr_datum_t` | Ключевые данные для хранения этой record |
-| `value` | `c.apr_datum_t` | Значение, которое нужно сохранить в этой record. |
+| `dbm` | `@apr_dbm_t` | База данных |
+| `key` | `apr_datum_t` | Ключевые данные для хранения этой record |
+| `value` | `apr_datum_t` | Значение, которое нужно сохранить в этой record. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t value )
@@ -4137,9 +4395,9 @@ APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key ,
 
 Сохранение значения record dbm по ключу
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_store`](../db.lm2#L97):**
+**Форма вызова [`apr_dbm_store`](../db.lm2#L287):**
 
 ```lm2
 db\apr_util\dbm_store(input_dbm input_key input_value)
@@ -4157,16 +4415,16 @@ db\apr_util\dbm_store(input_dbm input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
-| `pfn` | `@c.apr_opt_fn_t` | — |
+| `szName` | `const_char_ptr` | — |
+| `pfn` | `@apr_opt_fn_t` | — |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_opt_fn_t * pfn )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_dynamic_fn_register`](../os.lm2#L1463):**
+**Форма вызова [`apr_dynamic_fn_register`](../os.lm2#L1913):**
 
 ```lm2
 os\apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -4186,7 +4444,9 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `szName` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@apr_opt_fn_t`.
 
 ```c
 APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
@@ -4194,9 +4454,9 @@ APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
 
 Частная function! не используйте!
 
-**Native result:** `apr_opt_fn_t *`.
+**Нативный результат:** `apr_opt_fn_t *`.
 
-**Форма вызова [`apr_dynamic_fn_retrieve`](../os.lm2#L1396):**
+**Форма вызова [`apr_dynamic_fn_retrieve`](../os.lm2#L1846):**
 
 ```lm2
 os\apr_util\dynamic_fn_retrieve(input_szName)
@@ -4214,9 +4474,9 @@ os\apr_util\dynamic_fn_retrieve(input_szName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Название крючка |
-| `aszPre` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | Все function в array-предшественнике |
-| `aszSucc` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | Все function в array-преемнике |
+| `szName` | `const_char_ptr` | Название крючка |
+| `aszPre` | `const_char_ptr_const_ptr` | Все function в array-предшественнике |
+| `aszSucc` | `const_char_ptr_const_ptr` | Все function в array-преемнике |
 
 ```c
 APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * const * aszPre , const char * const * aszSucc )
@@ -4224,9 +4484,9 @@ APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * co
 
 Выведите всю информацию о текущем хуке. Это используется в целях отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_debug_show`](../os.lm2#L1452):**
+**Форма вызова [`apr_hook_debug_show`](../os.lm2#L1902):**
 
 ```lm2
 os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -4250,9 +4510,9 @@ APU_DECLARE ( void ) apr_hook_deregister_all ( void )
 
 Удалить все зарегистрированные на данный момент function.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_deregister_all`](../os.lm2#L1519):**
+**Форма вызова [`apr_hook_deregister_all`](../os.lm2#L1969):**
 
 ```lm2
 os\apr_util\hook_deregister_all()
@@ -4276,9 +4536,9 @@ APU_DECLARE ( void ) apr_hook_sort_all ( void )
 
 Сортировка всех зарегистрированных function для данного хука.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_sort_all`](../os.lm2#L1525):**
+**Форма вызова [`apr_hook_sort_all`](../os.lm2#L1975):**
 
 ```lm2
 os\apr_util\hook_sort_all()
@@ -4296,8 +4556,8 @@ os\apr_util\hook_sort_all()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szHookName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хука, для которого зарегистрирована function. |
-| `aHooks` | `@@c.apr_array_header_t` | array, в котором хранятся все function для этого хука. |
+| `szHookName` | `const_char_ptr` | Имя хука, для которого зарегистрирована function. |
+| `aHooks` | `@@apr_array_header_t` | array, в котором хранятся все function для этого хука. |
 
 ```c
 APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_array_header_t * * aHooks )
@@ -4305,9 +4565,9 @@ APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_arra
 
 Зарегистрируйте function-перехватчик для сортировки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_sort_register`](../os.lm2#L1475):**
+**Форма вызова [`apr_hook_sort_register`](../os.lm2#L1925):**
 
 ```lm2
 os\apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -4325,11 +4585,11 @@ os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `ldap` | `@c.LDAP` | Ручка LDAP |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `ldap` | `@LDAP` | Ручка LDAP |
 | `option` | `int` | Опция LDAP_OPT_* для возврата |
 | `outvalue` | `@` | Возвращаемое значение (если есть) |
-| `result_err` | `@@c.apr_ldap_err_t` | structure apr_ldap_err_t содержала подробные результаты операции. |
+| `result_err` | `@@apr_ldap_err_t` | structure apr_ldap_err_t содержала подробные результаты операции. |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_get_option ( apr_pool_t * pool , LDAP * ldap , int option , void * outvalue , apr_ldap_err_t * * result_err )
@@ -4339,7 +4599,7 @@ APR LDAP получить function опции
 
 Эта function получает значения опций из данного сеанса LDAP, если он был указан. Он соответствует встроенной function ldap_get_option().
 
-**Native result:** `APU_DECLARE_LDAP ( int )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( int )`.
 
 **Форма вызова `apr_ldap_get_option`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4353,8 +4613,8 @@ APR LDAP получить function опции
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `result_err` | `@@c.apr_ldap_err_t` | Возвращенный результат |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `result_err` | `@@apr_ldap_err_t` | Возвращенный результат |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_info ( apr_pool_t * pool , apr_ldap_err_t * * result_err )
@@ -4364,7 +4624,7 @@ APR LDAP информационная function
 
 Эта function возвращает string, описывающую используемый в настоящее время набор инструментов LDAP. string помещается внутри result_err->reason.
 
-**Native result:** `APU_DECLARE_LDAP ( int )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( int )`.
 
 **Форма вызова `apr_ldap_info`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4378,12 +4638,12 @@ APR LDAP информационная function
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `ldap` | `@@c.LDAP` | Ручка LDAP |
-| `hostname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хоста, к которому необходимо подключиться. Это может быть либо имя DNS, либо адрес IP. |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `ldap` | `@@LDAP` | Ручка LDAP |
+| `hostname` | `const_char_ptr` | Имя хоста, к которому необходимо подключиться. Это может быть либо имя DNS, либо адрес IP. |
 | `portno` | `int` | Порт для подключения |
 | `secure` | `int` | Режим безопасности, который нужно установить |
-| `result_err` | `@@c.apr_ldap_err_t` | Возвращенный результат |
+| `result_err` | `@@apr_ldap_err_t` | Возвращенный результат |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_init ( apr_pool_t * pool , LDAP * * ldap , const char * hostname , int portno , int secure , apr_ldap_err_t * * result_err )
@@ -4400,7 +4660,7 @@ APR LDAP инициализация function
 
 APR_LDAP_NONE: Без шифрования. APR_LDAP_SSL: SSL encryption (ldaps://) APR_LDAP_STARTTLS: Принудительно использовать STARTTLS на ldap://. Инструментарий Novell может установить режим SSL только с помощью этой function. Чтобы обойти это ограничение, установите здесь режим SSL, если сертификаты клиента для каждого соединения отсутствуют, в противном случае установите здесь безопасный APR_LDAP_NONE, затем установите сертификаты клиента для каждого соединения, а затем установите режим SSL с помощью apr_ldap_set_option(). Поскольку Novell не поддерживает клиентские сертификаты для каждого соединения, эта проблема решена, сохраняя при этом совместимость с другими наборами инструментов LDAP.
 
-**Native result:** `APU_DECLARE_LDAP ( int )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( int )`.
 
 **Форма вызова `apr_ldap_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4414,7 +4674,9 @@ APR_LDAP_NONE: Без шифрования. APR_LDAP_SSL: SSL encryption (ldaps:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL-адрес для проверки |
+| `url` | `const_char_ptr` | URL-адрес для проверки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
@@ -4422,9 +4684,9 @@ APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
 
 Это URL URL-адрес ldap? ldap://
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_is_ldap_url`](../os.lm2#L1406):**
+**Форма вызова [`apr_ldap_is_ldap_url`](../os.lm2#L1856):**
 
 ```lm2
 os\apr_util\ldap_is_ldap_url(input_url)
@@ -4442,7 +4704,9 @@ os\apr_util\ldap_is_ldap_url(input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL-адрес для проверки |
+| `url` | `const_char_ptr` | URL-адрес для проверки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
@@ -4450,9 +4714,9 @@ APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
 
 Это URL URL-адрес socket ldap? лдапи://
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_is_ldapi_url`](../os.lm2#L1412):**
+**Форма вызова [`apr_ldap_is_ldapi_url`](../os.lm2#L1862):**
 
 ```lm2
 os\apr_util\ldap_is_ldapi_url(input_url)
@@ -4470,7 +4734,9 @@ os\apr_util\ldap_is_ldapi_url(input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL-адрес для проверки |
+| `url` | `const_char_ptr` | URL-адрес для проверки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
@@ -4478,9 +4744,9 @@ APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
 
 Это URL URL-адрес SSL ldap? ldaps://
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_is_ldaps_url`](../os.lm2#L1418):**
+**Форма вызова [`apr_ldap_is_ldaps_url`](../os.lm2#L1868):**
 
 ```lm2
 os\apr_util\ldap_is_ldaps_url(input_url)
@@ -4498,10 +4764,10 @@ os\apr_util\ldap_is_ldaps_url(input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `ld` | `@c.LDAP` | Соединительная ручка LDAP |
-| `bindDN` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Привязка DN будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
-| `bindPW` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль привязки, который будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `ld` | `@LDAP` | Соединительная ручка LDAP |
+| `bindDN` | `const_char_ptr` | Привязка DN будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
+| `bindPW` | `const_char_ptr` | Пароль привязки, который будет использоваться для любых привязок при поиске рефералов по этому соединению ldap. |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_add ( apr_pool_t * pool , LDAP * ld , const char * bindDN , const char * bindPW )
@@ -4515,7 +4781,7 @@ APR LDAP rebind_add function
 
 В пуле регистрируется очистка, позволяющая удалить эту запись при удалении пула. В качестве альтернативы можно вызвать apr_ldap_rebind_remove() для явного удаления записи по желанию.
 
-**Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
 **Форма вызова `apr_ldap_rebind_add`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4529,7 +4795,7 @@ APR LDAP rebind_add function
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Пул для использования при создании xref_lock. |
+| `pool` | `@apr_pool_t` | Пул для использования при создании xref_lock. |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_init ( apr_pool_t * pool )
@@ -4539,7 +4805,7 @@ APR LDAP Инициализировать повторную lock
 
 Эта function создает lock для управления доступом к списку внешних ссылок.
 
-**Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
 **Форма вызова `apr_ldap_rebind_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4553,7 +4819,7 @@ APR LDAP Инициализировать повторную lock
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ld` | `@c.LDAP` | Соединительная ручка LDAP |
+| `ld` | `@LDAP` | Соединительная ручка LDAP |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_remove ( LDAP * ld )
@@ -4565,7 +4831,7 @@ APR LDAP rebind_remove function
 
 Если эта function не удалена явно, она будет вызываться автоматически при очистке пула.
 
-**Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
 **Форма вызова `apr_ldap_rebind_remove`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4579,11 +4845,11 @@ APR LDAP rebind_remove function
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `ldap` | `@c.LDAP` | Ручка LDAP |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `ldap` | `@LDAP` | Ручка LDAP |
 | `option` | `int` | Опция LDAP_OPT_* для установки |
-| `invalue` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Значение для установки |
-| `result_err` | `@@c.apr_ldap_err_t` | structure apr_ldap_err_t содержала подробные результаты операции. |
+| `invalue` | `const_void_ptr` | Значение для установки |
+| `result_err` | `@@apr_ldap_err_t` | structure apr_ldap_err_t содержала подробные результаты операции. |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_set_option ( apr_pool_t * pool , LDAP * ldap , int option , const void * invalue , apr_ldap_err_t * * result_err )
@@ -4595,7 +4861,7 @@ APR LDAP установить function опции
 
 Если опция не поддерживается набором инструментов LDAP, эта function попытается применить устаревшие function для достижения того же эффекта, в зависимости от платформы.
 
-**Native result:** `APU_DECLARE_LDAP ( int )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( int )`.
 
 **Форма вызова `apr_ldap_set_option`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4618,7 +4884,7 @@ APR LDAP SSL function деинициализации
 Эта function удаляет любую настройку сертификата SSL, ранее установленную с помощью apr_ldap_ssl_init(). Его следует вызывать для очистки при попытке корректного перезапуска службы.
 в настоящее время мы не проверяем, был ли вызван apr_ldap_ssl_init() первым — вероятно, нам следует это сделать.
 
-**Native result:** `APU_DECLARE_LDAP ( int )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( int )`.
 
 **Форма вызова `apr_ldap_ssl_deinit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4632,10 +4898,10 @@ APR LDAP SSL function деинициализации
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `cert_auth_file` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя используемого сертификата может быть NULL. |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `cert_auth_file` | `const_char_ptr` | Имя используемого сертификата может быть NULL. |
 | `cert_file_type` | `int` | Указан type сертификата. Подробности см. в опции apr_ldap_set_option() APR_LDAP_OPT_TLS_CERT . |
-| `result_err` | `@@c.apr_ldap_err_t` | Возвращенный результат |
+| `result_err` | `@@apr_ldap_err_t` | Возвращенный результат |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_ssl_init ( apr_pool_t * pool , const char * cert_auth_file , int cert_file_type , apr_ldap_err_t * * result_err )
@@ -4651,7 +4917,7 @@ APR LDAP SSL Инициализация function
 
 Если поддержка SSL недоступна на этой платформе или при попытке установки сертификата возникла проблема, function вернет APR_EGENERAL. Дополнительную информацию об ошибках LDAP можно найти в result_err.
 
-**Native result:** `APU_DECLARE_LDAP ( int )`.
+**Нативный результат:** `APU_DECLARE_LDAP ( int )`.
 
 **Форма вызова `apr_ldap_ssl_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4665,10 +4931,12 @@ APR LDAP SSL Инициализация function
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `url_in` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL для анализа. |
-| `ludpp` | `@@c.apr_ldap_url_desc_t` | structure для возврата взорванного URL |
-| `result_err` | `@@c.apr_ldap_err_t` | structure результата операции |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `url_in` | `const_char_ptr` | URL для анализа. |
+| `ludpp` | `@@apr_ldap_url_desc_t` | structure для возврата взорванного URL |
+| `result_err` | `@@apr_ldap_err_t` | structure результата операции |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
@@ -4676,9 +4944,9 @@ APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in
 
 Разобрать LDAP URL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_url_parse`](../os.lm2#L1492):**
+**Форма вызова [`apr_ldap_url_parse`](../os.lm2#L1942):**
 
 ```lm2
 os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -4696,10 +4964,12 @@ os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
-| `url_in` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URL для анализа. |
-| `ludpp` | `@@c.apr_ldap_url_desc_t` | structure для возврата взорванного URL |
-| `result_err` | `@@c.apr_ldap_err_t` | structure результата операции |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+| `url_in` | `const_char_ptr` | URL для анализа. |
+| `ludpp` | `@@apr_ldap_url_desc_t` | structure для возврата взорванного URL |
+| `result_err` | `@@apr_ldap_err_t` | structure результата операции |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
@@ -4707,9 +4977,9 @@ APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * ur
 
 Разобрать LDAP URL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_url_parse_ext`](../os.lm2#L1501):**
+**Форма вызова [`apr_ldap_url_parse_ext`](../os.lm2#L1951):**
 
 ```lm2
 os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -4727,9 +4997,11 @@ os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_dfc78d81db` | Дайджест MD4 |
-| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | блок сообщений для использования |
-| `inputLen` | `c.apr_size_t` | Длина блока сообщения |
+| `digest` | `unsigned_char_array_APR_MD4_DIGESTSIZE` | Дайджест MD4 |
+| `input` | `const_uchar_ptr` | блок сообщений для использования |
+| `inputLen` | `apr_size_t` | Длина блока сообщения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , const unsigned char * input , apr_size_t inputLen )
@@ -4737,9 +5009,9 @@ APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE
 
 Вычисление дайджеста MD4
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4`](../hash.lm2#L150):**
+**Форма вызова [`apr_md4`](../hash.lm2#L305):**
 
 ```lm2
 hash\apr_util\md4(input_digest input_input input_inputLen)
@@ -4757,8 +5029,10 @@ hash\apr_util\md4(input_digest input_input input_inputLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_dfc78d81db` | Финальный дайджест MD4 |
-| `context` | `@c.apr_md4_ctx_t` | Контент MD4 мы дорабатываем. |
+| `digest` | `unsigned_char_array_APR_MD4_DIGESTSIZE` | Финальный дайджест MD4 |
+| `context` | `@apr_md4_ctx_t` | Контент MD4 мы дорабатываем. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , apr_md4_ctx_t * context )
@@ -4766,9 +5040,9 @@ APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGE
 
 Доработка MD4. Завершает операцию дайджеста сообщения MD4, записывая дайджест сообщения и обнуляя context.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_final`](../hash.lm2#L135):**
+**Форма вызова [`apr_md4_final`](../hash.lm2#L318):**
 
 ```lm2
 hash\apr_util\md4_final(input_digest input_context)
@@ -4786,7 +5060,9 @@ hash\apr_util\md4_final(input_digest input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_md4_ctx_t` | context MD4 для инициализации. |
+| `context` | `@apr_md4_ctx_t` | context MD4 для инициализации. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
@@ -4794,9 +5070,9 @@ APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
 
 MD4 Инициализируйте. Начинает операцию MD4, записывая новый context.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_init`](../hash.lm2#L343):**
+**Форма вызова [`apr_md4_init`](../hash.lm2#L423):**
 
 ```lm2
 hash\apr_util\md4_init(input_context)
@@ -4814,8 +5090,10 @@ hash\apr_util\md4_init(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_md4_ctx_t` | Содержимое MD4, для которого необходимо настроить перевод. |
-| `xlate` | `@c.apr_xlate_t` | handle перевода, используемый для этого context MD4. |
+| `context` | `@apr_md4_ctx_t` | Содержимое MD4, для которого необходимо настроить перевод. |
+| `xlate` | `@apr_xlate_t` | handle перевода, используемый для этого context MD4. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_xlate_t * xlate )
@@ -4823,9 +5101,9 @@ APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_x
 
 Настройка перевода MDr4. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_set_xlate`](../hash.lm2#L274):**
+**Форма вызова [`apr_md4_set_xlate`](../hash.lm2#L232):**
 
 ```lm2
 hash\apr_util\md4_set_xlate(input_context input_xlate)
@@ -4843,9 +5121,11 @@ hash\apr_util\md4_set_xlate(input_context input_xlate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_md4_ctx_t` | Содержимое MD4 для обновления. |
-| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | следующий блок сообщений для обновления |
-| `inputLen` | `c.apr_size_t` | Длина следующего блока сообщения |
+| `context` | `@apr_md4_ctx_t` | Содержимое MD4 для обновления. |
+| `input` | `const_uchar_ptr` | следующий блок сообщений для обновления |
+| `inputLen` | `apr_size_t` | Длина следующего блока сообщения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const unsigned char * input , apr_size_t inputLen )
@@ -4853,9 +5133,9 @@ APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const un
 
 MD4 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD4, обрабатывая другой блок сообщения и обновляя context.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_update`](../hash.lm2#L260):**
+**Форма вызова [`apr_md4_update`](../hash.lm2#L218):**
 
 ```lm2
 hash\apr_util\md4_update(input_context input_input input_inputLen)
@@ -4873,9 +5153,11 @@ hash\apr_util\md4_update(input_context input_input input_inputLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_c4be168666` | Финальный дайджест MD5 |
-| `input` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Блок сообщений, который нужно использовать |
-| `inputLen` | `c.apr_size_t` | Длина блока сообщения |
+| `digest` | `unsigned_char_array_APR_MD5_DIGESTSIZE` | Финальный дайджест MD5 |
+| `input` | `const_void_ptr` | Блок сообщений, который нужно использовать |
+| `inputLen` | `apr_size_t` | Длина блока сообщения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , const void * input , apr_size_t inputLen )
@@ -4883,9 +5165,9 @@ APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE
 
 MD5 за один шаг
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5`](../hash.lm2#L178):**
+**Форма вызова [`apr_md5`](../hash.lm2#L333):**
 
 ```lm2
 hash\apr_util\md5(input_digest input_input input_inputLen)
@@ -4903,10 +5185,12 @@ hash\apr_util\md5(input_digest input_input input_inputLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `password` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль для кодирования |
-| `salt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Соляная string, используемая для кодирования. |
+| `password` | `const_char_ptr` | Пароль для кодирования |
+| `salt` | `const_char_ptr` | Соляная string, используемая для кодирования. |
 | `result` | `@char` | string для хранения закодированного пароля. |
-| `nbytes` | `c.apr_size_t` | Размер buffer результатов |
+| `nbytes` | `apr_size_t` | Размер buffer результатов |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char * salt , char * result , apr_size_t nbytes )
@@ -4914,9 +5198,9 @@ APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char
 
 Зашифруйте пароль, используя алгоритм MD5.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_encode`](../hash.lm2#L38):**
+**Форма вызова [`apr_md5_encode`](../hash.lm2#L118):**
 
 ```lm2
 hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
@@ -4934,8 +5218,10 @@ hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_c4be168666` | Финальный дайджест MD5 |
-| `context` | `@c.apr_md5_ctx_t` | Контент MD5 мы дорабатываем. |
+| `digest` | `unsigned_char_array_APR_MD5_DIGESTSIZE` | Финальный дайджест MD5 |
+| `context` | `@apr_md5_ctx_t` | Контент MD5 мы дорабатываем. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , apr_md5_ctx_t * context )
@@ -4943,9 +5229,9 @@ APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGE
 
 Доработка MD5. Завершает операцию дайджеста сообщения MD5, записывая дайджест сообщения и обнуляя context.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_final`](../hash.lm2#L163):**
+**Форма вызова [`apr_md5_final`](../hash.lm2#L346):**
 
 ```lm2
 hash\apr_util\md5_final(input_digest input_context)
@@ -4963,7 +5249,9 @@ hash\apr_util\md5_final(input_digest input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_md5_ctx_t` | context MD5 для инициализации. |
+| `context` | `@apr_md5_ctx_t` | context MD5 для инициализации. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
@@ -4971,9 +5259,9 @@ APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
 
 MD5 Инициализируйте. Начинает операцию MD5, записывая новый context.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_init`](../hash.lm2#L354):**
+**Форма вызова [`apr_md5_init`](../hash.lm2#L434):**
 
 ```lm2
 hash\apr_util\md5_init(input_context)
@@ -4991,8 +5279,10 @@ hash\apr_util\md5_init(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_md5_ctx_t` | Содержимое MD5, для которого необходимо настроить перевод. |
-| `xlate` | `@c.apr_xlate_t` | handle перевода, используемый для этого context MD5. |
+| `context` | `@apr_md5_ctx_t` | Содержимое MD5, для которого необходимо настроить перевод. |
+| `xlate` | `@apr_xlate_t` | handle перевода, используемый для этого context MD5. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_xlate_t * xlate )
@@ -5000,9 +5290,9 @@ APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_x
 
 Настройка перевода MD5. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_set_xlate`](../hash.lm2#L304):**
+**Форма вызова [`apr_md5_set_xlate`](../hash.lm2#L262):**
 
 ```lm2
 hash\apr_util\md5_set_xlate(input_context input_xlate)
@@ -5020,9 +5310,11 @@ hash\apr_util\md5_set_xlate(input_context input_xlate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_md5_ctx_t` | Содержимое MD5 для обновления. |
-| `input` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | следующий блок сообщений для обновления |
-| `inputLen` | `c.apr_size_t` | Длина следующего блока сообщения |
+| `context` | `@apr_md5_ctx_t` | Содержимое MD5 для обновления. |
+| `input` | `const_void_ptr` | следующий блок сообщений для обновления |
+| `inputLen` | `apr_size_t` | Длина следующего блока сообщения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const void * input , apr_size_t inputLen )
@@ -5030,9 +5322,9 @@ APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const vo
 
 MD5 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD5, обрабатывая другой блок сообщения и обновляя context.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_update`](../hash.lm2#L290):**
+**Форма вызова [`apr_md5_update`](../hash.lm2#L248):**
 
 ```lm2
 hash\apr_util\md5_update(input_context input_input input_inputLen)
@@ -5050,12 +5342,14 @@ hash\apr_util\md5_update(input_context input_input input_inputLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@char` | данные для хранения на сервере |
-| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
-| `timeout` | `c.apr_uint32_t` | время, когда данные будут жить на сервере |
-| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `data_size` | `const_apr_size_t` | длина данных на эстафете |
+| `timeout` | `apr_uint32_t` | время, когда данные будут жить на сервере |
+| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5065,7 +5359,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ уже существует на сервере.
 
-**Форма вызова [`apr_memcache_add`](../db.lm2#L266):**
+**Форма вызова [`apr_memcache_add`](../db.lm2#L487):**
 
 ```lm2
 db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -5083,9 +5377,9 @@ db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_ti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data_pool` | `@c.apr_pool_t` | пул, из которого создаются хэши и их элементы |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `values` | `@@c.apr_hash_t` | хеш ключей и значений, к которым будет добавлен этот ключ |
+| `data_pool` | `@apr_pool_t` | пул, из которого создаются хэши и их элементы |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `values` | `@@apr_hash_t` | хеш ключей и значений, к которым будет добавлен этот ключ |
 
 ```c
 APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , const char * key , apr_hash_t * * values )
@@ -5093,9 +5387,9 @@ APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , con
 
 Добавьте ключ в хэш для запроса multiget, если хэш (*значение) равен NULL, он будет создан.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_memcache_add_multget_key`](../db.lm2#L422):**
+**Форма вызова [`apr_memcache_add_multget_key`](../db.lm2#L679):**
 
 ```lm2
 db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
@@ -5113,8 +5407,10 @@ db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
-| `server` | `@c.apr_memcache_server_t` | Сервер для добавления |
+| `mc` | `@apr_memcache_t` | Используемый клиентский object memcache |
+| `server` | `@apr_memcache_server_t` | Сервер для добавления |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr_memcache_server_t * server )
@@ -5122,11 +5418,11 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr
 
 Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
 предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
 
-**Форма вызова [`apr_memcache_add_server`](../db.lm2#L352):**
+**Форма вызова [`apr_memcache_add_server`](../db.lm2#L542):**
 
 ```lm2
 db\apr_util\memcache_add_server(input_mc input_server)
@@ -5144,10 +5440,12 @@ db\apr_util\memcache_add_server(input_mc input_server)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Бассейн для использования |
-| `max_servers` | `c.apr_uint16_t` | максимальное количество серверов |
-| `flags` | `c.apr_uint32_t` | В настоящее время не используется |
-| `mc` | `@@c.apr_memcache_t` | расположение нового клиентского object Memcache |
+| `p` | `@apr_pool_t` | Бассейн для использования |
+| `max_servers` | `apr_uint16_t` | максимальное количество серверов |
+| `flags` | `apr_uint32_t` | В настоящее время не используется |
+| `mc` | `@@apr_memcache_t` | расположение нового клиентского object Memcache |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_memcache_t * * mc )
@@ -5155,9 +5453,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t
 
 Создает новый клиентский object memcached.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_create`](../db.lm2#L408):**
+**Форма вызова [`apr_memcache_create`](../db.lm2#L598):**
 
 ```lm2
 db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
@@ -5175,10 +5473,12 @@ db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `n` | `c.apr_int32_t` | число, которое нужно уменьшить на |
-| `new_value` | `@c.apr_uint32_t` | новое значение после уменьшения |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `n` | `apr_int32_t` | число, которое нужно уменьшить на |
+| `new_value` | `@apr_uint32_t` | новое значение после уменьшения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * new_value )
@@ -5186,9 +5486,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const cha
 
 Уменьшает значение
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_decr`](../db.lm2#L228):**
+**Форма вызова [`apr_memcache_decr`](../db.lm2#L401):**
 
 ```lm2
 db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
@@ -5206,9 +5506,11 @@ db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `timeout` | `c.apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `timeout` | `apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const char * key , apr_uint32_t timeout )
@@ -5216,9 +5518,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const c
 
 Удаляет ключ с сервера
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_delete`](../db.lm2#L320):**
+**Форма вызова [`apr_memcache_delete`](../db.lm2#L448):**
 
 ```lm2
 db\apr_util\memcache_delete(input_mc input_key input_timeout)
@@ -5236,8 +5538,10 @@ db\apr_util\memcache_delete(input_mc input_key input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
-| `ms` | `@c.apr_memcache_server_t` | Сервер для отключения |
+| `mc` | `@apr_memcache_t` | Используемый клиентский object memcache |
+| `ms` | `@apr_memcache_server_t` | Сервер для отключения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
@@ -5245,9 +5549,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc ,
 
 Отключить сервер
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_disable_server`](../db.lm2#L333):**
+**Форма вызова [`apr_memcache_disable_server`](../db.lm2#L523):**
 
 ```lm2
 db\apr_util\memcache_disable_server(input_mc input_ms)
@@ -5265,8 +5569,10 @@ db\apr_util\memcache_disable_server(input_mc input_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
-| `ms` | `@c.apr_memcache_server_t` | Сервер для активации |
+| `mc` | `@apr_memcache_t` | Используемый клиентский object memcache |
+| `ms` | `@apr_memcache_server_t` | Сервер для активации |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
@@ -5274,9 +5580,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , 
 
 Позволяет снова использовать сервер
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_enable_server`](../db.lm2#L340):**
+**Форма вызова [`apr_memcache_enable_server`](../db.lm2#L530):**
 
 ```lm2
 db\apr_util\memcache_enable_server(input_mc input_ms)
@@ -5294,9 +5600,11 @@ db\apr_util\memcache_enable_server(input_mc input_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
-| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хоста сервера |
-| `port` | `c.apr_port_t` | Порт сервера |
+| `mc` | `@apr_memcache_t` | Используемый клиентский object memcache |
+| `host` | `const_char_ptr` | Имя хоста сервера |
+| `port` | `apr_port_t` | Порт сервера |
+
+**Тип результата LMX:** `@apr_memcache_server_t`.
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_t * mc , const char * host , apr_port_t port )
@@ -5306,7 +5614,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-**Форма вызова [`apr_memcache_find_server`](../db.lm2#L305):**
+**Форма вызова [`apr_memcache_find_server`](../db.lm2#L433):**
 
 ```lm2
 db\apr_util\memcache_find_server(input_mc input_host input_port)
@@ -5324,8 +5632,10 @@ db\apr_util\memcache_find_server(input_mc input_host input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
-| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | Хешированное значение ключа |
+| `mc` | `@apr_memcache_t` | Используемый клиентский object memcache |
+| `hash` | `const_apr_uint32_t` | Хешированное значение ключа |
+
+**Тип результата LMX:** `@apr_memcache_server_t`.
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memcache_t * mc , const apr_uint32_t hash )
@@ -5337,7 +5647,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memc
 
 см.: apr_memcache_hash
 
-**Форма вызова [`apr_memcache_find_server_hash`](../db.lm2#L194):**
+**Форма вызова [`apr_memcache_find_server_hash`](../db.lm2#L384):**
 
 ```lm2
 db\apr_util\memcache_find_server_hash(input_mc input_hash)
@@ -5356,8 +5666,10 @@ db\apr_util\memcache_find_server_hash(input_mc input_hash)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `baton` | `@` | — |
-| `mc` | `@c.apr_memcache_t` | — |
-| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | — |
+| `mc` | `@apr_memcache_t` | — |
+| `hash` | `const_apr_uint32_t` | — |
+
+**Тип результата LMX:** `@apr_memcache_server_t`.
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( void * baton , apr_memcache_t * mc , const apr_uint32_t hash )
@@ -5365,9 +5677,9 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( 
 
 выбор сервера, совместимого со стандартным клиентом Perl.
 
-**Native result:** `apr_memcache_server_t *`.
+**Нативный результат:** `apr_memcache_server_t *`.
 
-**Форма вызова [`apr_memcache_find_server_hash_default`](../db.lm2#L46):**
+**Форма вызова [`apr_memcache_find_server_hash_default`](../db.lm2#L236):**
 
 ```lm2
 db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
@@ -5385,12 +5697,14 @@ db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `p` | `@c.apr_pool_t` | Бассейн для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `p` | `@apr_pool_t` | Бассейн для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@@char` | местоположение выделенного значения |
-| `len` | `@c.apr_size_t` | длина данных на эстафете |
-| `flags` | `@c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `len` | `@apr_size_t` | длина данных на эстафете |
+| `flags` | `@apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
@@ -5398,9 +5712,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_
 
 Получает значение с сервера, распределяя значение из p
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_getp`](../db.lm2#L373):**
+**Форма вызова [`apr_memcache_getp`](../db.lm2#L563):**
 
 ```lm2
 db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
@@ -5418,9 +5732,11 @@ db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | Используемый клиентский object memcache |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные, подлежащие хешированию |
-| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | Длина данных для использования |
+| `mc` | `@apr_memcache_t` | Используемый клиентский object memcache |
+| `data` | `const_char_ptr` | Данные, подлежащие хешированию |
+| `data_len` | `const_apr_size_t` | Длина данных для использования |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const char * data , const apr_size_t data_len )
@@ -5430,7 +5746,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const cha
 
 **Результат:** crc32 хеш данных
 
-**Форма вызова [`apr_memcache_hash`](../db.lm2#L211):**
+**Форма вызова [`apr_memcache_hash`](../db.lm2#L465):**
 
 ```lm2
 db\apr_util\memcache_hash(input_mc input_data input_data_len)
@@ -5449,8 +5765,10 @@ db\apr_util\memcache_hash(input_mc input_data input_data_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `baton` | `@` | — |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
-| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
+| `data` | `const_char_ptr` | — |
+| `data_len` | `const_apr_size_t` | — |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
@@ -5458,9 +5776,9 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char
 
 Чистый хеш CRC32. Используется некоторыми клиентами.
 
-**Native result:** `apr_uint32_t`.
+**Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_memcache_hash_crc32`](../db.lm2#L23):**
+**Форма вызова [`apr_memcache_hash_crc32`](../db.lm2#L213):**
 
 ```lm2
 db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
@@ -5479,8 +5797,10 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `baton` | `@` | — |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
-| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
+| `data` | `const_char_ptr` | — |
+| `data_len` | `const_apr_size_t` | — |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const char * data , const apr_size_t data_len )
@@ -5488,9 +5808,9 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const ch
 
 хэш, совместимый со стандартным клиентом Perl.
 
-**Native result:** `apr_uint32_t`.
+**Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_memcache_hash_default`](../db.lm2#L31):**
+**Форма вызова [`apr_memcache_hash_default`](../db.lm2#L221):**
 
 ```lm2
 db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
@@ -5508,10 +5828,12 @@ db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `n` | `c.apr_int32_t` | число, на которое нужно увеличить |
-| `nv` | `@c.apr_uint32_t` | новое значение после увеличения |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `n` | `apr_int32_t` | число, на которое нужно увеличить |
+| `nv` | `@apr_uint32_t` | новое значение после увеличения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * nv )
@@ -5519,9 +5841,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const cha
 
 Увеличивает значение
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_incr`](../db.lm2#L244):**
+**Форма вызова [`apr_memcache_incr`](../db.lm2#L417):**
 
 ```lm2
 db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
@@ -5539,10 +5861,12 @@ db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `temp_pool` | `@c.apr_pool_t` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
-| `data_pool` | `@c.apr_pool_t` | Пул, используемый для распределения данных для возвращаемых значений. |
-| `values` | `@c.apr_hash_t` | хэш apr_memcache_value_t, ключевой string, содержит результат вызова multiget. |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `temp_pool` | `@apr_pool_t` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
+| `data_pool` | `@apr_pool_t` | Пул, используемый для распределения данных для возвращаемых значений. |
+| `values` | `@apr_hash_t` | хэш apr_memcache_value_t, ключевой string, содержит результат вызова multiget. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
@@ -5550,9 +5874,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_p
 
 Получает несколько значений с сервера, распределяя значения из p
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_multgetp`](../db.lm2#L391):**
+**Форма вызова [`apr_memcache_multgetp`](../db.lm2#L581):**
 
 ```lm2
 db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
@@ -5570,12 +5894,14 @@ db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_val
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@char` | данные для хранения на сервере |
-| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
-| `timeout` | `c.apr_uint32_t` | время, когда данные будут жить на сервере |
-| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `data_size` | `const_apr_size_t` | длина данных на эстафете |
+| `timeout` | `apr_uint32_t` | время, когда данные будут жить на сервере |
+| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5585,7 +5911,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const 
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ не существовал на сервере.
 
-**Форма вызова [`apr_memcache_replace`](../db.lm2#L278):**
+**Форма вызова [`apr_memcache_replace`](../db.lm2#L499):**
 
 ```lm2
 db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -5603,14 +5929,16 @@ db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Бассейн для использования |
-| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | имя хоста сервера |
-| `port` | `c.apr_port_t` | порт сервера |
-| `min` | `c.apr_uint32_t` | минимальное количество клиентских socket для открытия |
-| `smax` | `c.apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
-| `max` | `c.apr_uint32_t` | жесткое максимальное количество клиентских подключений |
-| `ttl` | `c.apr_uint32_t` | время жизни в микросекундах клиентского соединения |
-| `ns` | `@@c.apr_memcache_server_t` | расположение нового object сервера |
+| `p` | `@apr_pool_t` | Бассейн для использования |
+| `host` | `const_char_ptr` | имя хоста сервера |
+| `port` | `apr_port_t` | порт сервера |
+| `min` | `apr_uint32_t` | минимальное количество клиентских socket для открытия |
+| `smax` | `apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
+| `max` | `apr_uint32_t` | жесткое максимальное количество клиентских подключений |
+| `ttl` | `apr_uint32_t` | время жизни в микросекундах клиентского соединения |
+| `ns` | `@@apr_memcache_server_t` | расположение нового object сервера |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_memcache_server_t * * ns )
@@ -5618,11 +5946,11 @@ APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const
 
 Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
 см.: apr_reslist_create
 
-**Форма вызова [`apr_memcache_server_create`](../db.lm2#L470):**
+**Форма вызова [`apr_memcache_server_create`](../db.lm2#L623):**
 
 ```lm2
 db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
@@ -5640,12 +5968,14 @@ db\apr_util\memcache_server_create(input_p input_host input_port input_min input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mc` | `@c.apr_memcache_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `mc` | `@apr_memcache_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@char` | данные для хранения на сервере |
-| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
-| `timeout` | `c.apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
-| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `data_size` | `const_apr_size_t` | длина данных на эстафете |
+| `timeout` | `apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
+| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5653,9 +5983,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char
 
 Устанавливает значение по ключу на сервере
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_set`](../db.lm2#L289):**
+**Форма вызова [`apr_memcache_set`](../db.lm2#L510):**
 
 ```lm2
 db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -5673,9 +6003,11 @@ db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_ti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `@c.apr_memcache_server_t` | сервер для запроса |
-| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
-| `stats` | `@@c.apr_memcache_stats_t` | расположение новой structure статистики |
+| `ms` | `@apr_memcache_server_t` | сервер для запроса |
+| `p` | `@apr_pool_t` | Пул для выделения ответа из |
+| `stats` | `@@apr_memcache_stats_t` | расположение новой structure статистики |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , apr_pool_t * p , apr_memcache_stats_t * * stats )
@@ -5683,9 +6015,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , a
 
 Запросить сервер для получения статистики
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_stats`](../db.lm2#L165):**
+**Форма вызова [`apr_memcache_stats`](../db.lm2#L355):**
 
 ```lm2
 db\apr_util\memcache_stats(input_ms input_p input_stats)
@@ -5703,9 +6035,11 @@ db\apr_util\memcache_stats(input_ms input_p input_stats)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `@c.apr_memcache_server_t` | сервер для запроса |
-| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `ms` | `@apr_memcache_server_t` | сервер для запроса |
+| `p` | `@apr_pool_t` | Пул для выделения ответа из |
 | `baton` | `@@char` | место для хранения string версии сервера |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms , apr_pool_t * p , char * * baton )
@@ -5713,9 +6047,9 @@ APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms ,
 
 Запросить версию сервера
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_version`](../db.lm2#L180):**
+**Форма вызова [`apr_memcache_version`](../db.lm2#L370):**
 
 ```lm2
 db\apr_util\memcache_version(input_ms input_p input_baton)
@@ -5733,10 +6067,10 @@ db\apr_util\memcache_version(input_ms input_p input_baton)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Название крючка |
-| `pfn` | `c.lmx_platform_extra_apr_util_void_void_ffa07319f7` | pointer на function, которая будет вызвана |
-| `aszPre` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны предшествовать этому |
-| `aszSucc` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны следовать за этим |
+| `szName` | `const_char_ptr` | Название крючка |
+| `pfn` | `apr_optional_hook_add_pfn_callback` | pointer на function, которая будет вызвана |
+| `aszPre` | `const_char_ptr_const_ptr` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны предшествовать этому |
+| `aszSucc` | `const_char_ptr_const_ptr` | array string, заканчивающийся NULL, который называет модули, чьи перехватчики должны следовать за этим |
 | `nOrder` | `int` | integer, определяющее порядок перед соблюдением aszPre и aszSucc (например, HOOK_MIDDLE) |
 
 ```c
@@ -5745,11 +6079,11 @@ APU_DECLARE ( void ) apr_optional_hook_add ( const char * szName , void ( * pfn 
 
 function для реализации макроса APR_OPTIONAL_HOOK
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: APR_OPTIONAL_HOOK
 
-**Форма вызова [`apr_optional_hook_add`](../os.lm2#L1438):**
+**Форма вызова [`apr_optional_hook_add`](../os.lm2#L1888):**
 
 ```lm2
 os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -5767,7 +6101,9 @@ os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - имя function |
+| `szName` | `const_char_ptr` | - имя function |
+
+**Тип результата LMX:** `@apr_array_header_t`.
 
 ```c
 APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName )
@@ -5775,7 +6111,7 @@ APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName
 
 **Результат:** structure хука для данного хука
 
-**Форма вызова [`apr_optional_hook_get`](../os.lm2#L1386):**
+**Форма вызова [`apr_optional_hook_get`](../os.lm2#L1836):**
 
 ```lm2
 os\apr_util\optional_hook_get(input_szName)
@@ -5793,8 +6129,10 @@ os\apr_util\optional_hook_get(input_szName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `passwd` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль для подтверждения |
-| `hash` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Пароль для проверки |
+| `passwd` | `const_char_ptr` | Пароль для подтверждения |
+| `hash` | `const_char_ptr` | Пароль для проверки |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const char * hash )
@@ -5802,9 +6140,9 @@ APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const
 
 Проверка хешей, созданных алгоритмами, поддерживаемыми APR: md5, bcrypt и sha1. хеши, созданные с помощью crypt, поддерживаются только на платформах, поддерживающих crypt(3), поэтому не полагайтесь на эту function, если вы не уверены, что ваше приложение будет запускаться только на платформах, которые ее поддерживают. На платформах, которые не поддерживают crypt(3), это возвращается к сравнению string открытого текста.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_password_validate`](../hash.lm2#L21):**
+**Форма вызова [`apr_password_validate`](../hash.lm2#L91):**
 
 ```lm2
 hash\apr_util\password_validate(input_passwd input_hash)
@@ -5822,9 +6160,11 @@ hash\apr_util\password_validate(input_passwd input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@@c.apr_queue_t` | Новая queue |
-| `queue_capacity` | `unsigned` | максимальный размер queue |
-| `a` | `@c.apr_pool_t` | пул для выделения queue из |
+| `queue` | `@@apr_queue_t` | Новая queue |
+| `queue_capacity` | `uint` | максимальный размер queue |
+| `a` | `@apr_pool_t` | пул для выделения queue из |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned int queue_capacity , apr_pool_t * a )
@@ -5832,9 +6172,9 @@ APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned
 
 создать queue FIFO
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_queue_create`](../seq.lm2#L1560):**
+**Форма вызова [`apr_queue_create`](../seq.lm2#L1911):**
 
 ```lm2
 seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
@@ -5852,7 +6192,9 @@ seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
@@ -5860,9 +6202,9 @@ APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
 
 прервать все thread, блокирующиеся в этой queue.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_queue_interrupt_all`](../seq.lm2#L1742):**
+**Форма вызова [`apr_queue_interrupt_all`](../seq.lm2#L2093):**
 
 ```lm2
 seq\apr_util\queue_interrupt_all(input_queue)
@@ -5880,8 +6222,10 @@ seq\apr_util\queue_interrupt_all(input_queue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
 | `data` | `@@` | данные |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data )
@@ -5891,7 +6235,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data
 
 **Результат:** APR_EINTR блокировка была прервана (повторите попытку) APR_EOF, если queue была завершена APR_SUCCESS при успешном извлечении
 
-**Форма вызова [`apr_queue_pop`](../seq.lm2#L1460):**
+**Форма вызова [`apr_queue_pop`](../seq.lm2#L1811):**
 
 ```lm2
 seq\apr_util\queue_pop(input_queue input_data)
@@ -5909,8 +6253,10 @@ seq\apr_util\queue_pop(input_queue input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
 | `data` | `@` | данные |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data )
@@ -5920,7 +6266,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data 
 
 **Результат:** APR_EINTR блокировка прервана (попробуйте еще раз) APR_EOF queue прекращена APR_SUCCESS при успешной отправке
 
-**Форма вызова [`apr_queue_push`](../seq.lm2#L1436):**
+**Форма вызова [`apr_queue_push`](../seq.lm2#L1787):**
 
 ```lm2
 seq\apr_util\queue_push(input_queue input_data)
@@ -5938,7 +6284,9 @@ seq\apr_util\queue_push(input_queue input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
@@ -5950,7 +6298,7 @@ APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
 
 предупреждение: это не потокобезопасно и предназначено для отчетности/мониторинга queue.
 
-**Форма вызова [`apr_queue_size`](../seq.lm2#L1759):**
+**Форма вызова [`apr_queue_size`](../seq.lm2#L2110):**
 
 ```lm2
 seq\apr_util\queue_size(input_queue)
@@ -5968,7 +6316,9 @@ seq\apr_util\queue_size(input_queue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
@@ -5976,9 +6326,9 @@ APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
 
 завершить queue, отправив прерывание всем блокирующим thread
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_queue_term`](../seq.lm2#L1748):**
+**Форма вызова [`apr_queue_term`](../seq.lm2#L2099):**
 
 ```lm2
 seq\apr_util\queue_term(input_queue)
@@ -5996,8 +6346,10 @@ seq\apr_util\queue_term(input_queue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
 | `data` | `@@` | данные |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * data )
@@ -6007,7 +6359,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * d
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue пуста APR_EOF queue завершена APR_SUCCESS при успешном извлечении
 
-**Форма вызова [`apr_queue_trypop`](../seq.lm2#L1469):**
+**Форма вызова [`apr_queue_trypop`](../seq.lm2#L1820):**
 
 ```lm2
 seq\apr_util\queue_trypop(input_queue input_data)
@@ -6025,8 +6377,10 @@ seq\apr_util\queue_trypop(input_queue input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `queue` | `@c.apr_queue_t` | queue |
+| `queue` | `@apr_queue_t` | queue |
 | `data` | `@` | данные |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * data )
@@ -6036,7 +6390,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * da
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue заполнена APR_EOF queue завершена APR_SUCCESS при успешном нажатии
 
-**Форма вызова [`apr_queue_trypush`](../seq.lm2#L1445):**
+**Форма вызова [`apr_queue_trypush`](../seq.lm2#L1796):**
 
 ```lm2
 seq\apr_util\queue_trypush(input_queue input_data)
@@ -6054,8 +6408,10 @@ seq\apr_util\queue_trypush(input_queue input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
-| `server` | `@c.apr_redis_server_t` | Сервер для добавления |
+| `rc` | `@apr_redis_t` | Используемый клиентский object Redis |
+| `server` | `@apr_redis_server_t` | Сервер для добавления |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis_server_t * server )
@@ -6063,11 +6419,11 @@ APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis
 
 Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
 предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
 
-**Форма вызова [`apr_redis_add_server`](../db.lm2#L13951):**
+**Форма вызова [`apr_redis_add_server`](../db.lm2#L17055):**
 
 ```lm2
 db\redis\apr_util\redis_add_server(input_rc input_server)
@@ -6085,10 +6441,12 @@ db\redis\apr_util\redis_add_server(input_rc input_server)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Бассейн для использования |
-| `max_servers` | `c.apr_uint16_t` | максимальное количество серверов |
-| `flags` | `c.apr_uint32_t` | В настоящее время не используется |
-| `rc` | `@@c.apr_redis_t` | расположение нового клиентского object Redis |
+| `p` | `@apr_pool_t` | Бассейн для использования |
+| `max_servers` | `apr_uint16_t` | максимальное количество серверов |
+| `flags` | `apr_uint32_t` | В настоящее время не используется |
+| `rc` | `@@apr_redis_t` | расположение нового клиентского object Redis |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_redis_t * * rc )
@@ -6096,9 +6454,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t ma
 
 Создает новый клиентский object redisd.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_create`](../db.lm2#L13688):**
+**Форма вызова [`apr_redis_create`](../db.lm2#L16792):**
 
 ```lm2
 db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
@@ -6116,10 +6474,12 @@ db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `inc` | `c.apr_int32_t` | число, которое нужно уменьшить на |
-| `new_value` | `@c.apr_uint32_t` | новое значение после уменьшения |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `inc` | `apr_int32_t` | число, которое нужно уменьшить на |
+| `new_value` | `@apr_uint32_t` | новое значение после уменьшения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
@@ -6127,9 +6487,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * ke
 
 Уменьшает значение
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_decr`](../db.lm2#L13819):**
+**Форма вызова [`apr_redis_decr`](../db.lm2#L16888):**
 
 ```lm2
 db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
@@ -6147,9 +6507,11 @@ db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `timeout` | `c.apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `timeout` | `apr_uint32_t` | время для удаления, чтобы другие клиенты не могли добавить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * key , apr_uint32_t timeout )
@@ -6157,9 +6519,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * 
 
 Удаляет ключ с сервера
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_delete`](../db.lm2#L13860):**
+**Форма вызова [`apr_redis_delete`](../db.lm2#L16928):**
 
 ```lm2
 db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
@@ -6177,8 +6539,10 @@ db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
-| `rs` | `@c.apr_redis_server_t` | Сервер для отключения |
+| `rc` | `@apr_redis_t` | Используемый клиентский object Redis |
+| `rs` | `@apr_redis_server_t` | Сервер для отключения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
@@ -6186,9 +6550,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_r
 
 Отключить сервер
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_disable_server`](../db.lm2#L13932):**
+**Форма вызова [`apr_redis_disable_server`](../db.lm2#L17036):**
 
 ```lm2
 db\redis\apr_util\redis_disable_server(input_rc input_rs)
@@ -6206,8 +6570,10 @@ db\redis\apr_util\redis_disable_server(input_rc input_rs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
-| `rs` | `@c.apr_redis_server_t` | Сервер для активации |
+| `rc` | `@apr_redis_t` | Используемый клиентский object Redis |
+| `rs` | `@apr_redis_server_t` | Сервер для активации |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
@@ -6215,9 +6581,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_re
 
 Позволяет снова использовать сервер
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_enable_server`](../db.lm2#L13939):**
+**Форма вызова [`apr_redis_enable_server`](../db.lm2#L17043):**
 
 ```lm2
 db\redis\apr_util\redis_enable_server(input_rc input_rs)
@@ -6235,9 +6601,11 @@ db\redis\apr_util\redis_enable_server(input_rc input_rs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
-| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя хоста сервера |
-| `port` | `c.apr_port_t` | Порт сервера |
+| `rc` | `@apr_redis_t` | Используемый клиентский object Redis |
+| `host` | `const_char_ptr` | Имя хоста сервера |
+| `port` | `apr_port_t` | Порт сервера |
+
+**Тип результата LMX:** `@apr_redis_server_t`.
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , const char * host , apr_port_t port )
@@ -6247,7 +6615,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , 
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-**Форма вызова [`apr_redis_find_server`](../db.lm2#L13783):**
+**Форма вызова [`apr_redis_find_server`](../db.lm2#L16913):**
 
 ```lm2
 db\redis\apr_util\redis_find_server(input_rc input_host input_port)
@@ -6265,8 +6633,10 @@ db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
-| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | Хешированное значение ключа |
+| `rc` | `@apr_redis_t` | Используемый клиентский object Redis |
+| `hash` | `const_apr_uint32_t` | Хешированное значение ключа |
+
+**Тип результата LMX:** `@apr_redis_server_t`.
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * rc , const apr_uint32_t hash )
@@ -6278,7 +6648,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * 
 
 см.: apr_redis_hash
 
-**Форма вызова [`apr_redis_find_server_hash`](../db.lm2#L13767):**
+**Форма вызова [`apr_redis_find_server_hash`](../db.lm2#L16871):**
 
 ```lm2
 db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
@@ -6297,8 +6667,10 @@ db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `baton` | `@` | — |
-| `rc` | `@c.apr_redis_t` | — |
-| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | — |
+| `rc` | `@apr_redis_t` | — |
+| `hash` | `const_apr_uint32_t` | — |
+
+**Тип результата LMX:** `@apr_redis_server_t`.
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void * baton , apr_redis_t * rc , const apr_uint32_t hash )
@@ -6306,9 +6678,9 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void *
 
 выбор сервера, совместимого со стандартным клиентом Perl.
 
-**Native result:** `apr_redis_server_t *`.
+**Нативный результат:** `apr_redis_server_t *`.
 
-**Форма вызова [`apr_redis_find_server_hash_default`](../db.lm2#L13671):**
+**Форма вызова [`apr_redis_find_server_hash_default`](../db.lm2#L16775):**
 
 ```lm2
 db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
@@ -6326,12 +6698,14 @@ db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `p` | `@c.apr_pool_t` | Бассейн для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `p` | `@apr_pool_t` | Бассейн для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@@char` | местоположение выделенного значения |
-| `len` | `@c.apr_size_t` | длина данных на эстафете |
-| `flags` | `@c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `len` | `@apr_size_t` | длина данных на эстафете |
+| `flags` | `@apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
@@ -6339,9 +6713,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p 
 
 Получает значение с сервера, распределяя значение из p
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_getp`](../db.lm2#L13902):**
+**Форма вызова [`apr_redis_getp`](../db.lm2#L17006):**
 
 ```lm2
 db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
@@ -6359,9 +6733,11 @@ db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | Используемый клиентский object Redis |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные, подлежащие хешированию |
-| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | Длина данных для использования |
+| `rc` | `@apr_redis_t` | Используемый клиентский object Redis |
+| `data` | `const_char_ptr` | Данные, подлежащие хешированию |
+| `data_len` | `const_apr_size_t` | Длина данных для использования |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * data , const apr_size_t data_len )
@@ -6371,7 +6747,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * da
 
 **Результат:** crc32 хеш данных
 
-**Форма вызова [`apr_redis_hash`](../db.lm2#L13845):**
+**Форма вызова [`apr_redis_hash`](../db.lm2#L16945):**
 
 ```lm2
 db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
@@ -6390,8 +6766,10 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `baton` | `@` | — |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
-| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
+| `data` | `const_char_ptr` | — |
+| `data_len` | `const_apr_size_t` | — |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
@@ -6399,9 +6777,9 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * 
 
 Чистый хеш CRC32. Используется некоторыми клиентами.
 
-**Native result:** `apr_uint32_t`.
+**Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_redis_hash_crc32`](../db.lm2#L13648):**
+**Форма вызова [`apr_redis_hash_crc32`](../db.lm2#L16752):**
 
 ```lm2
 db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
@@ -6420,8 +6798,10 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `baton` | `@` | — |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
-| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
+| `data` | `const_char_ptr` | — |
+| `data_len` | `const_apr_size_t` | — |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char * data , const apr_size_t data_len )
@@ -6429,9 +6809,9 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char 
 
 хэш, совместимый со стандартным клиентом Perl.
 
-**Native result:** `apr_uint32_t`.
+**Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_redis_hash_default`](../db.lm2#L13656):**
+**Форма вызова [`apr_redis_hash_default`](../db.lm2#L16760):**
 
 ```lm2
 db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
@@ -6449,10 +6829,12 @@ db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
-| `inc` | `c.apr_int32_t` | число, на которое нужно увеличить |
-| `new_value` | `@c.apr_uint32_t` | новое значение после увеличения |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
+| `inc` | `apr_int32_t` | число, на которое нужно увеличить |
+| `new_value` | `@apr_uint32_t` | новое значение после увеличения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
@@ -6460,9 +6842,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * ke
 
 Увеличивает значение
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_incr`](../db.lm2#L13828):**
+**Форма вызова [`apr_redis_incr`](../db.lm2#L16897):**
 
 ```lm2
 db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
@@ -6480,9 +6862,11 @@ db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.apr_redis_server_t` | сервер для запроса |
-| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `rs` | `@apr_redis_server_t` | сервер для запроса |
+| `p` | `@apr_pool_t` | Пул для выделения ответа из |
 | `baton` | `@@char` | место для хранения string ответа сервера INFO |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
@@ -6490,9 +6874,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool
 
 Запросить INFO сервера
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_info`](../db.lm2#L13745):**
+**Форма вызова [`apr_redis_info`](../db.lm2#L16849):**
 
 ```lm2
 db\redis\apr_util\redis_info(input_rs input_p input_baton)
@@ -6510,10 +6894,12 @@ db\redis\apr_util\redis_info(input_rs input_p input_baton)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `temp_pool` | `@c.apr_pool_t` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
-| `data_pool` | `@c.apr_pool_t` | Пул, используемый для распределения данных для возвращаемых значений. |
-| `values` | `@c.apr_hash_t` | хэш apr_redis_value_t, ключевой string, содержит результат вызова multiget. |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `temp_pool` | `@apr_pool_t` | Пул, используемый для временных выделений. Может быть очищен внутри этого вызова. |
+| `data_pool` | `@apr_pool_t` | Пул, используемый для распределения данных для возвращаемых значений. |
+| `values` | `@apr_hash_t` | хэш apr_redis_value_t, ключевой string, содержит результат вызова multiget. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
@@ -6521,9 +6907,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t 
 
 Получает несколько значений с сервера, распределяя значения из p
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_multgetp`](../db.lm2#L13919):**
+**Форма вызова [`apr_redis_multgetp`](../db.lm2#L17023):**
 
 ```lm2
 db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
@@ -6541,7 +6927,9 @@ db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.apr_redis_server_t` | Сервер для проверки связи |
+| `rs` | `@apr_redis_server_t` | Сервер для проверки связи |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
@@ -6549,9 +6937,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
 
 Пингует сервер
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_ping`](../db.lm2#L13962):**
+**Форма вызова [`apr_redis_ping`](../db.lm2#L17066):**
 
 ```lm2
 db\redis\apr_util\redis_ping(input_rs)
@@ -6569,15 +6957,17 @@ db\redis\apr_util\redis_ping(input_rs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Бассейн для использования |
-| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | имя хоста сервера |
-| `port` | `c.apr_port_t` | порт сервера |
-| `min` | `c.apr_uint32_t` | минимальное количество клиентских socket для открытия |
-| `smax` | `c.apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
-| `max` | `c.apr_uint32_t` | жесткое максимальное количество клиентских подключений |
-| `ttl` | `c.apr_uint32_t` | время жизни в микросекундах клиентского соединения |
-| `rwto` | `c.apr_uint32_t` | значение timeout чтения/записи в секундах клиентского соединения |
-| `ns` | `@@c.apr_redis_server_t` | расположение нового object сервера |
+| `p` | `@apr_pool_t` | Бассейн для использования |
+| `host` | `const_char_ptr` | имя хоста сервера |
+| `port` | `apr_port_t` | порт сервера |
+| `min` | `apr_uint32_t` | минимальное количество клиентских socket для открытия |
+| `smax` | `apr_uint32_t` | мягкое максимальное количество клиентских подключений для открытия |
+| `max` | `apr_uint32_t` | жесткое максимальное количество клиентских подключений |
+| `ttl` | `apr_uint32_t` | время жизни в микросекундах клиентского соединения |
+| `rwto` | `apr_uint32_t` | значение timeout чтения/записи в секундах клиентского соединения |
+| `ns` | `@@apr_redis_server_t` | расположение нового object сервера |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_uint32_t rwto , apr_redis_server_t * * ns )
@@ -6585,11 +6975,11 @@ APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const ch
 
 Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
 см.: apr_reslist_create
 
-**Форма вызова [`apr_redis_server_create`](../db.lm2#L13715):**
+**Форма вызова [`apr_redis_server_create`](../db.lm2#L16819):**
 
 ```lm2
 db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
@@ -6607,11 +6997,13 @@ db\redis\apr_util\redis_server_create(input_p input_host input_port input_min in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@char` | данные для хранения на сервере |
-| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
-| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `data_size` | `const_apr_size_t` | длина данных на эстафете |
+| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint16_t flags )
@@ -6619,9 +7011,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key
 
 Устанавливает значение по ключу на сервере
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_set`](../db.lm2#L13802):**
+**Форма вызова [`apr_redis_set`](../db.lm2#L16964):**
 
 ```lm2
 db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
@@ -6639,12 +7031,14 @@ db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rc` | `@c.apr_redis_t` | клиент для использования |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string с нулевым завершением, содержащая ключ |
+| `rc` | `@apr_redis_t` | клиент для использования |
+| `key` | `const_char_ptr` | string с нулевым завершением, содержащая ключ |
 | `baton` | `@char` | данные для хранения на сервере |
-| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | длина данных на эстафете |
-| `timeout` | `c.apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
-| `flags` | `c.apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+| `data_size` | `const_apr_size_t` | длина данных на эстафете |
+| `timeout` | `apr_uint32_t` | время в секундах, в течение которого данные будут жить на сервере |
+| `flags` | `apr_uint16_t` | любые flag, установленные клиентом для этого ключа |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -6652,9 +7046,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * k
 
 Устанавливает значение по ключу на сервере
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_setex`](../db.lm2#L13881):**
+**Форма вызова [`apr_redis_setex`](../db.lm2#L16985):**
 
 ```lm2
 db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
@@ -6672,9 +7066,11 @@ db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.apr_redis_server_t` | сервер для запроса |
-| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
-| `stats` | `@@c.apr_redis_stats_t` | расположение новой structure статистики |
+| `rs` | `@apr_redis_server_t` | сервер для запроса |
+| `p` | `@apr_pool_t` | Пул для выделения ответа из |
+| `stats` | `@@apr_redis_stats_t` | расположение новой structure статистики |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_pool_t * p , apr_redis_stats_t * * stats )
@@ -6682,9 +7078,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_poo
 
 Запросить сервер для получения статистики
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_stats`](../db.lm2#L13730):**
+**Форма вызова [`apr_redis_stats`](../db.lm2#L16834):**
 
 ```lm2
 db\redis\apr_util\redis_stats(input_rs input_p input_stats)
@@ -6702,9 +7098,11 @@ db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rs` | `@c.apr_redis_server_t` | сервер для запроса |
-| `p` | `@c.apr_pool_t` | Пул для выделения ответа из |
+| `rs` | `@apr_redis_server_t` | сервер для запроса |
+| `p` | `@apr_pool_t` | Пул для выделения ответа из |
 | `baton` | `@@char` | место для хранения string версии сервера |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
@@ -6712,9 +7110,9 @@ APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_p
 
 Запросить версию сервера
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_version`](../db.lm2#L13753):**
+**Форма вызова [`apr_redis_version`](../db.lm2#L16857):**
 
 ```lm2
 db\redis\apr_util\redis_version(input_rs input_p input_baton)
@@ -6732,8 +7130,10 @@ db\redis\apr_util\redis_version(input_rs input_p input_baton)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
 | `resource` | `@@` | Адрес, по которому будет храниться pointer на ресурс. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , void * * resource )
@@ -6741,9 +7141,9 @@ APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , voi
 
 Извлеките ресурс из списка, при необходимости создав новый. Если мы достигли максимального количества ресурсов, мы заблокируем их до тех пор, пока один из них не станет доступным.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_acquire`](../seq.lm2#L1531):**
+**Форма вызова [`apr_reslist_acquire`](../seq.lm2#L1882):**
 
 ```lm2
 seq\apr_util\reslist_acquire(input_reslist input_resource)
@@ -6761,7 +7161,9 @@ seq\apr_util\reslist_acquire(input_reslist input_resource)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
+
+**Тип результата LMX:** `apr_uint32_t`.
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslist )
@@ -6769,9 +7171,9 @@ APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslis
 
 Возвращает количество невыплаченных ресурсов.
 
-**Native result:** `apr_uint32_t`.
+**Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_reslist_acquired_count`](../seq.lm2#L1790):**
+**Форма вызова [`apr_reslist_acquired_count`](../seq.lm2#L2141):**
 
 ```lm2
 seq\apr_util\reslist_acquired_count(input_reslist)
@@ -6789,8 +7191,8 @@ seq\apr_util\reslist_acquired_count(input_reslist)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
-| `mode` | `c.apr_uint32_t` | Режим порядка очистки  APR_RESLIST_CLEANUP_DEFAULT порядок очистки пула по умолчанию APR_RESLIST_CLEANUP_FIRST использовать предварительную очистку пула |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
+| `mode` | `apr_uint32_t` | Режим порядка очистки  APR_RESLIST_CLEANUP_DEFAULT порядок очистки пула по умолчанию APR_RESLIST_CLEANUP_FIRST использовать предварительную очистку пула |
 
 ```c
 APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , apr_uint32_t mode )
@@ -6798,9 +7200,9 @@ APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , a
 
 Установите порядок очистки списка переписок. Если используется APR_RESLIST_CLEANUP_FIRST, деструкторы будут вызываться перед уничтожением дочерних пулов пула, использованного для создания списка ресурсов. Это позволяет явно уничтожать дочерние пулы внутри деструкторов reslist.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_reslist_cleanup_order_set`](../seq.lm2#L1496):**
+**Форма вызова [`apr_reslist_cleanup_order_set`](../seq.lm2#L1847):**
 
 ```lm2
 seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
@@ -6818,15 +7220,17 @@ seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@@c.apr_reslist_t` | Адрес, по которому будет храниться pointer на новый список ресурсов. |
+| `reslist` | `@@apr_reslist_t` | Адрес, по которому будет храниться pointer на новый список ресурсов. |
 | `min` | `int` | Допускается минимальное количество доступных ресурсов. Zero создает новые ресурсы только тогда, когда это необходимо. |
 | `smax` | `int` | Ресурсы будут уничтожены во время обслуживания списка ресурсов, чтобы соответствовать этому максимальному ограничению, по мере истечения срока их действия (достижения срока жизни). |
 | `hmax` | `int` | Абсолютный максимальный предел общего количества ресурсов. |
-| `ttl` | `c.apr_interval_time_t` | Если ненулевое значение, задает максимальное время в микросекундах, в течение которого неиспользуемый ресурс действителен.  Любой ресурс, превысивший это время, будет уничтожен либо при обнаружении apr_reslist_acquire(), либо во время обслуживания пересписка. |
-| `con` | `c.apr_reslist_constructor` | Подпрограмма-конструктор, вызываемая для создания нового ресурса. |
-| `de` | `c.apr_reslist_destructor` | Процедура деструктора, вызываемая для уничтожения ресурса с истекшим сроком действия. |
+| `ttl` | `apr_interval_time_t` | Если ненулевое значение, задает максимальное время в микросекундах, в течение которого неиспользуемый ресурс действителен.  Любой ресурс, превысивший это время, будет уничтожен либо при обнаружении apr_reslist_acquire(), либо во время обслуживания пересписка. |
+| `con` | `apr_reslist_constructor` | Подпрограмма-конструктор, вызываемая для создания нового ресурса. |
+| `de` | `apr_reslist_destructor` | Процедура деструктора, вызываемая для уничтожения ресурса с истекшим сроком действия. |
 | `params` | `@` | Передано конструктору и деконструктору |
-| `pool` | `@c.apr_pool_t` | Пул, из которого будет создан этот список ресурсов. Также тот же пул, который передается в процедуры конструктора и деструктора. |
+| `pool` | `@apr_pool_t` | Пул, из которого будет создан этот список ресурсов. Также тот же пул, который передается в процедуры конструктора и деструктора. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , int min , int smax , int hmax , apr_interval_time_t ttl , apr_reslist_constructor con , apr_reslist_destructor de , void * params , apr_pool_t * pool )
@@ -6834,9 +7238,9 @@ APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , in
 
 Создайте новый список ресурсов со следующими parameter: Если APR был скомпилирован без поддержки thread, hmax будет автоматически установлен на 1, а значения min и smax будут принудительно установлены на 1 для любого ненулевого значения.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_create`](../seq.lm2#L1592):**
+**Форма вызова [`apr_reslist_create`](../seq.lm2#L1943):**
 
 ```lm2
 seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
@@ -6854,7 +7258,9 @@ seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Сопротивление, которое нужно уничтожить |
+| `reslist` | `@apr_reslist_t` | Сопротивление, которое нужно уничтожить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
@@ -6862,9 +7268,9 @@ APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
 
 Уничтожить данный список ресурсов и все ресурсы, контролируемые этим списком. FIXME: Следует ли блокировать до тех пор, пока не станут доступны все ресурсы, или, может быть, просто уничтожить все свободные, или, может быть, уничтожить их, даже если они могут использоваться чем-то другим? В настоящее время она будет прервана, если есть ресурсы, которые не были освобождены, поэтому предполагается, что все ресурсы были добавлены в список до вызова этой function.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_destroy`](../seq.lm2#L1773):**
+**Форма вызова [`apr_reslist_destroy`](../seq.lm2#L2124):**
 
 ```lm2
 seq\apr_util\reslist_destroy(input_reslist)
@@ -6882,8 +7288,10 @@ seq\apr_util\reslist_destroy(input_reslist)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
 | `resource` | `@` | Ресурс, который следует признать недействительным. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , void * resource )
@@ -6891,9 +7299,9 @@ APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , 
 
 Сделайте недействительным ресурс в пуле – например. соединение с базой данных, которое возвращает ошибку "lost connection" и не может быть восстановлено. Используйте это вместо apr_reslist_release, если ресурс плохой.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_invalidate`](../seq.lm2#L1510):**
+**Форма вызова [`apr_reslist_invalidate`](../seq.lm2#L1861):**
 
 ```lm2
 seq\apr_util\reslist_invalidate(input_reslist input_resource)
@@ -6911,7 +7319,9 @@ seq\apr_util\reslist_invalidate(input_reslist input_resource)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
@@ -6919,9 +7329,9 @@ APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
 
 Выполните плановое обслуживание списка ресурсов. Этот вызов может создать экземпляр новых ресурсов или истечь срок действия старых ресурсов.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_maintain`](../seq.lm2#L1780):**
+**Форма вызова [`apr_reslist_maintain`](../seq.lm2#L2131):**
 
 ```lm2
 seq\apr_util\reslist_maintain(input_reslist)
@@ -6939,8 +7349,10 @@ seq\apr_util\reslist_maintain(input_reslist)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
 | `resource` | `@` | Ресурс для возврата в список. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , void * resource )
@@ -6948,9 +7360,9 @@ APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , voi
 
 Верните ресурс обратно в список доступных ресурсов.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_release`](../seq.lm2#L1517):**
+**Форма вызова [`apr_reslist_release`](../seq.lm2#L1868):**
 
 ```lm2
 seq\apr_util\reslist_release(input_reslist input_resource)
@@ -6968,8 +7380,8 @@ seq\apr_util\reslist_release(input_reslist input_resource)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reslist` | `@c.apr_reslist_t` | Список ресурсов. |
-| `timeout` | `c.apr_interval_time_t` | timeout ожидания. Ноль ждет вечно. |
+| `reslist` | `@apr_reslist_t` | Список ресурсов. |
+| `timeout` | `apr_interval_time_t` | timeout ожидания. Ноль ждет вечно. |
 
 ```c
 APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_interval_time_t timeout )
@@ -6977,9 +7389,9 @@ APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_int
 
 Установите timeout, в течение которого сбор будет ждать свободного ресурса при превышении максимального количества ресурсов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_reslist_timeout_set`](../seq.lm2#L1481):**
+**Форма вызова [`apr_reslist_timeout_set`](../seq.lm2#L1832):**
 
 ```lm2
 seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
@@ -6997,8 +7409,10 @@ seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
-| `entity` | `c.apr_rmm_off_t` | memory allocation для освобождения |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory |
+| `entity` | `apr_rmm_off_t` | memory allocation для освобождения |
+
+**Тип результата LMX:** `@`.
 
 ```c
 APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity )
@@ -7008,7 +7422,7 @@ APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity
 
 **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
-**Форма вызова [`apr_rmm_addr_get`](../os.lm2#L3464):**
+**Форма вызова [`apr_rmm_addr_get`](../os.lm2#L4443):**
 
 ```lm2
 os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
@@ -7026,10 +7440,12 @@ os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@@c.apr_rmm_t` | Перемещаемый блок memory |
-| `lock` | `@c.apr_anylock_t` | apr_anylock_t соответствующего type замка. |
+| `rmm` | `@@apr_rmm_t` | Перемещаемый блок memory |
+| `lock` | `@apr_anylock_t` | apr_anylock_t соответствующего type замка. |
 | `membuf` | `@` | Блок перемещаемой memory уже под управлением |
-| `cont` | `@c.apr_pool_t` | Пул для локального хранения и управления. |
+| `cont` | `@apr_pool_t` | Пул для локального хранения и управления. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_pool_t * cont )
@@ -7037,9 +7453,9 @@ APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t 
 
 Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_attach`](../os.lm2#L3549):**
+**Форма вызова [`apr_rmm_attach`](../os.lm2#L4528):**
 
 ```lm2
 os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
@@ -7057,8 +7473,10 @@ os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
-| `reqsize` | `c.apr_size_t` | Сколько memory выделить |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory |
+| `reqsize` | `apr_size_t` | Сколько memory выделить |
+
+**Тип результата LMX:** `apr_rmm_off_t`.
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqsize )
@@ -7066,9 +7484,9 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
 
-**Native result:** `apr_rmm_off_t`.
+**Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_calloc`](../os.lm2#L3477):**
+**Форма вызова [`apr_rmm_calloc`](../os.lm2#L4456):**
 
 ```lm2
 os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
@@ -7086,7 +7504,9 @@ os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory для уничтожения |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory для уничтожения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
@@ -7094,9 +7514,9 @@ APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
 
 Уничтожить управляемый блок memory.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_destroy`](../os.lm2#L3560):**
+**Форма вызова [`apr_rmm_destroy`](../os.lm2#L4539):**
 
 ```lm2
 os\memory\apr_util\rmm_destroy(input_rmm)
@@ -7114,7 +7534,9 @@ os\memory\apr_util\rmm_destroy(input_rmm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory, от которого можно отсоединиться. |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory, от которого можно отсоединиться. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
@@ -7122,9 +7544,9 @@ APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
 
 Отсоединиться от управляемого блока memory.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_detach`](../os.lm2#L3566):**
+**Форма вызова [`apr_rmm_detach`](../os.lm2#L4545):**
 
 ```lm2
 os\memory\apr_util\rmm_detach(input_rmm)
@@ -7142,8 +7564,10 @@ os\memory\apr_util\rmm_detach(input_rmm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
-| `entity` | `c.apr_rmm_off_t` | memory allocation для освобождения |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory |
+| `entity` | `apr_rmm_off_t` | memory allocation для освобождения |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t entity )
@@ -7151,9 +7575,9 @@ APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t enti
 
 Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_free`](../os.lm2#L3451):**
+**Форма вызова [`apr_rmm_free`](../os.lm2#L4430):**
 
 ```lm2
 os\memory\apr_util\rmm_free(input_rmm input_entity)
@@ -7171,11 +7595,13 @@ os\memory\apr_util\rmm_free(input_rmm input_entity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@@c.apr_rmm_t` | Перемещаемый блок memory |
-| `lock` | `@c.apr_anylock_t` | apr_anylock_t соответствующего type замка или NULL, если lock не требуется. |
+| `rmm` | `@@apr_rmm_t` | Перемещаемый блок memory |
+| `lock` | `@apr_anylock_t` | apr_anylock_t соответствующего type замка или NULL, если lock не требуется. |
 | `membuf` | `@` | Блок перемещаемой memory, которым нужно управлять. |
-| `memsize` | `c.apr_size_t` | Размер перемещаемого блока memory, которым нужно управлять. |
-| `cont` | `@c.apr_pool_t` | Пул для локального хранения и управления. |
+| `memsize` | `apr_size_t` | Размер перемещаемого блока memory, которым нужно управлять. |
+| `cont` | `@apr_pool_t` | Пул для локального хранения и управления. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_size_t memsize , apr_pool_t * cont )
@@ -7183,9 +7609,9 @@ APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * 
 
 Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_init`](../os.lm2#L3532):**
+**Форма вызова [`apr_rmm_init`](../os.lm2#L4511):**
 
 ```lm2
 os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
@@ -7203,8 +7629,10 @@ os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
-| `reqsize` | `c.apr_size_t` | Сколько memory выделить |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory |
+| `reqsize` | `apr_size_t` | Сколько memory выделить |
+
+**Тип результата LMX:** `apr_rmm_off_t`.
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqsize )
@@ -7212,9 +7640,9 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 Выделить memory из блока перемещаемой memory.
 
-**Native result:** `apr_rmm_off_t`.
+**Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_malloc`](../os.lm2#L3484):**
+**Форма вызова [`apr_rmm_malloc`](../os.lm2#L4463):**
 
 ```lm2
 os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
@@ -7232,8 +7660,10 @@ os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory |
 | `entity` | `@` | Физический адрес для преобразования в offset |
+
+**Тип результата LMX:** `apr_rmm_off_t`.
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * entity )
@@ -7241,9 +7671,9 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * enti
 
 Вычислить offset перемещаемого выделения memory
 
-**Native result:** `apr_rmm_off_t`.
+**Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_offset_get`](../os.lm2#L3497):**
+**Форма вызова [`apr_rmm_offset_get`](../os.lm2#L4476):**
 
 ```lm2
 os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
@@ -7263,15 +7693,17 @@ os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 |---|---|---|
 | `n` | `int` | Желаемое количество регионов alloc/calloc |
 
+**Тип результата LMX:** `apr_size_t`.
+
 ```c
 APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )
 ```
 
 Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
 
-**Native result:** `apr_size_t`.
+**Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_rmm_overhead_get`](../os.lm2#L3438):**
+**Форма вызова [`apr_rmm_overhead_get`](../os.lm2#L4417):**
 
 ```lm2
 os\memory\apr_util\rmm_overhead_get(input_n)
@@ -7289,9 +7721,11 @@ os\memory\apr_util\rmm_overhead_get(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rmm` | `@c.apr_rmm_t` | Перемещаемый блок memory |
+| `rmm` | `@apr_rmm_t` | Перемещаемый блок memory |
 | `entity` | `@` | memory allocation для перераспределения |
-| `reqsize` | `c.apr_size_t` | Новый размер |
+| `reqsize` | `apr_size_t` | Новый размер |
+
+**Тип результата LMX:** `apr_rmm_off_t`.
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity , apr_size_t reqsize )
@@ -7299,9 +7733,9 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity 
 
 Перераспределить memory из блока перемещаемой memory.
 
-**Native result:** `apr_rmm_off_t`.
+**Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_realloc`](../os.lm2#L3512):**
+**Форма вызова [`apr_rmm_realloc`](../os.lm2#L4491):**
 
 ```lm2
 os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
@@ -7319,7 +7753,9 @@ os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных, которую нужно закрыть |
+| `db` | `@apr_sdbm_t` | База данных, которую нужно закрыть |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
@@ -7327,9 +7763,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
 
 Закройте файл sdbm, ранее открытый apr_sdbm_open.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_close`](../db.lm2#L666):**
+**Форма вызова [`apr_sdbm_close`](../db.lm2#L856):**
 
 ```lm2
 db\apr_util\sdbm_close(input_db)
@@ -7347,8 +7783,10 @@ db\apr_util\sdbm_close(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_sdbm_datum_t_9ac77b08d4` | Ключевые данные record, которую нужно удалить |
+| `db` | `@apr_sdbm_t` | База данных |
+| `key` | `const_apr_sdbm_datum_t` | Ключевые данные record, которую нужно удалить |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_datum_t key )
@@ -7356,9 +7794,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_
 
 Удаление значения record sdbm по ключу Удаление несуществующей record не является ошибкой.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_delete`](../db.lm2#L520):**
+**Форма вызова [`apr_sdbm_delete`](../db.lm2#L710):**
 
 ```lm2
 db\apr_util\sdbm_delete(input_db input_key)
@@ -7376,9 +7814,11 @@ db\apr_util\sdbm_delete(input_db input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных |
-| `value` | `@c.apr_sdbm_datum_t` | Данные значения, полученные для этой record |
-| `key` | `c.apr_sdbm_datum_t` | Ключевые данные для поиска этой record |
+| `db` | `@apr_sdbm_t` | База данных |
+| `value` | `@apr_sdbm_datum_t` | Данные значения, полученные для этой record |
+| `key` | `apr_sdbm_datum_t` | Ключевые данные для поиска этой record |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t * value , apr_sdbm_datum_t key )
@@ -7386,9 +7826,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 Получить значение record sdbm по ключу
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_fetch`](../db.lm2#L573):**
+**Форма вызова [`apr_sdbm_fetch`](../db.lm2#L763):**
 
 ```lm2
 db\apr_util\sdbm_fetch(input_db input_value input_key)
@@ -7406,8 +7846,10 @@ db\apr_util\sdbm_fetch(input_db input_value input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных |
-| `key` | `@c.apr_sdbm_datum_t` | Ключевые данные первой record |
+| `db` | `@apr_sdbm_t` | База данных |
+| `key` | `@apr_sdbm_datum_t` | Ключевые данные первой record |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
@@ -7415,9 +7857,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datu
 
 Получить первый ключ record из базы данных. Возвращенные ключи не упорядочены. Чтобы просмотреть список ключей для sdbm, открытого с помощью APR_SHARELOCK, вызывающая сторона должна использовать apr_sdbm_lock до получения первой record и удерживать lock до последнего вызова apr_sdbm_nextkey.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_firstkey`](../db.lm2#L551):**
+**Форма вызова [`apr_sdbm_firstkey`](../db.lm2#L741):**
 
 ```lm2
 db\apr_util\sdbm_firstkey(input_db input_key)
@@ -7435,8 +7877,10 @@ db\apr_util\sdbm_firstkey(input_db input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных для lock |
+| `db` | `@apr_sdbm_t` | База данных для lock |
 | `type` | `int` | type замка  APR_FLOCK_SHARED APR_FLOCK_EXCLUSIVE |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_lock ( apr_sdbm_t * db , int type )
@@ -7444,9 +7888,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_lock ( apr_sdbm_t * db , int type )
 
 lock базы данных sdbm для одновременного выполнения нескольких операций. Вызовы apr_sdbm_lock могут быть вложенными. Все function apr_sdbm выполняют неявную lock. Поскольку lock APR_FLOCK_SHARED нельзя перенести переносимо на lock APR_FLOCK_EXCLUSIVE, вызовы apr_sdbm_store и apr_sdbm_delete завершатся неудачно, если lock APR_FLOCK_SHARED удерживается. Вызов apr_sdbm_lock требует, чтобы база данных была открыта со значением режима APR_SHARELOCK.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_lock`](../db.lm2#L536):**
+**Форма вызова [`apr_sdbm_lock`](../db.lm2#L726):**
 
 ```lm2
 db\apr_util\sdbm_lock(input_db input_type)
@@ -7464,8 +7908,10 @@ db\apr_util\sdbm_lock(input_db input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных |
-| `key` | `@c.apr_sdbm_datum_t` | Ключевые данные следующей record |
+| `db` | `@apr_sdbm_t` | База данных |
+| `key` | `@apr_sdbm_datum_t` | Ключевые данные следующей record |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
@@ -7473,9 +7919,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum
 
 Получить следующий ключ record из sdbm
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_nextkey`](../db.lm2#L558):**
+**Форма вызова [`apr_sdbm_nextkey`](../db.lm2#L748):**
 
 ```lm2
 db\apr_util\sdbm_nextkey(input_db input_key)
@@ -7493,11 +7939,13 @@ db\apr_util\sdbm_nextkey(input_db input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@@c.apr_sdbm_t` | Недавно открытая база данных |
-| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Файл sdbm, который нужно открыть |
-| `mode` | `c.apr_int32_t` | Значения flag (flag APR_READ и APR_BINARY являются неявными)  APR_WRITE открыть для доступа read-write APR_CREATE создать sdbm, если он не существует APR_TRUNCATE очистить содержимое sdbm APR_EXCL не удалось для APR_CREATE, если файл существует APR_DELONCLOSE удалить sdbm при закрытии APR_SHARELOCK поддерживает блокировку процесса/машины |
-| `perms` | `c.apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
-| `p` | `@c.apr_pool_t` | Пул, который будет использоваться при создании sdbm |
+| `db` | `@@apr_sdbm_t` | Недавно открытая база данных |
+| `name` | `const_char_ptr` | Файл sdbm, который нужно открыть |
+| `mode` | `apr_int32_t` | Значения flag (flag APR_READ и APR_BINARY являются неявными)  APR_WRITE открыть для доступа read-write APR_CREATE создать sdbm, если он не существует APR_TRUNCATE очистить содержимое sdbm APR_EXCL не удалось для APR_CREATE, если файл существует APR_DELONCLOSE удалить sdbm при закрытии APR_SHARELOCK поддерживает блокировку процесса/машины |
+| `perms` | `apr_fileperms_t` | Разрешения, к которым можно применить, если они созданы |
+| `p` | `@apr_pool_t` | Пул, который будет использоваться при создании sdbm |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * name , apr_int32_t mode , apr_fileperms_t perms , apr_pool_t * p )
@@ -7505,9 +7953,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * na
 
 Откройте базу данных sdbm по имени файла. Имя sdbm не является настоящим именем файла, поскольку sdbm добавляет суффиксы для отдельных файлов данных и индексных файлов.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_open`](../db.lm2#L645):**
+**Форма вызова [`apr_sdbm_open`](../db.lm2#L835):**
 
 ```lm2
 db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
@@ -7525,7 +7973,9 @@ db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных для тестирования |
+| `db` | `@apr_sdbm_t` | База данных для тестирования |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
@@ -7533,9 +7983,9 @@ APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
 
 Возвращает true, если база данных sdbm открыта для доступа read-only.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`apr_sdbm_rdonly`](../db.lm2#L682):**
+**Форма вызова [`apr_sdbm_rdonly`](../db.lm2#L872):**
 
 ```lm2
 db\apr_util\sdbm_rdonly(input_db)
@@ -7553,10 +8003,12 @@ db\apr_util\sdbm_rdonly(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных |
-| `key` | `c.apr_sdbm_datum_t` | Ключевые данные для хранения этой record |
-| `value` | `c.apr_sdbm_datum_t` | Значение, которое нужно сохранить в этой record. |
+| `db` | `@apr_sdbm_t` | База данных |
+| `key` | `apr_sdbm_datum_t` | Ключевые данные для хранения этой record |
+| `value` | `apr_sdbm_datum_t` | Значение, которое нужно сохранить в этой record. |
 | `opt` | `int` | method, используемый для хранения record  APR_SDBM_INSERT возвращает ошибку, если record существует. APR_SDBM_REPLACE перезаписывает любую существующую record для ключа. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t key , apr_sdbm_datum_t value , int opt )
@@ -7564,9 +8016,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 Сохраните значение record sdbm по ключу
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_store`](../db.lm2#L507):**
+**Форма вызова [`apr_sdbm_store`](../db.lm2#L697):**
 
 ```lm2
 db\apr_util\sdbm_store(input_db input_key input_value input_opt)
@@ -7584,7 +8036,9 @@ db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@c.apr_sdbm_t` | База данных для разблокировки |
+| `db` | `@apr_sdbm_t` | База данных для разблокировки |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
@@ -7592,9 +8046,9 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
 
 Снимите lock sdbm, ранее полученную apr_sdbm_lock.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_unlock`](../db.lm2#L672):**
+**Форма вызова [`apr_sdbm_unlock`](../db.lm2#L862):**
 
 ```lm2
 db\apr_util\sdbm_unlock(input_db)
@@ -7612,7 +8066,7 @@ db\apr_util\sdbm_unlock(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clear` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Открытый пароль |
+| `clear` | `const_char_ptr` | Открытый пароль |
 | `len` | `int` | Длина открытого текста пароля |
 | `out` | `@char` | Зашифрованный/закодированный пароль |
 
@@ -7622,11 +8076,11 @@ APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out
 
 Предоставьте средство SHA1 для шифрования/кодирования пароля в виде открытого текста таким образом, чтобы файл паролей был совместим с теми, которые обычно используются в установках Netscape Web и ldap.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Поддержка SHA1 полезна для целей миграции, но она менее безопасна, чем format пароля Apache, поскольку format пароля Apache (MD5) использует случайную соль из восьми символов для генерации одного из многих возможных хэшей для одного и того же пароля.  Netscape использует простой SHA1 без соли, поэтому один и тот же пароль всегда будет генерировать один и тот же хэш, что упрощает взлом, поскольку пространство поиска меньше.
 
-**Форма вызова [`apr_sha1_base64`](../hash.lm2#L53):**
+**Форма вызова [`apr_sha1_base64`](../hash.lm2#L133):**
 
 ```lm2
 hash\apr_util\sha1_base64(input_clear input_len input_out)
@@ -7644,8 +8098,8 @@ hash\apr_util\sha1_base64(input_clear input_len input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SHA1_DIGESTSIZE_c1656bda7a` | output buffer, в котором будет храниться дайджест |
-| `context` | `@c.apr_sha1_ctx_t` | context для завершения |
+| `digest` | `unsigned_char_array_APR_SHA1_DIGESTSIZE` | output buffer, в котором будет храниться дайджест |
+| `context` | `@apr_sha1_ctx_t` | context для завершения |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE ] , apr_sha1_ctx_t * context )
@@ -7653,9 +8107,9 @@ APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE
 
 Завершить расчет дайджеста SHA.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_final`](../hash.lm2#L190):**
+**Форма вызова [`apr_sha1_final`](../hash.lm2#L358):**
 
 ```lm2
 hash\apr_util\sha1_final(input_digest input_context)
@@ -7673,7 +8127,7 @@ hash\apr_util\sha1_final(input_digest input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_sha1_ctx_t` | context SHA для инициализации. |
+| `context` | `@apr_sha1_ctx_t` | context SHA для инициализации. |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
@@ -7681,9 +8135,9 @@ APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
 
 Инициализируйте дайджест SHA.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_init`](../hash.lm2#L364):**
+**Форма вызова [`apr_sha1_init`](../hash.lm2#L444):**
 
 ```lm2
 hash\apr_util\sha1_init(input_context)
@@ -7701,9 +8155,9 @@ hash\apr_util\sha1_init(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_sha1_ctx_t` | context SHA1 для обновления. |
-| `input` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | buffer, добавляемый в дайджест SHA. |
-| `inputLen` | `unsigned` | Длина input buffer |
+| `context` | `@apr_sha1_ctx_t` | context SHA1 для обновления. |
+| `input` | `const_char_ptr` | buffer, добавляемый в дайджест SHA. |
+| `inputLen` | `uint` | Длина input buffer |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * input , unsigned int inputLen )
@@ -7711,9 +8165,9 @@ APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * i
 
 Обновите дайджест SHA.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_update`](../hash.lm2#L318):**
+**Форма вызова [`apr_sha1_update`](../hash.lm2#L276):**
 
 ```lm2
 hash\apr_util\sha1_update(input_context input_input input_inputLen)
@@ -7731,9 +8185,9 @@ hash\apr_util\sha1_update(input_context input_input input_inputLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.apr_sha1_ctx_t` | context SHA1 для обновления. |
-| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | buffer, добавляемый в дайджест SHA. |
-| `inputLen` | `unsigned` | Длина input buffer |
+| `context` | `@apr_sha1_ctx_t` | context SHA1 для обновления. |
+| `input` | `const_uchar_ptr` | buffer, добавляемый в дайджест SHA. |
+| `inputLen` | `uint` | Длина input buffer |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const unsigned char * input , unsigned int inputLen )
@@ -7741,9 +8195,9 @@ APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const u
 
 Обновите дайджест SHA двоичными данными.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_update_binary`](../hash.lm2#L332):**
+**Форма вызова [`apr_sha1_update_binary`](../hash.lm2#L290):**
 
 ```lm2
 hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
@@ -7761,11 +8215,13 @@ hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
-| `len` | `c.apr_size_t` | Длина сообщения |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
-| `c` | `unsigned` | Количество раундов сжатия |
-| `d` | `unsigned` | Количество раундов финализации |
+| `src` | `const_void_ptr` | Сообщение |
+| `len` | `apr_size_t` | Длина сообщения |
+| `key` | `const_unsigned_char_array_APR_SIPHASH_KSIZE` | secret key |
+| `c` | `uint` | Количество раундов сжатия |
+| `d` | `uint` | Количество раундов финализации |
+
+**Тип результата LMX:** `apr_uint64_t`.
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
@@ -7775,7 +8231,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , c
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash`](../hash.lm2#L122):**
+**Форма вызова [`apr_siphash`](../hash.lm2#L202):**
 
 ```lm2
 hash\apr_util\siphash(input_src input_len input_key input_c input_d)
@@ -7793,9 +8249,11 @@ hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение для хеширования |
-| `len` | `c.apr_size_t` | Длина сообщения |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
+| `src` | `const_void_ptr` | Сообщение для хеширования |
+| `len` | `apr_size_t` | Длина сообщения |
+| `key` | `const_unsigned_char_array_APR_SIPHASH_KSIZE` | secret key |
+
+**Тип результата LMX:** `apr_uint64_t`.
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7805,7 +8263,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len ,
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash24`](../hash.lm2#L91):**
+**Форма вызова [`apr_siphash24`](../hash.lm2#L171):**
 
 ```lm2
 hash\apr_util\siphash24(input_src input_len input_key)
@@ -7823,10 +8281,10 @@ hash\apr_util\siphash24(input_src input_len input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | output buffer (или MAC) |
-| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
-| `len` | `c.apr_size_t` | Длина сообщения |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
+| `out` | `unsigned_char_array_APR_SIPHASH_DSIZE` | output buffer (или MAC) |
+| `src` | `const_void_ptr` | Сообщение |
+| `len` | `apr_size_t` | Длина сообщения |
+| `key` | `const_unsigned_char_array_APR_SIPHASH_KSIZE` | secret key |
 
 ```c
 APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7836,7 +8294,7 @@ APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash24_auth`](../hash.lm2#L232):**
+**Форма вызова [`apr_siphash24_auth`](../hash.lm2#L377):**
 
 ```lm2
 hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
@@ -7854,9 +8312,11 @@ hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
-| `len` | `c.apr_size_t` | Длина сообщения |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
+| `src` | `const_void_ptr` | Сообщение |
+| `len` | `apr_size_t` | Длина сообщения |
+| `key` | `const_unsigned_char_array_APR_SIPHASH_KSIZE` | secret key |
+
+**Тип результата LMX:** `apr_uint64_t`.
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7866,7 +8326,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len ,
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash48`](../hash.lm2#L101):**
+**Форма вызова [`apr_siphash48`](../hash.lm2#L181):**
 
 ```lm2
 hash\apr_util\siphash48(input_src input_len input_key)
@@ -7884,10 +8344,10 @@ hash\apr_util\siphash48(input_src input_len input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | output buffer (или MAC) |
-| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
-| `len` | `c.apr_size_t` | Длина сообщения |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
+| `out` | `unsigned_char_array_APR_SIPHASH_DSIZE` | output buffer (или MAC) |
+| `src` | `const_void_ptr` | Сообщение |
+| `len` | `apr_size_t` | Длина сообщения |
+| `key` | `const_unsigned_char_array_APR_SIPHASH_KSIZE` | secret key |
 
 ```c
 APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7897,7 +8357,7 @@ APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash48_auth`](../hash.lm2#L244):**
+**Форма вызова [`apr_siphash48_auth`](../hash.lm2#L389):**
 
 ```lm2
 hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
@@ -7915,12 +8375,12 @@ hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | output buffer (или MAC) |
-| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | Сообщение |
-| `len` | `c.apr_size_t` | Длина сообщения |
-| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | secret key |
-| `c` | `unsigned` | Количество раундов сжатия |
-| `d` | `unsigned` | Количество раундов финализации |
+| `out` | `unsigned_char_array_APR_SIPHASH_DSIZE` | output buffer (или MAC) |
+| `src` | `const_void_ptr` | Сообщение |
+| `len` | `apr_size_t` | Длина сообщения |
+| `key` | `const_unsigned_char_array_APR_SIPHASH_KSIZE` | secret key |
+| `c` | `uint` | Количество раундов сжатия |
+| `d` | `uint` | Количество раундов финализации |
 
 ```c
 APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
@@ -7930,7 +8390,7 @@ APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash_auth`](../hash.lm2#L213):**
+**Форма вызова [`apr_siphash_auth`](../hash.lm2#L412):**
 
 ```lm2
 hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
@@ -7948,9 +8408,11 @@ hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_platform_extra_apr_util_readonly_apr_strmatch_pattern_d4c6ed6562` | Узор |
-| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, в которой нужно искать шаблон |
-| `slen` | `c.apr_size_t` | Длина s (исключая нулевой терминатор) |
+| `pattern` | `@const_apr_strmatch_pattern` | Узор |
+| `s` | `const_char_ptr` | string, в которой нужно искать шаблон |
+| `slen` | `apr_size_t` | Длина s (исключая нулевой терминатор) |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern , const char * s , apr_size_t slen )
@@ -7960,7 +8422,7 @@ APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern
 
 **Результат:** pointer на первый instance шаблона в s или NULL, если не найден.
 
-**Форма вызова [`apr_strmatch`](../text.lm2#L7869):**
+**Форма вызова [`apr_strmatch`](../text.lm2#L9066):**
 
 ```lm2
 text\search\apr_util\strmatch(input_pattern input_s input_slen)
@@ -7978,9 +8440,11 @@ text\search\apr_util\strmatch(input_pattern input_s input_slen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул, из которого можно выделить шаблон |
-| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string шаблона |
+| `p` | `@apr_pool_t` | Пул, из которого можно выделить шаблон |
+| `s` | `const_char_ptr` | string шаблона |
 | `case_sensitive` | `int` | Должно ли сопоставление быть чувствительным к регистру |
+
+**Тип результата LMX:** `@const_apr_strmatch_pattern`.
 
 ```c
 APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_t * p , const char * s , int case_sensitive )
@@ -7990,7 +8454,7 @@ APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_
 
 **Результат:** pointer на скомпилированный шаблон или NULL, если компиляция не удалась.
 
-**Форма вызова [`apr_strmatch_precompile`](../text.lm2#L7885):**
+**Форма вызова [`apr_strmatch_precompile`](../text.lm2#L9050):**
 
 ```lm2
 text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
@@ -8008,9 +8472,9 @@ text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `hdr` | `@c.apr_text_header` | Текстовый заголовок, к которому нужно добавить |
-| `text` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Новый текст для добавления |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `hdr` | `@apr_text_header` | Текстовый заголовок, к которому нужно добавить |
+| `text` | `const_char_ptr` | Новый текст для добавления |
 
 ```c
 APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , const char * text )
@@ -8018,9 +8482,9 @@ APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , 
 
 Добавить фрагмент текста в конец списка
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_text_append`](../document.lm2#L96182):**
+**Форма вызова [`apr_text_append`](../document.lm2#L107220):**
 
 ```lm2
 document\xml\apr_util\text_append(input_p input_hdr input_text)
@@ -8038,7 +8502,9 @@ document\xml\apr_util\text_append(input_p input_hdr input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
@@ -8048,7 +8514,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
 
 **Результат:** Количество занятых thread
 
-**Форма вызова [`apr_thread_pool_busy_count`](../os.lm2#L8503):**
+**Форма вызова [`apr_thread_pool_busy_count`](../os.lm2#L10542):**
 
 ```lm2
 os\thread\apr_util\thread_pool_busy_count(input_me)
@@ -8066,10 +8532,12 @@ os\thread\apr_util\thread_pool_busy_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@@c.apr_thread_pool_t` | pointer, в котором возвращается вновь созданный object apr_thread_pool или NULL, если создание thread pool завершается неудачей. |
-| `init_threads` | `c.apr_size_t` | Количество thread, которые будут созданы изначально. Это число также будет использоваться в качестве начального значения максимального количества простаивающих thread. |
-| `max_threads` | `c.apr_size_t` | Максимальное количество thread, которые можно создать |
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `me` | `@@apr_thread_pool_t` | pointer, в котором возвращается вновь созданный object apr_thread_pool или NULL, если создание thread pool завершается неудачей. |
+| `init_threads` | `apr_size_t` | Количество thread, которые будут созданы изначально. Это число также будет использоваться в качестве начального значения максимального количества простаивающих thread. |
+| `max_threads` | `apr_size_t` | Максимальное количество thread, которые можно создать |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me , apr_size_t init_threads , apr_size_t max_threads , apr_pool_t * pool )
@@ -8079,7 +8547,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me ,
 
 **Результат:** APR_SUCCESS, если thread pool был создан успешно. В противном случае error code.
 
-**Форма вызова [`apr_thread_pool_create`](../os.lm2#L8482):**
+**Форма вызова [`apr_thread_pool_create`](../os.lm2#L10521):**
 
 ```lm2
 os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
@@ -8097,7 +8565,9 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | — |
+| `me` | `@apr_thread_pool_t` | — |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
@@ -8107,7 +8577,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
 
 **Результат:** APR_SUCCESS, если все thread остановлены.
 
-**Форма вызова [`apr_thread_pool_destroy`](../os.lm2#L8583):**
+**Форма вызова [`apr_thread_pool_destroy`](../os.lm2#L10622):**
 
 ```lm2
 os\thread\apr_util\thread_pool_destroy(input_me)
@@ -8125,7 +8595,9 @@ os\thread\apr_util\thread_pool_destroy(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
@@ -8135,7 +8607,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
 
 **Результат:** Количество простаивающих thread
 
-**Форма вызова [`apr_thread_pool_idle_count`](../os.lm2#L8510):**
+**Форма вызова [`apr_thread_pool_idle_count`](../os.lm2#L10549):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_count(input_me)
@@ -8153,7 +8625,9 @@ os\thread\apr_util\thread_pool_idle_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me )
@@ -8163,7 +8637,7 @@ function доступа для максимального количества �
 
 **Результат:** Текущее максимальное количество
 
-**Форма вызова [`apr_thread_pool_idle_max_get`](../os.lm2#L8517):**
+**Форма вызова [`apr_thread_pool_idle_max_get`](../os.lm2#L10556):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_max_get(input_me)
@@ -8181,8 +8655,10 @@ os\thread\apr_util\thread_pool_idle_max_get(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `cnt` | `c.apr_size_t` | Число |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `cnt` | `apr_size_t` | Число |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
@@ -8192,7 +8668,7 @@ function доступа для максимального количества �
 
 **Результат:** Количество остановленных thread.
 
-**Форма вызова [`apr_thread_pool_idle_max_set`](../os.lm2#L8361):**
+**Форма вызова [`apr_thread_pool_idle_max_set`](../os.lm2#L10400):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
@@ -8210,15 +8686,17 @@ os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_interval_time_t`.
 
 ```c
 APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_pool_t * me )
 ```
 
-**Native result:** `apr_interval_time_t`.
+**Нативный результат:** `apr_interval_time_t`.
 
-**Форма вызова [`apr_thread_pool_idle_wait_get`](../os.lm2#L8492):**
+**Форма вызова [`apr_thread_pool_idle_wait_get`](../os.lm2#L10531):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_wait_get(input_me)
@@ -8236,16 +8714,18 @@ os\thread\apr_util\thread_pool_idle_wait_get(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `timeout` | `c.apr_interval_time_t` | Число microseconds, которое idle thread ждёт перед самоудалением. |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `timeout` | `apr_interval_time_t` | Число microseconds, которое idle thread ждёт перед самоудалением. |
+
+**Тип результата LMX:** `apr_interval_time_t`.
 
 ```c
 APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_pool_t * me , apr_interval_time_t timeout )
 ```
 
-**Native result:** `apr_interval_time_t`.
+**Нативный результат:** `apr_interval_time_t`.
 
-**Форма вызова [`apr_thread_pool_idle_wait_set`](../os.lm2#L8346):**
+**Форма вызова [`apr_thread_pool_idle_wait_set`](../os.lm2#L10385):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
@@ -8263,11 +8743,13 @@ os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `func` | `c.apr_thread_start_t` | function задачи |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `func` | `apr_thread_start_t` | function задачи |
 | `param` | `@` | parameter для function задачи |
-| `priority` | `c.apr_byte_t` | Приоритет задачи. |
+| `priority` | `apr_byte_t` | Приоритет задачи. |
 | `owner` | `@` | Владелец этой задачи. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
@@ -8277,7 +8759,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова [`apr_thread_pool_push`](../os.lm2#L8402):**
+**Форма вызова [`apr_thread_pool_push`](../os.lm2#L10441):**
 
 ```lm2
 os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
@@ -8295,11 +8777,13 @@ os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priori
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `func` | `c.apr_thread_start_t` | function задачи |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `func` | `apr_thread_start_t` | function задачи |
 | `param` | `@` | parameter для function задачи |
-| `time` | `c.apr_interval_time_t` | Время в микросекундах |
+| `time` | `apr_interval_time_t` | Время в микросекундах |
 | `owner` | `@` | Владелец этой задачи. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_interval_time_t time , void * owner )
@@ -8309,7 +8793,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me ,
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова [`apr_thread_pool_schedule`](../os.lm2#L8433):**
+**Форма вызова [`apr_thread_pool_schedule`](../os.lm2#L10472):**
 
 ```lm2
 os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
@@ -8327,7 +8811,9 @@ os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_ti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_pool_t * me )
@@ -8337,7 +8823,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_po
 
 **Результат:** Количество запланированных задач в queue
 
-**Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L8524):**
+**Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L10563):**
 
 ```lm2
 os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
@@ -8355,8 +8841,10 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thd` | `@c.apr_thread_t` | thread выполняет задачу |
+| `thd` | `@apr_thread_t` | thread выполняет задачу |
 | `owner` | `@@` | pointer на получение владельца задачи. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd , void * * owner )
@@ -8366,7 +8854,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd
 
 **Результат:** APR_SUCCESS, если владелец найден успешно
 
-**Форма вызова [`apr_thread_pool_task_owner_get`](../os.lm2#L8462):**
+**Форма вызова [`apr_thread_pool_task_owner_get`](../os.lm2#L10501):**
 
 ```lm2
 os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
@@ -8384,8 +8872,10 @@ os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
 | `owner` | `@` | Владелец задачи |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * me , void * owner )
@@ -8397,7 +8887,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * 
 
 Примечание. function задачи не должна вызывать отмену, иначе function может зависнуть навсегда. function утверждает, если обнаруживает такой случай.
 
-**Форма вызова [`apr_thread_pool_tasks_cancel`](../os.lm2#L8448):**
+**Форма вызова [`apr_thread_pool_tasks_cancel`](../os.lm2#L10487):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
@@ -8415,7 +8905,9 @@ os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me )
@@ -8425,7 +8917,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me 
 
 **Результат:** Количество задач в queue
 
-**Форма вызова [`apr_thread_pool_tasks_count`](../os.lm2#L8531):**
+**Форма вызова [`apr_thread_pool_tasks_count`](../os.lm2#L10570):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_count(input_me)
@@ -8443,15 +8935,17 @@ os\thread\apr_util\thread_pool_tasks_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t * me )
 ```
 
-**Native result:** `apr_size_t`.
+**Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_tasks_high_count`](../os.lm2#L8536):**
+**Форма вызова [`apr_thread_pool_tasks_high_count`](../os.lm2#L10575):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_high_count(input_me)
@@ -8469,15 +8963,17 @@ os\thread\apr_util\thread_pool_tasks_high_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t * me )
 ```
 
-**Native result:** `apr_size_t`.
+**Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_tasks_run_count`](../os.lm2#L8541):**
+**Форма вызова [`apr_thread_pool_tasks_run_count`](../os.lm2#L10580):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_run_count(input_me)
@@ -8495,7 +8991,9 @@ os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * me )
@@ -8505,7 +9003,7 @@ function доступа для максимального количества t
 
 **Результат:** Текущее максимальное количество
 
-**Форма вызова [`apr_thread_pool_thread_max_get`](../os.lm2#L8548):**
+**Форма вызова [`apr_thread_pool_thread_max_get`](../os.lm2#L10587):**
 
 ```lm2
 os\thread\apr_util\thread_pool_thread_max_get(input_me)
@@ -8523,8 +9021,10 @@ os\thread\apr_util\thread_pool_thread_max_get(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `cnt` | `c.apr_size_t` | Количество thread |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `cnt` | `apr_size_t` | Количество thread |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
@@ -8534,7 +9034,7 @@ function доступа для максимального количества t
 
 **Результат:** Исходное максимальное количество thread
 
-**Форма вызова [`apr_thread_pool_thread_max_set`](../os.lm2#L8369):**
+**Форма вызова [`apr_thread_pool_thread_max_set`](../os.lm2#L10408):**
 
 ```lm2
 os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
@@ -8552,7 +9052,9 @@ os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * me )
@@ -8562,7 +9064,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * m
 
 **Результат:** Общее количество thread
 
-**Форма вызова [`apr_thread_pool_threads_count`](../os.lm2#L8555):**
+**Форма вызова [`apr_thread_pool_threads_count`](../os.lm2#L10594):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_count(input_me)
@@ -8580,15 +9082,17 @@ os\thread\apr_util\thread_pool_threads_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_t * me )
 ```
 
-**Native result:** `apr_size_t`.
+**Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_threads_high_count`](../os.lm2#L8560):**
+**Форма вызова [`apr_thread_pool_threads_high_count`](../os.lm2#L10599):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_high_count(input_me)
@@ -8606,15 +9110,17 @@ os\thread\apr_util\thread_pool_threads_high_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thread_pool_t * me )
 ```
 
-**Native result:** `apr_size_t`.
+**Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L8565):**
+**Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L10604):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
@@ -8632,7 +9138,9 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
+| `me` | `@apr_thread_pool_t` | thread pool |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * me )
@@ -8642,7 +9150,7 @@ function доступа к порогу задач в queue для запуск�
 
 **Результат:** Текущий порог
 
-**Форма вызова [`apr_thread_pool_threshold_get`](../os.lm2#L8572):**
+**Форма вызова [`apr_thread_pool_threshold_get`](../os.lm2#L10611):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threshold_get(input_me)
@@ -8660,8 +9168,10 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `val` | `c.apr_size_t` | — |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `val` | `apr_size_t` | — |
+
+**Тип результата LMX:** `apr_size_t`.
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * me , apr_size_t val )
@@ -8671,7 +9181,7 @@ function доступа к порогу задач в queue для запуск�
 
 **Результат:** Исходный порог
 
-**Форма вызова [`apr_thread_pool_threshold_set`](../os.lm2#L8382):**
+**Форма вызова [`apr_thread_pool_threshold_set`](../os.lm2#L10421):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
@@ -8689,11 +9199,13 @@ os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `me` | `@c.apr_thread_pool_t` | thread pool |
-| `func` | `c.apr_thread_start_t` | function задачи |
+| `me` | `@apr_thread_pool_t` | thread pool |
+| `func` | `apr_thread_start_t` | function задачи |
 | `param` | `@` | parameter для function задачи |
-| `priority` | `c.apr_byte_t` | Приоритет задачи. |
+| `priority` | `apr_byte_t` | Приоритет задачи. |
 | `owner` | `@` | Владелец этой задачи. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
@@ -8703,7 +9215,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова [`apr_thread_pool_top`](../os.lm2#L8413):**
+**Форма вызова [`apr_thread_pool_top`](../os.lm2#L10452):**
 
 ```lm2
 os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
@@ -8721,9 +9233,11 @@ os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priorit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `uri` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URI для анализа |
-| `uptr` | `@c.apr_uri_t` | apr_uri_t для заполнения. |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `uri` | `const_char_ptr` | URI для анализа |
+| `uptr` | `@apr_uri_t` | apr_uri_t для заполнения. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri , apr_uri_t * uptr )
@@ -8733,7 +9247,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri ,
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-**Форма вызова [`apr_uri_parse`](../net.lm2#L865):**
+**Форма вызова [`apr_uri_parse`](../net.lm2#L1085):**
 
 ```lm2
 net\apr_util\uri_parse(input_p input_uri input_uptr)
@@ -8751,9 +9265,11 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `hostinfo` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string Hostinfo для анализа |
-| `uptr` | `@c.apr_uri_t` | apr_uri_t для заполнения. |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `hostinfo` | `const_char_ptr` | string Hostinfo для анализа |
+| `uptr` | `@apr_uri_t` | apr_uri_t для заполнения. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const char * hostinfo , apr_uri_t * uptr )
@@ -8763,7 +9279,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const cha
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-**Форма вызова [`apr_uri_parse_hostinfo`](../net.lm2#L849):**
+**Форма вызова [`apr_uri_parse_hostinfo`](../net.lm2#L1069):**
 
 ```lm2
 net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
@@ -8781,7 +9297,9 @@ net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scheme_str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string, содержащая текущую схему |
+| `scheme_str` | `const_char_ptr` | string, содержащая текущую схему |
+
+**Тип результата LMX:** `apr_port_t`.
 
 ```c
 APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
@@ -8791,7 +9309,7 @@ APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
 
 **Результат:** Порт по умолчанию для этой схемы
 
-**Форма вызова [`apr_uri_port_of_scheme`](../net.lm2#L813):**
+**Форма вызова [`apr_uri_port_of_scheme`](../net.lm2#L1053):**
 
 ```lm2
 net\apr_util\uri_port_of_scheme(input_scheme_str)
@@ -8809,9 +9327,11 @@ net\apr_util\uri_port_of_scheme(input_scheme_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `uptr` | `c.lmx_platform_extra_apr_util_readonly_apr_uri_t_b0a10b6757` | Все части uri |
-| `flags` | `unsigned` | Как разобрать uri.  Один из:  APR_URI_UNP_OMITSITEPART Подавить "scheme://user\@site:port" APR_URI_UNP_OMITUSER            Просто пропустить пользователя APR_URI_UNP_OMITPASSWORD Просто пропустить пароль APR_URI_UNP_OMITUSERINFO Пропустить часть "user:password\@" APR_URI_UNP_REVEALPASSWORD Показать простой текстовый пароль (по умолчанию: показать XXXXXXXX) APR_URI_UNP_OMITPATHINFO        Показать только "scheme://user\@site:port" APR_URI_UNP_OMITQUERY Опустить "?queryarg" или "#fragment". |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `uptr` | `@const_apr_uri_t` | Все части uri |
+| `flags` | `uint` | Как разобрать uri.  Один из:  APR_URI_UNP_OMITSITEPART Подавить "scheme://user\@site:port" APR_URI_UNP_OMITUSER            Просто пропустить пользователя APR_URI_UNP_OMITPASSWORD Просто пропустить пароль APR_URI_UNP_OMITUSERINFO Пропустить часть "user:password\@" APR_URI_UNP_REVEALPASSWORD Показать простой текстовый пароль (по умолчанию: показать XXXXXXXX) APR_URI_UNP_OMITPATHINFO        Показать только "scheme://user\@site:port" APR_URI_UNP_OMITQUERY Опустить "?queryarg" или "#fragment". |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr , unsigned flags )
@@ -8821,7 +9341,7 @@ APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr
 
 **Результат:** URI как string
 
-**Форма вызова [`apr_uri_unparse`](../net.lm2#L833):**
+**Форма вызова [`apr_uri_unparse`](../net.lm2#L1105):**
 
 ```lm2
 net\apr_util\uri_unparse(input_p input_uptr input_flags)
@@ -8840,7 +9360,7 @@ net\apr_util\uri_unparse(input_p input_uptr input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@char` | buffer, в который помещается отформатированная string UUID. Его длина должна быть не менее APR_UUID_FORMATTED_LENGTH + 1 bytes, чтобы содержать отформатированный UUID и нулевой терминатор. |
-| `uuid` | `c.lmx_platform_extra_apr_util_readonly_apr_uuid_t_5f2d5ba7d1` | UUID для форматирования. |
+| `uuid` | `@const_apr_uuid_t` | UUID для форматирования. |
 
 ```c
 APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
@@ -8848,9 +9368,9 @@ APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
 
 Отформатируйте UUID в string, следуя стандартному format.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_uuid_format`](../random.lm2#L171):**
+**Форма вызова [`apr_uuid_format`](../random.lm2#L261):**
 
 ```lm2
 random\apr_util\uuid_format(input_buffer input_uuid)
@@ -8868,7 +9388,7 @@ random\apr_util\uuid_format(input_buffer input_uuid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uuid` | `@c.apr_uuid_t` | Полученный UUID |
+| `uuid` | `@apr_uuid_t` | Полученный UUID |
 
 ```c
 APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
@@ -8876,9 +9396,9 @@ APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
 
 Создайте и верните (новый) UUID.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_uuid_get`](../random.lm2#L181):**
+**Форма вызова [`apr_uuid_get`](../random.lm2#L271):**
 
 ```lm2
 random\apr_util\uuid_get(input_uuid)
@@ -8896,8 +9416,10 @@ random\apr_util\uuid_get(input_uuid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uuid` | `@c.apr_uuid_t` | Полученный UUID |
-| `uuid_str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Отформатированный UUID |
+| `uuid` | `@apr_uuid_t` | Полученный UUID |
+| `uuid_str` | `const_char_ptr` | Отформатированный UUID |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * uuid_str )
@@ -8905,9 +9427,9 @@ APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * u
 
 Разобрать string стандартного format в UUID.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_uuid_parse`](../random.lm2#L158):**
+**Форма вызова [`apr_uuid_parse`](../random.lm2#L248):**
 
 ```lm2
 random\apr_util\uuid_parse(input_uuid input_uuid_str)
@@ -8925,7 +9447,9 @@ random\apr_util\uuid_parse(input_uuid input_uuid_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `@c.apr_xlate_t` | handle перевода кодовой страницы, который нужно закрыть |
+| `convset` | `@apr_xlate_t` | handle перевода кодовой страницы, который нужно закрыть |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
@@ -8935,9 +9459,9 @@ APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 
 Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_close`](../text.lm2#L8442):**
+**Форма вызова [`apr_xlate_close`](../text.lm2#L9763):**
 
 ```lm2
 text\unicode\apr_util\xlate_close(input_convset)
@@ -8955,11 +9479,13 @@ text\unicode\apr_util\xlate_close(input_convset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
-| `inbuf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Адрес исходного buffer |
-| `inbytes_left` | `@c.apr_size_t` | Ввод: количество входных данных для перевода. Выход: количество входных данных, которые еще не переведены. |
+| `convset` | `@apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `inbuf` | `const_char_ptr` | Адрес исходного buffer |
+| `inbytes_left` | `@apr_size_t` | Ввод: количество входных данных для перевода. Выход: количество входных данных, которые еще не переведены. |
 | `outbuf` | `@char` | Адрес buffer назначения |
-| `outbytes_left` | `@c.apr_size_t` | Входные данные: размер output buffer. Вывод: объем output buffer, который еще не использован. |
+| `outbytes_left` | `@apr_size_t` | Входные данные: размер output buffer. Вывод: объем output buffer, который еще не использован. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , const char * inbuf , apr_size_t * inbytes_left , char * outbuf , apr_size_t * outbytes_left )
@@ -8972,9 +9498,9 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , con
 
 Чтобы правильно завершить output buffer для некоторых кодировок многобайтового набора символов, необходимо выполнить окончательный вызов этой function после преобразования всей входной string, передав parameter inbuf и inbytes_left как NULL.  (Обратите внимание, что этот режим работает только начиная с версии 1.1.0 onward)
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_conv_buffer`](../text.lm2#L8372):**
+**Форма вызова [`apr_xlate_conv_buffer`](../text.lm2#L9709):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
@@ -8992,8 +9518,10 @@ text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
-| `inchar` | `c.lmx_platform_extra_apr_util_unsigned_char_5d37433788` | Однобайтовый символ для преобразования. |
+| `convset` | `@apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `inchar` | `uchar` | Однобайтовый символ для преобразования. |
+
+**Тип результата LMX:** `apr_int32_t`.
 
 ```c
 APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsigned char inchar )
@@ -9001,12 +9529,12 @@ APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsign
 
 Преобразование однобайтового символа из одной кодировки в другую.
 
-**Native result:** `apr_int32_t`.
+**Нативный результат:** `apr_int32_t`.
 
 предупреждение: это работает только при преобразовании однобайтовых наборов символов.
 -1 будет возвращен, если преобразование невозможно выполнить.
 
-**Форма вызова [`apr_xlate_conv_byte`](../text.lm2#L8385):**
+**Форма вызова [`apr_xlate_conv_byte`](../text.lm2#L9735):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
@@ -9024,9 +9552,11 @@ text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `convset` | `@apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
 | `inchar` | `char` | Персонаж для конвертации |
 | `outchar` | `char` | Преобразованный персонаж |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char inchar , char outchar )
@@ -9034,9 +9564,9 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char 
 
 Целью apr_xlate_conv_char является перевод одного символа за раз. Это необходимо написать осторожно, чтобы оно работало с наборами символов double-byte.
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_conv_char`](../text.lm2#L8401):**
+**Форма вызова [`apr_xlate_conv_char`](../text.lm2#L9688):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
@@ -9054,10 +9584,12 @@ text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `@@c.apr_xlate_t` | handle, который будет заполнен этой function |
-| `topage` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя целевой кодировки |
-| `frompage` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Имя исходной кодировки |
-| `pool` | `@c.apr_pool_t` | Бассейн для использования |
+| `convset` | `@@apr_xlate_t` | handle, который будет заполнен этой function |
+| `topage` | `const_char_ptr` | Имя целевой кодировки |
+| `frompage` | `const_char_ptr` | Имя исходной кодировки |
+| `pool` | `@apr_pool_t` | Бассейн для использования |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const char * topage , const char * frompage , apr_pool_t * pool )
@@ -9072,9 +9604,9 @@ APR_DEFAULT_CHARSET бесполезен, если исходный код вы�
 
 Возвращайте APR_EINVAL, если не удается получить конверт, или APR_ENOTIMPL, если перекодирование кодировки вообще недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_open`](../text.lm2#L8431):**
+**Форма вызова [`apr_xlate_open`](../text.lm2#L9752):**
 
 ```lm2
 text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
@@ -9092,8 +9624,10 @@ text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `convset` | `@c.apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
+| `convset` | `@apr_xlate_t` | handle, выделенный apr_xlate_open, определяющий parameter преобразования. |
 | `onoff` | `@int` | Вывод: является ли преобразование однобайтовым или нет. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * onoff )
@@ -9103,9 +9637,9 @@ APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * on
 
 Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
 
-**Native result:** `apr_status_t`.
+**Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_sb_get`](../text.lm2#L8414):**
+**Форма вызова [`apr_xlate_sb_get`](../text.lm2#L9722):**
 
 ```lm2
 text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
@@ -9123,8 +9657,10 @@ text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `elem` | `c.lmx_platform_extra_apr_util_readonly_apr_xml_elem_1d4682f8ce` | Элемент XML необходимо очистить. |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `elem` | `@const_apr_xml_elem` | Элемент XML необходимо очистить. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml_elem * elem )
@@ -9134,7 +9670,7 @@ APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml
 
 **Результат:** string, которая хранилась в элементе XML
 
-**Форма вызова [`apr_xml_empty_elem`](../document.lm2#L96152):**
+**Форма вызова [`apr_xml_empty_elem`](../document.lm2#L107262):**
 
 ```lm2
 document\xml\apr_util\xml_empty_elem(input_p input_elem)
@@ -9152,8 +9688,10 @@ document\xml\apr_util\xml_empty_elem(input_p input_elem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uri_array` | `@c.apr_array_header_t` | array для вставки |
-| `uri` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | URI для вставки |
+| `uri_array` | `@apr_array_header_t` | array для вставки |
+| `uri` | `const_char_ptr` | URI для вставки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const char * uri )
@@ -9163,7 +9701,7 @@ APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const 
 
 **Результат:** int index uri
 
-**Форма вызова [`apr_xml_insert_uri`](../document.lm2#L96114):**
+**Форма вызова [`apr_xml_insert_uri`](../document.lm2#L107190):**
 
 ```lm2
 document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
@@ -9181,11 +9719,13 @@ document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для распределения результатов анализа. |
-| `parser` | `@@c.apr_xml_parser` | pointer на *parser (необходим для того, чтобы вызывающая function могла получить ошибки) при успешном завершении будет установлен в NULL. |
-| `ppdoc` | `@@c.apr_xml_doc` | pointer на *apr_xml_doc (в котором содержатся результаты анализа) |
-| `xmlfd` | `@c.apr_file_t` | Файл для чтения. |
-| `buffer_length` | `c.apr_size_t` | Длина buffer, которая подойдет |
+| `p` | `@apr_pool_t` | Пул для распределения результатов анализа. |
+| `parser` | `@@apr_xml_parser` | pointer на *parser (необходим для того, чтобы вызывающая function могла получить ошибки) при успешном завершении будет установлен в NULL. |
+| `ppdoc` | `@@apr_xml_doc` | pointer на *apr_xml_doc (в котором содержатся результаты анализа) |
+| `xmlfd` | `@apr_file_t` | Файл для чтения. |
+| `buffer_length` | `apr_size_t` | Длина buffer, которая подойдет |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parser * * parser , apr_xml_doc * * ppdoc , apr_file_t * xmlfd , apr_size_t buffer_length )
@@ -9195,7 +9735,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parse
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
-**Форма вызова [`apr_xml_parse_file`](../document.lm2#L96231):**
+**Форма вызова [`apr_xml_parse_file`](../document.lm2#L107307):**
 
 ```lm2
 document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
@@ -9213,9 +9753,11 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `pdoc` | `@c.apr_xml_doc` | apr_xml_doc для конвертации. |
-| `convset` | `@c.apr_xlate_t` | — |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `pdoc` | `@apr_xml_doc` | apr_xml_doc для конвертации. |
+| `convset` | `@apr_xlate_t` | — |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_xml_doc * pdoc , apr_xlate_t * convset )
@@ -9225,7 +9767,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_x
 
 **Результат:** Любые ошибки, обнаруженные при конвертации.
 
-**Форма вызова [`apr_xml_parser_convert_doc`](../document.lm2#L96198):**
+**Форма вызова [`apr_xml_parser_convert_doc`](../document.lm2#L107236):**
 
 ```lm2
 document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
@@ -9243,7 +9785,9 @@ document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | Пул для размещения parser и результатов синтаксического анализа. |
+| `pool` | `@apr_pool_t` | Пул для размещения parser и результатов синтаксического анализа. |
+
+**Тип результата LMX:** `@apr_xml_parser`.
 
 ```c
 APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
@@ -9253,7 +9797,7 @@ APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
 
 **Результат:** Новый parser.
 
-**Форма вызова [`apr_xml_parser_create`](../document.lm2#L96290):**
+**Форма вызова [`apr_xml_parser_create`](../document.lm2#L107366):**
 
 ```lm2
 document\xml\apr_util\xml_parser_create(input_pool)
@@ -9271,8 +9815,10 @@ document\xml\apr_util\xml_parser_create(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.apr_xml_parser` | parser XML для анализа этих данных. |
-| `pdoc` | `@@c.apr_xml_doc` | Полученная информация анализа. Может быть NULL, чтобы просто прекратить анализ без получения информации. |
+| `parser` | `@apr_xml_parser` | parser XML для анализа этих данных. |
+| `pdoc` | `@@apr_xml_doc` | Полученная информация анализа. Может быть NULL, чтобы просто прекратить анализ без получения информации. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr_xml_doc * * pdoc )
@@ -9282,7 +9828,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr
 
 **Результат:** Любые ошибки, обнаруженные на заключительном этапе синтаксического анализа.
 
-**Форма вызова [`apr_xml_parser_done`](../document.lm2#L96278):**
+**Форма вызова [`apr_xml_parser_done`](../document.lm2#L107354):**
 
 ```lm2
 document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
@@ -9300,9 +9846,11 @@ document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.apr_xml_parser` | parser XML для анализа этих данных. |
-| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Данные для анализа. |
-| `len` | `c.apr_size_t` | Длина данных. |
+| `parser` | `@apr_xml_parser` | parser XML для анализа этих данных. |
+| `data` | `const_char_ptr` | Данные для анализа. |
+| `len` | `apr_size_t` | Длина данных. |
+
+**Тип результата LMX:** `apr_status_t`.
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , const char * data , apr_size_t len )
@@ -9312,7 +9860,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , con
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
-**Форма вызова [`apr_xml_parser_feed`](../document.lm2#L96247):**
+**Форма вызова [`apr_xml_parser_feed`](../document.lm2#L107323):**
 
 ```lm2
 document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
@@ -9330,9 +9878,11 @@ document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.apr_xml_parser` | Анализатор XML для запроса ошибок. |
+| `parser` | `@apr_xml_parser` | Анализатор XML для запроса ошибок. |
 | `errbuf` | `@char` | buffer для хранения текста ошибки. |
-| `errbufsize` | `c.apr_size_t` | Длина текстового buffer ошибок. |
+| `errbufsize` | `apr_size_t` | Длина текстового buffer ошибок. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char * errbuf , apr_size_t errbufsize )
@@ -9342,7 +9892,7 @@ APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char 
 
 **Результат:** buffer ошибок
 
-**Форма вызова [`apr_xml_parser_geterror`](../document.lm2#L96263):**
+**Форма вызова [`apr_xml_parser_geterror`](../document.lm2#L107339):**
 
 ```lm2
 document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
@@ -9360,8 +9910,8 @@ document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbuf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `elem` | `@c.apr_xml_elem` | Элемент для цитирования |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `elem` | `@apr_xml_elem` | Элемент для цитирования |
 
 ```c
 APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
@@ -9369,9 +9919,9 @@ APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
 
 Цитировать элемент XML
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_xml_quote_elem`](../document.lm2#L96210):**
+**Форма вызова [`apr_xml_quote_elem`](../document.lm2#L107248):**
 
 ```lm2
 document\xml\apr_util\xml_quote_elem(input_p input_elem)
@@ -9389,9 +9939,11 @@ document\xml\apr_util\xml_quote_elem(input_p input_elem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | string для цитирования |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `s` | `const_char_ptr` | string для цитирования |
 | `quotes` | `int` | Если кавычки верны, замените '"' на '\"'. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char * s , int quotes )
@@ -9403,7 +9955,7 @@ APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char 
 
 Примечание. Если string не содержит специальных символов, она не дублируется в пул и возвращается исходная string.
 
-**Форма вызова [`apr_xml_quote_string`](../document.lm2#L96168):**
+**Форма вызова [`apr_xml_quote_string`](../document.lm2#L107206):**
 
 ```lm2
 document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
@@ -9421,13 +9973,13 @@ document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Пул для выделения |
-| `elem` | `c.lmx_platform_extra_apr_util_readonly_apr_xml_elem_1d4682f8ce` | Элемент XML для преобразования |
+| `p` | `@apr_pool_t` | Пул для выделения |
+| `elem` | `@const_apr_xml_elem` | Элемент XML для преобразования |
 | `style` | `int` | Как замаскировать XML.  Один из:  APR_XML_X2T_FULL начальный тег, содержимое, конечный тег APR_XML_X2T_INNER только содержимое APR_XML_X2T_LANG_INNER xml:lang + внутреннее содержимое APR_XML_X2T_FULL_NS_LANG        FULL + ns defns + xml:lang APR_XML_X2T_PARSED исходные префиксы |
-| `namespaces` | `@c.apr_array_header_t` | namespace текущего элемента XML. |
+| `namespaces` | `@apr_array_header_t` | namespace текущего элемента XML. |
 | `ns_map` | `@int` | Сопоставление namespace |
-| `pbuf` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | buffer для помещения преобразованного текста в |
-| `psize` | `@c.apr_size_t` | Размер преобразованного текста |
+| `pbuf` | `const_char_ptr_ptr` | buffer для помещения преобразованного текста в |
+| `psize` | `@apr_size_t` | Размер преобразованного текста |
 
 ```c
 APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * elem , int style , apr_array_header_t * namespaces , int * ns_map , const char * * pbuf , apr_size_t * psize )
@@ -9435,9 +9987,9 @@ APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * ele
 
 Преобразует дерево элементов XML в плоский текст.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apr_xml_to_text`](../document.lm2#L96138):**
+**Форма вызова [`apr_xml_to_text`](../document.lm2#L107286):**
 
 ```lm2
 document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
@@ -9455,7 +10007,7 @@ document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pvsn` | `@c.apr_version_t` | pointer на structure версии для возврата информации о версии. |
+| `pvsn` | `@apr_version_t` | pointer на structure версии для возврата информации о версии. |
 
 ```c
 APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
@@ -9463,9 +10015,9 @@ APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
 
 Возвращает информацию о версии APR-util в числовой форме.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`apu_version`](../os.lm2#L1535):**
+**Форма вызова [`apu_version`](../os.lm2#L1985):**
 
 ```lm2
 os\apr_util\apu_version(input_pvsn)
@@ -9483,15 +10035,17 @@ os\apr_util\apu_version(input_pvsn)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 APU_DECLARE ( const char * ) apu_version_string ( void )
 ```
 
 Верните информацию о версии APU в виде string.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`apu_version_string`](../os.lm2#L1511):**
+**Форма вызова [`apu_version_string`](../os.lm2#L1961):**
 
 ```lm2
 os\apr_util\apu_version_string()

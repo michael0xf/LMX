@@ -12,8 +12,8 @@ Cryptographic operations are grouped by task: protect contents, authenticate dat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
 
 ## Related groups
@@ -57,7 +57,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `ctx` is the CTR-DRBG context that free clears and releases.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21063)
+- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24608)
 
   This function resets CTR_DRBG context to the state immediately after initial call of mbedtls_ctr_drbg_init().
 
@@ -79,7 +79,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21063):**
+  **Call shape [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24608):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
@@ -97,7 +97,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `ctx` is storage for a CTR-DRBG context; init prepares it for a subsequent seed call.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21070)
+- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24615)
 
   This function initializes the CTR_DRBG context, and prepares it for mbedtls_ctr_drbg_seed() or mbedtls_ctr_drbg_free().
 
@@ -121,7 +121,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21070):**
+  **Call shape [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24615):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
@@ -144,7 +144,7 @@ The following methods operate on the selected family’s state and data.
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Additional input, seed and personalization use separate buffers and byte lengths. |
 | `path`, `verbose` | Path selects the seed file; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13876)
+- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14236)
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED or
@@ -170,7 +170,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13876):**
+  **Call shape [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14236):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
@@ -182,7 +182,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cb40f2de2dc3a458).
 
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13919)
+- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14279)
 
   This function updates a CTR_DRBG instance with additional data and uses it to generate random data.
 
@@ -190,7 +190,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED or
   #MBEDTLS_ERR_CTR_DRBG_REQUEST_TOO_BIG on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13919):**
+  **Call shape [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14279):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
@@ -202,14 +202,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_67b65cc06449db03).
 
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L15474)
+- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17372)
 
   This function reseeds the CTR_DRBG context, that is extracts data from the entropy source.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L15474):**
+  **Call shape [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17372):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
@@ -221,7 +221,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d9a2dc150e1dbf82).
 
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15416)
+- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17421)
 
   - The `custom` string.
 
@@ -248,7 +248,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15416):**
+  **Call shape [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17421):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
@@ -260,14 +260,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc8321f9037746a5).
 
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10161)
+- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11555)
 
   The CTR_DRBG checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10161):**
+  **Call shape [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11555):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
@@ -279,7 +279,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_663ce0def68a6e3f).
 
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L15458)
+- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17356)
 
   This function updates the state of the CTR_DRBG context.
 
@@ -287,7 +287,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG if
   An error from the underlying AES cipher on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L15458):**
+  **Call shape [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17356):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
@@ -299,7 +299,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e8fd8b71cf39b6f7).
 
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15432)
+- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17330)
 
   This function reads and updates a seed file. The seed is added to this instance.
 
@@ -330,7 +330,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15432):**
+  **Call shape [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17330):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
@@ -342,7 +342,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fbb736e56d7f8197).
 
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15441)
+- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17339)
 
   This function writes a seed file.
 
@@ -371,7 +371,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15441):**
+  **Call shape [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17339):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
@@ -383,11 +383,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e0a1a9b275276649).
 
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13949)
+- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L14309)
 
   Platform-specific entropy poll callback
 
-  **Call shape [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13949):**
+  **Call shape [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L14309):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
@@ -399,7 +399,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9cfbd6f0266d0cf5).
 
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11957)
+- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L13122)
 
   Inject an initial entropy seed for the random generator into secure storage.
 
@@ -415,7 +415,7 @@ The following methods operate on the selected family’s state and data.
   The library has already been initialized. It is no longer
   possible to call this function.
 
-  **Call shape [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11957):**
+  **Call shape [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L13122):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
@@ -427,7 +427,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97fc0a479c49ae6a).
 
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20477)
+- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L23088)
 
   Generate random bytes.
 
@@ -443,7 +443,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20477):**
+  **Call shape [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L23088):**
 
   ```lm2
   crypto\mbedtls\psa_generate_random(input_output input_output_size)
@@ -455,7 +455,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1c3ad50ee95cf3c).
 
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20769)
+- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L23308)
 
   Force a reseed of the PSA random generator the next time it is used.
 
@@ -468,7 +468,7 @@ The following methods operate on the selected family’s state and data.
   option #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG is enabled. This
   configuration does not support explicit reseeding.
 
-  **Call shape [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20769):**
+  **Call shape [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L23308):**
 
   ```lm2
   crypto\mbedtls\psa_random_deplete()
@@ -480,7 +480,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0aa06343d132812b).
 
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11938)
+- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L13103)
 
   Force an immediate reseed of the PSA random generator.
 
@@ -495,7 +495,7 @@ The following methods operate on the selected family’s state and data.
   #PSA_ERROR_INSUFFICIENT_ENTROPY
   The entropy source failed.
 
-  **Call shape [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11938):**
+  **Call shape [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L13103):**
 
   ```lm2
   crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
@@ -516,11 +516,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `ctx`, `len` | Context selects CTR-DRBG; len sets entropy or nonce length in bytes for the corresponding setter. |
 | `resistance`, `enabled`, `interval` | Prediction resistance enables reseeding before generation; interval specifies requests between automatic reseeds. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15527)
+- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17451)
 
   This function sets the amount of entropy grabbed on each seed or reseed.
 
-  **Call shape [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15527):**
+  **Call shape [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17451):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
@@ -532,7 +532,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a342b96698870ca3).
 
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15515)
+- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L17439)
 
   This function sets the amount of entropy grabbed as a nonce for the initial seeding.
 
@@ -542,7 +542,7 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED
   if the initial seeding has already taken place.
 
-  **Call shape [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15515):**
+  **Call shape [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L17439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
@@ -554,7 +554,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_949a89670e975fe7).
 
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L15497)
+- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17395)
 
   This function turns prediction resistance on or off. The default value is off.
 
@@ -578,7 +578,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Call shape [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L15497):**
+  **Call shape [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17395):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
@@ -590,11 +590,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746ac519950cc840).
 
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L15486)
+- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17384)
 
   This function sets the reseed interval.
 
-  **Call shape [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L15486):**
+  **Call shape [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17384):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
@@ -606,7 +606,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_308279c8d539fe6b).
 
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L21969)
+- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L25537)
 
   Enable or disable prediction resistance in the PSA random generator.
 
@@ -622,7 +622,7 @@ Settings control subsequent work; a callback connects an event to an application
   Or, the random generator only has a nonvolatile seed but no entropy
   source, and prediction resistance has been requested.
 
-  **Call shape [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L21969):**
+  **Call shape [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L25537):**
 
   ```lm2
   crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
@@ -643,7 +643,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context`, `p_rng` | Random-source state required by the corresponding PSA/Mbed TLS callback interface. |
 | `output`, `output_size`, `output_length` | The random-byte output buffer, its capacity and an output pointer for actual written length. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L18396)
+- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L20320)
 
   External random generator function, implemented by the platform.
 
@@ -663,7 +663,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   A failure of the random generator hardware that isn't covered
   by #PSA_ERROR_INSUFFICIENT_ENTROPY.
 
-  **Call shape [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L18396):**
+  **Call shape [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L20320):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
@@ -675,7 +675,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da1c18af70c51ad9).
 
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13895)
+- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L14255)
 
   The random generator function for the PSA subsystem.
 
@@ -685,7 +685,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `MBEDTLS_ERR_CTR_DRBG_xxx` or
   `MBEDTLS_ERR_HMAC_DRBG_xxx` on error.
 
-  **Call shape [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13895):**
+  **Call shape [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L14255):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
@@ -712,13 +712,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Outputs receive domain parameters or key-storage details. Data_size is byte capacity, and data_length is the written length. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context f determines available modes/types; an OID is converted to desc. Stats receives PSA statistics. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L312)
+- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L334)
 
   Get a hash table of key modes, keyed by the name of the mode against a pointer to apr_crypto_block_key_mode_t, which in turn begins with an integer.
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L312):**
+  **Call shape [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L334):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -730,13 +730,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1287284031c59b07).
 
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L326)
+- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L348)
 
   Get a hash table of key types, keyed by the name of the type against a pointer to apr_crypto_block_key_type_t, which in turn begins with an integer.
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L326):**
+  **Call shape [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L348):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -748,13 +748,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_34fe1c2bd4bccf18).
 
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L10391)
+- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L14390)
 
   Translate Extended Key Usage OID into description
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L10391):**
+  **Call shape [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L14390):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
@@ -766,11 +766,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50c33fcb7711d644).
 
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L21578)
+- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L25123)
 
   Get statistics about resource consumption related to the PSA keystore.
 
-  **Call shape [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L21578):**
+  **Call shape [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L25123):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
@@ -782,7 +782,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b396f17e8d85c3cc).
 
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13625)
+- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13989)
 
   Platform function to obtain the location and slot number of a built-in key.
 
@@ -800,7 +800,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   - #PSA_ERROR_NOT_PERMITTED: the key exists but the requested owner
   is not allowed to access it.
 
-  **Call shape [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13625):**
+  **Call shape [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13989):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
@@ -812,13 +812,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_360db81ae8f258fa).
 
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L9987)
+- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L12802)
 
   Check whether a key identifier is null.
 
   **Result:** Non-zero if the key identifier is null, zero otherwise.
 
-  **Call shape [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L9987):**
+  **Call shape [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L12802):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
@@ -830,13 +830,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3a0af4db5208e93b).
 
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9628)
+- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24251)
 
   Retrieve the algorithm policy from key attributes.
 
   **Result:** The algorithm stored in the attribute structure.
 
-  **Call shape [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9628):**
+  **Call shape [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24251):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_algorithm(input_attributes)
@@ -848,7 +848,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0008358dd250b106).
 
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13576)
+- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13940)
 
   Retrieve the attributes of a key.
 
@@ -885,7 +885,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13576):**
+  **Call shape [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13940):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
@@ -897,7 +897,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_114826106d358049).
 
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9703)
+- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24326)
 
   Retrieve the key size from key attributes.
 
@@ -923,7 +923,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9703):**
+  **Call shape [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24326):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_bits(input_attributes)
@@ -935,13 +935,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3415b31f41f77440).
 
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L11900)
+- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L15881)
 
   Get domain parameters for a key.
 
   **Result:** #PSA_SUCCESS \emptydescription
 
-  **Call shape [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L11900):**
+  **Call shape [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L15881):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
@@ -953,13 +953,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e2aff8b879fbd621).
 
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9635)
+- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24258)
 
   Retrieve the enrollment algorithm policy from key attributes.
 
   **Result:** The enrollment algorithm stored in the attribute structure.
 
-  **Call shape [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9635):**
+  **Call shape [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24258):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
@@ -971,7 +971,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_48abba759adff268).
 
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L9617)
+- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L24240)
 
   Retrieve the key identifier from key attributes.
 
@@ -979,7 +979,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   This value is unspecified if the attribute structure declares
   the key as volatile.
 
-  **Call shape [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L9617):**
+  **Call shape [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L24240):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_id(input_attributes)
@@ -991,13 +991,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ed98d8deed84af08).
 
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L9646)
+- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L24269)
 
   Retrieve the lifetime from key attributes.
 
   **Result:** The lifetime value stored in the attribute structure.
 
-  **Call shape [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L9646):**
+  **Call shape [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L24269):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_lifetime(input_attributes)
@@ -1009,7 +1009,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_380511cdc0eb3f2d).
 
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L11858)
+- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L15863)
 
   Retrieve the slot number where a key is stored.
 
@@ -1022,7 +1022,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #PSA_ERROR_INVALID_ARGUMENT
   The key is not located in a secure element.
 
-  **Call shape [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L11858):**
+  **Call shape [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L15863):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
@@ -1034,7 +1034,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97b8b9f83e47237b).
 
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L9657)
+- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L24280)
 
   Retrieve the key type from key attributes.
 
@@ -1060,7 +1060,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L9657):**
+  **Call shape [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L24280):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_type(input_attributes)
@@ -1072,13 +1072,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e05df7dde1aac9a1).
 
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L9668)
+- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24291)
 
   Retrieve the usage flags from key attributes.
 
   **Result:** The usage flags stored in the attribute structure.
 
-  **Call shape [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L9668):**
+  **Call shape [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24291):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
@@ -1090,13 +1090,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0809f35f1fac463b).
 
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10036)
+- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L23544)
 
   Check whether a handle is null.
 
   **Result:** Non-zero if the handle is null, zero otherwise.
 
-  **Call shape [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10036):**
+  **Call shape [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L23544):**
 
   ```lm2
   crypto\mbedtls\psa_key_handle_is_null(input_handle)
@@ -1108,7 +1108,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_72f6dfe1f4d67421).
 
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L10048)
+- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L23580)
 
   Test whether a key identifier belongs to the builtin key range.
 
@@ -1117,7 +1117,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   0
   The key identifier is not a builtin key identifier.
 
-  **Call shape [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L10048):**
+  **Call shape [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L23580):**
 
   ```lm2
   crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
@@ -1141,7 +1141,7 @@ The following methods operate on the selected family’s state and data.
 | `id1`, `id2`, `unused`, `usage_flags` | IDs are compared as key/owner identifiers; usage_flags specifies permitted operations. |
 | APR: `key`, `rec`, `f`, `p` | Rec describes the key to create, f selects a crypto context and p a pool; key receives the APR key object. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L234)
+- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L297)
 
   Create a key from the provided secret or passphrase. The key is cleaned up when the context is cleaned, and may be reused with multiple encryption or decryption operations.
 
@@ -1151,7 +1151,7 @@ The following methods operate on the selected family’s state and data.
   not known. APR_EPADDING if padding was requested but is not supported.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L234):**
+  **Call shape [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L297):**
 
   ```lm2
   crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -1163,13 +1163,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e6b57c375184449b).
 
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9884)
+- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12181)
 
   Compare two key owner identifiers.
 
   **Result:** Non-zero if the two key owner identifiers are equal, zero otherwise.
 
-  **Call shape [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9884):**
+  **Call shape [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12181):**
 
   ```lm2
   crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
@@ -1181,7 +1181,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2856c5b742064b40).
 
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L9692)
+- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L24315)
 
   Register a key that is already present in a secure element.
 
@@ -1211,7 +1211,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L9692):**
+  **Call shape [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L24315):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
@@ -1223,13 +1223,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_17204c5a05764cda).
 
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9945)
+- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12791)
 
   Compare two key identifiers.
 
   **Result:** Non-zero if the two key identifier are equal, zero otherwise.
 
-  **Call shape [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9945):**
+  **Call shape [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12791):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
@@ -1241,11 +1241,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d8d2f0ed911306f).
 
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20600)
+- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L23166)
 
   Utility to initialize a key identifier at runtime.
 
-  **Call shape [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20600):**
+  **Call shape [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L23166):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
@@ -1257,11 +1257,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d339486c2b186c34).
 
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21767)
+- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L25312)
 
   Remove the slot number attribute from a key attribute structure.
 
-  **Call shape [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21767):**
+  **Call shape [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L25312):**
 
   ```lm2
   crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
@@ -1273,7 +1273,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7ba8dea76774ea30).
 
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13128)
+- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13897)
 
   Make a copy of a key.
 
@@ -1302,7 +1302,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13128):**
+  **Call shape [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13897):**
 
   ```lm2
   crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
@@ -1314,7 +1314,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56379ca82025008b).
 
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13652)
+- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L14016)
 
   Export a key in binary format.
 
@@ -1339,7 +1339,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13652):**
+  **Call shape [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L14016):**
 
   ```lm2
   crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
@@ -1351,7 +1351,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_36428e07a814dc8a).
 
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13670)
+- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14034)
 
   Export a public key or the public part of a key pair in binary format.
 
@@ -1376,7 +1376,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13670):**
+  **Call shape [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14034):**
 
   ```lm2
   crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
@@ -1388,9 +1388,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3f32d77fd54bfc62).
 
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21797)
+- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L25342)
 
-  **Call shape [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21797):**
+  **Call shape [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L25342):**
 
   ```lm2
   crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
@@ -1402,7 +1402,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c6d82173d48f20e).
 
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L11882)
+- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L15733)
 
   Generate a key or key pair.
 
@@ -1429,7 +1429,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L11882):**
+  **Call shape [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L15733):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key(input_attributes input_key)
@@ -1441,7 +1441,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5eab350cca19aac6).
 
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11728)
+- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15679)
 
   Generate a key or key pair using custom production parameters.
 
@@ -1468,7 +1468,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11728):**
+  **Call shape [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15679):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
@@ -1480,7 +1480,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d3d09de78b4b7f7a).
 
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11661)
+- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15709)
 
   Generate a key or key pair using custom production parameters.
 
@@ -1507,7 +1507,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11661):**
+  **Call shape [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15709):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
@@ -1519,7 +1519,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f6ddab44e2b96875).
 
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L11696)
+- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L15647)
 
   Import a key in binary format.
 
@@ -1571,7 +1571,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L11696):**
+  **Call shape [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L15647):**
 
   ```lm2
   crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
@@ -1583,7 +1583,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9a7e5029f3f69e).
 
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13600)
+- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13964)
 
   Open a handle to an existing persistent key.
 
@@ -1613,7 +1613,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13600):**
+  **Call shape [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13964):**
 
   ```lm2
   crypto\mbedtls\psa_open_key(input_key input_handle)
@@ -1625,7 +1625,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_175459306a2ac958).
 
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L9976)
+- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L12833)
 
   Remove non-essential copies of key material from memory.
 
@@ -1638,7 +1638,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L9976):**
+  **Call shape [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L12833):**
 
   ```lm2
   crypto\mbedtls\psa_purge_key(input_key)
@@ -1660,11 +1660,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Algorithms, key width in bits, type and permitted operations use the corresponding PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | Lifetime/slot selects storage; domain parameters use a buffer with a byte length. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19675)
+- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L21599)
 
   Set the owner identifier of a key.
 
-  **Call shape [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19675):**
+  **Call shape [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L21599):**
 
   ```lm2
   crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
@@ -1676,7 +1676,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_921becc629760384).
 
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19712)
+- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21636)
 
   Declare the permitted algorithm policy for a key.
 
@@ -1700,7 +1700,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19712):**
+  **Call shape [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21636):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
@@ -1712,7 +1712,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6308fe37ce21fcce).
 
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19792)
+- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21716)
 
   Declare the size of a key.
 
@@ -1736,7 +1736,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19792):**
+  **Call shape [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21716):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
@@ -1748,14 +1748,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b1f5095376cf0030).
 
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19767)
+- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L21691)
 
   Set domain parameters for a key.
 
   **Result:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
 
-  **Call shape [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19767):**
+  **Call shape [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L21691):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
@@ -1767,11 +1767,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8ee265c43da89e3).
 
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19701)
+- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21625)
 
   Declare the enrollment algorithm for a key.
 
-  **Call shape [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19701):**
+  **Call shape [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21625):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
@@ -1783,11 +1783,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c721f788f7ae8d9).
 
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19688)
+- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21612)
 
   Declare a key as persistent and set its key identifier.
 
-  **Call shape [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19688):**
+  **Call shape [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21612):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_id(input_attributes input_key)
@@ -1799,11 +1799,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ffebab96f87c574).
 
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19725)
+- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21649)
 
   Set the location of a persistent key.
 
-  **Call shape [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19725):**
+  **Call shape [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21649):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
@@ -1815,11 +1815,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78a813d9f2ede865).
 
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19737)
+- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21661)
 
   Choose the slot number where a key is stored.
 
-  **Call shape [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19737):**
+  **Call shape [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21661):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
@@ -1831,7 +1831,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f3143edf734a7dc).
 
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19749)
+- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21673)
 
   Declare the type of a key.
 
@@ -1855,7 +1855,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19749):**
+  **Call shape [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21673):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_type(input_attributes input_type)
@@ -1867,7 +1867,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2f72625e999e0a93).
 
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19779)
+- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21703)
 
   Declare usage flags for a key.
 
@@ -1891,7 +1891,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19779):**
+  **Call shape [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21703):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
@@ -1909,7 +1909,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is closed with psa_close_key; `key` is destroyed with psa_destroy_key. These are distinct operations on a handle and the key itself.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L10025)
+- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L23558)
 
   Close a key handle.
 
@@ -1922,7 +1922,7 @@ Completion operations close an exchange or release resources owned by an object.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L10025):**
+  **Call shape [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L23558):**
 
   ```lm2
   crypto\mbedtls\psa_close_key(input_handle)
@@ -1934,7 +1934,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfd2c111724eb6f1).
 
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L9967)
+- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12824)
 
   Destroy a key.
 
@@ -1984,7 +1984,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L9967):**
+  **Call shape [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12824):**
 
   ```lm2
   crypto\mbedtls\psa_destroy_key(input_key)
@@ -2002,11 +2002,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Init functions take no arguments and return an empty attributes/policy value. In reset, `attributes` is the mutable object whose properties are cleared.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20710)
+- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L23249)
 
   Return an initial value for a key attributes structure.
 
-  **Call shape [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20710):**
+  **Call shape [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L23249):**
 
   ```lm2
   crypto\mbedtls\psa_key_attributes_init()
@@ -2018,9 +2018,9 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25848a56a473e3c9).
 
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20648)
+- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L23337)
 
-  **Call shape [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20648):**
+  **Call shape [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L23337):**
 
   ```lm2
   crypto\mbedtls\psa_key_policy_init()
@@ -2032,11 +2032,11 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_498dc6b67f4b294c).
 
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L21773)
+- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L25318)
 
   Reset a key attribute structure to a freshly initialized state.
 
-  **Call shape [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L21773):**
+  **Call shape [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L25318):**
 
   ```lm2
   crypto\mbedtls\psa_reset_key_attributes(input_attributes)
@@ -2062,9 +2062,9 @@ The following methods operate on the selected family’s state and data.
 | `seed` | A seed selects deterministic pair creation or encapsulation; its size depends on the selected variant and operation. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | These queries take no arguments and return byte sizes for their family. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000)
+- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7896)
 
-  **Call shape [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000):**
+  **Call shape [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7896):**
 
   ```lm2
   crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -2076,9 +2076,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ed5b587a38202c0c).
 
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3295)
+- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4494)
 
-  **Call shape [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3295):**
+  **Call shape [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4494):**
 
   ```lm2
   crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
@@ -2090,9 +2090,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cf7dc0358fbc897f).
 
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4402)
+- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5367)
 
-  **Call shape [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4402):**
+  **Call shape [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5367):**
 
   ```lm2
   crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
@@ -2104,9 +2104,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2ce5feaa4a4b782f).
 
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1843)
+- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9001)
 
-  **Call shape [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1843):**
+  **Call shape [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9001):**
 
   ```lm2
   crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
@@ -2118,9 +2118,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5de46926a51e1e7f).
 
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7005)
+- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7901)
 
-  **Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7005):**
+  **Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7901):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -2132,9 +2132,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b748aa34f98f4f3d).
 
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4939)
+- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6767)
 
-  **Call shape [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4939):**
+  **Call shape [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6767):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
@@ -2146,9 +2146,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7a6c23682ed7acc3).
 
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4899)
+- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6711)
 
-  **Call shape [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4899):**
+  **Call shape [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6711):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
@@ -2160,9 +2160,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_73cc8b943eab5831).
 
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4885)
+- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6727)
 
-  **Call shape [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4885):**
+  **Call shape [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6727):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -2174,9 +2174,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_103a5f7c66edaf53).
 
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4925)
+- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6753)
 
-  **Call shape [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4925):**
+  **Call shape [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6753):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
@@ -2188,9 +2188,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0fdce1470adf3ae8).
 
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7010)
+- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7906)
 
-  **Call shape [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7010):**
+  **Call shape [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7906):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -2202,9 +2202,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c8c3cd9a31e69ae).
 
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015)
+- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7911)
 
-  **Call shape [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015):**
+  **Call shape [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7911):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -2216,9 +2216,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b8596708f69e6302).
 
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4913)
+- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6741)
 
-  **Call shape [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4913):**
+  **Call shape [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6741):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
@@ -2230,9 +2230,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f34c612a1c149b22).
 
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020)
+- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7916)
 
-  **Call shape [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020):**
+  **Call shape [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7916):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -2244,9 +2244,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_96bec7459757ed16).
 
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025)
+- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7921)
 
-  **Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025):**
+  **Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7921):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -2258,9 +2258,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b0608a8673f2283a).
 
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6085)
+- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7024)
 
-  **Call shape [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6085):**
+  **Call shape [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7024):**
 
   ```lm2
   crypto\libsodium\crypto_kem_primitive()
@@ -2272,9 +2272,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_60c050c7625725ca).
 
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030)
+- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7926)
 
-  **Call shape [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030):**
+  **Call shape [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7926):**
 
   ```lm2
   crypto\libsodium\crypto_kem_publickeybytes()
@@ -2286,9 +2286,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_26e1642efecc152f).
 
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035)
+- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7931)
 
-  **Call shape [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035):**
+  **Call shape [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7931):**
 
   ```lm2
   crypto\libsodium\crypto_kem_secretkeybytes()
@@ -2300,9 +2300,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4c08504ed965d12).
 
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4436)
+- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5410)
 
-  **Call shape [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4436):**
+  **Call shape [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5410):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
@@ -2314,9 +2314,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4b8e12107d1e6f3b).
 
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040)
+- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7936)
 
-  **Call shape [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040):**
+  **Call shape [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7936):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seedbytes()
@@ -2328,9 +2328,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_baa304d239a9b5b6).
 
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045)
+- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941)
 
-  **Call shape [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045):**
+  **Call shape [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941):**
 
   ```lm2
   crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -2342,9 +2342,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_386499b5508372e1).
 
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050)
+- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7946)
 
-  **Call shape [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050):**
+  **Call shape [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7946):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -2356,9 +2356,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bf8bf6376330ead4).
 
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L5009)
+- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6837)
 
-  **Call shape [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L5009):**
+  **Call shape [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6837):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
@@ -2370,9 +2370,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e249b994dbd2e30a).
 
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4969)
+- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6781)
 
-  **Call shape [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4969):**
+  **Call shape [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6781):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
@@ -2384,9 +2384,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c14754f4454be148).
 
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4955)
+- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6797)
 
-  **Call shape [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4955):**
+  **Call shape [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6797):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -2398,9 +2398,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_083a3b5cf25a3772).
 
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4995)
+- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6823)
 
-  **Call shape [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4995):**
+  **Call shape [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6823):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
@@ -2412,9 +2412,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_955b1af980cf9e49).
 
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055)
+- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951)
 
-  **Call shape [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055):**
+  **Call shape [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -2426,9 +2426,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5f5bcde4486fcaab).
 
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060)
+- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956)
 
-  **Call shape [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060):**
+  **Call shape [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -2440,9 +2440,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_384428c86de8222f).
 
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
+- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6811)
 
-  **Call shape [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4983):**
+  **Call shape [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6811):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
@@ -2454,9 +2454,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c44e11a3866f420b).
 
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
+- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7961)
 
-  **Call shape [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065):**
+  **Call shape [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7961):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -2468,9 +2468,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_93c3381bc75052d7).
 
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
+- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966)
 
-  **Call shape [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070):**
+  **Call shape [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -2494,11 +2494,11 @@ Key wrapping protects key material for storage or transfer under another key.
 | `output`, `out_size`, `out_len` | The output buffer has out_size bytes; out_len receives the size of the recovered key material or wrapped result. |
 | `verbose` | A nonzero value enables detailed self-test output. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L21456)
+- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L25001)
 
   This function releases and clears the specified key wrapping context and underlying cipher sub-context.
 
-  **Call shape [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L21456):**
+  **Call shape [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L25001):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
@@ -2510,11 +2510,11 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fec3a4431fd517da).
 
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L21463)
+- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L25008)
 
   This function initializes the specified key wrapping context to make references valid and prepare the context for mbedtls_nist_kw_setkey() or mbedtls_nist_kw_free().
 
-  **Call shape [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L21463):**
+  **Call shape [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L25008):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
@@ -2526,14 +2526,14 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4348fb2694c57fc2).
 
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10224)
+- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11618)
 
   The key wrapping checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10224):**
+  **Call shape [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11618):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
@@ -2545,7 +2545,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e823aa7929f9da55).
 
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17895)
+- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L19819)
 
   This function initializes the key wrapping context set in the ctx parameter and sets the encryption key.
 
@@ -2555,7 +2555,7 @@ Key wrapping protects key material for storage or transfer under another key.
   which are not supported.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17895):**
+  **Call shape [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L19819):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
@@ -2567,7 +2567,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_829d6f6424cb7fd6).
 
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17925)
+- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L19849)
 
   This function decrypts a buffer using key wrapping.
 
@@ -2576,7 +2576,7 @@ Key wrapping protects key material for storage or transfer under another key.
   `MBEDTLS_ERR_CIPHER_AUTH_FAILED` for verification failure of the ciphertext.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17925):**
+  **Call shape [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L19849):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -2588,7 +2588,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ca0270b9300e4117).
 
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17943)
+- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L19867)
 
   This function encrypts a buffer using key wrapping.
 
@@ -2596,7 +2596,7 @@ Key wrapping protects key material for storage or transfer under another key.
   `MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA` for invalid input length.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17943):**
+  **Call shape [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L19867):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -2626,7 +2626,7 @@ The following methods operate on the selected family’s state and data.
 | `swap`, `r`, `ret`, `verbose` | Swap controls conditional swapping; r/ret receives specific check results, and verbose enables self-test output. |
 | `count`, `p`, `fout` | `count` is the MPI shift distance in bits. For `write_file`, `p` is the prefix and `fout` the output stream; `fout = NULL` selects standard output. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17528)
+- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19507)
 
   Perform an unsigned addition of MPIs: X = |A| + |B|
 
@@ -2634,7 +2634,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17528):**
+  **Call shape [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19507):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
@@ -2646,7 +2646,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fcea906db8a0f111).
 
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17422)
+- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L19429)
 
   Perform a signed addition of an MPI and an integer: X = A + b
 
@@ -2654,7 +2654,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17422):**
+  **Call shape [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L19429):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
@@ -2666,7 +2666,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_748c10f26a48f6fa).
 
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17538)
+- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19517)
 
   Perform a signed addition of MPIs: X = A + B
 
@@ -2674,7 +2674,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17538):**
+  **Call shape [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19517):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
@@ -2686,14 +2686,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1373396492825af).
 
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9449)
+- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24095)
 
   Return the number of bits up to and including the most significant bit of value `1.`
 
   **Result:** The number of bits up to and including the most
   significant bit of value `1.`
 
-  **Call shape [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9449):**
+  **Call shape [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24095):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
@@ -2705,7 +2705,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5feb1e07ff2962e4).
 
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L9430)
+- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L24076)
 
   Compare the absolute values of two MPIs.
 
@@ -2713,7 +2713,7 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `|X|` is lesser than `|Y|`.
   `0` if `|X|` is equal to `|Y|`.
 
-  **Call shape [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L9430):**
+  **Call shape [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L24076):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
@@ -2725,7 +2725,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_355462bba370480f).
 
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L11182)
+- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L15160)
 
   Compare an MPI with an integer.
 
@@ -2733,7 +2733,7 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `X` is lesser than `z.`
   `0` if `X` is equal to `z.`
 
-  **Call shape [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L11182):**
+  **Call shape [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L15160):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
@@ -2745,7 +2745,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7a36eed3e5225042).
 
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L9438)
+- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L24084)
 
   Compare two MPIs.
 
@@ -2753,7 +2753,7 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `X` is lesser than `Y.`
   `0` if `X` is equal to `Y.`
 
-  **Call shape [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L9438):**
+  **Call shape [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L24084):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
@@ -2765,7 +2765,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_11dec85cdef97aea).
 
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17388)
+- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L19412)
 
   Make a copy of an MPI.
 
@@ -2773,7 +2773,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17388):**
+  **Call shape [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L19412):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
@@ -2785,7 +2785,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d339b68b0049f6d8).
 
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17730)
+- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L19633)
 
   Perform a division with remainder of an MPI by an integer: A = Q * b + R
 
@@ -2794,7 +2794,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO if `b` equals zero.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17730):**
+  **Call shape [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L19633):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
@@ -2806,7 +2806,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0aa474c5b82a2387).
 
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17709)
+- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19654)
 
   Perform a division with remainder of two MPIs: A = Q * B + R
 
@@ -2815,7 +2815,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO if `B` equals zero.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17709):**
+  **Call shape [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19654):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
@@ -2827,7 +2827,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_95c298c7455e792f).
 
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17459)
+- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19594)
 
   Perform a modular exponentiation: X = A^E mod N
 
@@ -2837,7 +2837,7 @@ The following methods operate on the selected family’s state and data.
   even, or if `E` is negative.
   Another negative error code on different kinds of failures.
 
-  **Call shape [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17459):**
+  **Call shape [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19594):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
@@ -2849,7 +2849,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfe2b618e3f3969d).
 
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17855)
+- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L19762)
 
   Fill an MPI with a number of random bytes.
 
@@ -2857,7 +2857,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17855):**
+  **Call shape [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L19762):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
@@ -2869,7 +2869,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f937120edb841216).
 
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17495)
+- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L19474)
 
   Compute the greatest common divisor: G = gcd(A, B)
 
@@ -2877,7 +2877,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17495):**
+  **Call shape [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L19474):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
@@ -2889,7 +2889,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d0883fb0a8ea18b6).
 
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17836)
+- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L19743)
 
   Generate a prime number.
 
@@ -2898,7 +2898,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA if `nbits` is not between
 
-  **Call shape [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17836):**
+  **Call shape [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L19743):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
@@ -2910,7 +2910,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_35b605587a604d9c).
 
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17787)
+- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L19711)
 
   Enlarge an MPI to the specified number of limbs.
 
@@ -2918,7 +2918,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17787):**
+  **Call shape [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L19711):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
@@ -2930,7 +2930,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e415d9c160193b5d).
 
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17588)
+- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19567)
 
   Compute the modular inverse: X = A^-1 mod N
 
@@ -2941,7 +2941,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE if `A` has no modular
   inverse with respect to `N.`
 
-  **Call shape [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17588):**
+  **Call shape [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19567):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
@@ -2953,14 +2953,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_39abd6dfe857908b).
 
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L9456)
+- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L24102)
 
   Return the number of bits of value `0` before the least significant bit of value `1.`
 
   **Result:** The number of bits of value `0` before the least significant
   bit of value `1` in `X.`
 
-  **Call shape [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L9456):**
+  **Call shape [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L24102):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lsb(input_X)
@@ -2972,7 +2972,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_402fde8346fad707).
 
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L11139)
+- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L15179)
 
   Check if an MPI is less than the other in constant time.
 
@@ -2980,7 +2980,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_MPI_BAD_INPUT_DATA if the allocated length of
   the two input MPIs is not the same.
 
-  **Call shape [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L11139):**
+  **Call shape [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L15179):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
@@ -2992,7 +2992,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e81ccefa0a9816b7).
 
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17873)
+- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L19797)
 
   Perform a modular reduction with respect to an integer. r = A mod b
 
@@ -3002,7 +3002,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `b` is negative.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17873):**
+  **Call shape [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L19797):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
@@ -3014,7 +3014,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e41074092fd2a68).
 
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17512)
+- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19491)
 
   Perform a modular reduction. R = A mod B
 
@@ -3024,7 +3024,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `B` is negative.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17512):**
+  **Call shape [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19491):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
@@ -3036,7 +3036,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69b8f440943f256d).
 
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17405)
+- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L19456)
 
   Perform a multiplication of an MPI with an unsigned integer: X = A * b
 
@@ -3044,7 +3044,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17405):**
+  **Call shape [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L19456):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
@@ -3056,7 +3056,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7ea1952a7d2e5e40).
 
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17548)
+- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
 
   Perform a multiplication of two MPIs: X = A * B
 
@@ -3064,7 +3064,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17548):**
+  **Call shape [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19527):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
@@ -3076,7 +3076,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f5c3a1b797c2bb96).
 
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L17655)
+- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L19397)
 
   Generate a random number uniformly in a range.
 
@@ -3091,7 +3091,7 @@ The following methods operate on the selected family’s state and data.
   for all usual cryptographic applications.
   Another negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L17655):**
+  **Call shape [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L19397):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
@@ -3103,7 +3103,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d0004d38eab3071).
 
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L17605)
+- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L19314)
 
   Import an MPI from unsigned big endian binary data.
 
@@ -3111,7 +3111,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L17605):**
+  **Call shape [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L19314):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
@@ -3123,7 +3123,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c99ded3319ba39eb).
 
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L17615)
+- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L19324)
 
   Import X from unsigned binary data, little endian
 
@@ -3131,7 +3131,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L17615):**
+  **Call shape [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L19324):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
@@ -3143,7 +3143,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c41d10f3b4b15ba4).
 
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L17688)
+- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L19357)
 
   Read an MPI from a line in an opened file.
 
@@ -3152,7 +3152,7 @@ The following methods operate on the selected family’s state and data.
   is too small.
   Another negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L17688):**
+  **Call shape [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L19357):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
@@ -3164,14 +3164,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1d0d0f622aa706d).
 
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L17671)
+- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L19340)
 
   Import an MPI from an ASCII string.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L17671):**
+  **Call shape [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L19340):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
@@ -3183,7 +3183,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eda49634a1978efa).
 
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17748)
+- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L19672)
 
   Perform a safe conditional swap which doesn't reveal whether the condition was true or not.
 
@@ -3191,7 +3191,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17748):**
+  **Call shape [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L19672):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
@@ -3203,13 +3203,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6df9453e93f4c975).
 
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10217)
+- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11611)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10217):**
+  **Call shape [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11611):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
@@ -3221,7 +3221,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b1aae2e1518969bf).
 
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17764)
+- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L19688)
 
   Perform a left-shift on an MPI: X <<= count
 
@@ -3229,7 +3229,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17764):**
+  **Call shape [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L19688):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
@@ -3241,7 +3241,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a92c77cf6ad3d8c6).
 
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17773)
+- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L19697)
 
   Perform a right-shift on an MPI: X >>= count
 
@@ -3249,7 +3249,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17773):**
+  **Call shape [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L19697):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
@@ -3261,7 +3261,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_03df24a06517df84).
 
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17796)
+- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L19720)
 
   This function resizes an MPI downwards, keeping at least the specified number of limbs.
 
@@ -3270,7 +3270,7 @@ The following methods operate on the selected family’s state and data.
   (this can only happen when resizing up).
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17796):**
+  **Call shape [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L19720):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
@@ -3282,7 +3282,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91bb33584b4ca1fd).
 
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17558)
+- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19537)
 
   Perform an unsigned subtraction of MPIs: X = |A| - |B|
 
@@ -3290,7 +3290,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `B` is greater than `A.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17558):**
+  **Call shape [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19537):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
@@ -3302,7 +3302,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12bf815d3a417183).
 
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17432)
+- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L19439)
 
   Perform a signed subtraction of an MPI and an integer: X = A - b
 
@@ -3310,7 +3310,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17432):**
+  **Call shape [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L19439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
@@ -3322,7 +3322,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45056d62ff61be83).
 
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17568)
+- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19547)
 
   Perform a signed subtraction of MPIs: X = A - B
 
@@ -3330,7 +3330,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17568):**
+  **Call shape [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19547):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
@@ -3342,11 +3342,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4cf3d2014a6af0f9).
 
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L21430)
+- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24975)
 
   Swap the contents of two MPIs.
 
-  **Call shape [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L21430):**
+  **Call shape [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24975):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
@@ -3358,7 +3358,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_495c914916ec23a3).
 
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11157)
+- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L15197)
 
   Export X into unsigned binary data, big endian. Always fills the whole buffer, which will start with zeros if the number is smaller.
 
@@ -3367,7 +3367,7 @@ The following methods operate on the selected family’s state and data.
   large enough to hold the value of `X.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11157):**
+  **Call shape [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L15197):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
@@ -3379,7 +3379,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3eee7ac833f79937).
 
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11168)
+- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L15208)
 
   Export X into unsigned binary data, little endian. Always fills the whole buffer, which will end with zeros if the number is smaller.
 
@@ -3388,7 +3388,7 @@ The following methods operate on the selected family’s state and data.
   large enough to hold the value of `X.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11168):**
+  **Call shape [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L15208):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
@@ -3400,14 +3400,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_04ff0c35135e84d1).
 
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10342)
+- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L12919)
 
   Export an MPI into an opened file.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10342):**
+  **Call shape [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L12919):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
@@ -3419,7 +3419,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93d7c3d5d675dfa3).
 
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L11227)
+- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L15124)
 
   Export an MPI to an ASCII string.
 
@@ -3430,7 +3430,7 @@ The following methods operate on the selected family’s state and data.
   size of `buf` required for a successful call.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L11227):**
+  **Call shape [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L15124):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
@@ -3448,11 +3448,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `X` is the MPI object whose storage is released by mbedtls_mpi_free.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L21440)
+- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24985)
 
   This function frees the components of an MPI context.
 
-  **Call shape [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L21440):**
+  **Call shape [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24985):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_free(input_X)
@@ -3473,7 +3473,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `X`, `pos` | X is the integer to inspect; get_bit returns the bit numbered pos, and size returns binary-representation size in bytes. |
 | `rounds`, `f_rng`, `p_rng` | Primality testing uses the supplied round count and an RNG with its state. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L11242)
+- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L15223)
 
   Get a specific bit from an MPI.
 
@@ -3481,7 +3481,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   of `X` is unset or set.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L11242):**
+  **Call shape [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L15223):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
@@ -3493,7 +3493,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e4d914bf8d041c59).
 
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11204)
+- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15146)
 
   Miller-Rabin primality test.
 
@@ -3502,7 +3502,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE if `X` is not prime.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11204):**
+  **Call shape [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15146):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
@@ -3514,14 +3514,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_59541f0c106566e3).
 
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L9463)
+- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L24109)
 
   Return the total size of an MPI value in bytes.
 
   **Result:** The least number of bytes capable of storing
   the absolute value of `X.`
 
-  **Call shape [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L9463):**
+  **Call shape [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L24109):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_size(input_X)
@@ -3539,11 +3539,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `X` is storage for an MPI object; init prepares an empty integer.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L21446)
+- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24991)
 
   Initialize an MPI context.
 
-  **Call shape [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L21446):**
+  **Call shape [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24991):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_init(input_X)
@@ -3564,7 +3564,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `X`, `z` | Lset writes integer value z to MPI X. |
 | `pos`, `val` | Set_bit sets the bit of X numbered pos; val is 0 or 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L17630)
+- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L19372)
 
   Store integer value in MPI.
 
@@ -3572,7 +3572,7 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L17630):**
+  **Call shape [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L19372):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
@@ -3584,7 +3584,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9ebac3da49ab2a5).
 
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17813)
+- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L19779)
 
   Modify a specific bit in an MPI.
 
@@ -3592,7 +3592,7 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17813):**
+  **Call shape [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L19779):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)

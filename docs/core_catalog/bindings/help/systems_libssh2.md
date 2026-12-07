@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_agent_connect ( LIBSSH2_AGENT * agent )
@@ -33,7 +35,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_connect`](../net.lm2#L26132):**
+**Call shape [`libssh2_agent_connect`](../net.lm2#L31556):**
 
 ```lm2
 net\ssh\libssh2\agent_connect(input_agent)
@@ -51,7 +53,9 @@ Source: [agent.c:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_agent_disconnect ( LIBSSH2_AGENT * agent )
@@ -71,7 +75,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_disconnect`](../net.lm2#L26138):**
+**Call shape [`libssh2_agent_disconnect`](../net.lm2#L31562):**
 
 ```lm2
 net\ssh\libssh2\agent_disconnect(input_agent)
@@ -89,7 +93,7 @@ Source: [agent.c:962](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
 
 ```c
 LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )
@@ -107,7 +111,7 @@ collection of public keys.
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_agent_free`](../net.lm2#L26153):**
+**Call shape [`libssh2_agent_free`](../net.lm2#L31577):**
 
 ```lm2
 net\ssh\libssh2\agent_free(input_agent)
@@ -125,9 +129,11 @@ Source: [agent.c:977](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
-| `store` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_d28531ad79` | — |
-| `prev` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+| `store` | `@@struct_libssh2_agent_publickey` | — |
+| `prev` | `@struct_libssh2_agent_publickey` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_agent_get_identity ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * * store , struct libssh2_agent_publickey * prev )
@@ -149,7 +155,7 @@ next.
 1 if end of public keys
 [negative] on errors
 
-**Call shape [`libssh2_agent_get_identity`](../net.lm2#L24736):**
+**Call shape [`libssh2_agent_get_identity`](../net.lm2#L30135):**
 
 ```lm2
 net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
@@ -167,7 +173,9 @@ Source: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 LIBSSH2_API const char * libssh2_agent_get_identity_path ( LIBSSH2_AGENT * agent )
@@ -183,7 +191,7 @@ Returns the custom agent socket path if set
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_agent_get_identity_path`](../net.lm2#L26122):**
+**Call shape [`libssh2_agent_get_identity_path`](../net.lm2#L31546):**
 
 ```lm2
 net\ssh\libssh2\agent_get_identity_path(input_agent)
@@ -201,7 +209,9 @@ Source: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `@LIBSSH2_AGENT`.
 
 ```c
 LIBSSH2_API LIBSSH2_AGENT * libssh2_agent_init ( LIBSSH2_SESSION * session )
@@ -217,7 +227,7 @@ Init an ssh-agent handle. Returns the pointer to the handle.
 
 **Native result:** `LIBSSH2_AGENT *`.
 
-**Call shape [`libssh2_agent_init`](../net.lm2#L26320):**
+**Call shape [`libssh2_agent_init`](../net.lm2#L31744):**
 
 ```lm2
 net\ssh\libssh2\agent_init(input_session)
@@ -235,7 +245,9 @@ Source: [agent.c:777](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_agent_list_identities ( LIBSSH2_AGENT * agent )
@@ -255,7 +267,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_list_identities`](../net.lm2#L26144):**
+**Call shape [`libssh2_agent_list_identities`](../net.lm2#L31568):**
 
 ```lm2
 net\ssh\libssh2\agent_list_identities(input_agent)
@@ -273,8 +285,8 @@ Source: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+| `path` | `const_char_ptr` | — |
 
 ```c
 LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const char * path )
@@ -290,7 +302,7 @@ Allows a custom agent socket path beyond SSH_AUTH_SOCK env
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_agent_set_identity_path`](../net.lm2#L24680):**
+**Call shape [`libssh2_agent_set_identity_path`](../net.lm2#L30104):**
 
 ```lm2
 net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
@@ -308,14 +320,16 @@ Source: [agent.c:998](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
-| `identity` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff` | — |
-| `sig` | `c.lmx_systems_libssh2_unsigned_char_a073358b9a` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+| `identity` | `@struct_libssh2_agent_publickey` | — |
+| `sig` | `@@uchar` | — |
 | `s_len` | `@size_t` | — |
-| `data` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `data` | `const_uchar_ptr` | — |
 | `d_len` | `size_t` | — |
-| `method` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `method_len` | `unsigned` | — |
+| `method` | `const_char_ptr` | — |
+| `method_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_agent_sign ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * identity , unsigned char * * sig , size_t * s_len , const unsigned char * data , size_t d_len , const char * method , unsigned int method_len )
@@ -335,7 +349,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_sign`](../net.lm2#L24720):**
+**Call shape [`libssh2_agent_sign`](../net.lm2#L30160):**
 
 ```lm2
 net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
@@ -353,9 +367,11 @@ Source: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `agent` | `@c.LIBSSH2_AGENT` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `identity` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff` | — |
+| `agent` | `@LIBSSH2_AGENT` | — |
+| `username` | `const_char_ptr` | — |
+| `identity` | `@struct_libssh2_agent_publickey` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_agent_userauth ( LIBSSH2_AGENT * agent , const char * username , struct libssh2_agent_publickey * identity )
@@ -375,7 +391,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_userauth`](../net.lm2#L24695):**
+**Call shape [`libssh2_agent_userauth`](../net.lm2#L30119):**
 
 ```lm2
 net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
@@ -393,8 +409,8 @@ Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `banner` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `banner` | `const_char_ptr` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.4 . 0 , "Use libssh2_session_banner_set()" ) LIBSSH2_API int libssh2_banner_set ( LIBSSH2_SESSION * session , const char * banner )
@@ -416,11 +432,13 @@ Source: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `dest` | `@@char` | — |
-| `dest_len` | `c.lmx_systems_libssh2_unsigned_int_ee11c4c3a8` | — |
-| `src` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `src_len` | `unsigned` | — |
+| `dest_len` | `@uint` | — |
+| `src` | `const_char_ptr` | — |
+| `src_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_base64_decode ( LIBSSH2_SESSION * session , char * * dest , unsigned int * dest_len , const char * src , unsigned int src_len )
@@ -434,7 +452,7 @@ Legacy public function. DEPRECATED.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_base64_decode`](../net.lm2#L25791):**
+**Call shape [`libssh2_base64_decode`](../net.lm2#L31212):**
 
 ```lm2
 net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
@@ -452,7 +470,9 @@ Source: [misc.c:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_close ( LIBSSH2_CHANNEL * channel )
@@ -484,7 +504,7 @@ if(rc == 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_channel_close`](../net.lm2#L26164):**
+**Call shape [`libssh2_channel_close`](../net.lm2#L31588):**
 
 ```lm2
 net\ssh\libssh2\channel_close(input_channel)
@@ -502,10 +522,12 @@ Source: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `socket_path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `shost` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `socket_path` | `const_char_ptr` | — |
+| `shost` | `const_char_ptr` | — |
 | `sport` | `int` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_streamlocal_ex ( LIBSSH2_SESSION * session , const char * socket_path , const char * shost , int sport )
@@ -517,7 +539,7 @@ Tunnel TCP/IP connect through the SSH session to direct UNIX socket
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L25349):**
+**Call shape [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L30730):**
 
 ```lm2
 net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
@@ -535,11 +557,13 @@ Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `shost` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `shost` | `const_char_ptr` | — |
 | `sport` | `int` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_tcpip_ex ( LIBSSH2_SESSION * session , const char * host , int port , const char * shost , int sport )
@@ -551,7 +575,7 @@ Tunnel TCP/IP connect through the SSH session to direct host/port
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L25479):**
+**Call shape [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L30749):**
 
 ```lm2
 net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
@@ -569,7 +593,9 @@ Source: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_eof ( LIBSSH2_CHANNEL * channel )
@@ -581,7 +607,7 @@ Read channel's eof status
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_eof`](../net.lm2#L26170):**
+**Call shape [`libssh2_channel_eof`](../net.lm2#L31594):**
 
 ```lm2
 net\ssh\libssh2\channel_eof(input_channel)
@@ -599,8 +625,10 @@ Source: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `streamid` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_flush_ex ( LIBSSH2_CHANNEL * channel , int streamid )
@@ -613,7 +641,7 @@ Returns number of bytes flushed, or negative on failure
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_flush_ex`](../net.lm2#L24906):**
+**Call shape [`libssh2_channel_flush_ex`](../net.lm2#L30286):**
 
 ```lm2
 net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
@@ -631,7 +659,9 @@ Source: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `@c.LIBSSH2_LISTENER` | — |
+| `listener` | `@LIBSSH2_LISTENER` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_forward_accept ( LIBSSH2_LISTENER * listener )
@@ -643,7 +673,7 @@ Accept a connection
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_forward_accept`](../net.lm2#L26237):**
+**Call shape [`libssh2_channel_forward_accept`](../net.lm2#L31661):**
 
 ```lm2
 net\ssh\libssh2\channel_forward_accept(input_listener)
@@ -661,7 +691,9 @@ Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `@c.LIBSSH2_LISTENER` | — |
+| `listener` | `@LIBSSH2_LISTENER` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_forward_cancel ( LIBSSH2_LISTENER * listener )
@@ -676,7 +708,7 @@ Return 0 on success, LIBSSH2_ERROR_EAGAIN if would block, -1 on error
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_forward_cancel`](../net.lm2#L26227):**
+**Call shape [`libssh2_channel_forward_cancel`](../net.lm2#L31651):**
 
 ```lm2
 net\ssh\libssh2\channel_forward_cancel(input_listener)
@@ -694,11 +726,13 @@ Source: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
 | `bound_port` | `@int` | — |
 | `queue_maxsize` | `int` | — |
+
+**LMX result type:** `@LIBSSH2_LISTENER`.
 
 ```c
 LIBSSH2_API LIBSSH2_LISTENER * libssh2_channel_forward_listen_ex ( LIBSSH2_SESSION * session , const char * host , int port , int * bound_port , int queue_maxsize )
@@ -710,7 +744,7 @@ Bind a port on the remote host and listen for connections
 
 **Native result:** `LIBSSH2_LISTENER *`.
 
-**Call shape [`libssh2_channel_forward_listen_ex`](../net.lm2#L25368):**
+**Call shape [`libssh2_channel_forward_listen_ex`](../net.lm2#L30789):**
 
 ```lm2
 net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
@@ -728,7 +762,9 @@ Source: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_free ( LIBSSH2_CHANNEL * channel )
@@ -763,7 +799,7 @@ shutdown:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_channel_free`](../net.lm2#L26176):**
+**Call shape [`libssh2_channel_free`](../net.lm2#L31600):**
 
 ```lm2
 net\ssh\libssh2\channel_free(input_channel)
@@ -781,13 +817,15 @@ Source: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `exitsignal` | `@@char` | — |
 | `exitsignal_len` | `@size_t` | — |
 | `errmsg` | `@@char` | — |
 | `errmsg_len` | `@size_t` | — |
 | `langtag` | `@@char` | — |
 | `langtag_len` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_get_exit_signal ( LIBSSH2_CHANNEL * channel , char * * exitsignal , size_t * exitsignal_len , char * * errmsg , size_t * errmsg_len , char * * langtag , size_t * langtag_len )
@@ -824,7 +862,7 @@ else
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_channel_get_exit_signal`](../net.lm2#L25000):**
+**Call shape [`libssh2_channel_get_exit_signal`](../net.lm2#L30380):**
 
 ```lm2
 net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
@@ -842,7 +880,9 @@ Source: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_get_exit_status ( LIBSSH2_CHANNEL * channel )
@@ -877,7 +917,7 @@ else
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_channel_get_exit_status`](../net.lm2#L26182):**
+**Call shape [`libssh2_channel_get_exit_status`](../net.lm2#L31606):**
 
 ```lm2
 net\ssh\libssh2\channel_get_exit_status(input_channel)
@@ -895,7 +935,7 @@ Source: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `ignore_mode` | `int` | — |
 
 ```c
@@ -923,8 +963,10 @@ Source: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `ignore_mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_handle_extended_data2 ( LIBSSH2_CHANNEL * channel , int ignore_mode )
@@ -934,7 +976,7 @@ libssh2_channel_handle_extended_data2
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_handle_extended_data2`](../net.lm2#L24894):**
+**Call shape [`libssh2_channel_handle_extended_data2`](../net.lm2#L30274):**
 
 ```lm2
 net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
@@ -952,13 +994,15 @@ Source: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `channel_type` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `channel_type_len` | `unsigned` | — |
-| `window_size` | `unsigned` | — |
-| `packet_size` | `unsigned` | — |
-| `message` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `message_len` | `unsigned` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `channel_type` | `const_char_ptr` | — |
+| `channel_type_len` | `uint` | — |
+| `window_size` | `uint` | — |
+| `packet_size` | `uint` | — |
+| `message` | `const_char_ptr` | — |
+| `message_len` | `uint` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_open_ex ( LIBSSH2_SESSION * session , const char * channel_type , unsigned int channel_type_len , unsigned int window_size , unsigned int packet_size , const char * message , unsigned int message_len )
@@ -972,7 +1016,7 @@ Establish a generic session channel
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_open_ex`](../net.lm2#L25445):**
+**Call shape [`libssh2_channel_open_ex`](../net.lm2#L30938):**
 
 ```lm2
 net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
@@ -990,11 +1034,13 @@ Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `request` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `request_len` | `unsigned` | — |
-| `message` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `message_len` | `unsigned` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `request` | `const_char_ptr` | — |
+| `request_len` | `uint` | — |
+| `message` | `const_char_ptr` | — |
+| `message_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_process_startup ( LIBSSH2_CHANNEL * channel , const char * request , unsigned int request_len , const char * message , unsigned int message_len )
@@ -1006,7 +1052,7 @@ Primitive for libssh2_channel_(shell|exec|subsystem)
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_process_startup`](../net.lm2#L24782):**
+**Call shape [`libssh2_channel_process_startup`](../net.lm2#L30193):**
 
 ```lm2
 net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
@@ -1024,10 +1070,12 @@ Source: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `stream_id` | `int` | — |
 | `buf` | `@char` | — |
 | `buflen` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 LIBSSH2_API ssize_t libssh2_channel_read_ex ( LIBSSH2_CHANNEL * channel , int stream_id , char * buf , size_t buflen )
@@ -1048,7 +1096,7 @@ adjust the receive window more to increase transfer performance.
 
 **Native result:** `ssize_t`.
 
-**Call shape [`libssh2_channel_read_ex`](../net.lm2#L24977):**
+**Call shape [`libssh2_channel_read_ex`](../net.lm2#L30357):**
 
 ```lm2
 net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1066,9 +1114,9 @@ Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `adjustment` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `force` | `c.lmx_systems_libssh2_unsigned_char_d07f20ab3c` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `adjustment` | `ulong` | — |
+| `force` | `uchar` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) LIBSSH2_API unsigned long libssh2_channel_receive_window_adjust ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force )
@@ -1097,10 +1145,12 @@ Source: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `adjustment` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `force` | `c.lmx_systems_libssh2_unsigned_char_d07f20ab3c` | — |
-| `storewindow` | `c.lmx_systems_libssh2_unsigned_int_ee11c4c3a8` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `adjustment` | `ulong` | — |
+| `force` | `uchar` | — |
+| `storewindow` | `@uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_receive_window_adjust2 ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force , unsigned int * storewindow )
@@ -1118,7 +1168,7 @@ Returns the "normal" error code: 0 for success, negative for failure.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_receive_window_adjust2`](../net.lm2#L24858):**
+**Call shape [`libssh2_channel_receive_window_adjust2`](../net.lm2#L30424):**
 
 ```lm2
 net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
@@ -1136,7 +1186,9 @@ Source: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_request_auth_agent ( LIBSSH2_CHANNEL * channel )
@@ -1151,7 +1203,7 @@ listener continues to exist.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_request_auth_agent`](../net.lm2#L26188):**
+**Call shape [`libssh2_channel_request_auth_agent`](../net.lm2#L31612):**
 
 ```lm2
 net\ssh\libssh2\channel_request_auth_agent(input_channel)
@@ -1169,15 +1221,17 @@ Source: [channel.c:1213](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `term` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `term_len` | `unsigned` | — |
-| `modes` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `modes_len` | `unsigned` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `term` | `const_char_ptr` | — |
+| `term_len` | `uint` | — |
+| `modes` | `const_char_ptr` | — |
+| `modes_len` | `uint` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `width_px` | `int` | — |
 | `height_px` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_request_pty_ex ( LIBSSH2_CHANNEL * channel , const char * term , unsigned int term_len , const char * modes , unsigned int modes_len , int width , int height , int width_px , int height_px )
@@ -1187,7 +1241,7 @@ libssh2_channel_request_pty_ex Duh... Request a PTY
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_request_pty_ex`](../net.lm2#L24763):**
+**Call shape [`libssh2_channel_request_pty_ex`](../net.lm2#L30238):**
 
 ```lm2
 net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
@@ -1205,11 +1259,13 @@ Source: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `width_px` | `int` | — |
 | `height_px` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel , int width , int height , int width_px , int height_px )
@@ -1217,7 +1273,7 @@ LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_request_pty_size_ex`](../net.lm2#L24960):**
+**Call shape [`libssh2_channel_request_pty_size_ex`](../net.lm2#L30340):**
 
 ```lm2
 net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
@@ -1237,7 +1293,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_send_eof ( LIBSSH2_CHANNEL * channel )
@@ -1249,7 +1307,7 @@ Send EOF on channel
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_send_eof`](../net.lm2#L26194):**
+**Call shape [`libssh2_channel_send_eof`](../net.lm2#L31618):**
 
 ```lm2
 net\ssh\libssh2\channel_send_eof(input_channel)
@@ -1267,7 +1325,7 @@ Source: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `blocking` | `int` | — |
 
 ```c
@@ -1281,7 +1339,7 @@ blocking.
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_channel_set_blocking`](../net.lm2#L24870):**
+**Call shape [`libssh2_channel_set_blocking`](../net.lm2#L30250):**
 
 ```lm2
 net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
@@ -1299,11 +1357,13 @@ Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `varname` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `varname_len` | `unsigned` | — |
-| `value` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `value_len` | `unsigned` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `varname` | `const_char_ptr` | — |
+| `varname_len` | `uint` | — |
+| `value` | `const_char_ptr` | — |
+| `value_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_setenv_ex ( LIBSSH2_CHANNEL * channel , const char * varname , unsigned int varname_len , const char * value , unsigned int value_len )
@@ -1315,7 +1375,7 @@ Set an environment variable prior to requesting a shell/program/subsystem
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_setenv_ex`](../net.lm2#L24800):**
+**Call shape [`libssh2_channel_setenv_ex`](../net.lm2#L30211):**
 
 ```lm2
 net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
@@ -1333,9 +1393,11 @@ Source: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `signame` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `signame` | `const_char_ptr` | — |
 | `signame_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const char * signame , size_t signame_len )
@@ -1343,7 +1405,7 @@ LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const ch
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_signal_ex`](../net.lm2#L24814):**
+**Call shape [`libssh2_channel_signal_ex`](../net.lm2#L30174):**
 
 ```lm2
 net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
@@ -1363,7 +1425,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_wait_closed ( LIBSSH2_CHANNEL * channel )
@@ -1375,7 +1439,7 @@ Awaiting channel close after EOF
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_wait_closed`](../net.lm2#L26200):**
+**Call shape [`libssh2_channel_wait_closed`](../net.lm2#L31624):**
 
 ```lm2
 net\ssh\libssh2\channel_wait_closed(input_channel)
@@ -1393,7 +1457,9 @@ Source: [channel.c:2790](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_wait_eof ( LIBSSH2_CHANNEL * channel )
@@ -1405,7 +1471,7 @@ Awaiting channel EOF
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_wait_eof`](../net.lm2#L26206):**
+**Call shape [`libssh2_channel_wait_eof`](../net.lm2#L31630):**
 
 ```lm2
 net\ssh\libssh2\channel_wait_eof(input_channel)
@@ -1423,9 +1489,11 @@ Source: [channel.c:2629](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `read_avail` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
-| `window_size_initial` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `read_avail` | `@ulong` | — |
+| `window_size_initial` | `@ulong` | — |
+
+**LMX result type:** `ulong`.
 
 ```c
 LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * channel , unsigned long * read_avail , unsigned long * window_size_initial )
@@ -1433,7 +1501,7 @@ LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * cha
 
 **Native result:** `unsigned long`.
 
-**Call shape [`libssh2_channel_window_read_ex`](../net.lm2#L24828):**
+**Call shape [`libssh2_channel_window_read_ex`](../net.lm2#L30407):**
 
 ```lm2
 net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
@@ -1453,8 +1521,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
-| `window_size_initial` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `window_size_initial` | `@ulong` | — |
+
+**LMX result type:** `ulong`.
 
 ```c
 LIBSSH2_API unsigned long libssh2_channel_window_write_ex ( LIBSSH2_CHANNEL * channel , unsigned long * window_size_initial )
@@ -1469,7 +1539,7 @@ the channel_open request
 
 **Native result:** `unsigned long`.
 
-**Call shape [`libssh2_channel_window_write_ex`](../net.lm2#L24841):**
+**Call shape [`libssh2_channel_window_write_ex`](../net.lm2#L30393):**
 
 ```lm2
 net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
@@ -1487,10 +1557,12 @@ Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `stream_id` | `int` | — |
-| `buf` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `buf` | `const_char_ptr` | — |
 | `buflen` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 LIBSSH2_API ssize_t libssh2_channel_write_ex ( LIBSSH2_CHANNEL * channel , int stream_id , const char * buf , size_t buflen )
@@ -1502,7 +1574,7 @@ Send data to a channel
 
 **Native result:** `ssize_t`.
 
-**Call shape [`libssh2_channel_write_ex`](../net.lm2#L24942):**
+**Call shape [`libssh2_channel_write_ex`](../net.lm2#L30322):**
 
 ```lm2
 net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1520,11 +1592,13 @@ Source: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `single_connection` | `int` | — |
-| `auth_proto` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `auth_cookie` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `auth_proto` | `const_char_ptr` | — |
+| `auth_cookie` | `const_char_ptr` | — |
 | `screen_number` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_channel_x11_req_ex ( LIBSSH2_CHANNEL * channel , int single_connection , const char * auth_proto , const char * auth_cookie , int screen_number )
@@ -1534,7 +1608,7 @@ libssh2_channel_x11_req_ex Request X11 forwarding
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_x11_req_ex`](../net.lm2#L24925):**
+**Call shape [`libssh2_channel_x11_req_ex`](../net.lm2#L30305):**
 
 ```lm2
 net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
@@ -1552,13 +1626,15 @@ Source: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 No arguments.
 
+**LMX result type:** `libssh2_crypto_engine_t`.
+
 ```c
 LIBSSH2_API libssh2_crypto_engine_t libssh2_crypto_engine ( void )
 ```
 
 **Native result:** `libssh2_crypto_engine_t`.
 
-**Call shape [`libssh2_crypto_engine`](../net.lm2#L26103):**
+**Call shape [`libssh2_crypto_engine`](../net.lm2#L31527):**
 
 ```lm2
 net\ssh\libssh2\crypto_engine()
@@ -1608,7 +1684,7 @@ Exit the libssh2 functions and free's all memory used internal.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_exit`](../net.lm2#L26111):**
+**Call shape [`libssh2_exit`](../net.lm2#L31535):**
 
 ```lm2
 net\ssh\libssh2\exit()
@@ -1626,7 +1702,7 @@ Source: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `ptr` | `@` | — |
 
 ```c
@@ -1641,7 +1717,7 @@ Deallocate memory allocated by earlier call to libssh2 functions.
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_free`](../net.lm2#L25732):**
+**Call shape [`libssh2_free`](../net.lm2#L31136):**
 
 ```lm2
 net\ssh\libssh2\free(input_session input_ptr)
@@ -1659,8 +1735,10 @@ Source: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `hash_type` | `int` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 LIBSSH2_API const char * libssh2_hostkey_hash ( LIBSSH2_SESSION * session , int hash_type )
@@ -1695,7 +1773,7 @@ fprintf(stderr, "\n");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_hostkey_hash`](../net.lm2#L25603):**
+**Call shape [`libssh2_hostkey_hash`](../net.lm2#L30974):**
 
 ```lm2
 net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
@@ -1714,6 +1792,8 @@ Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 | Name | LMX type | Meaning |
 |---|---|---|
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_init ( int flags )
@@ -1754,7 +1834,7 @@ if(rc) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_init`](../net.lm2#L24659):**
+**Call shape [`libssh2_init`](../net.lm2#L30003):**
 
 ```lm2
 net\ssh\libssh2\init(input_flags)
@@ -1772,9 +1852,9 @@ Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `want_reply` | `int` | — |
-| `interval` | `unsigned` | — |
+| `interval` | `uint` | — |
 
 ```c
 LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want_reply , unsigned int interval )
@@ -1796,7 +1876,7 @@ Keep-alive stuff.
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_keepalive_config`](../net.lm2#L25720):**
+**Call shape [`libssh2_keepalive_config`](../net.lm2#L31091):**
 
 ```lm2
 net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
@@ -1814,8 +1894,10 @@ Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `seconds_to_next` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_keepalive_send ( LIBSSH2_SESSION * session , int * seconds_to_next )
@@ -1830,7 +1912,7 @@ I/O errors.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_keepalive_send`](../net.lm2#L25759):**
+**Call shape [`libssh2_keepalive_send`](../net.lm2#L31163):**
 
 ```lm2
 net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
@@ -1848,13 +1930,15 @@ Source: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `salt` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `const_char_ptr` | — |
+| `salt` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | — |
 | `keylen` | `size_t` | — |
 | `typemask` | `int` | — |
-| `store` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
+| `store` | `@@struct_libssh2_knownhost` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_add ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * store )
@@ -1882,7 +1966,7 @@ NULL-terminated base64-encoded string.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_add`](../net.lm2#L25089):**
+**Call shape [`libssh2_knownhost_add`](../net.lm2#L30474):**
 
 ```lm2
 net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
@@ -1900,15 +1984,17 @@ Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `salt` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `const_char_ptr` | — |
+| `salt` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | — |
 | `keylen` | `size_t` | — |
-| `comment` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `comment` | `const_char_ptr` | — |
 | `commentlen` | `size_t` | — |
 | `typemask` | `int` | — |
-| `store` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
+| `store` | `@@struct_libssh2_knownhost` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_addc ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , const char * comment , size_t commentlen , int typemask , struct libssh2_knownhost * * store )
@@ -1966,7 +2052,7 @@ NULL-terminated base64-encoded string.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_addc`](../net.lm2#L25116):**
+**Call shape [`libssh2_knownhost_addc`](../net.lm2#L30451):**
 
 ```lm2
 net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
@@ -1984,12 +2070,14 @@ Source: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `const_char_ptr` | — |
+| `key` | `const_char_ptr` | — |
 | `keylen` | `size_t` | — |
 | `typemask` | `int` | — |
-| `knownhost` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
+| `knownhost` | `@@struct_libssh2_knownhost` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_check ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )
@@ -2023,7 +2111,7 @@ LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
 LIBSSH2_KNOWNHOST_CHECK_MATCH
 LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-**Call shape [`libssh2_knownhost_check`](../net.lm2#L25139):**
+**Call shape [`libssh2_knownhost_check`](../net.lm2#L30497):**
 
 ```lm2
 net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
@@ -2041,13 +2129,15 @@ Source: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `key` | `const_char_ptr` | — |
 | `keylen` | `size_t` | — |
 | `typemask` | `int` | — |
-| `knownhost` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
+| `knownhost` | `@@struct_libssh2_knownhost` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_checkp ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , int port , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )
@@ -2095,7 +2185,7 @@ if(fingerprint) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_knownhost_checkp`](../net.lm2#L25066):**
+**Call shape [`libssh2_knownhost_checkp`](../net.lm2#L30546):**
 
 ```lm2
 net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
@@ -2113,8 +2203,10 @@ Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `entry` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `entry` | `@struct_libssh2_knownhost` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_del ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * entry )
@@ -2131,7 +2223,7 @@ Remove a host from the collection of known hosts.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_del`](../net.lm2#L25189):**
+**Call shape [`libssh2_knownhost_del`](../net.lm2#L30592):**
 
 ```lm2
 net\ssh\libssh2\knownhost_del(input_hosts input_entry)
@@ -2149,7 +2241,7 @@ Source: [knownhost.c:562](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
 
 ```c
 LIBSSH2_API void libssh2_knownhost_free ( LIBSSH2_KNOWNHOSTS * hosts )
@@ -2185,7 +2277,7 @@ if(strlen(password) != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_knownhost_free`](../net.lm2#L26216):**
+**Call shape [`libssh2_knownhost_free`](../net.lm2#L31640):**
 
 ```lm2
 net\ssh\libssh2\knownhost_free(input_hosts)
@@ -2203,9 +2295,11 @@ Source: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `store` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
-| `prev` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `store` | `@@struct_libssh2_knownhost` | — |
+| `prev` | `@struct_libssh2_knownhost` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_get ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * * store , struct libssh2_knownhost * prev )
@@ -2226,7 +2320,7 @@ the first one.
 1 if end of hosts
 [negative] on errors
 
-**Call shape [`libssh2_knownhost_get`](../net.lm2#L25176):**
+**Call shape [`libssh2_knownhost_get`](../net.lm2#L30579):**
 
 ```lm2
 net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
@@ -2244,7 +2338,9 @@ Source: [knownhost.c:1245](https://github.com/libssh2/libssh2/blob/a312b43325e33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `@LIBSSH2_KNOWNHOSTS`.
 
 ```c
 LIBSSH2_API LIBSSH2_KNOWNHOSTS * libssh2_knownhost_init ( LIBSSH2_SESSION * session )
@@ -2280,7 +2376,7 @@ libssh2_knownhost_readfile(nh, "known_hosts",
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_knownhost_init`](../net.lm2#L26330):**
+**Call shape [`libssh2_knownhost_init`](../net.lm2#L31754):**
 
 ```lm2
 net\ssh\libssh2\knownhost_init(input_session)
@@ -2298,9 +2394,11 @@ Source: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `filename` | `const_char_ptr` | — |
 | `type` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_readfile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )
@@ -2343,7 +2441,7 @@ fingerprint = libssh2_session_hostkey(session, &len, &type);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_knownhost_readfile`](../net.lm2#L25015):**
+**Call shape [`libssh2_knownhost_readfile`](../net.lm2#L30512):**
 
 ```lm2
 net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
@@ -2361,10 +2459,12 @@ Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `line` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `line` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 | `type` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_readline ( LIBSSH2_KNOWNHOSTS * hosts , const char * line , size_t len , int type )
@@ -2404,7 +2504,7 @@ Where the two parts can be created like:
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_readline`](../net.lm2#L25040):**
+**Call shape [`libssh2_knownhost_readline`](../net.lm2#L30563):**
 
 ```lm2
 net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
@@ -2422,9 +2522,11 @@ Source: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `filename` | `const_char_ptr` | — |
 | `type` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_writefile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )
@@ -2463,7 +2565,7 @@ if(fingerprint) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_knownhost_writefile`](../net.lm2#L25023):**
+**Call shape [`libssh2_knownhost_writefile`](../net.lm2#L30520):**
 
 ```lm2
 net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
@@ -2481,12 +2583,14 @@ Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
-| `known` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `known` | `@struct_libssh2_knownhost` | — |
 | `buffer` | `@char` | — |
 | `buflen` | `size_t` | — |
 | `outlen` | `@size_t` | the amount of written data |
 | `type` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_knownhost_writeline ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * known , char * buffer , size_t buflen , size_t * outlen , int type )
@@ -2504,7 +2608,7 @@ are reserved for future use.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_writeline`](../net.lm2#L25160):**
+**Call shape [`libssh2_knownhost_writeline`](../net.lm2#L30613):**
 
 ```lm2
 net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
@@ -2522,9 +2626,11 @@ Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fds` | `@c.LIBSSH2_POLLFD` | — |
-| `nfds` | `unsigned` | — |
-| `timeout` | `c.long` | — |
+| `fds` | `@LIBSSH2_POLLFD` | — |
+| `nfds` | `uint` | — |
+| `timeout` | `long` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_poll ( LIBSSH2_POLLFD * fds , unsigned int nfds , long timeout )
@@ -2536,7 +2642,7 @@ Poll sockets, channels, and listeners for activity
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_poll`](../net.lm2#L25204):**
+**Call shape [`libssh2_poll`](../net.lm2#L30628):**
 
 ```lm2
 net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
@@ -2554,8 +2660,10 @@ Source: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | — |
 | `extended` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_poll_channel_read ( LIBSSH2_CHANNEL * channel , int extended )
@@ -2568,7 +2676,7 @@ non-0 if data is available
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_poll_channel_read`](../net.lm2#L24882):**
+**Call shape [`libssh2_poll_channel_read`](../net.lm2#L30262):**
 
 ```lm2
 net\ssh\libssh2\poll_channel_read(input_channel input_extended)
@@ -2586,14 +2694,16 @@ Source: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
-| `name` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
-| `name_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `blob` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
-| `blob_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
+| `name` | `const_uchar_ptr` | — |
+| `name_len` | `ulong` | — |
+| `blob` | `const_uchar_ptr` | — |
+| `blob_len` | `ulong` | — |
 | `overwrite` | `char` | — |
-| `num_attrs` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `attrs` | `c.lmx_systems_libssh2_readonly_libssh2_publickey_attribute_5bf6e79ca9` | — |
+| `num_attrs` | `ulong` | — |
+| `attrs` | `const_libssh2_publickey_attribute_array` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_publickey_add_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len , char overwrite , unsigned long num_attrs , const libssh2_publickey_attribute attrs [ ] )
@@ -2605,7 +2715,7 @@ Add a new public key entry
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_add_ex`](../net.lm2#L25249):**
+**Call shape [`libssh2_publickey_add_ex`](../net.lm2#L30653):**
 
 ```lm2
 net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
@@ -2623,7 +2733,9 @@ Source: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `@LIBSSH2_PUBLICKEY`.
 
 ```c
 LIBSSH2_API LIBSSH2_PUBLICKEY * libssh2_publickey_init ( LIBSSH2_SESSION * session )
@@ -2637,7 +2749,7 @@ Startup the publickey subsystem
 
 **Native result:** `LIBSSH2_PUBLICKEY *`.
 
-**Call shape [`libssh2_publickey_init`](../net.lm2#L26340):**
+**Call shape [`libssh2_publickey_init`](../net.lm2#L31764):**
 
 ```lm2
 net\ssh\libssh2\publickey_init(input_session)
@@ -2655,9 +2767,11 @@ Source: [publickey.c:566](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
-| `num_keys` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
-| `pkey_list` | `@@c.libssh2_publickey_list` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
+| `num_keys` | `@ulong` | — |
+| `pkey_list` | `@@libssh2_publickey_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_publickey_list_fetch ( LIBSSH2_PUBLICKEY * pkey , unsigned long * num_keys , libssh2_publickey_list * * pkey_list )
@@ -2667,7 +2781,7 @@ libssh2_publickey_list_fetch Fetch a list of supported public key from a server
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_list_fetch`](../net.lm2#L25264):**
+**Call shape [`libssh2_publickey_list_fetch`](../net.lm2#L30700):**
 
 ```lm2
 net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
@@ -2685,8 +2799,8 @@ Source: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
-| `pkey_list` | `@c.libssh2_publickey_list` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
+| `pkey_list` | `@libssh2_publickey_list` | — |
 
 ```c
 LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh2_publickey_list * pkey_list )
@@ -2696,7 +2810,7 @@ libssh2_publickey_list_free Free a previously fetched list of public keys
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_publickey_list_free`](../net.lm2#L25276):**
+**Call shape [`libssh2_publickey_list_free`](../net.lm2#L30685):**
 
 ```lm2
 net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
@@ -2714,11 +2828,13 @@ Source: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
-| `name` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
-| `name_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `blob` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
-| `blob_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
+| `name` | `const_uchar_ptr` | — |
+| `name_len` | `ulong` | — |
+| `blob` | `const_uchar_ptr` | — |
+| `blob_len` | `ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_publickey_remove_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len )
@@ -2728,7 +2844,7 @@ libssh2_publickey_remove_ex Remove an existing publickey so that authentication 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_remove_ex`](../net.lm2#L25224):**
+**Call shape [`libssh2_publickey_remove_ex`](../net.lm2#L30673):**
 
 ```lm2
 net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
@@ -2746,7 +2862,9 @@ Source: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
+| `pkey` | `@LIBSSH2_PUBLICKEY` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_publickey_shutdown ( LIBSSH2_PUBLICKEY * pkey )
@@ -2756,7 +2874,7 @@ libssh2_publickey_shutdown Shutdown the publickey subsystem
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_shutdown`](../net.lm2#L26248):**
+**Call shape [`libssh2_publickey_shutdown`](../net.lm2#L31672):**
 
 ```lm2
 net\ssh\libssh2\publickey_shutdown(input_pkey)
@@ -2774,9 +2892,9 @@ Source: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `sb` | `c.lmx_systems_libssh2_struct_stat_60d4daa683` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `path` | `const_char_ptr` | — |
+| `sb` | `@struct_stat` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv ( LIBSSH2_SESSION * session , const char * path , struct stat * sb )
@@ -2804,9 +2922,11 @@ Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `sb` | `@c.libssh2_struct_stat` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `path` | `const_char_ptr` | — |
+| `sb` | `@libssh2_struct_stat` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv2 ( LIBSSH2_SESSION * session , const char * path , libssh2_struct_stat * sb )
@@ -2821,7 +2941,7 @@ on platforms that support it.
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_scp_recv2`](../net.lm2#L25460):**
+**Call shape [`libssh2_scp_recv2`](../net.lm2#L30825):**
 
 ```lm2
 net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
@@ -2839,12 +2959,14 @@ Source: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `path` | `const_char_ptr` | — |
 | `mode` | `int` | — |
-| `size` | `c.libssh2_int64_t` | — |
-| `mtime` | `c.time_t` | — |
-| `atime` | `c.time_t` | — |
+| `size` | `libssh2_int64_t` | — |
+| `mtime` | `time_t` | — |
+| `atime` | `time_t` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send64 ( LIBSSH2_SESSION * session , const char * path , int mode , libssh2_int64_t size , time_t mtime , time_t atime )
@@ -2856,7 +2978,7 @@ Send a file using SCP
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_scp_send64`](../net.lm2#L25332):**
+**Call shape [`libssh2_scp_send64`](../net.lm2#L30770):**
 
 ```lm2
 net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
@@ -2874,12 +2996,14 @@ Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `path` | `const_char_ptr` | — |
 | `mode` | `int` | — |
 | `size` | `size_t` | — |
-| `mtime` | `c.long` | — |
-| `atime` | `c.long` | — |
+| `mtime` | `long` | — |
+| `atime` | `long` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send_ex ( LIBSSH2_SESSION * session , const char * path , int mode , size_t size , long mtime , long atime )
@@ -2891,7 +3015,7 @@ Send a file using SCP. Old API.
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_scp_send_ex`](../net.lm2#L25500):**
+**Call shape [`libssh2_scp_send_ex`](../net.lm2#L30810):**
 
 ```lm2
 net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
@@ -2909,7 +3033,9 @@ Source: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `@@`.
 
 ```c
 LIBSSH2_API void * * libssh2_session_abstract ( LIBSSH2_SESSION * session )
@@ -2919,7 +3045,7 @@ libssh2_session_abstract Retrieve a pointer to the abstract property
 
 **Native result:** `void * *`.
 
-**Call shape [`libssh2_session_abstract`](../net.lm2#L26360):**
+**Call shape [`libssh2_session_abstract`](../net.lm2#L31784):**
 
 ```lm2
 net\ssh\libssh2\session_abstract(input_session)
@@ -2937,7 +3063,9 @@ Source: [session.c:1323](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 LIBSSH2_API const char * libssh2_session_banner_get ( LIBSSH2_SESSION * session )
@@ -2947,7 +3075,7 @@ libssh2_session_banner_get Get the remote banner (server ID string)
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_session_banner_get`](../net.lm2#L26259):**
+**Call shape [`libssh2_session_banner_get`](../net.lm2#L31683):**
 
 ```lm2
 net\ssh\libssh2\session_banner_get(input_session)
@@ -2965,8 +3093,10 @@ Source: [session.c:1943](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `banner` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `banner` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_banner_set ( LIBSSH2_SESSION * session , const char * banner )
@@ -2976,7 +3106,7 @@ libssh2_session_banner_set Set the local banner to use in the server handshake.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_banner_set`](../net.lm2#L25513):**
+**Call shape [`libssh2_session_banner_set`](../net.lm2#L30713):**
 
 ```lm2
 net\ssh\libssh2\session_banner_set(input_session input_banner)
@@ -2994,7 +3124,9 @@ Source: [session.c:386](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_block_directions ( LIBSSH2_SESSION * session )
@@ -3028,7 +3160,7 @@ or LIBSSH2_SOCKET_BLOCK_OUTBOUND if send() blocked
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_block_directions`](../net.lm2#L26285):**
+**Call shape [`libssh2_session_block_directions`](../net.lm2#L31693):**
 
 ```lm2
 net\ssh\libssh2\session_block_directions(input_session)
@@ -3046,7 +3178,7 @@ Source: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `cbtype` | `int` | — |
 | `callback` | `@` | — |
 
@@ -3070,9 +3202,11 @@ Source: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `cbtype` | `int` | — |
-| `callback` | `@c.libssh2_cb_generic` | — |
+| `callback` | `@libssh2_cb_generic` | — |
+
+**LMX result type:** `@libssh2_cb_generic`.
 
 ```c
 LIBSSH2_API libssh2_cb_generic * libssh2_session_callback_set2 ( LIBSSH2_SESSION * session , int cbtype , libssh2_cb_generic * callback )
@@ -3085,7 +3219,7 @@ Returns the prior address
 
 **Native result:** `libssh2_cb_generic *`.
 
-**Call shape [`libssh2_session_callback_set2`](../net.lm2#L25706):**
+**Call shape [`libssh2_session_callback_set2`](../net.lm2#L31077):**
 
 ```lm2
 net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
@@ -3103,10 +3237,12 @@ Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `reason` | `int` | — |
-| `description` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `lang` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `description` | `const_char_ptr` | — |
+| `lang` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_disconnect_ex ( LIBSSH2_SESSION * session , int reason , const char * description , const char * lang )
@@ -3116,7 +3252,7 @@ libssh2_session_disconnect_ex
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_disconnect_ex`](../net.lm2#L25676):**
+**Call shape [`libssh2_session_disconnect_ex`](../net.lm2#L31032):**
 
 ```lm2
 net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
@@ -3134,9 +3270,11 @@ Source: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `flag` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_flag ( LIBSSH2_SESSION * session , int flag , int value )
@@ -3150,7 +3288,7 @@ Return error code.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_flag`](../net.lm2#L25691):**
+**Call shape [`libssh2_session_flag`](../net.lm2#L31062):**
 
 ```lm2
 net\ssh\libssh2\session_flag(input_session input_flag input_value)
@@ -3168,7 +3306,9 @@ Source: [session.c:1414](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_free ( LIBSSH2_SESSION * session )
@@ -3201,7 +3341,7 @@ shutdown:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_free`](../net.lm2#L26291):**
+**Call shape [`libssh2_session_free`](../net.lm2#L31699):**
 
 ```lm2
 net\ssh\libssh2\session_free(input_session)
@@ -3219,7 +3359,9 @@ Source: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )
@@ -3231,7 +3373,7 @@ Returns a session's blocking mode on or off
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_get_blocking`](../net.lm2#L26297):**
+**Call shape [`libssh2_session_get_blocking`](../net.lm2#L31705):**
 
 ```lm2
 net\ssh\libssh2\session_get_blocking(input_session)
@@ -3249,7 +3391,9 @@ Source: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `long`.
 
 ```c
 LIBSSH2_API long libssh2_session_get_read_timeout ( LIBSSH2_SESSION * session )
@@ -3261,7 +3405,7 @@ Returns a session's timeout. Default is 60 seconds.
 
 **Native result:** `long`.
 
-**Call shape [`libssh2_session_get_read_timeout`](../net.lm2#L26269):**
+**Call shape [`libssh2_session_get_read_timeout`](../net.lm2#L31728):**
 
 ```lm2
 net\ssh\libssh2\session_get_read_timeout(input_session)
@@ -3279,7 +3423,9 @@ Source: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `long`.
 
 ```c
 LIBSSH2_API long libssh2_session_get_timeout ( LIBSSH2_SESSION * session )
@@ -3291,7 +3437,7 @@ Returns a session's timeout, or 0 if disabled
 
 **Native result:** `long`.
 
-**Call shape [`libssh2_session_get_timeout`](../net.lm2#L26275):**
+**Call shape [`libssh2_session_get_timeout`](../net.lm2#L31734):**
 
 ```lm2
 net\ssh\libssh2\session_get_timeout(input_session)
@@ -3309,8 +3455,10 @@ Source: [session.c:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | LIBSSH2_SESSION struct allocated and owned by the calling program |
-| `sock` | `c.libssh2_socket_t` | *must* be populated with an opened and connected socket. |
+| `session` | `@LIBSSH2_SESSION` | LIBSSH2_SESSION struct allocated and owned by the calling program |
+| `sock` | `libssh2_socket_t` | *must* be populated with an opened and connected socket. |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_handshake ( LIBSSH2_SESSION * session , libssh2_socket_t sock )
@@ -3340,7 +3488,7 @@ if(rc) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_handshake`](../net.lm2#L25290):**
+**Call shape [`libssh2_session_handshake`](../net.lm2#L31105):**
 
 ```lm2
 net\ssh\libssh2\session_handshake(input_session input_sock)
@@ -3358,9 +3506,11 @@ Source: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `len` | `@size_t` | — |
 | `type` | `@int` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 LIBSSH2_API const char * libssh2_session_hostkey ( LIBSSH2_SESSION * session , size_t * len , int * type )
@@ -3392,7 +3542,7 @@ if(fingerprint) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_hostkey`](../net.lm2#L25823):**
+**Call shape [`libssh2_session_hostkey`](../net.lm2#L31247):**
 
 ```lm2
 net\ssh\libssh2\session_hostkey(input_session input_len input_type)
@@ -3410,10 +3560,12 @@ Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `my_alloc` | `c.lmx_systems_libssh2_void_size_t_count_void_abstract_e6592d1d3a` | — |
-| `my_free` | `c.lmx_systems_libssh2_void_void_ptr_void_abstract_e41d46a665` | — |
-| `my_realloc` | `c.lmx_systems_libssh2_void_void_ptr_size_t_count_void_abstract_05f0dbf36c` | — |
+| `my_alloc` | `LIBSSH2_ALLOC_FUNC` | — |
+| `my_free` | `LIBSSH2_FREE_FUNC` | — |
+| `my_realloc` | `LIBSSH2_REALLOC_FUNC` | — |
 | `abstract` | `@` | — |
+
+**LMX result type:** `@LIBSSH2_SESSION`.
 
 ```c
 LIBSSH2_API LIBSSH2_SESSION * libssh2_session_init_ex ( LIBSSH2_ALLOC_FUNC ( ( * my_alloc ) ) , LIBSSH2_FREE_FUNC ( ( * my_free ) ) , LIBSSH2_REALLOC_FUNC ( ( * my_realloc ) ) , void * abstract )
@@ -3443,7 +3595,9 @@ Source: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_last_errno ( LIBSSH2_SESSION * session )
@@ -3475,7 +3629,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_last_errno`](../net.lm2#L26303):**
+**Call shape [`libssh2_session_last_errno`](../net.lm2#L31711):**
 
 ```lm2
 net\ssh\libssh2\session_last_errno(input_session)
@@ -3493,10 +3647,12 @@ Source: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `errmsg` | `@@char` | — |
 | `errmsg_len` | `@int` | — |
 | `want_buf` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_last_error ( LIBSSH2_SESSION * session , char * * errmsg , int * errmsg_len , int want_buf )
@@ -3530,7 +3686,7 @@ if(!channel) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_last_error`](../net.lm2#L25808):**
+**Call shape [`libssh2_session_last_error`](../net.lm2#L31193):**
 
 ```lm2
 net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
@@ -3548,9 +3704,11 @@ Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `method_type` | `int` | — |
-| `prefs` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `prefs` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_method_pref ( LIBSSH2_SESSION * session , int method_type , const char * prefs )
@@ -3560,7 +3718,7 @@ libssh2_session_method_pref Set preferred method
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_method_pref`](../net.lm2#L25659):**
+**Call shape [`libssh2_session_method_pref`](../net.lm2#L31015):**
 
 ```lm2
 net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
@@ -3578,8 +3736,10 @@ Source: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `method_type` | `int` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 LIBSSH2_API const char * libssh2_session_methods ( LIBSSH2_SESSION * session , int method_type )
@@ -3594,7 +3754,7 @@ regardless of actual negotiation Strings should NOT be freed
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_session_methods`](../net.lm2#L25615):**
+**Call shape [`libssh2_session_methods`](../net.lm2#L30986):**
 
 ```lm2
 net\ssh\libssh2\session_methods(input_session input_method_type)
@@ -3612,7 +3772,7 @@ Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `blocking` | `int` | — |
 
 ```c
@@ -3646,7 +3806,7 @@ if(rc) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_session_set_blocking`](../net.lm2#L25591):**
+**Call shape [`libssh2_session_set_blocking`](../net.lm2#L30962):**
 
 ```lm2
 net\ssh\libssh2\session_set_blocking(input_session input_blocking)
@@ -3664,9 +3824,11 @@ Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `errcode` | `int` | — |
-| `errmsg` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `errmsg` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_set_last_error ( LIBSSH2_SESSION * session , int errcode , const char * errmsg )
@@ -3682,7 +3844,7 @@ features while still relying on its error reporting mechanism.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_set_last_error`](../net.lm2#L25645):**
+**Call shape [`libssh2_session_set_last_error`](../net.lm2#L31001):**
 
 ```lm2
 net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
@@ -3700,8 +3862,8 @@ Source: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `timeout` | `c.long` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `timeout` | `long` | — |
 
 ```c
 LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , long timeout )
@@ -3714,7 +3876,7 @@ or 0 to use default of 60 seconds.
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_session_set_read_timeout`](../net.lm2#L25560):**
+**Call shape [`libssh2_session_set_read_timeout`](../net.lm2#L31117):**
 
 ```lm2
 net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
@@ -3732,8 +3894,8 @@ Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `timeout` | `c.long` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `timeout` | `long` | — |
 
 ```c
 LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long timeout )
@@ -3746,7 +3908,7 @@ or 0 to disable timeouts.
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_session_set_timeout`](../net.lm2#L25567):**
+**Call shape [`libssh2_session_set_timeout`](../net.lm2#L31124):**
 
 ```lm2
 net\ssh\libssh2\session_set_timeout(input_session input_timeout)
@@ -3764,7 +3926,7 @@ Source: [session.c:1480](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | LIBSSH2_SESSION struct allocated and owned by the calling program |
+| `session` | `@LIBSSH2_SESSION` | LIBSSH2_SESSION struct allocated and owned by the calling program |
 | `sock` | `int` | *must* be populated with an opened and connected socket. |
 
 ```c
@@ -3790,9 +3952,11 @@ Source: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `method_type` | `int` | — |
-| `algs` | `c.lmx_systems_libssh2_readonly_char_8a51a405a6` | — |
+| `algs` | `const_char_ptr_ptr_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_session_supported_algs ( LIBSSH2_SESSION * session , int method_type , const char * * * algs )
@@ -3813,7 +3977,7 @@ a negative number on failure
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_supported_algs`](../net.lm2#L25630):**
+**Call shape [`libssh2_session_supported_algs`](../net.lm2#L31047):**
 
 ```lm2
 net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
@@ -3831,7 +3995,9 @@ Source: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )
@@ -3844,7 +4010,7 @@ Also frees handle resource and unlinks it from the SFTP structure
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_close_handle`](../net.lm2#L26412):**
+**Call shape [`libssh2_sftp_close_handle`](../net.lm2#L31826):**
 
 ```lm2
 net\ssh\libssh2\sftp_close_handle(input_handle)
@@ -3862,9 +4028,11 @@ Source: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
-| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
 | `setstat` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_fstat_ex ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_ATTRIBUTES * attrs , int setstat )
@@ -3874,7 +4042,7 @@ libssh2_sftp_fstat_ex Get or Set stat on a file
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_fstat_ex`](../net.lm2#L25865):**
+**Call shape [`libssh2_sftp_fstat_ex`](../net.lm2#L31289):**
 
 ```lm2
 net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
@@ -3892,8 +4060,10 @@ Source: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
-| `st` | `@c.LIBSSH2_SFTP_STATVFS` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `st` | `@LIBSSH2_SFTP_STATVFS` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_fstatvfs ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_STATVFS * st )
@@ -3903,7 +4073,7 @@ libssh2_sftp_fstatvfs Get filesystem space and inode utilization (requires fstat
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_fstatvfs`](../net.lm2#L25879):**
+**Call shape [`libssh2_sftp_fstatvfs`](../net.lm2#L31303):**
 
 ```lm2
 net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
@@ -3921,7 +4091,9 @@ Source: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_fsync ( LIBSSH2_SFTP_HANDLE * handle )
@@ -3931,7 +4103,7 @@ libssh2_sftp_fsync Commit data on the handle to disk.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_fsync`](../net.lm2#L26418):**
+**Call shape [`libssh2_sftp_fsync`](../net.lm2#L31832):**
 
 ```lm2
 net\ssh\libssh2\sftp_fsync(input_handle)
@@ -3949,7 +4121,9 @@ Source: [sftp.c:2399](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+
+**LMX result type:** `@LIBSSH2_CHANNEL`.
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_sftp_get_channel ( LIBSSH2_SFTP * sftp )
@@ -3959,7 +4133,7 @@ libssh2_sftp_get_channel Return the channel of sftp, then caller can control the
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_sftp_get_channel`](../net.lm2#L26391):**
+**Call shape [`libssh2_sftp_get_channel`](../net.lm2#L31805):**
 
 ```lm2
 net\ssh\libssh2\sftp_get_channel(input_sftp)
@@ -3977,7 +4151,9 @@ Source: [sftp.c:3964](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `@LIBSSH2_SFTP`.
 
 ```c
 LIBSSH2_API LIBSSH2_SFTP * libssh2_sftp_init ( LIBSSH2_SESSION * session )
@@ -4010,7 +4186,7 @@ fprintf(stderr, "libssh2_sftp_open().\n");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_sftp_init`](../net.lm2#L26350):**
+**Call shape [`libssh2_sftp_init`](../net.lm2#L31774):**
 
 ```lm2
 net\ssh\libssh2\sftp_init(input_session)
@@ -4028,7 +4204,9 @@ Source: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+
+**LMX result type:** `ulong`.
 
 ```c
 LIBSSH2_API unsigned long libssh2_sftp_last_error ( LIBSSH2_SFTP * sftp )
@@ -4058,7 +4236,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_sftp_last_error`](../net.lm2#L26371):**
+**Call shape [`libssh2_sftp_last_error`](../net.lm2#L31815):**
 
 ```lm2
 net\ssh\libssh2\sftp_last_error(input_sftp)
@@ -4076,10 +4254,12 @@ Source: [sftp.c:3952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `path_len` | `unsigned` | — |
-| `mode` | `c.long` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `path` | `const_char_ptr` | — |
+| `path_len` | `uint` | — |
+| `mode` | `long` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_mkdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , long mode )
@@ -4089,7 +4269,7 @@ libssh2_sftp_mkdir_ex Create an SFTP directory
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_mkdir_ex`](../net.lm2#L25952):**
+**Call shape [`libssh2_sftp_mkdir_ex`](../net.lm2#L31476):**
 
 ```lm2
 net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
@@ -4107,12 +4287,14 @@ Source: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `filename_len` | `unsigned` | — |
-| `flags` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `mode` | `c.long` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `filename` | `const_char_ptr` | — |
+| `filename_len` | `uint` | — |
+| `flags` | `ulong` | — |
+| `mode` | `long` | — |
 | `open_type` | `int` | — |
+
+**LMX result type:** `@LIBSSH2_SFTP_HANDLE`.
 
 ```c
 LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len , unsigned long flags , long mode , int open_type )
@@ -4124,7 +4306,7 @@ libssh2_sftp_open_ex
 
 **Native result:** `LIBSSH2_SFTP_HANDLE *`.
 
-**Call shape [`libssh2_sftp_open_ex`](../net.lm2#L26057):**
+**Call shape [`libssh2_sftp_open_ex`](../net.lm2#L31518):**
 
 ```lm2
 net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
@@ -4142,13 +4324,15 @@ Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `filename` | `const_char_ptr` | — |
 | `filename_len` | `size_t` | — |
-| `flags` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
-| `mode` | `c.long` | — |
+| `flags` | `ulong` | — |
+| `mode` | `long` | — |
 | `open_type` | `int` | — |
-| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
+
+**LMX result type:** `@LIBSSH2_SFTP_HANDLE`.
 
 ```c
 LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex_r ( LIBSSH2_SFTP * sftp , const char * filename , size_t filename_len , unsigned long flags , long mode , int open_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )
@@ -4158,7 +4342,7 @@ libssh2_sftp_open_ex_r
 
 **Native result:** `LIBSSH2_SFTP_HANDLE *`.
 
-**Call shape [`libssh2_sftp_open_ex_r`](../net.lm2#L25975):**
+**Call shape [`libssh2_sftp_open_ex_r`](../net.lm2#L31390):**
 
 ```lm2
 net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
@@ -4176,11 +4360,13 @@ Source: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `source_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `source_filename` | `const_char_ptr` | — |
 | `srouce_filename_len` | `size_t` | — |
-| `dest_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `dest_filename` | `const_char_ptr` | — |
 | `dest_filename_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_posix_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , size_t srouce_filename_len , const char * dest_filename , size_t dest_filename_len )
@@ -4190,7 +4376,7 @@ libssh2_sftp_posix_rename_ex Rename a file on the remote server using the posix-
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_posix_rename_ex`](../net.lm2#L26036):**
+**Call shape [`libssh2_sftp_posix_rename_ex`](../net.lm2#L31349):**
 
 ```lm2
 net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
@@ -4208,9 +4394,11 @@ Source: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
 | `buffer` | `@char` | — |
 | `buffer_maxlen` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * buffer , size_t buffer_maxlen )
@@ -4240,7 +4428,7 @@ libssh2_sftp_read Read from an SFTP file handle
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_sftp_read`](../net.lm2#L25894):**
+**Call shape [`libssh2_sftp_read`](../net.lm2#L31318):**
 
 ```lm2
 net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
@@ -4258,12 +4446,14 @@ Source: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
 | `buffer` | `@char` | — |
 | `buffer_maxlen` | `size_t` | — |
 | `longentry` | `@char` | — |
 | `longentry_maxlen` | `size_t` | — |
-| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char * buffer , size_t buffer_maxlen , char * longentry , size_t longentry_maxlen , LIBSSH2_SFTP_ATTRIBUTES * attrs )
@@ -4285,12 +4475,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `source_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `srouce_filename_len` | `unsigned` | — |
-| `dest_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `dest_filename_len` | `unsigned` | — |
-| `flags` | `c.long` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `source_filename` | `const_char_ptr` | — |
+| `srouce_filename_len` | `uint` | — |
+| `dest_filename` | `const_char_ptr` | — |
+| `dest_filename_len` | `uint` | — |
+| `flags` | `long` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , unsigned int srouce_filename_len , const char * dest_filename , unsigned int dest_filename_len , long flags )
@@ -4303,7 +4495,7 @@ Rename a file on the remote server
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_rename_ex`](../net.lm2#L26017):**
+**Call shape [`libssh2_sftp_rename_ex`](../net.lm2#L31440):**
 
 ```lm2
 net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
@@ -4321,9 +4513,11 @@ Source: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `path_len` | `unsigned` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `path` | `const_char_ptr` | — |
+| `path_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_rmdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len )
@@ -4333,7 +4527,7 @@ libssh2_sftp_rmdir_ex Remove a directory
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_rmdir_ex`](../net.lm2#L25935):**
+**Call shape [`libssh2_sftp_rmdir_ex`](../net.lm2#L31419):**
 
 ```lm2
 net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
@@ -4351,7 +4545,7 @@ Source: [sftp.c:3632](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
 | `offset` | `size_t` | — |
 
 ```c
@@ -4362,7 +4556,7 @@ libssh2_sftp_seek Set the read/write pointer to an arbitrary position within the
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_sftp_seek`](../net.lm2#L25906):**
+**Call shape [`libssh2_sftp_seek`](../net.lm2#L31330):**
 
 ```lm2
 net\ssh\libssh2\sftp_seek(input_handle input_offset)
@@ -4380,8 +4574,8 @@ Source: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
-| `offset` | `c.libssh2_uint64_t` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `offset` | `libssh2_uint64_t` | — |
 
 ```c
 LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_uint64_t offset )
@@ -4391,7 +4585,7 @@ libssh2_sftp_seek64 Set the read/write pointer to an arbitrary position within t
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_sftp_seek64`](../net.lm2#L25835):**
+**Call shape [`libssh2_sftp_seek64`](../net.lm2#L31274):**
 
 ```lm2
 net\ssh\libssh2\sftp_seek64(input_handle input_offset)
@@ -4409,7 +4603,9 @@ Source: [sftp.c:2539](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_shutdown ( LIBSSH2_SFTP * sftp )
@@ -4439,7 +4635,7 @@ shutdown:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_sftp_shutdown`](../net.lm2#L26381):**
+**Call shape [`libssh2_sftp_shutdown`](../net.lm2#L31795):**
 
 ```lm2
 net\ssh\libssh2\sftp_shutdown(input_sftp)
@@ -4457,11 +4653,13 @@ Source: [sftp.c:1125](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `path_len` | `unsigned` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `path` | `const_char_ptr` | — |
+| `path_len` | `uint` | — |
 | `stat_type` | `int` | — |
-| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_stat_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , int stat_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )
@@ -4471,7 +4669,7 @@ libssh2_sftp_stat_ex Stat a file or symbolic link
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_stat_ex`](../net.lm2#L26094):**
+**Call shape [`libssh2_sftp_stat_ex`](../net.lm2#L31459):**
 
 ```lm2
 net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
@@ -4489,10 +4687,12 @@ Source: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `path` | `const_char_ptr` | — |
 | `path_len` | `size_t` | — |
-| `st` | `@c.LIBSSH2_SFTP_STATVFS` | — |
+| `st` | `@LIBSSH2_SFTP_STATVFS` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_statvfs ( LIBSSH2_SFTP * sftp , const char * path , size_t path_len , LIBSSH2_SFTP_STATVFS * st )
@@ -4502,7 +4702,7 @@ libssh2_sftp_statvfs_ex Get filesystem space and inode utilization (requires sta
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_statvfs`](../net.lm2#L26075):**
+**Call shape [`libssh2_sftp_statvfs`](../net.lm2#L31367):**
 
 ```lm2
 net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
@@ -4520,12 +4720,14 @@ Source: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `path_len` | `unsigned` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `path` | `const_char_ptr` | — |
+| `path_len` | `uint` | — |
 | `target` | `@char` | — |
-| `target_len` | `unsigned` | — |
+| `target_len` | `uint` | — |
 | `link_type` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_symlink_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , char * target , unsigned int target_len , int link_type )
@@ -4535,7 +4737,7 @@ libssh2_sftp_symlink_ex Read or set a symlink
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_symlink_ex`](../net.lm2#L25996):**
+**Call shape [`libssh2_sftp_symlink_ex`](../net.lm2#L31497):**
 
 ```lm2
 net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
@@ -4553,7 +4755,9 @@ Source: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 LIBSSH2_API size_t libssh2_sftp_tell ( LIBSSH2_SFTP_HANDLE * handle )
@@ -4563,7 +4767,7 @@ libssh2_sftp_tell Return the current read/write pointer's offset
 
 **Native result:** `size_t`.
 
-**Call shape [`libssh2_sftp_tell`](../net.lm2#L26428):**
+**Call shape [`libssh2_sftp_tell`](../net.lm2#L31852):**
 
 ```lm2
 net\ssh\libssh2\sftp_tell(input_handle)
@@ -4581,7 +4785,9 @@ Source: [sftp.c:2574](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+
+**LMX result type:** `libssh2_uint64_t`.
 
 ```c
 LIBSSH2_API libssh2_uint64_t libssh2_sftp_tell64 ( LIBSSH2_SFTP_HANDLE * handle )
@@ -4591,7 +4797,7 @@ libssh2_sftp_tell64 Return the current read/write pointer's offset
 
 **Native result:** `libssh2_uint64_t`.
 
-**Call shape [`libssh2_sftp_tell64`](../net.lm2#L26402):**
+**Call shape [`libssh2_sftp_tell64`](../net.lm2#L31842):**
 
 ```lm2
 net\ssh\libssh2\sftp_tell64(input_handle)
@@ -4609,9 +4815,11 @@ Source: [sftp.c:2589](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sftp` | `@c.LIBSSH2_SFTP` | — |
-| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `filename_len` | `unsigned` | — |
+| `sftp` | `@LIBSSH2_SFTP` | — |
+| `filename` | `const_char_ptr` | — |
+| `filename_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_sftp_unlink_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len )
@@ -4621,7 +4829,7 @@ libssh2_sftp_unlink_ex Delete a file from the remote server
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_unlink_ex`](../net.lm2#L25921):**
+**Call shape [`libssh2_sftp_unlink_ex`](../net.lm2#L31405):**
 
 ```lm2
 net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
@@ -4639,9 +4847,11 @@ Source: [sftp.c:2864](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
-| `buffer` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `buffer` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const char * buffer , size_t count )
@@ -4651,7 +4861,7 @@ libssh2_sftp_write Write data to a file handle
 
 **Native result:** `ssize_t`.
 
-**Call shape [`libssh2_sftp_write`](../net.lm2#L25850):**
+**Call shape [`libssh2_sftp_write`](../net.lm2#L31262):**
 
 ```lm2
 net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
@@ -4669,12 +4879,14 @@ Source: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c86
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `sig` | `c.lmx_systems_libssh2_unsigned_char_a073358b9a` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `sig` | `@@uchar` | — |
 | `sig_len` | `@size_t` | — |
-| `data` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `data` | `const_uchar_ptr` | — |
 | `data_len` | `size_t` | — |
 | `abstract` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t * sig_len , const unsigned char * data , size_t data_len , void * * abstract )
@@ -4682,7 +4894,7 @@ int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sign_sk`](../net.lm2#L25548):**
+**Call shape [`libssh2_sign_sk`](../net.lm2#L31232):**
 
 ```lm2
 net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
@@ -4702,8 +4914,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `bitmask` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
@@ -4733,7 +4947,7 @@ NOTE NOTE NOTE libssh2_trace() has no function in builds that aren't built with 
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_trace`](../net.lm2#L25580):**
+**Call shape [`libssh2_trace`](../net.lm2#L30951):**
 
 ```lm2
 net\ssh\libssh2\trace(input_session input_bitmask)
@@ -4751,9 +4965,11 @@ Source: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `context` | `@` | — |
-| `callback` | `c.libssh2_trace_handler_func` | — |
+| `callback` | `libssh2_trace_handler_func` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * context , libssh2_trace_handler_func callback )
@@ -4761,7 +4977,7 @@ LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * co
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_trace_sethandler`](../net.lm2#L25746):**
+**Call shape [`libssh2_trace_sethandler`](../net.lm2#L31150):**
 
 ```lm2
 net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
@@ -4781,7 +4997,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_authenticated ( LIBSSH2_SESSION * session )
@@ -4792,7 +5010,7 @@ libssh2_userauth_authenticated
 **Result:** 0 if not yet authenticated
 1 if already authenticated
 
-**Call shape [`libssh2_userauth_authenticated`](../net.lm2#L26310):**
+**Call shape [`libssh2_userauth_authenticated`](../net.lm2#L31718):**
 
 ```lm2
 net\ssh\libssh2\userauth_authenticated(input_session)
@@ -4810,8 +5028,10 @@ Source: [userauth.c:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
 | `banner` | `@@char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_banner ( LIBSSH2_SESSION * session , char * * banner )
@@ -4825,7 +5045,7 @@ been made, this function returns LIBSSH2_ERROR_MISSING_AUTH_BANNER.
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_banner`](../net.lm2#L25772):**
+**Call shape [`libssh2_userauth_banner`](../net.lm2#L31176):**
 
 ```lm2
 net\ssh\libssh2\userauth_banner(input_session input_banner)
@@ -4843,16 +5063,18 @@ Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `username_len` | `unsigned` | — |
-| `publickey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `privatekey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `hostname` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `hostname_len` | `unsigned` | — |
-| `local_username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `local_username_len` | `unsigned` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
+| `username_len` | `uint` | — |
+| `publickey` | `const_char_ptr` | — |
+| `privatekey` | `const_char_ptr` | — |
+| `passphrase` | `const_char_ptr` | — |
+| `hostname` | `const_char_ptr` | — |
+| `hostname_len` | `uint` | — |
+| `local_username` | `const_char_ptr` | — |
+| `local_username_len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_hostbased_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase , const char * hostname , unsigned int hostname_len , const char * local_username , unsigned int local_username_len )
@@ -4862,7 +5084,7 @@ libssh2_userauth_hostbased_fromfile_ex Authenticate using a keypair found in the
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L25397):**
+**Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L30915):**
 
 ```lm2
 net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
@@ -4880,10 +5102,12 @@ Source: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `username_len` | `unsigned` | — |
-| `response_callback` | `c.lmx_systems_libssh2_void_readonly_char_name_int_name_len_readonly_ch_1c41b396ba` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
+| `username_len` | `uint` | — |
+| `response_callback` | `LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_keyboard_interactive_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC ( ( * response_callback ) ) )
@@ -4909,9 +5133,11 @@ Source: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `username_len` | `unsigned` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
+| `username_len` | `uint` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 LIBSSH2_API char * libssh2_userauth_list ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len )
@@ -4948,7 +5174,7 @@ if(userauthlist) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Свой SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды/пути задаются исходником и argv.
 
-**Call shape [`libssh2_userauth_list`](../net.lm2#L25528):**
+**Call shape [`libssh2_userauth_list`](../net.lm2#L30865):**
 
 ```lm2
 net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
@@ -4966,12 +5192,14 @@ Source: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `username_len` | `unsigned` | — |
-| `password` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `password_len` | `unsigned` | — |
-| `passwd_change_cb` | `c.lmx_systems_libssh2_void_LIBSSH2_SESSION_session_char_newpw_int_newp_ea959c18c1` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
+| `username_len` | `uint` | — |
+| `password` | `const_char_ptr` | — |
+| `password_len` | `uint` | — |
+| `passwd_change_cb` | `LIBSSH2_PASSWD_CHANGEREQ_FUNC` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_password_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * password , unsigned int password_len , LIBSSH2_PASSWD_CHANGEREQ_FUNC ( ( * passwd_change_cb ) ) )
@@ -4995,12 +5223,14 @@ Source: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `pubkeydata` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
+| `pubkeydata` | `const_uchar_ptr` | — |
 | `pubkeydata_len` | `size_t` | — |
-| `sign_callback` | `c.lmx_systems_libssh2_int_LIBSSH2_SESSION_session_unsigned_char_sig_si_1d574d29e8` | — |
+| `sign_callback` | `LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC` | — |
 | `abstract` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey ( LIBSSH2_SESSION * session , const char * username , const unsigned char * pubkeydata , size_t pubkeydata_len , LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )
@@ -5022,12 +5252,14 @@ Source: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `username_len` | `unsigned` | — |
-| `publickey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `privatekey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
+| `username_len` | `uint` | — |
+| `publickey` | `const_char_ptr` | — |
+| `privatekey` | `const_char_ptr` | — |
+| `passphrase` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase )
@@ -5037,7 +5269,7 @@ libssh2_userauth_publickey_fromfile_ex Authenticate using a keypair found in the
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L25311):**
+**Call shape [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L30886):**
 
 ```lm2
 net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
@@ -5055,14 +5287,16 @@ Source: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
 | `username_len` | `size_t` | — |
-| `publickeyfiledata` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `publickeyfiledata` | `const_char_ptr` | — |
 | `publickeyfiledata_len` | `size_t` | — |
-| `privatekeyfiledata` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `privatekeyfiledata` | `const_char_ptr` | — |
 | `privatekeyfiledata_len` | `size_t` | — |
-| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `passphrase` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey_frommemory ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const char * publickeyfiledata , size_t publickeyfiledata_len , const char * privatekeyfiledata , size_t privatekeyfiledata_len , const char * passphrase )
@@ -5072,7 +5306,7 @@ libssh2_userauth_publickey_frommemory Authenticate using a keypair from memory
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_publickey_frommemory`](../net.lm2#L25422):**
+**Call shape [`libssh2_userauth_publickey_frommemory`](../net.lm2#L30850):**
 
 ```lm2
 net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
@@ -5090,16 +5324,18 @@ Source: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `session` | `@c.LIBSSH2_SESSION` | — |
-| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `session` | `@LIBSSH2_SESSION` | — |
+| `username` | `const_char_ptr` | — |
 | `username_len` | `size_t` | — |
-| `pubkeydata` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `pubkeydata` | `const_uchar_ptr` | — |
 | `pubkeydata_len` | `size_t` | — |
-| `privatekeydata` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `privatekeydata` | `const_char_ptr` | — |
 | `privatekeydata_len` | `size_t` | — |
-| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
-| `sign_callback` | `c.lmx_systems_libssh2_int_LIBSSH2_SESSION_session_LIBSSH2_SK_SIG_INFO__2b95cfb49b` | — |
+| `passphrase` | `const_char_ptr` | — |
+| `sign_callback` | `LIBSSH2_USERAUTH_SK_SIGN_FUNC` | — |
 | `abstract` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey_sk ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const unsigned char * pubkeydata , size_t pubkeydata_len , const char * privatekeydata , size_t privatekeydata_len , const char * passphrase , LIBSSH2_USERAUTH_SK_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )
@@ -5125,13 +5361,15 @@ Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e338
 |---|---|---|
 | `req_version_num` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 LIBSSH2_API const char * libssh2_version ( int req_version_num )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_version`](../net.lm2#L24668):**
+**Call shape [`libssh2_version`](../net.lm2#L30012):**
 
 ```lm2
 net\ssh\libssh2\version(input_req_version_num)

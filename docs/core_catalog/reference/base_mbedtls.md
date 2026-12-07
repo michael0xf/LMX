@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_mbedtls.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L8992) · [crypto\certificate](../bindings/crypto.lm2#L406) · [net](../bindings/net.lm2#L21916) · [net\tls](../bindings/net.lm2#L26793) · [random](../bindings/random.lm2#L442).
+Адаптеры: [crypto](../bindings/crypto.lm2#L10863) · [crypto\certificate](../bindings/crypto.lm2#L546) · [net](../bindings/net.lm2#L26556) · [net\tls](../bindings/net.lm2#L32247) · [random](../bindings/random.lm2#L612).
 
 Версия: `3.6.7`.
 Записей: **1347**; кандидатов вызова: **1051**; scalar prototypes: **40**.

@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L2784) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3604) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6133) | Асинхронные TCP-соединения, приём и отправка данных через события. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L6434) | Надёжная передача пакетов по UDP и управление соединениями. |
+| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L7873) | Асинхронные TCP-соединения, приём и отправка данных через события. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8214) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-sockets"></a>
 ## Сокеты и операции соединения
@@ -34,11 +34,11 @@
 | `application_id`, `client_id`, `creation_timestamp`, `expiration_timestamp`, `handshake_timeout` | Connect token содержит ID приложения/клиента. Timestamps — Unix time в секундах; handshake_timeout — срок ожидания handshake в секундах. |
 | `address_list`, `address_count`, `client_to_server_key`, `server_to_client_key`, `shared_secret_key`, `user_data`, `token_ptr_out` | Address_list содержит address_count адресов серверов. Ключи направлений шифруют обмен; shared_secret_key подписывает token. User_data — данные клиента; token_ptr_out должен вмещать CN_CONNECT_TOKEN_SIZE байтов. |
 
-- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L649)
+- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L814)
 
   Принять новый запрос на подключение
 
-  **Форма вызова [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L649):**
+  **Форма вызова [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L814):**
 
   ```lm2
   net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
@@ -50,11 +50,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_89aaa2a776f6b29d).
 
-- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L439)
+- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L567)
 
   Установите фильтр приема уровня OS. имя и аргументы должны были быть объявлены как const char *, как в APR 2.0.
 
-  **Форма вызова [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L439):**
+  **Форма вызова [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L567):**
 
   ```lm2
   net\apr\socket_accept_filter(input_sock input_name input_args)
@@ -66,11 +66,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5c836d88c621b287).
 
-- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L347)
+- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L475)
 
   Привяжите socket к связанному с ним порту. Возможно, именно здесь мы узнаем, есть ли какой-либо другой процесс, использующий выбранный порт.
 
-  **Форма вызова [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L347):**
+  **Форма вызова [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L475):**
 
   ```lm2
   net\apr\socket_bind(input_sock input_sa)
@@ -82,11 +82,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_edbb6a3b227375ae).
 
-- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L712)
+- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L877)
 
   Закройте socket.
 
-  **Форма вызова [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L712):**
+  **Форма вызова [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L877):**
 
   ```lm2
   net\apr\socket_close(input_thesocket)
@@ -98,11 +98,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_05d69f9e4ef6480b).
 
-- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L354)
+- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L482)
 
   Выполните запрос на подключение к socket на том же или другом компьютере.
 
-  **Форма вызова [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L354):**
+  **Форма вызова [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L482):**
 
   ```lm2
   net\apr\socket_connect(input_sock input_sa)
@@ -114,11 +114,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_92aeb9216719bc30).
 
-- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L633)
+- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L798)
 
   Создайте socket.
 
-  **Форма вызова [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L633):**
+  **Форма вызова [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L798):**
 
   ```lm2
   net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
@@ -130,11 +130,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_080db3e2d5a1a304).
 
-- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L162)
+- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L307)
 
   Прослушивайте связанный socket на наличие соединений.
 
-  **Форма вызова [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L162):**
+  **Форма вызова [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L307):**
 
   ```lm2
   net\apr\socket_listen(input_sock input_backlog)
@@ -146,11 +146,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_daa49d1e37e35939).
 
-- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L234)
+- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L379)
 
   Выключение чтения, записи или обеих сторон socket. На самом деле это не закрывает descriptor socket, а просто контролирует, какие вызовы все еще действительны в socket.
 
-  **Форма вызова [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L234):**
+  **Форма вызова [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L379):**
 
   ```lm2
   net\apr\socket_shutdown(input_thesocket input_how)
@@ -162,11 +162,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a6d37b218a2e3cce).
 
-- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L2907)
+- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4142)
 
   Создает token подключения, который клиенты могут использовать для аутентификации и безопасного подключения к серверу. Вы можете использовать эту function всякий раз, когда проверенный клиент хочет присоединиться к вашим игровым серверам.
 
-  **Форма вызова [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L2907):**
+  **Форма вызова [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4142):**
 
   ```lm2
   net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
@@ -178,9 +178,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_93ec65605d376fc0).
 
-- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L6378)
+- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8158)
 
-  **Форма вызова [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L6378):**
+  **Форма вызова [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8158):**
 
   ```lm2
   net\dyad\dyad_close(input_stream)
@@ -192,9 +192,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_8b31b3ea8acb4da9).
 
-- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L6182)
+- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7949)
 
-  **Форма вызова [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L6182):**
+  **Форма вызова [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7949):**
 
   ```lm2
   net\dyad\dyad_connect(input_stream input_host input_port)
@@ -206,7 +206,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_630ddf05ab68f9ec).
 
-- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L6254)
+- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L8034)
 
   **Фрагмент исходного примера:**
 
@@ -228,7 +228,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L6254):**
+  **Форма вызова [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L8034):**
 
   ```lm2
   net\dyad\dyad_listen(input_stream input_port)
@@ -240,9 +240,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_03653648ed0903e6).
 
-- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L6198)
+- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7965)
 
-  **Форма вызова [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L6198):**
+  **Форма вызова [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7965):**
 
   ```lm2
   net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
@@ -254,7 +254,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_790a2019d66ce168).
 
-- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L6310)
+- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8090)
 
   **Фрагмент исходного примера:**
 
@@ -276,7 +276,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L6310):**
+  **Форма вызова [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8090):**
 
   ```lm2
   net\dyad\dyad_newStream()
@@ -288,9 +288,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_82f44c29c13d60b5).
 
-- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L6233)
+- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L8013)
 
-  **Форма вызова [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L6233):**
+  **Форма вызова [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L8013):**
 
   ```lm2
   net\dyad\dyad_removeAllListeners(input_stream input_event)
@@ -302,9 +302,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_d99ba88aa0fa73fb).
 
-- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L6277)
+- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L8057)
 
-  **Форма вызова [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L6277):**
+  **Форма вызова [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L8057):**
 
   ```lm2
   net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
@@ -316,9 +316,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_3e7dd30bcd6cc18a).
 
-- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6322)
+- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8102)
 
-  **Форма вызова [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6322):**
+  **Форма вызова [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8102):**
 
   ```lm2
   net\dyad\dyad_shutdown()
@@ -330,9 +330,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_ee3b2ae7082936e1).
 
-- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L6605)
+- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8621)
 
-  **Форма вызова [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L6605):**
+  **Форма вызова [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8621):**
 
   ```lm2
   net\enet\enet_socket_accept(input_arg1 input_arg2)
@@ -344,9 +344,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_2b5a0667c6356a64).
 
-- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L6559)
+- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8676)
 
-  **Форма вызова [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L6559):**
+  **Форма вызова [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8676):**
 
   ```lm2
   net\enet\enet_socket_bind(input_arg1 input_arg2)
@@ -358,9 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_55b4ee12db086ad9).
 
-- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L6565)
+- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8682)
 
-  **Форма вызова [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L6565):**
+  **Форма вызова [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8682):**
 
   ```lm2
   net\enet\enet_socket_connect(input_arg1 input_arg2)
@@ -372,9 +372,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_8bd13727cd9bfd27).
 
-- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L6461)
+- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8402)
 
-  **Форма вызова [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L6461):**
+  **Форма вызова [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8402):**
 
   ```lm2
   net\enet\enet_socket_create(input_arg1)
@@ -386,9 +386,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_67d12146cf03a855).
 
-- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6593)
+- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8609)
 
-  **Форма вызова [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6593):**
+  **Форма вызова [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8609):**
 
   ```lm2
   net\enet\enet_socket_listen(input_arg1 input_arg2)
@@ -400,9 +400,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_09a81d54f42de622).
 
-- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6547)
+- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8597)
 
-  **Форма вызова [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6547):**
+  **Форма вызова [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8597):**
 
   ```lm2
   net\enet\enet_socket_shutdown(input_arg1 input_arg2)
@@ -414,9 +414,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_e954a58a9a70648a).
 
-- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L20223)
+- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19977)
 
-  **Форма вызова [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L20223):**
+  **Форма вызова [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19977):**
 
   ```lm2
   net\lwip\lwip_accept(input_s input_addr input_addrlen)
@@ -428,9 +428,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f74ae4d18f2aadb4).
 
-- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L20122)
+- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19924)
 
-  **Форма вызова [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L20122):**
+  **Форма вызова [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19924):**
 
   ```lm2
   net\lwip\lwip_bind(input_s input_name input_namelen)
@@ -442,9 +442,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c2ebec2a8083ac5).
 
-- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L16392)
+- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L19254)
 
-  **Форма вызова [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L16392):**
+  **Форма вызова [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L19254):**
 
   ```lm2
   net\lwip\lwip_close(input_s)
@@ -456,9 +456,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2b649d850b1bc8af).
 
-- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L20129)
+- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19931)
 
-  **Форма вызова [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L20129):**
+  **Форма вызова [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19931):**
 
   ```lm2
   net\lwip\lwip_connect(input_s input_name input_namelen)
@@ -470,9 +470,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c775303dc2512711).
 
-- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L16403)
+- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L19265)
 
-  **Форма вызова [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L16403):**
+  **Форма вызова [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L19265):**
 
   ```lm2
   net\lwip\lwip_listen(input_s input_backlog)
@@ -484,9 +484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_63393506bf59c0f3).
 
-- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16427)
+- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19289)
 
-  **Форма вызова [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16427):**
+  **Форма вызова [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19289):**
 
   ```lm2
   net\lwip\lwip_shutdown(input_s input_how)
@@ -498,9 +498,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4258e281f542a082).
 
-- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L16383)
+- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L19245)
 
-  **Форма вызова [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L16383):**
+  **Форма вызова [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L19245):**
 
   ```lm2
   net\lwip\lwip_socket(input_domain input_type input_protocol)
@@ -512,9 +512,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_076d648319c28b5f).
 
-- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L17430)
+- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20972)
 
-  **Форма вызова [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L17430):**
+  **Форма вызова [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20972):**
 
   ```lm2
   net\lwip\netconn_accept(input_conn input_new_conn)
@@ -526,9 +526,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6bee189543bb6e9f).
 
-- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L17490)
+- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20888)
 
-  **Форма вызова [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L17490):**
+  **Форма вызова [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20888):**
 
   ```lm2
   net\lwip\netconn_bind(input_conn input_addr input_port)
@@ -540,9 +540,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7cf620e70e3c3413).
 
-- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L17578)
+- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L21079)
 
-  **Форма вызова [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L17578):**
+  **Форма вызова [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L21079):**
 
   ```lm2
   net\lwip\netconn_bind_if(input_conn input_if_idx)
@@ -554,9 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2557aa88f6fe24b4).
 
-- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L15691)
+- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L24395)
 
-  **Форма вызова [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L15691):**
+  **Форма вызова [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L24395):**
 
   ```lm2
   net\lwip\netconn_close(input_conn)
@@ -568,9 +568,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a97db2c5dcda569d).
 
-- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L17497)
+- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20895)
 
-  **Форма вызова [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L17497):**
+  **Форма вызова [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20895):**
 
   ```lm2
   net\lwip\netconn_connect(input_conn input_addr input_port)
@@ -582,9 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_59adbfc8da68fca5).
 
-- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L15696)
+- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L24400)
 
-  **Форма вызова [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L15696):**
+  **Форма вызова [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L24400):**
 
   ```lm2
   net\lwip\netconn_delete(input_conn)
@@ -596,9 +596,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_caf2e1fc791cd7dd).
 
-- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L15701)
+- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24405)
 
-  **Форма вызова [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L15701):**
+  **Форма вызова [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24405):**
 
   ```lm2
   net\lwip\netconn_disconnect(input_conn)
@@ -610,9 +610,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6977505c64c211c).
 
-- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L17567)
+- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L21068)
 
-  **Форма вызова [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L17567):**
+  **Форма вызова [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L21068):**
 
   ```lm2
   net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
@@ -624,9 +624,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e56c5cb0804e786a).
 
-- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L16454)
+- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19695)
 
-  **Форма вызова [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L16454):**
+  **Форма вызова [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19695):**
 
   ```lm2
   net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
@@ -638,9 +638,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d4040f04438be836).
 
-- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L15711)
+- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L24415)
 
-  **Форма вызова [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L15711):**
+  **Форма вызова [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L24415):**
 
   ```lm2
   net\lwip\netconn_prepare_delete(input_conn)
@@ -652,9 +652,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4fcdbfbfd42f9ed).
 
-- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17592)
+- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L21093)
 
-  **Форма вызова [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17592):**
+  **Форма вызова [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L21093):**
 
   ```lm2
   net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
@@ -666,13 +666,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c40cf28fc55ce46a).
 
-- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L19178)
+- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22631)
 
   **Результат:** error code lwIP.
   - ERR_OK. Успешный. Никакой ошибки не произошло.
   - ERR_USE. Указанный адрес IP уже привязан к другому RAW PCB..
 
-  **Форма вызова [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L19178):**
+  **Форма вызова [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22631):**
 
   ```lm2
   net\lwip\raw_bind(input_pcb input_ipaddr)
@@ -684,11 +684,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_333f6362f10f1892).
 
-- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L19185)
+- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22638)
 
   **Результат:** error code lwIP
 
-  **Форма вызова [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L19185):**
+  **Форма вызова [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22638):**
 
   ```lm2
   net\lwip\raw_connect(input_pcb input_ipaddr)
@@ -700,9 +700,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c68516c9b2f83226).
 
-- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16050)
+- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24754)
 
-  **Форма вызова [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16050):**
+  **Форма вызова [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24754):**
 
   ```lm2
   net\lwip\raw_disconnect(input_pcb)
@@ -714,11 +714,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_36434f0a4e13a5ac).
 
-- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L16335)
+- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L25640)
 
   Следующие function представляют собой интерфейс прикладного уровня для кода RAW.
 
-  **Форма вызова [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L16335):**
+  **Форма вызова [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L25640):**
 
   ```lm2
   net\lwip\raw_new(input_proto)
@@ -730,9 +730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_201e99688949d848).
 
-- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L16056)
+- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24760)
 
-  **Форма вызова [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L16056):**
+  **Форма вызова [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24760):**
 
   ```lm2
   net\lwip\raw_remove(input_pcb)
@@ -744,13 +744,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_03ae4eee847a96b2).
 
-- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L16297)
+- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L25602)
 
   Открывает последовательное устройство для связи.
 
   **Результат:** handle последовательного устройства в случае успеха, NULL в противном случае
 
-  **Форма вызова [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L16297):**
+  **Форма вызова [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L25602):**
 
   ```lm2
   net\lwip\sio_open(input_devnum)
@@ -775,11 +775,11 @@
 | `callback`, `udata`, `func`, `data`, `key`, `cleanup`, `event` | Dyad регистрирует callback(event, udata) и обработчик panic func. APR data_set сохраняет data под key с cleanup; data_get возвращает сохранённый указатель через data. |
 | `address`, `buffers`, `bufferCount`, `name`, `namelen` | ENet receive заполняет bufferCount участков buffers и адрес отправителя address. Getpeername/getsockname записывает name; namelen передаёт ёмкость и возвращает размер адреса. |
 
-- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L452)
+- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L597)
 
   Запросить указанный socket, если он находится на отметке данных OOB/Urgent.
 
-  **Форма вызова [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L452):**
+  **Форма вызова [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L597):**
 
   ```lm2
   net\apr\socket_atmark(input_sock input_atmark)
@@ -791,11 +791,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_eeff56ba0531e5a2).
 
-- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L540)
+- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L705)
 
   Вернуть данные, связанные с текущим socket
 
-  **Форма вызова [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L540):**
+  **Форма вызова [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L705):**
 
   ```lm2
   net\apr\socket_data_get(input_data input_key input_sock)
@@ -807,11 +807,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b8cd4ab9f246e0d7).
 
-- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L283)
+- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L411)
 
   Установите данные, связанные с текущим socket.
 
-  **Форма вызова [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L283):**
+  **Форма вызова [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L411):**
 
   ```lm2
   net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
@@ -823,11 +823,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fddebd00063e1216).
 
-- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L203)
+- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L348)
 
   Запрос параметров socket для указанного socket
 
-  **Форма вызова [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L203):**
+  **Форма вызова [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L348):**
 
   ```lm2
   net\apr\socket_opt_get(input_sock input_opt input_on)
@@ -839,11 +839,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_402b34f7a18965fc).
 
-- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L183)
+- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L328)
 
   Настройка параметров socket для указанного socket
 
-  **Форма вызова [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L183):**
+  **Форма вызова [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L328):**
 
   ```lm2
   net\apr\socket_opt_set(input_sock input_opt input_on)
@@ -855,11 +855,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1eaae524a8b2b8ce).
 
-- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L481)
+- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L626)
 
   Верните протокол socket.
 
-  **Форма вызова [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L481):**
+  **Форма вызова [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L626):**
 
   ```lm2
   net\apr\socket_protocol_get(input_sock input_protocol)
@@ -871,11 +871,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e244bd1ee2991a06).
 
-- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L321)
+- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L449)
 
   timeout запроса socket для указанного socket
 
-  **Форма вызова [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L321):**
+  **Форма вызова [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L449):**
 
   ```lm2
   net\apr\socket_timeout_get(input_sock input_t)
@@ -887,11 +887,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_054734347793cbed).
 
-- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L218)
+- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L363)
 
   Настройка timeout socket для указанного socket
 
-  **Форма вызова [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L218):**
+  **Форма вызова [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L363):**
 
   ```lm2
   net\apr\socket_timeout_set(input_sock input_t)
@@ -903,11 +903,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d2af1d4035e3ba20).
 
-- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L493)
+- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L638)
 
   Возвращает type socket.
 
-  **Форма вызова [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L493):**
+  **Форма вызова [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L638):**
 
   ```lm2
   net\apr\socket_type_get(input_sock input_type)
@@ -919,7 +919,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_198a73cb1e943d44).
 
-- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L6269)
+- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L8049)
 
   **Фрагмент исходного примера:**
 
@@ -941,7 +941,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L6269):**
+  **Форма вызова [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L8049):**
 
   ```lm2
   net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
@@ -953,9 +953,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_68440d9d1f7e342e).
 
-- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L6141)
+- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7915)
 
-  **Форма вызова [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L6141):**
+  **Форма вызова [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7915):**
 
   ```lm2
   net\dyad\dyad_atPanic(input_func)
@@ -967,7 +967,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_ca09e4186464a2bb).
 
-- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L6383)
+- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8163)
 
   **Фрагмент исходного примера:**
 
@@ -989,7 +989,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-  **Форма вызова [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L6383):**
+  **Форма вызова [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8163):**
 
   ```lm2
   net\dyad\dyad_end(input_stream)
@@ -1001,9 +1001,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_5162133b7573cf20).
 
-- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L6355)
+- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8135)
 
-  **Форма вызова [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L6355):**
+  **Форма вызова [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8135):**
 
   ```lm2
   net\dyad\dyad_getBytesReceived(input_stream)
@@ -1015,9 +1015,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_080bdce2df9904b4).
 
-- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L6360)
+- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8140)
 
-  **Форма вызова [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L6360):**
+  **Форма вызова [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8140):**
 
   ```lm2
   net\dyad\dyad_getBytesSent(input_stream)
@@ -1029,7 +1029,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_5d416440fd4f8901).
 
-- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L6365)
+- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8145)
 
   **Фрагмент исходного примера:**
 
@@ -1051,7 +1051,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-  **Форма вызова [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L6365):**
+  **Форма вызова [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8145):**
 
   ```lm2
   net\dyad\dyad_getPort(input_stream)
@@ -1063,9 +1063,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_f486148b4b283820).
 
-- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L6337)
+- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8126)
 
-  **Форма вызова [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L6337):**
+  **Форма вызова [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8126):**
 
   ```lm2
   net\dyad\dyad_getSocket(input_stream)
@@ -1077,9 +1077,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_bc0802f1d25621ff).
 
-- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L6370)
+- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8150)
 
-  **Форма вызова [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L6370):**
+  **Форма вызова [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8150):**
 
   ```lm2
   net\dyad\dyad_getState(input_stream)
@@ -1091,7 +1091,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_eb501fb38ddf8645).
 
-- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L6302)
+- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8082)
 
   **Фрагмент исходного примера:**
 
@@ -1111,7 +1111,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L6302):**
+  **Форма вызова [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8082):**
 
   ```lm2
   net\dyad\dyad_getStreamCount()
@@ -1123,9 +1123,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_c4c65c183a0edbeb).
 
-- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L6294)
+- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8074)
 
-  **Форма вызова [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L6294):**
+  **Форма вызова [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8074):**
 
   ```lm2
   net\dyad\dyad_getTime()
@@ -1137,9 +1137,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_afb91618be6565a4).
 
-- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L6286)
+- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L8066)
 
-  **Форма вызова [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L6286):**
+  **Форма вызова [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L8066):**
 
   ```lm2
   net\dyad\dyad_getVersion()
@@ -1151,7 +1151,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_881aefd1e87296ff).
 
-- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L6317)
+- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8097)
 
   **Фрагмент исходного примера:**
 
@@ -1173,7 +1173,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L6317):**
+  **Форма вызова [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8097):**
 
   ```lm2
   net\dyad\dyad_init()
@@ -1185,9 +1185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_f3883e3d797134ff).
 
-- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L6243)
+- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L8023)
 
-  **Форма вызова [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L6243):**
+  **Форма вызова [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L8023):**
 
   ```lm2
   net\dyad\dyad_setNoDelay(input_stream input_opt)
@@ -1199,9 +1199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_38999bb868130675).
 
-- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L6150)
+- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7880)
 
-  **Форма вызова [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L6150):**
+  **Форма вызова [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7880):**
 
   ```lm2
   net\dyad\dyad_setTickInterval(input_seconds)
@@ -1213,9 +1213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_fc57773ffeb3deb7).
 
-- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L6222)
+- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L8002)
 
-  **Форма вызова [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L6222):**
+  **Форма вызова [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L8002):**
 
   ```lm2
   net\dyad\dyad_setTimeout(input_stream input_seconds)
@@ -1227,9 +1227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_982ae3c518460d9d).
 
-- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L6155)
+- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7885)
 
-  **Форма вызова [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L6155):**
+  **Форма вызова [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7885):**
 
   ```lm2
   net\dyad\dyad_setUpdateTimeout(input_seconds)
@@ -1241,7 +1241,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_5b61c4462fba5bdb).
 
-- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L6327)
+- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8107)
 
   **Фрагмент исходного примера:**
 
@@ -1260,7 +1260,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L6327):**
+  **Форма вызова [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8107):**
 
   ```lm2
   net\dyad\dyad_update()
@@ -1272,9 +1272,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_3b09078e8b02fff1).
 
-- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L6451)
+- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8411)
 
-  **Форма вызова [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L6451):**
+  **Форма вызова [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8411):**
 
   ```lm2
   net\enet\enet_socket_destroy(input_arg1)
@@ -1286,9 +1286,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_459544fb1e50a070).
 
-- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L6535)
+- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8585)
 
-  **Форма вызова [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L6535):**
+  **Форма вызова [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8585):**
 
   ```lm2
   net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
@@ -1300,9 +1300,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_8ad77c281a13f935).
 
-- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L6632)
+- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8648)
 
-  **Форма вызова [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L6632):**
+  **Форма вызова [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8648):**
 
   ```lm2
   net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1314,9 +1314,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_bddda9c53cbe1a94).
 
-- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L6521)
+- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8571)
 
-  **Форма вызова [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L6521):**
+  **Форма вызова [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8571):**
 
   ```lm2
   net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
@@ -1328,9 +1328,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_0843378ecce8241f).
 
-- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L6662)
+- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8712)
 
-  **Форма вызова [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L6662):**
+  **Форма вызова [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8712):**
 
   ```lm2
   net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
@@ -1342,9 +1342,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_97a47f0b07fdfda4).
 
-- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L6648)
+- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8664)
 
-  **Форма вызова [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L6648):**
+  **Форма вызова [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8664):**
 
   ```lm2
   net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1366,9 +1366,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8008d92d81012e1e).
 
-- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L16416)
+- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L19278)
 
-  **Форма вызова [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L16416):**
+  **Форма вызова [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L19278):**
 
   ```lm2
   net\lwip\lwip_fcntl(input_s input_cmd input_val)
@@ -1380,9 +1380,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_dff443e26cbe27f0).
 
-- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L20236)
+- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19990)
 
-  **Форма вызова [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L20236):**
+  **Форма вызова [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19990):**
 
   ```lm2
   net\lwip\lwip_getpeername(input_s input_name input_namelen)
@@ -1394,9 +1394,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2955d42c79e1f5fe).
 
-- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L20243)
+- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19997)
 
-  **Форма вызова [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L20243):**
+  **Форма вызова [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19997):**
 
   ```lm2
   net\lwip\lwip_getsockname(input_s input_name input_namelen)
@@ -1408,9 +1408,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4ab31ae92650b714).
 
-- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L20293)
+- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19811)
 
-  **Форма вызова [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L20293):**
+  **Форма вызова [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19811):**
 
   ```lm2
   net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
@@ -1422,9 +1422,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5b0e353bbd618ef9).
 
-- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L20257)
+- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19825)
 
-  **Форма вызова [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L20257):**
+  **Форма вызова [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19825):**
 
   ```lm2
   net\lwip\lwip_ioctl(input_s input_cmd input_argp)
@@ -1436,9 +1436,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd13573fb483e6c3).
 
-- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L19132)
+- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22604)
 
-  **Форма вызова [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L19132):**
+  **Форма вызова [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22604):**
 
   ```lm2
   net\lwip\lwip_poll(input_fds input_nfds input_timeout)
@@ -1450,9 +1450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_78cb9f398c26a8e3).
 
-- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L20361)
+- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19949)
 
-  **Форма вызова [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L20361):**
+  **Форма вызова [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19949):**
 
   ```lm2
   net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
@@ -1464,9 +1464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7a5a65fc1c4b021d).
 
-- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L20275)
+- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19793)
 
-  **Форма вызова [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L20275):**
+  **Форма вызова [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19793):**
 
   ```lm2
   net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
@@ -1478,9 +1478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ae3b5af86fc8cb70).
 
-- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L15706)
+- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L24410)
 
-  **Форма вызова [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L15706):**
+  **Форма вызова [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L24410):**
 
   ```lm2
   net\lwip\netconn_err(input_conn)
@@ -1502,7 +1502,7 @@
 ```lm2
 Examples:
     usage:
-        @c.dyad_Stream: stream
+        @net\dyad\dyad_Stream: stream
         return: int
         run:
             return: net\dyad_getBytesSent(stream)
@@ -1521,7 +1521,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1539,13 +1539,13 @@ Examples:
 | `flags`, `apiflags`, `fmt`, `args`, `varargs`, `atreadeof` | Flags/apiflags задаёт режим передачи; fmt и аргументы задают форматируемый текст. Atreadeof получает признак конца приёма APR. |
 | `recv`, `recv_arg`, `name`, `thread`, `arg`, `stacksize`, `prio` | Raw recv регистрирует callback с recv_arg. Sys_thread_new создаёт thread(arg) с именем name, размером стека stacksize и приоритетом prio. |
 
-- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L469)
+- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L614)
 
   Определите, была ли часть приема socket закрыта узлом (таким образом, что последующий вызов apr_socket_read вернет APR_EOF), если buffer приема socket пуст. Эта function не блокирует ожидание ввода-вывода.
 
   **Результат:** ошибка возвращается, если не удалось определить статус, и в этом случае *atreadeof не изменяется.
 
-  **Форма вызова [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L469):**
+  **Форма вызова [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L614):**
 
   ```lm2
   net\apr\socket_atreadeof(input_sock input_atreadeof)
@@ -1557,11 +1557,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8690cde3668e6083).
 
-- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L424)
+- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L552)
 
   Чтение данных из сети.
 
-  **Форма вызова [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L424):**
+  **Форма вызова [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L552):**
 
   ```lm2
   net\apr\socket_recv(input_sock input_buf input_len)
@@ -1573,11 +1573,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d350334eedb35b07).
 
-- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L122)
+- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L267)
 
   Чтение данных из socket. В случае успеха адрес узла, от которого были отправлены данные, копируется в parameter `from`, а parameter len обновляется, чтобы указать количество byte, записанных в buf.
 
-  **Форма вызова [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L122):**
+  **Форма вызова [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L267):**
 
   ```lm2
   net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
@@ -1589,11 +1589,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b4a1b33dbe04722b).
 
-- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L249)
+- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L394)
 
   Отправка данных по сети.
 
-  **Форма вызова [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L249):**
+  **Форма вызова [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L394):**
 
   ```lm2
   net\apr\socket_send(input_sock input_buf input_len)
@@ -1605,11 +1605,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c6e0327c06e5dfa3).
 
-- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L308)
+- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L436)
 
   Отправка файла из открытого file descriptor в socket вместе с необязательными заголовками и трейлерами. Эта function по умолчанию действует как блокирующая запись. Чтобы изменить это поведение, используйте apr_socket_timeout_set() или опцию socket APR_SO_NONBLOCK. Количество фактически отправленных byte хранится в parameter len. parameter offset передается по ссылке без причины; его значение никогда не будет изменено function apr_socket_sendfile().
 
-  **Форма вызова [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L308):**
+  **Форма вызова [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L436):**
 
   ```lm2
   net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
@@ -1621,9 +1621,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6cb21d3b75285246).
 
-- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L372)
+- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L500)
 
-  **Форма вызова [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L372):**
+  **Форма вызова [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L500):**
 
   ```lm2
   net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
@@ -1635,11 +1635,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_56a72a2ba0239006).
 
-- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L266)
+- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L584)
 
   Отправка нескольких buffer по сети.
 
-  **Форма вызова [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L266):**
+  **Форма вызова [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L584):**
 
   ```lm2
   net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
@@ -1651,9 +1651,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dfb1277ddd06ef11).
 
-- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L6168)
+- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7978)
 
-  **Форма вызова [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L6168):**
+  **Форма вызова [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7978):**
 
   ```lm2
   net\dyad\dyad_vwritef(input_stream input_fmt input_args)
@@ -1665,7 +1665,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_8532646cddeca41c).
 
-- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L6211)
+- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7991)
 
   **Фрагмент исходного примера:**
 
@@ -1687,7 +1687,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Форма вызова [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L6211):**
+  **Форма вызова [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7991):**
 
   ```lm2
   net\dyad\dyad_write(input_stream input_data input_size)
@@ -1727,9 +1727,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_0e33c3e6a20bce52).
 
-- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L6581)
+- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8698)
 
-  **Форма вызова [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L6581):**
+  **Форма вызова [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8698):**
 
   ```lm2
   net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1741,9 +1741,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_165657401fb916e2).
 
-- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L20307)
+- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19839)
 
-  **Форма вызова [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L20307):**
+  **Форма вызова [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19839):**
 
   ```lm2
   net\lwip\lwip_read(input_s input_mem input_len)
@@ -1755,9 +1755,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3fce336ac426bf1).
 
-- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L20087)
+- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19889)
 
-  **Форма вызова [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L20087):**
+  **Форма вызова [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19889):**
 
   ```lm2
   net\lwip\lwip_readv(input_s input_iov input_iovcnt)
@@ -1769,9 +1769,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ed9b23111ed86056).
 
-- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L20323)
+- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19855)
 
-  **Форма вызова [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L20323):**
+  **Форма вызова [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19855):**
 
   ```lm2
   net\lwip\lwip_recv(input_s input_mem input_len input_flags)
@@ -1783,9 +1783,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_de7570fa72eff904).
 
-- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L20343)
+- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19875)
 
-  **Форма вызова [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L20343):**
+  **Форма вызова [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19875):**
 
   ```lm2
   net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
@@ -1797,9 +1797,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_60f403675a93888a).
 
-- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L20209)
+- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19963)
 
-  **Форма вызова [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L20209):**
+  **Форма вызова [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19963):**
 
   ```lm2
   net\lwip\lwip_recvmsg(input_s input_message input_flags)
@@ -1811,9 +1811,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cd5858bfadb63fd2).
 
-- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L20195)
+- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19755)
 
-  **Форма вызова [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L20195):**
+  **Форма вызова [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19755):**
 
   ```lm2
   net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
@@ -1825,9 +1825,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_504f36a5299bb072).
 
-- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L20108)
+- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19910)
 
-  **Форма вызова [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L20108):**
+  **Форма вызова [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19910):**
 
   ```lm2
   net\lwip\lwip_sendmsg(input_s input_message input_flags)
@@ -1839,9 +1839,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f502b3f3d3b12b87).
 
-- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L20179)
+- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19775)
 
-  **Форма вызова [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L20179):**
+  **Форма вызова [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19775):**
 
   ```lm2
   net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
@@ -1853,11 +1853,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_06429e1c8fe0a337).
 
-- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20799)
+- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23855)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: уничтожить локальный semaphore thread
 
-  **Форма вызова [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20799):**
+  **Форма вызова [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23855):**
 
   ```lm2
   net\lwip\lwip_socket_thread_cleanup()
@@ -1869,11 +1869,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8ef6492aa7989f4b).
 
-- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20805)
+- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23861)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: Инициализация локального semaphore thread
 
-  **Форма вызова [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20805):**
+  **Форма вызова [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23861):**
 
   ```lm2
   net\lwip\lwip_socket_thread_init()
@@ -1885,9 +1885,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_22a2ca29edd13188).
 
-- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L20159)
+- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19739)
 
-  **Форма вызова [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L20159):**
+  **Форма вызова [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19739):**
 
   ```lm2
   net\lwip\lwip_write(input_s input_dataptr input_size)
@@ -1899,9 +1899,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fe2da290ed32a205).
 
-- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L20094)
+- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19896)
 
-  **Форма вызова [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L20094):**
+  **Форма вызова [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19896):**
 
   ```lm2
   net\lwip\lwip_writev(input_s input_iov input_iovcnt)
@@ -1913,9 +1913,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_631f8ea62e29d528).
 
-- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L17412)
+- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20940)
 
-  **Форма вызова [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L17412):**
+  **Форма вызова [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20940):**
 
   ```lm2
   net\lwip\netconn_recv(input_conn input_new_buf)
@@ -1927,9 +1927,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d8c71afae4c71ef4).
 
-- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L17509)
+- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L21010)
 
-  **Форма вызова [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L17509):**
+  **Форма вызова [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L21010):**
 
   ```lm2
   net\lwip\netconn_send(input_conn input_buf)
@@ -1941,9 +1941,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_270de1054b4c21a2).
 
-- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L17476)
+- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L21026)
 
-  **Форма вызова [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L17476):**
+  **Форма вызова [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L21026):**
 
   ```lm2
   net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
@@ -1955,9 +1955,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a7ebeb83699684f2).
 
-- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20839)
+- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23895)
 
-  **Форма вызова [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20839):**
+  **Форма вызова [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23895):**
 
   ```lm2
   net\lwip\netconn_thread_cleanup()
@@ -1969,9 +1969,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_17a2a5153f434b06).
 
-- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20844)
+- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23900)
 
-  **Форма вызова [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20844):**
+  **Форма вызова [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23900):**
 
   ```lm2
   net\lwip\netconn_thread_init()
@@ -1983,9 +1983,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_153192d86c52bb8e).
 
-- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L17527)
+- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20858)
 
-  **Форма вызова [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L17527):**
+  **Форма вызова [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20858):**
 
   ```lm2
   net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
@@ -1997,9 +1997,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d1460d09a8475405).
 
-- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L17400)
+- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L21044)
 
-  **Форма вызова [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L17400):**
+  **Форма вызова [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L21044):**
 
   ```lm2
   net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
@@ -2011,9 +2011,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7677eb51815eb520).
 
-- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L19221)
+- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22617)
 
-  **Форма вызова [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L19221):**
+  **Форма вызова [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22617):**
 
   ```lm2
   net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
@@ -2025,9 +2025,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_da251f753a81227c).
 
-- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L19208)
+- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L22661)
 
-  **Форма вызова [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L19208):**
+  **Форма вызова [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L22661):**
 
   ```lm2
   net\lwip\raw_send(input_pcb input_p)
@@ -2039,9 +2039,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e1d946b9a6b3e176).
 
-- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L19164)
+- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22675)
 
-  **Форма вызова [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L19164):**
+  **Форма вызова [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22675):**
 
   ```lm2
   net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
@@ -2053,9 +2053,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3f93291dbc7b1762).
 
-- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19150)
+- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22693)
 
-  **Форма вызова [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19150):**
+  **Форма вызова [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22693):**
 
   ```lm2
   net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
@@ -2067,13 +2067,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0f60ea99136ff246).
 
-- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L19836)
+- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L23315)
 
   Чтение с последовательного устройства.
 
   **Результат:** количество фактически полученных byte — может быть 0, если прервано sio_read_abort
 
-  **Форма вызова [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L19836):**
+  **Форма вызова [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L23315):**
 
   ```lm2
   net\lwip\sio_read(input_fd input_data input_len)
@@ -2085,11 +2085,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2c783adea4619989).
 
-- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L16222)
+- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L25017)
 
   Прерывает блокирующий вызов sio_read().
 
-  **Форма вызова [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L16222):**
+  **Форма вызова [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L25017):**
 
   ```lm2
   net\lwip\sio_read_abort(input_fd)
@@ -2101,11 +2101,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2f33fe80f0a9b8be).
 
-- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L16213)
+- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L25008)
 
   Получает один символ от последовательного устройства.
 
-  **Форма вызова [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L16213):**
+  **Форма вызова [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L25008):**
 
   ```lm2
   net\lwip\sio_recv(input_fd)
@@ -2117,11 +2117,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_979622454bff387d).
 
-- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L20036)
+- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L23556)
 
   Отправляет один символ на последовательное устройство.
 
-  **Форма вызова [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L20036):**
+  **Форма вызова [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L23556):**
 
   ```lm2
   net\lwip\sio_send(input_c input_fd)
@@ -2133,13 +2133,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_eaff8901b85a15f4).
 
-- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L19846)
+- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L23325)
 
   Пытается прочитать с последовательного устройства. То же, что sio_read, но возвращает немедленно, если данные недоступны, и никогда не блокируется.
 
   **Результат:** количество фактически полученных byte
 
-  **Форма вызова [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L19846):**
+  **Форма вызова [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L23325):**
 
   ```lm2
   net\lwip\sio_tryread(input_fd input_data input_len)
@@ -2151,13 +2151,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fc5fbddaf2b36286).
 
-- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L19820)
+- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L23299)
 
   Записывает на последовательное устройство.
 
   **Результат:** количество фактически отправленных byte
 
-  **Форма вызова [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L19820):**
+  **Форма вызова [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L23299):**
 
   ```lm2
   net\lwip\sio_write(input_fd input_data input_len)
@@ -2169,9 +2169,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_78a1036adf8bb843).
 
-- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L16570)
+- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L19454)
 
-  **Форма вызова [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L16570):**
+  **Форма вызова [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L19454):**
 
   ```lm2
   net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)

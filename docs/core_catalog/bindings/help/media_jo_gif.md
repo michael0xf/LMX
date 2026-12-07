@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.jo_gif_t` | — |
+| `gif` | `@jo_gif_t` | — |
 
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
@@ -23,7 +23,7 @@ gif | the state (returned from jo_gif_start)
 
 **Native result:** `void`.
 
-**Call shape [`jo_gif_end`](../image.lm2#L59812):**
+**Call shape [`jo_gif_end`](../image.lm2#L67072):**
 
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
@@ -41,10 +41,10 @@ Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `@c.jo_gif_t` | — |
-| `rgba` | `c.lmx_media_jo_gif_unsigned_char_7868052dbf` | — |
-| `delayCsec` | `c.short` | — |
-| `localPalette` | `c.bool` | — |
+| `gif` | `@jo_gif_t` | — |
+| `rgba` | `@uchar` | — |
+| `delayCsec` | `short` | — |
+| `localPalette` | `native_bool` | — |
 
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
@@ -54,7 +54,7 @@ gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amoun
 
 **Native result:** `void`.
 
-**Call shape [`jo_gif_frame`](../image.lm2#L59802):**
+**Call shape [`jo_gif_frame`](../image.lm2#L67062):**
 
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -72,11 +72,13 @@ Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_jo_gif_readonly_char_ba6cb8fedb` | — |
-| `width` | `c.short` | — |
-| `height` | `c.short` | — |
-| `repeat` | `c.short` | — |
+| `filename` | `const_char_ptr` | — |
+| `width` | `short` | — |
+| `height` | `short` | — |
+| `repeat` | `short` | — |
 | `palSize` | `int` | — |
+
+**LMX result type:** `jo_gif_t`.
 
 ```c
 extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )
@@ -86,7 +88,7 @@ width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once
 
 **Native result:** `jo_gif_t`.
 
-**Call shape [`jo_gif_start`](../image.lm2#L59784):**
+**Call shape [`jo_gif_start`](../image.lm2#L67044):**
 
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)

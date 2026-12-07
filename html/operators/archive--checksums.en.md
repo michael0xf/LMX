@@ -10,11 +10,11 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L189) | Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
-| xxHash | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L269) | Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3208) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12007) | DEFLATE/zlib compression with checksums and streaming state. |
+| xxHash | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L958) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-checksums"></a>
 ## Checksums
@@ -29,9 +29,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 | `crc`, `crc1`, `crc2`, `op` | The preceding checksum when continuing a calculation; combine takes the checksums of two parts and the second part’s length to compute their concatenation checksum. |
 | `arg1`, `arg2`, `arg3` | In unnamed zlib declarations, crc32_combine/adler32_combine positions mean the first checksum, the second checksum and the second part’s length; crc32/adler32 positions mean initial checksum, buffer and its length. |
 
-- [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L5194)
+- [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L6674)
 
-  **Call shape [`CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L5194):**
+  **Call shape [`CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L6674):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRC32()
@@ -43,11 +43,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_95ae6796c331c2a8).
 
-- [`archive\Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5279)
+- [`archive\Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6759)
 
   extern UInt64 g_Crc64Table[];
 
-  **Call shape [`Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5279):**
+  **Call shape [`Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6759):**
 
   ```lm2
   archive\lzma_sdk\Crc64GenerateTable()
@@ -59,11 +59,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bdf8aa0eb25c6746).
 
-- [`archive\Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L3472)
+- [`archive\Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L4941)
 
   #define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
-  **Call shape [`Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L3472):**
+  **Call shape [`Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L4941):**
 
   ```lm2
   archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
@@ -75,9 +75,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d653177390a6a770).
 
-- [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L3634)
+- [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4980)
 
-  **Call shape [`CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L3634):**
+  **Call shape [`CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4980):**
 
   ```lm2
   archive\lzma_sdk\CrcCalc(input_data input_size)
@@ -89,11 +89,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbee104113a18a45).
 
-- [`archive\CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5296)
+- [`archive\CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6800)
 
   Call CrcGenerateTable one time before other CRC functions
 
-  **Call shape [`CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5296):**
+  **Call shape [`CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6800):**
 
   ```lm2
   archive\lzma_sdk\CrcGenerateTable()
@@ -105,9 +105,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_191acfa161c0b61d).
 
-- [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3431)
+- [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4900)
 
-  **Call shape [`CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3431):**
+  **Call shape [`CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4900):**
 
   ```lm2
   archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
@@ -119,9 +119,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ab260654a8551074).
 
-- [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10502)
+- [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12676)
 
-  **Call shape [`crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10502):**
+  **Call shape [`crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12676):**
 
   ```lm2
   archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
@@ -133,9 +133,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1ed8b56517cc7169).
 
-- [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10481)
+- [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655)
 
-  **Call shape [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10481):**
+  **Call shape [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655):**
 
   ```lm2
   archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
@@ -147,9 +147,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a41f845b98b94ab5).
 
-- [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L10050)
+- [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L13273)
 
-  **Call shape [`crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L10050):**
+  **Call shape [`crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L13273):**
 
   ```lm2
   archive\zlib\crc32_combine_gen(input_arg1)
@@ -161,9 +161,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1edb3d5c722d3869).
 
-- [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L10040)
+- [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13253)
 
-  **Call shape [`crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L10040):**
+  **Call shape [`crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13253):**
 
   ```lm2
   archive\zlib\crc32_combine_gen64(input_arg1)
@@ -175,11 +175,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_593e8de0636544ff).
 
-- [`archive\crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L10017)
+- [`archive\crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L13170)
 
   ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
 
-  **Call shape [`crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L10017):**
+  **Call shape [`crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L13170):**
 
   ```lm2
   archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
@@ -191,11 +191,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b5abdd00091862fc).
 
-- [`archive\crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L10460)
+- [`archive\crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12634)
 
   Update a running CRC-32 with the bytes buf[0..len-1] and return the updated CRC-32. A CRC-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the crc. Pre- and post-conditioning (one's complement) is performed within this function so it shouldn't be done by the application.
 
-  **Call shape [`crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L10460):**
+  **Call shape [`crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12634):**
 
   ```lm2
   archive\zlib\crc32_z(input_crc input_buf input_len)
@@ -207,11 +207,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b0e53a585b0dc546).
 
-- [`archive\get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L11106)
+- [`archive\get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L13116)
 
   ========================================================================= This function can be used by asm versions of crc32(), and to force the generation of the CRC tables in a threaded application.
 
-  **Call shape [`get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L11106):**
+  **Call shape [`get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L13116):**
 
   ```lm2
   archive\zlib\get_crc_table()
@@ -223,9 +223,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_556216ec025c953e).
 
-- [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L7359)
+- [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L8854)
 
-  **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L7359):**
+  **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L8854):**
 
   ```lm2
   archive\miniz\crc32(input_crc input_ptr input_buf_len)
@@ -237,11 +237,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0506acf5bd86049).
 
-- [`archive\mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L7367)
+- [`archive\mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L8862)
 
   mz_crc32() returns the initial CRC-32 value to use when called with ptr==NULL.
 
-  **Call shape [`mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
+  **Call shape [`mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L8862):**
 
   ```lm2
   archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
@@ -253,9 +253,9 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_21c948acc80dbbdd).
 
-- [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L6072)
+- [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7636)
 
-  **Call shape [`z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L6072):**
+  **Call shape [`z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7636):**
 
   ```lm2
   archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
@@ -267,7 +267,7 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a7286ebdd682fea0).
 
-- [`archive\zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L300)
+- [`archive\zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L781)
 
   Returns CRC-32 checksum of the current zip entry.
 
@@ -293,7 +293,7 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L300):**
+  **Call shape [`zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L781):**
 
   ```lm2
   archive\kuba_zip\zip_entry_crc32(input_zip)
@@ -305,11 +305,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f38e3feb24123668).
 
-- [`archive\zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L10426)
+- [`archive\zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L12600)
 
   ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 
-  **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L10426):**
+  **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L12600):**
 
   ```lm2
   archive\zlib\crc32(input_crc input_buf input_len)
@@ -331,9 +331,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3: data
+        const_void_ptr: data
         size_t: size
-        return: c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707
+        return: archive\lzma_sdk\UInt32_Z7_FASTCALL
         run:
             return: archive\CrcCalc(data size)
 ```
@@ -352,7 +352,7 @@ Conditions of this example:
 
 The check expects the native result: `3421780262`.
 
-[LMX example](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L53) · [LMX test](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L67)
+[LMX example](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L54) · [LMX test](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L68)
 
 Test execution status: `NOT_RUN`.
 
@@ -366,10 +366,10 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.mz_ulong: crc
-        c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab: ptr
+        archive\miniz\mz_ulong: crc
+        const_uchar_ptr: ptr
         size_t: buf_len
-        return: c.mz_ulong
+        return: archive\miniz\mz_ulong
         run:
             return: archive\mz_crc32(crc ptr buf_len)
 ```
@@ -388,7 +388,7 @@ Conditions of this example:
 
 The check expects the native result: `3421780262`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L71)
+[LMX example](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L72)
 
 Test execution status: `NOT_RUN`.
 
@@ -400,9 +400,9 @@ Test execution status: `NOT_RUN`.
 | `adler` | The preceding checksum when continuing a calculation; combine takes the checksums of two parts and the second part’s length to compute their concatenation checksum. |
 | `arg1`, `arg2`, `arg3` | In unnamed zlib declarations, crc32_combine/adler32_combine positions mean the first checksum, the second checksum and the second part’s length; crc32/adler32 positions mean initial checksum, buffer and its length. |
 
-- [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10495)
+- [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12669)
 
-  **Call shape [`adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10495):**
+  **Call shape [`adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12669):**
 
   ```lm2
   archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
@@ -414,9 +414,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dcae325360586b57).
 
-- [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10474)
+- [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12648)
 
-  **Call shape [`adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10474):**
+  **Call shape [`adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12648):**
 
   ```lm2
   archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
@@ -428,11 +428,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6f13e96144726dd7).
 
-- [`archive\adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L10443)
+- [`archive\adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12617)
 
   Update a running Adler-32 checksum with the bytes buf[0..len-1] and return the updated checksum. An Adler-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the checksum.
 
-  **Call shape [`adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L10443):**
+  **Call shape [`adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12617):**
 
   ```lm2
   archive\zlib\adler32_z(input_adler input_buf input_len)
@@ -444,9 +444,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7c929f7e26849776).
 
-- [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L7338)
+- [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L8833)
 
-  **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L7338):**
+  **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L8833):**
 
   ```lm2
   archive\miniz\adler32(input_adler input_ptr input_buf_len)
@@ -458,11 +458,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c59c05919ff2347f).
 
-- [`archive\mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L7346)
+- [`archive\mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8841)
 
   mz_adler32() returns the initial adler-32 value to use when called with ptr==NULL.
 
-  **Call shape [`mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L7346):**
+  **Call shape [`mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8841):**
 
   ```lm2
   archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
@@ -474,9 +474,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b8b4c65c54f7017d).
 
-- [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8528)
+- [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10368)
 
-  **Call shape [`tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8528):**
+  **Call shape [`tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10368):**
 
   ```lm2
   archive\miniz\tdefl_get_adler32(input_d)
@@ -488,11 +488,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f35053ed03415d0f).
 
-- [`archive\zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L10412)
+- [`archive\zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L12586)
 
   These functions are not related to compression but are exported anyway because they might be useful in applications using the compression library.
 
-  **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L10412):**
+  **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L12586):**
 
   ```lm2
   archive\zlib\adler32(input_adler input_buf input_len)
@@ -511,11 +511,11 @@ Test execution status: `NOT_RUN`.
 | `input`, `length` | Bytes to checksum and their byte length. A streaming update adds this chunk to the accumulated state. |
 | `statePtr`, `seed`, `src_state`, `dst_state`, `hash`, `src`, `dst` | statePtr holds a streaming hash, and seed sets its initial value. copyState copies state; canonical conversions translate hash values to and from a portable byte representation. |
 
-- [`archive\XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1279)
+- [`archive\XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1649)
 
   Calculate the 32-bit hash of sequence "length" bytes stored at memory address "input". The memory between input & input+length must be valid (allocated and read-accessible). "seed" can be used to alter the result predictably. Speed on Core 2 Duo @ 3 GHz (single thread, SMHasher benchmark) : 5.4 GB/s
 
-  **Call shape [`XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1279):**
+  **Call shape [`XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1649):**
 
   ```lm2
   archive\lz4\XXH32(input_input input_length input_seed)
@@ -527,11 +527,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_333a3dcb43470d1b).
 
-- [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2067)
+- [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2290)
 
   Default XXH result types are basic unsigned 32 and 64 bits. The canonical representation follows human-readable write convention, aka big-endian (large digits first). These functions allow transformation of hash result into and from its canonical format. This way, hash values can be written into a file or buffer, remaining comparable across different systems.
 
-  **Call shape [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2067):**
+  **Call shape [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2290):**
 
   ```lm2
   archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
@@ -543,9 +543,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_74b63ddd20e0abce).
 
-- [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2078)
+- [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2315)
 
-  **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2078):**
+  **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2315):**
 
   ```lm2
   archive\lz4\XXH32_copyState(input_dst_state input_src_state)
@@ -557,11 +557,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_839cae9e58b5db87).
 
-- [`archive\XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2372)
+- [`archive\XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2759)
 
   ====== Hash streaming ======
 
-  **Call shape [`XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2372):**
+  **Call shape [`XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2759):**
 
   ```lm2
   archive\lz4\XXH32_createState()
@@ -573,9 +573,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2bc8cd91c141b3fd).
 
-- [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L922)
+- [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2968)
 
-  **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L922):**
+  **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2968):**
 
   ```lm2
   archive\lz4\XXH32_digest(input_statePtr)
@@ -587,9 +587,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_020d9f7dd118c06e).
 
-- [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2518)
+- [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2905)
 
-  **Call shape [`XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2518):**
+  **Call shape [`XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2905):**
 
   ```lm2
   archive\lz4\XXH32_freeState(input_statePtr)
@@ -601,9 +601,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_83575a233cf6f418).
 
-- [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L912)
+- [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2958)
 
-  **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L912):**
+  **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2958):**
 
   ```lm2
   archive\lz4\XXH32_hashFromCanonical(input_src)
@@ -615,9 +615,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_e2a6119f38bb68b7).
 
-- [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2104)
+- [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2327)
 
-  **Call shape [`XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2104):**
+  **Call shape [`XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2327):**
 
   ```lm2
   archive\lz4\XXH32_reset(input_statePtr input_seed)
@@ -629,9 +629,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a0f7e7b9b288a477).
 
-- [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2092)
+- [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2304)
 
-  **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2092):**
+  **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2304):**
 
   ```lm2
   archive\lz4\XXH32_update(input_statePtr input_input input_length)
@@ -643,11 +643,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4ad88edf4fda95e9).
 
-- [`archive\XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1262)
+- [`archive\XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1666)
 
   Calculate the 64-bit hash of sequence of length "len" stored at memory address "input". "seed" can be used to alter the result predictably. This function runs faster on 64-bit systems, but slower on 32-bit systems (see benchmark).
 
-  **Call shape [`XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1262):**
+  **Call shape [`XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1666):**
 
   ```lm2
   archive\lz4\XXH64(input_input input_length input_seed)
@@ -659,11 +659,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_13faa360c257c582).
 
-- [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2116)
+- [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2339)
 
   ====== Canonical representation ======
 
-  **Call shape [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2116):**
+  **Call shape [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2339):**
 
   ```lm2
   archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
@@ -675,9 +675,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4850cb63b001141c).
 
-- [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2127)
+- [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2364)
 
-  **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2127):**
+  **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2364):**
 
   ```lm2
   archive\lz4\XXH64_copyState(input_dst_state input_src_state)
@@ -689,11 +689,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_eb9459af6144c1f8).
 
-- [`archive\XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2381)
+- [`archive\XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2768)
 
   ====== Hash Streaming ======
 
-  **Call shape [`XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2381):**
+  **Call shape [`XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2768):**
 
   ```lm2
   archive\lz4\XXH64_createState()
@@ -705,9 +705,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a45be822702e4ae1).
 
-- [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L942)
+- [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2988)
 
-  **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L942):**
+  **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2988):**
 
   ```lm2
   archive\lz4\XXH64_digest(input_statePtr)
@@ -719,9 +719,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c568af6e247c2597).
 
-- [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2528)
+- [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2915)
 
-  **Call shape [`XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2528):**
+  **Call shape [`XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2915):**
 
   ```lm2
   archive\lz4\XXH64_freeState(input_statePtr)
@@ -733,9 +733,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_e62966bfeb11cfe7).
 
-- [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L932)
+- [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2978)
 
-  **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L932):**
+  **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2978):**
 
   ```lm2
   archive\lz4\XXH64_hashFromCanonical(input_src)
@@ -747,9 +747,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6dc86d289022441e).
 
-- [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2153)
+- [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2376)
 
-  **Call shape [`XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2153):**
+  **Call shape [`XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2376):**
 
   ```lm2
   archive\lz4\XXH64_reset(input_statePtr input_seed)
@@ -761,9 +761,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_882563d7a1ae60e3).
 
-- [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2141)
+- [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2353)
 
-  **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2141):**
+  **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2353):**
 
   ```lm2
   archive\lz4\XXH64_update(input_statePtr input_input input_length)
@@ -775,11 +775,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2d6bc3e529cc381f).
 
-- [`archive\XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2404)
+- [`archive\XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2791)
 
   ************************************ Version *************************************
 
-  **Call shape [`XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2404):**
+  **Call shape [`XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2791):**
 
   ```lm2
   archive\lz4\XXH_versionNumber()
@@ -798,9 +798,9 @@ Test execution status: `NOT_RUN`.
 | `data`, `size` | Bytes to checksum and their byte length. A streaming update adds this chunk to the accumulated state. |
 | `p`, `digest`, `algo` | SHA state, the final-digest buffer and an algorithm variant identifier where accepted by the operation. |
 
-- [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L5214)
+- [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L6694)
 
-  **Call shape [`CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L5214):**
+  **Call shape [`CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L6694):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA()
@@ -812,11 +812,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c05ee90bf75eca6f).
 
-- [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L5220)
+- [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L6700)
 
   BoolInt CPU_IsSupported_SHA3(void) { return z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
-  **Call shape [`CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L5220):**
+  **Call shape [`CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L6700):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA1()
@@ -828,9 +828,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4a61c69e3932e676).
 
-- [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L5225)
+- [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6705)
 
-  **Call shape [`CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L5225):**
+  **Call shape [`CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6705):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA2()
@@ -842,9 +842,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_604b8db1da78dfef).
 
-- [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L5230)
+- [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6710)
 
-  **Call shape [`CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L5230):**
+  **Call shape [`CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6710):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA512()
@@ -856,11 +856,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d09769f6217928f5).
 
-- [`archive\Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L5315)
+- [`archive\Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L6786)
 
   call Sha256Prepare() once at program start. It prepares all supported implementations, and detects the fastest implementation.
 
-  **Call shape [`Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L5315):**
+  **Call shape [`Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L6786):**
 
   ```lm2
   archive\lzma_sdk\Sha256Prepare()
@@ -872,9 +872,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6058ff26ea4d79ba).
 
-- [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L4572)
+- [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5839)
 
-  **Call shape [`Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L4572):**
+  **Call shape [`Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5839):**
 
   ```lm2
   archive\lzma_sdk\Sha256_Final(input_p input_digest)
@@ -886,9 +886,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1bf0462f6e2bb8cd).
 
-- [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5882)
+- [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L7362)
 
-  **Call shape [`Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5882):**
+  **Call shape [`Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L7362):**
 
   ```lm2
   archive\lzma_sdk\Sha256_Init(input_p)
@@ -900,9 +900,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cac6b8088009928a).
 
-- [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5887)
+- [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7367)
 
-  **Call shape [`Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5887):**
+  **Call shape [`Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
 
   ```lm2
   archive\lzma_sdk\Sha256_InitState(input_p)
@@ -914,14 +914,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_417b3d3b006effd9).
 
-- [`archive\Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L4587)
+- [`archive\Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L5867)
 
   Sha256_SetFunction()
 
   **Result:** 0 - (algo) value is not supported, and func_UpdateBlocks was not changed
   1 - func_UpdateBlocks was set according (algo) value.
 
-  **Call shape [`Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L4587):**
+  **Call shape [`Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L5867):**
 
   ```lm2
   archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
@@ -933,9 +933,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ff5051eb8ecbf20d).
 
-- [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4561)
+- [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5852)
 
-  **Call shape [`Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4561):**
+  **Call shape [`Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5852):**
 
   ```lm2
   archive\lzma_sdk\Sha256_Update(input_p input_data input_size)

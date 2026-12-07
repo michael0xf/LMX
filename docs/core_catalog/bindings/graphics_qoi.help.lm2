@@ -4,6 +4,7 @@ C99Help_graphics_qoi:
     []char: component "graphics:qoi"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_qoi.lmx"
     []char: methodGuide "help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb"
     Brief:
@@ -51,9 +52,9 @@ C99Help_graphics_qoi:
     ---
     Examples:
         usage:
-            c.lmx_graphics_qoi_readonly_void_6c3fac0109: data
+            const_void_ptr: data
             int: size
-            @c.qoi_desc: desc
+            @image\qoi\qoi_desc: desc
             int: channels
             return: @
             run:
@@ -67,15 +68,15 @@ C99Help_graphics_qoi:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
         behavior:
-            c.lmx_graphics_qoi_readonly_void_6c3fac0109: data
+            const_void_ptr: data
             int: size
-            @c.qoi_desc: desc
+            @image\qoi\qoi_desc: desc
             int: channels
             return: int
             check:
-                c.lmx_graphics_qoi_readonly_void_6c3fac0109: input00_00 data
+                const_void_ptr: input00_00 data
                 int: input00_01 size
-                @c.qoi_desc: input00_02 desc
+                @image\qoi\qoi_desc: input00_02 desc
                 int: input00_03 channels
                 @: actual00 C99Help_graphics_qoi\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != 0

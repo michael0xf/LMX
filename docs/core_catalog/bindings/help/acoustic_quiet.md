@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@c.sample_t` | — |
+| `src` | `@sample_t` | — |
 | `src_len` | `size_t` | — |
-| `dst` | `@c.sample_t` | — |
+| `dst` | `@sample_t` | — |
 | `dest_len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , size_t dest_len )
@@ -24,7 +26,7 @@ size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , si
 
 **Native result:** `size_t`.
 
-**Call shape [`constrained_write`](../audio.lm2#L50984):**
+**Call shape [`constrained_write`](../audio.lm2#L57691):**
 
 ```lm2
 audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -44,7 +46,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.decoder` | — |
+| `d` | `@decoder` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static size_t decoder_max_len ( decoder * d )
@@ -52,7 +56,7 @@ static size_t decoder_max_len ( decoder * d )
 
 **Native result:** `size_t`.
 
-**Call shape [`decoder_max_len`](../audio.lm2#L50994):**
+**Call shape [`decoder_max_len`](../audio.lm2#L57867):**
 
 ```lm2
 audio\modem\quiet\decoder_max_len(input_d)
@@ -72,8 +76,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e` | — |
-| `d` | `@c.decoder` | — |
+| `opt` | `@const_decoder_options` | — |
+| `d` | `@decoder` | — |
 
 ```c
 static void decoder_modem_create ( const decoder_options * opt , decoder * d )
@@ -81,7 +85,7 @@ static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`decoder_modem_create`](../audio.lm2#L50438):**
+**Call shape [`decoder_modem_create`](../audio.lm2#L57220):**
 
 ```lm2
 audio\modem\quiet\decoder_modem_create(input_opt input_d)
@@ -101,8 +105,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e` | — |
-| `d` | `@c.decoder` | — |
+| `opt` | `@const_decoder_options` | — |
+| `d` | `@decoder` | — |
 
 ```c
 static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
@@ -110,7 +114,7 @@ static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`decoder_ofdm_create`](../audio.lm2#L50444):**
+**Call shape [`decoder_ofdm_create`](../audio.lm2#L57226):**
 
 ```lm2
 audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -130,13 +134,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `header` | `c.lmx_acoustic_quiet_unsigned_char_f4a82e5a1c` | — |
+| `header` | `@uchar` | — |
 | `header_valid` | `int` | — |
-| `payload` | `c.lmx_acoustic_quiet_unsigned_char_f4a82e5a1c` | — |
-| `payload_len` | `unsigned` | — |
+| `payload` | `@uchar` | — |
+| `payload_len` | `uint` | — |
 | `payload_valid` | `int` | — |
-| `stats` | `c.framesyncstats_s` | — |
+| `stats` | `framesyncstats_s` | — |
 | `dvoid` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int decoder_on_decode ( unsigned char * header , int header_valid , unsigned char * payload , unsigned int payload_len , int payload_valid , framesyncstats_s stats , void * dvoid )
@@ -144,7 +150,7 @@ static int decoder_on_decode ( unsigned char * header , int header_valid , unsig
 
 **Native result:** `int`.
 
-**Call shape [`decoder_on_decode`](../audio.lm2#L50566):**
+**Call shape [`decoder_on_decode`](../audio.lm2#L57713):**
 
 ```lm2
 audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -164,7 +170,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_demodulator_options_7040995030` | — |
+| `opt` | `@const_demodulator_options` | — |
+
+**LMX result type:** `@demodulator`.
 
 ```c
 demodulator * demodulator_create ( const demodulator_options * opt )
@@ -172,7 +180,7 @@ demodulator * demodulator_create ( const demodulator_options * opt )
 
 **Native result:** `demodulator *`.
 
-**Call shape [`demodulator_create`](../audio.lm2#L50340):**
+**Call shape [`demodulator_create`](../audio.lm2#L57812):**
 
 ```lm2
 audio\modem\quiet\demodulator_create(input_opt)
@@ -192,7 +200,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.demodulator` | — |
+| `d` | `@demodulator` | — |
 
 ```c
 void demodulator_destroy ( demodulator * d )
@@ -200,7 +208,7 @@ void demodulator_destroy ( demodulator * d )
 
 **Native result:** `void`.
 
-**Call shape [`demodulator_destroy`](../audio.lm2#L51003):**
+**Call shape [`demodulator_destroy`](../audio.lm2#L57876):**
 
 ```lm2
 audio\modem\quiet\demodulator_destroy(input_d)
@@ -220,8 +228,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.demodulator` | — |
-| `symbols` | `c.lmx_acoustic_quiet_float_complex_d9cda165d8` | — |
+| `d` | `@demodulator` | — |
+| `symbols` | `@float_complex` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t demodulator_flush ( demodulator * d , float complex * symbols )
@@ -229,7 +239,7 @@ size_t demodulator_flush ( demodulator * d , float complex * symbols )
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_flush`](../audio.lm2#L50631):**
+**Call shape [`demodulator_flush`](../audio.lm2#L57354):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush(input_d input_symbols)
@@ -249,7 +259,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `c.lmx_acoustic_quiet_readonly_demodulator_95ab3fea88` | — |
+| `d` | `@const_demodulator` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t demodulator_flush_symbol_len ( const demodulator * d )
@@ -257,7 +269,7 @@ size_t demodulator_flush_symbol_len ( const demodulator * d )
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L50330):**
+**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L57802):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -277,10 +289,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.demodulator` | — |
-| `samples` | `c.lmx_acoustic_quiet_readonly_sample_t_17e818e938` | — |
+| `d` | `@demodulator` | — |
+| `samples` | `@const_sample_t` | — |
 | `sample_len` | `size_t` | — |
-| `symbols` | `c.lmx_acoustic_quiet_float_complex_d9cda165d8` | — |
+| `symbols` | `@float_complex` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sample_len , float complex * symbols )
@@ -288,7 +302,7 @@ size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sa
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_recv`](../audio.lm2#L50647):**
+**Call shape [`demodulator_recv`](../audio.lm2#L57342):**
 
 ```lm2
 audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -308,8 +322,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.encoder` | — |
+| `e` | `@encoder` | — |
 | `requested_length` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
@@ -317,7 +333,7 @@ static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 
 **Native result:** `size_t`.
 
-**Call shape [`encoder_fillsymbols`](../audio.lm2#L50659):**
+**Call shape [`encoder_fillsymbols`](../audio.lm2#L57366):**
 
 ```lm2
 audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -337,7 +353,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.encoder` | — |
+| `e` | `@encoder` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int encoder_is_assembled ( encoder * e )
@@ -345,7 +363,7 @@ static int encoder_is_assembled ( encoder * e )
 
 **Native result:** `int`.
 
-**Call shape [`encoder_is_assembled`](../audio.lm2#L51013):**
+**Call shape [`encoder_is_assembled`](../audio.lm2#L57886):**
 
 ```lm2
 audio\modem\quiet\encoder_is_assembled(input_e)
@@ -365,8 +383,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a` | — |
-| `e` | `@c.encoder` | — |
+| `opt` | `@const_encoder_options` | — |
+| `e` | `@encoder` | — |
 
 ```c
 static void encoder_modem_create ( const encoder_options * opt , encoder * e )
@@ -374,7 +392,7 @@ static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`encoder_modem_create`](../audio.lm2#L50455):**
+**Call shape [`encoder_modem_create`](../audio.lm2#L57237):**
 
 ```lm2
 audio\modem\quiet\encoder_modem_create(input_opt input_e)
@@ -394,8 +412,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a` | — |
-| `e` | `@c.encoder` | — |
+| `opt` | `@const_encoder_options` | — |
+| `e` | `@encoder` | — |
 
 ```c
 static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
@@ -403,7 +421,7 @@ static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`encoder_ofdm_create`](../audio.lm2#L50461):**
+**Call shape [`encoder_ofdm_create`](../audio.lm2#L57243):**
 
 ```lm2
 audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -423,7 +441,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_modulator_options_60667fe389` | — |
+| `opt` | `@const_modulator_options` | — |
+
+**LMX result type:** `@modulator`.
 
 ```c
 modulator * modulator_create ( const modulator_options * opt )
@@ -431,7 +451,7 @@ modulator * modulator_create ( const modulator_options * opt )
 
 **Native result:** `modulator *`.
 
-**Call shape [`modulator_create`](../audio.lm2#L50350):**
+**Call shape [`modulator_create`](../audio.lm2#L57822):**
 
 ```lm2
 audio\modem\quiet\modulator_create(input_opt)
@@ -451,7 +471,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.modulator` | — |
+| `m` | `@modulator` | — |
 
 ```c
 void modulator_destroy ( modulator * m )
@@ -459,7 +479,7 @@ void modulator_destroy ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape [`modulator_destroy`](../audio.lm2#L51031):**
+**Call shape [`modulator_destroy`](../audio.lm2#L57904):**
 
 ```lm2
 audio\modem\quiet\modulator_destroy(input_m)
@@ -479,10 +499,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.modulator` | — |
-| `symbols` | `c.lmx_acoustic_quiet_readonly_float_complex_4b3e84d33a` | — |
+| `m` | `@modulator` | — |
+| `symbols` | `@const_float_complex` | — |
 | `symbol_len` | `size_t` | — |
-| `samples` | `@c.sample_t` | — |
+| `samples` | `@sample_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t modulator_emit ( modulator * m , const float complex * symbols , size_t symbol_len , sample_t * samples )
@@ -492,7 +514,7 @@ modulator_emit assumes that samples is large enough to store symbol_len * sample
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_emit`](../audio.lm2#L50677):**
+**Call shape [`modulator_emit`](../audio.lm2#L57384):**
 
 ```lm2
 audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -510,8 +532,10 @@ Source: [modulator.c:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.modulator` | — |
-| `samples` | `@c.sample_t` | — |
+| `m` | `@modulator` | — |
+| `samples` | `@sample_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t modulator_flush ( modulator * m , sample_t * samples )
@@ -519,7 +543,7 @@ size_t modulator_flush ( modulator * m , sample_t * samples )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_flush`](../audio.lm2#L50689):**
+**Call shape [`modulator_flush`](../audio.lm2#L57396):**
 
 ```lm2
 audio\modem\quiet\modulator_flush(input_m input_samples)
@@ -539,7 +563,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.modulator` | — |
+| `m` | `@modulator` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t modulator_flush_sample_len ( modulator * m )
@@ -547,7 +573,7 @@ size_t modulator_flush_sample_len ( modulator * m )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_flush_sample_len`](../audio.lm2#L51023):**
+**Call shape [`modulator_flush_sample_len`](../audio.lm2#L57896):**
 
 ```lm2
 audio\modem\quiet\modulator_flush_sample_len(input_m)
@@ -567,7 +593,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.modulator` | — |
+| `m` | `@modulator` | — |
 
 ```c
 void modulator_reset ( modulator * m )
@@ -575,7 +601,7 @@ void modulator_reset ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape [`modulator_reset`](../audio.lm2#L51036):**
+**Call shape [`modulator_reset`](../audio.lm2#L57909):**
 
 ```lm2
 audio\modem\quiet\modulator_reset(input_m)
@@ -595,8 +621,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae` | — |
+| `m` | `@const_modulator` | — |
 | `symbol_len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
@@ -604,7 +632,7 @@ size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_sample_len`](../audio.lm2#L50484):**
+**Call shape [`modulator_sample_len`](../audio.lm2#L57266):**
 
 ```lm2
 audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -624,8 +652,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae` | — |
+| `m` | `@const_modulator` | — |
 | `sample_len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
@@ -633,7 +663,7 @@ size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_symbol_len`](../audio.lm2#L50473):**
+**Call shape [`modulator_symbol_len`](../audio.lm2#L57255):**
 
 ```lm2
 audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -653,7 +683,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_ofdm_options_37ee9958f0` | — |
+| `opt` | `@const_ofdm_options` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
@@ -661,7 +693,7 @@ unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L50360):**
+**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L57832):**
 
 ```lm2
 audio\modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -681,7 +713,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `c.lmx_acoustic_quiet_readonly_quiet_decoder_9e86214692` | decoder object  quiet_decoder_checksum_fails returns the total number of frames decoded but which failed checksum across the lifetime of the decoder. |
+| `d` | `@const_quiet_decoder` | decoder object  quiet_decoder_checksum_fails returns the total number of frames decoded but which failed checksum across the lifetime of the decoder. |
+
+**LMX result type:** `uint`.
 
 ```c
 unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
@@ -691,7 +725,7 @@ Return number of failed frames
 
 **Result:** Total number of frames received with failed checksums
 
-**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L50373):**
+**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L57845):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -709,7 +743,7 @@ Source: [quiet.h:1074](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_close closes the decoder object. Future calls to quiet_decoder_consume will still attempt the decoding process but will not enqueue any decoded frames into the receive queue, e.g. they become cpu-expensive no-ops. Any previously enqueued frames can still be read out by quiet_decoder_recv, and once the receive queue is empty, quiet_decoder_recv will set the last error to quiet_closed. |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_close closes the decoder object. Future calls to quiet_decoder_consume will still attempt the decoding process but will not enqueue any decoded frames into the receive queue, e.g. they become cpu-expensive no-ops. Any previously enqueued frames can still be read out by quiet_decoder_recv, and once the receive queue is empty, quiet_decoder_recv will set the last error to quiet_closed. |
 
 ```c
 void quiet_decoder_close ( quiet_decoder * d )
@@ -719,7 +753,7 @@ Close decoder
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_close`](../audio.lm2#L51075):**
+**Call shape [`quiet_decoder_close`](../audio.lm2#L57948):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_close(input_d)
@@ -737,9 +771,11 @@ Source: [quiet.h:1060](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object |
-| `samplebuf` | `c.lmx_acoustic_quiet_readonly_quiet_sample_t_2fa9d0cbc3` | array of samples received from sound card |
+| `d` | `@quiet_decoder` | decoder object |
+| `samplebuf` | `@const_quiet_sample_t` | array of samples received from sound card |
 | `sample_len` | `size_t` | number of samples in samplebuf  quiet_decoder_consume consumes sound samples and decodes them to frames. These can be samples obtained directly from a sound file, a soundcard's microphone, or any other source which can receive quiet_sample_t (float).  If you are using a soundcard, it is recommended to use the largest block size offered. Typically, this is 16384 samples. Larger block sizes will help hide uneven latencies in the decoding process and ensure smoother reception at the cost of longer latencies. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * samplebuf , size_t sample_len )
@@ -749,7 +785,7 @@ Feed received sound samples to decoder
 
 **Result:** number of samples consumed, or 0 if the decoder is closed
 
-**Call shape [`quiet_decoder_consume`](../audio.lm2#L50709):**
+**Call shape [`quiet_decoder_consume`](../audio.lm2#L57416):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -767,8 +803,10 @@ Source: [quiet.h:1008](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object |
+| `d` | `@quiet_decoder` | decoder object |
 | `num_frames` | `@size_t` | number of frames at returned pointer  quiet_decoder_consume_stats returns detailed info about the decoding process from the last call to quiet_decoder_consume_stats. It will save information on up to 8 frames. This includes frames which failed checksum. If quiet_decoder_consume found more than 8 frames, then information on only the first 8 frames will be saved.  In order to use this functionality, quiet_decoder_enable_stats must be called on the decoder object before calling quiet_decoder_consume.  This function must be called from the same thread that calls quiet_decoder_consume. |
+
+**LMX result type:** `@const_quiet_decoder_frame_stats`.
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )
@@ -779,7 +817,7 @@ Fetch stats from last call to quiet_decoder_consume
 **Result:** quiet_decoder_frame_stats which is an array of structs containing
 stats info, num_frames long
 
-**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L50779):**
+**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L57435):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -797,8 +835,10 @@ Source: [quiet.h:1085](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_quiet_decoder_options_6e0043b654` | quiet_decoder_options containing decoder configuration |
+| `opt` | `@const_quiet_decoder_options` | quiet_decoder_options containing decoder configuration |
 | `sample_rate` | `float` | Sample rate that decoder will consume at  quiet_decoder_create creates and initializes a new libquiet decoder for a given set of options and sample rate.  It is recommended to use the default sample rate of your device in order to avoid any possible implicit resampling, which can distort samples. |
+
+**LMX result type:** `@quiet_decoder`.
 
 ```c
 quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float sample_rate )
@@ -808,7 +848,7 @@ Create decoder
 
 **Result:** pointer to new decoder object, or NULL if creation failed.
 
-**Call shape [`quiet_decoder_create`](../audio.lm2#L50500):**
+**Call shape [`quiet_decoder_create`](../audio.lm2#L57282):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -826,7 +866,7 @@ Source: [quiet.h:924](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_destroy releases all resources allocated by the quiet_decoder. After calling this function, the user should not call any other decoder functions on the decoder. |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_destroy releases all resources allocated by the quiet_decoder. After calling this function, the user should not call any other decoder functions on the decoder. |
 
 ```c
 void quiet_decoder_destroy ( quiet_decoder * d )
@@ -836,7 +876,7 @@ Destroy decoder
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_destroy`](../audio.lm2#L51083):**
+**Call shape [`quiet_decoder_destroy`](../audio.lm2#L57956):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_destroy(input_d)
@@ -854,7 +894,7 @@ Source: [quiet.h:1137](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_disable_stats frees all memory associated with stats collection. |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_disable_stats frees all memory associated with stats collection. |
 
 ```c
 void quiet_decoder_disable_stats ( quiet_decoder * d )
@@ -864,7 +904,7 @@ Disable stats collection
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L51090):**
+**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L57963):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -882,7 +922,7 @@ Source: [quiet.h:1124](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_enable_stats allocates the required memory needed to save symbol and other information on each frame decode. Italso adds a small overhead needed to copy this information into an internal buffer.  By default, stats collection is disabled. Therefore, if the user would like to use quiet_decoder_consume_stats, then they must first call quiet_decoder_enable_stats. |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_enable_stats allocates the required memory needed to save symbol and other information on each frame decode. Italso adds a small overhead needed to copy this information into an internal buffer.  By default, stats collection is disabled. Therefore, if the user would like to use quiet_decoder_consume_stats, then they must first call quiet_decoder_enable_stats. |
 
 ```c
 void quiet_decoder_enable_stats ( quiet_decoder * d )
@@ -892,7 +932,7 @@ Enable stats collection
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L51099):**
+**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L57972):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -910,7 +950,7 @@ Source: [quiet.h:1110](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_flush empties out all internal buffers and attempts to decode them  This function need only be called after the sound stream has stopped. It is especially useful for reading from sound files where there are no trailing samples to "push" the decoded data through the decoder's filters |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_flush empties out all internal buffers and attempts to decode them  This function need only be called after the sound stream has stopped. It is especially useful for reading from sound files where there are no trailing samples to "push" the decoded data through the decoder's filters |
 
 ```c
 void quiet_decoder_flush ( quiet_decoder * d )
@@ -920,7 +960,7 @@ Flush existing state through decoder
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_flush`](../audio.lm2#L51108):**
+**Call shape [`quiet_decoder_flush`](../audio.lm2#L57981):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_flush(input_d)
@@ -938,7 +978,9 @@ Source: [quiet.h:1047](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_frame_in_progress determines if a frame is likely in the process of being received. It inspects information in the decoding process and will be relevant to the last call to quiet_decoder_consume. There is no guarantee of accuracy from this function, and both false-negatives and false-positives can occur.  The output of this function can be useful to avoid collisions when two pairs of encoders/decoders share the same channel, e.g. in half-duplex.  This function must be called from the same thread which calls quiet_decoder_consume. |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_frame_in_progress determines if a frame is likely in the process of being received. It inspects information in the decoding process and will be relevant to the last call to quiet_decoder_consume. There is no guarantee of accuracy from this function, and both false-negatives and false-positives can occur.  The output of this function can be useful to avoid collisions when two pairs of encoders/decoders share the same channel, e.g. in half-duplex.  This function must be called from the same thread which calls quiet_decoder_consume. |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
@@ -948,7 +990,7 @@ Check if a frame is likely being received
 
 **Result:** true if a frame is likely being received
 
-**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L51053):**
+**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L57926):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -966,8 +1008,10 @@ Source: [quiet.h:1027](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | file pointer which contains a valid JSON libquiet profile set |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  libquiet's configuration options are fairly numerous, and testing can be frustrating when configuration requires recompilation. For this reason, libquiet provides a JSON file containing multiple sets of configuration -- profiles -- and functions to read and validate them.  Each profile provides access to every option contained in quiet_encoder_options/quiet_decoder_options. It is hoped that this will give good default options and provide a starting place for users to tune new profiles.  quiet_decoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_decoder_options. |
+| `f` | `@FILE` | file pointer which contains a valid JSON libquiet profile set |
+| `profilename` | `const_char_ptr` | the string key of the profile to fetch  libquiet's configuration options are fairly numerous, and testing can be frustrating when configuration requires recompilation. For this reason, libquiet provides a JSON file containing multiple sets of configuration -- profiles -- and functions to read and validate them.  Each profile provides access to every option contained in quiet_encoder_options/quiet_decoder_options. It is hoped that this will give good default options and provide a starting place for users to tune new profiles.  quiet_decoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_decoder_options. |
+
+**LMX result type:** `@quiet_decoder_options`.
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * profilename )
@@ -978,7 +1022,7 @@ Get decoder profile from file
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L50587):**
+**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L57177):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -996,8 +1040,10 @@ Source: [quiet.h:557](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_decoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_decoder_options. |
+| `fname` | `const_char_ptr` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
+| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_decoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_decoder_options. |
+
+**LMX result type:** `@quiet_decoder_options`.
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , const char * profilename )
@@ -1008,7 +1054,7 @@ Get decoder profile from filename
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L50273):**
+**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L56876):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -1026,8 +1072,10 @@ Source: [quiet.h:581](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | a string containing a valid JSON libquiet profile set |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_decoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_decoder_options. |
+| `input` | `const_char_ptr` | a string containing a valid JSON libquiet profile set |
+| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_decoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_decoder_options. |
+
+**LMX result type:** `@quiet_decoder_options`.
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const char * profilename )
@@ -1038,7 +1086,7 @@ Get decoder profile from string
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L50305):**
+**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L56908):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -1056,9 +1104,11 @@ Source: [quiet.h:597](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object |
-| `data` | `@c.uint8_t` | user buffer which quiet will write received frame into |
+| `d` | `@quiet_decoder` | decoder object |
+| `data` | `@uint8_t` | user buffer which quiet will write received frame into |
 | `len` | `size_t` | length of user-supplied buffer  quiet_decoder_recv reads one frame from the decoder's receive buffer. By default, this is a nonblocking call and will fail quickly if no frames are ready to be received. However, if quiet_decoder_set_blocking is called prior to this call, then it will wait for as much as the timeout specified there until it can read a frame.  If the user's supplied buffer is smaller than the length of the received frame, then only `len` bytes will be copied to `data`. The remaining bytes will be discarded.  This function will never return frames for which the checksum has failed.  If libquiet was built and linked with pthread, then this function may be called from any thread, and by multiple threads concurrently.  quiet_decoder_recv will return 0 if the decoder has been closed and the receive queue is empty.  quiet_decoder_recv will return a negative value and set the last error to quiet_timedout if blocking mode is enabled and no frame could be read before the timeout.  quiet_decoder_recv will return a negative value and set the last error to quiet_would_block if nonblocking mode is enabled and no frame was available. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
@@ -1069,7 +1119,7 @@ Try to receive a single frame
 **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
 available
 
-**Call shape [`quiet_decoder_recv`](../audio.lm2#L50760):**
+**Call shape [`quiet_decoder_recv`](../audio.lm2#L57461):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1087,7 +1137,9 @@ Source: [quiet.h:939](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | — |
+| `d` | `@quiet_decoder` | — |
+
+**LMX result type:** `@const_quiet_decoder_frame_stats`.
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
@@ -1095,7 +1147,7 @@ const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 
 **Native result:** `const quiet_decoder_frame_stats *`.
 
-**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L51062):**
+**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L57935):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1115,9 +1167,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object |
-| `sec` | `c.time_t` | time_t number of seconds to block for |
-| `nano` | `c.long` | long number of nanoseconds to block for  quiet_decoder_set_blocking changes the behavior of quiet_decoder_recv so that it will block until a frame can be read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_decoder_recv will block indefinitely until a frame is received.  This function is only supported on systems with pthread. Calling quiet_decoder_set_blocking on a host without pthread will assert false. |
+| `d` | `@quiet_decoder` | decoder object |
+| `sec` | `time_t` | time_t number of seconds to block for |
+| `nano` | `long` | long number of nanoseconds to block for  quiet_decoder_set_blocking changes the behavior of quiet_decoder_recv so that it will block until a frame can be read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_decoder_recv will block indefinitely until a frame is received.  This function is only supported on systems with pthread. Calling quiet_decoder_set_blocking on a host without pthread will assert false. |
 
 ```c
 void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1127,7 +1179,7 @@ Set blocking mode of quiet_decoder_recv
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L50727):**
+**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L57479):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1145,7 +1197,7 @@ Source: [quiet.h:976](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | decoder object  quiet_decoder_set_nonblocking changes the behavior of quiet_decoder_recv so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_decoder_set_blocking has been called. |
+| `d` | `@quiet_decoder` | decoder object  quiet_decoder_set_nonblocking changes the behavior of quiet_decoder_recv so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_decoder_set_blocking has been called. |
 
 ```c
 void quiet_decoder_set_nonblocking ( quiet_decoder * d )
@@ -1155,7 +1207,7 @@ Set nonblocking mode of quiet_decoder_recv
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L51116):**
+**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L57989):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1173,9 +1225,9 @@ Source: [quiet.h:996](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | — |
-| `sec` | `c.time_t` | — |
-| `nano` | `c.long` | — |
+| `d` | `@quiet_decoder` | — |
+| `sec` | `time_t` | — |
+| `nano` | `long` | — |
 
 ```c
 void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1183,7 +1235,7 @@ void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long na
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L50734):**
+**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L57486):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1203,7 +1255,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | — |
+| `d` | `@quiet_decoder` | — |
 
 ```c
 void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
@@ -1211,7 +1263,7 @@ void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L51121):**
+**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L57994):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1231,8 +1283,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object |
+| `e` | `@quiet_encoder` | encoder object |
 | `sample_len` | `size_t` | size of sample block  quiet_encoder_clamp_frame_len enables a mode in the encoder which prevents data frames from overlapping multiple blocks of samples, e.g. multiple calls to quiet_encoder_emit. This can be very convenient if your environment cannot keep up in realtime due to e.g. GC pauses. The transmission of data will succeed as long as the blocks of samples are played out smoothly (gaps between blocks are ok, gaps within blocks are not ok).  Calling this with the size of your sample block will clamp the frame length of this encoder and toggle the `is_close_frame` flag which will ensure that sample blocks will always end in silence. This will never result in a frame length longer than the one provided in the creation of the encoder, but it may result in a shorter frame length. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
@@ -1242,7 +1296,7 @@ Clamp frame length to largest possible for sample length
 
 **Result:** the new frame length
 
-**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L50885):**
+**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L57574):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -1260,7 +1314,7 @@ Source: [quiet.h:822](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_close closes the encoder object. This has the effect of rejecting any future calls to quiet_encoder_send. Any previously queued frames will be written by quiet_encoder_emit. Once the send queue is empty, quiet_encoder_emit will set last error to quiet_closed. |
+| `e` | `@quiet_encoder` | encoder object  quiet_encoder_close closes the encoder object. This has the effect of rejecting any future calls to quiet_encoder_send. Any previously queued frames will be written by quiet_encoder_emit. Once the send queue is empty, quiet_encoder_emit will set last error to quiet_closed. |
 
 ```c
 void quiet_encoder_close ( quiet_encoder * e )
@@ -1270,7 +1324,7 @@ Close encoder
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_close`](../audio.lm2#L51133):**
+**Call shape [`quiet_encoder_close`](../audio.lm2#L58006):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_close(input_e)
@@ -1288,8 +1342,10 @@ Source: [quiet.h:895](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_quiet_encoder_options_0fd2d46adb` | quiet_encoder_options containing encoder configuration |
+| `opt` | `@const_quiet_encoder_options` | quiet_encoder_options containing encoder configuration |
 | `sample_rate` | `float` | Sample rate that encoder will generate at  quiet_encoder_create creates and initializes a new libquiet encoder for a given set of options and sample rate. As libquiet makes use of its own resampler, it is suggested to use the default sample rate of your device, so as to not invoke any implicit resamplers. |
+
+**LMX result type:** `@quiet_encoder`.
 
 ```c
 quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float sample_rate )
@@ -1299,7 +1355,7 @@ Create encoder
 
 **Result:** pointer to a new encoder object, or NULL if creation failed
 
-**Call shape [`quiet_encoder_create`](../audio.lm2#L50516):**
+**Call shape [`quiet_encoder_create`](../audio.lm2#L57298):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -1317,7 +1373,7 @@ Source: [quiet.h:708](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_destroy releases all resources allocated by the quiet_encoder. After calling this function, the user should not call any other encoder functions on the quiet_encoder. |
+| `e` | `@quiet_encoder` | encoder object  quiet_encoder_destroy releases all resources allocated by the quiet_encoder. After calling this function, the user should not call any other encoder functions on the quiet_encoder. |
 
 ```c
 void quiet_encoder_destroy ( quiet_encoder * e )
@@ -1327,7 +1383,7 @@ Destroy encoder
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_destroy`](../audio.lm2#L51141):**
+**Call shape [`quiet_encoder_destroy`](../audio.lm2#L58014):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_destroy(input_e)
@@ -1345,9 +1401,11 @@ Source: [quiet.h:907](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object |
-| `samplebuf` | `@c.quiet_sample_t` | user-provided array where samples will be written |
+| `e` | `@quiet_encoder` | encoder object |
+| `samplebuf` | `@quiet_sample_t` | user-provided array where samples will be written |
 | `samplebuf_len` | `size_t` | length of user-provided array  quiet_encoder_emit fills a block of samples pointed to by samplebuf by reading frames from its transmit queue and encoding them into sound by using the configuration specified at creation. These samples can be written out directly to a file or soundcard.  If you are using a soundcard, you will have to carefully choose the sample size block. Typically, the largest size is 16384 samples. Larger block sizes will help hide uneven latencies in the encoding process and ensure smoother transmission at the cost of longer latencies.  quiet_encoder_emit may return fewer than the number of samples requested. Unlike quiet_encoder_send, quiet_encoder_emit does not block, even when blocking mode is enabled. This is because soundcard interfaces typically require realtime sample generation.  If quiet_encoder_emit returns 0, then the transmit queue is closed and empty, and no future calls to quiet_encoder_emit will retrieve any more samples. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , size_t samplebuf_len )
@@ -1367,7 +1425,7 @@ is empty and there are no frames ready to send, but the queue is still
 open. If and only if the queue is *closed* and has been completely read,
 quiet_encoder_emit will return 0 to signal EOF.
 
-**Call shape [`quiet_encoder_emit`](../audio.lm2#L50853):**
+**Call shape [`quiet_encoder_emit`](../audio.lm2#L57542):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -1385,7 +1443,9 @@ Source: [quiet.h:853](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a` | encoder object |
+| `e` | `@const_quiet_encoder` | encoder object |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
@@ -1396,7 +1456,7 @@ Retrieve encoder frame length
 **Result:** encoder's maximum frame length, e.g. the largest length that can
 be passed to quiet_encoder_send
 
-**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L50385):**
+**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L57857):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -1414,8 +1474,10 @@ Source: [quiet.h:844](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | file pointer which contains a valid JSON libquiet profile set |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_encoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_encoder_options. |
+| `f` | `@FILE` | file pointer which contains a valid JSON libquiet profile set |
+| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_encoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_encoder_options. |
+
+**LMX result type:** `@quiet_encoder_options`.
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * profilename )
@@ -1426,7 +1488,7 @@ Get encoder profile from file
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L50602):**
+**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L57192):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -1444,8 +1506,10 @@ Source: [quiet.h:611](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_encoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_encoder_options. |
+| `fname` | `const_char_ptr` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
+| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_encoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_encoder_options. |
+
+**LMX result type:** `@quiet_encoder_options`.
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , const char * profilename )
@@ -1456,7 +1520,7 @@ Get encoder profile from filename
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L50290):**
+**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L56893):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -1474,8 +1538,10 @@ Source: [quiet.h:625](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | a string containing a valid JSON libquiet profile set |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | the string key of the profile to fetch  quiet_encoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_encoder_options. |
+| `input` | `const_char_ptr` | a string containing a valid JSON libquiet profile set |
+| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_encoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_encoder_options. |
+
+**LMX result type:** `@quiet_encoder_options`.
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const char * profilename )
@@ -1486,7 +1552,7 @@ Get encoder profile from string
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L50320):**
+**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L56923):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -1504,8 +1570,10 @@ Source: [quiet.h:641](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | — |
+| `e` | `@quiet_encoder` | — |
 | `data_len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
@@ -1513,7 +1581,7 @@ static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L50865):**
+**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L57554):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -1533,9 +1601,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object |
-| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | user buffer containing the frame payload |
+| `e` | `@quiet_encoder` | encoder object |
+| `buf` | `const_void_ptr` | user buffer containing the frame payload |
 | `len` | `size_t` | the number of bytes in buf  quiet_encoder_send copies the frame provided by the user to an internal transmit queue. By default, this is a nonblocking call and will fail if the queue is full. However, if quiet_encoder_set_blocking has been called first, then it will wait for as much as the timeout length specified there if the frame cannot be immediately written.  The frame provided must be no longer than the maximum frame length of the encoder. If the frame is longer, it will be rejected entirely, and no data will be transmitted.  If libquiet was built and linked with pthread, then this function may be called from any thread, and by multiple threads concurrently.  quiet_encoder_send will return 0 if the queue is closed to signal EOF.  quiet_encoder_send will return a negative value and set the last error to quiet_timedout if the send queue is full and no space was made before the timeout  quiet_encoder_send will return a negative value and set the last error to quiet_would_block if the send queue is full and the encoder is in nonblocking mode |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
@@ -1546,7 +1616,7 @@ Send a single frame
 **Result:** the number of bytes copied from the buffer, 0 if the queue
 is closed, or -1 if sending failed
 
-**Call shape [`quiet_encoder_send`](../audio.lm2#L50804):**
+**Call shape [`quiet_encoder_send`](../audio.lm2#L57511):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -1564,9 +1634,9 @@ Source: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object |
-| `sec` | `c.time_t` | time_t number of seconds to block for |
-| `nano` | `c.long` | long number of nanoseconds to block for  quiet_encoder_set_blocking changes the behavior of quiet_encoder_send so that it will block until a frame can be written. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_encoder_send will block indefinitely until a frame is sent.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
+| `e` | `@quiet_encoder` | encoder object |
+| `sec` | `time_t` | time_t number of seconds to block for |
+| `nano` | `long` | long number of nanoseconds to block for  quiet_encoder_set_blocking changes the behavior of quiet_encoder_send so that it will block until a frame can be written. It will block for approximately (nano + 1000000000*sec) nanoseconds.  If `sec` and `nano` are both 0, then quiet_encoder_send will block indefinitely until a frame is sent.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
 
 ```c
 void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
@@ -1576,7 +1646,7 @@ Set blocking mode of quiet_encoder_send
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L50822):**
+**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L57592):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -1594,9 +1664,9 @@ Source: [quiet.h:756](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object |
-| `sec` | `c.time_t` | time_t number of seconds to block for |
-| `nano` | `c.long` | long number of nanoseconds to block for  quiet_encoder_set_emit_blocking changes quiet_encoder_emit so that it will block until a frame is read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  quiet_encoder_emit may emit some empty (silence) samples if one frame is available but more frames are needed for the full length of the block given to quiet_encoder_emit. That is, quiet_encoder_emit will not block the tail of one frame while waiting for the next.  If `sec` and `nano` are both 0, then quiet_encoder_emit will block indefinitely until a frame is read.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
+| `e` | `@quiet_encoder` | encoder object |
+| `sec` | `time_t` | time_t number of seconds to block for |
+| `nano` | `long` | long number of nanoseconds to block for  quiet_encoder_set_emit_blocking changes quiet_encoder_emit so that it will block until a frame is read. It will block for approximately (nano + 1000000000*sec) nanoseconds.  quiet_encoder_emit may emit some empty (silence) samples if one frame is available but more frames are needed for the full length of the block given to quiet_encoder_emit. That is, quiet_encoder_emit will not block the tail of one frame while waiting for the next.  If `sec` and `nano` are both 0, then quiet_encoder_emit will block indefinitely until a frame is read.  This function is only supported on systems with pthread. Calling quiet_encoder_set_blocking on a host without pthread will assert false. |
 
 ```c
 void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nano )
@@ -1618,7 +1688,7 @@ Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_set_emit_nonblocking changes the behavior of quiet_encoder_emit so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_encoder_set_emit_blocking has been called. |
+| `e` | `@quiet_encoder` | encoder object  quiet_encoder_set_emit_nonblocking changes the behavior of quiet_encoder_emit so that it will not block if it cannot read a frame. This function restores the default behavior after quiet_encoder_set_emit_blocking has been called. |
 
 ```c
 void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
@@ -1640,7 +1710,7 @@ Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | encoder object  quiet_encoder_set_nonblocking changes the behavior of quiet_encoder_send so that it will not block if it cannot write a frame. This function restores the default behavior after quiet_encoder_set_blocking has been called. |
+| `e` | `@quiet_encoder` | encoder object  quiet_encoder_set_nonblocking changes the behavior of quiet_encoder_send so that it will not block if it cannot write a frame. This function restores the default behavior after quiet_encoder_set_blocking has been called. |
 
 ```c
 void quiet_encoder_set_nonblocking ( quiet_encoder * e )
@@ -1650,7 +1720,7 @@ Set nonblocking mode of quiet_encoder_send
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L51149):**
+**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L58022):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -1667,6 +1737,8 @@ Source: [quiet.h:776](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `quiet_error`.
 
 ```c
 quiet_error quiet_get_last_error ( )
@@ -1692,8 +1764,10 @@ Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | file pointer which contains a valid JSON file |
+| `f` | `@FILE` | file pointer which contains a valid JSON file |
 | `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_file reads the JSON file and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
+
+**LMX result type:** `@@char`.
 
 ```c
 char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
@@ -1705,7 +1779,7 @@ Get list of profile keys from file
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_file`](../audio.lm2#L50619):**
+**Call shape [`quiet_profile_keys_file`](../audio.lm2#L57209):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1723,8 +1797,10 @@ Source: [quiet.h:655](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | path to a file which will be opened and read, must contain a valid JSON file |
+| `fname` | `const_char_ptr` | path to a file which will be opened and read, must contain a valid JSON file |
 | `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_filename reads the JSON file found at fname and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
+
+**LMX result type:** `@@char`.
 
 ```c
 char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
@@ -1736,7 +1812,7 @@ Get list of profile keys from filename
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L50411):**
+**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L57140):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -1754,8 +1830,10 @@ Source: [quiet.h:670](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | a string containing a valid JSON file |
+| `input` | `const_char_ptr` | a string containing a valid JSON file |
 | `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_str reads the JSON in input and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
+
+**LMX result type:** `@@char`.
 
 ```c
 char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
@@ -1767,7 +1845,7 @@ Get list of profile keys from string
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_str`](../audio.lm2#L50427):**
+**Call shape [`quiet_profile_keys_str`](../audio.lm2#L57156):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -1785,7 +1863,7 @@ Source: [quiet.h:686](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `c.quiet_error` | — |
+| `err` | `quiet_error` | — |
 
 ```c
 void quiet_set_last_error ( quiet_error err )
@@ -1793,7 +1871,7 @@ void quiet_set_last_error ( quiet_error err )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_set_last_error`](../audio.lm2#L50394):**
+**Call shape [`quiet_set_last_error`](../audio.lm2#L57782):**
 
 ```lm2
 audio\modem\quiet\quiet_set_last_error(input_err)
@@ -1813,7 +1891,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 | `len` | `size_t` | — |
 
 ```c
@@ -1824,7 +1902,7 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape [`ring_advance_reader`](../audio.lm2#L50968):**
+**Call shape [`ring_advance_reader`](../audio.lm2#L57653):**
 
 ```lm2
 audio\modem\quiet\ring_advance_reader(input_r input_len)
@@ -1842,9 +1920,11 @@ Source: [ring_blocking.c:353](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_acoustic_quiet_readonly_ring_19a8838d1d` | — |
-| `p` | `@c.uint8_t` | — |
+| `r` | `@const_ring` | — |
+| `p` | `@uint8_t` | — |
 | `adv` | `size_t` | — |
+
+**LMX result type:** `@uint8_t`.
 
 ```c
 uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
@@ -1852,7 +1932,7 @@ uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`ring_calculate_advance`](../audio.lm2#L50544):**
+**Call shape [`ring_calculate_advance`](../audio.lm2#L57326):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -1872,9 +1952,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_acoustic_quiet_readonly_ring_19a8838d1d` | — |
-| `src` | `c.lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e` | — |
-| `dst` | `c.lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e` | — |
+| `r` | `@const_ring` | — |
+| `src` | `const_uint8_t_ptr` | — |
+| `dst` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const uint8_t * dst )
@@ -1882,7 +1964,7 @@ size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const ui
 
 **Native result:** `size_t`.
 
-**Call shape [`ring_calculate_distance`](../audio.lm2#L50530):**
+**Call shape [`ring_calculate_distance`](../audio.lm2#L57312):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -1902,7 +1984,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_close ( ring * r )
@@ -1912,7 +1994,7 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape [`ring_close`](../audio.lm2#L51178):**
+**Call shape [`ring_close`](../audio.lm2#L58051):**
 
 ```lm2
 audio\modem\quiet\ring_close(input_r)
@@ -1932,13 +2014,15 @@ Source: [ring_blocking.c:346](https://github.com/quiet/quiet/blob/b64a058ed40a49
 |---|---|---|
 | `length` | `size_t` | — |
 
+**LMX result type:** `@ring`.
+
 ```c
 ring * ring_create ( size_t length )
 ```
 
 **Native result:** `ring *`.
 
-**Call shape [`ring_create`](../audio.lm2#L51230):**
+**Call shape [`ring_create`](../audio.lm2#L58123):**
 
 ```lm2
 audio\modem\quiet\ring_create(input_length)
@@ -1958,7 +2042,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_destroy ( ring * r )
@@ -1968,7 +2052,7 @@ pointers equal -- can write all, read none write == read - 1 -- can read all, wr
 
 **Native result:** `void`.
 
-**Call shape [`ring_destroy`](../audio.lm2#L51184):**
+**Call shape [`ring_destroy`](../audio.lm2#L58057):**
 
 ```lm2
 audio\modem\quiet\ring_destroy(input_r)
@@ -1986,7 +2070,9 @@ Source: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ring_is_closed ( ring * r )
@@ -1996,7 +2082,7 @@ must be called with lock held
 
 **Native result:** `bool`.
 
-**Call shape [`ring_is_closed`](../audio.lm2#L51160):**
+**Call shape [`ring_is_closed`](../audio.lm2#L58033):**
 
 ```lm2
 audio\modem\quiet\ring_is_closed(input_r)
@@ -2014,9 +2100,11 @@ Source: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 | `dst` | `@` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t ring_read ( ring * r , void * dst , size_t len )
@@ -2026,7 +2114,7 @@ must be called with lock held
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_read`](../audio.lm2#L50944):**
+**Call shape [`ring_read`](../audio.lm2#L57629):**
 
 ```lm2
 audio\modem\quiet\ring_read(input_r input_dst input_len)
@@ -2044,7 +2132,7 @@ Source: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_reader_lock ( ring * r )
@@ -2054,7 +2142,7 @@ there's only one mutex here, but this api allows us to mimic atomic ring
 
 **Native result:** `void`.
 
-**Call shape [`ring_reader_lock`](../audio.lm2#L51190):**
+**Call shape [`ring_reader_lock`](../audio.lm2#L58063):**
 
 ```lm2
 audio\modem\quiet\ring_reader_lock(input_r)
@@ -2072,7 +2160,7 @@ Source: [ring_blocking.h:67](https://github.com/quiet/quiet/blob/b64a058ed40a49a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_reader_unlock ( ring * r )
@@ -2080,7 +2168,7 @@ void ring_reader_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_reader_unlock`](../audio.lm2#L51195):**
+**Call shape [`ring_reader_unlock`](../audio.lm2#L58068):**
 
 ```lm2
 audio\modem\quiet\ring_reader_unlock(input_r)
@@ -2100,9 +2188,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `sec` | `c.time_t` | — |
-| `nano` | `c.long` | — |
+| `r` | `@ring` | — |
+| `sec` | `time_t` | — |
+| `nano` | `long` | — |
 
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
@@ -2112,7 +2200,7 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_reader_blocking`](../audio.lm2#L50921):**
+**Call shape [`ring_set_reader_blocking`](../audio.lm2#L57667):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -2130,7 +2218,7 @@ Source: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_set_reader_nonblocking ( ring * r )
@@ -2140,7 +2228,7 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L51201):**
+**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L58074):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -2158,9 +2246,9 @@ Source: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `sec` | `c.time_t` | — |
-| `nano` | `c.long` | — |
+| `r` | `@ring` | — |
+| `sec` | `time_t` | — |
+| `nano` | `long` | — |
 
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
@@ -2170,7 +2258,7 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_writer_blocking`](../audio.lm2#L50929):**
+**Call shape [`ring_set_writer_blocking`](../audio.lm2#L57675):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -2188,7 +2276,7 @@ Source: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_set_writer_nonblocking ( ring * r )
@@ -2198,7 +2286,7 @@ must be called with lock held
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L51207):**
+**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L58080):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -2216,9 +2304,11 @@ Source: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | — |
+| `r` | `@ring` | — |
+| `buf` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write ( ring * r , const void * buf , size_t len )
@@ -2228,7 +2318,7 @@ must be called with lock held
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write`](../audio.lm2#L50900):**
+**Call shape [`ring_write`](../audio.lm2#L57607):**
 
 ```lm2
 audio\modem\quiet\ring_write(input_r input_buf input_len)
@@ -2246,9 +2336,11 @@ Source: [ring_blocking.c:126](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | — |
+| `r` | `@ring` | — |
+| `buf` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
@@ -2256,7 +2348,7 @@ ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial`](../audio.lm2#L50907):**
+**Call shape [`ring_write_partial`](../audio.lm2#L57614):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -2276,7 +2368,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write_partial_commit ( ring * r )
@@ -2284,7 +2378,7 @@ ssize_t ring_write_partial_commit ( ring * r )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial_commit`](../audio.lm2#L51169):**
+**Call shape [`ring_write_partial_commit`](../audio.lm2#L58042):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_commit(input_r)
@@ -2304,8 +2398,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write_partial_init ( ring * r , size_t len )
@@ -2315,7 +2411,7 @@ must be called with lock held
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial_init`](../audio.lm2#L50957):**
+**Call shape [`ring_write_partial_init`](../audio.lm2#L57642):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_init(input_r input_len)
@@ -2333,7 +2429,7 @@ Source: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_writer_lock ( ring * r )
@@ -2343,7 +2439,7 @@ lock functions ring_atomic supports one reader and one writer simultaneously wit
 
 **Native result:** `void`.
 
-**Call shape [`ring_writer_lock`](../audio.lm2#L51215):**
+**Call shape [`ring_writer_lock`](../audio.lm2#L58088):**
 
 ```lm2
 audio\modem\quiet\ring_writer_lock(input_r)
@@ -2361,7 +2457,7 @@ Source: [ring_atomic.h:46](https://github.com/quiet/quiet/blob/b64a058ed40a49a8f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_writer_unlock ( ring * r )
@@ -2369,7 +2465,7 @@ void ring_writer_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_writer_unlock`](../audio.lm2#L51220):**
+**Call shape [`ring_writer_unlock`](../audio.lm2#L58093):**
 
 ```lm2
 audio\modem\quiet\ring_writer_unlock(input_r)

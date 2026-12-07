@@ -10,8 +10,8 @@ Group: `document\pdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PDFGen | [Help](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L89491) | Create PDF documents, pages, text and vector graphics. |
-| PDFio | [Help](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L90129) | PDF reading and writing with file-owned dictionaries, arrays, objects and streams. |
+| PDFGen | [Help](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L99397) | Create PDF documents, pages, text and vector graphics. |
+| PDFio | [Help](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L100085) | PDF reading and writing with file-owned dictionaries, arrays, objects and streams. |
 
 ## Contents
 
@@ -35,11 +35,11 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `filename`, `error_cb`, `error_data`, `fp`, `data`, `datalen`, `buffer`, `bufsize` | A file/byte contents and I/O, error/password callbacks. User state accompanies each callback. |
 | `version`, `media_box`, `crop_box`, `encryption`, `permissions`, `owner_password`, `user_password` | PDF version, page/crop boxes and encryption settings. Permissions defines permitted actions; passwords belong to document owner and reader. |
 
-- [`document\pdf\pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L89529)
+- [`document\pdf\pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L99992)
 
   Acknowledge an outstanding pdf error
 
-  **Call shape [`pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L89529):**
+  **Call shape [`pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L99992):**
 
   ```lm2
   document\pdf\pdfgen\pdf_clear_err(input_pdf)
@@ -51,13 +51,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_b1892ab295be00ea).
 
-- [`document\pdf\pdf_create`](../../docs/core_catalog/bindings/document.lm2#L90072)
+- [`document\pdf\pdf_create`](../../docs/core_catalog/bindings/document.lm2#L99431)
 
   Create a new PDF object, with the given page width/height
 
   **Result:** PDF document object, or NULL on failure
 
-  **Call shape [`pdf_create`](../../docs/core_catalog/bindings/document.lm2#L90072):**
+  **Call shape [`pdf_create`](../../docs/core_catalog/bindings/document.lm2#L99431):**
 
   ```lm2
   document\pdf\pdfgen\pdf_create(input_width input_height input_info)
@@ -69,11 +69,11 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_500e16312f328667).
 
-- [`document\pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L89535)
+- [`document\pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L99998)
 
   Destroy the pdf object, and all of its associated memory
 
-  **Call shape [`pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L89535):**
+  **Call shape [`pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L99998):**
 
   ```lm2
   document\pdf\pdfgen\pdf_destroy(input_pdf)
@@ -85,13 +85,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_3c5cd83b84fc9838).
 
-- [`document\pdf\pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L89549)
+- [`document\pdf\pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L99445)
 
   Retrieve the error message if any operation fails
 
   **Result:** NULL if no error message, string description of error otherwise
 
-  **Call shape [`pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L89549):**
+  **Call shape [`pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L99445):**
 
   ```lm2
   document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
@@ -103,13 +103,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_fd5d2c46593ba029).
 
-- [`document\pdf\pdf_save`](../../docs/core_catalog/bindings/document.lm2#L89946)
+- [`document\pdf\pdf_save`](../../docs/core_catalog/bindings/document.lm2#L99459)
 
   Save the given pdf document to the supplied filename.
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_save`](../../docs/core_catalog/bindings/document.lm2#L89946):**
+  **Call shape [`pdf_save`](../../docs/core_catalog/bindings/document.lm2#L99459):**
 
   ```lm2
   document\pdf\pdfgen\pdf_save(input_pdf input_filename)
@@ -121,13 +121,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_eb75225f4319609c).
 
-- [`document\pdf\pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L90056)
+- [`document\pdf\pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L99511)
 
   Save the given pdf document to the given FILE output
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L90056):**
+  **Call shape [`pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L99511):**
 
   ```lm2
   document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
@@ -139,11 +139,11 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_0d0fae05dbd2b55f).
 
-- [`document\pdf\pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L90900)
+- [`document\pdf\pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L100837)
 
   Resource helpers...
 
-  **Call shape [`pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L90900):**
+  **Call shape [`pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L100837):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
@@ -155,9 +155,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7079aad292a6be4e).
 
-- [`document\pdf\pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L92000)
+- [`document\pdf\pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L102195)
 
-  **Call shape [`pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L92000):**
+  **Call shape [`pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L102195):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileClose(input_pdf)
@@ -169,9 +169,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8c7d83320cc8b4b1).
 
-- [`document\pdf\pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L90147)
+- [`document\pdf\pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L100103)
 
-  **Call shape [`pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L90147):**
+  **Call shape [`pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L100103):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -183,9 +183,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9bd08d6935a5b5fe).
 
-- [`document\pdf\pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L91026)
+- [`document\pdf\pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L100987)
 
-  **Call shape [`pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L91026):**
+  **Call shape [`pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L100987):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
@@ -197,9 +197,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_83678cc67e2bdbe3).
 
-- [`document\pdf\pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90940)
+- [`document\pdf\pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L100894)
 
-  **Call shape [`pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90940):**
+  **Call shape [`pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L100894):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
@@ -211,9 +211,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9660ffe5004b27a6).
 
-- [`document\pdf\pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90878)
+- [`document\pdf\pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L100878)
 
-  **Call shape [`pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90878):**
+  **Call shape [`pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L100878):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
@@ -225,9 +225,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_732da73ede054eeb).
 
-- [`document\pdf\pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L90775)
+- [`document\pdf\pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L100753)
 
-  **Call shape [`pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L90775):**
+  **Call shape [`pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L100753):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
@@ -239,9 +239,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b0a89d4f8e4e2c25).
 
-- [`document\pdf\pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L91003)
+- [`document\pdf\pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L100946)
 
-  **Call shape [`pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L91003):**
+  **Call shape [`pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L100946):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
@@ -253,9 +253,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_537d048bcaa53a6a).
 
-- [`document\pdf\pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L91049)
+- [`document\pdf\pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L101010)
 
-  **Call shape [`pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L91049):**
+  **Call shape [`pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L101010):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
@@ -267,9 +267,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2c92acc93ae015b4).
 
-- [`document\pdf\pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L90222)
+- [`document\pdf\pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L100178)
 
-  **Call shape [`pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L90222):**
+  **Call shape [`pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L100178):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -281,9 +281,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8bccf6e25ad6ec03).
 
-- [`document\pdf\pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L91958)
+- [`document\pdf\pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L100200)
 
-  **Call shape [`pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L91958):**
+  **Call shape [`pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L100200):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -295,9 +295,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dca4b105afdc5e09).
 
-- [`document\pdf\pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L91137)
+- [`document\pdf\pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L101098)
 
-  **Call shape [`pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L91137):**
+  **Call shape [`pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L101098):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
@@ -309,9 +309,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e47e272a28ab7f2e).
 
-- [`document\pdf\pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L92009)
+- [`document\pdf\pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L102146)
 
-  **Call shape [`pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L92009):**
+  **Call shape [`pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L102146):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
@@ -323,9 +323,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a617f56ae03191bc).
 
-- [`document\pdf\pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L92091)
+- [`document\pdf\pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L102223)
 
-  **Call shape [`pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L92091):**
+  **Call shape [`pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L102223):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
@@ -337,9 +337,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_49b3974d4832d03a).
 
-- [`document\pdf\pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L92058)
+- [`document\pdf\pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L102246)
 
-  **Call shape [`pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L92058):**
+  **Call shape [`pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L102246):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
@@ -351,9 +351,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dda0ee773c21930c).
 
-- [`document\pdf\pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L92014)
+- [`document\pdf\pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L102151)
 
-  **Call shape [`pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L92014):**
+  **Call shape [`pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L102151):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
@@ -365,9 +365,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0baacf83b9eef2e2).
 
-- [`document\pdf\pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L92077)
+- [`document\pdf\pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L102209)
 
-  **Call shape [`pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L92077):**
+  **Call shape [`pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L102209):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetID(input_pdf)
@@ -379,9 +379,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_81edc6144a9d8934).
 
-- [`document\pdf\pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L92019)
+- [`document\pdf\pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L102156)
 
-  **Call shape [`pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L92019):**
+  **Call shape [`pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L102156):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
@@ -393,9 +393,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_191cf252350cbe23).
 
-- [`document\pdf\pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L92024)
+- [`document\pdf\pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L102161)
 
-  **Call shape [`pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L92024):**
+  **Call shape [`pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L102161):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
@@ -407,9 +407,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2a3154217aa0ede6).
 
-- [`document\pdf\pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L92063)
+- [`document\pdf\pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L102251)
 
-  **Call shape [`pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L92063):**
+  **Call shape [`pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L102251):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
@@ -421,9 +421,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a2625f64189c0220).
 
-- [`document\pdf\pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L92029)
+- [`document\pdf\pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L102166)
 
-  **Call shape [`pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L92029):**
+  **Call shape [`pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L102166):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetName(input_pdf)
@@ -435,9 +435,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d2d1e65c257cc68b).
 
-- [`document\pdf\pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L92100)
+- [`document\pdf\pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L102232)
 
-  **Call shape [`pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L92100):**
+  **Call shape [`pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L102232):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
@@ -449,9 +449,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_322089d78a78cf0b).
 
-- [`document\pdf\pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L91120)
+- [`document\pdf\pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L101081)
 
-  **Call shape [`pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L91120):**
+  **Call shape [`pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L101081):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
@@ -463,9 +463,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_32042c636a7f8331).
 
-- [`document\pdf\pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L91073)
+- [`document\pdf\pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L101034)
 
-  **Call shape [`pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L91073):**
+  **Call shape [`pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L101034):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
@@ -477,9 +477,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2cf55b91a7bd2ac7).
 
-- [`document\pdf\pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L92034)
+- [`document\pdf\pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L102171)
 
-  **Call shape [`pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L92034):**
+  **Call shape [`pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L102171):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
@@ -491,9 +491,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f7dd830c197fdd13).
 
-- [`document\pdf\pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L92039)
+- [`document\pdf\pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L102176)
 
-  **Call shape [`pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L92039):**
+  **Call shape [`pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L102176):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
@@ -505,9 +505,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_bc819fc664b890e8).
 
-- [`document\pdf\pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L92044)
+- [`document\pdf\pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L102181)
 
-  **Call shape [`pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L92044):**
+  **Call shape [`pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L102181):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
@@ -519,9 +519,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5a1d4e5bcf60b5e4).
 
-- [`document\pdf\pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92049)
+- [`document\pdf\pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L102186)
 
-  **Call shape [`pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92049):**
+  **Call shape [`pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L102186):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
@@ -533,9 +533,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_091a2bb6edade493).
 
-- [`document\pdf\pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L90165)
+- [`document\pdf\pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L100121)
 
-  **Call shape [`pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L90165):**
+  **Call shape [`pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L100121):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
@@ -547,9 +547,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1c0b0a11ed43c41b).
 
-- [`document\pdf\pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L90807)
+- [`document\pdf\pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L100785)
 
-  **Call shape [`pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L90807):**
+  **Call shape [`pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L100785):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
@@ -561,9 +561,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_03fd6e027cc3f3d9).
 
-- [`document\pdf\pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L90985)
+- [`document\pdf\pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L101185)
 
-  **Call shape [`pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L90985):**
+  **Call shape [`pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L101185):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
@@ -575,9 +575,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b5e47a2de78ce8d2).
 
-- [`document\pdf\pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L90813)
+- [`document\pdf\pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L100791)
 
-  **Call shape [`pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L90813):**
+  **Call shape [`pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L100791):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
@@ -589,9 +589,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f9f77c374fa85ccd).
 
-- [`document\pdf\pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L90819)
+- [`document\pdf\pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L100797)
 
-  **Call shape [`pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L90819):**
+  **Call shape [`pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L100797):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
@@ -603,9 +603,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_568f9aab629f302c).
 
-- [`document\pdf\pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L90825)
+- [`document\pdf\pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L100803)
 
-  **Call shape [`pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L90825):**
+  **Call shape [`pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L100803):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
@@ -617,9 +617,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f3d58a5d9e760e7e).
 
-- [`document\pdf\pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L90991)
+- [`document\pdf\pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L101191)
 
-  **Call shape [`pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L90991):**
+  **Call shape [`pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L101191):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
@@ -631,9 +631,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e19fdbc3fba785f3).
 
-- [`document\pdf\pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L90974)
+- [`document\pdf\pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L100964)
 
-  **Call shape [`pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L90974):**
+  **Call shape [`pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L100964):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
@@ -645,9 +645,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c8fa7890f1fc5060).
 
-- [`document\pdf\pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L90831)
+- [`document\pdf\pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L100809)
 
-  **Call shape [`pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L90831):**
+  **Call shape [`pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L100809):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
@@ -659,9 +659,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a83dc8964710e454).
 
-- [`document\pdf\pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L90837)
+- [`document\pdf\pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L100815)
 
-  **Call shape [`pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L90837):**
+  **Call shape [`pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L100815):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
@@ -673,9 +673,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e0d9dd90df18127f).
 
-- [`document\pdf\pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L92115)
+- [`document\pdf\pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L102294)
 
-  **Call shape [`pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L92115):**
+  **Call shape [`pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L102294):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjClose(input_obj)
@@ -687,9 +687,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_34c9ef56968a2b02).
 
-- [`document\pdf\pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L91097)
+- [`document\pdf\pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L101058)
 
-  **Call shape [`pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L91097):**
+  **Call shape [`pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L101058):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
@@ -701,9 +701,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e7def77c0216898d).
 
-- [`document\pdf\pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L91251)
+- [`document\pdf\pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L101229)
 
-  **Call shape [`pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L91251):**
+  **Call shape [`pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L101229):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
@@ -715,9 +715,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7a06f2cece8653a8).
 
-- [`document\pdf\pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L92166)
+- [`document\pdf\pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L102303)
 
-  **Call shape [`pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L92166):**
+  **Call shape [`pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L102303):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetArray(input_obj)
@@ -729,9 +729,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b1d8f3725e17f6ff).
 
-- [`document\pdf\pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L92175)
+- [`document\pdf\pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L102312)
 
-  **Call shape [`pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L92175):**
+  **Call shape [`pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L102312):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetDict(input_obj)
@@ -743,9 +743,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_58d42c4a492e5772).
 
-- [`document\pdf\pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L92143)
+- [`document\pdf\pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L102341)
 
-  **Call shape [`pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L92143):**
+  **Call shape [`pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L102341):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
@@ -757,9 +757,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0181f98d2d295c21).
 
-- [`document\pdf\pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L92190)
+- [`document\pdf\pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L102327)
 
-  **Call shape [`pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L92190):**
+  **Call shape [`pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L102327):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetLength(input_obj)
@@ -771,9 +771,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b90ea813a21b7f01).
 
-- [`document\pdf\pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L92124)
+- [`document\pdf\pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L102261)
 
-  **Call shape [`pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L92124):**
+  **Call shape [`pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L102261):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetName(input_obj)
@@ -785,9 +785,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_53ab49c41b1c5ba9).
 
-- [`document\pdf\pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L92195)
+- [`document\pdf\pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L102332)
 
-  **Call shape [`pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L92195):**
+  **Call shape [`pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L102332):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetNumber(input_obj)
@@ -799,9 +799,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6656f1208ec031d1).
 
-- [`document\pdf\pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L92129)
+- [`document\pdf\pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L102266)
 
-  **Call shape [`pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L92129):**
+  **Call shape [`pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L102266):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
@@ -813,9 +813,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_347c30898d7522d0).
 
-- [`document\pdf\pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L92134)
+- [`document\pdf\pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L102271)
 
-  **Call shape [`pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L92134):**
+  **Call shape [`pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L102271):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjGetType(input_obj)
@@ -827,9 +827,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_407e8f1f96cca2c1).
 
-- [`document\pdf\pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91225)
+- [`document\pdf\pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L101217)
 
-  **Call shape [`pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91225):**
+  **Call shape [`pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L101217):**
 
   ```lm2
   document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
@@ -848,11 +848,11 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `dict`, `a`, `pdf` | A document, page, PDF object, dictionary/array, content stream or font. These objects are created in the corresponding document context. |
 | `key`, `value`, `n`, `valuelen`, `length`, `cb`, `cb_data` | A dictionary key or array index, assigned value and its length. During dictionary iteration, a callback receives keys along with cb_data. |
 
-- [`document\pdf\pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L91980)
+- [`document\pdf\pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L102126)
 
   Functions...
 
-  **Call shape [`pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L91980):**
+  **Call shape [`pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L102126):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
@@ -864,9 +864,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1b3155b96ef3418e).
 
-- [`document\pdf\pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L90266)
+- [`document\pdf\pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L100232)
 
-  **Call shape [`pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L90266):**
+  **Call shape [`pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L100232):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
@@ -878,9 +878,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a3a65ca1df58d5a9).
 
-- [`document\pdf\pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L90234)
+- [`document\pdf\pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L100256)
 
-  **Call shape [`pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L90234):**
+  **Call shape [`pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L100256):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
@@ -892,9 +892,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f12ec090c48c204c).
 
-- [`document\pdf\pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L90278)
+- [`document\pdf\pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L100407)
 
-  **Call shape [`pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L90278):**
+  **Call shape [`pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L100407):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
@@ -906,9 +906,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_49584214d88253d8).
 
-- [`document\pdf\pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L90302)
+- [`document\pdf\pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L100268)
 
-  **Call shape [`pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L90302):**
+  **Call shape [`pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L100268):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
@@ -920,9 +920,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e09a975179ac17a8).
 
-- [`document\pdf\pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L90246)
+- [`document\pdf\pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L100212)
 
-  **Call shape [`pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L90246):**
+  **Call shape [`pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L100212):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
@@ -934,9 +934,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_13175d3256cdc4bb).
 
-- [`document\pdf\pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L90290)
+- [`document\pdf\pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L100244)
 
-  **Call shape [`pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L90290):**
+  **Call shape [`pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L100244):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
@@ -948,9 +948,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e52d5a6fcb4db201).
 
-- [`document\pdf\pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L90314)
+- [`document\pdf\pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L100280)
 
-  **Call shape [`pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L90314):**
+  **Call shape [`pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L100280):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
@@ -962,9 +962,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0659fad67cedef73).
 
-- [`document\pdf\pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L91015)
+- [`document\pdf\pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L100976)
 
-  **Call shape [`pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L91015):**
+  **Call shape [`pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L100976):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
@@ -976,9 +976,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9b6df76da86683ba).
 
-- [`document\pdf\pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L92072)
+- [`document\pdf\pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L102204)
 
-  **Call shape [`pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L92072):**
+  **Call shape [`pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L102204):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCreate(input_pdf)
@@ -990,9 +990,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0a9d87dfcc2ecb2b).
 
-- [`document\pdf\pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L90326)
+- [`document\pdf\pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L100292)
 
-  **Call shape [`pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L90326):**
+  **Call shape [`pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L100292):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
@@ -1004,9 +1004,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ed3b6f95970ba498).
 
-- [`document\pdf\pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90429)
+- [`document\pdf\pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L100395)
 
-  **Call shape [`pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90429):**
+  **Call shape [`pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L100395):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
@@ -1018,9 +1018,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d4c001a8b27eb874).
 
-- [`document\pdf\pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90337)
+- [`document\pdf\pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L100331)
 
-  **Call shape [`pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90337):**
+  **Call shape [`pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L100331):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
@@ -1032,9 +1032,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_855bfcc9408afd67).
 
-- [`document\pdf\pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L90382)
+- [`document\pdf\pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L100381)
 
-  **Call shape [`pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L90382):**
+  **Call shape [`pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L100381):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
@@ -1046,9 +1046,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ba3175cdd74c1cd2).
 
-- [`document\pdf\pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L90404)
+- [`document\pdf\pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L100359)
 
-  **Call shape [`pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L90404):**
+  **Call shape [`pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L100359):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
@@ -1060,9 +1060,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0013afe182a653e5).
 
-- [`document\pdf\pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L90354)
+- [`document\pdf\pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L100303)
 
-  **Call shape [`pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L90354):**
+  **Call shape [`pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L100303):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
@@ -1074,9 +1074,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b42190da4c35685d).
 
-- [`document\pdf\pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90393)
+- [`document\pdf\pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L100320)
 
-  **Call shape [`pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90393):**
+  **Call shape [`pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L100320):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
@@ -1088,9 +1088,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_644109ee9227e8f5).
 
-- [`document\pdf\pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L90415)
+- [`document\pdf\pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L100370)
 
-  **Call shape [`pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L90415):**
+  **Call shape [`pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L100370):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
@@ -1102,9 +1102,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5a377cfc177162a5).
 
-- [`document\pdf\pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L90371)
+- [`document\pdf\pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L100348)
 
-  **Call shape [`pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L90371):**
+  **Call shape [`pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L100348):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
@@ -1116,9 +1116,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1a762650a2955b6b).
 
-- [`document\pdf\pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L90343)
+- [`document\pdf\pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L100337)
 
-  **Call shape [`pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L90343):**
+  **Call shape [`pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L100337):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
@@ -1130,9 +1130,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8d8fa98a07dbc8d8).
 
-- [`document\pdf\pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L90452)
+- [`document\pdf\pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L100458)
 
-  **Call shape [`pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L90452):**
+  **Call shape [`pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L100458):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictClear(input_dict input_key)
@@ -1144,9 +1144,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dcea4bff082ebb68).
 
-- [`document\pdf\pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L91038)
+- [`document\pdf\pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L100999)
 
-  **Call shape [`pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L91038):**
+  **Call shape [`pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L100999):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
@@ -1158,9 +1158,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_28f401304fa125cf).
 
-- [`document\pdf\pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L92086)
+- [`document\pdf\pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L102218)
 
-  **Call shape [`pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L92086):**
+  **Call shape [`pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L102218):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictCreate(input_pdf)
@@ -1172,9 +1172,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e5966116ce8840a5).
 
-- [`document\pdf\pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L90525)
+- [`document\pdf\pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L100492)
 
-  **Call shape [`pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L90525):**
+  **Call shape [`pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L100492):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
@@ -1186,9 +1186,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5311a9a5e732262c).
 
-- [`document\pdf\pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90592)
+- [`document\pdf\pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L100696)
 
-  **Call shape [`pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90592):**
+  **Call shape [`pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L100696):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
@@ -1200,9 +1200,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ff0235f42d6affb6).
 
-- [`document\pdf\pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90458)
+- [`document\pdf\pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L100464)
 
-  **Call shape [`pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90458):**
+  **Call shape [`pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L100464):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
@@ -1214,9 +1214,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9e68e57ff023da41).
 
-- [`document\pdf\pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L90503)
+- [`document\pdf\pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L100514)
 
-  **Call shape [`pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L90503):**
+  **Call shape [`pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L100514):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
@@ -1228,9 +1228,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a413c6aa81077318).
 
-- [`document\pdf\pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L90441)
+- [`document\pdf\pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L100419)
 
-  **Call shape [`pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L90441):**
+  **Call shape [`pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L100419):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
@@ -1242,9 +1242,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2e2523a00a02bf11).
 
-- [`document\pdf\pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L90757)
+- [`document\pdf\pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L100735)
 
-  **Call shape [`pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L90757):**
+  **Call shape [`pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L100735):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
@@ -1256,9 +1256,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7f28308c4830d8da).
 
-- [`document\pdf\pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L90475)
+- [`document\pdf\pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L100430)
 
-  **Call shape [`pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L90475):**
+  **Call shape [`pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L100430):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
@@ -1270,9 +1270,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_33a23cff58521e3b).
 
-- [`document\pdf\pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L91990)
+- [`document\pdf\pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L102136)
 
-  **Call shape [`pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L91990):**
+  **Call shape [`pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L102136):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
@@ -1284,9 +1284,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2a874837a6573db7).
 
-- [`document\pdf\pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90514)
+- [`document\pdf\pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L100447)
 
-  **Call shape [`pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90514):**
+  **Call shape [`pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L100447):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
@@ -1298,9 +1298,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e689e203ad953e3d).
 
-- [`document\pdf\pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L90536)
+- [`document\pdf\pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L100503)
 
-  **Call shape [`pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L90536):**
+  **Call shape [`pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L100503):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
@@ -1312,9 +1312,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8d1da5fc2af4030c).
 
-- [`document\pdf\pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L90492)
+- [`document\pdf\pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L100481)
 
-  **Call shape [`pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L90492):**
+  **Call shape [`pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L100481):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
@@ -1326,9 +1326,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9495b9dd0e11908c).
 
-- [`document\pdf\pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L90745)
+- [`document\pdf\pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L100723)
 
-  **Call shape [`pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L90745):**
+  **Call shape [`pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L100723):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
@@ -1340,9 +1340,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a4de7bb3787b64e7).
 
-- [`document\pdf\pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L90657)
+- [`document\pdf\pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L100593)
 
-  **Call shape [`pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L90657):**
+  **Call shape [`pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L100593):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
@@ -1354,9 +1354,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_de0f585b6029b62d).
 
-- [`document\pdf\pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L90643)
+- [`document\pdf\pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L100551)
 
-  **Call shape [`pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L90643):**
+  **Call shape [`pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L100551):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
@@ -1368,9 +1368,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_abd578f3f8cadc6d).
 
-- [`document\pdf\pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90550)
+- [`document\pdf\pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L100579)
 
-  **Call shape [`pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90550):**
+  **Call shape [`pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L100579):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
@@ -1382,9 +1382,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_75c769e441c49f6c).
 
-- [`document\pdf\pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L90564)
+- [`document\pdf\pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L100710)
 
-  **Call shape [`pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L90564):**
+  **Call shape [`pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L100710):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
@@ -1396,9 +1396,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e794d9a2ffe9cea6).
 
-- [`document\pdf\pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L90627)
+- [`document\pdf\pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L100621)
 
-  **Call shape [`pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L90627):**
+  **Call shape [`pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L100621):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
@@ -1410,9 +1410,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dc5e5c51091c2976).
 
-- [`document\pdf\pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L90606)
+- [`document\pdf\pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L100528)
 
-  **Call shape [`pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L90606):**
+  **Call shape [`pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L100528):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
@@ -1424,9 +1424,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d6c7b222bb8f3fab).
 
-- [`document\pdf\pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L90464)
+- [`document\pdf\pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L100470)
 
-  **Call shape [`pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L90464):**
+  **Call shape [`pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L100470):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
@@ -1438,9 +1438,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_33fedf66778837c9).
 
-- [`document\pdf\pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L90578)
+- [`document\pdf\pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L100565)
 
-  **Call shape [`pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L90578):**
+  **Call shape [`pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L100565):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
@@ -1452,9 +1452,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a592f32ef6534d33).
 
-- [`document\pdf\pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L90685)
+- [`document\pdf\pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L100635)
 
-  **Call shape [`pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L90685):**
+  **Call shape [`pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L100635):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
@@ -1473,9 +1473,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `st` | A document, page, PDF object, dictionary/array, content stream or font. These objects are created in the corresponding document context. |
 | `buffer`, `bytes`, `bufsize`, `s`, `format`, `varargs` | Read/write bytes and length, or an output string/format. The stream retains its position between successive calls. |
 
-- [`document\pdf\pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L92264)
+- [`document\pdf\pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L102410)
 
-  **Call shape [`pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L92264):**
+  **Call shape [`pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L102410):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamClose(input_st)
@@ -1487,9 +1487,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b25329a67df41f71).
 
-- [`document\pdf\pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L91884)
+- [`document\pdf\pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L101862)
 
-  **Call shape [`pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L91884):**
+  **Call shape [`pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L101862):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
@@ -1501,9 +1501,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_73b1d76620870f54).
 
-- [`document\pdf\pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L91872)
+- [`document\pdf\pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L101850)
 
-  **Call shape [`pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L91872):**
+  **Call shape [`pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L101850):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
@@ -1515,9 +1515,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a2721e1c2d10c5d6).
 
-- [`document\pdf\pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L91851)
+- [`document\pdf\pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L101829)
 
-  **Call shape [`pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L91851):**
+  **Call shape [`pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L101829):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
@@ -1537,9 +1537,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe9c9099165e144e).
 
-- [`document\pdf\pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L91385)
+- [`document\pdf\pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L101272)
 
-  **Call shape [`pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L91385):**
+  **Call shape [`pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L101272):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
@@ -1551,9 +1551,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_be635a34b8fe5100).
 
-- [`document\pdf\pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L91858)
+- [`document\pdf\pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L101836)
 
-  **Call shape [`pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L91858):**
+  **Call shape [`pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L101836):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
@@ -1565,9 +1565,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_37f9b05a7022d43a).
 
-- [`document\pdf\pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L91413)
+- [`document\pdf\pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L101335)
 
-  **Call shape [`pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L91413):**
+  **Call shape [`pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L101335):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
@@ -1587,13 +1587,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `width`, `x`, `y`, `x1`, `y1`, `x2`, `y2`, `tx` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `colour`, `fill_colour`, `border_width`, `xradius`, `yradius`, `m`, `sx`, `sy` | Stroke/fill colors, width and path geometry. A matrix/scales transforms coordinates, and even_odd selects the fill rule. |
 
-- [`document\pdf\pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89583)
+- [`document\pdf\pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L99654)
 
   Add a cubic bezier curve to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89583):**
+  **Call shape [`pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L99654):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
@@ -1605,13 +1605,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_1a17667a1f85af20).
 
-- [`document\pdf\pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L89635)
+- [`document\pdf\pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L99708)
 
   Add an ellipse to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L89635):**
+  **Call shape [`pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L99708):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
@@ -1623,13 +1623,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_f413221b3703a0f5).
 
-- [`document\pdf\pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L89932)
+- [`document\pdf\pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L99602)
 
   Add an outline polygon to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L89932):**
+  **Call shape [`pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L99602):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -1641,13 +1641,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_989a3135dd634eb5).
 
-- [`document\pdf\pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89869)
+- [`document\pdf\pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L99738)
 
   Add a quadratic bezier curve to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89869):**
+  **Call shape [`pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L99738):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
@@ -1659,11 +1659,11 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_7c342e1cfffe64f3).
 
-- [`document\pdf\pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L91336)
+- [`document\pdf\pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L101321)
 
   PDF content drawing functions...
 
-  **Call shape [`pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L91336):**
+  **Call shape [`pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L101321):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
@@ -1675,9 +1675,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe05d65dab9bdebe).
 
-- [`document\pdf\pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L92214)
+- [`document\pdf\pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L102360)
 
-  **Call shape [`pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L92214):**
+  **Call shape [`pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L102360):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentEndMarked(input_st)
@@ -1689,9 +1689,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2931cb3a9b38fa9b).
 
-- [`document\pdf\pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L91449)
+- [`document\pdf\pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L101797)
 
-  **Call shape [`pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L91449):**
+  **Call shape [`pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L101797):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
@@ -1703,9 +1703,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e76f9d4d5575d852).
 
-- [`document\pdf\pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L91605)
+- [`document\pdf\pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L101473)
 
-  **Call shape [`pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L91605):**
+  **Call shape [`pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L101473):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
@@ -1717,9 +1717,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a35cc59cd2011c96).
 
-- [`document\pdf\pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L91618)
+- [`document\pdf\pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L101486)
 
-  **Call shape [`pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L91618):**
+  **Call shape [`pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L101486):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
@@ -1731,9 +1731,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f3e2895601f52d91).
 
-- [`document\pdf\pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L92229)
+- [`document\pdf\pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L102375)
 
-  **Call shape [`pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L92229):**
+  **Call shape [`pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L102375):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentRestore(input_st)
@@ -1745,9 +1745,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b98461d5b6852b6d).
 
-- [`document\pdf\pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L92234)
+- [`document\pdf\pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L102380)
 
-  **Call shape [`pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L92234):**
+  **Call shape [`pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L102380):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSave(input_st)
@@ -1759,9 +1759,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_4f83d7353c43eb0f).
 
-- [`document\pdf\pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L91490)
+- [`document\pdf\pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L101358)
 
-  **Call shape [`pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L91490):**
+  **Call shape [`pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L101358):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
@@ -1773,9 +1773,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_717bc506cd33f850).
 
-- [`document\pdf\pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L91541)
+- [`document\pdf\pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L101409)
 
-  **Call shape [`pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L91541):**
+  **Call shape [`pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L101409):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
@@ -1795,11 +1795,11 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `err_cb`, `err_data`, `filename`, `data`, `data_size` | A file/byte contents and I/O, error/password callbacks. User state accompanies each callback. |
 | `font`, `s`, `size` | Font, text, size and layout settings. Wrap_width bounds line wrapping, align selects alignment, and text_width receives measured width. |
 
-- [`document\pdf\ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L90182)
+- [`document\pdf\ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L100138)
 
   Functions...
 
-  **Call shape [`ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L90182):**
+  **Call shape [`ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L100138):**
 
   ```lm2
   document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
@@ -1811,9 +1811,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7cc0b7c7aa248637).
 
-- [`document\pdf\ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L90200)
+- [`document\pdf\ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L100156)
 
-  **Call shape [`ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L90200):**
+  **Call shape [`ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L100156):**
 
   ```lm2
   document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
@@ -1825,9 +1825,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ca483cd1b5c50341).
 
-- [`document\pdf\ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L92385)
+- [`document\pdf\ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L102531)
 
-  **Call shape [`ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L92385):**
+  **Call shape [`ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L102531):**
 
   ```lm2
   document\pdf\pdfio\ttfDelete(input_font)
@@ -1839,9 +1839,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ebe7fc22008a296f).
 
-- [`document\pdf\ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L92343)
+- [`document\pdf\ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L102453)
 
-  **Call shape [`ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L92343):**
+  **Call shape [`ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L102453):**
 
   ```lm2
   document\pdf\pdfio\ttfGetAscent(input_font)
@@ -1853,9 +1853,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_507901e4d377d1b0).
 
-- [`document\pdf\ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L91924)
+- [`document\pdf\ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L101914)
 
-  **Call shape [`ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L91924):**
+  **Call shape [`ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L101914):**
 
   ```lm2
   document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
@@ -1867,9 +1867,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3a08f36611769fa8).
 
-- [`document\pdf\ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L91936)
+- [`document\pdf\ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L101902)
 
-  **Call shape [`ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L91936):**
+  **Call shape [`ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L101902):**
 
   ```lm2
   document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
@@ -1881,9 +1881,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_76b2cc8cc8b4439f).
 
-- [`document\pdf\ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L92283)
+- [`document\pdf\ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L102420)
 
-  **Call shape [`ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L92283):**
+  **Call shape [`ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L102420):**
 
   ```lm2
   document\pdf\pdfio\ttfGetCopyright(input_font)
@@ -1895,9 +1895,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_913a7cbf7661a70c).
 
-- [`document\pdf\ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L92353)
+- [`document\pdf\ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L102463)
 
-  **Call shape [`ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L92353):**
+  **Call shape [`ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L102463):**
 
   ```lm2
   document\pdf\pdfio\ttfGetDescent(input_font)
@@ -1909,9 +1909,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ea56518d38e0bb4c).
 
-- [`document\pdf\ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L91900)
+- [`document\pdf\ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L101878)
 
-  **Call shape [`ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L91900):**
+  **Call shape [`ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L101878):**
 
   ```lm2
   document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
@@ -1923,9 +1923,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_486997861e5fab56).
 
-- [`document\pdf\ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L92288)
+- [`document\pdf\ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L102425)
 
-  **Call shape [`ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L92288):**
+  **Call shape [`ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L102425):**
 
   ```lm2
   document\pdf\pdfio\ttfGetFamily(input_font)
@@ -1937,9 +1937,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_757474180b249c6d).
 
-- [`document\pdf\ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L92334)
+- [`document\pdf\ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L102444)
 
-  **Call shape [`ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L92334):**
+  **Call shape [`ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L102444):**
 
   ```lm2
   document\pdf\pdfio\ttfGetItalicAngle(input_font)
@@ -1951,9 +1951,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_67c414ed3a794da3).
 
-- [`document\pdf\ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L92293)
+- [`document\pdf\ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L102430)
 
-  **Call shape [`ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L92293):**
+  **Call shape [`ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L102430):**
 
   ```lm2
   document\pdf\pdfio\ttfGetPostScriptName(input_font)
@@ -1965,9 +1965,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0fc0d18ddc682644).
 
-- [`document\pdf\ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L92307)
+- [`document\pdf\ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L102505)
 
-  **Call shape [`ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L92307):**
+  **Call shape [`ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L102505):**
 
   ```lm2
   document\pdf\pdfio\ttfGetStretch(input_font)
@@ -1979,9 +1979,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5e93d65b5c61f2d6).
 
-- [`document\pdf\ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L92316)
+- [`document\pdf\ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L102514)
 
-  **Call shape [`ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L92316):**
+  **Call shape [`ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L102514):**
 
   ```lm2
   document\pdf\pdfio\ttfGetStyle(input_font)
@@ -1993,9 +1993,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_59d3d98e69266d4c).
 
-- [`document\pdf\ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92298)
+- [`document\pdf\ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L102435)
 
-  **Call shape [`ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92298):**
+  **Call shape [`ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L102435):**
 
   ```lm2
   document\pdf\pdfio\ttfGetVersion(input_font)
@@ -2007,9 +2007,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe09e61d9d12d481).
 
-- [`document\pdf\ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L92325)
+- [`document\pdf\ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L102523)
 
-  **Call shape [`ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L92325):**
+  **Call shape [`ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L102523):**
 
   ```lm2
   document\pdf\pdfio\ttfGetWeight(input_font)
@@ -2021,9 +2021,9 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_58213007a1871420).
 
-- [`document\pdf\ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L92274)
+- [`document\pdf\ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L102487)
 
-  **Call shape [`ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L92274):**
+  **Call shape [`ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L102487):**
 
   ```lm2
   document\pdf\pdfio\ttfIsFixedPitch(input_font)
@@ -2046,13 +2046,13 @@ Create a page with dimensions and content, then add it to the document. Page num
 | `width`, `height` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `n`, `srcpage`, `dict`, `degrees`, `decode`, `ch` | Page number/source page, parameter dictionary and rotation angle. Decode selects decoding of an opened page stream; ch is used for character width. |
 
-- [`document\pdf\pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L89520)
+- [`document\pdf\pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L99983)
 
   Add a new page to the given pdf
 
   **Result:** new page object
 
-  **Call shape [`pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L89520):**
+  **Call shape [`pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L99983):**
 
   ```lm2
   document\pdf\pdfgen\pdf_append_page(input_pdf)
@@ -2064,13 +2064,13 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_268c763fd31be329).
 
-- [`document\pdf\pdf_height`](../../docs/core_catalog/bindings/document.lm2#L89501)
+- [`document\pdf\pdf_height`](../../docs/core_catalog/bindings/document.lm2#L99964)
 
   Retrieves a PDF document height
 
   **Result:** height of PDF document (in points)
 
-  **Call shape [`pdf_height`](../../docs/core_catalog/bindings/document.lm2#L89501):**
+  **Call shape [`pdf_height`](../../docs/core_catalog/bindings/document.lm2#L99964):**
 
   ```lm2
   document\pdf\pdfgen\pdf_height(input_pdf)
@@ -2082,13 +2082,13 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_0664010e65fe2217).
 
-- [`document\pdf\pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L89839)
+- [`document\pdf\pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L99620)
 
   Adjust the width/height of a specific page
 
   **Result:** < 0 on failure, 0 on success
 
-  **Call shape [`pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L89839):**
+  **Call shape [`pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L99620):**
 
   ```lm2
   document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
@@ -2100,13 +2100,13 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_6c560ee1679af1ca).
 
-- [`document\pdf\pdf_width`](../../docs/core_catalog/bindings/document.lm2#L89508)
+- [`document\pdf\pdf_width`](../../docs/core_catalog/bindings/document.lm2#L99971)
 
   Retrieves a PDF document width
 
   **Result:** width of PDF document (in points)
 
-  **Call shape [`pdf_width`](../../docs/core_catalog/bindings/document.lm2#L89508):**
+  **Call shape [`pdf_width`](../../docs/core_catalog/bindings/document.lm2#L99971):**
 
   ```lm2
   document\pdf\pdfgen\pdf_width(input_pdf)
@@ -2118,9 +2118,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_69504dbf1022ce9e).
 
-- [`document\pdf\pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L91968)
+- [`document\pdf\pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L102114)
 
-  **Call shape [`pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L91968):**
+  **Call shape [`pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L102114):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetSize(input_a)
@@ -2132,9 +2132,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_98004f45defe6c26).
 
-- [`document\pdf\pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L91479)
+- [`document\pdf\pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L101347)
 
-  **Call shape [`pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L91479):**
+  **Call shape [`pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L101347):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
@@ -2146,11 +2146,11 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2403ecd85f2ab93d).
 
-- [`document\pdf\pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L91061)
+- [`document\pdf\pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L101022)
 
   TODO: Add number, array, string, etc. versions of pdfioFileCreateObject?
 
-  **Call shape [`pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L91061):**
+  **Call shape [`pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L101022):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
@@ -2162,9 +2162,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_74341e051cc26654).
 
-- [`document\pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L92105)
+- [`document\pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L102237)
 
-  **Call shape [`pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L92105):**
+  **Call shape [`pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L102237):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
@@ -2176,9 +2176,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0f84f2a6e707f7fe).
 
-- [`document\pdf\pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L91126)
+- [`document\pdf\pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L101087)
 
-  **Call shape [`pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L91126):**
+  **Call shape [`pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L101087):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
@@ -2190,9 +2190,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2ab1f53e766b754d).
 
-- [`document\pdf\pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L91108)
+- [`document\pdf\pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L101069)
 
-  **Call shape [`pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L91108):**
+  **Call shape [`pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L101069):**
 
   ```lm2
   document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
@@ -2204,9 +2204,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3083fee127addc05).
 
-- [`document\pdf\pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L92204)
+- [`document\pdf\pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L102350)
 
-  **Call shape [`pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L92204):**
+  **Call shape [`pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L102350):**
 
   ```lm2
   document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
@@ -2218,9 +2218,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1e072020267469b5).
 
-- [`document\pdf\pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91265)
+- [`document\pdf\pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L101243)
 
-  **Call shape [`pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91265):**
+  **Call shape [`pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L101243):**
 
   ```lm2
   document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
@@ -2232,9 +2232,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_efb75499db865525).
 
-- [`document\pdf\ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L92348)
+- [`document\pdf\ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L102458)
 
-  **Call shape [`ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L92348):**
+  **Call shape [`ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L102458):**
 
   ```lm2
   document\pdf\pdfio\ttfGetCapHeight(input_font)
@@ -2246,9 +2246,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_758866442027eea6).
 
-- [`document\pdf\ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L91912)
+- [`document\pdf\ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L101890)
 
-  **Call shape [`ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L91912):**
+  **Call shape [`ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L101890):**
 
   ```lm2
   document\pdf\pdfio\ttfGetWidth(input_font input_ch)
@@ -2260,9 +2260,9 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_50a773a03e338300).
 
-- [`document\pdf\ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L92368)
+- [`document\pdf\ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L102478)
 
-  **Call shape [`ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L92368):**
+  **Call shape [`ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L102478):**
 
   ```lm2
   document\pdf\pdfio\ttfGetXHeight(input_font)
@@ -2284,7 +2284,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: pdf
+        @document\pdf\pdfgen\const_struct_pdf_doc: pdf
         return: float
         run:
             return: document\pdf\pdf_width(pdf)
@@ -2302,7 +2302,7 @@ Conditions of this example:
 
 The check expects the native result: `300.0`.
 
-[LMX example](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -2316,7 +2316,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.pdfio_array_t: a
+        @document\pdf\pdfio\pdfio_array_t: a
         return: size_t
         run:
             return: document\pdf\pdfioArrayGetSize(a)
@@ -2335,7 +2335,7 @@ Conditions of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -2350,13 +2350,13 @@ Select a font, size and placement settings before writing text. Width measuremen
 | `tx`, `ty`, `xoff`, `yoff`, `height` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `unicode`, `font`, `s`, `size`, `name`, `text`, `spacing`, `font_name` | Font, text, size and layout settings. Wrap_width bounds line wrapping, align selects alignment, and text_width receives measured width. |
 
-- [`document\pdf\pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L89607)
+- [`document\pdf\pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L99565)
 
   Add a text string to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L89607):**
+  **Call shape [`pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L99565):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
@@ -2368,13 +2368,13 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_030ad8ee2780a076).
 
-- [`document\pdf\pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L89992)
+- [`document\pdf\pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L99541)
 
   Add a text string to the document, making it wrap if it is too long
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L89992):**
+  **Call shape [`pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L99541):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
@@ -2386,13 +2386,13 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_8fc3a9675c1fc27c).
 
-- [`document\pdf\pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L89769)
+- [`document\pdf\pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L99497)
 
   Calculate the width of a given string in the current font
 
   **Result:** < 0 on failure, 0 on success
 
-  **Call shape [`pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L89769):**
+  **Call shape [`pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L99497):**
 
   ```lm2
   document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
@@ -2404,13 +2404,13 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_c6041e80ea268b49).
 
-- [`document\pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L89962)
+- [`document\pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L99475)
 
   Sets the font to use for text objects. Default value is Times-Roman if this function is not called. Note: The font selection should be done before text is output, and will remain until pdf_set_font is called again.
 
   **Result:** < 0 on failure, 0 on success
 
-  **Call shape [`pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L89962):**
+  **Call shape [`pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L99475):**
 
   ```lm2
   document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
@@ -2422,9 +2422,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_5281e01e5fb4f699).
 
-- [`document\pdf\pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L90252)
+- [`document\pdf\pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L100218)
 
-  **Call shape [`pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L90252):**
+  **Call shape [`pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L100218):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
@@ -2436,9 +2436,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d88155222432ef01).
 
-- [`document\pdf\pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L90360)
+- [`document\pdf\pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L100309)
 
-  **Call shape [`pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L90360):**
+  **Call shape [`pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L100309):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
@@ -2450,9 +2450,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ad8f8df992374a2f).
 
-- [`document\pdf\pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L91574)
+- [`document\pdf\pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L101442)
 
-  **Call shape [`pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L91574):**
+  **Call shape [`pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L101442):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
@@ -2464,9 +2464,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6401884f7c91839b).
 
-- [`document\pdf\pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L91399)
+- [`document\pdf\pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L101286)
 
-  **Call shape [`pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L91399):**
+  **Call shape [`pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L101286):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
@@ -2478,9 +2478,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_03b7d4f811c0fc36).
 
-- [`document\pdf\pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L91530)
+- [`document\pdf\pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L101398)
 
-  **Call shape [`pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L91530):**
+  **Call shape [`pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L101398):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
@@ -2492,9 +2492,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_29f7c0baad9d8d47).
 
-- [`document\pdf\pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L91455)
+- [`document\pdf\pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L101803)
 
-  **Call shape [`pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L91455):**
+  **Call shape [`pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L101803):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
@@ -2506,9 +2506,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_4da7e77588c4850a).
 
-- [`document\pdf\pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L91467)
+- [`document\pdf\pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L101815)
 
-  **Call shape [`pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L91467):**
+  **Call shape [`pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L101815):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
@@ -2520,9 +2520,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3f51cac8b6bee61d).
 
-- [`document\pdf\pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L91563)
+- [`document\pdf\pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L101431)
 
-  **Call shape [`pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L91563):**
+  **Call shape [`pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L101431):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
@@ -2534,9 +2534,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_50dd6ba19cf64f1c).
 
-- [`document\pdf\pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L91580)
+- [`document\pdf\pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L101448)
 
-  **Call shape [`pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L91580):**
+  **Call shape [`pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L101448):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
@@ -2548,9 +2548,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_27099eb5337c6964).
 
-- [`document\pdf\pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L91552)
+- [`document\pdf\pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L101420)
 
-  **Call shape [`pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L91552):**
+  **Call shape [`pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L101420):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
@@ -2562,9 +2562,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2ba44347923507e0).
 
-- [`document\pdf\pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L92244)
+- [`document\pdf\pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L102390)
 
-  **Call shape [`pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L92244):**
+  **Call shape [`pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L102390):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextBegin(input_st)
@@ -2576,9 +2576,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_bd3e56e483ff65c1).
 
-- [`document\pdf\pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L92249)
+- [`document\pdf\pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L102395)
 
-  **Call shape [`pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L92249):**
+  **Call shape [`pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L102395):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextEnd(input_st)
@@ -2590,9 +2590,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_08756c8eda5dfd77).
 
-- [`document\pdf\pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L91239)
+- [`document\pdf\pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L101205)
 
-  **Call shape [`pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L91239):**
+  **Call shape [`pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L101205):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
@@ -2604,9 +2604,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7c49212f4010fba2).
 
-- [`document\pdf\pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L91625)
+- [`document\pdf\pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L101493)
 
-  **Call shape [`pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L91625):**
+  **Call shape [`pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L101493):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
@@ -2618,9 +2618,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2a9729c147729077).
 
-- [`document\pdf\pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91632)
+- [`document\pdf\pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L101500)
 
-  **Call shape [`pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91632):**
+  **Call shape [`pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L101500):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
@@ -2632,9 +2632,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_103b6013ebcf958c).
 
-- [`document\pdf\pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L92254)
+- [`document\pdf\pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L102400)
 
-  **Call shape [`pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L92254):**
+  **Call shape [`pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L102400):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextNewLine(input_st)
@@ -2646,9 +2646,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_24b7490dcaf81833).
 
-- [`document\pdf\pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L91670)
+- [`document\pdf\pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L101693)
 
-  **Call shape [`pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L91670):**
+  **Call shape [`pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L101693):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
@@ -2668,9 +2668,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5b95c2427c2d51dc).
 
-- [`document\pdf\pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L92259)
+- [`document\pdf\pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L102405)
 
-  **Call shape [`pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L92259):**
+  **Call shape [`pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L102405):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextNextLine(input_st)
@@ -2682,9 +2682,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_75cd13b37193d279).
 
-- [`document\pdf\pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L91303)
+- [`document\pdf\pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L101743)
 
-  **Call shape [`pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L91303):**
+  **Call shape [`pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L101743):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
@@ -2696,9 +2696,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_56b6686b30dd04be).
 
-- [`document\pdf\pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L91321)
+- [`document\pdf\pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L101761)
 
-  **Call shape [`pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L91321):**
+  **Call shape [`pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L101761):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
@@ -2718,9 +2718,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_65eedb18d8721ca4).
 
-- [`document\pdf\pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L90481)
+- [`document\pdf\pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L100436)
 
-  **Call shape [`pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L90481):**
+  **Call shape [`pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L100436):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
@@ -2732,9 +2732,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_450b4d135b979dfd).
 
-- [`document\pdf\pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L90613)
+- [`document\pdf\pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L100535)
 
-  **Call shape [`pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L90613):**
+  **Call shape [`pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L100535):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
@@ -2754,9 +2754,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7ded590aebc08b0b).
 
-- [`document\pdf\pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L90769)
+- [`document\pdf\pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L100747)
 
-  **Call shape [`pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L90769):**
+  **Call shape [`pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L100747):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
@@ -2768,9 +2768,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8970ad8773ffa630).
 
-- [`document\pdf\pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90956)
+- [`document\pdf\pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L100934)
 
-  **Call shape [`pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90956):**
+  **Call shape [`pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L100934):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
@@ -2782,9 +2782,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_62d9dbc86026d62f).
 
-- [`document\pdf\pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90864)
+- [`document\pdf\pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L100864)
 
-  **Call shape [`pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90864):**
+  **Call shape [`pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L100864):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
@@ -2796,9 +2796,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_541b7818418f4d20).
 
-- [`document\pdf\pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L90786)
+- [`document\pdf\pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L100775)
 
-  **Call shape [`pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L90786):**
+  **Call shape [`pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L100775):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
@@ -2810,9 +2810,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_abf103b33629f376).
 
-- [`document\pdf\pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L90698)
+- [`document\pdf\pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L100648)
 
-  **Call shape [`pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L90698):**
+  **Call shape [`pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L100648):**
 
   ```lm2
   document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
@@ -2824,9 +2824,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_594e29f8a624b1d9).
 
-- [`document\pdf\pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L91837)
+- [`document\pdf\pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L101705)
 
-  **Call shape [`pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L91837):**
+  **Call shape [`pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L101705):**
 
   ```lm2
   document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
@@ -2838,9 +2838,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9577cb75de8d6e2a).
 
-- [`document\pdf\pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L90797)
+- [`document\pdf\pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L100764)
 
-  **Call shape [`pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L90797):**
+  **Call shape [`pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L100764):**
 
   ```lm2
   document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
@@ -2860,9 +2860,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c9bc6f4ed40c468d).
 
-- [`document\pdf\ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L92358)
+- [`document\pdf\ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L102468)
 
-  **Call shape [`ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L92358):**
+  **Call shape [`ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L102468):**
 
   ```lm2
   document\pdf\pdfio\ttfGetMaxChar(input_font)
@@ -2874,9 +2874,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c1df1181096df88e).
 
-- [`document\pdf\ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L92363)
+- [`document\pdf\ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L102473)
 
-  **Call shape [`ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L92363):**
+  **Call shape [`ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L102473):**
 
   ```lm2
   document\pdf\pdfio\ttfGetMinChar(input_font)
@@ -2888,9 +2888,9 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_80748c972ef52cd0).
 
-- [`document\pdf\ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L92377)
+- [`document\pdf\ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L102496)
 
-  **Call shape [`ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L92377):**
+  **Call shape [`ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L102496):**
 
   ```lm2
   document\pdf\pdfio\ttfGetNumFonts(input_font)
@@ -2914,13 +2914,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 | `colour`, `border_width`, `even_odd`, `fill_colour`, `m`, `stroke_colour`, `stroke_width`, `radius` | Stroke/fill colors, width and path geometry. A matrix/scales transforms coordinates, and even_odd selects the fill rule. |
 | `g`, `r`, `b`, `num_colors`, `name`, `c`, `m`, `k` | RGB/CMYK components, color-space settings or an array of drawing commands with its operation count. |
 
-- [`document\pdf\pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L89747)
+- [`document\pdf\pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L99928)
 
   Add a barcode to the document
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L89747):**
+  **Call shape [`pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L99928):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
@@ -2932,13 +2932,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_2c32cb1db1b808a6).
 
-- [`document\pdf\pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L89895)
+- [`document\pdf\pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L99881)
 
   Add a circle to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L89895):**
+  **Call shape [`pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L99881):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
@@ -2950,13 +2950,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_b30090617c8d9753).
 
-- [`document\pdf\pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L89821)
+- [`document\pdf\pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L99952)
 
   Add a custom path to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L89821):**
+  **Call shape [`pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L99952):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
@@ -2968,13 +2968,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_ca42ffc3b9d6c9a9).
 
-- [`document\pdf\pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L89919)
+- [`document\pdf\pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L99589)
 
   Add a filled polygon to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L89919):**
+  **Call shape [`pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L99589):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -2986,13 +2986,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_75e90b0934ed70ed).
 
-- [`document\pdf\pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89705)
+- [`document\pdf\pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L99841)
 
   Add a filled rectangle to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89705):**
+  **Call shape [`pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L99841):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -3004,13 +3004,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_b2271a8e19431571).
 
-- [`document\pdf\pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L89680)
+- [`document\pdf\pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L99816)
 
   Add a line to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L89680):**
+  **Call shape [`pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L99816):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
@@ -3022,13 +3022,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_02378b6a48c3d7be).
 
-- [`document\pdf\pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89719)
+- [`document\pdf\pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L99855)
 
   Add an outline rectangle to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape [`pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89719):**
+  **Call shape [`pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L99855):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -3040,13 +3040,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_0fc9f8b49fc9e63b).
 
-- [`document\pdf\pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L89797)
+- [`document\pdf\pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L99766)
 
   Add a raw 24 bit per pixel RGB buffer as an image to the document
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L89797):**
+  **Call shape [`pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L99766):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
@@ -3058,11 +3058,11 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_61b9e555f702f33d).
 
-- [`document\pdf\pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L91086)
+- [`document\pdf\pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L101047)
 
   Functions...
 
-  **Call shape [`pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L91086):**
+  **Call shape [`pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L101047):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
@@ -3074,9 +3074,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6a19a7e1fd01e939).
 
-- [`document\pdf\pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L91183)
+- [`document\pdf\pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L101130)
 
-  **Call shape [`pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L91183):**
+  **Call shape [`pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L101130):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
@@ -3088,9 +3088,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0cc06e5fcf141931).
 
-- [`document\pdf\pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L91151)
+- [`document\pdf\pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L101112)
 
-  **Call shape [`pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L91151):**
+  **Call shape [`pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L101112):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
@@ -3102,9 +3102,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d8c292ef14facb46).
 
-- [`document\pdf\pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L91213)
+- [`document\pdf\pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L101160)
 
-  **Call shape [`pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L91213):**
+  **Call shape [`pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L101160):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
@@ -3116,9 +3116,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c0d0ef9dd3498f50).
 
-- [`document\pdf\pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L91165)
+- [`document\pdf\pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L101174)
 
-  **Call shape [`pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L91165):**
+  **Call shape [`pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L101174):**
 
   ```lm2
   document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
@@ -3130,9 +3130,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b18764a8e7aae02e).
 
-- [`document\pdf\pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L91277)
+- [`document\pdf\pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L101717)
 
-  **Call shape [`pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L91277):**
+  **Call shape [`pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L101717):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
@@ -3144,9 +3144,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_736ccbbdc5748892).
 
-- [`document\pdf\pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L91283)
+- [`document\pdf\pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L101723)
 
-  **Call shape [`pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L91283):**
+  **Call shape [`pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L101723):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
@@ -3158,9 +3158,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_62290b2cd4956539).
 
-- [`document\pdf\pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L91289)
+- [`document\pdf\pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L101729)
 
-  **Call shape [`pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L91289):**
+  **Call shape [`pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L101729):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
@@ -3172,9 +3172,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8a825eddf831991a).
 
-- [`document\pdf\pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L92219)
+- [`document\pdf\pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L102365)
 
-  **Call shape [`pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L92219):**
+  **Call shape [`pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L102365):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathClose(input_st)
@@ -3186,9 +3186,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2b074edc7cba1d7b).
 
-- [`document\pdf\pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L91825)
+- [`document\pdf\pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L101675)
 
-  **Call shape [`pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L91825):**
+  **Call shape [`pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L101675):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
@@ -3200,9 +3200,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2400790a543ab6c5).
 
-- [`document\pdf\pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L91769)
+- [`document\pdf\pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L101619)
 
-  **Call shape [`pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L91769):**
+  **Call shape [`pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L101619):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
@@ -3214,9 +3214,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_05c139fa17f813f9).
 
-- [`document\pdf\pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L91786)
+- [`document\pdf\pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L101636)
 
-  **Call shape [`pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L91786):**
+  **Call shape [`pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L101636):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
@@ -3228,9 +3228,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_59db04057fa6c94d).
 
-- [`document\pdf\pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L92224)
+- [`document\pdf\pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L102370)
 
-  **Call shape [`pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L92224):**
+  **Call shape [`pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L102370):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathEnd(input_st)
@@ -3242,9 +3242,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_142547a1f5f81c48).
 
-- [`document\pdf\pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L91645)
+- [`document\pdf\pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L101513)
 
-  **Call shape [`pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L91645):**
+  **Call shape [`pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L101513):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
@@ -3256,9 +3256,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6dc1da7d167950b7).
 
-- [`document\pdf\pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91652)
+- [`document\pdf\pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L101520)
 
-  **Call shape [`pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91652):**
+  **Call shape [`pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L101520):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
@@ -3270,9 +3270,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7151ed5598ab2762).
 
-- [`document\pdf\pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L91803)
+- [`document\pdf\pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L101653)
 
-  **Call shape [`pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L91803):**
+  **Call shape [`pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L101653):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
@@ -3284,9 +3284,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_21145a614bd24101).
 
-- [`document\pdf\pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L91686)
+- [`document\pdf\pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L101536)
 
-  **Call shape [`pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L91686):**
+  **Call shape [`pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L101536):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
@@ -3298,9 +3298,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_69971e4747beb8d0).
 
-- [`document\pdf\pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91743)
+- [`document\pdf\pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L101593)
 
-  **Call shape [`pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91743):**
+  **Call shape [`pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L101593):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
@@ -3312,9 +3312,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f23cadd76c510abc).
 
-- [`document\pdf\pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91501)
+- [`document\pdf\pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L101369)
 
-  **Call shape [`pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91501):**
+  **Call shape [`pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L101369):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
@@ -3326,9 +3326,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5c45572c435e16bc).
 
-- [`document\pdf\pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91701)
+- [`document\pdf\pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L101551)
 
-  **Call shape [`pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91701):**
+  **Call shape [`pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L101551):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
@@ -3340,9 +3340,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0941b04df0008f97).
 
-- [`document\pdf\pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L91507)
+- [`document\pdf\pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L101375)
 
-  **Call shape [`pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L91507):**
+  **Call shape [`pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L101375):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
@@ -3354,9 +3354,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3617514c1a1f72d2).
 
-- [`document\pdf\pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91709)
+- [`document\pdf\pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L101559)
 
-  **Call shape [`pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91709):**
+  **Call shape [`pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L101559):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
@@ -3368,9 +3368,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6fa5184ba3e03fa0).
 
-- [`document\pdf\pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91368)
+- [`document\pdf\pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L101255)
 
-  **Call shape [`pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91368):**
+  **Call shape [`pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L101255):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
@@ -3382,9 +3382,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_14e2a08904d3f6f9).
 
-- [`document\pdf\pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L91425)
+- [`document\pdf\pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L101773)
 
-  **Call shape [`pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L91425):**
+  **Call shape [`pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L101773):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
@@ -3396,9 +3396,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a1aa5ddfe4ff2e85).
 
-- [`document\pdf\pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L91437)
+- [`document\pdf\pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L101785)
 
-  **Call shape [`pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L91437):**
+  **Call shape [`pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L101785):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
@@ -3410,9 +3410,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_71e76462834d4d55).
 
-- [`document\pdf\pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L91591)
+- [`document\pdf\pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L101459)
 
-  **Call shape [`pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L91591):**
+  **Call shape [`pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L101459):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
@@ -3424,9 +3424,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_eb2a06a86ad24845).
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91752)
+- [`document\pdf\pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L101602)
 
-  **Call shape [`pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91752):**
+  **Call shape [`pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L101602):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
@@ -3438,9 +3438,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_326b2d5f095e7a9d).
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91513)
+- [`document\pdf\pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L101381)
 
-  **Call shape [`pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91513):**
+  **Call shape [`pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L101381):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
@@ -3452,9 +3452,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8edeff5831e9d58b).
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91717)
+- [`document\pdf\pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L101567)
 
-  **Call shape [`pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91717):**
+  **Call shape [`pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L101567):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
@@ -3466,9 +3466,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_453b81892e90f9cf).
 
-- [`document\pdf\pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L91519)
+- [`document\pdf\pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L101387)
 
-  **Call shape [`pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L91519):**
+  **Call shape [`pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L101387):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
@@ -3480,9 +3480,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8e84516cba91447b).
 
-- [`document\pdf\pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91725)
+- [`document\pdf\pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L101575)
 
-  **Call shape [`pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91725):**
+  **Call shape [`pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L101575):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
@@ -3494,9 +3494,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c4ab5b17c9b3613d).
 
-- [`document\pdf\pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91374)
+- [`document\pdf\pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L101261)
 
-  **Call shape [`pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91374):**
+  **Call shape [`pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L101261):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
@@ -3508,9 +3508,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe6fac3cc55937cb).
 
-- [`document\pdf\pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L92239)
+- [`document\pdf\pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L102385)
 
-  **Call shape [`pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L92239):**
+  **Call shape [`pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L102385):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentStroke(input_st)
@@ -3522,9 +3522,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_67d88a5d3f4d66eb).
 
-- [`document\pdf\pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L90719)
+- [`document\pdf\pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L100669)
 
-  **Call shape [`pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L90719):**
+  **Call shape [`pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L100669):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
@@ -3536,9 +3536,9 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_01ea15476b91ddce).
 
-- [`document\pdf\pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L90732)
+- [`document\pdf\pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L100682)
 
-  **Call shape [`pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L90732):**
+  **Call shape [`pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L100682):**
 
   ```lm2
   document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
@@ -3550,11 +3550,11 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6091de99c0c3604e).
 
-- [`document\pdf\pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L90671)
+- [`document\pdf\pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L100607)
 
   Page dictionary helpers...
 
-  **Call shape [`pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L90671):**
+  **Call shape [`pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L100607):**
 
   ```lm2
   document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
@@ -3577,13 +3577,13 @@ Create an image from a file or pixel array, attach it to page resources and plac
 | `x`, `y`, `display_width`, `display_height`, `width`, `height` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `data`, `interpolate`, `len`, `color_data`, `w`, `h`, `width`, `height` | Source pixels with dimensions/channel count or an image file. Alpha describes transparency; interpolate selects interpolation when scaling. |
 
-- [`document\pdf\pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L90018)
+- [`document\pdf\pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L99680)
 
   Add image data as an image to the document. Image data must be one of: JPEG, PNG, PPM or BMP formats
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L90018):**
+  **Call shape [`pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L99680):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
@@ -3595,13 +3595,13 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_36152f0243ee3de4).
 
-- [`document\pdf\pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L90042)
+- [`document\pdf\pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L99790)
 
   Add an image file as an image to the document. Support image formats: JPEG, PNG, BMP & PPM
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape [`pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L90042):**
+  **Call shape [`pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L99790):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
@@ -3613,9 +3613,9 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_6f284dd1c94adb4f).
 
-- [`document\pdf\pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L91356)
+- [`document\pdf\pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L101306)
 
-  **Call shape [`pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L91356):**
+  **Call shape [`pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L101306):**
 
   ```lm2
   document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
@@ -3627,9 +3627,9 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f804db2d77f5232a).
 
-- [`document\pdf\pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90924)
+- [`document\pdf\pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L100918)
 
-  **Call shape [`pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90924):**
+  **Call shape [`pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L100918):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
@@ -3641,9 +3641,9 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_bcd8ecace4475d34).
 
-- [`document\pdf\pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90851)
+- [`document\pdf\pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L100851)
 
-  **Call shape [`pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90851):**
+  **Call shape [`pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L100851):**
 
   ```lm2
   document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
@@ -3655,11 +3655,11 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a680ea7c40fe031f).
 
-- [`document\pdf\pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L92185)
+- [`document\pdf\pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L102322)
 
   Image object helpers...
 
-  **Call shape [`pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L92185):**
+  **Call shape [`pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L102322):**
 
   ```lm2
   document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
@@ -3671,9 +3671,9 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_663a1ea8da87e7af).
 
-- [`document\pdf\pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L92152)
+- [`document\pdf\pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L102280)
 
-  **Call shape [`pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L92152):**
+  **Call shape [`pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L102280):**
 
   ```lm2
   document\pdf\pdfio\pdfioImageGetHeight(input_obj)
@@ -3685,9 +3685,9 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e08c9a4261551b90).
 
-- [`document\pdf\pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L92157)
+- [`document\pdf\pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L102285)
 
-  **Call shape [`pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L92157):**
+  **Call shape [`pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L102285):**
 
   ```lm2
   document\pdf\pdfio\pdfioImageGetWidth(input_obj)
@@ -3699,9 +3699,9 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a8bfb63f2398818a).
 
-- [`document\pdf\pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L90705)
+- [`document\pdf\pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L100655)
 
-  **Call shape [`pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L90705):**
+  **Call shape [`pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L100655):**
 
   ```lm2
   document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
@@ -3723,13 +3723,13 @@ A bookmark connects a label to a document location and can belong to a bookmark 
 | `pdf`, `page` | A document, page, PDF object, dictionary/array, content stream or font. These objects are created in the corresponding document context. |
 | `parent`, `name`, `page` | Parent bookmark, caption and target page. Parent determines the new entry’s place in the navigation tree. |
 
-- [`document\pdf\pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L89654)
+- [`document\pdf\pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L99900)
 
   Add a bookmark to the document
 
   **Result:** < 0 on failure, new bookmark id on success
 
-  **Call shape [`pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L89654):**
+  **Call shape [`pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L99900):**
 
   ```lm2
   document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)

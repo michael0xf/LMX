@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pid` | `@c.PIDController` | — |
+| `pid` | `@PIDController` | — |
 
 ```c
 void PIDController_Init ( PIDController * pid )
@@ -21,7 +21,7 @@ void PIDController_Init ( PIDController * pid )
 
 **Native result:** `void`.
 
-**Call shape [`PIDController_Init`](../control.lm2#L25):**
+**Call shape [`PIDController_Init`](../control.lm2#L35):**
 
 ```lm2
 control\pid\PIDController_Init(input_pid)
@@ -41,9 +41,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pid` | `@c.PIDController` | — |
+| `pid` | `@PIDController` | — |
 | `setpoint` | `float` | — |
 | `measurement` | `float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float PIDController_Update ( PIDController * pid , float setpoint , float measurement )
@@ -51,7 +53,7 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 
 **Native result:** `float`.
 
-**Call shape [`PIDController_Update`](../control.lm2#L16):**
+**Call shape [`PIDController_Update`](../control.lm2#L26):**
 
 ```lm2
 control\pid\PIDController_Update(input_pid input_setpoint input_measurement)

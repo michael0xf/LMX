@@ -4,6 +4,7 @@ C99Help_control_extra_libcanard:
     []char: component "control_extra:libcanard"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/control_extra_libcanard.lmx"
     []char: methodGuide "help/control_extra_libcanard.md#method-capi_15f79afcd27ddaef"
     Brief:
@@ -13,8 +14,8 @@ C99Help_control_extra_libcanard:
         []char: nativeSymbol "canard_v0_crc_seed_from_data_type_signature"
         []char: cDeclaration "uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )"
         []char: nativeResult "uint16_t"
-        []char: resultModel "c.uint16_t"
-        []char: adapterResult "c.uint16_t"
+        []char: resultModel "uint16_t"
+        []char: adapterResult "uint16_t"
         []char: version "5.0.0"
         []char: license "MIT AND CC0-1.0 (embedded splitmix64 algorithm)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_control_extra_libcanard:
     ---
     Examples:
         usage:
-            c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
-            return: c.uint16_t
+            const_uint64_t: data_type_signature
+            return: uint16_t
             run:
                 return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
     ---
@@ -54,11 +55,11 @@ C99Help_control_extra_libcanard:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the v0 CRC seed for an all-zero 64-bit data-type signature."
         behavior:
-            c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: data_type_signature
+            const_uint64_t: data_type_signature
             return: int
             check:
-                c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315: input00_00 data_type_signature
-                c.uint16_t: actual00 C99Help_control_extra_libcanard\Examples\usage\run(input00_00)
+                const_uint64_t: input00_00 data_type_signature
+                uint16_t: actual00 C99Help_control_extra_libcanard\Examples\usage\run(input00_00)
                 if: actual00 != (12606)
                     return: 0
                 return: 1

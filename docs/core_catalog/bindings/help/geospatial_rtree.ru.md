@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
+
+**Тип результата LMX:** `@struct_rtree`.
 
 ```c
 struct rtree * rtree_clone ( struct rtree * tr )
@@ -23,9 +25,9 @@ rtree_clone мгновенно копирует btree.
 
 Эта операция использует затенение/копирование при записи.
 
-**Native result:** `struct rtree *`.
+**Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_clone`](../geo.lm2#L3600):**
+**Форма вызова [`rtree_clone`](../geo.lm2#L4335):**
 
 ```lm2
 geo\rtree\rtree_clone(input_tr)
@@ -43,7 +45,9 @@ geo\rtree\rtree_clone(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
+| `tr` | `@const_struct_rtree` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t rtree_count ( const struct rtree * tr )
@@ -51,9 +55,9 @@ size_t rtree_count ( const struct rtree * tr )
 
 rtree_count возвращает количество элементов в дереве.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`rtree_count`](../geo.lm2#L3589):**
+**Форма вызова [`rtree_count`](../geo.lm2#L4324):**
 
 ```lm2
 geo\rtree\rtree_count(input_tr)
@@ -71,10 +75,12 @@ geo\rtree\rtree_count(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
+| `tr` | `@struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -86,9 +92,9 @@ rtree_delete удаляет элемент из дерева.
 
 Возвращает false, если системе не хватает memory.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_delete`](../geo.lm2#L3679):**
+**Форма вызова [`rtree_delete`](../geo.lm2#L4253):**
 
 ```lm2
 geo\rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -106,12 +112,14 @@ geo\rtree\rtree_delete(input_tr input_min input_max input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
-| `compare` | `c.lmx_geospatial_rtree_int_readonly_void_a_readonly_void_b_void_udata_3df584d686` | — |
+| `tr` | `@struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `data` | `const_void_ptr` | — |
+| `compare` | `rtree_delete_with_comparator_compare_callback` | — |
 | `udata` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )
@@ -121,9 +129,9 @@ rtree_delete_with_comparator удаляет элемент из дерева. П
 
 Возвращает false, если системе не хватает memory.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L3711):**
+**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L4236):**
 
 ```lm2
 geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -141,7 +149,7 @@ geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 
 ```c
 void rtree_free ( struct rtree * tr )
@@ -149,9 +157,9 @@ void rtree_free ( struct rtree * tr )
 
 rtree_free освобождает rtree
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_free`](../geo.lm2#L3609):**
+**Форма вызова [`rtree_free`](../geo.lm2#L4344):**
 
 ```lm2
 geo\rtree\rtree_free(input_tr)
@@ -169,10 +177,12 @@ geo\rtree\rtree_free(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
+| `tr` | `@struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -186,9 +196,9 @@ rtree_insert вставляет элемент в дерево.
 
 Возвращает false, если системе не хватает memory.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_insert`](../geo.lm2#L3688):**
+**Форма вызова [`rtree_insert`](../geo.lm2#L4262):**
 
 ```lm2
 geo\rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -206,6 +216,8 @@ geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 
 Без аргументов.
 
+**Тип результата LMX:** `@struct_rtree`.
+
 ```c
 struct rtree * rtree_new ( void )
 ```
@@ -214,9 +226,9 @@ rtree_new возвращает новое дерево.
 
 Возвращает NULL, если в системе недостаточно memory.
 
-**Native result:** `struct rtree *`.
+**Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_new`](../geo.lm2#L3760):**
+**Форма вызова [`rtree_new`](../geo.lm2#L4313):**
 
 ```lm2
 geo\rtree\rtree_new()
@@ -234,8 +246,10 @@ geo\rtree\rtree_new()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc` | `c.lmx_geospatial_rtree_void_size_t_13154702a6` | — |
-| `free` | `c.lmx_geospatial_rtree_void_void_8990912009` | — |
+| `malloc` | `allocator` | — |
+| `free` | `rtree_new_with_allocator_free_callback` | — |
+
+**Тип результата LMX:** `@struct_rtree`.
 
 ```c
 struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )
@@ -245,9 +259,9 @@ rtree_new возвращает новое дерево с использован
 
 Возвращает NULL, если в системе недостаточно memory.
 
-**Native result:** `struct rtree *`.
+**Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L3750):**
+**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L4181):**
 
 ```lm2
 geo\rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -265,7 +279,7 @@ geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
@@ -273,9 +287,9 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 
 устарел
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L3615):**
+**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L4350):**
 
 ```lm2
 geo\rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -293,7 +307,7 @@ geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 | `min` | `@double` | — |
 | `max` | `@double` | — |
 
@@ -303,9 +317,9 @@ void rtree_rect ( struct rtree * tr , double * min , double * max )
 
 rtree_rect возвращает MBR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_rect`](../geo.lm2#L3737):**
+**Форма вызова [`rtree_rect`](../geo.lm2#L4288):**
 
 ```lm2
 geo\rtree\rtree_rect(input_tr input_min input_max)
@@ -323,8 +337,8 @@ geo\rtree\rtree_rect(input_tr input_min input_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
-| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `tr` | `@const_struct_rtree` | — |
+| `iter` | `rtree_scan_iter_callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -335,9 +349,9 @@ rtree_scan перебирает каждый элемент в дереве.
 
 Возврат false из iter остановит сканирование.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_scan`](../geo.lm2#L3647):**
+**Форма вызова [`rtree_scan`](../geo.lm2#L4213):**
 
 ```lm2
 geo\rtree\rtree_scan(input_tr input_iter input_udata)
@@ -355,10 +369,10 @@ geo\rtree\rtree_scan(input_tr input_iter input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
-| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
-| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `tr` | `@const_struct_rtree` | — |
+| `min` | `const_double_ptr` | — |
+| `max` | `const_double_ptr` | — |
+| `iter` | `rtree_search_iter_callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -369,9 +383,9 @@ rtree_search выполняет поиск в дереве и перебирае
 
 Возврат false из iter остановит поиск.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_search`](../geo.lm2#L3633):**
+**Форма вызова [`rtree_search`](../geo.lm2#L4199):**
 
 ```lm2
 geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -389,9 +403,9 @@ geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
-| `clone` | `c.lmx_geospatial_rtree_bool_readonly_void_item_void_into_void_udata_7b7b6d0d4a` | — |
-| `free` | `c.lmx_geospatial_rtree_void_readonly_void_item_void_udata_36acc7ee37` | — |
+| `tr` | `@struct_rtree` | — |
+| `clone` | `rtree_set_item_callbacks_clone_callback` | — |
+| `free` | `rtree_set_item_callbacks_free_callback` | — |
 
 ```c
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
@@ -403,9 +417,9 @@ rtree_set_item_callbacks устанавливает клон элемента и
 
 function клонирования должна возвращать true, если клонирование удалось, или false, если в системе недостаточно memory.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L3662):**
+**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L4303):**
 
 ```lm2
 geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -423,7 +437,7 @@ geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `tr` | `@struct_rtree` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -434,9 +448,9 @@ rtree_set_udata устанавливает пользовательские да
 
 Его следует вызывать один раз после rtree_new() и использовать только для callback элементов, как определено в rtree_set_item_callbacks().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rtree_set_udata`](../geo.lm2#L3723):**
+**Форма вызова [`rtree_set_udata`](../geo.lm2#L4274):**
 
 ```lm2
 geo\rtree\rtree_set_udata(input_tr input_udata)

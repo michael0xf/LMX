@@ -13,11 +13,13 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.PFFASTCONV_Setup` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `s` | `@PFFASTCONV_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `inputLen` | `int` | — |
 | `output` | `@float` | — |
 | `applyFlush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )
@@ -48,7 +50,7 @@ input[].
 
 **Native result:** `int`.
 
-**Call shape [`pffastconv_apply`](../math.lm2#L38124):**
+**Call shape [`pffastconv_apply`](../math.lm2#L40765):**
 
 ```lm2
 math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
@@ -66,7 +68,7 @@ Source: [pffastconv.h:149](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PFFASTCONV_Setup` | — |
+| `arg1` | `@PFFASTCONV_Setup` | — |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
@@ -74,7 +76,7 @@ PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 
 **Native result:** `void`.
 
-**Call shape [`pffastconv_destroy_setup`](../math.lm2#L38171):**
+**Call shape [`pffastconv_destroy_setup`](../math.lm2#L41167):**
 
 ```lm2
 math\transform\pffft\pffastconv_destroy_setup(input_arg1)
@@ -102,7 +104,7 @@ PFFASTCONV_EXPORT void pffastconv_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`pffastconv_free`](../math.lm2#L38152):**
+**Call shape [`pffastconv_free`](../math.lm2#L41148):**
 
 ```lm2
 math\transform\pffft\pffastconv_free(input_arg1)
@@ -124,6 +126,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `nb_bytes` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 ```
@@ -132,7 +136,7 @@ detect compiler flavour
 
 **Native result:** `void *`.
 
-**Call shape [`pffastconv_malloc`](../math.lm2#L38200):**
+**Call shape [`pffastconv_malloc`](../math.lm2#L41196):**
 
 ```lm2
 math\transform\pffft\pffastconv_malloc(input_nb_bytes)
@@ -150,10 +154,12 @@ Source: [pffastconv.c:18](https://github.com/marton78/pffft/blob/bffd965c3b07acf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filterCoeffs` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `filterCoeffs` | `const_float_ptr` | — |
 | `filterLen` | `int` | — |
 | `blockLen` | `@int` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `@PFFASTCONV_Setup`.
 
 ```c
 PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )
@@ -168,7 +174,7 @@ or concurrent threads.
 
 **Native result:** `PFFASTCONV_Setup *`.
 
-**Call shape [`pffastconv_new_setup`](../math.lm2#L38033):**
+**Call shape [`pffastconv_new_setup`](../math.lm2#L40674):**
 
 ```lm2
 math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
@@ -185,6 +191,8 @@ Source: [pffastconv.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `int`.
 
 ```c
 PFFASTCONV_EXPORT int pffastconv_simd_size ( )
@@ -214,7 +222,7 @@ PFFFT_EXPORT void pffft_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`pffft_aligned_free`](../math.lm2#L38157):**
+**Call shape [`pffft_aligned_free`](../math.lm2#L41153):**
 
 ```lm2
 math\transform\pffft\pffft_aligned_free(input_arg1)
@@ -236,6 +244,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `nb_bytes` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 ```
@@ -244,7 +254,7 @@ the float buffers must have the correct alignment (16-byte boundary on intel and
 
 **Native result:** `void *`.
 
-**Call shape [`pffft_aligned_malloc`](../math.lm2#L38207):**
+**Call shape [`pffft_aligned_malloc`](../math.lm2#L41203):**
 
 ```lm2
 math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
@@ -262,7 +272,7 @@ Source: [pffft.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PFFFT_Setup` | — |
+| `arg1` | `@PFFFT_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
@@ -270,7 +280,7 @@ PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 
 **Native result:** `void`.
 
-**Call shape [`pffft_destroy_setup`](../math.lm2#L38189):**
+**Call shape [`pffft_destroy_setup`](../math.lm2#L41185):**
 
 ```lm2
 math\transform\pffft\pffft_destroy_setup(input_arg1)
@@ -292,6 +302,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `N` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 ```
@@ -300,7 +312,7 @@ simple helper to determine if power of 2 - returns bool
 
 **Native result:** `int`.
 
-**Call shape [`pffft_is_power_of_two`](../math.lm2#L37679):**
+**Call shape [`pffft_is_power_of_two`](../math.lm2#L40638):**
 
 ```lm2
 math\transform\pffft\pffft_is_power_of_two(input_N)
@@ -319,7 +331,9 @@ Source: [pffft.h:299](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
@@ -329,7 +343,7 @@ simple helper to determine size N is valid - factorizable to pffft_min_fft_size(
 
 **Native result:** `int`.
 
-**Call shape [`pffft_is_valid_size`](../math.lm2#L38047):**
+**Call shape [`pffft_is_valid_size`](../math.lm2#L40688):**
 
 ```lm2
 math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
@@ -347,7 +361,9 @@ Source: [pffft.h:302](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
@@ -357,7 +373,7 @@ simple helper to get minimum possible fft size
 
 **Native result:** `int`.
 
-**Call shape [`pffft_min_fft_size`](../math.lm2#L37662):**
+**Call shape [`pffft_min_fft_size`](../math.lm2#L41133):**
 
 ```lm2
 math\transform\pffft\pffft_min_fft_size(input_transform)
@@ -376,8 +392,10 @@ Source: [pffft.h:291](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
 | `higher` | `int` | bool-flag to find nearest higher value; else lower. |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
@@ -387,7 +405,7 @@ determine nearest valid transform size (by brute-force testing) - factorizable t
 
 **Native result:** `int`.
 
-**Call shape [`pffft_nearest_transform_size`](../math.lm2#L38096):**
+**Call shape [`pffft_nearest_transform_size`](../math.lm2#L40737):**
 
 ```lm2
 math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
@@ -406,7 +424,9 @@ Source: [pffft.h:308](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `int` | — |
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**LMX result type:** `@PFFFT_Setup`.
 
 ```c
 PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )
@@ -416,7 +436,7 @@ prepare for performing transforms of size N -- the returned PFFFT_Setup structur
 
 **Native result:** `PFFFT_Setup *`.
 
-**Call shape [`pffft_new_setup`](../math.lm2#L38080):**
+**Call shape [`pffft_new_setup`](../math.lm2#L40721):**
 
 ```lm2
 math\transform\pffft\pffft_new_setup(input_N input_transform)
@@ -436,6 +456,8 @@ Source: [pffft.h:129](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 |---|---|---|
 | `N` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 ```
@@ -444,7 +466,7 @@ simple helper to determine next power of 2 - without inexact/rounding floating p
 
 **Native result:** `int`.
 
-**Call shape [`pffft_next_power_of_two`](../math.lm2#L37685):**
+**Call shape [`pffft_next_power_of_two`](../math.lm2#L40644):**
 
 ```lm2
 math\transform\pffft\pffft_next_power_of_two(input_N)
@@ -462,6 +484,8 @@ Source: [pffft.h:294](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 PFFFT_EXPORT const char * pffft_simd_arch ( void )
 ```
@@ -470,7 +494,7 @@ return string identifier of used architecture (SSE/NEON/Altivec/..)
 
 **Native result:** `const char *`.
 
-**Call shape [`pffft_simd_arch`](../math.lm2#L38134):**
+**Call shape [`pffft_simd_arch`](../math.lm2#L41093):**
 
 ```lm2
 math\transform\pffft\pffft_simd_arch()
@@ -488,6 +512,8 @@ Source: [pffft.h:285](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 PFFFT_EXPORT int pffft_simd_size ( void )
 ```
@@ -496,7 +522,7 @@ return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when buil
 
 **Native result:** `int`.
 
-**Call shape [`pffft_simd_size`](../math.lm2#L38143):**
+**Call shape [`pffft_simd_size`](../math.lm2#L41102):**
 
 ```lm2
 math\transform\pffft\pffft_simd_size()
@@ -514,11 +540,11 @@ Source: [pffft.h:282](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `output` | `@float` | — |
 | `work` | `@float` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -553,7 +579,7 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffft_transform`](../math.lm2#L37877):**
+**Call shape [`pffft_transform`](../math.lm2#L41072):**
 
 ```lm2
 math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
@@ -571,11 +597,11 @@ Source: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `output` | `@float` | — |
 | `work` | `@float` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -587,7 +613,7 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffft_transform_ordered`](../math.lm2#L37888):**
+**Call shape [`pffft_transform_ordered`](../math.lm2#L41083):**
 
 ```lm2
 math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -605,10 +631,12 @@ Source: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `in` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `in` | `const_float_ptr` | — |
 | `out` | `@float` | — |
 | `scaling` | `float` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )
@@ -634,7 +662,7 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape [`pffft_zconvert_zp`](../math.lm2#L37977):**
+**Call shape [`pffft_zconvert_zp`](../math.lm2#L41034):**
 
 ```lm2
 math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -652,9 +680,9 @@ Source: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 
 ```c
@@ -669,7 +697,7 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zconvolve`](../math.lm2#L37996):**
+**Call shape [`pffft_zconvolve`](../math.lm2#L40943):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -687,9 +715,9 @@ Source: [pffft.h:222](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 | `scaling` | `float` | — |
 
@@ -705,7 +733,7 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L37944):**
+**Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L40983):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -723,11 +751,13 @@ Source: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 | `scaling` | `float` | — |
+
+**LMX result type:** `void_PFFFT_DEPRECATED`.
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -739,7 +769,7 @@ deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L37924):**
+**Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L41014):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -757,9 +787,9 @@ Source: [pffft.c:139](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 | `scaling` | `float` | — |
 
@@ -775,7 +805,7 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zconvolve_scale`](../math.lm2#L37957):**
+**Call shape [`pffft_zconvolve_scale`](../math.lm2#L40996):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -793,10 +823,12 @@ Source: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_x` | `const_float_ptr` | — |
+| `dft_hzp` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )
@@ -809,7 +841,7 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape [`pffft_zconvolve_zp`](../math.lm2#L38015):**
+**Call shape [`pffft_zconvolve_zp`](../math.lm2#L40962):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -827,10 +859,10 @@ Source: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `output` | `@float` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
@@ -847,7 +879,7 @@ input and output should not alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zreorder`](../math.lm2#L37905):**
+**Call shape [`pffft_zreorder`](../math.lm2#L41051):**
 
 ```lm2
 math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
@@ -873,7 +905,7 @@ PFFFT_EXPORT void pffftd_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_aligned_free`](../math.lm2#L38162):**
+**Call shape [`pffftd_aligned_free`](../math.lm2#L41158):**
 
 ```lm2
 math\transform\pffft\pffftd_aligned_free(input_arg1)
@@ -895,6 +927,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `nb_bytes` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 ```
@@ -903,7 +937,7 @@ the double buffers must have the correct alignment (32-byte boundary on intel an
 
 **Native result:** `void *`.
 
-**Call shape [`pffftd_aligned_malloc`](../math.lm2#L38214):**
+**Call shape [`pffftd_aligned_malloc`](../math.lm2#L41210):**
 
 ```lm2
 math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
@@ -921,7 +955,7 @@ Source: [pffft_double.h:307](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@c.PFFFTD_Setup` | — |
+| `arg1` | `@PFFFTD_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
@@ -929,7 +963,7 @@ PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_destroy_setup`](../math.lm2#L38180):**
+**Call shape [`pffftd_destroy_setup`](../math.lm2#L41176):**
 
 ```lm2
 math\transform\pffft\pffftd_destroy_setup(input_arg1)
@@ -951,6 +985,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `N` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 ```
@@ -959,7 +995,7 @@ simple helper to determine if power of 2 - returns bool
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_is_power_of_two`](../math.lm2#L37691):**
+**Call shape [`pffftd_is_power_of_two`](../math.lm2#L40650):**
 
 ```lm2
 math\transform\pffft\pffftd_is_power_of_two(input_N)
@@ -978,7 +1014,9 @@ Source: [pffft_double.h:303](https://github.com/marton78/pffft/blob/bffd965c3b07
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
@@ -988,7 +1026,7 @@ simple helper to determine size N is valid - factorizable to pffft_min_fft_size(
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_is_valid_size`](../math.lm2#L38054):**
+**Call shape [`pffftd_is_valid_size`](../math.lm2#L40695):**
 
 ```lm2
 math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
@@ -1006,7 +1044,9 @@ Source: [pffft_double.h:283](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
@@ -1016,7 +1056,7 @@ simple helper to get minimum possible fft size
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_min_fft_size`](../math.lm2#L37668):**
+**Call shape [`pffftd_min_fft_size`](../math.lm2#L41139):**
 
 ```lm2
 math\transform\pffft\pffftd_min_fft_size(input_transform)
@@ -1035,8 +1075,10 @@ Source: [pffft_double.h:280](https://github.com/marton78/pffft/blob/bffd965c3b07
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
 | `higher` | `int` | bool-flag to find nearest higher value; else lower. |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
@@ -1046,7 +1088,7 @@ determine nearest valid transform size (by brute-force testing) - factorizable t
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_nearest_transform_size`](../math.lm2#L38105):**
+**Call shape [`pffftd_nearest_transform_size`](../math.lm2#L40746):**
 
 ```lm2
 math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
@@ -1065,7 +1107,9 @@ Source: [pffft_double.h:288](https://github.com/marton78/pffft/blob/bffd965c3b07
 | Name | LMX type | Meaning |
 |---|---|---|
 | `N` | `int` | — |
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**LMX result type:** `@PFFFTD_Setup`.
 
 ```c
 PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )
@@ -1075,7 +1119,7 @@ prepare for performing transforms of size N -- the returned PFFFTD_Setup structu
 
 **Native result:** `PFFFTD_Setup *`.
 
-**Call shape [`pffftd_new_setup`](../math.lm2#L38067):**
+**Call shape [`pffftd_new_setup`](../math.lm2#L40708):**
 
 ```lm2
 math\transform\pffft\pffftd_new_setup(input_N input_transform)
@@ -1095,6 +1139,8 @@ Source: [pffft_double.h:134](https://github.com/marton78/pffft/blob/bffd965c3b07
 |---|---|---|
 | `N` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 ```
@@ -1103,7 +1149,7 @@ simple helper to determine next power of 2 - without inexact/rounding floating p
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_next_power_of_two`](../math.lm2#L37697):**
+**Call shape [`pffftd_next_power_of_two`](../math.lm2#L40656):**
 
 ```lm2
 math\transform\pffft\pffftd_next_power_of_two(input_N)
@@ -1120,6 +1166,8 @@ Source: [pffft_double.h:297](https://github.com/marton78/pffft/blob/bffd965c3b07
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 PFFFT_EXPORT const char * pffftd_simd_arch ( )
@@ -1141,6 +1189,8 @@ Source: [pffft_double.h:277](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 The C declaration does not specify an argument prototype.
 
+**LMX result type:** `int`.
+
 ```c
 PFFFT_EXPORT int pffftd_simd_size ( )
 ```
@@ -1161,11 +1211,11 @@ Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `input` | `const_double_ptr` | — |
 | `output` | `@double` | — |
 | `work` | `@double` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1187,7 +1237,7 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_transform`](../math.lm2#L37738):**
+**Call shape [`pffftd_transform`](../math.lm2#L40913):**
 
 ```lm2
 math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
@@ -1205,11 +1255,11 @@ Source: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `input` | `const_double_ptr` | — |
 | `output` | `@double` | — |
 | `work` | `@double` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1221,7 +1271,7 @@ input and output may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_transform_ordered`](../math.lm2#L37749):**
+**Call shape [`pffftd_transform_ordered`](../math.lm2#L40924):**
 
 ```lm2
 math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -1239,10 +1289,12 @@ Source: [pffft_double.h:163](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `in` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `in` | `const_double_ptr` | — |
 | `out` | `@double` | — |
 | `scaling` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )
@@ -1268,7 +1320,7 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_zconvert_zp`](../math.lm2#L37717):**
+**Call shape [`pffftd_zconvert_zp`](../math.lm2#L40875):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -1286,9 +1338,9 @@ Source: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 
 ```c
@@ -1303,7 +1355,7 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zconvolve`](../math.lm2#L37768):**
+**Call shape [`pffftd_zconvolve`](../math.lm2#L40784):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -1321,9 +1373,9 @@ Source: [pffft_double.h:214](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 | `scaling` | `double` | — |
 
@@ -1339,7 +1391,7 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L37826):**
+**Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L40824):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1357,11 +1409,13 @@ Source: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 | `scaling` | `double` | — |
+
+**LMX result type:** `void_PFFFT_DEPRECATED`.
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1373,7 +1427,7 @@ deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L37806):**
+**Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L40855):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1391,9 +1445,9 @@ Source: [pffft_double.c:150](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 | `scaling` | `double` | — |
 
@@ -1409,7 +1463,7 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zconvolve_scale`](../math.lm2#L37839):**
+**Call shape [`pffftd_zconvolve_scale`](../math.lm2#L40837):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1427,10 +1481,12 @@ Source: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_x` | `const_double_ptr` | — |
+| `dft_hzp` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )
@@ -1443,7 +1499,7 @@ PFFFT_REAL.
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_zconvolve_zp`](../math.lm2#L37787):**
+**Call shape [`pffftd_zconvolve_zp`](../math.lm2#L40803):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1461,10 +1517,10 @@ Source: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `input` | `const_double_ptr` | — |
 | `output` | `@double` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )
@@ -1481,7 +1537,7 @@ input and output should not alias.
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zreorder`](../math.lm2#L37856):**
+**Call shape [`pffftd_zreorder`](../math.lm2#L40892):**
 
 ```lm2
 math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)

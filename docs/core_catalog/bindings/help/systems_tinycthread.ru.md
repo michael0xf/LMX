@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `@c.cnd_t` | object условной переменной. |
+| `cond` | `@cnd_t` | object условной переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cnd_broadcast ( cnd_t * cond )
@@ -23,7 +25,7 @@ int cnd_broadcast ( cnd_t * cond )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`cnd_broadcast`](../os.lm2#L10710):**
+**Форма вызова [`cnd_broadcast`](../os.lm2#L13214):**
 
 ```lm2
 os\thread\tinycthread\cnd_broadcast(input_cond)
@@ -41,7 +43,7 @@ os\thread\tinycthread\cnd_broadcast(input_cond)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `@c.cnd_t` | object условной переменной. |
+| `cond` | `@cnd_t` | object условной переменной. |
 
 ```c
 void cnd_destroy ( cnd_t * cond )
@@ -49,9 +51,9 @@ void cnd_destroy ( cnd_t * cond )
 
 Освободите все ресурсы, используемые данной условной переменной.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cnd_destroy`](../os.lm2#L10735):**
+**Форма вызова [`cnd_destroy`](../os.lm2#L13239):**
 
 ```lm2
 os\thread\tinycthread\cnd_destroy(input_cond)
@@ -69,7 +71,9 @@ os\thread\tinycthread\cnd_destroy(input_cond)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `@c.cnd_t` | object условной переменной. |
+| `cond` | `@cnd_t` | object условной переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cnd_init ( cnd_t * cond )
@@ -79,7 +83,7 @@ int cnd_init ( cnd_t * cond )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`cnd_init`](../os.lm2#L10717):**
+**Форма вызова [`cnd_init`](../os.lm2#L13221):**
 
 ```lm2
 os\thread\tinycthread\cnd_init(input_cond)
@@ -97,7 +101,9 @@ os\thread\tinycthread\cnd_init(input_cond)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `@c.cnd_t` | object условной переменной. |
+| `cond` | `@cnd_t` | object условной переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cnd_signal ( cnd_t * cond )
@@ -107,7 +113,7 @@ int cnd_signal ( cnd_t * cond )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`cnd_signal`](../os.lm2#L10726):**
+**Форма вызова [`cnd_signal`](../os.lm2#L13230):**
 
 ```lm2
 os\thread\tinycthread\cnd_signal(input_cond)
@@ -125,9 +131,11 @@ os\thread\tinycthread\cnd_signal(input_cond)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `@c.cnd_t` | object условной переменной. |
-| `mtx` | `@c.mtx_t` | object-mutex. |
-| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
+| `cond` | `@cnd_t` | object условной переменной. |
+| `mtx` | `@mtx_t` | object-mutex. |
+| `ts` | `@const_struct_timespec` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
@@ -137,7 +145,7 @@ int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_timeout`, если время, указанное в вызове, было достигнуто без получения запрошенного ресурса, или
 
-**Форма вызова [`cnd_timedwait`](../os.lm2#L10616):**
+**Форма вызова [`cnd_timedwait`](../os.lm2#L13064):**
 
 ```lm2
 os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
@@ -155,8 +163,10 @@ os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cond` | `@c.cnd_t` | object условной переменной. |
-| `mtx` | `@c.mtx_t` | object-mutex. |
+| `cond` | `@cnd_t` | object условной переменной. |
+| `mtx` | `@mtx_t` | object-mutex. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cnd_wait ( cnd_t * cond , mtx_t * mtx )
@@ -166,7 +176,7 @@ int cnd_wait ( cnd_t * cond , mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`cnd_wait`](../os.lm2#L10597):**
+**Форма вызова [`cnd_wait`](../os.lm2#L13045):**
 
 ```lm2
 os\thread\tinycthread\cnd_wait(input_cond input_mtx)
@@ -184,7 +194,7 @@ os\thread\tinycthread\cnd_wait(input_cond input_mtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | object-mutex. |
+| `mtx` | `@mtx_t` | object-mutex. |
 
 ```c
 void mtx_destroy ( mtx_t * mtx )
@@ -192,9 +202,9 @@ void mtx_destroy ( mtx_t * mtx )
 
 Освободите все ресурсы, используемые данным mutex.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mtx_destroy`](../os.lm2#L10773):**
+**Форма вызова [`mtx_destroy`](../os.lm2#L13277):**
 
 ```lm2
 os\thread\tinycthread\mtx_destroy(input_mtx)
@@ -212,8 +222,10 @@ os\thread\tinycthread\mtx_destroy(input_mtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | object-mutex. |
+| `mtx` | `@mtx_t` | object-mutex. |
 | `type` | `int` | bitmask, которая должна иметь одно из следующих шести значений: |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mtx_init ( mtx_t * mtx , int type )
@@ -225,7 +237,7 @@ int mtx_init ( mtx_t * mtx , int type )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`mtx_init`](../os.lm2#L10645):**
+**Форма вызова [`mtx_init`](../os.lm2#L13096):**
 
 ```lm2
 os\thread\tinycthread\mtx_init(input_mtx input_type)
@@ -243,7 +255,9 @@ os\thread\tinycthread\mtx_init(input_mtx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | object-mutex. |
+| `mtx` | `@mtx_t` | object-mutex. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mtx_lock ( mtx_t * mtx )
@@ -253,7 +267,7 @@ int mtx_lock ( mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`mtx_lock`](../os.lm2#L10748):**
+**Форма вызова [`mtx_lock`](../os.lm2#L13252):**
 
 ```lm2
 os\thread\tinycthread\mtx_lock(input_mtx)
@@ -271,8 +285,10 @@ os\thread\tinycthread\mtx_lock(input_mtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | — |
-| `ts` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | — |
+| `mtx` | `@mtx_t` | — |
+| `ts` | `@const_struct_timespec` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
@@ -280,9 +296,9 @@ int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 
 не YET IMPLEMENTED.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mtx_timedlock`](../os.lm2#L10629):**
+**Форма вызова [`mtx_timedlock`](../os.lm2#L13109):**
 
 ```lm2
 os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
@@ -300,7 +316,9 @@ os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | object-mutex. |
+| `mtx` | `@mtx_t` | object-mutex. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mtx_trylock ( mtx_t * mtx )
@@ -310,7 +328,7 @@ int mtx_trylock ( mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_busy`, если запрошенный ресурс уже используется, или `thrd_error`, если запрос не может быть обработан.
 
-**Форма вызова [`mtx_trylock`](../os.lm2#L10757):**
+**Форма вызова [`mtx_trylock`](../os.lm2#L13261):**
 
 ```lm2
 os\thread\tinycthread\mtx_trylock(input_mtx)
@@ -328,7 +346,9 @@ os\thread\tinycthread\mtx_trylock(input_mtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mtx` | `@c.mtx_t` | object-mutex. |
+| `mtx` | `@mtx_t` | object-mutex. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mtx_unlock ( mtx_t * mtx )
@@ -338,7 +358,7 @@ int mtx_unlock ( mtx_t * mtx )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`mtx_unlock`](../os.lm2#L10764):**
+**Форма вызова [`mtx_unlock`](../os.lm2#L13268):**
 
 ```lm2
 os\thread\tinycthread\mtx_unlock(input_mtx)
@@ -356,9 +376,11 @@ os\thread\tinycthread\mtx_unlock(input_mtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr` | `@c.thrd_t` | Идентификатор вновь созданного thread. |
-| `func` | `c.thrd_start_t` | pointer function на function, которая будет выполняться в новом thread. |
+| `thr` | `@thrd_t` | Идентификатор вновь созданного thread. |
+| `func` | `thrd_start_t` | pointer function на function, которая будет выполняться в новом thread. |
 | `arg` | `@` | argument function thread. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )
@@ -390,7 +412,7 @@ int main()
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`thrd_create`](../os.lm2#L10662):**
+**Форма вызова [`thrd_create`](../os.lm2#L13126):**
 
 ```lm2
 os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
@@ -408,6 +430,8 @@ os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 
 Без аргументов.
 
+**Тип результата LMX:** `thrd_t`.
+
 ```c
 thrd_t thrd_current ( void )
 ```
@@ -416,7 +440,7 @@ thrd_t thrd_current ( void )
 
 **Результат:** Идентификатор вызывающего thread.
 
-**Форма вызова [`thrd_current`](../os.lm2#L10687):**
+**Форма вызова [`thrd_current`](../os.lm2#L13191):**
 
 ```lm2
 os\thread\tinycthread\thrd_current()
@@ -434,7 +458,9 @@ os\thread\tinycthread\thrd_current()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr` | `c.thrd_t` | — |
+| `thr` | `thrd_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int thrd_detach ( thrd_t thr )
@@ -442,9 +468,9 @@ int thrd_detach ( thrd_t thr )
 
 не YET IMPLEMENTED.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`thrd_detach`](../os.lm2#L10504):**
+**Форма вызова [`thrd_detach`](../os.lm2#L13321):**
 
 ```lm2
 os\thread\tinycthread\thrd_detach(input_thr)
@@ -462,8 +488,10 @@ os\thread\tinycthread\thrd_detach(input_thr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr0` | `c.thrd_t` | — |
-| `thr1` | `c.thrd_t` | — |
+| `thr0` | `thrd_t` | — |
+| `thr1` | `thrd_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
@@ -474,7 +502,7 @@ int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
 **Результат:** Ноль, если два идентификатора thread относятся к разным thread.
 В противном случае возвращается ненулевое значение.
 
-**Форма вызова [`thrd_equal`](../os.lm2#L10494):**
+**Форма вызова [`thrd_equal`](../os.lm2#L13311):**
 
 ```lm2
 os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
@@ -500,9 +528,9 @@ void thrd_exit ( int res )
 
 Завершить выполнение вызывающего thread.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`thrd_exit`](../os.lm2#L10535):**
+**Форма вызова [`thrd_exit`](../os.lm2#L13029):**
 
 ```lm2
 os\thread\tinycthread\thrd_exit(input_res)
@@ -520,8 +548,10 @@ os\thread\tinycthread\thrd_exit(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thr` | `c.thrd_t` | Тема, к которой можно присоединиться. |
+| `thr` | `thrd_t` | Тема, к которой можно присоединиться. |
 | `res` | `@int` | Если этот pointer не NULL, function сохранит код результата данного thread в integer, на которое указывает `res.`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int thrd_join ( thrd_t thr , int * res )
@@ -548,7 +578,7 @@ int thrd_join ( thrd_t thr , int * res )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`thrd_join`](../os.lm2#L10567):**
+**Форма вызова [`thrd_join`](../os.lm2#L13156):**
 
 ```lm2
 os\thread\tinycthread\thrd_join(input_thr input_res)
@@ -566,8 +596,10 @@ os\thread\tinycthread\thrd_join(input_thr input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `time_point` | `c.lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5` | Момент времени, в который thread возобновит работу (абсолютное время). |
-| `remaining` | `c.lmx_systems_tinycthread_struct_timespec_267a937256` | Если значение не NULL, этот parameter будет хранить оставшееся время до time_point после возврата. Обычно это значение равно нулю, но если thread был разбужен сигналом, который не был проигнорирован до достижения time_point, `remaining` будет содержать положительное время. |
+| `time_point` | `@const_struct_timespec` | Момент времени, в который thread возобновит работу (абсолютное время). |
+| `remaining` | `@timespec` | Если значение не NULL, этот parameter будет хранить оставшееся время до time_point после возврата. Обычно это значение равно нулю, но если thread был разбужен сигналом, который не был проигнорирован до достижения time_point, `remaining` будет содержать положительное время. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )
@@ -577,7 +609,7 @@ int thrd_sleep ( const struct timespec * time_point , struct timespec * remainin
 
 **Результат:** 0 (ноль) при успешном переходе в режим сна или -1, если произошло прерывание.
 
-**Форма вызова [`thrd_sleep`](../os.lm2#L10551):**
+**Форма вызова [`thrd_sleep`](../os.lm2#L13080):**
 
 ```lm2
 os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
@@ -601,9 +633,9 @@ void thrd_yield ( void )
 
 Передать выполнение другому thread. Разрешить запуск других thread, даже если текущий thread обычно продолжает работать.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`thrd_yield`](../os.lm2#L10696):**
+**Форма вызова [`thrd_yield`](../os.lm2#L13200):**
 
 ```lm2
 os\thread\tinycthread\thrd_yield()
@@ -621,8 +653,10 @@ os\thread\tinycthread\thrd_yield()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `@c.tss_t` | Уникальный идентификатор ключа, который будет установлен в случае успешного выполнения function. |
-| `dtor` | `c.tss_dtor_t` | function деструктора. Это может быть NULL. |
+| `key` | `@tss_t` | Уникальный идентификатор ключа, который будет установлен в случае успешного выполнения function. |
+| `dtor` | `tss_dtor_t` | function деструктора. Это может быть NULL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tss_create ( tss_t * key , tss_dtor_t dtor )
@@ -634,7 +668,7 @@ int tss_create ( tss_t * key , tss_dtor_t dtor )
 
 Примечание. function деструктора не поддерживается в Windows. Если `dtor` не является NULL при вызове этой function в Windows, function завершится ошибкой и вернет `thrd_error`.
 
-**Форма вызова [`tss_create`](../os.lm2#L10676):**
+**Форма вызова [`tss_create`](../os.lm2#L13140):**
 
 ```lm2
 os\thread\tinycthread\tss_create(input_key input_dtor)
@@ -652,7 +686,7 @@ os\thread\tinycthread\tss_create(input_key input_dtor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.tss_t` | Ключ, который будет удален. |
+| `key` | `tss_t` | Ключ, который будет удален. |
 
 ```c
 void tss_delete ( tss_t key )
@@ -660,9 +694,9 @@ void tss_delete ( tss_t key )
 
 Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tss_delete`](../os.lm2#L10525):**
+**Форма вызова [`tss_delete`](../os.lm2#L13362):**
 
 ```lm2
 os\thread\tinycthread\tss_delete(input_key)
@@ -680,7 +714,9 @@ os\thread\tinycthread\tss_delete(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.tss_t` | Идентификатор storage, специфичный для thread. |
+| `key` | `tss_t` | Идентификатор storage, специфичный для thread. |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * tss_get ( tss_t key )
@@ -690,7 +726,7 @@ void * tss_get ( tss_t key )
 
 **Результат:** Значение текущего thread, хранящееся в заданном storage thread.
 
-**Форма вызова [`tss_get`](../os.lm2#L10516):**
+**Форма вызова [`tss_get`](../os.lm2#L13353):**
 
 ```lm2
 os\thread\tinycthread\tss_get(input_key)
@@ -708,8 +744,10 @@ os\thread\tinycthread\tss_get(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.tss_t` | Идентификатор storage, специфичный для thread. |
+| `key` | `tss_t` | Идентификатор storage, специфичный для thread. |
 | `val` | `@` | Значение storage для конкретного thread, которое необходимо установить для текущего thread. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tss_set ( tss_t key , void * val )
@@ -719,7 +757,7 @@ int tss_set ( tss_t key , void * val )
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-**Форма вызова [`tss_set`](../os.lm2#L10581):**
+**Форма вызова [`tss_set`](../os.lm2#L13170):**
 
 ```lm2
 os\thread\tinycthread\tss_set(input_key input_val)

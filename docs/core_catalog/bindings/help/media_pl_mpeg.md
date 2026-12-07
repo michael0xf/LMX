@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**LMX result type:** `@plm_audio_t`.
 
 ```c
 plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -26,7 +28,7 @@ Create an audio decoder with a plm_buffer as source.
 
 **Native result:** `plm_audio_t *`.
 
-**Call shape [`plm_audio_create_with_buffer`](../video.lm2#L2839):**
+**Call shape [`plm_audio_create_with_buffer`](../video.lm2#L3245):**
 
 ```lm2
 video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
@@ -44,7 +46,9 @@ Source: [pl_mpeg.h:755](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**LMX result type:** `@plm_samples_t`.
 
 ```c
 plm_samples_t * plm_audio_decode ( plm_audio_t * self )
@@ -54,7 +58,7 @@ Decode and return one "frame" of audio and advance the internal time by (PLM_AUD
 
 **Native result:** `plm_samples_t *`.
 
-**Call shape [`plm_audio_decode`](../video.lm2#L3243):**
+**Call shape [`plm_audio_decode`](../video.lm2#L3793):**
 
 ```lm2
 video\pl_mpeg\plm_audio_decode(input_self)
@@ -72,7 +76,7 @@ Source: [pl_mpeg.h:803](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
 
 ```c
 void plm_audio_destroy ( plm_audio_t * self )
@@ -82,7 +86,7 @@ Destroy an audio decoder and free all data.
 
 **Native result:** `void`.
 
-**Call shape [`plm_audio_destroy`](../video.lm2#L3252):**
+**Call shape [`plm_audio_destroy`](../video.lm2#L3802):**
 
 ```lm2
 video\pl_mpeg\plm_audio_destroy(input_self)
@@ -100,7 +104,9 @@ Source: [pl_mpeg.h:765](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_audio_get_samplerate ( plm_audio_t * self )
@@ -110,7 +116,7 @@ Get the samplerate in samples per second.
 
 **Native result:** `int`.
 
-**Call shape [`plm_audio_get_samplerate`](../video.lm2#L3219):**
+**Call shape [`plm_audio_get_samplerate`](../video.lm2#L3769):**
 
 ```lm2
 video\pl_mpeg\plm_audio_get_samplerate(input_self)
@@ -128,7 +134,9 @@ Source: [pl_mpeg.h:776](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_audio_get_time ( plm_audio_t * self )
@@ -138,7 +146,7 @@ Get the current internal time in seconds.
 
 **Native result:** `double`.
 
-**Call shape [`plm_audio_get_time`](../video.lm2#L3209):**
+**Call shape [`plm_audio_get_time`](../video.lm2#L3759):**
 
 ```lm2
 video\pl_mpeg\plm_audio_get_time(input_self)
@@ -156,7 +164,9 @@ Source: [pl_mpeg.h:781](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_audio_has_ended ( plm_audio_t * self )
@@ -166,7 +176,7 @@ Get whether the file has ended. This will be cleared on rewind.
 
 **Native result:** `int`.
 
-**Call shape [`plm_audio_has_ended`](../video.lm2#L3225):**
+**Call shape [`plm_audio_has_ended`](../video.lm2#L3775):**
 
 ```lm2
 video\pl_mpeg\plm_audio_has_ended(input_self)
@@ -184,7 +194,9 @@ Source: [pl_mpeg.h:798](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_audio_has_header ( plm_audio_t * self )
@@ -194,7 +206,7 @@ Get whether a frame header was found and we can accurately report on samplerate.
 
 **Native result:** `int`.
 
-**Call shape [`plm_audio_has_header`](../video.lm2#L3231):**
+**Call shape [`plm_audio_has_header`](../video.lm2#L3781):**
 
 ```lm2
 video\pl_mpeg\plm_audio_has_header(input_self)
@@ -212,7 +224,7 @@ Source: [pl_mpeg.h:770](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
 
 ```c
 void plm_audio_rewind ( plm_audio_t * self )
@@ -222,7 +234,7 @@ Rewind the internal buffer. See plm_buffer_rewind().
 
 **Native result:** `void`.
 
-**Call shape [`plm_audio_rewind`](../video.lm2#L3258):**
+**Call shape [`plm_audio_rewind`](../video.lm2#L3808):**
 
 ```lm2
 video\pl_mpeg\plm_audio_rewind(input_self)
@@ -240,7 +252,7 @@ Source: [pl_mpeg.h:793](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
 | `time` | `double` | — |
 
 ```c
@@ -251,7 +263,7 @@ Set the current internal time in seconds. This is only useful when you manipulat
 
 **Native result:** `void`.
 
-**Call shape [`plm_audio_set_time`](../video.lm2#L2811):**
+**Call shape [`plm_audio_set_time`](../video.lm2#L3231):**
 
 ```lm2
 video\pl_mpeg\plm_audio_set_time(input_self input_time)
@@ -271,6 +283,8 @@ Source: [pl_mpeg.h:786](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 |---|---|---|
 | `initial_capacity` | `size_t` | — |
 
+**LMX result type:** `@plm_buffer_t`.
+
 ```c
 plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
 ```
@@ -279,7 +293,7 @@ Create an empty buffer with an initial capacity. The buffer will grow as needed.
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape [`plm_buffer_create_for_appending`](../video.lm2#L3607):**
+**Call shape [`plm_buffer_create_for_appending`](../video.lm2#L4157):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
@@ -297,11 +311,13 @@ Source: [pl_mpeg.h:522](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `load_callback` | `c.plm_buffer_load_callback` | — |
-| `seek_callback` | `c.plm_buffer_seek_callback` | — |
-| `tell_callback` | `c.plm_buffer_tell_callback` | — |
+| `load_callback` | `plm_buffer_load_callback` | — |
+| `seek_callback` | `plm_buffer_seek_callback` | — |
+| `tell_callback` | `plm_buffer_tell_callback` | — |
 | `length` | `size_t` | — |
 | `user` | `@` | — |
+
+**LMX result type:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_callback , plm_buffer_seek_callback seek_callback , plm_buffer_tell_callback tell_callback , size_t length , void * user )
@@ -309,7 +325,7 @@ plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape [`plm_buffer_create_with_callbacks`](../video.lm2#L2771):**
+**Call shape [`plm_buffer_create_with_callbacks`](../video.lm2#L3191):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
@@ -331,6 +347,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `capacity` | `size_t` | — |
 
+**LMX result type:** `@plm_buffer_t`.
+
 ```c
 plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
 ```
@@ -339,7 +357,7 @@ Create an empty buffer with an initial capacity. The buffer will grow as needed.
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape [`plm_buffer_create_with_capacity`](../video.lm2#L3595):**
+**Call shape [`plm_buffer_create_with_capacity`](../video.lm2#L4145):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
@@ -357,8 +375,10 @@ Source: [pl_mpeg.h:516](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fh` | `@c.FILE` | — |
+| `fh` | `@FILE` | — |
 | `close_when_done` | `int` | — |
+
+**LMX result type:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
@@ -368,7 +388,7 @@ Create a buffer instance with a file handle. Pass TRUE to close_when_done to let
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape [`plm_buffer_create_with_file`](../video.lm2#L2785):**
+**Call shape [`plm_buffer_create_with_file`](../video.lm2#L3205):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
@@ -386,7 +406,9 @@ Source: [pl_mpeg.h:486](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
@@ -396,7 +418,7 @@ Create a buffer instance with a filename. Returns NULL if the file could not be 
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape [`plm_buffer_create_with_filename`](../video.lm2#L2743):**
+**Call shape [`plm_buffer_create_with_filename`](../video.lm2#L3163):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
@@ -414,9 +436,11 @@ Source: [pl_mpeg.h:480](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bytes` | `@c.uint8_t` | — |
+| `bytes` | `@uint8_t` | — |
 | `length` | `size_t` | — |
 | `free_when_done` | `int` | — |
+
+**LMX result type:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -426,7 +450,7 @@ Create a buffer instance with a pointer to memory as source. This assumes the wh
 
 **Native result:** `plm_buffer_t *`.
 
-**Call shape [`plm_buffer_create_with_memory`](../video.lm2#L3185):**
+**Call shape [`plm_buffer_create_with_memory`](../video.lm2#L3605):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
@@ -444,7 +468,7 @@ Source: [pl_mpeg.h:508](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
 
 ```c
 void plm_buffer_destroy ( plm_buffer_t * self )
@@ -454,7 +478,7 @@ Destroy a buffer instance and free all data
 
 **Native result:** `void`.
 
-**Call shape [`plm_buffer_destroy`](../video.lm2#L3295):**
+**Call shape [`plm_buffer_destroy`](../video.lm2#L3845):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_destroy(input_self)
@@ -472,7 +496,9 @@ Source: [pl_mpeg.h:530](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t plm_buffer_get_remaining ( plm_buffer_t * self )
@@ -482,7 +508,7 @@ Get the number of remaining (yet unread) bytes in the buffer. This can be useful
 
 **Native result:** `size_t`.
 
-**Call shape [`plm_buffer_get_remaining`](../video.lm2#L3279):**
+**Call shape [`plm_buffer_get_remaining`](../video.lm2#L3829):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_get_remaining(input_self)
@@ -500,7 +526,9 @@ Source: [pl_mpeg.h:569](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t plm_buffer_get_size ( plm_buffer_t * self )
@@ -510,7 +538,7 @@ Get the total size. For files, this returns the file size. For all other types i
 
 **Native result:** `size_t`.
 
-**Call shape [`plm_buffer_get_size`](../video.lm2#L3286):**
+**Call shape [`plm_buffer_get_size`](../video.lm2#L3836):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_get_size(input_self)
@@ -528,7 +556,9 @@ Source: [pl_mpeg.h:563](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_buffer_has_ended ( plm_buffer_t * self )
@@ -538,7 +568,7 @@ Get whether the read position of the buffer is at the end and no more data is ex
 
 **Native result:** `int`.
 
-**Call shape [`plm_buffer_has_ended`](../video.lm2#L3269):**
+**Call shape [`plm_buffer_has_ended`](../video.lm2#L3819):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_has_ended(input_self)
@@ -556,7 +586,7 @@ Source: [pl_mpeg.h:575](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
 
 ```c
 void plm_buffer_rewind ( plm_buffer_t * self )
@@ -566,7 +596,7 @@ Rewind the buffer back to the beginning. When loading from a file handle, this a
 
 **Native result:** `void`.
 
-**Call shape [`plm_buffer_rewind`](../video.lm2#L3302):**
+**Call shape [`plm_buffer_rewind`](../video.lm2#L3852):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_rewind(input_self)
@@ -584,8 +614,8 @@ Source: [pl_mpeg.h:557](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
-| `fp` | `c.plm_buffer_load_callback` | — |
+| `self` | `@plm_buffer_t` | — |
+| `fp` | `plm_buffer_load_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -596,7 +626,7 @@ Set a callback that is called whenever the buffer needs more data
 
 **Native result:** `void`.
 
-**Call shape [`plm_buffer_set_load_callback`](../video.lm2#L2825):**
+**Call shape [`plm_buffer_set_load_callback`](../video.lm2#L3298):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
@@ -614,7 +644,7 @@ Source: [pl_mpeg.h:552](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
 
 ```c
 void plm_buffer_signal_end ( plm_buffer_t * self )
@@ -624,7 +654,7 @@ Mark the current byte length as the end of this buffer and signal that no more d
 
 **Native result:** `void`.
 
-**Call shape [`plm_buffer_signal_end`](../video.lm2#L3310):**
+**Call shape [`plm_buffer_signal_end`](../video.lm2#L3860):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_signal_end(input_self)
@@ -642,9 +672,11 @@ Source: [pl_mpeg.h:544](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
-| `bytes` | `@c.uint8_t` | — |
+| `self` | `@plm_buffer_t` | — |
+| `bytes` | `@uint8_t` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )
@@ -654,7 +686,7 @@ Copy data into the buffer. If the data to be written is larger than the availabl
 
 **Native result:** `size_t`.
 
-**Call shape [`plm_buffer_write`](../video.lm2#L2895):**
+**Call shape [`plm_buffer_write`](../video.lm2#L3315):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
@@ -672,8 +704,10 @@ Source: [pl_mpeg.h:535](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**LMX result type:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -683,7 +717,7 @@ Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_
 
 **Native result:** `plm_t *`.
 
-**Call shape [`plm_create_with_buffer`](../video.lm2#L2865):**
+**Call shape [`plm_create_with_buffer`](../video.lm2#L3271):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
@@ -701,8 +735,10 @@ Source: [pl_mpeg.h:287](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fh` | `@c.FILE` | — |
+| `fh` | `@FILE` | — |
 | `close_when_done` | `int` | — |
+
+**LMX result type:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
@@ -712,7 +748,7 @@ Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let
 
 **Native result:** `plm_t *`.
 
-**Call shape [`plm_create_with_file`](../video.lm2#L2798):**
+**Call shape [`plm_create_with_file`](../video.lm2#L3218):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
@@ -730,7 +766,9 @@ Source: [pl_mpeg.h:271](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_filename ( const char * filename )
@@ -740,7 +778,7 @@ Create a plmpeg instance with a filename. Returns NULL if the file could not be 
 
 **Native result:** `plm_t *`.
 
-**Call shape [`plm_create_with_filename`](../video.lm2#L2753):**
+**Call shape [`plm_create_with_filename`](../video.lm2#L3173):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_filename(input_filename)
@@ -758,9 +796,11 @@ Source: [pl_mpeg.h:265](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bytes` | `@c.uint8_t` | — |
+| `bytes` | `@uint8_t` | — |
 | `length` | `size_t` | — |
 | `free_when_done` | `int` | — |
+
+**LMX result type:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -768,7 +808,7 @@ plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when
 
 **Native result:** `plm_t *`.
 
-**Call shape [`plm_create_with_memory`](../video.lm2#L3198):**
+**Call shape [`plm_create_with_memory`](../video.lm2#L3618):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
@@ -788,7 +828,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `seconds` | `double` | — |
 
 ```c
@@ -799,7 +839,7 @@ Advance the internal timer by seconds and decode video/audio up to this time. Th
 
 **Native result:** `void`.
 
-**Call shape [`plm_decode`](../video.lm2#L3056):**
+**Call shape [`plm_decode`](../video.lm2#L3446):**
 
 ```lm2
 video\pl_mpeg\plm_decode(input_self input_seconds)
@@ -817,7 +857,9 @@ Source: [pl_mpeg.h:417](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `@plm_samples_t`.
 
 ```c
 plm_samples_t * plm_decode_audio ( plm_t * self )
@@ -827,7 +869,7 @@ Decode and return one audio frame. Returns NULL if no frame could be decoded (ei
 
 **Native result:** `plm_samples_t *`.
 
-**Call shape [`plm_decode_audio`](../video.lm2#L3493):**
+**Call shape [`plm_decode_audio`](../video.lm2#L4043):**
 
 ```lm2
 video\pl_mpeg\plm_decode_audio(input_self)
@@ -845,7 +887,9 @@ Source: [pl_mpeg.h:434](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `@plm_frame_t`.
 
 ```c
 plm_frame_t * plm_decode_video ( plm_t * self )
@@ -855,7 +899,7 @@ Decode and return one video frame. Returns NULL if no frame could be decoded (ei
 
 **Native result:** `plm_frame_t *`.
 
-**Call shape [`plm_decode_video`](../video.lm2#L3481):**
+**Call shape [`plm_decode_video`](../video.lm2#L4031):**
 
 ```lm2
 video\pl_mpeg\plm_decode_video(input_self)
@@ -873,8 +917,10 @@ Source: [pl_mpeg.h:425](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**LMX result type:** `@plm_demux_t`.
 
 ```c
 plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
@@ -884,7 +930,7 @@ Create a demuxer with a plm_buffer as source. This will also attempt to read the
 
 **Native result:** `plm_demux_t *`.
 
-**Call shape [`plm_demux_create`](../video.lm2#L2852):**
+**Call shape [`plm_demux_create`](../video.lm2#L3258):**
 
 ```lm2
 video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
@@ -902,7 +948,9 @@ Source: [pl_mpeg.h:597](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**LMX result type:** `@plm_packet_t`.
 
 ```c
 plm_packet_t * plm_demux_decode ( plm_demux_t * self )
@@ -912,7 +960,7 @@ Decode and return the next packet. The returned packet_t is valid until the next
 
 **Native result:** `plm_packet_t *`.
 
-**Call shape [`plm_demux_decode`](../video.lm2#L3353):**
+**Call shape [`plm_demux_decode`](../video.lm2#L3903):**
 
 ```lm2
 video\pl_mpeg\plm_demux_decode(input_self)
@@ -930,7 +978,7 @@ Source: [pl_mpeg.h:664](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
@@ -940,7 +988,7 @@ Destroy a demuxer and free all data.
 
 **Native result:** `void`.
 
-**Call shape [`plm_demux_destroy`](../video.lm2#L3362):**
+**Call shape [`plm_demux_destroy`](../video.lm2#L3912):**
 
 ```lm2
 video\pl_mpeg\plm_demux_destroy(input_self)
@@ -958,8 +1006,10 @@ Source: [pl_mpeg.h:603](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `type` | `int` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_demux_get_duration ( plm_demux_t * self , int type )
@@ -969,7 +1019,7 @@ Get the duration for the specified packet type - i.e. the span between the the f
 
 **Native result:** `double`.
 
-**Call shape [`plm_demux_get_duration`](../video.lm2#L2929):**
+**Call shape [`plm_demux_get_duration`](../video.lm2#L3349):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_duration(input_self input_type)
@@ -987,7 +1037,9 @@ Source: [pl_mpeg.h:657](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_demux_get_num_audio_streams ( plm_demux_t * self )
@@ -997,7 +1049,7 @@ Returns the number of audio streams found in the system header. This will attemp
 
 **Native result:** `int`.
 
-**Call shape [`plm_demux_get_num_audio_streams`](../video.lm2#L3322):**
+**Call shape [`plm_demux_get_num_audio_streams`](../video.lm2#L3872):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
@@ -1015,7 +1067,9 @@ Source: [pl_mpeg.h:626](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_demux_get_num_video_streams ( plm_demux_t * self )
@@ -1025,7 +1079,7 @@ Returns the number of video streams found in the system header. This will attemp
 
 **Native result:** `int`.
 
-**Call shape [`plm_demux_get_num_video_streams`](../video.lm2#L3329):**
+**Call shape [`plm_demux_get_num_video_streams`](../video.lm2#L3879):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
@@ -1043,8 +1097,10 @@ Source: [pl_mpeg.h:620](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `type` | `int` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_demux_get_start_time ( plm_demux_t * self , int type )
@@ -1054,7 +1110,7 @@ Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if n
 
 **Native result:** `double`.
 
-**Call shape [`plm_demux_get_start_time`](../video.lm2#L2937):**
+**Call shape [`plm_demux_get_start_time`](../video.lm2#L3357):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
@@ -1072,7 +1128,9 @@ Source: [pl_mpeg.h:651](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_demux_has_ended ( plm_demux_t * self )
@@ -1082,7 +1140,7 @@ Get whether the file has ended. This will be cleared on seeking or rewind.
 
 **Native result:** `int`.
 
-**Call shape [`plm_demux_has_ended`](../video.lm2#L3335):**
+**Call shape [`plm_demux_has_ended`](../video.lm2#L3885):**
 
 ```lm2
 video\pl_mpeg\plm_demux_has_ended(input_self)
@@ -1100,7 +1158,9 @@ Source: [pl_mpeg.h:637](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_demux_has_headers ( plm_demux_t * self )
@@ -1110,7 +1170,7 @@ Returns TRUE/FALSE whether pack and system headers have been found. This will at
 
 **Native result:** `int`.
 
-**Call shape [`plm_demux_has_headers`](../video.lm2#L3342):**
+**Call shape [`plm_demux_has_headers`](../video.lm2#L3892):**
 
 ```lm2
 video\pl_mpeg\plm_demux_has_headers(input_self)
@@ -1128,8 +1188,10 @@ Source: [pl_mpeg.h:608](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `probesize` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_demux_probe ( plm_demux_t * self , size_t probesize )
@@ -1139,7 +1201,7 @@ Probe the file for the actual number of video/audio streams. See plm_probe() for
 
 **Native result:** `int`.
 
-**Call shape [`plm_demux_probe`](../video.lm2#L2950):**
+**Call shape [`plm_demux_probe`](../video.lm2#L3370):**
 
 ```lm2
 video\pl_mpeg\plm_demux_probe(input_self input_probesize)
@@ -1157,7 +1219,7 @@ Source: [pl_mpeg.h:614](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
@@ -1167,7 +1229,7 @@ Rewind the internal buffer. See plm_buffer_rewind().
 
 **Native result:** `void`.
 
-**Call shape [`plm_demux_rewind`](../video.lm2#L3368):**
+**Call shape [`plm_demux_rewind`](../video.lm2#L3918):**
 
 ```lm2
 video\pl_mpeg\plm_demux_rewind(input_self)
@@ -1185,10 +1247,12 @@ Source: [pl_mpeg.h:632](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `time` | `double` | — |
 | `type` | `int` | — |
 | `force_intra` | `int` | — |
+
+**LMX result type:** `@plm_packet_t`.
 
 ```c
 plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )
@@ -1198,7 +1262,7 @@ Seek to a packet of the specified type with a PTS just before specified time. If
 
 **Native result:** `plm_packet_t *`.
 
-**Call shape [`plm_demux_seek`](../video.lm2#L2915):**
+**Call shape [`plm_demux_seek`](../video.lm2#L3335):**
 
 ```lm2
 video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
@@ -1216,7 +1280,7 @@ Source: [pl_mpeg.h:642](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 
 ```c
 void plm_destroy ( plm_t * self )
@@ -1226,7 +1290,7 @@ Destroy a plmpeg instance and free all data.
 
 **Native result:** `void`.
 
-**Call shape [`plm_destroy`](../video.lm2#L3502):**
+**Call shape [`plm_destroy`](../video.lm2#L4052):**
 
 ```lm2
 video\pl_mpeg\plm_destroy(input_self)
@@ -1244,8 +1308,8 @@ Source: [pl_mpeg.h:294](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1254,7 +1318,7 @@ void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape [`plm_frame_to_abgr`](../video.lm2#L2963):**
+**Call shape [`plm_frame_to_abgr`](../video.lm2#L3383):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
@@ -1274,8 +1338,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1284,7 +1348,7 @@ void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape [`plm_frame_to_argb`](../video.lm2#L2970):**
+**Call shape [`plm_frame_to_argb`](../video.lm2#L3390):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
@@ -1304,8 +1368,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1314,7 +1378,7 @@ void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape [`plm_frame_to_bgr`](../video.lm2#L2977):**
+**Call shape [`plm_frame_to_bgr`](../video.lm2#L3397):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
@@ -1334,8 +1398,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1344,7 +1408,7 @@ void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape [`plm_frame_to_bgra`](../video.lm2#L2984):**
+**Call shape [`plm_frame_to_bgra`](../video.lm2#L3404):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
@@ -1364,8 +1428,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1376,7 +1440,7 @@ Convert the YCrCb data of a frame into interleaved R G B data. The stride specif
 
 **Native result:** `void`.
 
-**Call shape [`plm_frame_to_rgb`](../video.lm2#L2995):**
+**Call shape [`plm_frame_to_rgb`](../video.lm2#L3415):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
@@ -1394,8 +1458,8 @@ Source: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1404,7 +1468,7 @@ void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 **Native result:** `void`.
 
-**Call shape [`plm_frame_to_rgba`](../video.lm2#L3002):**
+**Call shape [`plm_frame_to_rgba`](../video.lm2#L3422):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
@@ -1424,7 +1488,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_audio_enabled ( plm_t * self )
@@ -1434,7 +1500,7 @@ Get or set whether audio decoding is enabled. Default TRUE.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_audio_enabled`](../video.lm2#L3414):**
+**Call shape [`plm_get_audio_enabled`](../video.lm2#L3964):**
 
 ```lm2
 video\pl_mpeg\plm_get_audio_enabled(input_self)
@@ -1452,7 +1518,9 @@ Source: [pl_mpeg.h:346](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_get_audio_lead_time ( plm_t * self )
@@ -1462,7 +1530,7 @@ Get or set the audio lead time in seconds - the time in which audio samples are 
 
 **Native result:** `double`.
 
-**Call shape [`plm_get_audio_lead_time`](../video.lm2#L3381):**
+**Call shape [`plm_get_audio_lead_time`](../video.lm2#L3931):**
 
 ```lm2
 video\pl_mpeg\plm_get_audio_lead_time(input_self)
@@ -1480,7 +1548,9 @@ Source: [pl_mpeg.h:367](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_get_duration ( plm_t * self )
@@ -1490,7 +1560,7 @@ Get the video duration of the underlying source in seconds.
 
 **Native result:** `double`.
 
-**Call shape [`plm_get_duration`](../video.lm2#L3387):**
+**Call shape [`plm_get_duration`](../video.lm2#L3937):**
 
 ```lm2
 video\pl_mpeg\plm_get_duration(input_self)
@@ -1508,7 +1578,9 @@ Source: [pl_mpeg.h:381](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_get_framerate ( plm_t * self )
@@ -1518,7 +1590,7 @@ Get the framerate of the video stream in frames per second.
 
 **Native result:** `double`.
 
-**Call shape [`plm_get_framerate`](../video.lm2#L3393):**
+**Call shape [`plm_get_framerate`](../video.lm2#L3943):**
 
 ```lm2
 video\pl_mpeg\plm_get_framerate(input_self)
@@ -1536,7 +1608,9 @@ Source: [pl_mpeg.h:341](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_height ( plm_t * self )
@@ -1544,7 +1618,7 @@ int plm_get_height ( plm_t * self )
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_height`](../video.lm2#L3419):**
+**Call shape [`plm_get_height`](../video.lm2#L3969):**
 
 ```lm2
 video\pl_mpeg\plm_get_height(input_self)
@@ -1564,7 +1638,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_loop ( plm_t * self )
@@ -1574,7 +1650,7 @@ Get or set looping. Default FALSE.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_loop`](../video.lm2#L3425):**
+**Call shape [`plm_get_loop`](../video.lm2#L3975):**
 
 ```lm2
 video\pl_mpeg\plm_get_loop(input_self)
@@ -1592,7 +1668,9 @@ Source: [pl_mpeg.h:391](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_num_audio_streams ( plm_t * self )
@@ -1602,7 +1680,7 @@ Get the number of audio streams (0--4) reported in the system header.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_num_audio_streams`](../video.lm2#L3431):**
+**Call shape [`plm_get_num_audio_streams`](../video.lm2#L3981):**
 
 ```lm2
 video\pl_mpeg\plm_get_num_audio_streams(input_self)
@@ -1620,7 +1698,9 @@ Source: [pl_mpeg.h:352](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_num_video_streams ( plm_t * self )
@@ -1630,7 +1710,7 @@ Get the number of video streams (0--1) reported in the system header.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_num_video_streams`](../video.lm2#L3437):**
+**Call shape [`plm_get_num_video_streams`](../video.lm2#L3987):**
 
 ```lm2
 video\pl_mpeg\plm_get_num_video_streams(input_self)
@@ -1648,7 +1728,9 @@ Source: [pl_mpeg.h:329](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_get_pixel_aspect_ratio ( plm_t * self )
@@ -1656,7 +1738,7 @@ double plm_get_pixel_aspect_ratio ( plm_t * self )
 
 **Native result:** `double`.
 
-**Call shape [`plm_get_pixel_aspect_ratio`](../video.lm2#L3398):**
+**Call shape [`plm_get_pixel_aspect_ratio`](../video.lm2#L3948):**
 
 ```lm2
 video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
@@ -1676,7 +1758,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_samplerate ( plm_t * self )
@@ -1686,7 +1770,7 @@ Get the samplerate of the audio stream in samples per second.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_samplerate`](../video.lm2#L3443):**
+**Call shape [`plm_get_samplerate`](../video.lm2#L3993):**
 
 ```lm2
 video\pl_mpeg\plm_get_samplerate(input_self)
@@ -1704,7 +1788,9 @@ Source: [pl_mpeg.h:362](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_get_time ( plm_t * self )
@@ -1714,7 +1800,7 @@ Get the current internal time in seconds.
 
 **Native result:** `double`.
 
-**Call shape [`plm_get_time`](../video.lm2#L3404):**
+**Call shape [`plm_get_time`](../video.lm2#L3954):**
 
 ```lm2
 video\pl_mpeg\plm_get_time(input_self)
@@ -1732,7 +1818,9 @@ Source: [pl_mpeg.h:376](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_video_enabled ( plm_t * self )
@@ -1742,7 +1830,7 @@ Get or set whether video decoding is enabled. Default TRUE.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_video_enabled`](../video.lm2#L3449):**
+**Call shape [`plm_get_video_enabled`](../video.lm2#L3999):**
 
 ```lm2
 video\pl_mpeg\plm_get_video_enabled(input_self)
@@ -1760,7 +1848,9 @@ Source: [pl_mpeg.h:323](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_get_width ( plm_t * self )
@@ -1770,7 +1860,7 @@ Get the display width/height of the video stream.
 
 **Native result:** `int`.
 
-**Call shape [`plm_get_width`](../video.lm2#L3455):**
+**Call shape [`plm_get_width`](../video.lm2#L4005):**
 
 ```lm2
 video\pl_mpeg\plm_get_width(input_self)
@@ -1788,7 +1878,9 @@ Source: [pl_mpeg.h:334](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_has_ended ( plm_t * self )
@@ -1798,7 +1890,7 @@ Get whether the file has ended. If looping is enabled, this will always return F
 
 **Native result:** `int`.
 
-**Call shape [`plm_has_ended`](../video.lm2#L3461):**
+**Call shape [`plm_has_ended`](../video.lm2#L4011):**
 
 ```lm2
 video\pl_mpeg\plm_has_ended(input_self)
@@ -1816,7 +1908,9 @@ Source: [pl_mpeg.h:397](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_has_headers ( plm_t * self )
@@ -1826,7 +1920,7 @@ Get whether we have headers on all available streams and we can report the numbe
 
 **Native result:** `int`.
 
-**Call shape [`plm_has_headers`](../video.lm2#L3469):**
+**Call shape [`plm_has_headers`](../video.lm2#L4019):**
 
 ```lm2
 video\pl_mpeg\plm_has_headers(input_self)
@@ -1844,8 +1938,10 @@ Source: [pl_mpeg.h:299](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `probesize` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_probe ( plm_t * self , size_t probesize )
@@ -1855,7 +1951,7 @@ Probe the MPEG-PS data to find the actual number of video and audio streams with
 
 **Native result:** `int`.
 
-**Call shape [`plm_probe`](../video.lm2#L3143):**
+**Call shape [`plm_probe`](../video.lm2#L3563):**
 
 ```lm2
 video\pl_mpeg\plm_probe(input_self input_probesize)
@@ -1873,7 +1969,7 @@ Source: [pl_mpeg.h:308](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 
 ```c
 void plm_rewind ( plm_t * self )
@@ -1883,7 +1979,7 @@ Rewind all buffers back to the beginning.
 
 **Native result:** `void`.
 
-**Call shape [`plm_rewind`](../video.lm2#L3508):**
+**Call shape [`plm_rewind`](../video.lm2#L4058):**
 
 ```lm2
 video\pl_mpeg\plm_rewind(input_self)
@@ -1901,9 +1997,11 @@ Source: [pl_mpeg.h:386](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `time` | `double` | — |
 | `seek_exact` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_seek ( plm_t * self , double time , int seek_exact )
@@ -1913,7 +2011,7 @@ Seek to the specified time, clamped between 0 -- duration. This can only be used
 
 **Native result:** `int`.
 
-**Call shape [`plm_seek`](../video.lm2#L3074):**
+**Call shape [`plm_seek`](../video.lm2#L3464):**
 
 ```lm2
 video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
@@ -1931,9 +2029,11 @@ Source: [pl_mpeg.h:443](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `time` | `double` | — |
 | `seek_exact` | `int` | — |
+
+**LMX result type:** `@plm_frame_t`.
 
 ```c
 plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
@@ -1943,7 +2043,7 @@ Similar to plm_seek(), but will not call the video_decode_callback, audio_decode
 
 **Native result:** `plm_frame_t *`.
 
-**Call shape [`plm_seek_frame`](../video.lm2#L3089):**
+**Call shape [`plm_seek_frame`](../video.lm2#L3479):**
 
 ```lm2
 video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
@@ -1961,8 +2061,8 @@ Source: [pl_mpeg.h:459](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
-| `fp` | `c.plm_audio_decode_callback` | — |
+| `self` | `@plm_t` | — |
+| `fp` | `plm_audio_decode_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -1973,7 +2073,7 @@ Set the callback for decoded audio samples used with plm_decode(). If no callbac
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_audio_decode_callback`](../video.lm2#L3017):**
+**Call shape [`plm_set_audio_decode_callback`](../video.lm2#L3532):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
@@ -1991,7 +2091,7 @@ Source: [pl_mpeg.h:410](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `enabled` | `int` | — |
 
 ```c
@@ -2000,7 +2100,7 @@ void plm_set_audio_enabled ( plm_t * self , int enabled )
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_audio_enabled`](../video.lm2#L3100):**
+**Call shape [`plm_set_audio_enabled`](../video.lm2#L3490):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
@@ -2020,7 +2120,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `lead_time` | `double` | — |
 
 ```c
@@ -2029,7 +2129,7 @@ void plm_set_audio_lead_time ( plm_t * self , double lead_time )
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_audio_lead_time`](../video.lm2#L3043):**
+**Call shape [`plm_set_audio_lead_time`](../video.lm2#L3433):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
@@ -2049,7 +2149,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `stream_index` | `int` | — |
 
 ```c
@@ -2060,7 +2160,7 @@ Set the desired audio stream (0--3). Default 0.
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_audio_stream`](../video.lm2#L3127):**
+**Call shape [`plm_set_audio_stream`](../video.lm2#L3517):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
@@ -2078,7 +2178,7 @@ Source: [pl_mpeg.h:357](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `loop` | `int` | — |
 
 ```c
@@ -2087,7 +2187,7 @@ void plm_set_loop ( plm_t * self , int loop )
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_loop`](../video.lm2#L3116):**
+**Call shape [`plm_set_loop`](../video.lm2#L3506):**
 
 ```lm2
 video\pl_mpeg\plm_set_loop(input_self input_loop)
@@ -2107,8 +2207,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
-| `fp` | `c.plm_video_decode_callback` | — |
+| `self` | `@plm_t` | — |
+| `fp` | `plm_video_decode_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -2119,7 +2219,7 @@ Set the callback for decoded video frames used with plm_decode(). If no callback
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_video_decode_callback`](../video.lm2#L3032):**
+**Call shape [`plm_set_video_decode_callback`](../video.lm2#L3547):**
 
 ```lm2
 video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
@@ -2137,7 +2237,7 @@ Source: [pl_mpeg.h:403](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `enabled` | `int` | — |
 
 ```c
@@ -2146,7 +2246,7 @@ void plm_set_video_enabled ( plm_t * self , int enabled )
 
 **Native result:** `void`.
 
-**Call shape [`plm_set_video_enabled`](../video.lm2#L3106):**
+**Call shape [`plm_set_video_enabled`](../video.lm2#L3496):**
 
 ```lm2
 video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
@@ -2166,8 +2266,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**LMX result type:** `@plm_video_t`.
 
 ```c
 plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -2179,7 +2281,7 @@ Create a video decoder with a plm_buffer as source.
 
 **Native result:** `plm_video_t *`.
 
-**Call shape [`plm_video_create_with_buffer`](../video.lm2#L2878):**
+**Call shape [`plm_video_create_with_buffer`](../video.lm2#L3284):**
 
 ```lm2
 video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2197,7 +2299,9 @@ Source: [pl_mpeg.h:671](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `@plm_frame_t`.
 
 ```c
 plm_frame_t * plm_video_decode ( plm_video_t * self )
@@ -2207,7 +2311,7 @@ Decode and return one frame of video and advance the internal time by 1/framerat
 
 **Native result:** `plm_frame_t *`.
 
-**Call shape [`plm_video_decode`](../video.lm2#L3568):**
+**Call shape [`plm_video_decode`](../video.lm2#L4118):**
 
 ```lm2
 video\pl_mpeg\plm_video_decode(input_self)
@@ -2225,7 +2329,7 @@ Source: [pl_mpeg.h:733](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 
 ```c
 void plm_video_destroy ( plm_video_t * self )
@@ -2235,7 +2339,7 @@ Destroy a video decoder and free all data.
 
 **Native result:** `void`.
 
-**Call shape [`plm_video_destroy`](../video.lm2#L3577):**
+**Call shape [`plm_video_destroy`](../video.lm2#L4127):**
 
 ```lm2
 video\pl_mpeg\plm_video_destroy(input_self)
@@ -2253,7 +2357,9 @@ Source: [pl_mpeg.h:681](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_video_get_framerate ( plm_video_t * self )
@@ -2263,7 +2369,7 @@ Get the framerate in frames per second.
 
 **Native result:** `double`.
 
-**Call shape [`plm_video_get_framerate`](../video.lm2#L3519):**
+**Call shape [`plm_video_get_framerate`](../video.lm2#L4069):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_framerate(input_self)
@@ -2281,7 +2387,9 @@ Source: [pl_mpeg.h:692](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_video_get_height ( plm_video_t * self )
@@ -2289,7 +2397,7 @@ int plm_video_get_height ( plm_video_t * self )
 
 **Native result:** `int`.
 
-**Call shape [`plm_video_get_height`](../video.lm2#L3539):**
+**Call shape [`plm_video_get_height`](../video.lm2#L4089):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_height(input_self)
@@ -2309,7 +2417,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
@@ -2317,7 +2427,7 @@ double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
 
 **Native result:** `double`.
 
-**Call shape [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L3524):**
+**Call shape [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L4074):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
@@ -2337,7 +2447,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double plm_video_get_time ( plm_video_t * self )
@@ -2347,7 +2459,7 @@ Get the current internal time in seconds.
 
 **Native result:** `double`.
 
-**Call shape [`plm_video_get_time`](../video.lm2#L3530):**
+**Call shape [`plm_video_get_time`](../video.lm2#L4080):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_time(input_self)
@@ -2365,7 +2477,9 @@ Source: [pl_mpeg.h:711](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_video_get_width ( plm_video_t * self )
@@ -2375,7 +2489,7 @@ Get the display width/height.
 
 **Native result:** `int`.
 
-**Call shape [`plm_video_get_width`](../video.lm2#L3545):**
+**Call shape [`plm_video_get_width`](../video.lm2#L4095):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_width(input_self)
@@ -2393,7 +2507,9 @@ Source: [pl_mpeg.h:698](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_video_has_ended ( plm_video_t * self )
@@ -2403,7 +2519,7 @@ Get whether the file has ended. This will be cleared on rewind.
 
 **Native result:** `int`.
 
-**Call shape [`plm_video_has_ended`](../video.lm2#L3551):**
+**Call shape [`plm_video_has_ended`](../video.lm2#L4101):**
 
 ```lm2
 video\pl_mpeg\plm_video_has_ended(input_self)
@@ -2421,7 +2537,9 @@ Source: [pl_mpeg.h:728](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int plm_video_has_header ( plm_video_t * self )
@@ -2431,7 +2549,7 @@ Get whether a sequence header was found and we can accurately report on dimensio
 
 **Native result:** `int`.
 
-**Call shape [`plm_video_has_header`](../video.lm2#L3557):**
+**Call shape [`plm_video_has_header`](../video.lm2#L4107):**
 
 ```lm2
 video\pl_mpeg\plm_video_has_header(input_self)
@@ -2449,7 +2567,7 @@ Source: [pl_mpeg.h:686](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 
 ```c
 void plm_video_rewind ( plm_video_t * self )
@@ -2459,7 +2577,7 @@ Rewind the internal buffer. See plm_buffer_rewind().
 
 **Native result:** `void`.
 
-**Call shape [`plm_video_rewind`](../video.lm2#L3583):**
+**Call shape [`plm_video_rewind`](../video.lm2#L4133):**
 
 ```lm2
 video\pl_mpeg\plm_video_rewind(input_self)
@@ -2477,7 +2595,7 @@ Source: [pl_mpeg.h:723](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 | `no_delay` | `int` | — |
 
 ```c
@@ -2488,7 +2606,7 @@ Set "no delay" mode. When enabled, the decoder assumes that the video does *not*
 
 **Native result:** `void`.
 
-**Call shape [`plm_video_set_no_delay`](../video.lm2#L3169):**
+**Call shape [`plm_video_set_no_delay`](../video.lm2#L3589):**
 
 ```lm2
 video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
@@ -2506,7 +2624,7 @@ Source: [pl_mpeg.h:704](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 | `time` | `double` | — |
 
 ```c
@@ -2517,7 +2635,7 @@ Set the current internal time in seconds. This is only useful when you manipulat
 
 **Native result:** `void`.
 
-**Call shape [`plm_video_set_time`](../video.lm2#L3156):**
+**Call shape [`plm_video_set_time`](../video.lm2#L3576):**
 
 ```lm2
 video\pl_mpeg\plm_video_set_time(input_self input_time)

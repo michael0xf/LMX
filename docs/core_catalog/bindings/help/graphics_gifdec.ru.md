@@ -13,15 +13,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
+| `gif` | `@gd_GIF` | — |
 
 ```c
 void gd_close_gif ( gd_GIF * gif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gd_close_gif`](../image.lm2#L2257):**
+**Форма вызова [`gd_close_gif`](../image.lm2#L2687):**
 
 ```lm2
 image\gifdec\gd_close_gif(input_gif)
@@ -41,7 +41,9 @@ image\gifdec\gd_close_gif(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
+| `gif` | `@gd_GIF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int gd_get_frame ( gd_GIF * gif )
@@ -49,9 +51,9 @@ int gd_get_frame ( gd_GIF * gif )
 
 Вернуть 1, если получен frame; 0, если есть прицеп GIF; -1 в случае ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gd_get_frame`](../image.lm2#L2249):**
+**Форма вызова [`gd_get_frame`](../image.lm2#L2679):**
 
 ```lm2
 image\gifdec\gd_get_frame(input_gif)
@@ -69,16 +71,18 @@ image\gifdec\gd_get_frame(input_gif)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
-| `color` | `c.lmx_graphics_gifdec_uint8_t_3_e57197659a` | — |
+| `gif` | `@gd_GIF` | — |
+| `color` | `uint8_t_array_3_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gd_is_bgcolor`](../image.lm2#L2227):**
+**Форма вызова [`gd_is_bgcolor`](../image.lm2#L2668):**
 
 ```lm2
 image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -98,15 +102,17 @@ image\gifdec\gd_is_bgcolor(input_gif input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `c.lmx_graphics_gifdec_readonly_char_f527171bd6` | — |
+| `fname` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@gd_GIF`.
 
 ```c
 gd_GIF * gd_open_gif ( const char * fname )
 ```
 
-**Native result:** `gd_GIF *`.
+**Нативный результат:** `gd_GIF *`.
 
-**Форма вызова [`gd_open_gif`](../image.lm2#L2215):**
+**Форма вызова [`gd_open_gif`](../image.lm2#L2635):**
 
 ```lm2
 image\gifdec\gd_open_gif(input_fname)
@@ -126,16 +132,16 @@ image\gifdec\gd_open_gif(input_fname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
-| `buffer` | `@c.uint8_t` | — |
+| `gif` | `@gd_GIF` | — |
+| `buffer` | `@uint8_t` | — |
 
 ```c
 void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gd_render_frame`](../image.lm2#L2238):**
+**Форма вызова [`gd_render_frame`](../image.lm2#L2656):**
 
 ```lm2
 image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -155,15 +161,15 @@ image\gifdec\gd_render_frame(input_gif input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `@c.gd_GIF` | — |
+| `gif` | `@gd_GIF` | — |
 
 ```c
 void gd_rewind ( gd_GIF * gif )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gd_rewind`](../image.lm2#L2262):**
+**Форма вызова [`gd_rewind`](../image.lm2#L2692):**
 
 ```lm2
 image\gifdec\gd_rewind(input_gif)

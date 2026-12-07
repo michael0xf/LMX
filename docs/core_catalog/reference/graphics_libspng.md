@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_libspng.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L60178).
+Адаптеры: [image](../bindings/image.lm2#L67588).
 
 Версия: `v0.7.4`.
 Записей: **71**; кандидатов вызова: **64**; scalar prototypes: **0**.

@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L51449) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L40077) | Создание аудиоустройств и обработка PCM с явным владением. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L58342) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-devices"></a>
 ## Устройства и потоки
@@ -31,13 +31,13 @@
 | `callback`, `userdata` | Callback обработки потока и передаваемые ему пользовательские данные. |
 | `chmap`, `count`, `gain` | `chmap` задаёт соответствие каналов, `count` — число записей карты; `gain` — линейное усиление потока. |
 
-- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L51459)
+- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58384)
 
   Используйте эту function, чтобы узнать, приостановлено ли аудиоустройство.
 
   **Результат:** true, если устройство действительно и приостановлено, в противном случае — false.
 
-  **Форма вызова [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L51459):**
+  **Форма вызова [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58384):**
 
   ```lm2
   audio\sdl\AudioDevicePaused(input_devid)
@@ -49,13 +49,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2a3bd8cf223127f).
 
-- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L52060)
+- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L59116)
 
   Используйте эту function, чтобы узнать, приостановлено ли аудиоустройство, связанное с stream.
 
   **Результат:** true, если устройство действительно и приостановлено, в противном случае — false.
 
-  **Форма вызова [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L52060):**
+  **Форма вызова [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L59116):**
 
   ```lm2
   audio\sdl\AudioStreamDevicePaused(input_stream)
@@ -67,13 +67,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2be7209912e320ac).
 
-- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L51681)
+- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58647)
 
   Привяжите один audio stream к аудиоустройству.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L51681):**
+  **Форма вызова [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58647):**
 
   ```lm2
   audio\sdl\BindAudioStream(input_devid input_stream)
@@ -85,13 +85,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_352134462101df2b).
 
-- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L51600)
+- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L58663)
 
   Привяжите список audio stream к аудиоустройству.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L51600):**
+  **Форма вызова [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L58663):**
 
   ```lm2
   audio\sdl\BindAudioStreams(input_devid input_streams input_num_streams)
@@ -103,13 +103,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc1fbdc66ccff967).
 
-- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52067)
+- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59123)
 
   Очистите все ожидающие данные в stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52067):**
+  **Форма вызова [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59123):**
 
   ```lm2
   audio\sdl\ClearAudioStream(input_stream)
@@ -121,11 +121,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_721834a4fde3916c).
 
-- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51518)
+- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58421)
 
   Закройте ранее открытое аудиоустройство.
 
-  **Форма вызова [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51518):**
+  **Форма вызова [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58421):**
 
   ```lm2
   audio\sdl\CloseAudioDevice(input_devid)
@@ -137,13 +137,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a90f4f058356793d).
 
-- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L51556)
+- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59188)
 
   Создайте новый audio stream.
 
   **Результат:** новый audio stream в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L51556):**
+  **Форма вызова [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59188):**
 
   ```lm2
   audio\sdl\CreateAudioStream(input_src_spec input_dst_spec)
@@ -155,11 +155,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3feb93ecc7182f9f).
 
-- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52149)
+- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59168)
 
   Освободите audio stream.
 
-  **Форма вызова [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52149):**
+  **Форма вызова [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59168):**
 
   ```lm2
   audio\sdl\DestroyAudioStream(input_stream)
@@ -171,13 +171,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bcef1a17fb144cdb).
 
-- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52075)
+- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59131)
 
   Сообщите stream, что вы закончили отправку данных, и все, что находится в буфере, должно быть преобразовано/повторно преобразовано и немедленно сделано доступным.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52075):**
+  **Форма вызова [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59131):**
 
   ```lm2
   audio\sdl\FlushAudioStream(input_stream)
@@ -189,13 +189,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b11485df7eac7eef).
 
-- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51696)
+- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58715)
 
   Получите текущую карту каналов аудиоустройства.
 
   **Результат:** array текущего сопоставления каналов, содержащий столько же элементов, сколько каналов текущей выходной спецификации, или NULL, если по умолчанию. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51696):**
+  **Форма вызова [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58715):**
 
   ```lm2
   audio\sdl\GetAudioDeviceChannelMap(input_devid input_count)
@@ -207,13 +207,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e815cdd4ccb7b0e).
 
-- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L51667)
+- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L58633)
 
   Получите текущий аудиоформат определенного аудиоустройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L51667):**
+  **Форма вызова [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L58633):**
 
   ```lm2
   audio\sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
@@ -225,13 +225,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eefb483c0ed77788).
 
-- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L51509)
+- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L58373)
 
   Получите усиление аудиоустройства.
 
   **Результат:** усиление устройства или -1.0f при выходе из строя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L51509):**
+  **Форма вызова [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L58373):**
 
   ```lm2
   audio\sdl\GetAudioDeviceGain(input_devid)
@@ -243,13 +243,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06f694c20da42558).
 
-- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L51498)
+- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L58362)
 
   Получите удобочитаемое имя конкретного аудиоустройства.
 
   **Результат:** имя аудиоустройства или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L51498):**
+  **Форма вызова [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L58362):**
 
   ```lm2
   audio\sdl\GetAudioDeviceName(input_devid)
@@ -261,13 +261,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0de607fa1d3848d9).
 
-- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L52133)
+- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L59098)
 
   Получите количество доступных преобразованных/повторно преобразованных byte.
 
   **Результат:** количество доступных преобразованных/повторно дискретизированных byte или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L52133):**
+  **Форма вызова [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L59098):**
 
   ```lm2
   audio\sdl\GetAudioStreamAvailable(input_stream)
@@ -279,13 +279,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6a6bca08bba3382).
 
-- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L51920)
+- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L58916)
 
   Получите преобразованные/повторно дискретизированные данные из stream.
 
   **Результат:** количество byte, прочитанных из stream, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L51920):**
+  **Форма вызова [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L58916):**
 
   ```lm2
   audio\sdl\GetAudioStreamData(input_stream input_buf input_len)
@@ -297,13 +297,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58e07de233ff1fca).
 
-- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52038)
+- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59057)
 
   Запросить audio stream для привязанного к нему в данный момент устройства.
 
   **Результат:** привязанное аудиоустройство или 0, если оно не привязано или недействительно.
 
-  **Форма вызова [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52038):**
+  **Форма вызова [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59057):**
 
   ```lm2
   audio\sdl\GetAudioStreamDevice(input_stream)
@@ -315,13 +315,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e183c822a29811f5).
 
-- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L51936)
+- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L58900)
 
   Запросите текущий format audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L51936):**
+  **Форма вызова [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L58900):**
 
   ```lm2
   audio\sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
@@ -333,13 +333,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ca5c1e90ba1cd7b).
 
-- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L52114)
+- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L59079)
 
   Получите соотношение частот audio stream.
 
   **Результат:** коэффициент частоты stream или 0.0 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L52114):**
+  **Форма вызова [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L59079):**
 
   ```lm2
   audio\sdl\GetAudioStreamFrequencyRatio(input_stream)
@@ -351,13 +351,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_807695be9d01fa84).
 
-- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L52121)
+- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L59086)
 
   Получите усиление audio stream.
 
   **Результат:** усиление stream или -1.0f при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L52121):**
+  **Форма вызова [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L59086):**
 
   ```lm2
   audio\sdl\GetAudioStreamGain(input_stream)
@@ -369,13 +369,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3bbbe9411aab167).
 
-- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51951)
+- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58947)
 
   Получите текущую карту входных каналов audio stream.
 
   **Результат:** array текущего сопоставления каналов, содержащий столько же элементов, сколько каналов текущей выходной спецификации, или NULL, если по умолчанию. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51951):**
+  **Форма вызова [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58947):**
 
   ```lm2
   audio\sdl\GetAudioStreamInputChannelMap(input_stream input_count)
@@ -387,13 +387,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09297695f2f177ac).
 
-- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51960)
+- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58956)
 
   Получите текущую карту выходных каналов audio stream.
 
   **Результат:** array текущего сопоставления каналов, содержащий столько же элементов, сколько каналов текущей выходной спецификации, или NULL, если по умолчанию. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51960):**
+  **Форма вызова [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58956):**
 
   ```lm2
   audio\sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
@@ -405,13 +405,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0c27353e1612cc9).
 
-- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L52049)
+- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L59068)
 
   Получите свойства, связанные с audio stream.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L52049):**
+  **Форма вызова [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L59068):**
 
   ```lm2
   audio\sdl\GetAudioStreamProperties(input_stream)
@@ -423,13 +423,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d9e615170b0fbcc).
 
-- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L52140)
+- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L59105)
 
   Получите количество byte, находящихся в настоящее время в очереди.
 
   **Результат:** количество byte в очереди или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L52140):**
+  **Форма вызова [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L59105):**
 
   ```lm2
   audio\sdl\GetAudioStreamQueued(input_stream)
@@ -441,13 +441,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b65b45676068d07c).
 
-- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52082)
+- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59138)
 
   Заблокируйте audio stream для последовательного доступа.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52082):**
+  **Форма вызова [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59138):**
 
   ```lm2
   audio\sdl\LockAudioStream(input_stream)
@@ -459,13 +459,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10365e8cb5058134).
 
-- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51637)
+- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58678)
 
   Откройте определенное аудиоустройство.
 
   **Результат:** устройство ID в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51637):**
+  **Форма вызова [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58678):**
 
   ```lm2
   audio\sdl\OpenAudioDevice(input_devid input_spec)
@@ -477,13 +477,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e1df58e12d81f1d).
 
-- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L51622)
+- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L58700)
 
   Удобная function для простой инициализации звука в обычном случае.
 
   **Результат:** audio stream в случае успеха, готовый к использованию, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Завершив работу с этим stream, вызовите SDL_DestroyAudioStream, чтобы освободить ресурсы и закрыть устройство.
 
-  **Форма вызова [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L51622):**
+  **Форма вызова [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L58700):**
 
   ```lm2
   audio\sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
@@ -495,13 +495,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_030a1c1c74dc9547).
 
-- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51480)
+- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58405)
 
   Используйте эту function, чтобы приостановить воспроизведение звука на указанном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51480):**
+  **Форма вызова [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58405):**
 
   ```lm2
   audio\sdl\PauseAudioDevice(input_devid)
@@ -513,13 +513,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_069709219ee901c5).
 
-- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52089)
+- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59145)
 
   Используйте эту function, чтобы приостановить воспроизведение звука на аудиоустройстве, связанном с audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52089):**
+  **Форма вызова [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59145):**
 
   ```lm2
   audio\sdl\PauseAudioStreamDevice(input_stream)
@@ -531,13 +531,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9f3b025eea5fc3cc).
 
-- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L51856)
+- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L58824)
 
   Добавьте данные в stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L51856):**
+  **Форма вызова [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L58824):**
 
   ```lm2
   audio\sdl\PutAudioStreamData(input_stream input_buf input_len)
@@ -549,13 +549,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_53bee0a5822b990c).
 
-- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L51877)
+- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L58845)
 
   Добавляйте внешние данные в audio stream, не копируя их.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L51877):**
+  **Форма вызова [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L58845):**
 
   ```lm2
   audio\sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
@@ -567,13 +567,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_248dfb6c9b07dace).
 
-- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L51840)
+- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L58808)
 
   Добавьте данные в stream с каждым каналом в отдельном array.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L51840):**
+  **Форма вызова [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L58808):**
 
   ```lm2
   audio\sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
@@ -585,13 +585,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf3734dde1dcac4f).
 
-- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51487)
+- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58412)
 
   Используйте эту function, чтобы возобновить воспроизведение звука на указанном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51487):**
+  **Форма вызова [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58412):**
 
   ```lm2
   audio\sdl\ResumeAudioDevice(input_devid)
@@ -603,13 +603,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1f905cf48d0568fa).
 
-- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52096)
+- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59152)
 
   Используйте эту function, чтобы возобновить воспроизведение звука на аудиоустройстве, связанном с audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52096):**
+  **Форма вызова [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59152):**
 
   ```lm2
   audio\sdl\ResumeAudioStreamDevice(input_stream)
@@ -621,13 +621,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5f55ccfe80d77aa4).
 
-- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L51651)
+- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L58617)
 
   Измените усиление аудиоустройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L51651):**
+  **Форма вызова [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L58617):**
 
   ```lm2
   audio\sdl\SetAudioDeviceGain(input_devid input_gain)
@@ -639,13 +639,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0482e99e3ca0fdfd).
 
-- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L51797)
+- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L58932)
 
   Измените format ввода и вывода audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L51797):**
+  **Форма вызова [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L58932):**
 
   ```lm2
   audio\sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
@@ -657,13 +657,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c557647347f1f774).
 
-- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L51904)
+- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58872)
 
   Измените соотношение частот audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L51904):**
+  **Форма вызова [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58872):**
 
   ```lm2
   audio\sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
@@ -675,13 +675,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ab065bda74c7396a).
 
-- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L51891)
+- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58859)
 
   Измените усиление audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L51891):**
+  **Форма вызова [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58859):**
 
   ```lm2
   audio\sdl\SetAudioStreamGain(input_stream input_gain)
@@ -693,13 +693,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3106aed11eff7c6f).
 
-- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L51771)
+- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L58755)
 
   Установите callback, который запускается при запросе данных из audio stream.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Это не удается, только если `stream` равен NULL.
 
-  **Форма вызова [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L51771):**
+  **Форма вызова [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L58755):**
 
   ```lm2
   audio\sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
@@ -711,13 +711,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2aacd38e8765af62).
 
-- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51813)
+- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58781)
 
   Установите текущую карту входных каналов audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51813):**
+  **Форма вызова [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58781):**
 
   ```lm2
   audio\sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
@@ -729,13 +729,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4e263c1ff0f975d).
 
-- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51822)
+- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58790)
 
   Установите текущую карту выходных каналов audio stream.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51822):**
+  **Форма вызова [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L58790):**
 
   ```lm2
   audio\sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
@@ -747,13 +747,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59f41c6aaa72e909).
 
-- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L51781)
+- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L58765)
 
   Установите callback, который запускается при добавлении данных в audio stream.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Это не удается, только если `stream` равен NULL.
 
-  **Форма вызова [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L51781):**
+  **Форма вызова [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L58765):**
 
   ```lm2
   audio\sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
@@ -765,11 +765,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4d7d37dc7545ff50).
 
-- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52155)
+- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59174)
 
   Отсоедините один audio stream от его аудиоустройства.
 
-  **Форма вызова [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52155):**
+  **Форма вызова [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59174):**
 
   ```lm2
   audio\sdl\UnbindAudioStream(input_stream)
@@ -781,11 +781,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00bc02382f02ca02).
 
-- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L51708)
+- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L58884)
 
   Отвязать список audio stream от своих аудиоустройств.
 
-  **Форма вызова [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L51708):**
+  **Форма вызова [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L58884):**
 
   ```lm2
   audio\sdl\UnbindAudioStreams(input_streams input_num_streams)
@@ -797,13 +797,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fc10651f364f9d8).
 
-- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52103)
+- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59159)
 
   Разблокируйте audio stream для последовательного доступа.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52103):**
+  **Форма вызова [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59159):**
 
   ```lm2
   audio\sdl\UnlockAudioStream(input_stream)
@@ -815,7 +815,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7498fb40e7480943).
 
-- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38215)
+- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41716)
 
   Инициализирует конфигурацию устройства с настройками по умолчанию.
 
@@ -839,7 +839,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38215):**
+  **Форма вызова [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41716):**
 
   ```lm2
   audio\miniaudio\ma_device_config_init(input_deviceType)
@@ -851,11 +851,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_43db07900b25f719).
 
-- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L47478)
+- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L53913)
 
   Получает pointer на context, которому принадлежит данное устройство.
 
-  **Форма вызова [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L47478):**
+  **Форма вызова [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L53913):**
 
   ```lm2
   audio\miniaudio\ma_device_get_context(input_pDevice)
@@ -867,11 +867,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_98c66b934f7b05f4).
 
-- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L42793)
+- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L47989)
 
   Получает информацию об устройстве.
 
-  **Форма вызова [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L42793):**
+  **Форма вызова [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L47989):**
 
   ```lm2
   audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
@@ -883,11 +883,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6fb6d921517d5e48).
 
-- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47488)
+- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L53924)
 
   Вспомогательная function для получения object журнала, связанного с context, которому принадлежит это устройство.
 
-  **Форма вызова [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47488):**
+  **Форма вызова [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L53924):**
 
   ```lm2
   audio\miniaudio\ma_device_get_log(input_pDevice)
@@ -899,11 +899,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bee53da4dfd33992).
 
-- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42915)
+- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48036)
 
   Получает основной коэффициент объема для устройства.
 
-  **Форма вызова [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42915):**
+  **Форма вызова [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48036):**
 
   ```lm2
   audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
@@ -915,11 +915,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a5676c87f48cec7b).
 
-- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L42903)
+- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L48023)
 
   Получает общее усиление в децибелах.
 
-  **Форма вызова [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L42903):**
+  **Форма вызова [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L48023):**
 
   ```lm2
   audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
@@ -931,11 +931,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9ee1f6f91f4b35d0).
 
-- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L42812)
+- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L47954)
 
   Получает имя устройства.
 
-  **Форма вызова [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L42812):**
+  **Форма вызова [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L47954):**
 
   ```lm2
   audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
@@ -947,11 +947,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_af89ab1c2928c463).
 
-- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L37316)
+- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L52764)
 
   Получает состояние устройства.
 
-  **Форма вызова [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L37316):**
+  **Форма вызова [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L52764):**
 
   ```lm2
   audio\miniaudio\ma_device_get_state(input_pDevice)
@@ -963,11 +963,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_712895690acd6a43).
 
-- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L42890)
+- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L48009)
 
   Вызывается из callback данных асинхронных серверных частей, чтобы позволить miniaudio обработать данные и запустить callback данных miniaudio.
 
-  **Форма вызова [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L42890):**
+  **Форма вызова [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L48009):**
 
   ```lm2
   audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
@@ -979,9 +979,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0fa2b516b81f75ac).
 
-- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L37328)
+- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L52776)
 
-  **Форма вызова [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L37328):**
+  **Форма вызова [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L52776):**
 
   ```lm2
   audio\miniaudio\ma_device_id_equal(input_pA input_pB)
@@ -993,7 +993,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_78286d8443fa0aef).
 
-- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L42258)
+- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L47358)
 
   Инициализирует устройство.
 
@@ -1017,7 +1017,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L42258):**
+  **Форма вызова [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L47358):**
 
   ```lm2
   audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
@@ -1029,11 +1029,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7acfdb504083d35f).
 
-- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L38585)
+- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43191)
 
   Инициализирует устройство без context с дополнительными parameter для управления настройкой внутреннего самоуправляемого context.
 
-  **Форма вызова [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L38585):**
+  **Форма вызова [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43191):**
 
   ```lm2
   audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
@@ -1045,11 +1045,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8024296783d1dd7c).
 
-- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L37306)
+- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L52754)
 
   Определяет, запущено ли устройство.
 
-  **Форма вызова [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L37306):**
+  **Форма вызова [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L52754):**
 
   ```lm2
   audio\miniaudio\ma_device_is_started(input_pDevice)
@@ -1061,9 +1061,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5119a54921c5d183).
 
-- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47204)
+- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52518)
 
-  **Форма вызова [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47204):**
+  **Форма вызова [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52518):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_config_init()
@@ -1075,9 +1075,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5a4cf8306652e4a9).
 
-- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L39078)
+- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L45290)
 
-  **Форма вызова [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L39078):**
+  **Форма вызова [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L45290):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
@@ -1085,13 +1085,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:6768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6768)
+  Источник: [miniaudio.h:6768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6768) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9ed9d1ba39ada0da).
 
-- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L42872)
+- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L47933)
 
-  **Форма вызова [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L42872):**
+  **Форма вызова [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L47933):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
@@ -1103,9 +1103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_cf65e5db2de6e764).
 
-- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L42860)
+- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L47921)
 
-  **Форма вызова [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L42860):**
+  **Форма вызова [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L47921):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
@@ -1117,9 +1117,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_eb7a46ee00bc59db).
 
-- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42848)
+- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47909)
 
-  **Форма вызова [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42848):**
+  **Форма вызова [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47909):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
@@ -1127,15 +1127,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:6769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6769)
+  Источник: [miniaudio.h:6769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6769) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a891a2ef1f4d1914).
 
-- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L42778)
+- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L47972)
 
   Выполняет процедуры инициализации после серверной части для настройки внутреннего преобразования данных.
 
-  **Форма вызова [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L42778):**
+  **Форма вызова [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L47972):**
 
   ```lm2
   audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
@@ -1147,11 +1147,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4a8e9ecbd1ac208f).
 
-- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42837)
+- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L47897)
 
   Устанавливает основной коэффициент громкости для устройства.
 
-  **Форма вызова [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42837):**
+  **Форма вызова [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L47897):**
 
   ```lm2
   audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
@@ -1163,11 +1163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_621bf8bc0218852a).
 
-- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L42825)
+- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L47885)
 
   Устанавливает общую громкость устройства в виде усиления в децибелах.
 
-  **Форма вызова [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L42825):**
+  **Форма вызова [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L47885):**
 
   ```lm2
   audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
@@ -1179,7 +1179,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_7ff739c5279d65a5).
 
-- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L47462)
+- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L53896)
 
   Запускает устройство. Для устройств воспроизведения начинается воспроизведение. Для устройств захвата начинается запись.
 
@@ -1203,7 +1203,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L47462):**
+  **Форма вызова [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L53896):**
 
   ```lm2
   audio\miniaudio\ma_device_start(input_pDevice)
@@ -1215,11 +1215,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8d18e05cf0140d11).
 
-- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L47468)
+- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L53902)
 
   Останавливает устройство. Для устройств воспроизведения это останавливает воспроизведение. Для устройств захвата запись прекращается.
 
-  **Форма вызова [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L47468):**
+  **Форма вызова [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L53902):**
 
   ```lm2
   audio\miniaudio\ma_device_stop(input_pDevice)
@@ -1231,7 +1231,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_30cffd2098af55ee).
 
-- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47497)
+- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53933)
 
   Деинициализирует устройство.
 
@@ -1255,7 +1255,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47497):**
+  **Форма вызова [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53933):**
 
   ```lm2
   audio\miniaudio\ma_device_uninit(input_pDevice)
@@ -1277,13 +1277,13 @@
 | `pDeviceInfo`, `ppPlaybackDeviceInfos`, `pPlaybackDeviceCount`, `ppCaptureDeviceInfos`, `pCaptureDeviceCount` | Результаты перечисления: сведения об устройствах воспроизведения/записи и размеры соответствующих массивов. |
 | `callback`, `pUserData` | Callback перечисления устройств и пользовательские данные. |
 
-- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L51568)
+- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L58587)
 
   Используйте эту function, чтобы получить имя встроенного аудиодрайвера.
 
   **Результат:** имя аудиодрайвера по запрошенному index или NULL, если указан неверный index.
 
-  **Форма вызова [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L51568):**
+  **Форма вызова [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L58587):**
 
   ```lm2
   audio\sdl\GetAudioDriver(input_index)
@@ -1295,13 +1295,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44472fe312568b45).
 
-- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L52168)
+- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L59201)
 
   Получите список подключенных в данный момент устройств воспроизведения звука.
 
   **Результат:** array ID instance устройств, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L52168):**
+  **Форма вызова [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L59201):**
 
   ```lm2
   audio\sdl\GetAudioPlaybackDevices(input_count)
@@ -1313,13 +1313,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b47024f170b18490).
 
-- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L52176)
+- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L59209)
 
   Получите список подключенных в данный момент устройств записи звука.
 
   **Результат:** Array ID device instance, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L52176):**
+  **Форма вызова [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L59209):**
 
   ```lm2
   audio\sdl\GetAudioRecordingDevices(input_count)
@@ -1331,13 +1331,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88a2deb17b97a569).
 
-- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L52016)
+- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L59035)
 
   Получите имя текущего аудиодрайвера.
 
   **Результат:** имя текущего аудиодрайвера или NULL, если драйвер не был инициализирован.
 
-  **Форма вызова [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L52016):**
+  **Форма вызова [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L59035):**
 
   ```lm2
   audio\sdl\GetCurrentAudioDriver()
@@ -1349,13 +1349,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf0f072da36961f2).
 
-- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L52026)
+- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L59045)
 
   Используйте эту function, чтобы получить количество встроенных аудиодрайверов.
 
   **Результат:** количество встроенных аудиодрайверов.
 
-  **Форма вызова [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L52026):**
+  **Форма вызова [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L59045):**
 
   ```lm2
   audio\sdl\GetNumAudioDrivers()
@@ -1367,13 +1367,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d863c631c07a84cc).
 
-- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L51466)
+- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L58391)
 
   Определите, является ли аудиоустройство физическим (а не логическим).
 
   **Результат:** true, если devid является физическим устройством, и false, если оно логическое.
 
-  **Форма вызова [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L51466):**
+  **Форма вызова [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L58391):**
 
   ```lm2
   audio\sdl\IsAudioDevicePhysical(input_devid)
@@ -1385,13 +1385,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_92a29ba255697a87).
 
-- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L51473)
+- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L58398)
 
   Определите, является ли аудиоустройство устройством воспроизведения (а не записи).
 
   **Результат:** true, если devid является устройством воспроизведения, false, если оно записывает.
 
-  **Форма вызова [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L51473):**
+  **Форма вызова [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L58398):**
 
   ```lm2
   audio\sdl\IsAudioDevicePlayback(input_devid)
@@ -1403,11 +1403,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_39aaab637839f5a6).
 
-- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47172)
+- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52486)
 
   Инициализирует object `ma_context_config`.
 
-  **Форма вызова [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47172):**
+  **Форма вызова [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52486):**
 
   ```lm2
   audio\miniaudio\ma_context_config_init()
@@ -1419,11 +1419,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9bb5b483df4261d7).
 
-- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L42290)
+- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L47338)
 
   Перечисляет каждое устройство (как воспроизведение, так и захват).
 
-  **Форма вызова [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L42290):**
+  **Форма вызова [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L47338):**
 
   ```lm2
   audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
@@ -1435,11 +1435,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c6060b310ac492b5).
 
-- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L42275)
+- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L47323)
 
   Получает информацию об устройстве заданного type с указанным ID и режимом общего доступа.
 
-  **Форма вызова [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L42275):**
+  **Форма вызова [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L47323):**
 
   ```lm2
   audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
@@ -1451,7 +1451,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_38e917f76ff09e50).
 
-- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L42309)
+- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L47381)
 
   Получает основную информацию о каждом активном устройстве воспроизведения и/или захвата.
 
@@ -1475,7 +1475,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Доступные системные средства работы со звуком. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L42309):**
+  **Форма вызова [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L47381):**
 
   ```lm2
   audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
@@ -1487,11 +1487,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ec1384de8c3142ef).
 
-- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47380)
+- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L53806)
 
   Получает pointer на object журнала, связанный с этим context.
 
-  **Форма вызова [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47380):**
+  **Форма вызова [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L53806):**
 
   ```lm2
   audio\miniaudio\ma_context_get_log(input_pContext)
@@ -1503,7 +1503,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_60d80bb2a68020ec).
 
-- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L38602)
+- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L43209)
 
   Инициализирует context.
 
@@ -1527,7 +1527,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Доступные системные средства работы со звуком. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L38602):**
+  **Форма вызова [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L43209):**
 
   ```lm2
   audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
@@ -1539,11 +1539,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5da0b77154ebe0fa).
 
-- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L47360)
+- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L53784)
 
   Определяет, поддерживает ли данный context режим обратной связи.
 
-  **Форма вызова [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L47360):**
+  **Форма вызова [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L53784):**
 
   ```lm2
   audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
@@ -1555,11 +1555,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_67b82b63ddb90591).
 
-- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L47271)
+- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L52585)
 
   Получает размер object ma_context.
 
-  **Форма вызова [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L47271):**
+  **Форма вызова [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L52585):**
 
   ```lm2
   audio\miniaudio\ma_context_sizeof()
@@ -1571,7 +1571,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_796535609c793127).
 
-- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47370)
+- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53795)
 
   Деинициализирует context.
 
@@ -1593,7 +1593,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Доступные системные средства работы со звуком. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47370):**
+  **Форма вызова [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53795):**
 
   ```lm2
   audio\miniaudio\ma_context_uninit(input_pContext)
@@ -1605,11 +1605,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_91de30e826d10485).
 
-- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L38423)
+- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L43137)
 
   Извлекает серверное перечисление по заданному имени.
 
-  **Форма вызова [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L38423):**
+  **Форма вызова [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L43137):**
 
   ```lm2
   audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
@@ -1621,11 +1621,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6b31b932c6b69d3c).
 
-- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L38177)
+- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L41267)
 
   Получает понятное имя для серверной части.
 
-  **Форма вызова [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L38177):**
+  **Форма вызова [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L41267):**
 
   ```lm2
   audio\miniaudio\ma_get_backend_name(input_backend)
@@ -1637,11 +1637,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d841b05b7c3681f3).
 
-- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L42071)
+- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L47122)
 
   Извлекает серверные части, включенные во время компиляции.
 
-  **Форма вызова [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L42071):**
+  **Форма вызова [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L47122):**
 
   ```lm2
   audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
@@ -1653,11 +1653,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d629b941e73aee8e).
 
-- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L38187)
+- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L41277)
 
   Определяет, доступен ли данный серверный компонент среде компиляции.
 
-  **Форма вызова [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L38187):**
+  **Форма вызова [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L41277):**
 
   ```lm2
   audio\miniaudio\ma_is_backend_enabled(input_backend)
@@ -1669,11 +1669,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_50f6e010e9cfab2d).
 
-- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L38193)
+- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L41283)
 
   Определяет, поддерживается ли серверной частью режим обратной связи.
 
-  **Форма вызова [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L38193):**
+  **Форма вызова [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L41283):**
 
   ```lm2
   audio\miniaudio\ma_is_loopback_supported(input_backend)

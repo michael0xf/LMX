@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 | Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 ## Связанные группы
@@ -57,7 +57,7 @@
 
 `ctx` — CTR-DRBG context, который free очищает и освобождает.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21063)
+- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24608)
 
   Эта function сбрасывает context CTR_DRBG в состояние сразу после первоначального вызова mbedtls_ctr_drbg_init().
 
@@ -79,7 +79,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21063):**
+  **Форма вызова [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24608):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
@@ -97,7 +97,7 @@
 
 `ctx` — выделенное место под CTR-DRBG context; init подготавливает его к последующему seed.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21070)
+- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24615)
 
   Эта function инициализирует context CTR_DRBG и подготавливает его для mbedtls_ctr_drbg_seed() или mbedtls_ctr_drbg_free().
 
@@ -121,7 +121,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21070):**
+  **Форма вызова [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24615):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
@@ -144,7 +144,7 @@
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Дополнительные данные, `seed` и данные персонализации передаются отдельными буферами и длинами в байтах. |
 | `path`, `verbose` | `path` выбирает файл `seed`; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13876)
+- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14236)
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED или
@@ -170,7 +170,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13876):**
+  **Форма вызова [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14236):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
@@ -182,7 +182,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cb40f2de2dc3a458).
 
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13919)
+- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14279)
 
   Эта function обновляет instance CTR_DRBG дополнительными данными и использует их для генерации случайных данных.
 
@@ -190,7 +190,7 @@
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED или
   #MBEDTLS_ERR_CTR_DRBG_REQUEST_TOO_BIG в случае сбоя.
 
-  **Форма вызова [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13919):**
+  **Форма вызова [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14279):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
@@ -202,14 +202,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_67b65cc06449db03).
 
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L15474)
+- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17372)
 
   Эта function повторно заполняет context CTR_DRBG, то есть извлекает данные из источника энтропии.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED в случае сбоя.
 
-  **Форма вызова [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L15474):**
+  **Форма вызова [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L17372):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
@@ -221,7 +221,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d9a2dc150e1dbf82).
 
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15416)
+- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17421)
 
   - string `custom`.
 
@@ -248,7 +248,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15416):**
+  **Форма вызова [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L17421):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
@@ -260,14 +260,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cc8321f9037746a5).
 
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10161)
+- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11555)
 
   Процедура проверки CTR_DRBG.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10161):**
+  **Форма вызова [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11555):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
@@ -279,14 +279,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_663ce0def68a6e3f).
 
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L15458)
+- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17356)
 
   Эта function обновляет состояние context CTR_DRBG.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG, если ошибка базового шифра AES при сбое.
 
-  **Форма вызова [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L15458):**
+  **Форма вызова [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L17356):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
@@ -298,7 +298,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e8fd8b71cf39b6f7).
 
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15432)
+- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17330)
 
   Эта function читает и обновляет исходный файл. К этому instance добавляется начальное число.
 
@@ -327,7 +327,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15432):**
+  **Форма вызова [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17330):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
@@ -339,7 +339,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fbb736e56d7f8197).
 
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15441)
+- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17339)
 
   Эта function записывает исходный файл.
 
@@ -367,7 +367,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L15441):**
+  **Форма вызова [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L17339):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
@@ -379,11 +379,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e0a1a9b275276649).
 
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13949)
+- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L14309)
 
   callback энтропийного опроса для конкретной платформы
 
-  **Форма вызова [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13949):**
+  **Форма вызова [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L14309):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
@@ -395,7 +395,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9cfbd6f0266d0cf5).
 
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11957)
+- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L13122)
 
   Внесите начальное начальное значение энтропии для генератора случайных чисел в безопасное storage.
 
@@ -405,7 +405,7 @@
   #PSA_ERROR_STORAGE_FAILURE Произошла ошибка чтения или записи из storage.
   #PSA_ERROR_NOT_PERMITTED Библиотека уже инициализирована. Вызов этой function больше невозможен.
 
-  **Форма вызова [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11957):**
+  **Форма вызова [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L13122):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
@@ -417,7 +417,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97fc0a479c49ae6a).
 
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20477)
+- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L23088)
 
   Генерировать случайные byte.
 
@@ -431,7 +431,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20477):**
+  **Форма вызова [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L23088):**
 
   ```lm2
   crypto\mbedtls\psa_generate_random(input_output input_output_size)
@@ -443,7 +443,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f1c3ad50ee95cf3c).
 
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20769)
+- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L23308)
 
   Принудительно перезадайте генератор случайных чисел PSA при следующем его использовании.
 
@@ -452,7 +452,7 @@
   #PSA_ERROR_NOT_SUPPORTED
   PSA использует внешний генератор случайных чисел, поскольку включена опция компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG. Эта конфигурация не поддерживает явное повторное заполнение.
 
-  **Форма вызова [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20769):**
+  **Форма вызова [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L23308):**
 
   ```lm2
   crypto\mbedtls\psa_random_deplete()
@@ -464,7 +464,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0aa06343d132812b).
 
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11938)
+- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L13103)
 
   Принудительно перезапустите генератор случайных чисел PSA.
 
@@ -474,7 +474,7 @@
   PSA использует внешний генератор случайных чисел, поскольку включена опция компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG. Эта конфигурация не поддерживает явное повторное заполнение.
   #PSA_ERROR_INSUFFICIENT_ENTROPY Ошибка источника энтропии.
 
-  **Форма вызова [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11938):**
+  **Форма вызова [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L13103):**
 
   ```lm2
   crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
@@ -495,11 +495,11 @@
 | `ctx`, `len` | Context выбирает CTR-DRBG; `len` задаёт длину entropy или nonce в байтах для соответствующего setter. |
 | `resistance`, `enabled`, `interval` | Prediction `resistance` включает reseed перед генерацией; `interval` задаёт число запросов между автоматическими reseed. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15527)
+- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17451)
 
   Эта function устанавливает количество энтропии, захватываемой каждым начальным или повторным начальным числом.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15527):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L17451):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
@@ -511,7 +511,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a342b96698870ca3).
 
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15515)
+- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L17439)
 
   Эта function устанавливает количество полученной энтропии в качестве nonce для первоначального заполнения.
 
@@ -519,7 +519,7 @@
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG, если `len` больше, чем #MBEDTLS_CTR_DRBG_MAX_SEED_INPUT.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED, если первоначальный разсев уже состоялся.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15515):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L17439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
@@ -531,7 +531,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_949a89670e975fe7).
 
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L15497)
+- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17395)
 
   Эта function включает или выключает сопротивление прогнозированию. Значение по умолчанию выключено.
 
@@ -555,7 +555,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L15497):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L17395):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
@@ -567,11 +567,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_746ac519950cc840).
 
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L15486)
+- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17384)
 
   Эта function устанавливает интервал повторного заполнения.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L15486):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L17384):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
@@ -583,7 +583,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_308279c8d539fe6b).
 
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L21969)
+- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L25537)
 
   Включите или отключите сопротивление прогнозированию в генераторе случайных чисел PSA.
 
@@ -594,7 +594,7 @@
   PSA использует внешний генератор случайных чисел, поскольку включена опция компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG.
   Или генератор случайных чисел имеет только энергонезависимое начальное значение, но не имеет источника энтропии, и запрошена устойчивость к прогнозированию.
 
-  **Форма вызова [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L21969):**
+  **Форма вызова [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L25537):**
 
   ```lm2
   crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
@@ -615,7 +615,7 @@
 | `context`, `p_rng` | Состояние источника случайных байтов, требуемое соответствующим callback-интерфейсом PSA/Mbed TLS. |
 | `output`, `output_size`, `output_length` | Буфер для случайных байтов, его ёмкость и выходной указатель фактически записанной длины. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L18396)
+- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L20320)
 
   function внешнего генератора случайных чисел, реализованная платформой.
 
@@ -625,7 +625,7 @@
   #PSA_ERROR_INSUFFICIENT_ENTROPY, если нет возможности получить энтропию без блокировки на неопределенный срок.
   #PSA_ERROR_HARDWARE_FAILURE Сбой оборудования генератора случайных чисел, не описанный в #PSA_ERROR_INSUFFICIENT_ENTROPY.
 
-  **Форма вызова [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L18396):**
+  **Форма вызова [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L20320):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
@@ -637,7 +637,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da1c18af70c51ad9).
 
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13895)
+- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L14255)
 
   function генератора случайных чисел для подсистемы PSA.
 
@@ -645,7 +645,7 @@
   При ошибке — `MBEDTLS_ERR_ENTROPY_xxx`, `MBEDTLS_ERR_PLATFORM_xxx`,
   `MBEDTLS_ERR_CTR_DRBG_xxx` или `MBEDTLS_ERR_HMAC_DRBG_xxx`.
 
-  **Форма вызова [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13895):**
+  **Форма вызова [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L14255):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
@@ -672,13 +672,13 @@
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Выходы получают параметры группы или сведения о хранилище ключа. `data_size` — ёмкость в байтах, `data_length` — записанная длина. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context `f` определяет доступные `modes`/`types`; `oid` преобразуется в описание `desc`. `stats` принимает статистику PSA. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L312)
+- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L334)
 
   Получите hash table ключевых режимов, связанную с именем режима и pointer на apr_crypto_block_key_mode_t, который, в свою очередь, начинается с integer.
 
   **Результат:** APR_SUCCESS для успеха
 
-  **Форма вызова [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L312):**
+  **Форма вызова [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L334):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -690,13 +690,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1287284031c59b07).
 
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L326)
+- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L348)
 
   Получите hash table type ключей, основанную на имени type и pointer на apr_crypto_block_key_type_t, который, в свою очередь, начинается с integer.
 
   **Результат:** APR_SUCCESS для успеха
 
-  **Форма вызова [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L326):**
+  **Форма вызова [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L348):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -708,13 +708,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_34fe1c2bd4bccf18).
 
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L10391)
+- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L14390)
 
   Перевести расширенное использование ключа OID в описание
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L10391):**
+  **Форма вызова [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L14390):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
@@ -726,11 +726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_50c33fcb7711d644).
 
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L21578)
+- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L25123)
 
   Получите статистику потребления ресурсов, связанных с хранилищем ключей PSA.
 
-  **Форма вызова [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L21578):**
+  **Форма вызова [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L25123):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
@@ -742,7 +742,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b396f17e8d85c3cc).
 
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13625)
+- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13989)
 
   function платформы для получения местоположения и номера слота встроенного ключа.
 
@@ -753,7 +753,7 @@
   К частым ошибкам относятся:
   - #PSA_ERROR_NOT_PERMITTED: ключ существует, но запрошенному владельцу не разрешен доступ к нему.
 
-  **Форма вызова [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13625):**
+  **Форма вызова [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13989):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
@@ -765,13 +765,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_360db81ae8f258fa).
 
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L9987)
+- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L12802)
 
   Проверьте, является ли идентификатор ключа нулевым.
 
   **Результат:** Ненулевое значение, если идентификатор ключа равен нулю, в противном случае — ноль.
 
-  **Форма вызова [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L9987):**
+  **Форма вызова [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L12802):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
@@ -783,13 +783,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3a0af4db5208e93b).
 
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9628)
+- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24251)
 
   Получите политику алгоритма из ключевых атрибутов.
 
   **Результат:** Алгоритм хранится в structure атрибутов.
 
-  **Форма вызова [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9628):**
+  **Форма вызова [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24251):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_algorithm(input_attributes)
@@ -801,7 +801,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0008358dd250b106).
 
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13576)
+- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13940)
 
   Получить атрибуты ключа.
 
@@ -836,7 +836,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13576):**
+  **Форма вызова [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L13940):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
@@ -848,7 +848,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_114826106d358049).
 
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9703)
+- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24326)
 
   Получите размер ключа из ключевых атрибутов.
 
@@ -874,7 +874,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9703):**
+  **Форма вызова [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24326):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_bits(input_attributes)
@@ -886,13 +886,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3415b31f41f77440).
 
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L11900)
+- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L15881)
 
   Получите parameter домена для ключа.
 
   **Результат:** #PSA_SUCCESS \emptydescription
 
-  **Форма вызова [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L11900):**
+  **Форма вызова [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L15881):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
@@ -904,13 +904,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e2aff8b879fbd621).
 
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9635)
+- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24258)
 
   Получите политику алгоритма регистрации из ключевых атрибутов.
 
   **Результат:** Алгоритм регистрации хранится в structure атрибутов.
 
-  **Форма вызова [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9635):**
+  **Форма вызова [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24258):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
@@ -922,14 +922,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_48abba759adff268).
 
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L9617)
+- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L24240)
 
   Получите идентификатор ключа из ключевых атрибутов.
 
   **Результат:** Постоянный идентификатор, хранящийся в structure атрибута.
   Это значение не указано, если structure атрибута объявляет ключ как изменчивый.
 
-  **Форма вызова [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L9617):**
+  **Форма вызова [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L24240):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_id(input_attributes)
@@ -941,13 +941,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ed98d8deed84af08).
 
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L9646)
+- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L24269)
 
   Получите lifetime по ключевым атрибутам.
 
   **Результат:** Значение lifetime, хранящееся в structure атрибута.
 
-  **Форма вызова [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L9646):**
+  **Форма вызова [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L24269):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_lifetime(input_attributes)
@@ -959,7 +959,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_380511cdc0eb3f2d).
 
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L11858)
+- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L15863)
 
   Получите номер слота, в котором хранится ключ.
 
@@ -968,7 +968,7 @@
   Mbed TLS в настоящее время не возвращает эту ошибку.
   #PSA_ERROR_INVALID_ARGUMENT Ключ не находится в защищенном элементе.
 
-  **Форма вызова [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L11858):**
+  **Форма вызова [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L15863):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
@@ -980,7 +980,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97b8b9f83e47237b).
 
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L9657)
+- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L24280)
 
   Получите type ключа из ключевых атрибутов.
 
@@ -1006,7 +1006,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L9657):**
+  **Форма вызова [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L24280):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_type(input_attributes)
@@ -1018,13 +1018,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e05df7dde1aac9a1).
 
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L9668)
+- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24291)
 
   Получите flag использования из ключевых атрибутов.
 
   **Результат:** flag использования хранятся в structure атрибутов.
 
-  **Форма вызова [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L9668):**
+  **Форма вызова [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24291):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
@@ -1036,13 +1036,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0809f35f1fac463b).
 
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10036)
+- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L23544)
 
   Проверьте, является ли handle нулевым.
 
   **Результат:** Ненулевое значение, если handle имеет значение null, и ноль в противном случае.
 
-  **Форма вызова [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10036):**
+  **Форма вызова [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L23544):**
 
   ```lm2
   crypto\mbedtls\psa_key_handle_is_null(input_handle)
@@ -1054,14 +1054,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_72f6dfe1f4d67421).
 
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L10048)
+- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L23580)
 
   Проверьте, принадлежит ли идентификатор ключа встроенному диапазону ключей.
 
   **Результат:** 1 Идентификатор ключа является встроенным идентификатором ключа.
   0 Идентификатор ключа не является встроенным идентификатором ключа.
 
-  **Форма вызова [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L10048):**
+  **Форма вызова [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L23580):**
 
   ```lm2
   crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
@@ -1085,14 +1085,14 @@
 | `id1`, `id2`, `unused`, `usage_flags` | ID сравниваются как идентификаторы ключа/владельца; `usage_flags` задаёт разрешённые операции. |
 | APR: `key`, `rec`, `f`, `p` | `rec` описывает создаваемый ключ, `f` выбирает crypto context, `p` — pool; `key` принимает объект APR `key`. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L234)
+- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L297)
 
   Создайте ключ на основе предоставленного секретного кода или фразы-пароля. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
 
   **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
   APR_ENOTIMPL, если не реализовано.
 
-  **Форма вызова [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L234):**
+  **Форма вызова [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L297):**
 
   ```lm2
   crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -1104,13 +1104,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e6b57c375184449b).
 
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9884)
+- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12181)
 
   Сравните два идентификатора владельца ключа.
 
   **Результат:** Ненулевое значение, если два идентификатора владельца ключа равны, в противном случае — ноль.
 
-  **Форма вызова [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9884):**
+  **Форма вызова [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12181):**
 
   ```lm2
   crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
@@ -1122,7 +1122,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2856c5b742064b40).
 
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L9692)
+- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L24315)
 
   Зарегистрируйте ключ, который уже присутствует в защищенном элементе.
 
@@ -1141,7 +1141,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L9692):**
+  **Форма вызова [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L24315):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
@@ -1153,13 +1153,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_17204c5a05764cda).
 
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9945)
+- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12791)
 
   Сравните два ключевых идентификатора.
 
   **Результат:** Ненулевое значение, если два идентификатора ключа равны, в противном случае — ноль.
 
-  **Форма вызова [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L9945):**
+  **Форма вызова [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L12791):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
@@ -1171,11 +1171,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d8d2f0ed911306f).
 
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20600)
+- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L23166)
 
   Утилита для инициализации идентификатора ключа во время выполнения.
 
-  **Форма вызова [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20600):**
+  **Форма вызова [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L23166):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
@@ -1187,11 +1187,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d339486c2b186c34).
 
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21767)
+- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L25312)
 
   Удалите атрибут номера слота из structure ключевых атрибутов.
 
-  **Форма вызова [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21767):**
+  **Форма вызова [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L25312):**
 
   ```lm2
   crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
@@ -1203,7 +1203,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7ba8dea76774ea30).
 
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13128)
+- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13897)
 
   Сделайте копию ключа.
 
@@ -1223,7 +1223,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13128):**
+  **Форма вызова [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L13897):**
 
   ```lm2
   crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
@@ -1235,7 +1235,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_56379ca82025008b).
 
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13652)
+- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L14016)
 
   Экспортируйте ключ в двоичном format.
 
@@ -1254,7 +1254,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13652):**
+  **Форма вызова [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L14016):**
 
   ```lm2
   crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
@@ -1266,7 +1266,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_36428e07a814dc8a).
 
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13670)
+- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14034)
 
   Экспортируйте public key или открытую часть key pair в двоичном format.
 
@@ -1285,7 +1285,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13670):**
+  **Форма вызова [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14034):**
 
   ```lm2
   crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
@@ -1297,9 +1297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3f32d77fd54bfc62).
 
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21797)
+- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L25342)
 
-  **Форма вызова [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21797):**
+  **Форма вызова [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L25342):**
 
   ```lm2
   crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
@@ -1311,7 +1311,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c6d82173d48f20e).
 
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L11882)
+- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L15733)
 
   Создайте ключ или key pair.
 
@@ -1332,7 +1332,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L11882):**
+  **Форма вызова [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L15733):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key(input_attributes input_key)
@@ -1344,7 +1344,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5eab350cca19aac6).
 
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11728)
+- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15679)
 
   Создайте ключ или key pair, используя пользовательские производственные parameter.
 
@@ -1365,7 +1365,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11728):**
+  **Форма вызова [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15679):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
@@ -1377,7 +1377,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d3d09de78b4b7f7a).
 
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11661)
+- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15709)
 
   Создайте ключ или key pair, используя пользовательские производственные parameter.
 
@@ -1398,7 +1398,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11661):**
+  **Форма вызова [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15709):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
@@ -1410,7 +1410,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f6ddab44e2b96875).
 
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L11696)
+- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L15647)
 
   Импортируйте ключ в двоичном format.
 
@@ -1450,7 +1450,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L11696):**
+  **Форма вызова [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L15647):**
 
   ```lm2
   crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
@@ -1462,7 +1462,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8a9a7e5029f3f69e).
 
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13600)
+- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13964)
 
   Откройте handle существующего постоянного ключа.
 
@@ -1479,7 +1479,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13600):**
+  **Форма вызова [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13964):**
 
   ```lm2
   crypto\mbedtls\psa_open_key(input_key input_handle)
@@ -1491,7 +1491,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_175459306a2ac958).
 
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L9976)
+- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L12833)
 
   Удалите из memory несущественные копии ключевого материала.
 
@@ -1500,7 +1500,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L9976):**
+  **Форма вызова [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L12833):**
 
   ```lm2
   crypto\mbedtls\psa_purge_key(input_key)
@@ -1522,11 +1522,11 @@
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Алгоритмы, разрядность ключа в битах, тип и разрешённые операции задаются соответствующими PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | `lifetime`/slot выбирают хранилище; параметры группы передаются буфером с длиной в байтах. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19675)
+- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L21599)
 
   Установите идентификатор владельца ключа.
 
-  **Форма вызова [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19675):**
+  **Форма вызова [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L21599):**
 
   ```lm2
   crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
@@ -1538,7 +1538,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_921becc629760384).
 
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19712)
+- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21636)
 
   Объявите разрешенную политику алгоритма для ключа.
 
@@ -1562,7 +1562,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19712):**
+  **Форма вызова [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21636):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
@@ -1574,7 +1574,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6308fe37ce21fcce).
 
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19792)
+- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21716)
 
   Объявите размер ключа.
 
@@ -1598,7 +1598,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19792):**
+  **Форма вызова [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21716):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
@@ -1610,14 +1610,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b1f5095376cf0030).
 
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19767)
+- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L21691)
 
   Установите parameter домена для ключа.
 
   **Результат:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
 
-  **Форма вызова [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19767):**
+  **Форма вызова [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L21691):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
@@ -1629,11 +1629,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a8ee265c43da89e3).
 
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19701)
+- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21625)
 
   Объявите алгоритм регистрации ключа.
 
-  **Форма вызова [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19701):**
+  **Форма вызова [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21625):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
@@ -1645,11 +1645,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c721f788f7ae8d9).
 
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19688)
+- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21612)
 
   Объявите ключ как постоянный и установите его идентификатор ключа.
 
-  **Форма вызова [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19688):**
+  **Форма вызова [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21612):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_id(input_attributes input_key)
@@ -1661,11 +1661,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ffebab96f87c574).
 
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19725)
+- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21649)
 
   Установите местоположение постоянного ключа.
 
-  **Форма вызова [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19725):**
+  **Форма вызова [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21649):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
@@ -1677,11 +1677,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_78a813d9f2ede865).
 
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19737)
+- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21661)
 
   Выберите номер слота, в котором хранится ключ.
 
-  **Форма вызова [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19737):**
+  **Форма вызова [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L21661):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
@@ -1693,7 +1693,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8f3143edf734a7dc).
 
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19749)
+- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21673)
 
   Объявите type ключа.
 
@@ -1717,7 +1717,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19749):**
+  **Форма вызова [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21673):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_type(input_attributes input_type)
@@ -1729,7 +1729,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2f72625e999e0a93).
 
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19779)
+- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21703)
 
   Объявите flag использования для ключа.
 
@@ -1753,7 +1753,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19779):**
+  **Форма вызова [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21703):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
@@ -1771,7 +1771,7 @@
 
 `handle` закрывается через `psa_close_key`; `key` уничтожается через `psa_destroy_key`. Это разные операции над `handle` и самим ключом.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L10025)
+- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L23558)
 
   Закройте ручку-ключ.
 
@@ -1782,7 +1782,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L10025):**
+  **Форма вызова [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L23558):**
 
   ```lm2
   crypto\mbedtls\psa_close_key(input_handle)
@@ -1794,7 +1794,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfd2c111724eb6f1).
 
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L9967)
+- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12824)
 
   Уничтожьте ключ.
 
@@ -1829,7 +1829,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L9967):**
+  **Форма вызова [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12824):**
 
   ```lm2
   crypto\mbedtls\psa_destroy_key(input_key)
@@ -1847,11 +1847,11 @@
 
 Init-функции не принимают аргументов и возвращают пустое значение `attributes`/policy. `attributes` в reset — изменяемый объект, чьи свойства сбрасываются.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20710)
+- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L23249)
 
   Возвращает начальное значение для structure ключевых атрибутов.
 
-  **Форма вызова [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20710):**
+  **Форма вызова [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L23249):**
 
   ```lm2
   crypto\mbedtls\psa_key_attributes_init()
@@ -1863,9 +1863,9 @@ Init-функции не принимают аргументов и возвра
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_25848a56a473e3c9).
 
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20648)
+- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L23337)
 
-  **Форма вызова [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20648):**
+  **Форма вызова [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L23337):**
 
   ```lm2
   crypto\mbedtls\psa_key_policy_init()
@@ -1877,11 +1877,11 @@ Init-функции не принимают аргументов и возвра
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_498dc6b67f4b294c).
 
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L21773)
+- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L25318)
 
   Сбросьте structure ключевого атрибута в свежеинициализированное состояние.
 
-  **Форма вызова [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L21773):**
+  **Форма вызова [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L25318):**
 
   ```lm2
   crypto\mbedtls\psa_reset_key_attributes(input_attributes)
@@ -1907,9 +1907,9 @@ Encapsulation получает общий секрет и передаваемо
 | `seed` | `seed` задаёт детерминированное создание пары или encapsulation; его размер зависит от выбранного варианта и операции. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | Эти запросы вызываются без аргументов и возвращают число байтов для своего семейства. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000)
+- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7896)
 
-  **Форма вызова [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000):**
+  **Форма вызова [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7896):**
 
   ```lm2
   crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -1921,9 +1921,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ed5b587a38202c0c).
 
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3295)
+- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4494)
 
-  **Форма вызова [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3295):**
+  **Форма вызова [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4494):**
 
   ```lm2
   crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
@@ -1935,9 +1935,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cf7dc0358fbc897f).
 
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4402)
+- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5367)
 
-  **Форма вызова [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4402):**
+  **Форма вызова [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5367):**
 
   ```lm2
   crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
@@ -1949,9 +1949,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2ce5feaa4a4b782f).
 
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1843)
+- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9001)
 
-  **Форма вызова [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1843):**
+  **Форма вызова [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L9001):**
 
   ```lm2
   crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
@@ -1963,9 +1963,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5de46926a51e1e7f).
 
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7005)
+- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7901)
 
-  **Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7005):**
+  **Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7901):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -1977,9 +1977,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b748aa34f98f4f3d).
 
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4939)
+- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6767)
 
-  **Форма вызова [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4939):**
+  **Форма вызова [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6767):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
@@ -1991,9 +1991,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7a6c23682ed7acc3).
 
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4899)
+- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6711)
 
-  **Форма вызова [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4899):**
+  **Форма вызова [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6711):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
@@ -2005,9 +2005,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_73cc8b943eab5831).
 
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4885)
+- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6727)
 
-  **Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4885):**
+  **Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6727):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -2019,9 +2019,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_103a5f7c66edaf53).
 
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4925)
+- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6753)
 
-  **Форма вызова [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4925):**
+  **Форма вызова [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6753):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
@@ -2033,9 +2033,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0fdce1470adf3ae8).
 
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7010)
+- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7906)
 
-  **Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7010):**
+  **Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7906):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -2047,9 +2047,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5c8c3cd9a31e69ae).
 
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015)
+- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7911)
 
-  **Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015):**
+  **Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7911):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -2061,9 +2061,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b8596708f69e6302).
 
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4913)
+- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6741)
 
-  **Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4913):**
+  **Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6741):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
@@ -2075,9 +2075,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f34c612a1c149b22).
 
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020)
+- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7916)
 
-  **Форма вызова [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020):**
+  **Форма вызова [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7916):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -2089,9 +2089,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96bec7459757ed16).
 
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025)
+- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7921)
 
-  **Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025):**
+  **Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7921):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -2103,9 +2103,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b0608a8673f2283a).
 
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6085)
+- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7024)
 
-  **Форма вызова [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6085):**
+  **Форма вызова [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7024):**
 
   ```lm2
   crypto\libsodium\crypto_kem_primitive()
@@ -2117,9 +2117,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_60c050c7625725ca).
 
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030)
+- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7926)
 
-  **Форма вызова [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030):**
+  **Форма вызова [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7926):**
 
   ```lm2
   crypto\libsodium\crypto_kem_publickeybytes()
@@ -2131,9 +2131,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_26e1642efecc152f).
 
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035)
+- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7931)
 
-  **Форма вызова [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035):**
+  **Форма вызова [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7931):**
 
   ```lm2
   crypto\libsodium\crypto_kem_secretkeybytes()
@@ -2145,9 +2145,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b4c08504ed965d12).
 
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4436)
+- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5410)
 
-  **Форма вызова [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4436):**
+  **Форма вызова [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5410):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
@@ -2159,9 +2159,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4b8e12107d1e6f3b).
 
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040)
+- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7936)
 
-  **Форма вызова [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040):**
+  **Форма вызова [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7936):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seedbytes()
@@ -2173,9 +2173,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_baa304d239a9b5b6).
 
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045)
+- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941)
 
-  **Форма вызова [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045):**
+  **Форма вызова [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941):**
 
   ```lm2
   crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -2187,9 +2187,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_386499b5508372e1).
 
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050)
+- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7946)
 
-  **Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050):**
+  **Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7946):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -2201,9 +2201,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bf8bf6376330ead4).
 
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L5009)
+- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6837)
 
-  **Форма вызова [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L5009):**
+  **Форма вызова [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6837):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
@@ -2215,9 +2215,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e249b994dbd2e30a).
 
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4969)
+- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6781)
 
-  **Форма вызова [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4969):**
+  **Форма вызова [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6781):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
@@ -2229,9 +2229,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c14754f4454be148).
 
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4955)
+- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6797)
 
-  **Форма вызова [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L4955):**
+  **Форма вызова [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6797):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -2243,9 +2243,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_083a3b5cf25a3772).
 
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4995)
+- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6823)
 
-  **Форма вызова [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4995):**
+  **Форма вызова [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6823):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
@@ -2257,9 +2257,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_955b1af980cf9e49).
 
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055)
+- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951)
 
-  **Форма вызова [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055):**
+  **Форма вызова [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -2271,9 +2271,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5f5bcde4486fcaab).
 
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060)
+- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956)
 
-  **Форма вызова [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060):**
+  **Форма вызова [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -2285,9 +2285,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_384428c86de8222f).
 
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
+- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6811)
 
-  **Форма вызова [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4983):**
+  **Форма вызова [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6811):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
@@ -2299,9 +2299,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c44e11a3866f420b).
 
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
+- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7961)
 
-  **Форма вызова [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065):**
+  **Форма вызова [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7961):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -2313,9 +2313,9 @@ Encapsulation получает общий секрет и передаваемо
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_93c3381bc75052d7).
 
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
+- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966)
 
-  **Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070):**
+  **Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -2339,11 +2339,11 @@ Key wrapping защищает материал ключа для хранени�
 | `output`, `out_size`, `out_len` | Выходной буфер имеет `out_size` байтов; `out_len` принимает длину полученного ключевого материала или упаковки. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L21456)
+- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L25001)
 
   Эта function освобождает и очищает указанный context переноса ключа и базовый подконтекст шифрования.
 
-  **Форма вызова [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L21456):**
+  **Форма вызова [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L25001):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
@@ -2355,11 +2355,11 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fec3a4431fd517da).
 
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L21463)
+- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L25008)
 
   Эта function инициализирует указанный context переноса ключей, чтобы сделать ссылки действительными и подготовить context для mbedtls_nist_kw_setkey() или mbedtls_nist_kw_free().
 
-  **Форма вызова [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L21463):**
+  **Форма вызова [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L25008):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
@@ -2371,14 +2371,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4348fb2694c57fc2).
 
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10224)
+- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11618)
 
   Процедура проверки упаковки ключей.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10224):**
+  **Форма вызова [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11618):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
@@ -2390,7 +2390,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e823aa7929f9da55).
 
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17895)
+- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L19819)
 
   Эта function инициализирует context переноса ключей, заданный в parameter ctx, и устанавливает cryptographic key.
 
@@ -2399,7 +2399,7 @@ Key wrapping защищает материал ключа для хранени�
   `MBEDTLS_ERR_CIPHER_FEATURE_UNAVAILABLE` для битовых блочных шифров 128, которые не поддерживаются.
   специфичный для шифрования error code при сбое базового шифра.
 
-  **Форма вызова [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17895):**
+  **Форма вызова [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L19819):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
@@ -2411,7 +2411,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_829d6f6424cb7fd6).
 
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17925)
+- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L19849)
 
   Эта function расшифровывает buffer, используя перенос ключей.
 
@@ -2420,7 +2420,7 @@ Key wrapping защищает материал ключа для хранени�
   `MBEDTLS_ERR_CIPHER_AUTH_FAILED` — ошибка проверки зашифрованного текста.
   специфичный для шифрования error code при сбое базового шифра.
 
-  **Форма вызова [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17925):**
+  **Форма вызова [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L19849):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -2432,7 +2432,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ca0270b9300e4117).
 
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17943)
+- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L19867)
 
   Эта function шифрует buffer, используя перенос ключей.
 
@@ -2440,7 +2440,7 @@ Key wrapping защищает материал ключа для хранени�
   `MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA` — недопустимая длина ввода.
   специфичный для шифрования error code при сбое базового шифра.
 
-  **Форма вызова [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17943):**
+  **Форма вызова [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L19867):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -2470,7 +2470,7 @@ Key wrapping защищает материал ключа для хранени�
 | `swap`, `r`, `ret`, `verbose` | `swap` управляет conditional `swap`; r/`ret` принимает результат отдельных проверок, `verbose` включает вывод результатов самопроверки. |
 | `count`, `p`, `fout` | `count` — число битов сдвига MPI. В `write_file` строка `p` задаёт префикс, `fout` — поток вывода; при `fout = NULL` используется стандартный вывод. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17528)
+- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19507)
 
   Выполните unsigned сложение MPI: X = |A| + |Б|
 
@@ -2478,7 +2478,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17528):**
+  **Форма вызова [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19507):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
@@ -2490,7 +2490,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fcea906db8a0f111).
 
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17422)
+- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L19429)
 
   Выполните signed сложение MPI и integer: X = A + b.
 
@@ -2498,7 +2498,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17422):**
+  **Форма вызова [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L19429):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
@@ -2510,7 +2510,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_748c10f26a48f6fa).
 
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17538)
+- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19517)
 
   Выполните signed сложение MPI: X = A + B.
 
@@ -2518,7 +2518,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17538):**
+  **Форма вызова [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19517):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
@@ -2530,13 +2530,13 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f1373396492825af).
 
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9449)
+- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24095)
 
   Возвращает количество bit до старшего bit значения `1.` включительно.
 
   **Результат:** Число bit до старшего bit значения `1.` включительно.
 
-  **Форма вызова [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9449):**
+  **Форма вызова [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24095):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
@@ -2548,7 +2548,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5feb1e07ff2962e4).
 
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L9430)
+- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L24076)
 
   Сравните абсолютные значения двух MPI.
 
@@ -2556,7 +2556,7 @@ Key wrapping защищает материал ключа для хранени�
   \c -1, если `|X|` меньше, чем `|Y|`.
   `0` , если `|X|` равен `|Y|`.
 
-  **Форма вызова [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L9430):**
+  **Форма вызова [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L24076):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
@@ -2568,14 +2568,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_355462bba370480f).
 
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L11182)
+- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L15160)
 
   Сравните MPI с integer.
 
   **Результат:** `1`, если `X` больше, чем `z.` \c -1, если `X` меньше, чем `z.`
   `0` , если `X` равен `z.`
 
-  **Форма вызова [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L11182):**
+  **Форма вызова [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L15160):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
@@ -2587,14 +2587,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7a36eed3e5225042).
 
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L9438)
+- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L24084)
 
   Сравните два MPI.
 
   **Результат:** `1`, если `X` больше, чем `Y.` \c -1, если `X` меньше, чем `Y.`
   `0` , если `X` равен `Y.`
 
-  **Форма вызова [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L9438):**
+  **Форма вызова [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L24084):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
@@ -2606,7 +2606,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_11dec85cdef97aea).
 
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17388)
+- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L19412)
 
   Сделайте копию MPI.
 
@@ -2614,7 +2614,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17388):**
+  **Форма вызова [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L19412):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
@@ -2626,7 +2626,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d339b68b0049f6d8).
 
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17730)
+- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L19633)
 
   Выполните деление с остатком MPI на integer: A = Q * b + R.
 
@@ -2635,7 +2635,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO, если `b` равен нулю.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17730):**
+  **Форма вызова [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L19633):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
@@ -2647,7 +2647,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0aa474c5b82a2387).
 
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17709)
+- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19654)
 
   Выполните деление с остатком двух MPI: A = Q * B + R.
 
@@ -2656,7 +2656,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO, если `B` равен нулю.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17709):**
+  **Форма вызова [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19654):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
@@ -2668,7 +2668,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_95c298c7455e792f).
 
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17459)
+- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19594)
 
   Выполните модульное возведение в степень: X = A^E mod N
 
@@ -2677,7 +2677,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если `N` отрицательное или четное значение, или если `E` отрицательное значение.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17459):**
+  **Форма вызова [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19594):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
@@ -2689,7 +2689,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfe2b618e3f3969d).
 
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17855)
+- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L19762)
 
   Заполните MPI количеством случайных byte.
 
@@ -2697,7 +2697,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при сбое.
 
-  **Форма вызова [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17855):**
+  **Форма вызова [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L19762):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
@@ -2709,7 +2709,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f937120edb841216).
 
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17495)
+- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L19474)
 
   Вычислите наибольший общий делитель: G = НОД(A, B)
 
@@ -2717,7 +2717,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17495):**
+  **Форма вызова [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L19474):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
@@ -2729,7 +2729,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d0883fb0a8ea18b6).
 
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17836)
+- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L19743)
 
   Создайте простое число.
 
@@ -2737,7 +2737,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если `nbits` не находится между
 
-  **Форма вызова [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17836):**
+  **Форма вызова [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L19743):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
@@ -2749,7 +2749,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_35b605587a604d9c).
 
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17787)
+- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L19711)
 
   Увеличьте MPI до указанного количества конечностей.
 
@@ -2757,7 +2757,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17787):**
+  **Форма вызова [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L19711):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
@@ -2769,7 +2769,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e415d9c160193b5d).
 
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17588)
+- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19567)
 
   Вычислите обратное модульное выражение: X = A^-1 mod N
 
@@ -2778,7 +2778,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если `N` меньше или равно единице.
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE, если `A` не имеет обратного модуля по отношению к `N.`.
 
-  **Форма вызова [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17588):**
+  **Форма вызова [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L19567):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
@@ -2790,13 +2790,13 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_39abd6dfe857908b).
 
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L9456)
+- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L24102)
 
   Возвращает количество bit значения `0` перед младшим bit значения `1.`.
 
   **Результат:** Количество bit значения `0` перед младшим bit значения `1` в `X.`.
 
-  **Форма вызова [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L9456):**
+  **Форма вызова [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L24102):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lsb(input_X)
@@ -2808,14 +2808,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_402fde8346fad707).
 
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L11139)
+- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L15179)
 
   Проверьте, меньше ли MPI другого за постоянное время.
 
   **Результат:** 0 об успехе.
   MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если выделенная длина двух входных MPI не одинакова.
 
-  **Форма вызова [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L11139):**
+  **Форма вызова [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L15179):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
@@ -2827,7 +2827,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e81ccefa0a9816b7).
 
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17873)
+- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L19797)
 
   Выполните модульное сокращение относительно integer. г = мод b
 
@@ -2837,7 +2837,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE, если `b` отрицательный.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17873):**
+  **Форма вызова [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L19797):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
@@ -2849,7 +2849,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3e41074092fd2a68).
 
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17512)
+- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19491)
 
   Выполните модульное сокращение. R = мод B
 
@@ -2859,7 +2859,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE, если `B` отрицательный.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17512):**
+  **Форма вызова [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19491):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
@@ -2871,7 +2871,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_69b8f440943f256d).
 
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17405)
+- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L19456)
 
   Выполните умножение MPI на integer без знака: X = A * b.
 
@@ -2879,7 +2879,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17405):**
+  **Форма вызова [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L19456):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
@@ -2891,7 +2891,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7ea1952a7d2e5e40).
 
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17548)
+- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
 
   Выполните умножение двух MPI: X = A * B.
 
@@ -2899,7 +2899,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17548):**
+  **Форма вызова [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19527):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
@@ -2911,7 +2911,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f5c3a1b797c2bb96).
 
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L17655)
+- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L19397)
 
   Генерируйте случайное число равномерно в диапазоне.
 
@@ -2921,7 +2921,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE, если реализации не удалось найти подходящее значение за ограниченное количество попыток. Вероятность этого незначительна, если `N` значительно больше, чем `min`, что справедливо для всех обычных криптографических приложений.
   Еще один отрицательный error code при сбое.
 
-  **Форма вызова [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L17655):**
+  **Форма вызова [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L19397):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
@@ -2933,7 +2933,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d0004d38eab3071).
 
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L17605)
+- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L19314)
 
   Импортируйте MPI из двоичных данных без знака с прямым порядком байтов.
 
@@ -2941,7 +2941,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L17605):**
+  **Форма вызова [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L19314):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
@@ -2953,7 +2953,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c99ded3319ba39eb).
 
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L17615)
+- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L19324)
 
   Импортировать X из unsigned двоичных данных, с прямым порядком байтов.
 
@@ -2961,7 +2961,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L17615):**
+  **Форма вызова [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L19324):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
@@ -2973,7 +2973,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c41d10f3b4b15ba4).
 
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L17688)
+- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L19357)
 
   Прочитайте MPI из строки открытого файла.
 
@@ -2981,7 +2981,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если buffer чтения файла слишком мал.
   Еще один отрицательный error code при сбое.
 
-  **Форма вызова [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L17688):**
+  **Форма вызова [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L19357):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
@@ -2993,14 +2993,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f1d0d0f622aa706d).
 
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L17671)
+- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L19340)
 
   Импортируйте MPI из string ASCII.
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L17671):**
+  **Форма вызова [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L19340):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
@@ -3012,7 +3012,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_eda49634a1978efa).
 
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17748)
+- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L19672)
 
   Выполните безопасную условную замену, которая не показывает, было ли условие истинным или нет.
 
@@ -3020,7 +3020,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17748):**
+  **Форма вызова [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L19672):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
@@ -3032,13 +3032,13 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6df9453e93f4c975).
 
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10217)
+- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11611)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10217):**
+  **Форма вызова [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11611):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
@@ -3050,7 +3050,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b1aae2e1518969bf).
 
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17764)
+- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L19688)
 
   Выполните сдвиг влево на счете MPI: X <<=
 
@@ -3058,7 +3058,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17764):**
+  **Форма вызова [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L19688):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
@@ -3070,7 +3070,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a92c77cf6ad3d8c6).
 
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17773)
+- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L19697)
 
   Выполните сдвиг вправо на MPI: X >>= count
 
@@ -3078,7 +3078,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17773):**
+  **Форма вызова [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L19697):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
@@ -3090,7 +3090,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_03df24a06517df84).
 
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17796)
+- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L19720)
 
   Эта function изменяет размер MPI вниз, сохраняя по крайней мере указанное количество конечностей.
 
@@ -3098,7 +3098,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory (это может произойти только при увеличении размера).
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17796):**
+  **Форма вызова [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L19720):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
@@ -3110,14 +3110,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91bb33584b4ca1fd).
 
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17558)
+- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19537)
 
   Выполните unsigned вычитание MPI: X = |A| - |Б|
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE, если `B` больше, чем `A.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17558):**
+  **Форма вызова [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L19537):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
@@ -3129,7 +3129,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_12bf815d3a417183).
 
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17432)
+- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L19439)
 
   Выполните signed вычитание MPI и integer: X = A - b.
 
@@ -3137,7 +3137,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17432):**
+  **Форма вызова [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L19439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
@@ -3149,7 +3149,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_45056d62ff61be83).
 
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17568)
+- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19547)
 
   Выполните signed вычитание MPI: X = A - B.
 
@@ -3157,7 +3157,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17568):**
+  **Форма вызова [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L19547):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
@@ -3169,11 +3169,11 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4cf3d2014a6af0f9).
 
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L21430)
+- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24975)
 
   Поменяйте местами содержимое двух MPI.
 
-  **Форма вызова [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L21430):**
+  **Форма вызова [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24975):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
@@ -3185,14 +3185,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_495c914916ec23a3).
 
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11157)
+- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L15197)
 
   Экспортируйте X в unsigned двоичные данные, с прямым порядком байтов. Всегда заполняет весь buffer, который начинается с нулей, если число меньше.
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если размер `buf` недостаточно велик для хранения значения `X.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L11157):**
+  **Форма вызова [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L15197):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
@@ -3204,14 +3204,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3eee7ac833f79937).
 
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11168)
+- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L15208)
 
   Экспортируйте X в unsigned двоичные данные с прямым порядком байтов. Всегда заполняет весь buffer, который заканчивается нулями, если число меньше.
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если размер `buf` недостаточно велик для хранения значения `X.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L11168):**
+  **Форма вызова [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L15208):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
@@ -3223,14 +3223,14 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_04ff0c35135e84d1).
 
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10342)
+- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L12919)
 
   Экспортируйте MPI в открытый файл.
 
   **Результат:** `0` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10342):**
+  **Форма вызова [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L12919):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
@@ -3242,7 +3242,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_93d7c3d5d675dfa3).
 
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L11227)
+- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L15124)
 
   Экспортируйте MPI в string ASCII.
 
@@ -3251,7 +3251,7 @@ Key wrapping защищает материал ключа для хранени�
   В этом случае `*olen`, тем не менее, обновляется и содержит размер `buf`, необходимый для успешного вызова.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L11227):**
+  **Форма вызова [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L15124):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
@@ -3269,11 +3269,11 @@ Key wrapping защищает материал ключа для хранени�
 
 `X` — MPI-объект, память которого освобождается `mbedtls_mpi_free`.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L21440)
+- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24985)
 
   Эта function освобождает компоненты context MPI.
 
-  **Форма вызова [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L21440):**
+  **Форма вызова [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24985):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_free(input_X)
@@ -3294,14 +3294,14 @@ Key wrapping защищает материал ключа для хранени�
 | `X`, `pos` | `X` — проверяемое целое; get_bit возвращает бит с номером `pos`, size — размер двоичного представления в байтах. |
 | `rounds`, `f_rng`, `p_rng` | Проверка простоты использует заданное число раундов и RNG с его состоянием. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L11242)
+- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L15223)
 
   Получите конкретный bit из MPI.
 
   **Результат:** `0` или `1` в случае успеха, в зависимости от того, установлен ли bit `pos` в `X`.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L11242):**
+  **Форма вызова [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L15223):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
@@ -3313,7 +3313,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e4d914bf8d041c59).
 
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11204)
+- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15146)
 
   Критерий простоты Миллера-Рабина.
 
@@ -3322,7 +3322,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE, если `X` не является простым числом.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11204):**
+  **Форма вызова [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15146):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
@@ -3334,13 +3334,13 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_59541f0c106566e3).
 
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L9463)
+- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L24109)
 
   Возвращает общий размер значения MPI в byte.
 
   **Результат:** Наименьшее количество byte, способное хранить абсолютное значение `X.`.
 
-  **Форма вызова [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L9463):**
+  **Форма вызова [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L24109):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_size(input_X)
@@ -3358,11 +3358,11 @@ Key wrapping защищает материал ключа для хранени�
 
 `X` — выделенное место под MPI-объект; init подготавливает пустое целое.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L21446)
+- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24991)
 
   Инициализируйте context MPI.
 
-  **Форма вызова [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L21446):**
+  **Форма вызова [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24991):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_init(input_X)
@@ -3383,7 +3383,7 @@ Key wrapping защищает материал ключа для хранени�
 | `X`, `z` | Lset записывает целочисленное значение `z` в MPI `X`. |
 | `pos`, `val` | `set_bit` задаёт бит `X` с номером `pos`; `val` равен 0 или 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L17630)
+- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L19372)
 
   Сохраните integer значение в MPI.
 
@@ -3391,7 +3391,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L17630):**
+  **Форма вызова [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L19372):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
@@ -3403,7 +3403,7 @@ Key wrapping защищает материал ключа для хранени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9ebac3da49ab2a5).
 
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17813)
+- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L19779)
 
   Измените определенный bit в MPI.
 
@@ -3411,7 +3411,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17813):**
+  **Форма вызова [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L19779):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)

@@ -1,7 +1,7 @@
 # nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
 
 [Исходная опись](../bindings/source/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[LMX-тела](../bindings/ml.lm2#L1864) ·
+[LMX-тела](../bindings/ml.lm2#L2014) ·
 [Нативные объявления](../bindings/native/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
 [Справка методов](../bindings/help/nnabla_c_runtime_nnabla_c_runtime.md) ·
 [Планы генерации](../bindings/source/plans/nnabla_c_runtime_nnabla_c_runtime.lmx)

@@ -18,25 +18,25 @@ C99SignatureData_netsurf_extra_libnsbmp:
 
 C99Signatures_netsurf_extra_libnsbmp:
     Facades:
-        bmp_analyse :: image\libnsbmp\mixed_ref_c_bmp_image_size_t_ref_c_uint8_t\bmp_size_data_to_c_bmp_result
-        bmp_create :: image\libnsbmp\mixed_ref_c_bmp_image_ref_c_bmp_bitmap_callback_vt\bmp_callbacks_to_c_bmp_result
-        bmp_decode :: image\libnsbmp\ref_c_bmp_image\bmp_to_c_bmp_result
-        bmp_decode_trans :: image\libnsbmp\mixed_ref_c_bmp_image_c_uint32_t\bmp_transparent_colour_to_c_bmp_result
-        bmp_finalise :: image\libnsbmp\ref_c_bmp_image\bmp_to_void
-        ico_analyse :: image\libnsbmp\mixed_ref_c_ico_collection_size_t_ref_c_uint8_t\ico_size_data_to_c_bmp_result
-        ico_collection_create :: image\libnsbmp\mixed_ref_c_ico_collection_ref_c_bmp_bitmap_callback_vt\ico_callbacks_to_c_bmp_result
-        ico_finalise :: image\libnsbmp\ref_c_ico_collection\ico_to_void
-        ico_find :: image\libnsbmp\mixed_ref_c_ico_collection_c_uint16_t_c_uint16_t\ico_width_height_to_ref_c_bmp_image
+        bmp_analyse :: image\libnsbmp\mixed_ref_bmp_image_size_t_ref_uint8_t\bmp_size_data_to_bmp_result
+        bmp_create :: image\libnsbmp\mixed_ref_bmp_image_ref_bmp_bitmap_callback_vt\bmp_callbacks_to_bmp_result
+        bmp_decode :: image\libnsbmp\ref_bmp_image\bmp_to_bmp_result
+        bmp_decode_trans :: image\libnsbmp\mixed_ref_bmp_image_uint32_t\bmp_transparent_colour_to_bmp_result
+        bmp_finalise :: image\libnsbmp\ref_bmp_image\bmp_to_void
+        ico_analyse :: image\libnsbmp\mixed_ref_ico_collection_size_t_ref_uint8_t\ico_size_data_to_bmp_result
+        ico_collection_create :: image\libnsbmp\mixed_ref_ico_collection_ref_bmp_bitmap_callback_vt\ico_callbacks_to_bmp_result
+        ico_finalise :: image\libnsbmp\ref_ico_collection\ico_to_void
+        ico_find :: image\libnsbmp\mixed_ref_ico_collection_uint16_t_uint16_t\ico_width_height_to_ref_bmp_image
     Native:
-        bmp_analyse :: image\libnsbmp\mixed_ref_c_bmp_image_size_t_ref_c_uint8_t\bmp_size_data_to_c_bmp_result
-        bmp_create :: image\libnsbmp\mixed_ref_c_bmp_image_ref_c_bmp_bitmap_callback_vt\bmp_callbacks_to_c_bmp_result
-        bmp_decode :: image\libnsbmp\ref_c_bmp_image\bmp_to_c_bmp_result
-        bmp_decode_trans :: image\libnsbmp\mixed_ref_c_bmp_image_c_uint32_t\bmp_transparent_colour_to_c_bmp_result
-        bmp_finalise :: image\libnsbmp\ref_c_bmp_image\bmp_to_void
-        ico_analyse :: image\libnsbmp\mixed_ref_c_ico_collection_size_t_ref_c_uint8_t\ico_size_data_to_c_bmp_result
-        ico_collection_create :: image\libnsbmp\mixed_ref_c_ico_collection_ref_c_bmp_bitmap_callback_vt\ico_callbacks_to_c_bmp_result
-        ico_finalise :: image\libnsbmp\ref_c_ico_collection\ico_to_void
-        ico_find :: image\libnsbmp\mixed_ref_c_ico_collection_c_uint16_t_c_uint16_t\ico_width_height_to_ref_c_bmp_image
+        bmp_analyse :: image\libnsbmp\mixed_ref_bmp_image_size_t_ref_uint8_t\bmp_size_data_to_bmp_result
+        bmp_create :: image\libnsbmp\mixed_ref_bmp_image_ref_bmp_bitmap_callback_vt\bmp_callbacks_to_bmp_result
+        bmp_decode :: image\libnsbmp\ref_bmp_image\bmp_to_bmp_result
+        bmp_decode_trans :: image\libnsbmp\mixed_ref_bmp_image_uint32_t\bmp_transparent_colour_to_bmp_result
+        bmp_finalise :: image\libnsbmp\ref_bmp_image\bmp_to_void
+        ico_analyse :: image\libnsbmp\mixed_ref_ico_collection_size_t_ref_uint8_t\ico_size_data_to_bmp_result
+        ico_collection_create :: image\libnsbmp\mixed_ref_ico_collection_ref_bmp_bitmap_callback_vt\ico_callbacks_to_bmp_result
+        ico_finalise :: image\libnsbmp\ref_ico_collection\ico_to_void
+        ico_find :: image\libnsbmp\mixed_ref_ico_collection_uint16_t_uint16_t\ico_width_height_to_ref_bmp_image
     Callbacks:
         bmp_bitmap_cb_create :: C99SignatureData_netsurf_extra_libnsbmp\d_5c3dcc67c5611dff5ddc
         bmp_bitmap_cb_destroy :: C99SignatureData_netsurf_extra_libnsbmp\d_48d4b66adebf3e13bc30

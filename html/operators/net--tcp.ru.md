@@ -12,7 +12,7 @@ TCP предоставляет упорядоченный поток байто�
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L15240) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
 
 <a id="purpose-tcp"></a>
 ## Соединения TCP
@@ -27,9 +27,9 @@ TCP предоставляет упорядоченный поток байто�
 | `ipaddr`, `port`, `backlog` | Bind задаёт локальный адрес/порт, connect — удалённый. Backlog ограничивает очередь ещё не принятых соединений. |
 | `accept`, `connected`, `err` | Accept и connected — callbacks принятия и завершения подключения. В listen_with_backlog_and_err err получает код ошибки. |
 
-- [`net\altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L15605)
+- [`net\altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24309)
 
-  **Форма вызова [`altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L15605):**
+  **Форма вызова [`altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24309):**
 
   ```lm2
   net\lwip\altcp_abort(input_conn)
@@ -41,9 +41,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_167970078aaf6999).
 
-- [`net\altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L17038)
+- [`net\altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L20510)
 
-  **Форма вызова [`altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L17038):**
+  **Форма вызова [`altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L20510):**
 
   ```lm2
   net\lwip\altcp_accept(input_conn input_accept)
@@ -55,9 +55,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4f020501eaabe05d).
 
-- [`net\altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L17137)
+- [`net\altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L20650)
 
-  **Форма вызова [`altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L17137):**
+  **Форма вызова [`altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L20650):**
 
   ```lm2
   net\lwip\altcp_bind(input_conn input_ipaddr input_port)
@@ -69,9 +69,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fdadd654df4e5d43).
 
-- [`net\altcp_close`](../../docs/core_catalog/bindings/net.lm2#L15546)
+- [`net\altcp_close`](../../docs/core_catalog/bindings/net.lm2#L24259)
 
-  **Форма вызова [`altcp_close`](../../docs/core_catalog/bindings/net.lm2#L15546):**
+  **Форма вызова [`altcp_close`](../../docs/core_catalog/bindings/net.lm2#L24259):**
 
   ```lm2
   net\lwip\altcp_close(input_conn)
@@ -83,9 +83,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2dcb09b6ef6eac08).
 
-- [`net\altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L17123)
+- [`net\altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L20666)
 
-  **Форма вызова [`altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L17123):**
+  **Форма вызова [`altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L20666):**
 
   ```lm2
   net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
@@ -97,11 +97,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_51a31c8238bd0213).
 
-- [`net\altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L17205)
+- [`net\altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L20741)
 
   вернуть conn для совместимости исходного кода только с callback tcp API
 
-  **Форма вызова [`altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L17205):**
+  **Форма вызова [`altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L20741):**
 
   ```lm2
   net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
@@ -113,9 +113,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1680056830f5a33b).
 
-- [`net\altcp_new`](../../docs/core_catalog/bindings/net.lm2#L20935)
+- [`net\altcp_new`](../../docs/core_catalog/bindings/net.lm2#L24021)
 
-  **Форма вызова [`altcp_new`](../../docs/core_catalog/bindings/net.lm2#L20935):**
+  **Форма вызова [`altcp_new`](../../docs/core_catalog/bindings/net.lm2#L24021):**
 
   ```lm2
   net\lwip\altcp_new(input_allocator)
@@ -127,9 +127,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b5bb4ba2351bcba2).
 
-- [`net\altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L20940)
+- [`net\altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L24026)
 
-  **Форма вызова [`altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L20940):**
+  **Форма вызова [`altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L24026):**
 
   ```lm2
   net\lwip\altcp_new_ip6(input_allocator)
@@ -141,9 +141,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ced041dcf99e7942).
 
-- [`net\tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L16090)
+- [`net\tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24794)
 
-  **Форма вызова [`tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L16090):**
+  **Форма вызова [`tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24794):**
 
   ```lm2
   net\lwip\tcp_abort(input_pcb)
@@ -155,9 +155,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_921dcc2562d70518).
 
-- [`net\tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19342)
+- [`net\tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L22856)
 
-  **Форма вызова [`tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19342):**
+  **Форма вызова [`tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L22856):**
 
   ```lm2
   net\lwip\tcp_accept(input_pcb input_accept)
@@ -169,9 +169,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5d2be99586b60472).
 
-- [`net\tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L16095)
+- [`net\tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L24799)
 
-  **Форма вызова [`tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L16095):**
+  **Форма вызова [`tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L24799):**
 
   ```lm2
   net\lwip\tcp_backlog_accepted(input_pcb)
@@ -183,11 +183,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_83a063b15dbf558e).
 
-- [`net\tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L19292)
+- [`net\tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L22814)
 
   **Результат:** ERR_USE, если порт уже используется. ERR_VAL, если привязка не удалась, поскольку PCB не находится в допустимом состоянии. ERR_OK, если привязка.
 
-  **Форма вызова [`tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L19292):**
+  **Форма вызова [`tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L22814):**
 
   ```lm2
   net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
@@ -199,11 +199,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_dddf693fb50c4884).
 
-- [`net\tcp_close`](../../docs/core_catalog/bindings/net.lm2#L16076)
+- [`net\tcp_close`](../../docs/core_catalog/bindings/net.lm2#L24780)
 
   **Результат:** ERR_OK, если соединение было закрыто, другой err_t, если закрытие не удалось и плата не освобождена
 
-  **Форма вызова [`tcp_close`](../../docs/core_catalog/bindings/net.lm2#L16076):**
+  **Форма вызова [`tcp_close`](../../docs/core_catalog/bindings/net.lm2#L24780):**
 
   ```lm2
   net\lwip\tcp_close(input_pcb)
@@ -215,11 +215,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79c1d9205fc4c646).
 
-- [`net\tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L19330)
+- [`net\tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L22833)
 
   **Результат:** ERR_VAL, если указаны недопустимые argument. ERR_OK, если запрос на соединение отправлен. Другие значения err_t, если запрос на соединение не может быть отправлен.
 
-  **Форма вызова [`tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L19330):**
+  **Форма вызова [`tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L22833):**
 
   ```lm2
   net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
@@ -231,11 +231,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79d6cadf5474cbf2).
 
-- [`net\tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L19412)
+- [`net\tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L22926)
 
   **Результат:** tcp_pcb используется для прослушивания, потребляет меньше memory.
 
-  **Форма вызова [`tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L19412):**
+  **Форма вызова [`tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L22926):**
 
   ```lm2
   net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
@@ -247,11 +247,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3c5bd93c93594f9).
 
-- [`net\tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L19464)
+- [`net\tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L22978)
 
   **Результат:** tcp_pcb используется для прослушивания, потребляет меньше memory.
 
-  **Форма вызова [`tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L19464):**
+  **Форма вызова [`tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L22978):**
 
   ```lm2
   net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
@@ -263,13 +263,13 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e7c9200156bce560).
 
-- [`net\tcp_new`](../../docs/core_catalog/bindings/net.lm2#L20648)
+- [`net\tcp_new`](../../docs/core_catalog/bindings/net.lm2#L23712)
 
   Интерфейс прикладной программы:
 
   **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-  **Форма вызова [`tcp_new`](../../docs/core_catalog/bindings/net.lm2#L20648):**
+  **Форма вызова [`tcp_new`](../../docs/core_catalog/bindings/net.lm2#L23712):**
 
   ```lm2
   net\lwip\tcp_new()
@@ -294,9 +294,9 @@ TCP предоставляет упорядоченный поток байто�
 | `prio`, `shut_rx`, `shut_tx` | Prio задаёт приоритет PCB; shut_rx/shut_tx отдельно отключают приём и передачу. |
 | `arg3`, `p`, `size` | В lwip_tcp_event arg3 выбирает событие; p передаёт пакет, size — число подтверждённых байтов, err — код результата события. |
 
-- [`net\altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L17269)
+- [`net\altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L20636)
 
-  **Форма вызова [`altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L17269):**
+  **Форма вызова [`altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L20636):**
 
   ```lm2
   net\lwip\altcp_arg(input_conn input_arg)
@@ -308,9 +308,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0f97c9adcfdb664f).
 
-- [`net\altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L15560)
+- [`net\altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L24250)
 
-  **Форма вызова [`altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L15560):**
+  **Форма вызова [`altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L24250):**
 
   ```lm2
   net\lwip\altcp_dbg_get_tcp_state(input_conn)
@@ -322,9 +322,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_04a861666ad9b0a6).
 
-- [`net\altcp_err`](../../docs/core_catalog/bindings/net.lm2#L17049)
+- [`net\altcp_err`](../../docs/core_catalog/bindings/net.lm2#L20521)
 
-  **Форма вызова [`altcp_err`](../../docs/core_catalog/bindings/net.lm2#L17049):**
+  **Форма вызова [`altcp_err`](../../docs/core_catalog/bindings/net.lm2#L20521):**
 
   ```lm2
   net\lwip\altcp_err(input_conn input_err)
@@ -336,9 +336,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f16ba25514e1c52c).
 
-- [`net\altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L17228)
+- [`net\altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L20584)
 
-  **Форма вызова [`altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L17228):**
+  **Форма вызова [`altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L20584):**
 
   ```lm2
   net\lwip\altcp_get_ip(input_conn input_local)
@@ -350,9 +350,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7c2db486cf08a3d6).
 
-- [`net\altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L17217)
+- [`net\altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L20595)
 
-  **Форма вызова [`altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L17217):**
+  **Форма вызова [`altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L20595):**
 
   ```lm2
   net\lwip\altcp_get_port(input_conn input_local)
@@ -364,9 +364,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8942f3793bee5799).
 
-- [`net\altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L15610)
+- [`net\altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L24314)
 
-  **Форма вызова [`altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L15610):**
+  **Форма вызова [`altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L24314):**
 
   ```lm2
   net\lwip\altcp_keepalive_disable(input_conn)
@@ -378,9 +378,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1ba2dc85393650ee).
 
-- [`net\altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L17179)
+- [`net\altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L20715)
 
-  **Форма вызова [`altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L17179):**
+  **Форма вызова [`altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L20715):**
 
   ```lm2
   net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
@@ -392,9 +392,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_79dea38efad403ff).
 
-- [`net\altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L15569)
+- [`net\altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L24291)
 
-  **Форма вызова [`altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L15569):**
+  **Форма вызова [`altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L24291):**
 
   ```lm2
   net\lwip\altcp_mss(input_conn)
@@ -406,9 +406,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5a1247b9785f4a26).
 
-- [`net\altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L15615)
+- [`net\altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L24319)
 
-  **Форма вызова [`altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L15615):**
+  **Форма вызова [`altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L24319):**
 
   ```lm2
   net\lwip\altcp_nagle_disable(input_conn)
@@ -420,9 +420,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5d8102c8048c13c5).
 
-- [`net\altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L15588)
+- [`net\altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L24273)
 
-  **Форма вызова [`altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L15588):**
+  **Форма вызова [`altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L24273):**
 
   ```lm2
   net\lwip\altcp_nagle_disabled(input_conn)
@@ -434,9 +434,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_46f0d3c5cfa264c9).
 
-- [`net\altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L15620)
+- [`net\altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L24324)
 
-  **Форма вызова [`altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L15620):**
+  **Форма вызова [`altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L24324):**
 
   ```lm2
   net\lwip\altcp_nagle_enable(input_conn)
@@ -448,9 +448,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c2bc8e6992499cee).
 
-- [`net\altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L17062)
+- [`net\altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L20534)
 
-  **Форма вызова [`altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L17062):**
+  **Форма вызова [`altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L20534):**
 
   ```lm2
   net\lwip\altcp_poll(input_conn input_poll input_interval)
@@ -462,9 +462,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_63952b9367d7a40f).
 
-- [`net\altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L17084)
+- [`net\altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L20556)
 
-  **Форма вызова [`altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L17084):**
+  **Форма вызова [`altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L20556):**
 
   ```lm2
   net\lwip\altcp_sent(input_conn input_sent)
@@ -476,9 +476,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_dadb840479cc1027).
 
-- [`net\altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L17190)
+- [`net\altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L20726)
 
-  **Форма вызова [`altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L17190):**
+  **Форма вызова [`altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L20726):**
 
   ```lm2
   net\lwip\altcp_setprio(input_conn input_prio)
@@ -490,9 +490,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9bfef7abf43a54bc).
 
-- [`net\altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17242)
+- [`net\altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20609)
 
-  **Форма вызова [`altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17242):**
+  **Форма вызова [`altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20609):**
 
   ```lm2
   net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
@@ -504,9 +504,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cfb052e9019c2c0a).
 
-- [`net\altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L15574)
+- [`net\altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L24296)
 
-  **Форма вызова [`altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L15574):**
+  **Форма вызова [`altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L24296):**
 
   ```lm2
   net\lwip\altcp_sndbuf(input_conn)
@@ -518,9 +518,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1f656585165371d2).
 
-- [`net\altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L15579)
+- [`net\altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L24301)
 
-  **Форма вызова [`altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L15579):**
+  **Форма вызова [`altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L24301):**
 
   ```lm2
   net\lwip\altcp_sndqueuelen(input_conn)
@@ -532,11 +532,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bad06242905a6e43).
 
-- [`net\altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L20441)
+- [`net\altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L20166)
 
   function allocator altcp_tcp соответствует `altcp_allocator_t` / `altcp_new`.
 
-  **Форма вызова [`altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L20441):**
+  **Форма вызова [`altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L20166):**
 
   ```lm2
   net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
@@ -548,9 +548,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a0d65f43bbf912e9).
 
-- [`net\altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L16109)
+- [`net\altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L24813)
 
-  **Форма вызова [`altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L16109):**
+  **Форма вызова [`altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L24813):**
 
   ```lm2
   net\lwip\altcp_tcp_wrap(input_tpcb)
@@ -562,9 +562,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e51a3601d56b689a).
 
-- [`net\lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20397)
+- [`net\lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20134)
 
-  **Форма вызова [`lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20397):**
+  **Форма вызова [`lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20134):**
 
   ```lm2
   net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
@@ -576,9 +576,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9706fc665dbc48fd).
 
-- [`net\tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L19506)
+- [`net\tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L22798)
 
-  **Форма вызова [`tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L19506):**
+  **Форма вызова [`tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L22798):**
 
   ```lm2
   net\lwip\tcp_arg(input_pcb input_arg)
@@ -590,9 +590,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2fe60f7cb5be5ca6).
 
-- [`net\tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L16100)
+- [`net\tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L24804)
 
-  **Форма вызова [`tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L16100):**
+  **Форма вызова [`tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L24804):**
 
   ```lm2
   net\lwip\tcp_backlog_delayed(input_pcb)
@@ -604,11 +604,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f73c96ea6e68a8de).
 
-- [`net\tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L15268)
+- [`net\tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L19192)
 
   flag для parameter "apiflags" в tcp_write
 
-  **Форма вызова [`tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L15268):**
+  **Форма вызова [`tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L19192):**
 
   ```lm2
   net\lwip\tcp_debug_state_str(input_s)
@@ -620,9 +620,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ee8c62a023e6f0af).
 
-- [`net\tcp_err`](../../docs/core_catalog/bindings/net.lm2#L19353)
+- [`net\tcp_err`](../../docs/core_catalog/bindings/net.lm2#L22867)
 
-  **Форма вызова [`tcp_err`](../../docs/core_catalog/bindings/net.lm2#L19353):**
+  **Форма вызова [`tcp_err`](../../docs/core_catalog/bindings/net.lm2#L22867):**
 
   ```lm2
   net\lwip\tcp_err(input_pcb input_err)
@@ -634,11 +634,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_53e0eeedae030c18).
 
-- [`net\tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L20700)
+- [`net\tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L23764)
 
   для совместимости со старой реализацией
 
-  **Форма вызова [`tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L20700):**
+  **Форма вызова [`tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L23764):**
 
   ```lm2
   net\lwip\tcp_ext_arg_alloc_id()
@@ -650,11 +650,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e0a3063fa1672ab5).
 
-- [`net\tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L16939)
+- [`net\tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L20431)
 
   **Результат:** pointer данных по данному index
 
-  **Форма вызова [`tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L16939):**
+  **Форма вызова [`tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L20431):**
 
   ```lm2
   net\lwip\tcp_ext_arg_get(input_pcb input_id)
@@ -666,9 +666,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f04e05a435d854d5).
 
-- [`net\tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L19449)
+- [`net\tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L22963)
 
-  **Форма вызова [`tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L19449):**
+  **Форма вызова [`tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L22963):**
 
   ```lm2
   net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
@@ -680,9 +680,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2cfddc7b0fb2aec2).
 
-- [`net\tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L19366)
+- [`net\tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L22880)
 
-  **Форма вызова [`tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L19366):**
+  **Форма вызова [`tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L22880):**
 
   ```lm2
   net\lwip\tcp_poll(input_pcb input_poll input_interval)
@@ -694,9 +694,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e175607d83e8ae11).
 
-- [`net\tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L19388)
+- [`net\tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L22902)
 
-  **Форма вызова [`tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L19388):**
+  **Форма вызова [`tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L22902):**
 
   ```lm2
   net\lwip\tcp_sent(input_pcb input_sent)
@@ -708,9 +708,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a7bb5ac05d45f76e).
 
-- [`net\tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L19422)
+- [`net\tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L22936)
 
-  **Форма вызова [`tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L19422):**
+  **Форма вызова [`tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L22936):**
 
   ```lm2
   net\lwip\tcp_setprio(input_pcb input_prio)
@@ -722,11 +722,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_459e094c3f7a434c).
 
-- [`net\tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19479)
+- [`net\tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L22771)
 
   **Результат:** ERR_OK, если завершение работы прошло успешно (или PCB уже выключен), еще один err_t при ошибке.
 
-  **Форма вызова [`tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19479):**
+  **Форма вызова [`tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L22771):**
 
   ```lm2
   net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
@@ -747,9 +747,9 @@ TCP предоставляет упорядоченный поток байто�
 | `conn`, `pcb`, `recv` | Conn/pcb выбирает соединение; recv устанавливает callback входящих данных. |
 | `dataptr`, `len`, `apiflags` | Write ставит len байтов из dataptr в очередь отправки; apiflags задаёт копирование данных и признак продолжения. Recved/tcp_recvd получает число байтов, уже обработанных приложением, и освобождает место в окне приёма. |
 
-- [`net\altcp_output`](../../docs/core_catalog/bindings/net.lm2#L15551)
+- [`net\altcp_output`](../../docs/core_catalog/bindings/net.lm2#L24264)
 
-  **Форма вызова [`altcp_output`](../../docs/core_catalog/bindings/net.lm2#L15551):**
+  **Форма вызова [`altcp_output`](../../docs/core_catalog/bindings/net.lm2#L24264):**
 
   ```lm2
   net\lwip\altcp_output(input_conn)
@@ -761,9 +761,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b346c0c084de2565).
 
-- [`net\altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L17073)
+- [`net\altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L20545)
 
-  **Форма вызова [`altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L17073):**
+  **Форма вызова [`altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L20545):**
 
   ```lm2
   net\lwip\altcp_recv(input_conn input_recv)
@@ -775,9 +775,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e316a7508634b75e).
 
-- [`net\altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L17164)
+- [`net\altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L20700)
 
-  **Форма вызова [`altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L17164):**
+  **Форма вызова [`altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L20700):**
 
   ```lm2
   net\lwip\altcp_recved(input_conn input_len)
@@ -789,9 +789,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3f201bac1556e16).
 
-- [`net\altcp_write`](../../docs/core_catalog/bindings/net.lm2#L17153)
+- [`net\altcp_write`](../../docs/core_catalog/bindings/net.lm2#L20572)
 
-  **Форма вызова [`altcp_write`](../../docs/core_catalog/bindings/net.lm2#L17153):**
+  **Форма вызова [`altcp_write`](../../docs/core_catalog/bindings/net.lm2#L20572):**
 
   ```lm2
   net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
@@ -803,9 +803,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f11f601de3e57b6c).
 
-- [`net\netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L17621)
+- [`net\netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L21056)
 
-  **Форма вызова [`netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L17621):**
+  **Форма вызова [`netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L21056):**
 
   ```lm2
   net\lwip\netconn_tcp_recvd(input_conn input_len)
@@ -817,11 +817,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_41efdedaa1c19776).
 
-- [`net\tcp_output`](../../docs/core_catalog/bindings/net.lm2#L16082)
+- [`net\tcp_output`](../../docs/core_catalog/bindings/net.lm2#L24786)
 
   **Результат:** ERR_OK, если данные были отправлены или нечего отправить другой err_t при ошибке
 
-  **Форма вызова [`tcp_output`](../../docs/core_catalog/bindings/net.lm2#L16082):**
+  **Форма вызова [`tcp_output`](../../docs/core_catalog/bindings/net.lm2#L24786):**
 
   ```lm2
   net\lwip\tcp_output(input_pcb)
@@ -833,9 +833,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d34d9d4475a2cdf1).
 
-- [`net\tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L19377)
+- [`net\tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L22891)
 
-  **Форма вызова [`tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L19377):**
+  **Форма вызова [`tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L22891):**
 
   ```lm2
   net\lwip\tcp_recv(input_pcb input_recv)
@@ -847,9 +847,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_121d8810588f7bc0).
 
-- [`net\tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L19399)
+- [`net\tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L22913)
 
-  **Форма вызова [`tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L19399):**
+  **Форма вызова [`tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L22913):**
 
   ```lm2
   net\lwip\tcp_recved(input_pcb input_len)
@@ -861,11 +861,11 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f6e28d3724b87d40).
 
-- [`net\tcp_write`](../../docs/core_catalog/bindings/net.lm2#L19311)
+- [`net\tcp_write`](../../docs/core_catalog/bindings/net.lm2#L22756)
 
   **Результат:** ERR_OK, если поставлен в очередь, другой err_t при ошибке
 
-  **Форма вызова [`tcp_write`](../../docs/core_catalog/bindings/net.lm2#L19311):**
+  **Форма вызова [`tcp_write`](../../docs/core_catalog/bindings/net.lm2#L22756):**
 
   ```lm2
   net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
@@ -888,9 +888,9 @@ TCP предоставляет упорядоченный поток байто�
 | `p`, `inp`, `input_fn` | P — входящий пакет, inp — интерфейс приёма; input_fn выбирает обработчик пакета. |
 | `msecs`, `h`, `arg` | Timeout назначает h(arg) через msecs миллисекунд; untimeout отменяет таймер по той же паре h/arg. |
 
-- [`net\tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L19436)
+- [`net\tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L22950)
 
-  **Форма вызова [`tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L19436):**
+  **Форма вызова [`tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L22950):**
 
   ```lm2
   net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
@@ -902,9 +902,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4c9c6a82ccf13d45).
 
-- [`net\tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L19882)
+- [`net\tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L23379)
 
-  **Форма вызова [`tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L19882):**
+  **Форма вызова [`tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L23379):**
 
   ```lm2
   net\lwip\tcpip_callback(input_function input_ctx)
@@ -916,9 +916,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_97c687909e454ebe).
 
-- [`net\tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L19888)
+- [`net\tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L23385)
 
-  **Форма вызова [`tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L19888):**
+  **Форма вызова [`tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L23385):**
 
   ```lm2
   net\lwip\tcpip_callback_wait(input_function input_ctx)
@@ -930,9 +930,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7eeb8d0175e69dcc).
 
-- [`net\tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L16132)
+- [`net\tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L24836)
 
-  **Форма вызова [`tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L16132):**
+  **Форма вызова [`tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L24836):**
 
   ```lm2
   net\lwip\tcpip_callbackmsg_delete(input_msg)
@@ -944,9 +944,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b5450246626f5604).
 
-- [`net\tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L19905)
+- [`net\tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L23402)
 
-  **Форма вызова [`tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L19905):**
+  **Форма вызова [`tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L23402):**
 
   ```lm2
   net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
@@ -958,9 +958,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4ebf2366a2ed6f51).
 
-- [`net\tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L16119)
+- [`net\tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L24823)
 
-  **Форма вызова [`tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L16119):**
+  **Форма вызова [`tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L24823):**
 
   ```lm2
   net\lwip\tcpip_callbackmsg_trycallback(input_msg)
@@ -972,9 +972,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b1664999002c8d07).
 
-- [`net\tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L16124)
+- [`net\tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L24828)
 
-  **Форма вызова [`tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L16124):**
+  **Форма вызова [`tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L24828):**
 
   ```lm2
   net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
@@ -986,9 +986,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c4b46606192038a3).
 
-- [`net\tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L19916)
+- [`net\tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L23413)
 
-  **Форма вызова [`tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L19916):**
+  **Форма вызова [`tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L23413):**
 
   ```lm2
   net\lwip\tcpip_init(input_tcpip_init_done input_arg)
@@ -1000,9 +1000,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f68dc1be4a66a60b).
 
-- [`net\tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L18451)
+- [`net\tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L22248)
 
-  **Форма вызова [`tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L18451):**
+  **Форма вызова [`tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L22248):**
 
   ```lm2
   net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
@@ -1014,9 +1014,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_19b3ed0674de7be7).
 
-- [`net\tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L18757)
+- [`net\tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L22183)
 
-  **Форма вызова [`tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L18757):**
+  **Форма вызова [`tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L22183):**
 
   ```lm2
   net\lwip\tcpip_input(input_p input_inp)
@@ -1028,9 +1028,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bda3b1df7294631d).
 
-- [`net\tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L20708)
+- [`net\tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L23677)
 
-  **Форма вызова [`tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L20708):**
+  **Форма вызова [`tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L23677):**
 
   ```lm2
   net\lwip\tcpip_thread_poll_one()
@@ -1042,9 +1042,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9859ac853f6c40cc).
 
-- [`net\tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L19944)
+- [`net\tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L23441)
 
-  **Форма вызова [`tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L19944):**
+  **Форма вызова [`tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L23441):**
 
   ```lm2
   net\lwip\tcpip_timeout(input_msecs input_h input_arg)
@@ -1056,9 +1056,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6f0ece683c4ee7c7).
 
-- [`net\tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L19894)
+- [`net\tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L23391)
 
-  **Форма вызова [`tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L19894):**
+  **Форма вызова [`tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L23391):**
 
   ```lm2
   net\lwip\tcpip_try_callback(input_function input_ctx)
@@ -1070,9 +1070,9 @@ TCP предоставляет упорядоченный поток байто�
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d9f2bd5d0cbf65b7).
 
-- [`net\tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19858)
+- [`net\tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23355)
 
-  **Форма вызова [`tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19858):**
+  **Форма вызова [`tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23355):**
 
   ```lm2
   net\lwip\tcpip_untimeout(input_h input_arg)

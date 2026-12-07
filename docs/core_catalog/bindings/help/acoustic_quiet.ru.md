@@ -13,18 +13,20 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@c.sample_t` | — |
+| `src` | `@sample_t` | — |
 | `src_len` | `size_t` | — |
-| `dst` | `@c.sample_t` | — |
+| `dst` | `@sample_t` | — |
 | `dest_len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , size_t dest_len )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`constrained_write`](../audio.lm2#L50984):**
+**Форма вызова [`constrained_write`](../audio.lm2#L57691):**
 
 ```lm2
 audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -44,15 +46,17 @@ audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.decoder` | — |
+| `d` | `@decoder` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t decoder_max_len ( decoder * d )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`decoder_max_len`](../audio.lm2#L50994):**
+**Форма вызова [`decoder_max_len`](../audio.lm2#L57867):**
 
 ```lm2
 audio\modem\quiet\decoder_max_len(input_d)
@@ -72,16 +76,16 @@ audio\modem\quiet\decoder_max_len(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e` | — |
-| `d` | `@c.decoder` | — |
+| `opt` | `@const_decoder_options` | — |
+| `d` | `@decoder` | — |
 
 ```c
 static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decoder_modem_create`](../audio.lm2#L50438):**
+**Форма вызова [`decoder_modem_create`](../audio.lm2#L57220):**
 
 ```lm2
 audio\modem\quiet\decoder_modem_create(input_opt input_d)
@@ -101,16 +105,16 @@ audio\modem\quiet\decoder_modem_create(input_opt input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_decoder_options_b50fed3e5e` | — |
-| `d` | `@c.decoder` | — |
+| `opt` | `@const_decoder_options` | — |
+| `d` | `@decoder` | — |
 
 ```c
 static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decoder_ofdm_create`](../audio.lm2#L50444):**
+**Форма вызова [`decoder_ofdm_create`](../audio.lm2#L57226):**
 
 ```lm2
 audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -130,21 +134,23 @@ audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `header` | `c.lmx_acoustic_quiet_unsigned_char_f4a82e5a1c` | — |
+| `header` | `@uchar` | — |
 | `header_valid` | `int` | — |
-| `payload` | `c.lmx_acoustic_quiet_unsigned_char_f4a82e5a1c` | — |
-| `payload_len` | `unsigned` | — |
+| `payload` | `@uchar` | — |
+| `payload_len` | `uint` | — |
 | `payload_valid` | `int` | — |
-| `stats` | `c.framesyncstats_s` | — |
+| `stats` | `framesyncstats_s` | — |
 | `dvoid` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int decoder_on_decode ( unsigned char * header , int header_valid , unsigned char * payload , unsigned int payload_len , int payload_valid , framesyncstats_s stats , void * dvoid )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`decoder_on_decode`](../audio.lm2#L50566):**
+**Форма вызова [`decoder_on_decode`](../audio.lm2#L57713):**
 
 ```lm2
 audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -164,15 +170,17 @@ audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payloa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_demodulator_options_7040995030` | — |
+| `opt` | `@const_demodulator_options` | — |
+
+**Тип результата LMX:** `@demodulator`.
 
 ```c
 demodulator * demodulator_create ( const demodulator_options * opt )
 ```
 
-**Native result:** `demodulator *`.
+**Нативный результат:** `demodulator *`.
 
-**Форма вызова [`demodulator_create`](../audio.lm2#L50340):**
+**Форма вызова [`demodulator_create`](../audio.lm2#L57812):**
 
 ```lm2
 audio\modem\quiet\demodulator_create(input_opt)
@@ -192,15 +200,15 @@ audio\modem\quiet\demodulator_create(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.demodulator` | — |
+| `d` | `@demodulator` | — |
 
 ```c
 void demodulator_destroy ( demodulator * d )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`demodulator_destroy`](../audio.lm2#L51003):**
+**Форма вызова [`demodulator_destroy`](../audio.lm2#L57876):**
 
 ```lm2
 audio\modem\quiet\demodulator_destroy(input_d)
@@ -220,16 +228,18 @@ audio\modem\quiet\demodulator_destroy(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.demodulator` | — |
-| `symbols` | `c.lmx_acoustic_quiet_float_complex_d9cda165d8` | — |
+| `d` | `@demodulator` | — |
+| `symbols` | `@float_complex` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t demodulator_flush ( demodulator * d , float complex * symbols )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`demodulator_flush`](../audio.lm2#L50631):**
+**Форма вызова [`demodulator_flush`](../audio.lm2#L57354):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush(input_d input_symbols)
@@ -249,15 +259,17 @@ audio\modem\quiet\demodulator_flush(input_d input_symbols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `c.lmx_acoustic_quiet_readonly_demodulator_95ab3fea88` | — |
+| `d` | `@const_demodulator` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t demodulator_flush_symbol_len ( const demodulator * d )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`demodulator_flush_symbol_len`](../audio.lm2#L50330):**
+**Форма вызова [`demodulator_flush_symbol_len`](../audio.lm2#L57802):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -277,18 +289,20 @@ audio\modem\quiet\demodulator_flush_symbol_len(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.demodulator` | — |
-| `samples` | `c.lmx_acoustic_quiet_readonly_sample_t_17e818e938` | — |
+| `d` | `@demodulator` | — |
+| `samples` | `@const_sample_t` | — |
 | `sample_len` | `size_t` | — |
-| `symbols` | `c.lmx_acoustic_quiet_float_complex_d9cda165d8` | — |
+| `symbols` | `@float_complex` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sample_len , float complex * symbols )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`demodulator_recv`](../audio.lm2#L50647):**
+**Форма вызова [`demodulator_recv`](../audio.lm2#L57342):**
 
 ```lm2
 audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -308,16 +322,18 @@ audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.encoder` | — |
+| `e` | `@encoder` | — |
 | `requested_length` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`encoder_fillsymbols`](../audio.lm2#L50659):**
+**Форма вызова [`encoder_fillsymbols`](../audio.lm2#L57366):**
 
 ```lm2
 audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -337,15 +353,17 @@ audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.encoder` | — |
+| `e` | `@encoder` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int encoder_is_assembled ( encoder * e )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`encoder_is_assembled`](../audio.lm2#L51013):**
+**Форма вызова [`encoder_is_assembled`](../audio.lm2#L57886):**
 
 ```lm2
 audio\modem\quiet\encoder_is_assembled(input_e)
@@ -365,16 +383,16 @@ audio\modem\quiet\encoder_is_assembled(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a` | — |
-| `e` | `@c.encoder` | — |
+| `opt` | `@const_encoder_options` | — |
+| `e` | `@encoder` | — |
 
 ```c
 static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`encoder_modem_create`](../audio.lm2#L50455):**
+**Форма вызова [`encoder_modem_create`](../audio.lm2#L57237):**
 
 ```lm2
 audio\modem\quiet\encoder_modem_create(input_opt input_e)
@@ -394,16 +412,16 @@ audio\modem\quiet\encoder_modem_create(input_opt input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_encoder_options_490d56ad9a` | — |
-| `e` | `@c.encoder` | — |
+| `opt` | `@const_encoder_options` | — |
+| `e` | `@encoder` | — |
 
 ```c
 static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`encoder_ofdm_create`](../audio.lm2#L50461):**
+**Форма вызова [`encoder_ofdm_create`](../audio.lm2#L57243):**
 
 ```lm2
 audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -423,15 +441,17 @@ audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_modulator_options_60667fe389` | — |
+| `opt` | `@const_modulator_options` | — |
+
+**Тип результата LMX:** `@modulator`.
 
 ```c
 modulator * modulator_create ( const modulator_options * opt )
 ```
 
-**Native result:** `modulator *`.
+**Нативный результат:** `modulator *`.
 
-**Форма вызова [`modulator_create`](../audio.lm2#L50350):**
+**Форма вызова [`modulator_create`](../audio.lm2#L57822):**
 
 ```lm2
 audio\modem\quiet\modulator_create(input_opt)
@@ -451,15 +471,15 @@ audio\modem\quiet\modulator_create(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.modulator` | — |
+| `m` | `@modulator` | — |
 
 ```c
 void modulator_destroy ( modulator * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`modulator_destroy`](../audio.lm2#L51031):**
+**Форма вызова [`modulator_destroy`](../audio.lm2#L57904):**
 
 ```lm2
 audio\modem\quiet\modulator_destroy(input_m)
@@ -479,10 +499,12 @@ audio\modem\quiet\modulator_destroy(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.modulator` | — |
-| `symbols` | `c.lmx_acoustic_quiet_readonly_float_complex_4b3e84d33a` | — |
+| `m` | `@modulator` | — |
+| `symbols` | `@const_float_complex` | — |
 | `symbol_len` | `size_t` | — |
-| `samples` | `@c.sample_t` | — |
+| `samples` | `@sample_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t modulator_emit ( modulator * m , const float complex * symbols , size_t symbol_len , sample_t * samples )
@@ -490,9 +512,9 @@ size_t modulator_emit ( modulator * m , const float complex * symbols , size_t s
 
 modulator_emit предполагает, что выборки достаточно велики для хранения. symbol_len * samples_per_symbol samples возвращает количество выборок, записанных в *samples.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_emit`](../audio.lm2#L50677):**
+**Форма вызова [`modulator_emit`](../audio.lm2#L57384):**
 
 ```lm2
 audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -510,16 +532,18 @@ audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_sa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.modulator` | — |
-| `samples` | `@c.sample_t` | — |
+| `m` | `@modulator` | — |
+| `samples` | `@sample_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t modulator_flush ( modulator * m , sample_t * samples )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_flush`](../audio.lm2#L50689):**
+**Форма вызова [`modulator_flush`](../audio.lm2#L57396):**
 
 ```lm2
 audio\modem\quiet\modulator_flush(input_m input_samples)
@@ -539,15 +563,17 @@ audio\modem\quiet\modulator_flush(input_m input_samples)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.modulator` | — |
+| `m` | `@modulator` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t modulator_flush_sample_len ( modulator * m )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_flush_sample_len`](../audio.lm2#L51023):**
+**Форма вызова [`modulator_flush_sample_len`](../audio.lm2#L57896):**
 
 ```lm2
 audio\modem\quiet\modulator_flush_sample_len(input_m)
@@ -567,15 +593,15 @@ audio\modem\quiet\modulator_flush_sample_len(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.modulator` | — |
+| `m` | `@modulator` | — |
 
 ```c
 void modulator_reset ( modulator * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`modulator_reset`](../audio.lm2#L51036):**
+**Форма вызова [`modulator_reset`](../audio.lm2#L57909):**
 
 ```lm2
 audio\modem\quiet\modulator_reset(input_m)
@@ -595,16 +621,18 @@ audio\modem\quiet\modulator_reset(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae` | — |
+| `m` | `@const_modulator` | — |
 | `symbol_len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_sample_len`](../audio.lm2#L50484):**
+**Форма вызова [`modulator_sample_len`](../audio.lm2#L57266):**
 
 ```lm2
 audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -624,16 +652,18 @@ audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_acoustic_quiet_readonly_modulator_ac6ed4c9ae` | — |
+| `m` | `@const_modulator` | — |
 | `sample_len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_symbol_len`](../audio.lm2#L50473):**
+**Форма вызова [`modulator_symbol_len`](../audio.lm2#L57255):**
 
 ```lm2
 audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -653,15 +683,17 @@ audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_ofdm_options_37ee9958f0` | — |
+| `opt` | `@const_ofdm_options` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`ofdm_subcarriers_create`](../audio.lm2#L50360):**
+**Форма вызова [`ofdm_subcarriers_create`](../audio.lm2#L57832):**
 
 ```lm2
 audio\modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -681,7 +713,9 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `c.lmx_acoustic_quiet_readonly_quiet_decoder_9e86214692` | object декодера  quiet_decoder_checksum_fails возвращает общее количество декодированных frame, контрольная сумма которых не удалась за время существования декодера. |
+| `d` | `@const_quiet_decoder` | object декодера  quiet_decoder_checksum_fails возвращает общее количество декодированных frame, контрольная сумма которых не удалась за время существования декодера. |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
@@ -691,7 +725,7 @@ unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 
 **Результат:** Общее количество полученных frame с неверными контрольными суммами
 
-**Форма вызова [`quiet_decoder_checksum_fails`](../audio.lm2#L50373):**
+**Форма вызова [`quiet_decoder_checksum_fails`](../audio.lm2#L57845):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -709,7 +743,7 @@ audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_close закрывает object декодера. Будущие вызовы quiet_decoder_consume по-прежнему будут пытаться выполнить процесс декодирования, но не будут помещать декодированные frame в queue приема, например. они становятся ресурсоемкими для процессора и не работают. Любые ранее поставленные в queue frame по-прежнему могут быть прочитаны quiet_decoder_recv, и как только queue приема станет пустой, quiet_decoder_recv установит последнюю ошибку в quiet_closed. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_close закрывает object декодера. Будущие вызовы quiet_decoder_consume по-прежнему будут пытаться выполнить процесс декодирования, но не будут помещать декодированные frame в queue приема, например. они становятся ресурсоемкими для процессора и не работают. Любые ранее поставленные в queue frame по-прежнему могут быть прочитаны quiet_decoder_recv, и как только queue приема станет пустой, quiet_decoder_recv установит последнюю ошибку в quiet_closed. |
 
 ```c
 void quiet_decoder_close ( quiet_decoder * d )
@@ -717,9 +751,9 @@ void quiet_decoder_close ( quiet_decoder * d )
 
 Закрыть декодер
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_close`](../audio.lm2#L51075):**
+**Форма вызова [`quiet_decoder_close`](../audio.lm2#L57948):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_close(input_d)
@@ -737,9 +771,11 @@ audio\modem\quiet\quiet_decoder_close(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера |
-| `samplebuf` | `c.lmx_acoustic_quiet_readonly_quiet_sample_t_2fa9d0cbc3` | array сэмплов, полученных со звуковой карты |
+| `d` | `@quiet_decoder` | object декодера |
+| `samplebuf` | `@const_quiet_sample_t` | array сэмплов, полученных со звуковой карты |
 | `sample_len` | `size_t` | количество выборок в samplebuf  quiet_decoder_consume потребляет образцы звука и декодирует их в frame. Это могут быть сэмплы, полученные непосредственно из звукового файла, микрофона звуковой карты или любого другого источника, который может принимать quiet_sample_t (float).  . Если вы используете звуковую карту, рекомендуется использовать наибольший предлагаемый размер блока. Обычно это образцы 16384. Большие размеры блоков помогут скрыть неравномерные задержки в процессе декодирования и обеспечить более плавный прием за счет более длительных задержек. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * samplebuf , size_t sample_len )
@@ -749,7 +785,7 @@ ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * sampl
 
 **Результат:** количество использованных выборок или 0, если декодер закрыт
 
-**Форма вызова [`quiet_decoder_consume`](../audio.lm2#L50709):**
+**Форма вызова [`quiet_decoder_consume`](../audio.lm2#L57416):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -767,8 +803,10 @@ audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера |
+| `d` | `@quiet_decoder` | object декодера |
 | `num_frames` | `@size_t` | количество frame по возвращаемому pointer  quiet_decoder_consume_stats возвращает подробную информацию о процессе декодирования с момента последнего вызова quiet_decoder_consume_stats. Он сохранит информацию о frame размером до 8. Сюда входят frame, у которых не удалось получить контрольную сумму. Если quiet_decoder_consume нашел более 8 frame, то будет сохранена информация только о первых frame 8.  Чтобы использовать эту function, quiet_decoder_enable_stats необходимо вызвать для object декодера перед вызовом quiet_decoder_consume.  Эту function необходимо вызывать из того же thread, который вызывает quiet_decoder_consume. |
+
+**Тип результата LMX:** `@const_quiet_decoder_frame_stats`.
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )
@@ -778,7 +816,7 @@ const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * 
 
 **Результат:** quiet_decoder_frame_stats, который представляет собой array структур, содержащих информацию о статистике, длиной num_frames.
 
-**Форма вызова [`quiet_decoder_consume_stats`](../audio.lm2#L50779):**
+**Форма вызова [`quiet_decoder_consume_stats`](../audio.lm2#L57435):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -796,8 +834,10 @@ audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_quiet_decoder_options_6e0043b654` | quiet_decoder_options, содержащий конфигурацию декодера. |
+| `opt` | `@const_quiet_decoder_options` | quiet_decoder_options, содержащий конфигурацию декодера. |
 | `sample_rate` | `float` | Частота дискретизации, которую будет потреблять декодер  quiet_decoder_create создает и инициализирует новый декодер libquiet для заданного набора параметров и частоты дискретизации.  Рекомендуется использовать частоту дискретизации вашего устройства по умолчанию, чтобы избежать возможной неявной повторной выборки, которая может исказить сэмплы. |
+
+**Тип результата LMX:** `@quiet_decoder`.
 
 ```c
 quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float sample_rate )
@@ -807,7 +847,7 @@ quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float
 
 **Результат:** pointer на новый object декодера или NULL, если создание не удалось.
 
-**Форма вызова [`quiet_decoder_create`](../audio.lm2#L50500):**
+**Форма вызова [`quiet_decoder_create`](../audio.lm2#L57282):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -825,7 +865,7 @@ audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_destroy освобождает все ресурсы, выделенные quiet_decoder. После вызова этой function пользователь не должен вызывать какие-либо другие function декодера. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_destroy освобождает все ресурсы, выделенные quiet_decoder. После вызова этой function пользователь не должен вызывать какие-либо другие function декодера. |
 
 ```c
 void quiet_decoder_destroy ( quiet_decoder * d )
@@ -833,9 +873,9 @@ void quiet_decoder_destroy ( quiet_decoder * d )
 
 Уничтожить декодер
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_destroy`](../audio.lm2#L51083):**
+**Форма вызова [`quiet_decoder_destroy`](../audio.lm2#L57956):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_destroy(input_d)
@@ -853,7 +893,7 @@ audio\modem\quiet\quiet_decoder_destroy(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_disable_stats освобождает всю memory, связанную со сбором статистики. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_disable_stats освобождает всю memory, связанную со сбором статистики. |
 
 ```c
 void quiet_decoder_disable_stats ( quiet_decoder * d )
@@ -861,9 +901,9 @@ void quiet_decoder_disable_stats ( quiet_decoder * d )
 
 Отключить сбор статистики
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_disable_stats`](../audio.lm2#L51090):**
+**Форма вызова [`quiet_decoder_disable_stats`](../audio.lm2#L57963):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -881,7 +921,7 @@ audio\modem\quiet\quiet_decoder_disable_stats(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_enable_stats выделяет необходимую memory, необходимую для сохранения символов и другой информации при декодировании каждого frame. Это также добавляет небольшие накладные расходы, необходимые для копирования этой информации во внутренний buffer.  По умолчанию сбор статистики отключен. Следовательно, если пользователь хочет использовать quiet_decoder_consume_stats, ему необходимо сначала вызвать quiet_decoder_enable_stats. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_enable_stats выделяет необходимую memory, необходимую для сохранения символов и другой информации при декодировании каждого frame. Это также добавляет небольшие накладные расходы, необходимые для копирования этой информации во внутренний buffer.  По умолчанию сбор статистики отключен. Следовательно, если пользователь хочет использовать quiet_decoder_consume_stats, ему необходимо сначала вызвать quiet_decoder_enable_stats. |
 
 ```c
 void quiet_decoder_enable_stats ( quiet_decoder * d )
@@ -889,9 +929,9 @@ void quiet_decoder_enable_stats ( quiet_decoder * d )
 
 Включить сбор статистики
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_enable_stats`](../audio.lm2#L51099):**
+**Форма вызова [`quiet_decoder_enable_stats`](../audio.lm2#L57972):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -909,7 +949,7 @@ audio\modem\quiet\quiet_decoder_enable_stats(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_flush очищает все внутренние buffer и пытается их декодировать.  Эту function необходимо вызывать только после остановки звукового stream. Это особенно полезно для чтения из звуковых файлов, где нет завершающих семплов, в "push" декодированные данные через фильтры декодера. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_flush очищает все внутренние buffer и пытается их декодировать.  Эту function необходимо вызывать только после остановки звукового stream. Это особенно полезно для чтения из звуковых файлов, где нет завершающих семплов, в "push" декодированные данные через фильтры декодера. |
 
 ```c
 void quiet_decoder_flush ( quiet_decoder * d )
@@ -917,9 +957,9 @@ void quiet_decoder_flush ( quiet_decoder * d )
 
 Сбросить существующее состояние через декодер
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_flush`](../audio.lm2#L51108):**
+**Форма вызова [`quiet_decoder_flush`](../audio.lm2#L57981):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_flush(input_d)
@@ -937,7 +977,9 @@ audio\modem\quiet\quiet_decoder_flush(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_frame_in_progress определяет, вероятно ли, что frame находится в процессе получения. Он проверяет информацию в процессе декодирования и будет иметь отношение к последнему вызову quiet_decoder_consume. Нет никакой гарантии точности этой function, и могут возникнуть как ложноотрицательные, так и ложноположительные результаты.  Выходные данные этой function могут быть полезны, чтобы избежать коллизий, когда две пары кодеров/декодеров используют один и тот же канал, например. в полудуплексе.  Эту function необходимо вызывать из того же thread, который вызывает quiet_decoder_consume. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_frame_in_progress определяет, вероятно ли, что frame находится в процессе получения. Он проверяет информацию в процессе декодирования и будет иметь отношение к последнему вызову quiet_decoder_consume. Нет никакой гарантии точности этой function, и могут возникнуть как ложноотрицательные, так и ложноположительные результаты.  Выходные данные этой function могут быть полезны, чтобы избежать коллизий, когда две пары кодеров/декодеров используют один и тот же канал, например. в полудуплексе.  Эту function необходимо вызывать из того же thread, который вызывает quiet_decoder_consume. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
@@ -947,7 +989,7 @@ bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 
 **Результат:** true, если frame, вероятно, получен
 
-**Форма вызова [`quiet_decoder_frame_in_progress`](../audio.lm2#L51053):**
+**Форма вызова [`quiet_decoder_frame_in_progress`](../audio.lm2#L57926):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -965,8 +1007,10 @@ audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | pointer файла, который содержит действительный набор профилей libquiet JSON |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | строковый ключ профиля для получения  Вариантов конфигурации libquiet довольно много, и тестирование может оказаться неприятным, если конфигурация требует перекомпиляции. По этой причине libquiet предоставляет файл JSON, содержащий несколько наборов конфигурации. -- профили -- и function для их чтения и проверки.  Каждый профиль предоставляет доступ ко всем опциям, содержащимся в quiet_encoder_options/quiet_decoder_options. . Надеемся, что это предоставит хорошие параметры по умолчанию и предоставит пользователям отправную точку для настройки новых профилей.  quiet_decoder_profile_file считывает профиль, заданный именем профиля, из pointer файла и возвращает соответствующий quiet_decoder_options. |
+| `f` | `@FILE` | pointer файла, который содержит действительный набор профилей libquiet JSON |
+| `profilename` | `const_char_ptr` | строковый ключ профиля для получения  Вариантов конфигурации libquiet довольно много, и тестирование может оказаться неприятным, если конфигурация требует перекомпиляции. По этой причине libquiet предоставляет файл JSON, содержащий несколько наборов конфигурации. -- профили -- и function для их чтения и проверки.  Каждый профиль предоставляет доступ ко всем опциям, содержащимся в quiet_encoder_options/quiet_decoder_options. . Надеемся, что это предоставит хорошие параметры по умолчанию и предоставит пользователям отправную точку для настройки новых профилей.  quiet_decoder_profile_file считывает профиль, заданный именем профиля, из pointer файла и возвращает соответствующий quiet_decoder_options. |
+
+**Тип результата LMX:** `@quiet_decoder_options`.
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * profilename )
@@ -976,7 +1020,7 @@ quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * pro
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_decoder_profile_file`](../audio.lm2#L50587):**
+**Форма вызова [`quiet_decoder_profile_file`](../audio.lm2#L57177):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -994,8 +1038,10 @@ audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | путь к файлу, который будет открыт и прочитан, должен содержать действительный набор профилей liquiet JSON. |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | строковый ключ профиля для получения  quiet_decoder_profile_filename считывает профиль, заданный именем профиля, из файла, расположенного по имени файла, и возвращает соответствующий quiet_decoder_options. |
+| `fname` | `const_char_ptr` | путь к файлу, который будет открыт и прочитан, должен содержать действительный набор профилей liquiet JSON. |
+| `profilename` | `const_char_ptr` | строковый ключ профиля для получения  quiet_decoder_profile_filename считывает профиль, заданный именем профиля, из файла, расположенного по имени файла, и возвращает соответствующий quiet_decoder_options. |
+
+**Тип результата LMX:** `@quiet_decoder_options`.
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , const char * profilename )
@@ -1005,7 +1051,7 @@ quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , co
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_decoder_profile_filename`](../audio.lm2#L50273):**
+**Форма вызова [`quiet_decoder_profile_filename`](../audio.lm2#L56876):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -1023,8 +1069,10 @@ audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | string, содержащая действительный набор профилей libquiet JSON |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | строковый ключ профиля для получения  quiet_decoder_profile_str считывает профиль, заданный именем профиля, из ввода и возвращает соответствующий quiet_decoder_options. |
+| `input` | `const_char_ptr` | string, содержащая действительный набор профилей libquiet JSON |
+| `profilename` | `const_char_ptr` | строковый ключ профиля для получения  quiet_decoder_profile_str считывает профиль, заданный именем профиля, из ввода и возвращает соответствующий quiet_decoder_options. |
+
+**Тип результата LMX:** `@quiet_decoder_options`.
 
 ```c
 quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const char * profilename )
@@ -1034,7 +1082,7 @@ quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const c
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_decoder_profile_str`](../audio.lm2#L50305):**
+**Форма вызова [`quiet_decoder_profile_str`](../audio.lm2#L56908):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -1052,9 +1100,11 @@ audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера |
-| `data` | `@c.uint8_t` | пользовательский buffer, в который будет тихо записываться полученный frame |
+| `d` | `@quiet_decoder` | object декодера |
+| `data` | `@uint8_t` | пользовательский buffer, в который будет тихо записываться полученный frame |
 | `len` | `size_t` | длина предоставленного пользователем buffer  quiet_decoder_recv считывает один frame из приемного buffer декодера. По умолчанию это неблокирующий вызов, и он быстро завершится ошибкой, если ни один frame не будет готов к приему. Однако если quiet_decoder_set_blocking вызывается до этого вызова, он будет ждать столько, сколько указано там, пока не сможет прочитать frame.  Если предоставленный пользователем buffer меньше длины полученного frame, то в `data` будут скопированы только byte `len`. Остальные byte будут отброшены.  Эта function никогда не вернет frame, для которых контрольная сумма не удалась.  Если libquiet была собрана и связана с pthread, то эту function можно вызывать из любого thread и несколькими thread одновременно.  quiet_decoder_recv вернет 0, если декодер был закрыт и queue приема пуста.  quiet_decoder_recv вернет отрицательное значение и установит последнюю ошибку quiet_timedout, если включен режим блокировки и ни один frame не может быть прочитан до истечения timeout.  quiet_decoder_recv вернет отрицательное значение и установит последнюю ошибку quiet_would_block, если включен неблокирующий режим и нет доступных frame. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
@@ -1064,7 +1114,7 @@ ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 
 **Результат:** количество byte, записанных в buffer, 0 или EOF или -1, если нет доступных frame.
 
-**Форма вызова [`quiet_decoder_recv`](../audio.lm2#L50760):**
+**Форма вызова [`quiet_decoder_recv`](../audio.lm2#L57461):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1082,15 +1132,17 @@ audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | — |
+| `d` | `@quiet_decoder` | — |
+
+**Тип результата LMX:** `@const_quiet_decoder_frame_stats`.
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 ```
 
-**Native result:** `const quiet_decoder_frame_stats *`.
+**Нативный результат:** `const quiet_decoder_frame_stats *`.
 
-**Форма вызова [`quiet_decoder_recv_stats`](../audio.lm2#L51062):**
+**Форма вызова [`quiet_decoder_recv_stats`](../audio.lm2#L57935):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1110,9 +1162,9 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера |
-| `sec` | `c.time_t` | time_t количество секунд для блокировки |
-| `nano` | `c.long` | большое количество наносекунд для блокировки  quiet_decoder_set_blocking изменяет поведение quiet_decoder_recv так, что он блокируется до тех пор, пока frame не будет прочитан. Он будет заблокирован примерно на (нано + 1000000000*сек) наносекунд.  Если `sec` и `nano` оба являются 0, то quiet_decoder_recv будет блокироваться на неопределенный срок до тех пор, пока не будет получен frame.  Эта function поддерживается только в системах с pthread. Вызов quiet_decoder_set_blocking на хосте без pthread вернет false. |
+| `d` | `@quiet_decoder` | object декодера |
+| `sec` | `time_t` | time_t количество секунд для блокировки |
+| `nano` | `long` | большое количество наносекунд для блокировки  quiet_decoder_set_blocking изменяет поведение quiet_decoder_recv так, что он блокируется до тех пор, пока frame не будет прочитан. Он будет заблокирован примерно на (нано + 1000000000*сек) наносекунд.  Если `sec` и `nano` оба являются 0, то quiet_decoder_recv будет блокироваться на неопределенный срок до тех пор, пока не будет получен frame.  Эта function поддерживается только в системах с pthread. Вызов quiet_decoder_set_blocking на хосте без pthread вернет false. |
 
 ```c
 void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
@@ -1120,9 +1172,9 @@ void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 
 Установить режим блокировки quiet_decoder_recv
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_blocking`](../audio.lm2#L50727):**
+**Форма вызова [`quiet_decoder_set_blocking`](../audio.lm2#L57479):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1140,7 +1192,7 @@ audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | object декодера  quiet_decoder_set_nonblocking изменяет поведение quiet_decoder_recv, чтобы он не блокировался, если не может прочитать frame. Эта function восстанавливает поведение по умолчанию после вызова quiet_decoder_set_blocking. |
+| `d` | `@quiet_decoder` | object декодера  quiet_decoder_set_nonblocking изменяет поведение quiet_decoder_recv, чтобы он не блокировался, если не может прочитать frame. Эта function восстанавливает поведение по умолчанию после вызова quiet_decoder_set_blocking. |
 
 ```c
 void quiet_decoder_set_nonblocking ( quiet_decoder * d )
@@ -1148,9 +1200,9 @@ void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 
 Установить неблокирующий режим quiet_decoder_recv
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_nonblocking`](../audio.lm2#L51116):**
+**Форма вызова [`quiet_decoder_set_nonblocking`](../audio.lm2#L57989):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1168,17 +1220,17 @@ audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | — |
-| `sec` | `c.time_t` | — |
-| `nano` | `c.long` | — |
+| `d` | `@quiet_decoder` | — |
+| `sec` | `time_t` | — |
+| `nano` | `long` | — |
 
 ```c
 void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long nano )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_stats_blocking`](../audio.lm2#L50734):**
+**Форма вызова [`quiet_decoder_set_stats_blocking`](../audio.lm2#L57486):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1198,15 +1250,15 @@ audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.quiet_decoder` | — |
+| `d` | `@quiet_decoder` | — |
 
 ```c
 void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L51121):**
+**Форма вызова [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L57994):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1226,8 +1278,10 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика |
+| `e` | `@quiet_encoder` | object кодировщика |
 | `sample_len` | `size_t` | размер блока выборки  quiet_encoder_clamp_frame_len включает в кодере режим, который предотвращает перекрытие frame данных несколькими блоками выборок, например множественные вызовы quiet_encoder_emit. Это может быть очень удобно, если ваша среда не может работать в режиме реального времени, например, из-за. GC делает паузу. Передача данных будет успешной, если блоки сэмплов воспроизводятся плавно (промежутки между блоками допустимы, пробелы внутри блоков недопустимы).  Вызов этого параметра с указанием размера вашего блока выборки ограничит длину frame этого кодера и переключит flag `is_close_frame`, который гарантирует, что блоки выборки всегда будут заканчиваться молчанием. Это никогда не приведет к увеличению длины frame по сравнению с той, которая была предусмотрена при создании кодера, но может привести к уменьшению длины frame. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
@@ -1237,7 +1291,7 @@ size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 
 **Результат:** новая длина frame
 
-**Форма вызова [`quiet_encoder_clamp_frame_len`](../audio.lm2#L50885):**
+**Форма вызова [`quiet_encoder_clamp_frame_len`](../audio.lm2#L57574):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -1255,7 +1309,7 @@ audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика  quiet_encoder_close закрывает object кодировщика. Это приводит к отклонению любых будущих вызовов quiet_encoder_send. Любые ранее поставленные в queue frame будут записаны quiet_encoder_emit. Как только queue отправки станет пустой, quiet_encoder_emit установит последнюю ошибку как quiet_closed. |
+| `e` | `@quiet_encoder` | object кодировщика  quiet_encoder_close закрывает object кодировщика. Это приводит к отклонению любых будущих вызовов quiet_encoder_send. Любые ранее поставленные в queue frame будут записаны quiet_encoder_emit. Как только queue отправки станет пустой, quiet_encoder_emit установит последнюю ошибку как quiet_closed. |
 
 ```c
 void quiet_encoder_close ( quiet_encoder * e )
@@ -1263,9 +1317,9 @@ void quiet_encoder_close ( quiet_encoder * e )
 
 Закрыть кодер
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_close`](../audio.lm2#L51133):**
+**Форма вызова [`quiet_encoder_close`](../audio.lm2#L58006):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_close(input_e)
@@ -1283,8 +1337,10 @@ audio\modem\quiet\quiet_encoder_close(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt` | `c.lmx_acoustic_quiet_readonly_quiet_encoder_options_0fd2d46adb` | quiet_encoder_options, содержащий конфигурацию энкодера |
+| `opt` | `@const_quiet_encoder_options` | quiet_encoder_options, содержащий конфигурацию энкодера |
 | `sample_rate` | `float` | Частота дискретизации, которую будет генерировать кодер  quiet_encoder_create создает и инициализирует новый кодировщик libquiet для заданного набора параметров и частоты дискретизации. Поскольку libquiet использует собственный ресэмплер, рекомендуется использовать частоту дискретизации вашего устройства по умолчанию, чтобы не вызывать какие-либо неявные ресэмплеры. |
+
+**Тип результата LMX:** `@quiet_encoder`.
 
 ```c
 quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float sample_rate )
@@ -1294,7 +1350,7 @@ quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float
 
 **Результат:** pointer на новый object кодировщика или NULL, если создание не удалось
 
-**Форма вызова [`quiet_encoder_create`](../audio.lm2#L50516):**
+**Форма вызова [`quiet_encoder_create`](../audio.lm2#L57298):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -1312,7 +1368,7 @@ audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика  quiet_encoder_destroy освобождает все ресурсы, выделенные quiet_encoder. После вызова этой function пользователь не должен вызывать какие-либо другие function кодировщика на quiet_encoder. |
+| `e` | `@quiet_encoder` | object кодировщика  quiet_encoder_destroy освобождает все ресурсы, выделенные quiet_encoder. После вызова этой function пользователь не должен вызывать какие-либо другие function кодировщика на quiet_encoder. |
 
 ```c
 void quiet_encoder_destroy ( quiet_encoder * e )
@@ -1320,9 +1376,9 @@ void quiet_encoder_destroy ( quiet_encoder * e )
 
 Уничтожить кодировщик
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_destroy`](../audio.lm2#L51141):**
+**Форма вызова [`quiet_encoder_destroy`](../audio.lm2#L58014):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_destroy(input_e)
@@ -1340,9 +1396,11 @@ audio\modem\quiet\quiet_encoder_destroy(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика |
-| `samplebuf` | `@c.quiet_sample_t` | предоставленный пользователем array, куда будут записываться сэмплы |
+| `e` | `@quiet_encoder` | object кодировщика |
+| `samplebuf` | `@quiet_sample_t` | предоставленный пользователем array, куда будут записываться сэмплы |
 | `samplebuf_len` | `size_t` | длина предоставленного пользователем array  quiet_encoder_emit заполняет блок семплов, на который указывает samplebuf, считывая frame из своей queue передачи и кодируя их в звук, используя конфигурацию, указанную при создании. Эти семплы можно записать непосредственно в файл или на звуковую карту.  Если вы используете звуковую карту, вам придется тщательно выбирать размер блока выборки. Обычно самый большой размер — это образцы 16384. Большие размеры блоков помогут скрыть неравномерные задержки в процессе кодирования и обеспечить более плавную передачу за счет более длительных задержек.  quiet_encoder_emit может вернуть меньшее количество образцов, чем запрошено. В отличие от quiet_encoder_send, quiet_encoder_emit  не блокируется, даже если включен режим блокировки. Это связано с тем, что интерфейсы звуковых карт обычно требуют генерации сэмплов в реальном времени.  Если quiet_encoder_emit возвращает 0, то queue передачи закрыта и пуста, и никакие будущие вызовы quiet_encoder_emit не будут извлекать больше выборок. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , size_t samplebuf_len )
@@ -1354,7 +1412,7 @@ ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , si
 
 Если quiet_encoder_emit возвращает отрицательную длину, будет установлена ​​тихая ошибка. Чаще всего это происходит, когда queue передачи пуста и нет frame, готовых к отправке, но queue все еще открыта. Если и только если queue *закрыта* и полностью прочитана, quiet_encoder_emit вернет 0 для сигнала EOF.
 
-**Форма вызова [`quiet_encoder_emit`](../audio.lm2#L50853):**
+**Форма вызова [`quiet_encoder_emit`](../audio.lm2#L57542):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -1372,7 +1430,9 @@ audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a` | object кодировщика |
+| `e` | `@const_quiet_encoder` | object кодировщика |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
@@ -1382,7 +1442,7 @@ size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 
 **Результат:** максимальная длина frame кодера, например наибольшая длина, которую можно передать в quiet_encoder_send
 
-**Форма вызова [`quiet_encoder_get_frame_len`](../audio.lm2#L50385):**
+**Форма вызова [`quiet_encoder_get_frame_len`](../audio.lm2#L57857):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -1400,8 +1460,10 @@ audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | pointer файла, который содержит действительный набор профилей libquiet JSON |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | строковый ключ профиля для получения  quiet_encoder_profile_file считывает профиль, заданный именем профиля, из pointer файла и возвращает соответствующий quiet_encoder_options. |
+| `f` | `@FILE` | pointer файла, который содержит действительный набор профилей libquiet JSON |
+| `profilename` | `const_char_ptr` | строковый ключ профиля для получения  quiet_encoder_profile_file считывает профиль, заданный именем профиля, из pointer файла и возвращает соответствующий quiet_encoder_options. |
+
+**Тип результата LMX:** `@quiet_encoder_options`.
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * profilename )
@@ -1411,7 +1473,7 @@ quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * pro
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_encoder_profile_file`](../audio.lm2#L50602):**
+**Форма вызова [`quiet_encoder_profile_file`](../audio.lm2#L57192):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -1429,8 +1491,10 @@ audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | путь к файлу, который будет открыт и прочитан, должен содержать действительный набор профилей liquiet JSON. |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | строковый ключ профиля для получения  quiet_encoder_profile_filename считывает профиль, заданный именем профиля, из файла, расположенного по имени файла, и возвращает соответствующий quiet_encoder_options. |
+| `fname` | `const_char_ptr` | путь к файлу, который будет открыт и прочитан, должен содержать действительный набор профилей liquiet JSON. |
+| `profilename` | `const_char_ptr` | строковый ключ профиля для получения  quiet_encoder_profile_filename считывает профиль, заданный именем профиля, из файла, расположенного по имени файла, и возвращает соответствующий quiet_encoder_options. |
+
+**Тип результата LMX:** `@quiet_encoder_options`.
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , const char * profilename )
@@ -1440,7 +1504,7 @@ quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , co
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_encoder_profile_filename`](../audio.lm2#L50290):**
+**Форма вызова [`quiet_encoder_profile_filename`](../audio.lm2#L56893):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -1458,8 +1522,10 @@ audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | string, содержащая действительный набор профилей libquiet JSON |
-| `profilename` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | строковый ключ профиля для получения  quiet_encoder_profile_str считывает профиль, заданный именем профиля, из ввода и возвращает соответствующий quiet_encoder_options. |
+| `input` | `const_char_ptr` | string, содержащая действительный набор профилей libquiet JSON |
+| `profilename` | `const_char_ptr` | строковый ключ профиля для получения  quiet_encoder_profile_str считывает профиль, заданный именем профиля, из ввода и возвращает соответствующий quiet_encoder_options. |
+
+**Тип результата LMX:** `@quiet_encoder_options`.
 
 ```c
 quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const char * profilename )
@@ -1469,7 +1535,7 @@ quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const c
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_encoder_profile_str`](../audio.lm2#L50320):**
+**Форма вызова [`quiet_encoder_profile_str`](../audio.lm2#L56923):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -1487,16 +1553,18 @@ audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | — |
+| `e` | `@quiet_encoder` | — |
 | `data_len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`quiet_encoder_sample_len`](../audio.lm2#L50865):**
+**Форма вызова [`quiet_encoder_sample_len`](../audio.lm2#L57554):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -1516,9 +1584,11 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика |
-| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | пользовательский buffer, содержащий payload frame |
+| `e` | `@quiet_encoder` | object кодировщика |
+| `buf` | `const_void_ptr` | пользовательский buffer, содержащий payload frame |
 | `len` | `size_t` | количество byte в buf  quiet_encoder_send копирует предоставленный пользователем frame во внутреннюю queue передачи. По умолчанию это неблокирующий вызов, и он завершится ошибкой, если queue заполнена. Однако если quiet_encoder_set_blocking был вызван первым, то он будет ждать столько, сколько указано там, если frame не может быть немедленно записан.  Предоставляемый frame не должен быть длиннее максимальной длины frame кодера. Если frame длиннее, он будет полностью отклонен и данные передаваться не будут.  Если libquiet была собрана и связана с pthread, то эту function можно вызывать из любого thread и несколькими thread одновременно.  quiet_encoder_send вернет 0, если queue закрыта для сигнала. EOF.  quiet_encoder_send  вернет отрицательное значение и установит последнюю ошибку в quiet_timedout, если queue отправки заполнена и до истечения timeout не было свободного места.  quiet_encoder_send вернет отрицательное значение и установит последнюю ошибку quiet_would_block, если queue отправки заполнена и кодер находится в неблокирующем режиме. |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
@@ -1528,7 +1598,7 @@ ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 
 **Результат:** количество byte, скопированных из buffer, 0, если queue закрыта, или -1, если отправка не удалась
 
-**Форма вызова [`quiet_encoder_send`](../audio.lm2#L50804):**
+**Форма вызова [`quiet_encoder_send`](../audio.lm2#L57511):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -1546,9 +1616,9 @@ audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика |
-| `sec` | `c.time_t` | time_t количество секунд для блокировки |
-| `nano` | `c.long` | большое количество наносекунд для блокировки  quiet_encoder_set_blocking изменяет поведение quiet_encoder_send так, что он будет блокироваться до тех пор, пока не будет записан frame. Он будет заблокирован примерно на (нано + 1000000000*сек) наносекунд.  Если `sec` и `nano` оба являются 0, то quiet_encoder_send будет блокироваться на неопределенный срок, пока не будет отправлен frame.  Эта function поддерживается только в системах с pthread. Вызов quiet_encoder_set_blocking на хосте без pthread вернет false. |
+| `e` | `@quiet_encoder` | object кодировщика |
+| `sec` | `time_t` | time_t количество секунд для блокировки |
+| `nano` | `long` | большое количество наносекунд для блокировки  quiet_encoder_set_blocking изменяет поведение quiet_encoder_send так, что он будет блокироваться до тех пор, пока не будет записан frame. Он будет заблокирован примерно на (нано + 1000000000*сек) наносекунд.  Если `sec` и `nano` оба являются 0, то quiet_encoder_send будет блокироваться на неопределенный срок, пока не будет отправлен frame.  Эта function поддерживается только в системах с pthread. Вызов quiet_encoder_set_blocking на хосте без pthread вернет false. |
 
 ```c
 void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
@@ -1556,9 +1626,9 @@ void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 
 Установить режим блокировки quiet_encoder_send
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_set_blocking`](../audio.lm2#L50822):**
+**Форма вызова [`quiet_encoder_set_blocking`](../audio.lm2#L57592):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -1576,9 +1646,9 @@ audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика |
-| `sec` | `c.time_t` | time_t количество секунд для блокировки |
-| `nano` | `c.long` | большое количество наносекунд для блокировки  quiet_encoder_set_emit_blocking изменяет quiet_encoder_emit так, что он блокируется до тех пор, пока не будет прочитан frame. Он будет заблокирован примерно на (нано + 1000000000*сек) наносекунд.  quiet_encoder_emit может выдать несколько пустых (молчащих) выборок, если доступен один frame, но для полной длины блока, заданного quiet_encoder_emit, требуется больше frame. То есть quiet_encoder_emit не будет блокировать хвост одного frame во время ожидания следующего.  Если `sec` и `nano` оба являются 0, то quiet_encoder_emit будет блокироваться на неопределенный срок, пока frame не будет прочитан.  Эта function поддерживается только в системах с pthread. Вызов quiet_encoder_set_blocking на хосте без pthread вернет false. |
+| `e` | `@quiet_encoder` | object кодировщика |
+| `sec` | `time_t` | time_t количество секунд для блокировки |
+| `nano` | `long` | большое количество наносекунд для блокировки  quiet_encoder_set_emit_blocking изменяет quiet_encoder_emit так, что он блокируется до тех пор, пока не будет прочитан frame. Он будет заблокирован примерно на (нано + 1000000000*сек) наносекунд.  quiet_encoder_emit может выдать несколько пустых (молчащих) выборок, если доступен один frame, но для полной длины блока, заданного quiet_encoder_emit, требуется больше frame. То есть quiet_encoder_emit не будет блокировать хвост одного frame во время ожидания следующего.  Если `sec` и `nano` оба являются 0, то quiet_encoder_emit будет блокироваться на неопределенный срок, пока frame не будет прочитан.  Эта function поддерживается только в системах с pthread. Вызов quiet_encoder_set_blocking на хосте без pthread вернет false. |
 
 ```c
 void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nano )
@@ -1586,7 +1656,7 @@ void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nan
 
 Установить режим блокировки quiet_encoder_emit
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `quiet_encoder_set_emit_blocking`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1600,7 +1670,7 @@ void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика  quiet_encoder_set_emit_nonblocking изменяет поведение quiet_encoder_emit, чтобы он не блокировался, если не может прочитать frame. Эта function восстанавливает поведение по умолчанию после вызова quiet_encoder_set_emit_blocking. |
+| `e` | `@quiet_encoder` | object кодировщика  quiet_encoder_set_emit_nonblocking изменяет поведение quiet_encoder_emit, чтобы он не блокировался, если не может прочитать frame. Эта function восстанавливает поведение по умолчанию после вызова quiet_encoder_set_emit_blocking. |
 
 ```c
 void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
@@ -1608,7 +1678,7 @@ void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 
 Установить неблокирующий режим quiet_encoder_emit
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `quiet_encoder_set_emit_nonblocking`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1622,7 +1692,7 @@ void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.quiet_encoder` | object кодировщика  quiet_encoder_set_nonblocking изменяет поведение quiet_encoder_send, чтобы он не блокировался, если не может записать frame. Эта function восстанавливает поведение по умолчанию после вызова quiet_encoder_set_blocking. |
+| `e` | `@quiet_encoder` | object кодировщика  quiet_encoder_set_nonblocking изменяет поведение quiet_encoder_send, чтобы он не блокировался, если не может записать frame. Эта function восстанавливает поведение по умолчанию после вызова quiet_encoder_set_blocking. |
 
 ```c
 void quiet_encoder_set_nonblocking ( quiet_encoder * e )
@@ -1630,9 +1700,9 @@ void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 
 Установить неблокирующий режим quiet_encoder_send
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_set_nonblocking`](../audio.lm2#L51149):**
+**Форма вызова [`quiet_encoder_set_nonblocking`](../audio.lm2#L58022):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -1650,6 +1720,8 @@ audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `quiet_error`.
+
 ```c
 quiet_error quiet_get_last_error ( )
 ```
@@ -1658,7 +1730,7 @@ quiet_error quiet_get_last_error ( )
 
 quiet_get_last_error извлекает последний набор ошибок. Если libquiet был скомпилирован с pthread, то эта ошибка будет характерна для thread, в котором он вызывается.
 
-**Native result:** `quiet_error`.
+**Нативный результат:** `quiet_error`.
 
 **Форма вызова `quiet_get_last_error`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1672,8 +1744,10 @@ quiet_get_last_error извлекает последний набор ошибо
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | pointer файла, который содержит действительный файл JSON |
+| `f` | `@FILE` | pointer файла, который содержит действительный файл JSON |
 | `numkeys` | `@size_t` | return value для количества найденных ключей  quiet_profile_keys_file считывает файл JSON и извлекает ключи из словаря верхнего уровня. Он не выполняет проверку самих профилей, которые могут быть недействительными. |
+
+**Тип результата LMX:** `@@char`.
 
 ```c
 char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
@@ -1684,7 +1758,7 @@ char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-**Форма вызова [`quiet_profile_keys_file`](../audio.lm2#L50619):**
+**Форма вызова [`quiet_profile_keys_file`](../audio.lm2#L57209):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1702,8 +1776,10 @@ audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | путь к файлу, который будет открыт и прочитан, должен содержать действительный файл JSON. |
+| `fname` | `const_char_ptr` | путь к файлу, который будет открыт и прочитан, должен содержать действительный файл JSON. |
 | `numkeys` | `@size_t` | return value для количества найденных ключей  quiet_profile_keys_filename считывает файл JSON, расположенный по адресу fname, и извлекает ключи из словаря верхнего уровня. Он не выполняет проверку самих профилей, которые могут быть недействительными. |
+
+**Тип результата LMX:** `@@char`.
 
 ```c
 char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
@@ -1714,7 +1790,7 @@ char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-**Форма вызова [`quiet_profile_keys_filename`](../audio.lm2#L50411):**
+**Форма вызова [`quiet_profile_keys_filename`](../audio.lm2#L57140):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -1732,8 +1808,10 @@ audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_acoustic_quiet_readonly_char_d044f57fea` | string, содержащая действительный файл JSON |
+| `input` | `const_char_ptr` | string, содержащая действительный файл JSON |
 | `numkeys` | `@size_t` | return value для количества найденных ключей  quiet_profile_keys_str считывает входные данные JSON и извлекает ключи из словаря верхнего уровня. Он не выполняет проверку самих профилей, которые могут быть недействительными. |
+
+**Тип результата LMX:** `@@char`.
 
 ```c
 char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
@@ -1744,7 +1822,7 @@ char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-**Форма вызова [`quiet_profile_keys_str`](../audio.lm2#L50427):**
+**Форма вызова [`quiet_profile_keys_str`](../audio.lm2#L57156):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -1762,15 +1840,15 @@ audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.quiet_error` | — |
+| `err` | `quiet_error` | — |
 
 ```c
 void quiet_set_last_error ( quiet_error err )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quiet_set_last_error`](../audio.lm2#L50394):**
+**Форма вызова [`quiet_set_last_error`](../audio.lm2#L57782):**
 
 ```lm2
 audio\modem\quiet\quiet_set_last_error(input_err)
@@ -1790,7 +1868,7 @@ audio\modem\quiet\quiet_set_last_error(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 | `len` | `size_t` | — |
 
 ```c
@@ -1799,9 +1877,9 @@ void ring_advance_reader ( ring * r , size_t len )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_advance_reader`](../audio.lm2#L50968):**
+**Форма вызова [`ring_advance_reader`](../audio.lm2#L57653):**
 
 ```lm2
 audio\modem\quiet\ring_advance_reader(input_r input_len)
@@ -1819,17 +1897,19 @@ audio\modem\quiet\ring_advance_reader(input_r input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_acoustic_quiet_readonly_ring_19a8838d1d` | — |
-| `p` | `@c.uint8_t` | — |
+| `r` | `@const_ring` | — |
+| `p` | `@uint8_t` | — |
 | `adv` | `size_t` | — |
+
+**Тип результата LMX:** `@uint8_t`.
 
 ```c
 uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 ```
 
-**Native result:** `uint8_t *`.
+**Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`ring_calculate_advance`](../audio.lm2#L50544):**
+**Форма вызова [`ring_calculate_advance`](../audio.lm2#L57326):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -1849,17 +1929,19 @@ audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_acoustic_quiet_readonly_ring_19a8838d1d` | — |
-| `src` | `c.lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e` | — |
-| `dst` | `c.lmx_acoustic_quiet_readonly_uint8_t_d218b8c32e` | — |
+| `r` | `@const_ring` | — |
+| `src` | `const_uint8_t_ptr` | — |
+| `dst` | `const_uint8_t_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const uint8_t * dst )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ring_calculate_distance`](../audio.lm2#L50530):**
+**Форма вызова [`ring_calculate_distance`](../audio.lm2#L57312):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -1879,7 +1961,7 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_close ( ring * r )
@@ -1887,9 +1969,9 @@ void ring_close ( ring * r )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_close`](../audio.lm2#L51178):**
+**Форма вызова [`ring_close`](../audio.lm2#L58051):**
 
 ```lm2
 audio\modem\quiet\ring_close(input_r)
@@ -1909,13 +1991,15 @@ audio\modem\quiet\ring_close(input_r)
 |---|---|---|
 | `length` | `size_t` | — |
 
+**Тип результата LMX:** `@ring`.
+
 ```c
 ring * ring_create ( size_t length )
 ```
 
-**Native result:** `ring *`.
+**Нативный результат:** `ring *`.
 
-**Форма вызова [`ring_create`](../audio.lm2#L51230):**
+**Форма вызова [`ring_create`](../audio.lm2#L58123):**
 
 ```lm2
 audio\modem\quiet\ring_create(input_length)
@@ -1935,7 +2019,7 @@ audio\modem\quiet\ring_create(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_destroy ( ring * r )
@@ -1943,9 +2027,9 @@ void ring_destroy ( ring * r )
 
 pointer равны -- можно писать все, но не читать write == читать - 1 -- можно читать все, но не писать ничего
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_destroy`](../audio.lm2#L51184):**
+**Форма вызова [`ring_destroy`](../audio.lm2#L58057):**
 
 ```lm2
 audio\modem\quiet\ring_destroy(input_r)
@@ -1963,7 +2047,9 @@ audio\modem\quiet\ring_destroy(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ring_is_closed ( ring * r )
@@ -1971,9 +2057,9 @@ bool ring_is_closed ( ring * r )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ring_is_closed`](../audio.lm2#L51160):**
+**Форма вызова [`ring_is_closed`](../audio.lm2#L58033):**
 
 ```lm2
 audio\modem\quiet\ring_is_closed(input_r)
@@ -1991,9 +2077,11 @@ audio\modem\quiet\ring_is_closed(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 | `dst` | `@` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t ring_read ( ring * r , void * dst , size_t len )
@@ -2001,9 +2089,9 @@ ssize_t ring_read ( ring * r , void * dst , size_t len )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_read`](../audio.lm2#L50944):**
+**Форма вызова [`ring_read`](../audio.lm2#L57629):**
 
 ```lm2
 audio\modem\quiet\ring_read(input_r input_dst input_len)
@@ -2021,7 +2109,7 @@ audio\modem\quiet\ring_read(input_r input_dst input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_reader_lock ( ring * r )
@@ -2029,9 +2117,9 @@ void ring_reader_lock ( ring * r )
 
 здесь только один mutex, но этот API позволяет нам имитировать атомное кольцо
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_reader_lock`](../audio.lm2#L51190):**
+**Форма вызова [`ring_reader_lock`](../audio.lm2#L58063):**
 
 ```lm2
 audio\modem\quiet\ring_reader_lock(input_r)
@@ -2049,15 +2137,15 @@ audio\modem\quiet\ring_reader_lock(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_reader_unlock ( ring * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_reader_unlock`](../audio.lm2#L51195):**
+**Форма вызова [`ring_reader_unlock`](../audio.lm2#L58068):**
 
 ```lm2
 audio\modem\quiet\ring_reader_unlock(input_r)
@@ -2077,9 +2165,9 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `sec` | `c.time_t` | — |
-| `nano` | `c.long` | — |
+| `r` | `@ring` | — |
+| `sec` | `time_t` | — |
+| `nano` | `long` | — |
 
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
@@ -2087,9 +2175,9 @@ void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_reader_blocking`](../audio.lm2#L50921):**
+**Форма вызова [`ring_set_reader_blocking`](../audio.lm2#L57667):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -2107,7 +2195,7 @@ audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_set_reader_nonblocking ( ring * r )
@@ -2115,9 +2203,9 @@ void ring_set_reader_nonblocking ( ring * r )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_reader_nonblocking`](../audio.lm2#L51201):**
+**Форма вызова [`ring_set_reader_nonblocking`](../audio.lm2#L58074):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -2135,9 +2223,9 @@ audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `sec` | `c.time_t` | — |
-| `nano` | `c.long` | — |
+| `r` | `@ring` | — |
+| `sec` | `time_t` | — |
+| `nano` | `long` | — |
 
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
@@ -2145,9 +2233,9 @@ void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_writer_blocking`](../audio.lm2#L50929):**
+**Форма вызова [`ring_set_writer_blocking`](../audio.lm2#L57675):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -2165,7 +2253,7 @@ audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_set_writer_nonblocking ( ring * r )
@@ -2173,9 +2261,9 @@ void ring_set_writer_nonblocking ( ring * r )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_writer_nonblocking`](../audio.lm2#L51207):**
+**Форма вызова [`ring_set_writer_nonblocking`](../audio.lm2#L58080):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -2193,9 +2281,11 @@ audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | — |
+| `r` | `@ring` | — |
+| `buf` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write ( ring * r , const void * buf , size_t len )
@@ -2203,9 +2293,9 @@ ssize_t ring_write ( ring * r , const void * buf , size_t len )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write`](../audio.lm2#L50900):**
+**Форма вызова [`ring_write`](../audio.lm2#L57607):**
 
 ```lm2
 audio\modem\quiet\ring_write(input_r input_buf input_len)
@@ -2223,17 +2313,19 @@ audio\modem\quiet\ring_write(input_r input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
-| `buf` | `c.lmx_acoustic_quiet_readonly_void_70226c5b75` | — |
+| `r` | `@ring` | — |
+| `buf` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write_partial`](../audio.lm2#L50907):**
+**Форма вызова [`ring_write_partial`](../audio.lm2#L57614):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -2253,15 +2345,17 @@ audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write_partial_commit ( ring * r )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write_partial_commit`](../audio.lm2#L51169):**
+**Форма вызова [`ring_write_partial_commit`](../audio.lm2#L58042):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_commit(input_r)
@@ -2281,8 +2375,10 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t ring_write_partial_init ( ring * r , size_t len )
@@ -2290,9 +2386,9 @@ ssize_t ring_write_partial_init ( ring * r , size_t len )
 
 необходимо вызывать с удержанием lock
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write_partial_init`](../audio.lm2#L50957):**
+**Форма вызова [`ring_write_partial_init`](../audio.lm2#L57642):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_init(input_r input_len)
@@ -2310,7 +2406,7 @@ audio\modem\quiet\ring_write_partial_init(input_r input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_writer_lock ( ring * r )
@@ -2318,9 +2414,9 @@ void ring_writer_lock ( ring * r )
 
 function lock ring_atomic поддерживает одно устройство чтения и одно устройство записи одновременно без какой-либо lock. Если одновременно будет работать более 1 устройств записи, то каждый модуль записи должен использовать ring_writer_lock/ring_writer_unlock . Если будет одновременное число устройств чтения более 1, то каждое устройство чтения должно использовать ring_reader_lock/ring_reader_unlock.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_writer_lock`](../audio.lm2#L51215):**
+**Форма вызова [`ring_writer_lock`](../audio.lm2#L58088):**
 
 ```lm2
 audio\modem\quiet\ring_writer_lock(input_r)
@@ -2338,15 +2434,15 @@ audio\modem\quiet\ring_writer_lock(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.ring` | — |
+| `r` | `@ring` | — |
 
 ```c
 void ring_writer_unlock ( ring * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ring_writer_unlock`](../audio.lm2#L51220):**
+**Форма вызова [`ring_writer_unlock`](../audio.lm2#L58093):**
 
 ```lm2
 audio\modem\quiet\ring_writer_unlock(input_r)

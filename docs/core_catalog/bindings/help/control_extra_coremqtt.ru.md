@@ -13,10 +13,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `authData` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer на authentication data. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `authData` | `const_char_ptr` | [in] Pointer на authentication data. |
 | `authDataLength` | `size_t` | [in] Длина authentication data; должна быть меньше 65 536. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const char * authData , size_t authDataLength , const uint8_t * pOptionalMqttPacketType )
@@ -24,9 +26,9 @@ MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const
 
 @[declare_mqttpropadd_authdata]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_AuthData`](../net.lm2#L24005):**
+**Форма вызова [`MQTTPropAdd_AuthData`](../net.lm2#L28033):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
@@ -44,10 +46,12 @@ net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `authMethod` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer на authentication method string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `authMethod` | `const_char_ptr` | [in] Pointer на authentication method string. |
 | `authMethodLength` | `size_t` | [in] Длина authentication method string; должна быть меньше 65 536. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , const char * authMethod , size_t authMethodLength , const uint8_t * pOptionalMqttPacketType )
@@ -55,9 +59,9 @@ MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , con
 
 @[declare_mqttpropadd_authmethod]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_AuthMethod`](../net.lm2#L24021):**
+**Форма вызова [`MQTTPropAdd_AuthMethod`](../net.lm2#L28050):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
@@ -75,10 +79,12 @@ net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `contentType` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer на content type string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `contentType` | `const_char_ptr` | [in] Pointer на content type string. |
 | `contentTypeLength` | `size_t` | [in] Длина content type string; должна быть меньше 65 536. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , const char * contentType , size_t contentTypeLength , const uint8_t * pOptionalMqttPacketType )
@@ -86,9 +92,9 @@ MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , co
 
 @[declare_mqttpropadd_contenttype]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_ContentType`](../net.lm2#L24037):**
+**Форма вызова [`MQTTPropAdd_ContentType`](../net.lm2#L28067):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
@@ -106,10 +112,12 @@ net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentTy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `pCorrelationData` | `c.lmx_control_extra_coremqtt_readonly_void_0a8e576b33` | [in] Pointer на correlation data. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `pCorrelationData` | `const_void_ptr` | [in] Pointer на correlation data. |
 | `correlationLength` | `size_t` | [in] Длина correlation data; должна быть меньше 65 536. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder , const void * pCorrelationData , size_t correlationLength , const uint8_t * pOptionalMqttPacketType )
@@ -117,9 +125,9 @@ MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder 
 
 @[declare_mqttpropadd_correlationdata]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_CorrelationData`](../net.lm2#L24101):**
+**Форма вызова [`MQTTPropAdd_CorrelationData`](../net.lm2#L28119):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
@@ -137,9 +145,11 @@ net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet, принимаемый client. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet, принимаемый client. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t maxPacketSize , const uint8_t * pOptionalMqttPacketType )
@@ -147,9 +157,9 @@ MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 @[declare_mqttpropadd_maxpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_MaxPacketSize`](../net.lm2#L24159):**
+**Форма вызова [`MQTTPropAdd_MaxPacketSize`](../net.lm2#L28260):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
@@ -167,9 +177,11 @@ net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPack
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `messageExpiry` | `c.uint32_t` | [in] Message Expiry Interval, в секундах. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `messageExpiry` | `uint32_t` | [in] Message Expiry Interval, в секундах. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t messageExpiry , const uint8_t * pOptionalMqttPacketType )
@@ -177,9 +189,9 @@ MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 @[declare_mqttpropadd_messageexpiry]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_MessageExpiry`](../net.lm2#L24173):**
+**Форма вызова [`MQTTPropAdd_MessageExpiry`](../net.lm2#L28275):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
@@ -197,9 +209,11 @@ net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_message
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `payloadFormat` | `c.bool` | [in] Boolean, задающий payload format (true для UTF-8, false для bytes без указанного format). |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `payloadFormat` | `native_bool` | [in] Boolean, задающий payload format (true для UTF-8, false для bytes без указанного format). |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , bool payloadFormat , const uint8_t * pOptionalMqttPacketType )
@@ -207,9 +221,9 @@ MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 @[declare_mqttpropadd_payloadformat]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_PayloadFormat`](../net.lm2#L23960):**
+**Форма вызова [`MQTTPropAdd_PayloadFormat`](../net.lm2#L28136):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
@@ -227,10 +241,12 @@ net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payload
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `pReasonString` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer на reason string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `pReasonString` | `const_char_ptr` | [in] Pointer на reason string. |
 | `reasonStringLength` | `size_t` | [in] Длина reason string; должна быть меньше 65 536. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , const char * pReasonString , size_t reasonStringLength , const uint8_t * pOptionalMqttPacketType )
@@ -238,9 +254,9 @@ MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , c
 
 @[declare_mqttpropadd_reasonstring]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_ReasonString`](../net.lm2#L24053):**
+**Форма вызова [`MQTTPropAdd_ReasonString`](../net.lm2#L28084):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
@@ -258,9 +274,11 @@ net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonS
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `receiveMax` | `c.uint16_t` | [in] Максимальное число QoS 1 и QoS 2 messages, допускаемых к одновременному приёму. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `receiveMax` | `uint16_t` | [in] Максимальное число QoS 1 и QoS 2 messages, допускаемых к одновременному приёму. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t receiveMax , const uint8_t * pOptionalMqttPacketType )
@@ -268,9 +286,9 @@ MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uin
 
 @[declare_mqttpropadd_receivemax]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_ReceiveMax`](../net.lm2#L24116):**
+**Форма вызова [`MQTTPropAdd_ReceiveMax`](../net.lm2#L28214):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
@@ -288,9 +306,11 @@ net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `requestProblemInfo` | `c.bool` | [in] Boolean, указывающий, запрашивается ли problem information. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `requestProblemInfo` | `native_bool` | [in] Boolean, указывающий, запрашивается ли problem information. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestProblemInfo , const uint8_t * pOptionalMqttPacketType )
@@ -298,9 +318,9 @@ MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder 
 
 @[declare_mqttpropadd_requestprobinfo]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_RequestProbInfo`](../net.lm2#L23974):**
+**Форма вызова [`MQTTPropAdd_RequestProbInfo`](../net.lm2#L28151):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
@@ -318,9 +338,11 @@ net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_reque
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `requestResponseInfo` | `c.bool` | [in] Boolean, указывающий, запрашивается ли response information. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `requestResponseInfo` | `native_bool` | [in] Boolean, указывающий, запрашивается ли response information. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestResponseInfo , const uint8_t * pOptionalMqttPacketType )
@@ -328,9 +350,9 @@ MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder 
 
 @[declare_mqttpropadd_requestrespinfo]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_RequestRespInfo`](../net.lm2#L23988):**
+**Форма вызова [`MQTTPropAdd_RequestRespInfo`](../net.lm2#L28166):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
@@ -348,10 +370,12 @@ net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_reque
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `responseTopic` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Pointer на response topic string. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `responseTopic` | `const_char_ptr` | [in] Pointer на response topic string. |
 | `responseTopicLength` | `size_t` | [in] Длина response topic string; должна быть меньше 65 536. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , const char * responseTopic , size_t responseTopicLength , const uint8_t * pOptionalMqttPacketType )
@@ -359,9 +383,9 @@ MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 @[declare_mqttpropadd_responsetopic]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_ResponseTopic`](../net.lm2#L24069):**
+**Форма вызова [`MQTTPropAdd_ResponseTopic`](../net.lm2#L28101):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
@@ -379,9 +403,11 @@ net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_respons
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `sessionExpiry` | `c.uint32_t` | [in] Session Expiry Interval, в секундах. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type для проверки; NULL отключает проверку packet type. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `sessionExpiry` | `uint32_t` | [in] Session Expiry Interval, в секундах. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type для проверки; NULL отключает проверку packet type. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t sessionExpiry , const uint8_t * pOptionalMqttPacketType )
@@ -389,9 +415,9 @@ MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 @[declare_mqttpropadd_sessionexpiry]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_SessionExpiry`](../net.lm2#L24187):**
+**Форма вызова [`MQTTPropAdd_SessionExpiry`](../net.lm2#L28290):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
@@ -409,9 +435,11 @@ net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_session
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на property builder, в который добавляется Subscription Identifier; NULL не допускается. |
-| `subscriptionId` | `c.uint32_t` | [in] Добавляемое значение Subscription Identifier; должно быть больше 0. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на property builder, в который добавляется Subscription Identifier; NULL не допускается. |
+| `subscriptionId` | `uint32_t` | [in] Добавляемое значение Subscription Identifier; должно быть больше 0. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t subscriptionId , const uint8_t * pOptionalMqttPacketType )
@@ -419,9 +447,9 @@ MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder ,
 
 @[declare_mqttpropadd_subscriptionid]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_SubscriptionId`](../net.lm2#L24201):**
+**Форма вызова [`MQTTPropAdd_SubscriptionId`](../net.lm2#L28306):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
@@ -439,9 +467,11 @@ net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `topicAlias` | `c.uint16_t` | [in] Значение topic alias. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `topicAlias` | `uint16_t` | [in] Значение topic alias. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAlias , const uint8_t * pOptionalMqttPacketType )
@@ -449,9 +479,9 @@ MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uin
 
 @[declare_mqttpropadd_topicalias]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_TopicAlias`](../net.lm2#L24144):**
+**Форма вызова [`MQTTPropAdd_TopicAlias`](../net.lm2#L28244):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
@@ -469,9 +499,11 @@ net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `topicAliasMax` | `c.uint16_t` | [in] Максимальное значение topic alias, принимаемое client. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `topicAliasMax` | `uint16_t` | [in] Максимальное значение topic alias, принимаемое client. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAliasMax , const uint8_t * pOptionalMqttPacketType )
@@ -479,9 +511,9 @@ MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , 
 
 @[declare_mqttpropadd_topicaliasmax]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_TopicAliasMax`](../net.lm2#L24130):**
+**Форма вызова [`MQTTPropAdd_TopicAliasMax`](../net.lm2#L28229):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
@@ -499,9 +531,11 @@ net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `userProperty` | `c.lmx_control_extra_coremqtt_readonly_MQTTUserProperty_t_5cfa93a117` | [in] User Property, которое требуется добавить. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `userProperty` | `@const_MQTTUserProperty_t` | [in] User Property, которое требуется добавить. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const MQTTUserProperty_t * userProperty , const uint8_t * pOptionalMqttPacketType )
@@ -509,9 +543,9 @@ MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const
 
 @[declare_mqttpropadd_userprop]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_UserProp`](../net.lm2#L24084):**
+**Форма вызова [`MQTTPropAdd_UserProp`](../net.lm2#L28182):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
@@ -529,9 +563,11 @@ net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
-| `willDelayInterval` | `c.uint32_t` | [in] Will Delay Interval, в секундах. |
-| `pOptionalMqttPacketType` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Pointer на структуру property builder. |
+| `willDelayInterval` | `uint32_t` | [in] Will Delay Interval, в секундах. |
+| `pOptionalMqttPacketType` | `const_uint8_t_ptr` | [in] Необязательный MQTT packet type: если он указан, проверяется допустимость добавляемого property для этого типа. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t willDelayInterval , const uint8_t * pOptionalMqttPacketType )
@@ -539,9 +575,9 @@ MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilde
 
 @[declare_mqttpropadd_willdelayinterval]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropAdd_WillDelayInterval`](../net.lm2#L24215):**
+**Форма вызова [`MQTTPropAdd_WillDelayInterval`](../net.lm2#L28321):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
@@ -559,10 +595,12 @@ net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_wil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pClientId` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи назначенного client identifier string. |
+| `pClientId` | `const_char_ptr_ptr` | [out] Место записи назначенного client identifier string. |
 | `pClientIdLength` | `@size_t` | [out] Место записи длины client identifier. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pClientId , size_t * pClientIdLength )
@@ -570,9 +608,9 @@ MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyB
 
 @[declare_mqttpropget_assignedclientid]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_AssignedClientId`](../net.lm2#L23240):**
+**Форма вызова [`MQTTPropGet_AssignedClientId`](../net.lm2#L28740):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
@@ -590,10 +628,12 @@ net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_curr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pAuthData` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи authentication data. |
+| `pAuthData` | `const_char_ptr_ptr` | [out] Место записи authentication data. |
 | `pAuthDataLen` | `@size_t` | [out] Место записи длины authentication data. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthData , size_t * pAuthDataLen )
@@ -601,9 +641,9 @@ MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder ,
 
 @[declare_mqttpropget_authdata]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_AuthData`](../net.lm2#L23208):**
+**Форма вызова [`MQTTPropGet_AuthData`](../net.lm2#L28706):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
@@ -621,10 +661,12 @@ net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pAuthMethod` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи authentication method string. |
+| `pAuthMethod` | `const_char_ptr_ptr` | [out] Место записи authentication method string. |
 | `pAuthMethodLen` | `@size_t` | [out] Место записи длины authentication method. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthMethod , size_t * pAuthMethodLen )
@@ -632,9 +674,9 @@ MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder
 
 @[declare_mqttpropget_authmethod]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_AuthMethod`](../net.lm2#L23224):**
+**Форма вызова [`MQTTPropGet_AuthMethod`](../net.lm2#L28723):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
@@ -652,10 +694,12 @@ net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentInd
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на property builder, содержащий properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на property builder, содержащий properties. |
 | `currentIndex` | `@size_t` | [in,out] Pointer на текущий index в property buffer; при успехе сдвигается за property. |
-| `pContentType` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи извлечённой Content Type string. |
+| `pContentType` | `const_char_ptr_ptr` | [out] Место записи извлечённой Content Type string. |
 | `pContentTypeLength` | `@size_t` | [out] Место записи длины Content Type string. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pContentType , size_t * pContentTypeLength )
@@ -663,9 +707,9 @@ MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilde
 
 @[declare_mqttpropget_contenttype]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ContentType`](../net.lm2#L23256):**
+**Форма вызова [`MQTTPropGet_ContentType`](../net.lm2#L28757):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
@@ -683,10 +727,12 @@ net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pCorrelationData` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи correlation data. |
+| `pCorrelationData` | `const_char_ptr_ptr` | [out] Место записи correlation data. |
 | `pCorrelationDataLength` | `@size_t` | [out] Место записи длины correlation data. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pCorrelationData , size_t * pCorrelationDataLength )
@@ -694,9 +740,9 @@ MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBu
 
 @[declare_mqttpropget_correlationdata]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_CorrelationData`](../net.lm2#L23272):**
+**Форма вызова [`MQTTPropGet_CorrelationData`](../net.lm2#L28774):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
@@ -714,9 +760,11 @@ net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_curre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pMaxPacketSize` | `@c.uint32_t` | [out] Место записи максимального размера packet, в байтах. |
+| `pMaxPacketSize` | `@uint32_t` | [out] Место записи максимального размера packet, в байтах. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMaxPacketSize )
@@ -724,9 +772,9 @@ MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuil
 
 @[declare_mqttpropget_maxpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_MaxPacketSize`](../net.lm2#L23115):**
+**Форма вызова [`MQTTPropGet_MaxPacketSize`](../net.lm2#L28935):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
@@ -744,9 +792,11 @@ net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_current
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pMaxQos` | `@c.uint8_t` | [out] Место записи максимального уровня QoS: 0, 1 или 2. |
+| `pMaxQos` | `@uint8_t` | [out] Место записи максимального уровня QoS: 0, 1 или 2. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pMaxQos )
@@ -754,9 +804,9 @@ MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , s
 
 @[declare_mqttpropget_maxqos]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_MaxQos`](../net.lm2#L23425):**
+**Форма вызова [`MQTTPropGet_MaxQos`](../net.lm2#L28996):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
@@ -774,9 +824,11 @@ net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pMessageExpiry` | `@c.uint32_t` | [out] Место записи message expiry interval, в секундах. |
+| `pMessageExpiry` | `@uint32_t` | [out] Место записи message expiry interval, в секундах. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMessageExpiry )
@@ -784,9 +836,9 @@ MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pProp
 
 @[declare_mqttpropget_messageexpiryinterval]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_MessageExpiryInterval`](../net.lm2#L23129):**
+**Форма вызова [`MQTTPropGet_MessageExpiryInterval`](../net.lm2#L28950):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
@@ -804,9 +856,11 @@ net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pPayloadFormat` | `@c.uint8_t` | [out] Место записи payload format indicator: 0 — unspecified, 1 — UTF-8. |
+| `pPayloadFormat` | `@uint8_t` | [out] Место записи payload format indicator: 0 — unspecified, 1 — UTF-8. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pPayloadFormat )
@@ -814,9 +868,9 @@ MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPro
 
 @[declare_mqttpropget_payloadformatindicator]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_PayloadFormatIndicator`](../net.lm2#L23439):**
+**Форма вызова [`MQTTPropGet_PayloadFormatIndicator`](../net.lm2#L29011):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
@@ -834,10 +888,12 @@ net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pReasonString` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи reason string. |
+| `pReasonString` | `const_char_ptr_ptr` | [out] Место записи reason string. |
 | `pReasonStringLength` | `@size_t` | [out] Место записи длины reason string. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pReasonString , size_t * pReasonStringLength )
@@ -845,9 +901,9 @@ MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuild
 
 @[declare_mqttpropget_reasonstring]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ReasonString`](../net.lm2#L23288):**
+**Форма вызова [`MQTTPropGet_ReasonString`](../net.lm2#L28791):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
@@ -865,9 +921,11 @@ net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pReceiveMax` | `@c.uint16_t` | [out] Место записи Receive Maximum. |
+| `pReceiveMax` | `@uint16_t` | [out] Место записи Receive Maximum. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pReceiveMax )
@@ -875,9 +933,9 @@ MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder
 
 @[declare_mqttpropget_receivemax]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ReceiveMax`](../net.lm2#L23368):**
+**Форма вызова [`MQTTPropGet_ReceiveMax`](../net.lm2#L28874):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
@@ -895,10 +953,12 @@ net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentInd
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pResponseInfo` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи response information string. |
+| `pResponseInfo` | `const_char_ptr_ptr` | [out] Место записи response information string. |
 | `pResponseInfoLength` | `@size_t` | [out] Место записи длины response information. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseInfo , size_t * pResponseInfoLength )
@@ -906,9 +966,9 @@ MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuild
 
 @[declare_mqttpropget_responseinfo]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ResponseInfo`](../net.lm2#L23304):**
+**Форма вызова [`MQTTPropGet_ResponseInfo`](../net.lm2#L28808):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
@@ -926,10 +986,12 @@ net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pResponseTopic` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи response topic string. |
+| `pResponseTopic` | `const_char_ptr_ptr` | [out] Место записи response topic string. |
 | `pResponseTopicLength` | `@size_t` | [out] Место записи длины response topic. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseTopic , size_t * pResponseTopicLength )
@@ -937,9 +999,9 @@ MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuil
 
 @[declare_mqttpropget_responsetopic]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ResponseTopic`](../net.lm2#L23320):**
+**Форма вызова [`MQTTPropGet_ResponseTopic`](../net.lm2#L28825):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
@@ -957,9 +1019,11 @@ net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_current
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pRetainAvailable` | `@c.uint8_t` | [out] Место записи Retain Available flag: 0 или 1. |
+| `pRetainAvailable` | `@uint8_t` | [out] Место записи Retain Available flag: 0 или 1. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pRetainAvailable )
@@ -967,9 +1031,9 @@ MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBu
 
 @[declare_mqttpropget_retainavailable]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_RetainAvailable`](../net.lm2#L23453):**
+**Форма вызова [`MQTTPropGet_RetainAvailable`](../net.lm2#L29026):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
@@ -987,9 +1051,11 @@ net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_curre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pServerKeepAlive` | `@c.uint16_t` | [out] Место записи server keep alive interval, в секундах. |
+| `pServerKeepAlive` | `@uint16_t` | [out] Место записи server keep alive interval, в секундах. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pServerKeepAlive )
@@ -997,9 +1063,9 @@ MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBu
 
 @[declare_mqttpropget_serverkeepalive]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ServerKeepAlive`](../net.lm2#L23382):**
+**Форма вызова [`MQTTPropGet_ServerKeepAlive`](../net.lm2#L28889):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
@@ -1017,10 +1083,12 @@ net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_curre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pServerRef` | `c.lmx_control_extra_coremqtt_readonly_char_00f7e47ae5` | [out] Место записи server reference string. |
+| `pServerRef` | `const_char_ptr_ptr` | [out] Место записи server reference string. |
 | `pServerRefLength` | `@size_t` | [out] Место записи длины server reference. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pServerRef , size_t * pServerRefLength )
@@ -1028,9 +1096,9 @@ MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder 
 
 @[declare_mqttpropget_serverref]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_ServerRef`](../net.lm2#L23336):**
+**Форма вызова [`MQTTPropGet_ServerRef`](../net.lm2#L28842):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
@@ -1048,9 +1116,11 @@ net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentInde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pSessionExpiry` | `@c.uint32_t` | [out] Место записи session expiry interval, в секундах. |
+| `pSessionExpiry` | `@uint32_t` | [out] Место записи session expiry interval, в секундах. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSessionExpiry )
@@ -1058,9 +1128,9 @@ MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuil
 
 @[declare_mqttpropget_sessionexpiry]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_SessionExpiry`](../net.lm2#L23143):**
+**Форма вызова [`MQTTPropGet_SessionExpiry`](../net.lm2#L28965):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
@@ -1078,9 +1148,11 @@ net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_current
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pSharedSubAvailable` | `@c.uint8_t` | [out] Место записи Shared Subscription Available flag: 0 или 1. |
+| `pSharedSubAvailable` | `@uint8_t` | [out] Место записи Shared Subscription Available flag: 0 или 1. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSharedSubAvailable )
@@ -1088,9 +1160,9 @@ MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropert
 
 @[declare_mqttpropget_sharedsubavailable]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_SharedSubAvailable`](../net.lm2#L23467):**
+**Форма вызова [`MQTTPropGet_SharedSubAvailable`](../net.lm2#L29041):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
@@ -1108,9 +1180,11 @@ net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_cu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pSubsIdAvailable` | `@c.uint8_t` | [out] Место записи Subscription Identifier Available flag: 0 или 1. |
+| `pSubsIdAvailable` | `@uint8_t` | [out] Место записи Subscription Identifier Available flag: 0 или 1. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSubsIdAvailable )
@@ -1118,9 +1192,9 @@ MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBu
 
 @[declare_mqttpropget_subsidavailable]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_SubsIdAvailable`](../net.lm2#L23481):**
+**Форма вызова [`MQTTPropGet_SubsIdAvailable`](../net.lm2#L29056):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
@@ -1138,9 +1212,11 @@ net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_curre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pSubscriptionId` | `@c.uint32_t` | [out] Место записи subscription identifier в формате variable byte integer. |
+| `pSubscriptionId` | `@uint32_t` | [out] Место записи subscription identifier в формате variable byte integer. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSubscriptionId )
@@ -1148,9 +1224,9 @@ MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBui
 
 @[declare_mqttpropget_subscriptionid]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_SubscriptionId`](../net.lm2#L23157):**
+**Форма вызова [`MQTTPropGet_SubscriptionId`](../net.lm2#L28980):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
@@ -1168,9 +1244,11 @@ net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_curren
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pTopicAlias` | `@c.uint16_t` | [out] Место записи topic alias. |
+| `pTopicAlias` | `@uint16_t` | [out] Место записи topic alias. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAlias )
@@ -1178,9 +1256,9 @@ MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder
 
 @[declare_mqttpropget_topicalias]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_TopicAlias`](../net.lm2#L23410):**
+**Форма вызова [`MQTTPropGet_TopicAlias`](../net.lm2#L28919):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
@@ -1198,9 +1276,11 @@ net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentInd
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pTopicAliasMax` | `@c.uint16_t` | [out] Место записи максимального значения topic alias. |
+| `pTopicAliasMax` | `@uint16_t` | [out] Место записи максимального значения topic alias. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAliasMax )
@@ -1208,9 +1288,9 @@ MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuil
 
 @[declare_mqttpropget_topicaliasmax]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_TopicAliasMax`](../net.lm2#L23396):**
+**Форма вызова [`MQTTPropGet_TopicAliasMax`](../net.lm2#L28904):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
@@ -1228,9 +1308,11 @@ net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_current
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pUserProperty` | `@c.MQTTUserProperty_t` | [out] Место записи key-value pair из user property. |
+| `pUserProperty` | `@MQTTUserProperty_t` | [out] Место записи key-value pair из user property. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , MQTTUserProperty_t * pUserProperty )
@@ -1238,9 +1320,9 @@ MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder ,
 
 @[declare_mqttpropget_userprop]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_UserProp`](../net.lm2#L23172):**
+**Форма вызова [`MQTTPropGet_UserProp`](../net.lm2#L28858):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
@@ -1258,9 +1340,11 @@ net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Property builder, из которого извлекается property. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Property builder, из которого извлекается property. |
 | `currentIndex` | `@size_t` | [in,out] Текущий index в buffer property builder; при успехе сдвигается к следующему property. |
-| `pWildcardAvailable` | `@c.uint8_t` | [out] Место записи Wildcard Subscription Available flag: 0 или 1. |
+| `pWildcardAvailable` | `@uint8_t` | [out] Место записи Wildcard Subscription Available flag: 0 или 1. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pWildcardAvailable )
@@ -1268,9 +1352,9 @@ MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder
 
 @[declare_mqttpropget_wildcardid]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropGet_WildcardId`](../net.lm2#L23495):**
+**Форма вызова [`MQTTPropGet_WildcardId`](../net.lm2#L29071):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
@@ -1288,9 +1372,11 @@ net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentInd
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [out] Property builder, который требуется инициализировать. |
-| `buffer` | `@c.uint8_t` | [in] Buffer для сохранения properties. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [out] Property builder, который требуется инициализировать. |
+| `buffer` | `@uint8_t` | [in] Buffer для сохранения properties. |
 | `length` | `size_t` | [in] Длина buffer. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , uint8_t * buffer , size_t length )
@@ -1298,9 +1384,9 @@ MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , u
 
 @[declare_mqttpropertybuilder_init]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTTPropertyBuilder_Init`](../net.lm2#L24230):**
+**Форма вызова [`MQTTPropertyBuilder_Init`](../net.lm2#L28197):**
 
 ```lm2
 net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
@@ -1318,9 +1404,11 @@ net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packetType` | `c.MQTTPubAckType_t` | [in] Тип ACK packet: PUBACK, PUBREC, PUBREL или PUBCOMP. |
-| `opType` | `c.MQTTStateOperation_t` | [in] Направление: Send или Receive. |
-| `qos` | `c.MQTTQoS_t` | [in] 1 или 2. |
+| `packetType` | `MQTTPubAckType_t` | [in] Тип ACK packet: PUBACK, PUBREC, PUBREL или PUBCOMP. |
+| `opType` | `MQTTStateOperation_t` | [in] Направление: Send или Receive. |
+| `qos` | `MQTTQoS_t` | [in] 1 или 2. |
+
+**Тип результата LMX:** `MQTTPublishState_t`.
 
 ```c
 MQTTPublishState_t MQTT_CalculateStateAck ( MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTQoS_t qos )
@@ -1328,9 +1416,9 @@ MQTTPublishState_t MQTT_CalculateStateAck ( MQTTPubAckType_t packetType , MQTTSt
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `MQTTPublishState_t`.
+**Нативный результат:** `MQTTPublishState_t`.
 
-**Форма вызова [`MQTT_CalculateStateAck`](../net.lm2#L22772):**
+**Форма вызова [`MQTT_CalculateStateAck`](../net.lm2#L27774):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
@@ -1348,8 +1436,10 @@ net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opType` | `c.MQTTStateOperation_t` | [in] Направление: Send или Receive. |
-| `qos` | `c.MQTTQoS_t` | [in] 0, 1 или 2. |
+| `opType` | `MQTTStateOperation_t` | [in] Направление: Send или Receive. |
+| `qos` | `MQTTQoS_t` | [in] 0, 1 или 2. |
+
+**Тип результата LMX:** `MQTTPublishState_t`.
 
 ```c
 MQTTPublishState_t MQTT_CalculateStatePublish ( MQTTStateOperation_t opType , MQTTQoS_t qos )
@@ -1357,9 +1447,9 @@ MQTTPublishState_t MQTT_CalculateStatePublish ( MQTTStateOperation_t opType , MQ
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `MQTTPublishState_t`.
+**Нативный результат:** `MQTTPublishState_t`.
 
-**Форма вызова [`MQTT_CalculateStatePublish`](../net.lm2#L22785):**
+**Форма вызова [`MQTT_CalculateStatePublish`](../net.lm2#L27787):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
@@ -1377,8 +1467,10 @@ net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `packetId` | `c.uint16_t` | [in] Packet ID неподтверждённой публикации. |
+| `pContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `packetId` | `uint16_t` | [in] Packet ID неподтверждённой публикации. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t packetId )
@@ -1386,9 +1478,9 @@ MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t pac
 
 @[declare_mqtt_cancelcallback]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_CancelCallback`](../net.lm2#L22934):**
+**Форма вызова [`MQTT_CancelCallback`](../net.lm2#L28404):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
@@ -1406,7 +1498,9 @@ net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
+| `pContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )
@@ -1414,9 +1508,9 @@ MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )
 
 @[declare_mqtt_checkconnectstatus]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_CheckConnectStatus`](../net.lm2#L22710):**
+**Форма вызова [`MQTT_CheckConnectStatus`](../net.lm2#L29420):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
@@ -1434,13 +1528,15 @@ net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context. |
-| `pConnectInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec` | [in] Сведения о MQTT CONNECT packet. |
-| `pWillInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Last Will and Testament; NULL, если он не используется. |
-| `timeoutMs` | `c.uint32_t` | [in] Максимальное время ожидания CONNACK, в миллисекундах. При 0 используются retries, заданные MQTT_MAX_CONNACK_RECEIVE_RETRY_COUNT. |
-| `pSessionPresent` | `@c.bool` | [out] Место записи признака предыдущей session: true, если она существовала, иначе false. Значимо при установлении соединения без clean session. |
-| `pPropertyBuilder` | `@c.MQTTPropBuilder_t` | [in] Properties, отправляемые в исходящем packet. |
-| `pWillPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Will Properties, отправляемые в исходящем packet. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pConnectInfo` | `@const_MQTTConnectInfo_t` | [in] Сведения о MQTT CONNECT packet. |
+| `pWillInfo` | `@const_MQTTPublishInfo_t` | [in] Last Will and Testament; NULL, если он не используется. |
+| `timeoutMs` | `uint32_t` | [in] Максимальное время ожидания CONNACK, в миллисекундах. При 0 используются retries, заданные MQTT_MAX_CONNACK_RECEIVE_RETRY_COUNT. |
+| `pSessionPresent` | `@native_bool` | [out] Место записи признака предыдущей session: true, если она существовала, иначе false. Значимо при установлении соединения без clean session. |
+| `pPropertyBuilder` | `@MQTTPropBuilder_t` | [in] Properties, отправляемые в исходящем packet. |
+| `pWillPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Will Properties, отправляемые в исходящем packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , uint32_t timeoutMs , bool * pSessionPresent , MQTTPropBuilder_t * pPropertyBuilder , const MQTTPropBuilder_t * pWillPropertyBuilder )
@@ -1448,9 +1544,9 @@ MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t *
 
 @[declare_mqtt_connect]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Connect`](../net.lm2#L23842):**
+**Форма вызова [`MQTT_Connect`](../net.lm2#L27929):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
@@ -1468,11 +1564,13 @@ net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIncomingPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t, содержащий buffer. |
-| `pPacketId` | `@c.uint16_t` | [out] Packet ID, извлечённый из buffer. |
-| `pReasonCode` | `@c.MQTTReasonCodeInfo_t` | [out] Структура для reason codes из ACK packet — status успеха или ошибки соответствующего request. |
-| `pPropBuffer` | `@c.MQTTPropBuilder_t` | [out] Структура для deserialized acknowledgment properties; принимает MQTT v5.0 properties из ACK packet. |
-| `pConnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectionProperties_t_3b69f39fed` | [in] Структура для deserialized CONNECT/CONNACK properties. |
+| `pIncomingPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t, содержащий buffer. |
+| `pPacketId` | `@uint16_t` | [out] Packet ID, извлечённый из buffer. |
+| `pReasonCode` | `@MQTTReasonCodeInfo_t` | [out] Структура для reason codes из ACK packet — status успеха или ошибки соответствующего request. |
+| `pPropBuffer` | `@MQTTPropBuilder_t` | [out] Структура для deserialized acknowledgment properties; принимает MQTT v5.0 properties из ACK packet. |
+| `pConnectProperties` | `@const_MQTTConnectionProperties_t` | [in] Структура для deserialized CONNECT/CONNACK properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTReasonCodeInfo_t * pReasonCode , MQTTPropBuilder_t * pPropBuffer , const MQTTConnectionProperties_t * pConnectProperties )
@@ -1480,9 +1578,9 @@ MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , ui
 
 @[declare_mqtt_deserializeack]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_DeserializeAck`](../net.lm2#L23066):**
+**Форма вызова [`MQTT_DeserializeAck`](../net.lm2#L28583):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
@@ -1500,10 +1598,12 @@ net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIncomingPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t, содержащий buffer. |
-| `pSessionPresent` | `@c.bool` | [out] Boolean flag из CONNACK, указывающий наличие session. |
-| `pPropBuffer` | `@c.MQTTPropBuilder_t` | [out] Структура для deserialized acknowledgment properties; принимает MQTT v5.0 properties из ACK packet. |
-| `pConnectProperties` | `@c.MQTTConnectionProperties_t` | [in,out] Структура для deserialized CONNECT/CONNACK properties; NULL не допускается. |
+| `pIncomingPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t, содержащий buffer. |
+| `pSessionPresent` | `@native_bool` | [out] Boolean flag из CONNACK, указывающий наличие session. |
+| `pPropBuffer` | `@MQTTPropBuilder_t` | [out] Структура для deserialized acknowledgment properties; принимает MQTT v5.0 properties из ACK packet. |
+| `pConnectProperties` | `@MQTTConnectionProperties_t` | [in,out] Структура для deserialized CONNECT/CONNACK properties; NULL не допускается. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket , bool * pSessionPresent , MQTTPropBuilder_t * pPropBuffer , MQTTConnectionProperties_t * pConnectProperties )
@@ -1511,9 +1611,9 @@ MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket 
 
 @[declare_mqtt_deserializeconnack]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_DeserializeConnAck`](../net.lm2#L23083):**
+**Форма вызова [`MQTT_DeserializeConnAck`](../net.lm2#L28507):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
@@ -1531,10 +1631,12 @@ net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t, содержащий buffer. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet, допускаемый client. |
-| `pDisconnectInfo` | `@c.MQTTReasonCodeInfo_t` | [out] Структура с DISCONNECT reason code. |
-| `pPropBuffer` | `@c.MQTTPropBuilder_t` | [out] MQTTPropBuilder_t для записи deserialized properties. |
+| `pPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t, содержащий buffer. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet, допускаемый client. |
+| `pDisconnectInfo` | `@MQTTReasonCodeInfo_t` | [out] Структура с DISCONNECT reason code. |
+| `pPropBuffer` | `@MQTTPropBuilder_t` | [out] MQTTPropBuilder_t для записи deserialized properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uint32_t maxPacketSize , MQTTReasonCodeInfo_t * pDisconnectInfo , MQTTPropBuilder_t * pPropBuffer )
@@ -1542,9 +1644,9 @@ MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uin
 
 @[declare_mqtt_deserializedisconnect]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_DeserializeDisconnect`](../net.lm2#L23018):**
+**Форма вызова [`MQTT_DeserializeDisconnect`](../net.lm2#L28600):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
@@ -1562,12 +1664,14 @@ net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIncomingPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] #MQTTPacketInfo_t, содержащий buffer. |
-| `pPacketId` | `@c.uint16_t` | [out] Packet ID, извлечённый из buffer. |
-| `pPublishInfo` | `@c.MQTTPublishInfo_t` | [out] Структура со сведениями о publish. |
-| `propBuffer` | `@c.MQTTPropBuilder_t` | [in] Buffer для хранения properties. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet. |
-| `topicAliasMax` | `c.uint16_t` | [in] Максимальный topic alias из CONNECT packet. |
+| `pIncomingPacket` | `@const_MQTTPacketInfo_t` | [in] #MQTTPacketInfo_t, содержащий buffer. |
+| `pPacketId` | `@uint16_t` | [out] Packet ID, извлечённый из buffer. |
+| `pPublishInfo` | `@MQTTPublishInfo_t` | [out] Структура со сведениями о publish. |
+| `propBuffer` | `@MQTTPropBuilder_t` | [in] Buffer для хранения properties. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet. |
+| `topicAliasMax` | `uint16_t` | [in] Максимальный topic alias из CONNECT packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTPublishInfo_t * pPublishInfo , MQTTPropBuilder_t * propBuffer , uint32_t maxPacketSize , uint16_t topicAliasMax )
@@ -1575,9 +1679,9 @@ MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket 
 
 @[declare_mqtt_deserializepublish]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_DeserializePublish`](../net.lm2#L23001):**
+**Форма вызова [`MQTT_DeserializePublish`](../net.lm2#L28561):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
@@ -1595,9 +1699,11 @@ net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties, отправляемые в исходящем packet. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] Необязательный reason code для DISCONNECT packet; при NULL reason code не отправляется. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties, отправляемые в исходящем packet. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] Необязательный reason code для DISCONNECT packet; при NULL reason code не отправляется. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_t * pPropertyBuilder , const MQTTSuccessFailReasonCode_t * pReasonCode )
@@ -1605,9 +1711,9 @@ MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_
 
 @[declare_mqtt_disconnect]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Disconnect`](../net.lm2#L23857):**
+**Форма вызова [`MQTT_Disconnect`](../net.lm2#L27945):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
@@ -1625,10 +1731,12 @@ net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pRemainingLength` | `@c.uint32_t` | [out] Remaining length packet, который требуется сериализовать. |
-| `pPacketSize` | `@c.uint32_t` | [out] Размер packet, который требуется сериализовать. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet, допускаемый server. |
+| `pRemainingLength` | `@uint32_t` | [out] Remaining length packet, который требуется сериализовать. |
+| `pPacketSize` | `@uint32_t` | [out] Размер packet, который требуется сериализовать. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet, допускаемый server. |
 | `ackPropertyLength` | `size_t` | [in] Длина properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , size_t ackPropertyLength )
@@ -1636,9 +1744,9 @@ MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pP
 
 @[declare_mqtt_getackpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetAckPacketSize`](../net.lm2#L24247):**
+**Форма вызова [`MQTT_GetAckPacketSize`](../net.lm2#L29308):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
@@ -1656,8 +1764,10 @@ net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pVec` | `c.lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8` | [in] MQTTVec pointer, переданный пользовательскому callback MQTTStorePacketForRetransmit; NULL не допускается. |
+| `pVec` | `@const_MQTTVec_t` | [in] MQTTVec pointer, переданный пользовательскому callback MQTTStorePacketForRetransmit; NULL не допускается. |
 | `pOutput` | `@size_t` | [out] Число байтов в vector; значение valid только при status MQTTSuccess. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput )
@@ -1665,9 +1775,9 @@ MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput 
 
 @[declare_mqtt_getbytesinmqttvec]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetBytesInMQTTVec`](../net.lm2#L23734):**
+**Форма вызова [`MQTT_GetBytesInMQTTVec`](../net.lm2#L29291):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
@@ -1685,12 +1795,14 @@ net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pConnectInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec` | [in] Параметры MQTT CONNECT packet. |
-| `pWillInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Last Will and Testament; NULL, если он не используется. |
-| `pConnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT CONNECT properties builder; NULL, если он не используется. |
-| `pWillProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT Will properties builder; NULL, если он не используется. |
-| `pRemainingLength` | `@c.uint32_t` | [out] Remaining Length MQTT CONNECT packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] Полный размер MQTT CONNECT packet. |
+| `pConnectInfo` | `@const_MQTTConnectInfo_t` | [in] Параметры MQTT CONNECT packet. |
+| `pWillInfo` | `@const_MQTTPublishInfo_t` | [in] Last Will and Testament; NULL, если он не используется. |
+| `pConnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT CONNECT properties builder; NULL, если он не используется. |
+| `pWillProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT Will properties builder; NULL, если он не используется. |
+| `pRemainingLength` | `@uint32_t` | [out] Remaining Length MQTT CONNECT packet. |
+| `pPacketSize` | `@uint32_t` | [out] Полный размер MQTT CONNECT packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize )
@@ -1698,9 +1810,9 @@ MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo 
 
 @[declare_mqtt_getconnectpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetConnectPacketSize`](../net.lm2#L22855):**
+**Форма вызова [`MQTT_GetConnectPacketSize`](../net.lm2#L28342):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
@@ -1718,11 +1830,13 @@ net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDisconnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT DISCONNECT properties builder; NULL, если он не используется. |
-| `pRemainingLength` | `@c.uint32_t` | [out] Remaining Length MQTT DISCONNECT packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] Размер MQTT DISCONNECT packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet, допускаемый server. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] Reason code завершения соединения; NULL допустим, только если properties также NULL. |
+| `pDisconnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT DISCONNECT properties builder; NULL, если он не используется. |
+| `pRemainingLength` | `@uint32_t` | [out] Remaining Length MQTT DISCONNECT packet. |
+| `pPacketSize` | `@uint32_t` | [out] Размер MQTT DISCONNECT packet. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet, допускаемый server. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] Reason code завершения соединения; NULL допустим, только если properties также NULL. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnectProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , const MQTTSuccessFailReasonCode_t * pReasonCode )
@@ -1730,9 +1844,9 @@ MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnec
 
 @[declare_mqtt_getdisconnectpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetDisconnectPacketSize`](../net.lm2#L23191):**
+**Форма вызова [`MQTT_GetDisconnectPacketSize`](../net.lm2#L29092):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
@@ -1750,9 +1864,11 @@ net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `readFunc` | `c.TransportRecv_t` | [in] Pointer на функцию чтения transport layer. |
-| `pNetworkContext` | `@c.NetworkContext_t` | [in] Network context pointer, предоставленный application. |
-| `pIncomingPacket` | `@c.MQTTPacketInfo_t` | [out] Pointer на MQTTPacketInfo_t для type, remaining length и packet identifier. |
+| `readFunc` | `TransportRecv_t` | [in] Pointer на функцию чтения transport layer. |
+| `pNetworkContext` | `@NetworkContext_t` | [in] Network context pointer, предоставленный application. |
+| `pIncomingPacket` | `@MQTTPacketInfo_t` | [out] Pointer на MQTTPacketInfo_t для type, remaining length и packet identifier. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , NetworkContext_t * pNetworkContext , MQTTPacketInfo_t * pIncomingPacket )
@@ -1760,9 +1876,9 @@ MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , Ne
 
 @[declare_mqtt_getincomingpackettypeandlength]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetIncomingPacketTypeAndLength`](../net.lm2#L22800):**
+**Форма вызова [`MQTT_GetIncomingPacketTypeAndLength`](../net.lm2#L27803):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
@@ -1780,9 +1896,11 @@ net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetw
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Конструктор свойств, содержащий свойства. |
-| `currentIndex` | `c.lmx_control_extra_coremqtt_readonly_size_t_e460cdf448` | [in] Текущий index в buffer построителя свойств. |
-| `property` | `@c.uint8_t` | [out] pointer для хранения идентификатора type свойства. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Конструктор свойств, содержащий свойства. |
+| `currentIndex` | `const_size_t_ptr` | [in] Текущий index в buffer построителя свойств. |
+| `property` | `@uint8_t` | [out] pointer для хранения идентификатора type свойства. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetNextPropertyType ( const MQTTPropBuilder_t * pPropertyBuilder , const size_t * currentIndex , uint8_t * property )
@@ -1797,7 +1915,7 @@ MQTTStatus_t MQTT_GetNextPropertyType ( const MQTTPropBuilder_t * pPropertyBuild
 
 предупреждение: при переборе свойств в цикле каждое свойство, возвращаемое этой function, должно быть использовано путем вызова соответствующей function MQTTPropGet_* или #MQTT_SkipNextProperty. Если этого не сделать, index останется неизменным, что приведет к бесконечному циклу.
 
-**Форма вызова [`MQTT_GetNextPropertyType`](../net.lm2#L23544):**
+**Форма вызова [`MQTT_GetNextPropertyType`](../net.lm2#L28617):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
@@ -1815,7 +1933,9 @@ net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context. |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
@@ -1823,9 +1943,9 @@ uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
 
 @[declare_mqtt_getpacketid]
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`MQTT_GetPacketId`](../net.lm2#L24316):**
+**Форма вызова [`MQTT_GetPacketId`](../net.lm2#L29409):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
@@ -1843,7 +1963,9 @@ net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packetType` | `c.uint8_t` | [in] byte type packet MQTT для преобразования. |
+| `packetType` | `uint8_t` | [in] byte type packet MQTT для преобразования. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * MQTT_GetPacketTypeString ( uint8_t packetType )
@@ -1871,7 +1993,7 @@ printf( "Received packet: %s\n", packetName ); // Prints "Received packet: PUBLI
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`MQTT_GetPacketTypeString`](../net.lm2#L22757):**
+**Форма вызова [`MQTT_GetPacketTypeString`](../net.lm2#L29481):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
@@ -1889,7 +2011,9 @@ net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPacketSize` | `@c.uint32_t` | [out] Размер MQTT PINGREQ packet. |
+| `pPacketSize` | `@uint32_t` | [out] Размер MQTT PINGREQ packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )
@@ -1897,9 +2021,9 @@ MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )
 
 @[declare_mqtt_getpingreqpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetPingreqPacketSize`](../net.lm2#L24327):**
+**Форма вызова [`MQTT_GetPingreqPacketSize`](../net.lm2#L29468):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
@@ -1917,11 +2041,13 @@ net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Параметры MQTT PUBLISH packet. |
-| `pPublishProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT PUBLISH properties builder; NULL, если он не используется. |
-| `pRemainingLength` | `@c.uint32_t` | [out] Remaining Length MQTT PUBLISH packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] Полный размер MQTT PUBLISH packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet, допускаемый server. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] Параметры MQTT PUBLISH packet. |
+| `pPublishProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT PUBLISH properties builder; NULL, если он не используется. |
+| `pRemainingLength` | `@uint32_t` | [out] Remaining Length MQTT PUBLISH packet. |
+| `pPacketSize` | `@uint32_t` | [out] Полный размер MQTT PUBLISH packet. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet, допускаемый server. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
@@ -1929,9 +2055,9 @@ MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo 
 
 @[declare_mqtt_getpublishpacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetPublishPacketSize`](../net.lm2#L23563):**
+**Форма вызова [`MQTT_GetPublishPacketSize`](../net.lm2#L29111):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -1949,9 +2075,11 @@ net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishPro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSubackPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] SUBACK packet, payload которого требуется разобрать. |
-| `pPayloadStart` | `@@c.uint8_t` | [out] Место записи начального адреса SUBACK payload с return codes для topic filters. |
+| `pSubackPacket` | `@const_MQTTPacketInfo_t` | [in] SUBACK packet, payload которого требуется разобрать. |
+| `pPayloadStart` | `@@uint8_t` | [out] Место записи начального адреса SUBACK payload с return codes для topic filters. |
 | `pPayloadSize` | `@size_t` | [out] Место записи размера SUBACK payload — числа topic filters, status которых присутствует в packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )
@@ -1959,9 +2087,9 @@ MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket 
 
 @[declare_mqtt_getsubackstatuscodes]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetSubAckStatusCodes`](../net.lm2#L23033):**
+**Форма вызова [`MQTT_GetSubAckStatusCodes`](../net.lm2#L28524):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
@@ -1979,12 +2107,14 @@ net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadSt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Список сведений о MQTT subscriptions. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Список сведений о MQTT subscriptions. |
 | `subscriptionCount` | `size_t` | [in] Число элементов pSubscriptionList. |
-| `pSubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT SUBSCRIBE properties builder; NULL, если он не используется. |
-| `pRemainingLength` | `@c.uint32_t` | [out] Remaining Length MQTT SUBSCRIBE packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] Полный размер MQTT SUBSCRIBE packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet. |
+| `pSubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT SUBSCRIBE properties builder; NULL, если он не используется. |
+| `pRemainingLength` | `@uint32_t` | [out] Remaining Length MQTT SUBSCRIBE packet. |
+| `pPacketSize` | `@uint32_t` | [out] Полный размер MQTT SUBSCRIBE packet. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
@@ -1992,9 +2122,9 @@ MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscrip
 
 @[declare_mqtt_getsubscribepacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetSubscribePacketSize`](../net.lm2#L23701):**
+**Форма вызова [`MQTT_GetSubscribePacketSize`](../net.lm2#L29255):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -2012,9 +2142,11 @@ net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUnsubackPacket` | `c.lmx_control_extra_coremqtt_readonly_MQTTPacketInfo_t_5f4d71a311` | [in] UNSUBACK packet, payload которого требуется разобрать. |
-| `pPayloadStart` | `@@c.uint8_t` | [out] Место записи начального адреса UNSUBACK payload с reason codes для topic filters. |
+| `pUnsubackPacket` | `@const_MQTTPacketInfo_t` | [in] UNSUBACK packet, payload которого требуется разобрать. |
+| `pPayloadStart` | `@@uint8_t` | [out] Место записи начального адреса UNSUBACK payload с reason codes для topic filters. |
 | `pPayloadSize` | `@size_t` | [out] Место записи размера UNSUBACK payload — числа topic filters, status которых присутствует в packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )
@@ -2022,9 +2154,9 @@ MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPac
 
 @[declare_mqtt_getunsubackstatuscodes]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetUnsubAckStatusCodes`](../net.lm2#L23047):**
+**Форма вызова [`MQTT_GetUnsubAckStatusCodes`](../net.lm2#L28540):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
@@ -2042,12 +2174,14 @@ net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPaylo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Список сведений о MQTT subscriptions. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Список сведений о MQTT subscriptions. |
 | `subscriptionCount` | `size_t` | [in] Число элементов pSubscriptionList. |
-| `pUnsubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT UNSUBSCRIBE properties builder; NULL, если он не используется. |
-| `pRemainingLength` | `@c.uint32_t` | [out] Remaining Length MQTT UNSUBSCRIBE packet. |
-| `pPacketSize` | `@c.uint32_t` | [out] Полный размер MQTT UNSUBSCRIBE packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet. |
+| `pUnsubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT UNSUBSCRIBE properties builder; NULL, если он не используется. |
+| `pRemainingLength` | `@uint32_t` | [out] Remaining Length MQTT UNSUBSCRIBE packet. |
+| `pPacketSize` | `@uint32_t` | [out] Полный размер MQTT UNSUBSCRIBE packet. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
@@ -2055,9 +2189,9 @@ MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscr
 
 @[declare_mqtt_getunsubscribepacketsize]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_GetUnsubscribePacketSize`](../net.lm2#L23721):**
+**Форма вызова [`MQTT_GetUnsubscribePacketSize`](../net.lm2#L29276):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -2075,11 +2209,13 @@ net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_su
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Context, который требуется инициализировать. |
-| `pTransportInterface` | `c.lmx_control_extra_coremqtt_readonly_TransportInterface_t_4b3cd073b9` | [in] Transport interface, используемый context. |
-| `getTimeFunction` | `c.MQTTGetCurrentTimeFunc_t` | [in] Функция времени: возвращает миллисекунды с заданной epoch и используется для API timeouts и своевременной отправки keep-alive messages. |
-| `userCallback` | `c.MQTTEventCallback_t` | [in] Пользовательский callback context для уведомлений о входящих packet events. |
-| `pNetworkBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [in] Network buffer context для входящих messages broker. Должен оставаться valid всё время жизни pContext; другой context или application не должен его использовать. |
+| `pContext` | `@MQTTContext_t` | [in] Context, который требуется инициализировать. |
+| `pTransportInterface` | `@const_TransportInterface_t` | [in] Transport interface, используемый context. |
+| `getTimeFunction` | `MQTTGetCurrentTimeFunc_t` | [in] Функция времени: возвращает миллисекунды с заданной epoch и используется для API timeouts и своевременной отправки keep-alive messages. |
+| `userCallback` | `MQTTEventCallback_t` | [in] Пользовательский callback context для уведомлений о входящих packet events. |
+| `pNetworkBuffer` | `@const_MQTTFixedBuffer_t` | [in] Network buffer context для входящих messages broker. Должен оставаться valid всё время жизни pContext; другой context или application не должен его использовать. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t * pTransportInterface , MQTTGetCurrentTimeFunc_t getTimeFunction , MQTTEventCallback_t userCallback , const MQTTFixedBuffer_t * pNetworkBuffer )
@@ -2087,9 +2223,9 @@ MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t *
 
 @[declare_mqtt_init]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Init`](../net.lm2#L23922):**
+**Форма вызова [`MQTT_Init`](../net.lm2#L28015):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
@@ -2107,7 +2243,9 @@ net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pConnectProperties` | `@c.MQTTConnectionProperties_t` | [in] CONNECT properties, которые требуется инициализировать. |
+| `pConnectProperties` | `@MQTTConnectionProperties_t` | [in] CONNECT properties, которые требуется инициализировать. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties )
@@ -2115,9 +2253,9 @@ MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties 
 
 @[declare_mqtt_initconnect]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_InitConnect`](../net.lm2#L24283):**
+**Форма вызова [`MQTT_InitConnect`](../net.lm2#L29376):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
@@ -2135,10 +2273,12 @@ net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Context, который требуется инициализировать. |
-| `storeFunction` | `c.MQTTStorePacketForRetransmit` | [in] Пользовательский API для сохранения исходящих publishes. |
-| `retrieveFunction` | `c.MQTTRetrievePacketForRetransmit` | [in] Пользовательский API для получения сохранённой копии PUBLISH packet перед повторной отправкой. |
-| `clearFunction` | `c.MQTTClearPacketForRetransmit` | [in] Пользовательский API для удаления определённой сохранённой копии PUBLISH packet. |
+| `pContext` | `@MQTTContext_t` | [in] Context, который требуется инициализировать. |
+| `storeFunction` | `MQTTStorePacketForRetransmit` | [in] Пользовательский API для сохранения исходящих publishes. |
+| `retrieveFunction` | `MQTTRetrievePacketForRetransmit` | [in] Пользовательский API для получения сохранённой копии PUBLISH packet перед повторной отправкой. |
+| `clearFunction` | `MQTTClearPacketForRetransmit` | [in] Пользовательский API для удаления определённой сохранённой копии PUBLISH packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketForRetransmit storeFunction , MQTTRetrievePacketForRetransmit retrieveFunction , MQTTClearPacketForRetransmit clearFunction )
@@ -2146,9 +2286,9 @@ MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketFo
 
 @[declare_mqtt_initretransmits]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_InitRetransmits`](../net.lm2#L23819):**
+**Форма вызова [`MQTT_InitRetransmits`](../net.lm2#L27875):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
@@ -2166,13 +2306,15 @@ net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Context, который требуется инициализировать. |
-| `pOutgoingPublishRecords` | `@c.MQTTPubAckInfo_t` | [in] Memory для хранения state исходящих publishes. |
+| `pContext` | `@MQTTContext_t` | [in] Context, который требуется инициализировать. |
+| `pOutgoingPublishRecords` | `@MQTTPubAckInfo_t` | [in] Memory для хранения state исходящих publishes. |
 | `outgoingPublishCount` | `size_t` | [in] Максимальное число records, помещающихся в memory по адресу pOutgoingPublishRecords. |
-| `pIncomingPublishRecords` | `@c.MQTTPubAckInfo_t` | [in] Memory для хранения state входящих publishes. |
+| `pIncomingPublishRecords` | `@MQTTPubAckInfo_t` | [in] Memory для хранения state входящих publishes. |
 | `incomingPublishCount` | `size_t` | [in] Максимальное число records, помещающихся в memory по адресу pIncomingPublishRecords. |
-| `pAckPropsBuf` | `@c.uint8_t` | [in] Memory для хранения properties исходящих publish ACKs. |
+| `pAckPropsBuf` | `@uint8_t` | [in] Memory для хранения properties исходящих publish ACKs. |
 | `ackPropsBufLength` | `size_t` | [in] Длина buffer по адресу pAckPropsBuf. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t * pOutgoingPublishRecords , size_t outgoingPublishCount , MQTTPubAckInfo_t * pIncomingPublishRecords , size_t incomingPublishCount , uint8_t * pAckPropsBuf , size_t ackPropsBufLength )
@@ -2180,9 +2322,9 @@ MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t 
 
 @[declare_mqtt_initstatefulqos]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_InitStatefulQoS`](../net.lm2#L23945):**
+**Форма вызова [`MQTT_InitStatefulQoS`](../net.lm2#L27903):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
@@ -2200,11 +2342,13 @@ net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishReco
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pTopicName` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Имя темы для проверки. |
-| `topicNameLength` | `c.lmx_control_extra_coremqtt_readonly_size_t_26f77bcf2a` | [in] Длина имени темы. |
-| `pTopicFilter` | `c.lmx_control_extra_coremqtt_readonly_char_15bedc8856` | [in] Фильтр тем, который необходимо проверить. |
-| `topicFilterLength` | `c.lmx_control_extra_coremqtt_readonly_size_t_26f77bcf2a` | [in] Длина фильтра тем. |
-| `pIsMatch` | `@c.bool` | [out] Если сопоставление выполнено без ошибок, то есть если return value является MQTTSuccess, тогда и только тогда значение в этом parameter является действительным и обновляется. В таком случае, если фильтр темы и имя темы совпадают, этому значению присваивается значение true; в противном случае, если совпадений нет, ему присваивается значение false. |
+| `pTopicName` | `const_char_ptr` | [in] Имя темы для проверки. |
+| `topicNameLength` | `const_size_t` | [in] Длина имени темы. |
+| `pTopicFilter` | `const_char_ptr` | [in] Фильтр тем, который необходимо проверить. |
+| `topicFilterLength` | `const_size_t` | [in] Длина фильтра тем. |
+| `pIsMatch` | `@native_bool` | [out] Если сопоставление выполнено без ошибок, то есть если return value является MQTTSuccess, тогда и только тогда значение в этом parameter является действительным и обновляется. В таком случае, если фильтр темы и имя темы совпадают, этому значению присваивается значение true; в противном случае, если совпадений нет, ему присваивается значение false. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_MatchTopic ( const char * pTopicName , const size_t topicNameLength , const char * pTopicFilter , const size_t topicFilterLength , bool * pIsMatch )
@@ -2248,7 +2392,7 @@ if( match )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`MQTT_MatchTopic`](../net.lm2#L23759):**
+**Форма вызова [`MQTT_MatchTopic`](../net.lm2#L27828):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
@@ -2266,7 +2410,9 @@ net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )
@@ -2274,9 +2420,9 @@ MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )
 
 @[declare_mqtt_ping]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Ping`](../net.lm2#L24294):**
+**Форма вызова [`MQTT_Ping`](../net.lm2#L29387):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Ping(input_pContext)
@@ -2294,9 +2440,11 @@ net\mqtt\coremqtt\MQTT_Ping(input_pContext)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pBuffer` | `c.lmx_control_extra_coremqtt_readonly_uint8_t_96f81679f8` | [in] Buffer с raw data для обработки. |
-| `pIndex` | `c.lmx_control_extra_coremqtt_readonly_size_t_e460cdf448` | [in] Pointer на index конца доступных raw data внутри buffer. |
-| `pIncomingPacket` | `@c.MQTTPacketInfo_t` | [out] Структура для полей входящего packet. |
+| `pBuffer` | `const_uint8_t_ptr` | [in] Buffer с raw data для обработки. |
+| `pIndex` | `const_size_t_ptr` | [in] Pointer на index конца доступных raw data внутри buffer. |
+| `pIncomingPacket` | `@MQTTPacketInfo_t` | [out] Структура для полей входящего packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer , const size_t * pIndex , MQTTPacketInfo_t * pIncomingPacket )
@@ -2304,9 +2452,9 @@ MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer ,
 
 @[declare_mqtt_processincomingpackettypeandlength]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ProcessIncomingPacketTypeAndLength`](../net.lm2#L23774):**
+**Форма вызова [`MQTT_ProcessIncomingPacketTypeAndLength`](../net.lm2#L27843):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
@@ -2324,7 +2472,9 @@ net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
@@ -2332,9 +2482,9 @@ MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
 
 @[declare_mqtt_processloop]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ProcessLoop`](../net.lm2#L24300):**
+**Форма вызова [`MQTT_ProcessLoop`](../net.lm2#L29393):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
@@ -2352,10 +2502,12 @@ net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context. |
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Параметры MQTT PUBLISH packet. |
-| `packetId` | `c.uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties, отправляемые в исходящем packet. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] Параметры MQTT PUBLISH packet. |
+| `packetId` | `uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties, отправляемые в исходящем packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t * pPublishInfo , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -2363,9 +2515,9 @@ MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t *
 
 @[declare_mqtt_publish]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Publish`](../net.lm2#L23874):**
+**Форма вызова [`MQTT_Publish`](../net.lm2#L27962):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
@@ -2383,8 +2535,10 @@ net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `pCursor` | `@c.MQTTStateCursor_t` | [in,out] Index, с которого начинается поиск. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pCursor` | `@MQTTStateCursor_t` | [in,out] Index, с которого начинается поиск. |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor )
@@ -2392,9 +2546,9 @@ uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCu
 
 @[declare_mqtt_publishtoresend]
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`MQTT_PublishToResend`](../net.lm2#L22902):**
+**Форма вызова [`MQTT_PublishToResend`](../net.lm2#L28376):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
@@ -2412,9 +2566,11 @@ net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `pCursor` | `@c.MQTTStateCursor_t` | [in,out] Index, с которого начинается поиск. |
-| `pState` | `@c.MQTTPublishState_t` | [out] State, указывающий на необходимость отправить PUBREL packet. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pCursor` | `@MQTTStateCursor_t` | [in,out] Index, с которого начинается поиск. |
+| `pState` | `@MQTTPublishState_t` | [out] State, указывающий на необходимость отправить PUBREL packet. |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t MQTT_PubrelToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor , MQTTPublishState_t * pState )
@@ -2422,9 +2578,9 @@ uint16_t MQTT_PubrelToResend ( const MQTTContext_t * pMqttContext , MQTTStateCur
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`MQTT_PubrelToResend`](../net.lm2#L22961):**
+**Форма вызова [`MQTT_PubrelToResend`](../net.lm2#L28391):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
@@ -2442,7 +2598,9 @@ net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pSt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context с установленным соединением. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )
@@ -2450,9 +2608,9 @@ MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )
 
 @[declare_mqtt_receiveloop]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ReceiveLoop`](../net.lm2#L24306):**
+**Форма вызова [`MQTT_ReceiveLoop`](../net.lm2#L29399):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
@@ -2470,8 +2628,10 @@ net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID PUBLISH packet. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `packetId` | `uint16_t` | [in] ID PUBLISH packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_RemoveStateRecord ( const MQTTContext_t * pMqttContext , uint16_t packetId )
@@ -2479,9 +2639,9 @@ MQTTStatus_t MQTT_RemoveStateRecord ( const MQTTContext_t * pMqttContext , uint1
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_RemoveStateRecord`](../net.lm2#L22946):**
+**Форма вызова [`MQTT_RemoveStateRecord`](../net.lm2#L28416):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
@@ -2499,9 +2659,11 @@ net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID PUBLISH packet. |
-| `qos` | `c.MQTTQoS_t` | [in] 1 или 2. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `packetId` | `uint16_t` | [in] ID PUBLISH packet. |
+| `qos` | `MQTTQoS_t` | [in] 1 или 2. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ReserveState ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTQoS_t qos )
@@ -2509,9 +2671,9 @@ MQTTStatus_t MQTT_ReserveState ( const MQTTContext_t * pMqttContext , uint16_t p
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ReserveState`](../net.lm2#L22870):**
+**Форма вызова [`MQTT_ReserveState`](../net.lm2#L28450):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
@@ -2529,11 +2691,13 @@ net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
-| `packetType` | `c.uint8_t` | [in] Байт fixed header соответствующего packet по MQTT spec. |
-| `packetId` | `c.uint16_t` | [in] Packet ID публикации. |
-| `pAckProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Необязательные properties, добавляемые к ACK packet. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] Необязательный reason code, добавляемый к ACK packet. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
+| `packetType` | `uint8_t` | [in] Байт fixed header соответствующего packet по MQTT spec. |
+| `packetId` | `uint16_t` | [in] Packet ID публикации. |
+| `pAckProperties` | `@const_MQTTPropBuilder_t` | [in] Необязательные properties, добавляемые к ACK packet. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] Необязательный reason code, добавляемый к ACK packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_t packetType , uint16_t packetId , const MQTTPropBuilder_t * pAckProperties , const MQTTSuccessFailReasonCode_t * pReasonCode )
@@ -2541,9 +2705,9 @@ MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_
 
 @[declare_mqtt_serializeack]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializeAck`](../net.lm2#L22980):**
+**Форма вызова [`MQTT_SerializeAck`](../net.lm2#L28488):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
@@ -2561,12 +2725,14 @@ net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_pa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pConnectInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTConnectInfo_t_dcccc6f2ec` | [in] Параметры MQTT CONNECT packet. |
-| `pWillInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Last Will and Testament; NULL, если он не используется. |
-| `pConnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT CONNECT properties builder; NULL, если он не используется. |
-| `pWillProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT Will properties builder; NULL, если он не используется. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetConnectPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
+| `pConnectInfo` | `@const_MQTTConnectInfo_t` | [in] Параметры MQTT CONNECT packet. |
+| `pWillInfo` | `@const_MQTTPublishInfo_t` | [in] Last Will and Testament; NULL, если он не используется. |
+| `pConnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT CONNECT properties builder; NULL, если он не используется. |
+| `pWillProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT Will properties builder; NULL, если он не используется. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetConnectPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2574,9 +2740,9 @@ MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , co
 
 @[declare_mqtt_serializeconnect]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializeConnect`](../net.lm2#L22834):**
+**Форма вызова [`MQTT_SerializeConnect`](../net.lm2#L28363):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
@@ -2594,10 +2760,12 @@ net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDisconnectProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties для DISCONNECT packet; NULL, если properties не нужны. |
-| `pReasonCode` | `c.lmx_control_extra_coremqtt_readonly_MQTTSuccessFailReasonCode_t_c3e6c76be9` | [in] Reason code завершения соединения MQTT v5.0. При NULL значение pDisconnectProperties также должно быть NULL. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetDisconnectPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
+| `pDisconnectProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties для DISCONNECT packet; NULL, если properties не нужны. |
+| `pReasonCode` | `@const_MQTTSuccessFailReasonCode_t` | [in] Reason code завершения соединения MQTT v5.0. При NULL значение pDisconnectProperties также должно быть NULL. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetDisconnectPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectProperties , const MQTTSuccessFailReasonCode_t * pReasonCode , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2605,9 +2773,9 @@ MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectPro
 
 @[declare_mqtt_serializedisconnect]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializeDisconnect`](../net.lm2#L23527):**
+**Форма вызова [`MQTT_SerializeDisconnect`](../net.lm2#L28654):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
@@ -2625,8 +2793,8 @@ net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pRe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pAllocatedMem` | `@c.uint8_t` | [in] Memory для serialization данных array MQTTVec. Требуемый размер возвращает MQTT_GetBytesInMQTTVec; NULL не допускается. |
-| `pVec` | `c.lmx_control_extra_coremqtt_readonly_MQTTVec_t_7589f3f9c8` | [in] MQTTVec pointer, переданный пользовательскому callback MQTTStorePacketForRetransmit; NULL не допускается. |
+| `pAllocatedMem` | `@uint8_t` | [in] Memory для serialization данных array MQTTVec. Требуемый размер возвращает MQTT_GetBytesInMQTTVec; NULL не допускается. |
+| `pVec` | `@const_MQTTVec_t` | [in] MQTTVec pointer, переданный пользовательскому callback MQTTStorePacketForRetransmit; NULL не допускается. |
 
 ```c
 void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )
@@ -2634,9 +2802,9 @@ void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )
 
 @[declare_mqtt_serializemqttvec]
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MQTT_SerializeMQTTVec`](../net.lm2#L24272):**
+**Форма вызова [`MQTT_SerializeMQTTVec`](../net.lm2#L29335):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
@@ -2654,7 +2822,9 @@ net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2662,9 +2832,9 @@ MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )
 
 @[declare_mqtt_serializepingreq]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializePingreq`](../net.lm2#L22721):**
+**Форма вызова [`MQTT_SerializePingreq`](../net.lm2#L29431):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
@@ -2682,11 +2852,13 @@ net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Параметры MQTT PUBLISH packet. |
-| `pPublishProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties для PUBLISH packet; NULL, если properties не нужны. |
-| `packetId` | `c.uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetPublishPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] Параметры MQTT PUBLISH packet. |
+| `pPublishProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties для PUBLISH packet; NULL, если properties не нужны. |
+| `packetId` | `uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetPublishPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2694,9 +2866,9 @@ MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , co
 
 @[declare_mqtt_serializepublish]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializePublish`](../net.lm2#L23599):**
+**Форма вызова [`MQTT_SerializePublish`](../net.lm2#L29153):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -2714,12 +2886,14 @@ net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishPropert
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Параметры MQTT PUBLISH packet. |
-| `pPublishProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties для PUBLISH packet; NULL, если properties не нужны. |
-| `packetId` | `c.uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetPublishPacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] Параметры MQTT PUBLISH packet. |
+| `pPublishProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties для PUBLISH packet; NULL, если properties не нужны. |
+| `packetId` | `uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetPublishPacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
 | `pHeaderSize` | `@size_t` | [out] Размер serialized MQTT PUBLISH header. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer , size_t * pHeaderSize )
@@ -2727,9 +2901,9 @@ MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInf
 
 @[declare_mqtt_serializepublishheader]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializePublishHeader`](../net.lm2#L23639):**
+**Форма вызова [`MQTT_SerializePublishHeader`](../net.lm2#L29133):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
@@ -2747,10 +2921,12 @@ net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Параметры MQTT PUBLISH packet. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetPublishPacketSize. |
-| `pBuffer` | `@c.uint8_t` | [out] Buffer для serialization packet. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] Параметры MQTT PUBLISH packet. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetPublishPacketSize. |
+| `pBuffer` | `@uint8_t` | [out] Buffer для serialization packet. |
 | `headerSize` | `@size_t` | [out] Размер serialized MQTT PUBLISH header. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t * pPublishInfo , uint32_t remainingLength , uint8_t * pBuffer , size_t * headerSize )
@@ -2758,9 +2934,9 @@ MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t *
 
 @[declare_mqtt_serializepublishheaderwithouttopic]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializePublishHeaderWithoutTopic`](../net.lm2#L23580):**
+**Форма вызова [`MQTT_SerializePublishHeaderWithoutTopic`](../net.lm2#L29170):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
@@ -2778,12 +2954,14 @@ net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Список сведений о MQTT subscriptions. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Список сведений о MQTT subscriptions. |
 | `subscriptionCount` | `size_t` | [in] Число элементов pSubscriptionList. |
-| `pSubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT v5.0 properties для SUBSCRIBE packet; NULL, если properties не нужны. |
-| `packetId` | `c.uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetSubscribePacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer для serialization packet. |
+| `pSubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT v5.0 properties для SUBSCRIBE packet; NULL, если properties не нужны. |
+| `packetId` | `uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetSubscribePacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer для serialization packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2791,9 +2969,9 @@ MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscription
 
 @[declare_mqtt_serializesubscribe]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializeSubscribe`](../net.lm2#L23660):**
+**Форма вызова [`MQTT_SerializeSubscribe`](../net.lm2#L29211):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -2811,12 +2989,14 @@ net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscrip
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Список MQTT subscriptions, от которых требуется отписаться. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Список MQTT subscriptions, от которых требуется отписаться. |
 | `subscriptionCount` | `size_t` | [in] Число элементов pSubscriptionList. |
-| `pUnsubscribeProperties` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] MQTT 5.0 properties для UNSUBSCRIBE packet; NULL, если properties не нужны. |
-| `packetId` | `c.uint16_t` | [in] Packet identifier для UNSUBSCRIBE packet. |
-| `remainingLength` | `c.uint32_t` | [in] Remaining Length, полученный от MQTT_GetUnsubscribePacketSize. |
-| `pFixedBuffer` | `c.lmx_control_extra_coremqtt_readonly_MQTTFixedBuffer_t_2a335af0de` | [out] Buffer, куда будет записан сериализованный UNSUBSCRIBE packet. |
+| `pUnsubscribeProperties` | `@const_MQTTPropBuilder_t` | [in] MQTT 5.0 properties для UNSUBSCRIBE packet; NULL, если properties не нужны. |
+| `packetId` | `uint16_t` | [in] Packet identifier для UNSUBSCRIBE packet. |
+| `remainingLength` | `uint32_t` | [in] Remaining Length, полученный от MQTT_GetUnsubscribePacketSize. |
+| `pFixedBuffer` | `@const_MQTTFixedBuffer_t` | [out] Buffer, куда будет записан сериализованный UNSUBSCRIBE packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
@@ -2824,9 +3004,9 @@ MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscripti
 
 @[declare_mqtt_serializeunsubscribe]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_SerializeUnsubscribe`](../net.lm2#L23680):**
+**Форма вызова [`MQTT_SerializeUnsubscribe`](../net.lm2#L29233):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -2844,8 +3024,10 @@ net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] pointer на построитель свойств, содержащий свойства. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] pointer на построитель свойств, содержащий свойства. |
 | `currentIndex` | `@size_t` | [in,out] pointer на текущий index в buffer свойств. В случае успеха обновляется, чтобы указать на следующее свойство. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_SkipNextProperty ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex )
@@ -2911,7 +3093,7 @@ while( currentIndex < propertyBuilder.currentIndex )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`MQTT_SkipNextProperty`](../net.lm2#L23100):**
+**Форма вызова [`MQTT_SkipNextProperty`](../net.lm2#L28688):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
@@ -2929,7 +3111,9 @@ net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentInde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.MQTTPublishState_t` | [in] State, который требуется преобразовать в string. |
+| `state` | `MQTTPublishState_t` | [in] State, который требуется преобразовать в string. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * MQTT_State_strerror ( MQTTPublishState_t state )
@@ -2937,9 +3121,9 @@ const char * MQTT_State_strerror ( MQTTPublishState_t state )
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`MQTT_State_strerror`](../net.lm2#L22688):**
+**Форма вызова [`MQTT_State_strerror`](../net.lm2#L27528):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_State_strerror(input_state)
@@ -2957,7 +3141,9 @@ net\mqtt\coremqtt\MQTT_State_strerror(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `c.MQTTStatus_t` | [in] Status, который требуется преобразовать в string. |
+| `status` | `MQTTStatus_t` | [in] Status, который требуется преобразовать в string. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * MQTT_Status_strerror ( MQTTStatus_t status )
@@ -2965,9 +3151,9 @@ const char * MQTT_Status_strerror ( MQTTStatus_t status )
 
 @[declare_mqtt_status_strerror]
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`MQTT_Status_strerror`](../net.lm2#L22699):**
+**Форма вызова [`MQTT_Status_strerror`](../net.lm2#L27599):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
@@ -2985,11 +3171,13 @@ net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context. |
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Array сведений о MQTT subscriptions. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Array сведений о MQTT subscriptions. |
 | `subscriptionCount` | `size_t` | [in] Число элементов array pSubscriptionList. |
-| `packetId` | `c.uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties, отправляемые в исходящем packet. |
+| `packetId` | `uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties, отправляемые в исходящем packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -2997,9 +3185,9 @@ MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo
 
 @[declare_mqtt_subscribe]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Subscribe`](../net.lm2#L23893):**
+**Форма вызова [`MQTT_Subscribe`](../net.lm2#L27981):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
@@ -3017,11 +3205,13 @@ net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_su
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pContext` | `@c.MQTTContext_t` | [in] Инициализированный MQTT context. |
-| `pSubscriptionList` | `c.lmx_control_extra_coremqtt_readonly_MQTTSubscribeInfo_t_f09fd3e3d7` | [in] Список сведений о MQTT subscriptions. |
+| `pContext` | `@MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `pSubscriptionList` | `@const_MQTTSubscribeInfo_t` | [in] Список сведений о MQTT subscriptions. |
 | `subscriptionCount` | `size_t` | [in] Число элементов pSubscriptionList. |
-| `packetId` | `c.uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Properties, отправляемые в исходящем packet. |
+| `packetId` | `uint16_t` | [in] Packet ID, полученный от MQTT_GetPacketId. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Properties, отправляемые в исходящем packet. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3029,9 +3219,9 @@ MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeIn
 
 @[declare_mqtt_unsubscribe]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_Unsubscribe`](../net.lm2#L23903):**
+**Форма вызова [`MQTT_Unsubscribe`](../net.lm2#L27991):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
@@ -3049,8 +3239,10 @@ net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pHeader` | `@c.uint8_t` | [in] Buffer с содержимым header. |
-| `set` | `c.bool` | [in] При true flag устанавливается, иначе сбрасывается. |
+| `pHeader` | `@uint8_t` | [in] Buffer с содержимым header. |
+| `set` | `native_bool` | [in] При true flag устанавливается, иначе сбрасывается. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )
@@ -3058,9 +3250,9 @@ MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )
 
 @[declare_mqtt_updateduplicatepublishflag]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_UpdateDuplicatePublishFlag`](../net.lm2#L24260):**
+**Форма вызова [`MQTT_UpdateDuplicatePublishFlag`](../net.lm2#L29321):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
@@ -3078,11 +3270,13 @@ net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID ACK packet. |
-| `packetType` | `c.MQTTPubAckType_t` | [in] Тип ACK packet: PUBACK, PUBREC, PUBREL или PUBCOMP. |
-| `opType` | `c.MQTTStateOperation_t` | [in] Направление: Send или Receive. |
-| `pNewState` | `@c.MQTTPublishState_t` | [out] Обновлённый publish state. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `packetId` | `uint16_t` | [in] ID ACK packet. |
+| `packetType` | `MQTTPubAckType_t` | [in] Тип ACK packet: PUBACK, PUBREC, PUBREL или PUBCOMP. |
+| `opType` | `MQTTStateOperation_t` | [in] Направление: Send или Receive. |
+| `pNewState` | `@MQTTPublishState_t` | [out] Обновлённый publish state. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_UpdateStateAck ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTPublishState_t * pNewState )
@@ -3090,9 +3284,9 @@ MQTTStatus_t MQTT_UpdateStateAck ( const MQTTContext_t * pMqttContext , uint16_t
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_UpdateStateAck`](../net.lm2#L22921):**
+**Форма вызова [`MQTT_UpdateStateAck`](../net.lm2#L28435):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
@@ -3110,11 +3304,13 @@ net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_pa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMqttContext` | `c.lmx_control_extra_coremqtt_readonly_MQTTContext_t_831f00ea6b` | [in] Инициализированный MQTT context. |
-| `packetId` | `c.uint16_t` | [in] ID PUBLISH packet. |
-| `opType` | `c.MQTTStateOperation_t` | [in] Направление: Send или Receive. |
-| `qos` | `c.MQTTQoS_t` | [in] 0, 1 или 2. |
-| `pNewState` | `@c.MQTTPublishState_t` | [out] Обновлённый publish state. |
+| `pMqttContext` | `@const_MQTTContext_t` | [in] Инициализированный MQTT context. |
+| `packetId` | `uint16_t` | [in] ID PUBLISH packet. |
+| `opType` | `MQTTStateOperation_t` | [in] Направление: Send или Receive. |
+| `qos` | `MQTTQoS_t` | [in] 0, 1 или 2. |
+| `pNewState` | `@MQTTPublishState_t` | [out] Обновлённый publish state. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_UpdateStatePublish ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTStateOperation_t opType , MQTTQoS_t qos , MQTTPublishState_t * pNewState )
@@ -3122,9 +3318,9 @@ MQTTStatus_t MQTT_UpdateStatePublish ( const MQTTContext_t * pMqttContext , uint
 
 DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_UpdateStatePublish`](../net.lm2#L22889):**
+**Форма вызова [`MQTT_UpdateStatePublish`](../net.lm2#L28469):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
@@ -3142,9 +3338,11 @@ net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на property builder с CONNECT packet properties. |
-| `isRequestProblemInfoSet` | `@c.bool` | [out] Установлено ли поле Request Problem Information в properties. |
-| `pPacketMaxSizeValue` | `@c.uint32_t` | [out] Необязательное место записи Maximum Packet Size из properties; NULL, если результат не нужен. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на property builder с CONNECT packet properties. |
+| `isRequestProblemInfoSet` | `@native_bool` | [out] Установлено ли поле Request Problem Information в properties. |
+| `pPacketMaxSizeValue` | `@uint32_t` | [out] Необязательное место записи Maximum Packet Size из properties; NULL, если результат не нужен. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropertyBuilder , bool * isRequestProblemInfoSet , uint32_t * pPacketMaxSizeValue )
@@ -3152,9 +3350,9 @@ MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropert
 
 @[declare_mqtt_validateconnectproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidateConnectProperties`](../net.lm2#L23510):**
+**Форма вызова [`MQTT_ValidateConnectProperties`](../net.lm2#L28671):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
@@ -3172,8 +3370,10 @@ net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_is
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `connectSessionExpiry` | `c.uint32_t` | [in] Интервал истечения сессии, указанный в пакете CONNECT. Нужен для проверки того, что интервал в DISCONNECT не отличается от нуля, если connectSessionExpiry равен нулю. |
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на property builder с SUBSCRIBE properties. |
+| `connectSessionExpiry` | `uint32_t` | [in] Интервал истечения сессии, указанный в пакете CONNECT. Нужен для проверки того, что интервал в DISCONNECT не отличается от нуля, если connectSessionExpiry равен нулю. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на property builder с SUBSCRIBE properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry , const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3181,9 +3381,9 @@ MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry ,
 
 @[declare_mqtt_validatedisconnectproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidateDisconnectProperties`](../net.lm2#L23802):**
+**Форма вызова [`MQTT_ValidateDisconnectProperties`](../net.lm2#L29365):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
@@ -3201,7 +3401,9 @@ net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на property builder с UNSUBSCRIBE properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на property builder с UNSUBSCRIBE properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3209,9 +3411,9 @@ MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pProp
 
 @[declare_mqtt_validatepublishackproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidatePublishAckProperties`](../net.lm2#L22732):**
+**Форма вызова [`MQTT_ValidatePublishAckProperties`](../net.lm2#L29443):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
@@ -3229,11 +3431,13 @@ net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPublishInfo` | `c.lmx_control_extra_coremqtt_readonly_MQTTPublishInfo_t_e270e99065` | [in] Параметры MQTT publish packet. |
-| `retainAvailable` | `c.uint8_t` | [in] Разрешает ли server retained messages. |
-| `maxQos` | `c.uint8_t` | [in] Максимальный QoS, поддерживаемый server. |
-| `topicAlias` | `c.uint16_t` | [in] Topic alias из PUBLISH packet. |
-| `maxPacketSize` | `c.uint32_t` | [in] Максимальный размер packet, допускаемый server. |
+| `pPublishInfo` | `@const_MQTTPublishInfo_t` | [in] Параметры MQTT publish packet. |
+| `retainAvailable` | `uint8_t` | [in] Разрешает ли server retained messages. |
+| `maxQos` | `uint8_t` | [in] Максимальный QoS, поддерживаемый server. |
+| `topicAlias` | `uint16_t` | [in] Topic alias из PUBLISH packet. |
+| `maxPacketSize` | `uint32_t` | [in] Максимальный размер packet, допускаемый server. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo , uint8_t retainAvailable , uint8_t maxQos , uint16_t topicAlias , uint32_t maxPacketSize )
@@ -3241,9 +3445,9 @@ MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo
 
 @[declare_mqtt_validatepublishparams]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidatePublishParams`](../net.lm2#L23618):**
+**Форма вызова [`MQTT_ValidatePublishParams`](../net.lm2#L29189):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
@@ -3261,9 +3465,11 @@ net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvai
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `serverTopicAliasMax` | `c.uint16_t` | [in] Максимальное значение topic alias, допускаемое server. |
-| `propBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на структуру property builder. |
-| `topicAlias` | `@c.uint16_t` | [out] Место записи topic alias, если он присутствует. |
+| `serverTopicAliasMax` | `uint16_t` | [in] Максимальное значение topic alias, допускаемое server. |
+| `propBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на структуру property builder. |
+| `topicAlias` | `@uint16_t` | [out] Место записи topic alias, если он присутствует. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , const MQTTPropBuilder_t * propBuilder , uint16_t * topicAlias )
@@ -3271,9 +3477,9 @@ MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , con
 
 @[declare_mqtt_validatepublishproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidatePublishProperties`](../net.lm2#L23789):**
+**Форма вызова [`MQTT_ValidatePublishProperties`](../net.lm2#L29350):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
@@ -3291,8 +3497,10 @@ net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `isSubscriptionIdAvailable` | `c.bool` | [in] Boolean, указывающий, поддерживаются ли subscription identifiers. |
-| `propBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на структуру property builder. |
+| `isSubscriptionIdAvailable` | `native_bool` | [in] Boolean, указывающий, поддерживаются ли subscription identifiers. |
+| `propBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на структуру property builder. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable , const MQTTPropBuilder_t * propBuilder )
@@ -3300,9 +3508,9 @@ MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable ,
 
 @[declare_mqtt_validatesubscribeproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidateSubscribeProperties`](../net.lm2#L22813):**
+**Форма вызова [`MQTT_ValidateSubscribeProperties`](../net.lm2#L27856):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
@@ -3320,7 +3528,9 @@ net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на property builder с UNSUBSCRIBE properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на property builder с UNSUBSCRIBE properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3328,9 +3538,9 @@ MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPro
 
 @[declare_mqtt_validateunsubscribeproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidateUnsubscribeProperties`](../net.lm2#L22738):**
+**Форма вызова [`MQTT_ValidateUnsubscribeProperties`](../net.lm2#L29450):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
@@ -3348,7 +3558,9 @@ net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropertyBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] Pointer на property builder с Will properties. |
+| `pPropertyBuilder` | `@const_MQTTPropBuilder_t` | [in] Pointer на property builder с Will properties. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
@@ -3356,9 +3568,9 @@ MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBu
 
 @[declare_mqtt_validatewillproperties]
 
-**Native result:** `MQTTStatus_t`.
+**Нативный результат:** `MQTTStatus_t`.
 
-**Форма вызова [`MQTT_ValidateWillProperties`](../net.lm2#L22744):**
+**Форма вызова [`MQTT_ValidateWillProperties`](../net.lm2#L29457):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
@@ -3376,8 +3588,10 @@ net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pPropBuilder` | `c.lmx_control_extra_coremqtt_readonly_MQTTPropBuilder_t_f9de939453` | [in] pointer на построитель свойств, содержащий свойства MQTT. Не должно быть NULL. |
-| `pConnectProperties` | `@c.MQTTConnectionProperties_t` | [out] pointer на structure свойств соединения, которую необходимо обновить. Не должно быть NULL. |
+| `pPropBuilder` | `@const_MQTTPropBuilder_t` | [in] pointer на построитель свойств, содержащий свойства MQTT. Не должно быть NULL. |
+| `pConnectProperties` | `@MQTTConnectionProperties_t` | [out] pointer на structure свойств соединения, которую необходимо обновить. Не должно быть NULL. |
+
+**Тип результата LMX:** `MQTTStatus_t`.
 
 ```c
 MQTTStatus_t updateContextWithConnectProps ( const MQTTPropBuilder_t * pPropBuilder , MQTTConnectionProperties_t * pConnectProperties )
@@ -3415,7 +3629,7 @@ if(status == MQTTSuccess)
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`updateContextWithConnectProps`](../net.lm2#L23353):**
+**Форма вызова [`updateContextWithConnectProps`](../net.lm2#L28634):**
 
 ```lm2
 net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)

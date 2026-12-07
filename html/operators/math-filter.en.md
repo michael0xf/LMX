@@ -12,7 +12,7 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libfixkalman | [Help](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1422) | Fixed-point Kalman filters with caller-owned matrices and explicit state dimensions. |
+| libfixkalman | [Help](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1442) | Fixed-point Kalman filters with caller-owned matrices and explicit state dimensions. |
 
 ## Contents
 
@@ -28,11 +28,11 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 | `kf`, `kfm` | Filter state and measurement description to initialize. |
 | `num_states`, `num_inputs`, `num_observations` | State, control and observation vector lengths; they determine Q16.16 matrix dimensions. |
 
-- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497)
+- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1677)
 
   Initializes the Kalman Filter
 
-  **Call shape [`kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497):**
+  **Call shape [`kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1677):**
 
   ```lm2
   math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
@@ -44,11 +44,11 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_803c25066ae04fc5).
 
-- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542)
+- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1722)
 
   Initializes the Kalman Filter
 
-  **Call shape [`kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542):**
+  **Call shape [`kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1722):**
 
   ```lm2
   math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
@@ -60,11 +60,11 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_406ef932083b3559).
 
-- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469)
+- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1649)
 
   Sets the measurement vector
 
-  **Call shape [`kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469):**
+  **Call shape [`kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1649):**
 
   ```lm2
   math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
@@ -87,11 +87,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 | `kfm` | Measurement model: vector `z`, observation matrix `H` and noise covariance `R`. |
 | `deltaT`, `lambda` | Time-step interval and certainty-tuning factor; values use Q16.16. |
 
-- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454)
+- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1634)
 
   Performs the time update / prediction step of only the state vector
 
-  **Call shape [`kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454):**
+  **Call shape [`kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1634):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_x_uc(input_kf)
@@ -103,11 +103,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9b3683e32df50868).
 
-- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437)
+- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1597)
 
   Performs the time update / prediction step of only the state vector
 
-  **Call shape [`kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437):**
+  **Call shape [`kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1597):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_x(input_kf)
@@ -119,11 +119,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_1f78aa14d54ea612).
 
-- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749)
+- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1893)
 
   Performs the time update / prediction step.
 
-  **Call shape [`kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749):**
+  **Call shape [`kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1893):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_uc(input_kf)
@@ -135,11 +135,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_c4ea6901ad8e7cbc).
 
-- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598)
+- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1778)
 
   Performs the time update / prediction step.
 
-  **Call shape [`kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598):**
+  **Call shape [`kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1778):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
@@ -151,11 +151,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8e2230a35053dee4).
 
-- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557)
+- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1737)
 
   Performs the time update / prediction step.
 
-  **Call shape [`kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557):**
+  **Call shape [`kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1737):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
@@ -167,11 +167,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_3a8b7361528ed6cb).
 
-- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448)
+- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1628)
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape [`kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448):**
+  **Call shape [`kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1628):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P_uc(input_kf)
@@ -183,11 +183,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_6f6c1cb8184367ef).
 
-- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529)
+- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1709)
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape [`kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529):**
+  **Call shape [`kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1709):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
@@ -199,11 +199,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_cdb11c268f1cc102).
 
-- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482)
+- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1662)
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape [`kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482):**
+  **Call shape [`kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1662):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
@@ -215,11 +215,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d6ec0fc5b0c5f488).
 
-- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431)
+- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1591)
 
   Performs the time update / prediction step of only the state covariance matrix
 
-  **Call shape [`kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431):**
+  **Call shape [`kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1591):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P(input_kf)
@@ -231,11 +231,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_ec6b25e2fc8d4eb2).
 
-- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652)
+- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1832)
 
   Performs the time update / prediction step.
 
-  **Call shape [`kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652):**
+  **Call shape [`kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1832):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict(input_kf)
@@ -247,11 +247,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_22b5f42230814278).
 
-- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517)
+- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1697)
 
   Performs the time update / prediction step of only the state vector with integration.
 
-  **Call shape [`kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517):**
+  **Call shape [`kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1697):**
 
   ```lm2
   math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
@@ -263,11 +263,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_faeecec4531fbf91).
 
-- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584)
+- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1764)
 
   Performs the continous-time filter time update / prediction step with integration.
 
-  **Call shape [`kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584):**
+  **Call shape [`kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1764):**
 
   ```lm2
   math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
@@ -279,11 +279,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_e595a5d704518d8c).
 
-- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510)
+- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1690)
 
   Performs the continuous-time time update / prediction step of only the state covariance matrix with integration.
 
-  **Call shape [`kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510):**
+  **Call shape [`kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1690):**
 
   ```lm2
   math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
@@ -295,11 +295,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_01542b26020b10d1).
 
-- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611)
+- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1791)
 
   Performs the measurement update step.
 
-  **Call shape [`kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611):**
+  **Call shape [`kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1791):**
 
   ```lm2
   math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
@@ -311,11 +311,11 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_76a11ec9c25b371d).
 
-- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570)
+- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1750)
 
   Performs the measurement update step.
 
-  **Call shape [`kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570):**
+  **Call shape [`kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1750):**
 
   ```lm2
   math\filter\fixkalman\kalman_correct(input_kf input_kfm)
@@ -334,13 +334,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
 **Arguments:** `kf`, `kfm` — Filter or measurement model whose matrices are queried. Returned addresses refer to internal storage: editing those matrices changes the model.
 
-- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739)
+- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1929)
 
   Gets a pointer to the system process noise vector.
 
   **Result:** The process noise vector.
 
-  **Call shape [`kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739):**
+  **Call shape [`kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1929):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
@@ -352,13 +352,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_be261444cb0a1ffa).
 
-- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623)
+- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1803)
 
   Gets a pointer to the process noise matrix R.
 
   **Result:** The process noise matrix R.
 
-  **Call shape [`kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623):**
+  **Call shape [`kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1803):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
@@ -370,13 +370,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_eb3263a178f10571).
 
-- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663)
+- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1843)
 
   Gets a pointer to the input covariance matrix P.
 
   **Result:** The input covariance matrix.
 
-  **Call shape [`kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663):**
+  **Call shape [`kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1843):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_input_covariance(input_kf)
@@ -388,13 +388,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5cac032959d295bc).
 
-- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670)
+- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1850)
 
   Gets a pointer to the input transition matrix B.
 
   **Result:** The input transition matrix B.
 
-  **Call shape [`kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670):**
+  **Call shape [`kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1850):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_input_transition(input_kf)
@@ -406,13 +406,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_0be482e1702e9ed3).
 
-- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677)
+- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1857)
 
   Gets a pointer to the input vector u.
 
   **Result:** The input vector u.
 
-  **Call shape [`kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677):**
+  **Call shape [`kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1857):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_input_vector(input_kf)
@@ -424,13 +424,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_dc9d63e9766d5445).
 
-- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641)
+- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1821)
 
   Gets a pointer to the measurement transformation matrix H.
 
   **Result:** The measurement transformation matrix H.
 
-  **Call shape [`kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641):**
+  **Call shape [`kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1821):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
@@ -442,13 +442,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5db71cdc219d6f46).
 
-- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630)
+- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1810)
 
   Gets a pointer to the measurement vector z.
 
   **Result:** The measurement vector z.
 
-  **Call shape [`kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630):**
+  **Call shape [`kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1810):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
@@ -460,13 +460,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_50c7ac983bcc3772).
 
-- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684)
+- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1864)
 
   Gets a pointer to the state transition matrix A.
 
   **Result:** The state transition matrix A.
 
-  **Call shape [`kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684):**
+  **Call shape [`kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1864):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_transition(input_kf)
@@ -478,13 +478,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_91cfaad17e702608).
 
-- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714)
+- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1904)
 
   Gets a pointer to the state transition matrix A.
 
   **Result:** The state transition matrix A.
 
-  **Call shape [`kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714):**
+  **Call shape [`kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1904):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
@@ -496,13 +496,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9bd284fa14da9058).
 
-- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691)
+- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1871)
 
   Gets a pointer to the state vector x.
 
   **Result:** The state vector x.
 
-  **Call shape [`kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691):**
+  **Call shape [`kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1871):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_vector(input_kf)
@@ -514,13 +514,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a).
 
-- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721)
+- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1911)
 
   Gets a pointer to the state vector x.
 
   **Result:** The state vector x.
 
-  **Call shape [`kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721):**
+  **Call shape [`kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1911):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
@@ -532,13 +532,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5a3c64675543ae11).
 
-- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702)
+- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1882)
 
   Gets a pointer to the system covariance matrix P.
 
   **Result:** The system covariance matrix.
 
-  **Call shape [`kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702):**
+  **Call shape [`kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1882):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_system_covariance(input_kf)
@@ -550,13 +550,13 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d2e869bc22b8ffa1).
 
-- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732)
+- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1922)
 
   Gets a pointer to the system covariance matrix P.
 
   **Result:** The system covariance matrix.
 
-  **Call shape [`kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732):**
+  **Call shape [`kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1922):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
@@ -578,8 +578,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.kalman16_t: kf
-        return: c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540
+        @math\filter\fixkalman\kalman16_t: kf
+        return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
         run:
             return: math\filter\kalman_get_state_vector(kf)
 ```
@@ -605,6 +605,6 @@ The check observes the result and output data:
 | Read the first state coordinate as its raw Q16.16 signed value. | `0` |
 | Read the second state coordinate as its raw Q16.16 signed value. | `0` |
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L105)
+[LMX example](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L106)
 
 Test execution status: `NOT_RUN`.

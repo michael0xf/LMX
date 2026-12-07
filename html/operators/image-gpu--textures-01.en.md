@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-textures"></a>
 ## Textures, images and samplers
@@ -43,11 +43,11 @@ TextureRow:
 | `coord`, `texCoordSet`, `params`, `pname`, `value`, `values` | Coordinate generation or a selected texture property: coordinate set/components, coefficients and value. |
 | `s0`, `t0`, `s1`, `t1`, `x0`, `y0`, `x1`, `y1`, `z`, `w`, `h` | Texture/screen region bounds, or the prepared image-management object. |
 
-- [`image\gpu\BindGPUComputeStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L41891)
+- [`image\gpu\BindGPUComputeStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L46135)
 
   Binds storage textures as readonly for use on the compute pipeline.
 
-  **Call shape [`SDL_BindGPUComputeStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L41891):**
+  **Call shape [`SDL_BindGPUComputeStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L46135):**
 
   ```lm2
   image\gpu\sdl\BindGPUComputeStorageTextures(input_compute_pass input_first_slot input_storage_textures input_num_bindings)
@@ -59,11 +59,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0eb0c5c340d72f4f).
 
-- [`image\gpu\BindGPUFragmentStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L42579)
+- [`image\gpu\BindGPUFragmentStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L46807)
 
   Binds storage textures for use on the fragment shader.
 
-  **Call shape [`SDL_BindGPUFragmentStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L42579):**
+  **Call shape [`SDL_BindGPUFragmentStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L46807):**
 
   ```lm2
   image\gpu\sdl\BindGPUFragmentStorageTextures(input_render_pass input_first_slot input_storage_textures input_num_bindings)
@@ -75,11 +75,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c305879950c51cd0).
 
-- [`image\gpu\BindGPUVertexStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L42588)
+- [`image\gpu\BindGPUVertexStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L46816)
 
   Binds storage textures for use on the vertex shader.
 
-  **Call shape [`SDL_BindGPUVertexStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L42588):**
+  **Call shape [`SDL_BindGPUVertexStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L46816):**
 
   ```lm2
   image\gpu\sdl\BindGPUVertexStorageTextures(input_render_pass input_first_slot input_storage_textures input_num_bindings)
@@ -91,13 +91,13 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2137fa44c235cf0d).
 
-- [`image\gpu\CalculateGPUTextureFormatSize`](../../docs/core_catalog/bindings/image.lm2#L41193)
+- [`image\gpu\CalculateGPUTextureFormatSize`](../../docs/core_catalog/bindings/image.lm2#L45650)
 
   Calculate the size in bytes of a texture format with dimensions.
 
   **Result:** the size of a texture with this format and dimensions.
 
-  **Call shape [`SDL_CalculateGPUTextureFormatSize`](../../docs/core_catalog/bindings/image.lm2#L41193):**
+  **Call shape [`SDL_CalculateGPUTextureFormatSize`](../../docs/core_catalog/bindings/image.lm2#L45650):**
 
   ```lm2
   image\gpu\sdl\CalculateGPUTextureFormatSize(input_format input_width input_height input_depth_or_layer_count)
@@ -109,14 +109,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf52f593d6091eb0).
 
-- [`image\gpu\CreateGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L42145)
+- [`image\gpu\CreateGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L46673)
 
   Creates a sampler object to be used when binding textures in a graphics workflow.
 
   **Result:** a sampler object on success, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L42145):**
+  **Call shape [`SDL_CreateGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L46673):**
 
   ```lm2
   image\gpu\sdl\CreateGPUSampler(input_device input_createinfo)
@@ -128,14 +128,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70b1df156e2973e2).
 
-- [`image\gpu\CreateGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L42159)
+- [`image\gpu\CreateGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46701)
 
   Creates a texture object to be used in graphics or compute workflows.
 
   **Result:** a texture object on success, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L42159):**
+  **Call shape [`SDL_CreateGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46701):**
 
   ```lm2
   image\gpu\sdl\CreateGPUTexture(input_device input_createinfo)
@@ -147,14 +147,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7389b27eed36f6b).
 
-- [`image\gpu\CreateTexture`](../../docs/core_catalog/bindings/image.lm2#L42769)
+- [`image\gpu\CreateTexture`](../../docs/core_catalog/bindings/image.lm2#L46997)
 
   Create a texture for a rendering context.
 
   **Result:** the created texture or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_CreateTexture`](../../docs/core_catalog/bindings/image.lm2#L42769):**
+  **Call shape [`SDL_CreateTexture`](../../docs/core_catalog/bindings/image.lm2#L46997):**
 
   ```lm2
   image\gpu\sdl\CreateTexture(input_renderer input_format input_access input_w input_h)
@@ -166,14 +166,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc04cca72ce38824).
 
-- [`image\gpu\CreateTextureFromSurface`](../../docs/core_catalog/bindings/image.lm2#L43271)
+- [`image\gpu\CreateTextureFromSurface`](../../docs/core_catalog/bindings/image.lm2#L47374)
 
   Create a texture from an existing surface.
 
   **Result:** the created texture or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_CreateTextureFromSurface`](../../docs/core_catalog/bindings/image.lm2#L43271):**
+  **Call shape [`SDL_CreateTextureFromSurface`](../../docs/core_catalog/bindings/image.lm2#L47374):**
 
   ```lm2
   image\gpu\sdl\CreateTextureFromSurface(input_renderer input_surface)
@@ -185,14 +185,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f49952e9350e19c1).
 
-- [`image\gpu\CreateTextureWithProperties`](../../docs/core_catalog/bindings/image.lm2#L42783)
+- [`image\gpu\CreateTextureWithProperties`](../../docs/core_catalog/bindings/image.lm2#L47011)
 
   Create a texture for a rendering context with the specified properties.
 
   **Result:** the created texture or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_CreateTextureWithProperties`](../../docs/core_catalog/bindings/image.lm2#L42783):**
+  **Call shape [`SDL_CreateTextureWithProperties`](../../docs/core_catalog/bindings/image.lm2#L47011):**
 
   ```lm2
   image\gpu\sdl\CreateTextureWithProperties(input_renderer input_props)
@@ -204,11 +204,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2aff21b5209ff48).
 
-- [`image\gpu\DestroyTexture`](../../docs/core_catalog/bindings/image.lm2#L44842)
+- [`image\gpu\DestroyTexture`](../../docs/core_catalog/bindings/image.lm2#L49299)
 
   Destroy the specified texture.
 
-  **Call shape [`SDL_DestroyTexture`](../../docs/core_catalog/bindings/image.lm2#L44842):**
+  **Call shape [`SDL_DestroyTexture`](../../docs/core_catalog/bindings/image.lm2#L49299):**
 
   ```lm2
   image\gpu\sdl\DestroyTexture(input_texture)
@@ -220,13 +220,13 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4713026c2896f336).
 
-- [`image\gpu\GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/bindings/image.lm2#L7892)
+- [`image\gpu\GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/bindings/image.lm2#L10103)
 
   Obtains the texel block size for a texture format.
 
   **Result:** the texel block size of the texture format.
 
-  **Call shape [`SDL_GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/bindings/image.lm2#L7892):**
+  **Call shape [`SDL_GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/bindings/image.lm2#L10103):**
 
   ```lm2
   image\gpu\sdl\GPUTextureFormatTexelBlockSize(input_format)
@@ -238,13 +238,13 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_01dc87e22e99ad90).
 
-- [`image\gpu\GPUTextureSupportsFormat`](../../docs/core_catalog/bindings/image.lm2#L42085)
+- [`image\gpu\GPUTextureSupportsFormat`](../../docs/core_catalog/bindings/image.lm2#L46313)
 
   Determines whether a texture format is supported for a given type and usage.
 
   **Result:** whether the texture format is supported for this type and usage.
 
-  **Call shape [`SDL_GPUTextureSupportsFormat`](../../docs/core_catalog/bindings/image.lm2#L42085):**
+  **Call shape [`SDL_GPUTextureSupportsFormat`](../../docs/core_catalog/bindings/image.lm2#L46313):**
 
   ```lm2
   image\gpu\sdl\GPUTextureSupportsFormat(input_device input_format input_type input_usage)
@@ -256,13 +256,13 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a71501990d815d40).
 
-- [`image\gpu\GPUTextureSupportsSampleCount`](../../docs/core_catalog/bindings/image.lm2#L42067)
+- [`image\gpu\GPUTextureSupportsSampleCount`](../../docs/core_catalog/bindings/image.lm2#L46295)
 
   Determines if a sample count for a texture format is supported.
 
   **Result:** whether the sample count is supported for this texture format.
 
-  **Call shape [`SDL_GPUTextureSupportsSampleCount`](../../docs/core_catalog/bindings/image.lm2#L42067):**
+  **Call shape [`SDL_GPUTextureSupportsSampleCount`](../../docs/core_catalog/bindings/image.lm2#L46295):**
 
   ```lm2
   image\gpu\sdl\GPUTextureSupportsSampleCount(input_device input_format input_sample_count)
@@ -274,11 +274,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_248aadf46fd133fa).
 
-- [`image\gpu\GenerateMipmapsForGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L41828)
+- [`image\gpu\GenerateMipmapsForGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46002)
 
   Generates mipmaps for the given texture.
 
-  **Call shape [`SDL_GenerateMipmapsForGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L41828):**
+  **Call shape [`SDL_GenerateMipmapsForGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46002):**
 
   ```lm2
   image\gpu\sdl\GenerateMipmapsForGPUTexture(input_command_buffer input_texture)
@@ -290,7 +290,7 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1575e2d5a6e96417).
 
-- [`image\gpu\GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L7926)
+- [`image\gpu\GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L10217)
 
   Get the GPU texture format corresponding to an SDL pixel format.
 
@@ -298,7 +298,7 @@ TextureRow:
   SDL_GPU_TEXTUREFORMAT_INVALID if there is no corresponding GPU
   texture format.
 
-  **Call shape [`SDL_GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L7926):**
+  **Call shape [`SDL_GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L10217):**
 
   ```lm2
   image\gpu\sdl\GetGPUTextureFormatFromPixelFormat(input_format)
@@ -310,14 +310,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09d6249f337e0be2).
 
-- [`image\gpu\GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L7881)
+- [`image\gpu\GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L10092)
 
   Get the SDL pixel format corresponding to a GPU texture format.
 
   **Result:** the corresponding pixel format, or SDL_PIXELFORMAT_UNKNOWN if
   there is no corresponding pixel format.
 
-  **Call shape [`SDL_GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L7881):**
+  **Call shape [`SDL_GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L10092):**
 
   ```lm2
   image\gpu\sdl\GetPixelFormatFromGPUTextureFormat(input_format)
@@ -329,14 +329,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e43c289f2ddb18f).
 
-- [`image\gpu\GetTextureSize`](../../docs/core_catalog/bindings/image.lm2#L43954)
+- [`image\gpu\GetTextureSize`](../../docs/core_catalog/bindings/image.lm2#L48182)
 
   Get the size of a texture, as floating point values.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureSize`](../../docs/core_catalog/bindings/image.lm2#L43954):**
+  **Call shape [`SDL_GetTextureSize`](../../docs/core_catalog/bindings/image.lm2#L48182):**
 
   ```lm2
   image\gpu\sdl\GetTextureSize(input_texture input_w input_h)
@@ -348,11 +348,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4c6156440a42007).
 
-- [`image\gpu\ReleaseGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L42305)
+- [`image\gpu\ReleaseGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L46432)
 
   Frees the given sampler as soon as it is safe to do so.
 
-  **Call shape [`SDL_ReleaseGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L42305):**
+  **Call shape [`SDL_ReleaseGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L46432):**
 
   ```lm2
   image\gpu\sdl\ReleaseGPUSampler(input_device input_sampler)
@@ -364,11 +364,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_894a9c3a42e2e806).
 
-- [`image\gpu\ReleaseGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L42329)
+- [`image\gpu\ReleaseGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46456)
 
   Frees the given texture as soon as it is safe to do so.
 
-  **Call shape [`SDL_ReleaseGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L42329):**
+  **Call shape [`SDL_ReleaseGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46456):**
 
   ```lm2
   image\gpu\sdl\ReleaseGPUTexture(input_device input_texture)
@@ -380,9 +380,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c44d4ade1fc15cd6).
 
-- [`image\gpu\glBindTexGenParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4018)
+- [`image\gpu\glBindTexGenParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5589)
 
-  **Call shape [`glBindTexGenParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4018):**
+  **Call shape [`glBindTexGenParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5589):**
 
   ```lm2
   image\gpu\sdl\glBindTexGenParameterEXT(input_unit input_coord input_value)
@@ -394,9 +394,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0be2b8d81640ba4b).
 
-- [`image\gpu\glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/bindings/image.lm2#L26903)
+- [`image\gpu\glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/bindings/image.lm2#L30539)
 
-  **Call shape [`glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/bindings/image.lm2#L26903):**
+  **Call shape [`glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/bindings/image.lm2#L30539):**
 
   ```lm2
   image\gpu\sdl\glClearPixelLocalStorageuiEXT(input_offset input_n input_values)
@@ -408,9 +408,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67b2f3c39170e374).
 
-- [`image\gpu\glCreateSamplers`](../../docs/core_catalog/bindings/image.lm2#L27945)
+- [`image\gpu\glCreateSamplers`](../../docs/core_catalog/bindings/image.lm2#L30938)
 
-  **Call shape [`glCreateSamplers`](../../docs/core_catalog/bindings/image.lm2#L27945):**
+  **Call shape [`glCreateSamplers`](../../docs/core_catalog/bindings/image.lm2#L30938):**
 
   ```lm2
   image\gpu\sdl\glCreateSamplers(input_n input_samplers)
@@ -422,9 +422,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07cdab6bb5fdb56f).
 
-- [`image\gpu\glCreateTextures`](../../docs/core_catalog/bindings/image.lm2#L20567)
+- [`image\gpu\glCreateTextures`](../../docs/core_catalog/bindings/image.lm2#L23472)
 
-  **Call shape [`glCreateTextures`](../../docs/core_catalog/bindings/image.lm2#L20567):**
+  **Call shape [`glCreateTextures`](../../docs/core_catalog/bindings/image.lm2#L23472):**
 
   ```lm2
   image\gpu\sdl\glCreateTextures(input_target input_n input_textures)
@@ -436,9 +436,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98bf89c91abc3c3a).
 
-- [`image\gpu\glDeleteSamplers`](../../docs/core_catalog/bindings/image.lm2#L27069)
+- [`image\gpu\glDeleteSamplers`](../../docs/core_catalog/bindings/image.lm2#L31142)
 
-  **Call shape [`glDeleteSamplers`](../../docs/core_catalog/bindings/image.lm2#L27069):**
+  **Call shape [`glDeleteSamplers`](../../docs/core_catalog/bindings/image.lm2#L31142):**
 
   ```lm2
   image\gpu\sdl\glDeleteSamplers(input_count input_samplers)
@@ -450,9 +450,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d81cb6cf729cb57).
 
-- [`image\gpu\glDeleteTextures`](../../docs/core_catalog/bindings/image.lm2#L27322)
+- [`image\gpu\glDeleteTextures`](../../docs/core_catalog/bindings/image.lm2#L31398)
 
-  **Call shape [`glDeleteTextures`](../../docs/core_catalog/bindings/image.lm2#L27322):**
+  **Call shape [`glDeleteTextures`](../../docs/core_catalog/bindings/image.lm2#L31398):**
 
   ```lm2
   image\gpu\sdl\glDeleteTextures(input_n input_textures)
@@ -464,9 +464,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fefc43f93a8f3915).
 
-- [`image\gpu\glDeleteTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L27311)
+- [`image\gpu\glDeleteTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L31387)
 
-  **Call shape [`glDeleteTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L27311):**
+  **Call shape [`glDeleteTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L31387):**
 
   ```lm2
   image\gpu\sdl\glDeleteTexturesEXT(input_n input_textures)
@@ -478,9 +478,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6105a148717ae962).
 
-- [`image\gpu\glDrawVkImageNV`](../../docs/core_catalog/bindings/image.lm2#L28185)
+- [`image\gpu\glDrawVkImageNV`](../../docs/core_catalog/bindings/image.lm2#L31823)
 
-  **Call shape [`glDrawVkImageNV`](../../docs/core_catalog/bindings/image.lm2#L28185):**
+  **Call shape [`glDrawVkImageNV`](../../docs/core_catalog/bindings/image.lm2#L31823):**
 
   ```lm2
   image\gpu\sdl\glDrawVkImageNV(input_vkImage input_sampler input_x0 input_y0 input_x1 input_y1 input_z input_s0 input_t0 input_s1 input_t1)
@@ -492,9 +492,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fb31627569a842d).
 
-- [`image\gpu\glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L11920)
+- [`image\gpu\glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L13814)
 
-  **Call shape [`glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L11920):**
+  **Call shape [`glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L13814):**
 
   ```lm2
   image\gpu\sdl\glEGLImageTargetTexStorageEXT(input_target input_image input_attrib_list)
@@ -506,9 +506,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7435980c456266c3).
 
-- [`image\gpu\glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L28648)
+- [`image\gpu\glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L32302)
 
-  **Call shape [`glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L28648):**
+  **Call shape [`glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L32302):**
 
   ```lm2
   image\gpu\sdl\glEGLImageTargetTextureStorageEXT(input_texture input_image input_attrib_list)
@@ -520,9 +520,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5e962da3be223c1).
 
-- [`image\gpu\glGenSamplers`](../../docs/core_catalog/bindings/image.lm2#L27678)
+- [`image\gpu\glGenSamplers`](../../docs/core_catalog/bindings/image.lm2#L30671)
 
-  **Call shape [`glGenSamplers`](../../docs/core_catalog/bindings/image.lm2#L27678):**
+  **Call shape [`glGenSamplers`](../../docs/core_catalog/bindings/image.lm2#L30671):**
 
   ```lm2
   image\gpu\sdl\glGenSamplers(input_count input_samplers)
@@ -534,11 +534,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71be12a55a61694d).
 
-- [`image\gpu\glGenTextures`](../../docs/core_catalog/bindings/image.lm2#L27996)
+- [`image\gpu\glGenTextures`](../../docs/core_catalog/bindings/image.lm2#L30989)
 
   1.1 functions
 
-  **Call shape [`glGenTextures`](../../docs/core_catalog/bindings/image.lm2#L27996):**
+  **Call shape [`glGenTextures`](../../docs/core_catalog/bindings/image.lm2#L30989):**
 
   ```lm2
   image\gpu\sdl\glGenTextures(input_n input_textures)
@@ -550,9 +550,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71256dd0536e17be).
 
-- [`image\gpu\glGenTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L27984)
+- [`image\gpu\glGenTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L30977)
 
-  **Call shape [`glGenTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L27984):**
+  **Call shape [`glGenTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L30977):**
 
   ```lm2
   image\gpu\sdl\glGenTexturesEXT(input_n input_textures)
@@ -564,9 +564,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7506c53cad75054a).
 
-- [`image\gpu\glGenerateMipmap`](../../docs/core_catalog/bindings/image.lm2#L3907)
+- [`image\gpu\glGenerateMipmap`](../../docs/core_catalog/bindings/image.lm2#L5466)
 
-  **Call shape [`glGenerateMipmap`](../../docs/core_catalog/bindings/image.lm2#L3907):**
+  **Call shape [`glGenerateMipmap`](../../docs/core_catalog/bindings/image.lm2#L5466):**
 
   ```lm2
   image\gpu\sdl\glGenerateMipmap(input_target)
@@ -578,9 +578,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afc4ce44b5c17e05).
 
-- [`image\gpu\glGenerateMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L3912)
+- [`image\gpu\glGenerateMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L5473)
 
-  **Call shape [`glGenerateMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L3912):**
+  **Call shape [`glGenerateMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L5473):**
 
   ```lm2
   image\gpu\sdl\glGenerateMipmapEXT(input_target)
@@ -592,9 +592,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_254c25d22e1a671c).
 
-- [`image\gpu\glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L3996)
+- [`image\gpu\glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L5566)
 
-  **Call shape [`glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L3996):**
+  **Call shape [`glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L5566):**
 
   ```lm2
   image\gpu\sdl\glGenerateMultiTexMipmapEXT(input_texunit input_target)
@@ -606,9 +606,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_62bc04440816d153).
 
-- [`image\gpu\glGenerateTextureMipmap`](../../docs/core_catalog/bindings/image.lm2#L7534)
+- [`image\gpu\glGenerateTextureMipmap`](../../docs/core_catalog/bindings/image.lm2#L9503)
 
-  **Call shape [`glGenerateTextureMipmap`](../../docs/core_catalog/bindings/image.lm2#L7534):**
+  **Call shape [`glGenerateTextureMipmap`](../../docs/core_catalog/bindings/image.lm2#L9503):**
 
   ```lm2
   image\gpu\sdl\glGenerateTextureMipmap(input_texture)
@@ -620,9 +620,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1df3c1fa8dd104e3).
 
-- [`image\gpu\glGenerateTextureMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L28923)
+- [`image\gpu\glGenerateTextureMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L32596)
 
-  **Call shape [`glGenerateTextureMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L28923):**
+  **Call shape [`glGenerateTextureMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L32596):**
 
   ```lm2
   image\gpu\sdl\glGenerateTextureMipmapEXT(input_texture input_target)
@@ -634,9 +634,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe0c3580b50b3b01).
 
-- [`image\gpu\glGetMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L12727)
+- [`image\gpu\glGetMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L14519)
 
-  **Call shape [`glGetMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L12727):**
+  **Call shape [`glGetMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L14519):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexGendvEXT(input_texunit input_coord input_pname input_params)
@@ -648,9 +648,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4aa965bb5679018c).
 
-- [`image\gpu\glGetMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12758)
+- [`image\gpu\glGetMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14550)
 
-  **Call shape [`glGetMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12758):**
+  **Call shape [`glGetMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14550):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexGenfvEXT(input_texunit input_coord input_pname input_params)
@@ -662,9 +662,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e89ca5431150506e).
 
-- [`image\gpu\glGetMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L12835)
+- [`image\gpu\glGetMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L14629)
 
-  **Call shape [`glGetMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L12835):**
+  **Call shape [`glGetMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L14629):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexGenivEXT(input_texunit input_coord input_pname input_params)
@@ -676,9 +676,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e912576c7aa01d9).
 
-- [`image\gpu\glGetPathTexGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L15813)
+- [`image\gpu\glGetPathTexGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L17643)
 
-  **Call shape [`glGetPathTexGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L15813):**
+  **Call shape [`glGetPathTexGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L17643):**
 
   ```lm2
   image\gpu\sdl\glGetPathTexGenfvNV(input_texCoordSet input_pname input_value)
@@ -690,9 +690,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40b0c33d9d66ffcf).
 
-- [`image\gpu\glGetPathTexGenivNV`](../../docs/core_catalog/bindings/image.lm2#L16151)
+- [`image\gpu\glGetPathTexGenivNV`](../../docs/core_catalog/bindings/image.lm2#L18068)
 
-  **Call shape [`glGetPathTexGenivNV`](../../docs/core_catalog/bindings/image.lm2#L16151):**
+  **Call shape [`glGetPathTexGenivNV`](../../docs/core_catalog/bindings/image.lm2#L18068):**
 
   ```lm2
   image\gpu\sdl\glGetPathTexGenivNV(input_texCoordSet input_pname input_value)
@@ -704,9 +704,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f051677cdda246e7).
 
-- [`image\gpu\glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L24234)
+- [`image\gpu\glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L26476)
 
-  **Call shape [`glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L24234):**
+  **Call shape [`glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L26476):**
 
   ```lm2
   image\gpu\sdl\glGetPixelTexGenParameterfvSGIS(input_pname input_params)
@@ -718,9 +718,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35d20f6557d55b92).
 
-- [`image\gpu\glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L24285)
+- [`image\gpu\glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L26528)
 
-  **Call shape [`glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L24285):**
+  **Call shape [`glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L26528):**
 
   ```lm2
   image\gpu\sdl\glGetPixelTexGenParameterivSGIS(input_pname input_params)
@@ -732,9 +732,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce1f2b14eaf4785e).
 
-- [`image\gpu\glGetTexGendv`](../../docs/core_catalog/bindings/image.lm2#L15472)
+- [`image\gpu\glGetTexGendv`](../../docs/core_catalog/bindings/image.lm2#L17254)
 
-  **Call shape [`glGetTexGendv`](../../docs/core_catalog/bindings/image.lm2#L15472):**
+  **Call shape [`glGetTexGendv`](../../docs/core_catalog/bindings/image.lm2#L17254):**
 
   ```lm2
   image\gpu\sdl\glGetTexGendv(input_coord input_pname input_params)
@@ -746,9 +746,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b42acc54db967f2).
 
-- [`image\gpu\glGetTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L15599)
+- [`image\gpu\glGetTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L17387)
 
-  **Call shape [`glGetTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L15599):**
+  **Call shape [`glGetTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L17387):**
 
   ```lm2
   image\gpu\sdl\glGetTexGenfv(input_coord input_pname input_params)
@@ -760,9 +760,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2086f44c05f5e607).
 
-- [`image\gpu\glGetTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L15866)
+- [`image\gpu\glGetTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L17697)
 
-  **Call shape [`glGetTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L15866):**
+  **Call shape [`glGetTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L17697):**
 
   ```lm2
   image\gpu\sdl\glGetTexGeniv(input_coord input_pname input_params)
@@ -774,9 +774,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f946666538de0df).
 
-- [`image\gpu\glGetTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L15499)
+- [`image\gpu\glGetTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L17286)
 
-  **Call shape [`glGetTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L15499):**
+  **Call shape [`glGetTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L17286):**
 
   ```lm2
   image\gpu\sdl\glGetTexGenxvOES(input_coord input_pname input_params)
@@ -808,11 +808,11 @@ TextureRow:
 | `pname`, `param`, `params`, `info`, `index`, `count`, `numTextures`, `maxTextures`, `handle` | Property selector/value, entry index, object count and array capacity; handle is a bindless identifier. |
 | `r`, `g`, `b`, `alpha`, `blendMode`, `u_mode`, `v_mode`, `weights`, `points`, `d`, `bits`, `access` | Color modulation, blending and texture addressing, or the selected method’s filter/access parameters. |
 
-- [`image\gpu\BlitGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L41773)
+- [`image\gpu\BlitGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46045)
 
   Blits from a source texture region to a destination texture region.
 
-  **Call shape [`SDL_BlitGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L41773):**
+  **Call shape [`SDL_BlitGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46045):**
 
   ```lm2
   image\gpu\sdl\BlitGPUTexture(input_command_buffer input_info)
@@ -824,11 +824,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54b4462628a1d9d).
 
-- [`image\gpu\CopyGPUTextureToTexture`](../../docs/core_catalog/bindings/image.lm2#L42006)
+- [`image\gpu\CopyGPUTextureToTexture`](../../docs/core_catalog/bindings/image.lm2#L46232)
 
   Performs a texture-to-texture copy.
 
-  **Call shape [`SDL_CopyGPUTextureToTexture`](../../docs/core_catalog/bindings/image.lm2#L42006):**
+  **Call shape [`SDL_CopyGPUTextureToTexture`](../../docs/core_catalog/bindings/image.lm2#L46232):**
 
   ```lm2
   image\gpu\sdl\CopyGPUTextureToTexture(input_copy_pass input_source input_destination input_w input_h input_d input_cycle)
@@ -840,11 +840,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7042fc52024bb75d).
 
-- [`image\gpu\DownloadFromGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L42021)
+- [`image\gpu\DownloadFromGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46247)
 
   Copies data from a texture to a transfer buffer on the GPU timeline.
 
-  **Call shape [`SDL_DownloadFromGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L42021):**
+  **Call shape [`SDL_DownloadFromGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46247):**
 
   ```lm2
   image\gpu\sdl\DownloadFromGPUTexture(input_copy_pass input_source input_destination)
@@ -856,14 +856,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81af38891150bbb7).
 
-- [`image\gpu\GetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L43257)
+- [`image\gpu\GetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L47360)
 
   Get default texture scale mode of the given renderer.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L43257):**
+  **Call shape [`SDL_GetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L47360):**
 
   ```lm2
   image\gpu\sdl\GetDefaultTextureScaleMode(input_renderer input_scale_mode)
@@ -875,14 +875,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_652ce6d64235ab13).
 
-- [`image\gpu\GetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L43304)
+- [`image\gpu\GetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L47407)
 
   Get the texture addressing mode used in SDL_RenderGeometry().
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L43304):**
+  **Call shape [`SDL_GetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L47407):**
 
   ```lm2
   image\gpu\sdl\GetRenderTextureAddressMode(input_renderer input_u_mode input_v_mode)
@@ -894,14 +894,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c5d9e188dfb5b65).
 
-- [`image\gpu\GetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L43904)
+- [`image\gpu\GetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L48024)
 
   Get the additional alpha value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L43904):**
+  **Call shape [`SDL_GetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L48024):**
 
   ```lm2
   image\gpu\sdl\GetTextureAlphaMod(input_texture input_alpha)
@@ -913,14 +913,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98c0bf7c4533597b).
 
-- [`image\gpu\GetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L43936)
+- [`image\gpu\GetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L48164)
 
   Get the additional alpha value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L43936):**
+  **Call shape [`SDL_GetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L48164):**
 
   ```lm2
   image\gpu\sdl\GetTextureAlphaModFloat(input_texture input_alpha)
@@ -932,14 +932,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_812f48d69ec9958a).
 
-- [`image\gpu\GetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43862)
+- [`image\gpu\GetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L47982)
 
   Get the blend mode used for texture copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43862):**
+  **Call shape [`SDL_GetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L47982):**
 
   ```lm2
   image\gpu\sdl\GetTextureBlendMode(input_texture input_blendMode)
@@ -951,14 +951,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80cce0bf8fd2aaad).
 
-- [`image\gpu\GetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L43922)
+- [`image\gpu\GetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L48042)
 
   Get the additional color value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L43922):**
+  **Call shape [`SDL_GetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L48042):**
 
   ```lm2
   image\gpu\sdl\GetTextureColorMod(input_texture input_r input_g input_b)
@@ -970,14 +970,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f4aae4003108740).
 
-- [`image\gpu\GetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L43972)
+- [`image\gpu\GetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L48200)
 
   Get the additional color value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L43972):**
+  **Call shape [`SDL_GetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L48200):**
 
   ```lm2
   image\gpu\sdl\GetTextureColorModFloat(input_texture input_r input_g input_b)
@@ -989,14 +989,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e40ea4faa37a08ed).
 
-- [`image\gpu\GetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L44821)
+- [`image\gpu\GetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L49278)
 
   Get the palette used by a texture.
 
   **Result:** a pointer to the palette used by the texture, or NULL if there is
   no palette used.
 
-  **Call shape [`SDL_GetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L44821):**
+  **Call shape [`SDL_GetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L49278):**
 
   ```lm2
   image\gpu\sdl\GetTexturePalette(input_texture)
@@ -1008,14 +1008,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a439a9148fc6b385).
 
-- [`image\gpu\GetTextureProperties`](../../docs/core_catalog/bindings/image.lm2#L44810)
+- [`image\gpu\GetTextureProperties`](../../docs/core_catalog/bindings/image.lm2#L49267)
 
   Get the properties associated with a texture.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetTextureProperties`](../../docs/core_catalog/bindings/image.lm2#L44810):**
+  **Call shape [`SDL_GetTextureProperties`](../../docs/core_catalog/bindings/image.lm2#L49267):**
 
   ```lm2
   image\gpu\sdl\GetTextureProperties(input_texture)
@@ -1027,14 +1027,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecdd5b4ae56f88b8).
 
-- [`image\gpu\GetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L43890)
+- [`image\gpu\GetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L48010)
 
   Get the scale mode used for texture scale operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L43890):**
+  **Call shape [`SDL_GetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L48010):**
 
   ```lm2
   image\gpu\sdl\GetTextureScaleMode(input_texture input_scaleMode)
@@ -1046,11 +1046,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc39c16d53c3edb6).
 
-- [`image\gpu\UploadToGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L41965)
+- [`image\gpu\UploadToGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46263)
 
   Uploads data from a transfer buffer to a texture.
 
-  **Call shape [`SDL_UploadToGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L41965):**
+  **Call shape [`SDL_UploadToGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L46263):**
 
   ```lm2
   image\gpu\sdl\UploadToGPUTexture(input_copy_pass input_source input_destination input_cycle)
@@ -1062,9 +1062,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55a61be157015760).
 
-- [`image\gpu\glBindImageTexture`](../../docs/core_catalog/bindings/image.lm2#L39017)
+- [`image\gpu\glBindImageTexture`](../../docs/core_catalog/bindings/image.lm2#L43349)
 
-  **Call shape [`glBindImageTexture`](../../docs/core_catalog/bindings/image.lm2#L39017):**
+  **Call shape [`glBindImageTexture`](../../docs/core_catalog/bindings/image.lm2#L43349):**
 
   ```lm2
   image\gpu\sdl\glBindImageTexture(input_unit input_texture input_level input_layered input_layer input_access input_format)
@@ -1076,9 +1076,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_85fe91ecfddc87e3).
 
-- [`image\gpu\glBindImageTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L39039)
+- [`image\gpu\glBindImageTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L43371)
 
-  **Call shape [`glBindImageTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L39039):**
+  **Call shape [`glBindImageTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L43371):**
 
   ```lm2
   image\gpu\sdl\glBindImageTextureEXT(input_index input_texture input_level input_layered input_layer input_access input_format)
@@ -1090,9 +1090,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4719584af04766c2).
 
-- [`image\gpu\glBindImageTextures`](../../docs/core_catalog/bindings/image.lm2#L37779)
+- [`image\gpu\glBindImageTextures`](../../docs/core_catalog/bindings/image.lm2#L42246)
 
-  **Call shape [`glBindImageTextures`](../../docs/core_catalog/bindings/image.lm2#L37779):**
+  **Call shape [`glBindImageTextures`](../../docs/core_catalog/bindings/image.lm2#L42246):**
 
   ```lm2
   image\gpu\sdl\glBindImageTextures(input_first input_count input_textures)
@@ -1104,9 +1104,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1474f9d4903d93d0).
 
-- [`image\gpu\glClearTexImage`](../../docs/core_catalog/bindings/image.lm2#L33881)
+- [`image\gpu\glClearTexImage`](../../docs/core_catalog/bindings/image.lm2#L37947)
 
-  **Call shape [`glClearTexImage`](../../docs/core_catalog/bindings/image.lm2#L33881):**
+  **Call shape [`glClearTexImage`](../../docs/core_catalog/bindings/image.lm2#L37947):**
 
   ```lm2
   image\gpu\sdl\glClearTexImage(input_texture input_level input_format input_type input_data)
@@ -1118,9 +1118,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3f2217b7ba3f7d5).
 
-- [`image\gpu\glClearTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L33898)
+- [`image\gpu\glClearTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L37964)
 
-  **Call shape [`glClearTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L33898):**
+  **Call shape [`glClearTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L37964):**
 
   ```lm2
   image\gpu\sdl\glClearTexImageEXT(input_texture input_level input_format input_type input_data)
@@ -1132,9 +1132,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2ffe1e6f75e50130).
 
-- [`image\gpu\glClearTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L34657)
+- [`image\gpu\glClearTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L38770)
 
-  **Call shape [`glClearTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L34657):**
+  **Call shape [`glClearTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L38770):**
 
   ```lm2
   image\gpu\sdl\glClearTexSubImage(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_data)
@@ -1146,9 +1146,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43814936dc29e2c5).
 
-- [`image\gpu\glClearTexSubImageEXT`](../../docs/core_catalog/bindings/image.lm2#L34599)
+- [`image\gpu\glClearTexSubImageEXT`](../../docs/core_catalog/bindings/image.lm2#L38799)
 
-  **Call shape [`glClearTexSubImageEXT`](../../docs/core_catalog/bindings/image.lm2#L34599):**
+  **Call shape [`glClearTexSubImageEXT`](../../docs/core_catalog/bindings/image.lm2#L38799):**
 
   ```lm2
   image\gpu\sdl\glClearTexSubImageEXT(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_data)
@@ -1160,9 +1160,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3429cfc1575437d2).
 
-- [`image\gpu\glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13399)
+- [`image\gpu\glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15428)
 
-  **Call shape [`glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13399):**
+  **Call shape [`glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15428):**
 
   ```lm2
   image\gpu\sdl\glCompressedMultiTexImage1DEXT(input_texunit input_target input_level input_internalformat input_width input_border input_imageSize input_bits)
@@ -1174,9 +1174,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21fa645140d2e17b).
 
-- [`image\gpu\glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13425)
+- [`image\gpu\glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15454)
 
-  **Call shape [`glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13425):**
+  **Call shape [`glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15454):**
 
   ```lm2
   image\gpu\sdl\glCompressedMultiTexImage2DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_border input_imageSize input_bits)
@@ -1188,9 +1188,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b75ecff983b9d2f8).
 
-- [`image\gpu\glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13453)
+- [`image\gpu\glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15482)
 
-  **Call shape [`glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13453):**
+  **Call shape [`glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15482):**
 
   ```lm2
   image\gpu\sdl\glCompressedMultiTexImage3DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_depth input_border input_imageSize input_bits)
@@ -1202,9 +1202,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59d3ff58a836314e).
 
-- [`image\gpu\glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13786)
+- [`image\gpu\glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15845)
 
-  **Call shape [`glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13786):**
+  **Call shape [`glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15845):**
 
   ```lm2
   image\gpu\sdl\glCompressedMultiTexSubImage1DEXT(input_texunit input_target input_level input_xoffset input_width input_format input_imageSize input_bits)
@@ -1216,9 +1216,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4f6cc3a617a56ed).
 
-- [`image\gpu\glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13685)
+- [`image\gpu\glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15714)
 
-  **Call shape [`glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13685):**
+  **Call shape [`glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15714):**
 
   ```lm2
   image\gpu\sdl\glCompressedMultiTexSubImage2DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_width input_height input_format input_imageSize input_bits)
@@ -1230,9 +1230,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2423f69a70eb7c15).
 
-- [`image\gpu\glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13629)
+- [`image\gpu\glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15626)
 
-  **Call shape [`glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13629):**
+  **Call shape [`glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15626):**
 
   ```lm2
   image\gpu\sdl\glCompressedMultiTexSubImage3DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_imageSize input_bits)
@@ -1244,9 +1244,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2600a762dfdee569).
 
-- [`image\gpu\glCompressedTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L17302)
+- [`image\gpu\glCompressedTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L20016)
 
-  **Call shape [`glCompressedTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L17302):**
+  **Call shape [`glCompressedTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L20016):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage1D(input_target input_level input_internalformat input_width input_border input_imageSize input_data)
@@ -1258,9 +1258,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4c4c5a651c0f65c).
 
-- [`image\gpu\glCompressedTexImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L17280)
+- [`image\gpu\glCompressedTexImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L19991)
 
-  **Call shape [`glCompressedTexImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L17280):**
+  **Call shape [`glCompressedTexImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L19991):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage1DARB(input_target input_level input_internalformat input_width input_border input_imageSize input_data)
@@ -1272,9 +1272,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_96a576f90067d50a).
 
-- [`image\gpu\glCompressedTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L17350)
+- [`image\gpu\glCompressedTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L20078)
 
-  **Call shape [`glCompressedTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L17350):**
+  **Call shape [`glCompressedTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L20078):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage2D(input_target input_level input_internalformat input_width input_height input_border input_imageSize input_data)
@@ -1286,9 +1286,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab415e112e6e50ed).
 
-- [`image\gpu\glCompressedTexImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L17326)
+- [`image\gpu\glCompressedTexImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L20047)
 
-  **Call shape [`glCompressedTexImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L17326):**
+  **Call shape [`glCompressedTexImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L20047):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage2DARB(input_target input_level input_internalformat input_width input_height input_border input_imageSize input_data)
@@ -1300,9 +1300,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f04f405c0088a5a1).
 
-- [`image\gpu\glCompressedTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L17482)
+- [`image\gpu\glCompressedTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L20222)
 
-  **Call shape [`glCompressedTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L17482):**
+  **Call shape [`glCompressedTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L20222):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage3D(input_target input_level input_internalformat input_width input_height input_depth input_border input_imageSize input_data)
@@ -1314,9 +1314,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_269758f93def4816).
 
-- [`image\gpu\glCompressedTexImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L17431)
+- [`image\gpu\glCompressedTexImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L20190)
 
-  **Call shape [`glCompressedTexImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L17431):**
+  **Call shape [`glCompressedTexImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L20190):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage3DARB(input_target input_level input_internalformat input_width input_height input_depth input_border input_imageSize input_data)
@@ -1328,9 +1328,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa1eab38a3e444af).
 
-- [`image\gpu\glCompressedTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L17456)
+- [`image\gpu\glCompressedTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20159)
 
-  **Call shape [`glCompressedTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L17456):**
+  **Call shape [`glCompressedTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20159):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexImage3DOES(input_target input_level input_internalformat input_width input_height input_depth input_border input_imageSize input_data)
@@ -1342,9 +1342,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44043b24cb500df9).
 
-- [`image\gpu\glCompressedTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L18433)
+- [`image\gpu\glCompressedTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L21349)
 
-  **Call shape [`glCompressedTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L18433):**
+  **Call shape [`glCompressedTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L21349):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage1D(input_target input_level input_xoffset input_width input_format input_imageSize input_data)
@@ -1356,9 +1356,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecdbc9dcb63e2097).
 
-- [`image\gpu\glCompressedTexSubImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L18455)
+- [`image\gpu\glCompressedTexSubImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L21324)
 
-  **Call shape [`glCompressedTexSubImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L18455):**
+  **Call shape [`glCompressedTexSubImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L21324):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage1DARB(input_target input_level input_xoffset input_width input_format input_imageSize input_data)
@@ -1370,9 +1370,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fd868e7caa3f177).
 
-- [`image\gpu\glCompressedTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L18315)
+- [`image\gpu\glCompressedTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L21239)
 
-  **Call shape [`glCompressedTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L18315):**
+  **Call shape [`glCompressedTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L21239):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage2D(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_imageSize input_data)
@@ -1384,9 +1384,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_894b4a228cb3debc).
 
-- [`image\gpu\glCompressedTexSubImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L18289)
+- [`image\gpu\glCompressedTexSubImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L21208)
 
-  **Call shape [`glCompressedTexSubImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L18289):**
+  **Call shape [`glCompressedTexSubImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L21208):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage2DARB(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_imageSize input_data)
@@ -1398,9 +1398,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_941c9094b9bddcff).
 
-- [`image\gpu\glCompressedTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L18123)
+- [`image\gpu\glCompressedTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L21013)
 
-  **Call shape [`glCompressedTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L18123):**
+  **Call shape [`glCompressedTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L21013):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage3D(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_imageSize input_data)
@@ -1412,9 +1412,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60c9a0abc6316cea).
 
-- [`image\gpu\glCompressedTexSubImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L18063)
+- [`image\gpu\glCompressedTexSubImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L21076)
 
-  **Call shape [`glCompressedTexSubImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L18063):**
+  **Call shape [`glCompressedTexSubImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L21076):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage3DARB(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_imageSize input_data)
@@ -1426,9 +1426,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4326c9f127aae82e).
 
-- [`image\gpu\glCompressedTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18034)
+- [`image\gpu\glCompressedTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L21105)
 
-  **Call shape [`glCompressedTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18034):**
+  **Call shape [`glCompressedTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L21105):**
 
   ```lm2
   image\gpu\sdl\glCompressedTexSubImage3DOES(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_imageSize input_data)
@@ -1440,9 +1440,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0f77b6ee534fe3af).
 
-- [`image\gpu\glCompressedTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L29870)
+- [`image\gpu\glCompressedTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L33649)
 
-  **Call shape [`glCompressedTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L29870):**
+  **Call shape [`glCompressedTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L33649):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureImage1DEXT(input_texture input_target input_level input_internalformat input_width input_border input_imageSize input_bits)
@@ -1454,9 +1454,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b2479304940fe20).
 
-- [`image\gpu\glCompressedTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L29896)
+- [`image\gpu\glCompressedTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L33675)
 
-  **Call shape [`glCompressedTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L29896):**
+  **Call shape [`glCompressedTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L33675):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureImage2DEXT(input_texture input_target input_level input_internalformat input_width input_height input_border input_imageSize input_bits)
@@ -1468,9 +1468,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2837a95e5353d80d).
 
-- [`image\gpu\glCompressedTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L29924)
+- [`image\gpu\glCompressedTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33703)
 
-  **Call shape [`glCompressedTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L29924):**
+  **Call shape [`glCompressedTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33703):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureImage3DEXT(input_texture input_target input_level input_internalformat input_width input_height input_depth input_border input_imageSize input_bits)
@@ -1482,9 +1482,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_666070788b003fb9).
 
-- [`image\gpu\glCompressedTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L34893)
+- [`image\gpu\glCompressedTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L39059)
 
-  **Call shape [`glCompressedTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L34893):**
+  **Call shape [`glCompressedTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L39059):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureSubImage1D(input_texture input_level input_xoffset input_width input_format input_imageSize input_data)
@@ -1496,9 +1496,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0afd3293abe03481).
 
-- [`image\gpu\glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30370)
+- [`image\gpu\glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34149)
 
-  **Call shape [`glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30370):**
+  **Call shape [`glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34149):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureSubImage1DEXT(input_texture input_target input_level input_xoffset input_width input_format input_imageSize input_bits)
@@ -1510,9 +1510,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1811d26bb35f83b).
 
-- [`image\gpu\glCompressedTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L34823)
+- [`image\gpu\glCompressedTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L39005)
 
-  **Call shape [`glCompressedTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L34823):**
+  **Call shape [`glCompressedTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L39005):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureSubImage2D(input_texture input_level input_xoffset input_yoffset input_width input_height input_format input_imageSize input_data)
@@ -1524,9 +1524,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc27f0454ad562ef).
 
-- [`image\gpu\glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30294)
+- [`image\gpu\glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34101)
 
-  **Call shape [`glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30294):**
+  **Call shape [`glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34101):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureSubImage2DEXT(input_texture input_target input_level input_xoffset input_yoffset input_width input_height input_format input_imageSize input_bits)
@@ -1538,9 +1538,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8606f3df95ee99b).
 
-- [`image\gpu\glCompressedTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L34687)
+- [`image\gpu\glCompressedTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L38909)
 
-  **Call shape [`glCompressedTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L34687):**
+  **Call shape [`glCompressedTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L38909):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureSubImage3D(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_imageSize input_data)
@@ -1552,9 +1552,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19ba1a3576606587).
 
-- [`image\gpu\glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30135)
+- [`image\gpu\glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33882)
 
-  **Call shape [`glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30135):**
+  **Call shape [`glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33882):**
 
   ```lm2
   image\gpu\sdl\glCompressedTextureSubImage3DEXT(input_texture input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_imageSize input_bits)
@@ -1566,9 +1566,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c25954c80f64ec6a).
 
-- [`image\gpu\glCopyImageSubData`](../../docs/core_catalog/bindings/image.lm2#L30266)
+- [`image\gpu\glCopyImageSubData`](../../docs/core_catalog/bindings/image.lm2#L34008)
 
-  **Call shape [`glCopyImageSubData`](../../docs/core_catalog/bindings/image.lm2#L30266):**
+  **Call shape [`glCopyImageSubData`](../../docs/core_catalog/bindings/image.lm2#L34008):**
 
   ```lm2
   image\gpu\sdl\glCopyImageSubData(input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth)
@@ -1580,9 +1580,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a59c15e7b8094972).
 
-- [`image\gpu\glCopyImageSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L30173)
+- [`image\gpu\glCopyImageSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L33952)
 
-  **Call shape [`glCopyImageSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L30173):**
+  **Call shape [`glCopyImageSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L33952):**
 
   ```lm2
   image\gpu\sdl\glCopyImageSubDataEXT(input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth)
@@ -1594,9 +1594,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a556290f12d52baa).
 
-- [`image\gpu\glCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30229)
+- [`image\gpu\glCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L34045)
 
-  **Call shape [`glCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30229):**
+  **Call shape [`glCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L34045):**
 
   ```lm2
   image\gpu\sdl\glCopyImageSubDataNV(input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_width input_height input_depth)
@@ -1608,9 +1608,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_704be78c571010c6).
 
-- [`image\gpu\glCopyImageSubDataOES`](../../docs/core_catalog/bindings/image.lm2#L30192)
+- [`image\gpu\glCopyImageSubDataOES`](../../docs/core_catalog/bindings/image.lm2#L33971)
 
-  **Call shape [`glCopyImageSubDataOES`](../../docs/core_catalog/bindings/image.lm2#L30192):**
+  **Call shape [`glCopyImageSubDataOES`](../../docs/core_catalog/bindings/image.lm2#L33971):**
 
   ```lm2
   image\gpu\sdl\glCopyImageSubDataOES(input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth)
@@ -1622,9 +1622,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23caf3cb8c9680ab).
 
-- [`image\gpu\glCopyMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13349)
+- [`image\gpu\glCopyMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15378)
 
-  **Call shape [`glCopyMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13349):**
+  **Call shape [`glCopyMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15378):**
 
   ```lm2
   image\gpu\sdl\glCopyMultiTexImage1DEXT(input_texunit input_target input_level input_internalformat input_x input_y input_width input_border)
@@ -1636,9 +1636,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_feb5959378ce68d5).
 
-- [`image\gpu\glCopyMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13375)
+- [`image\gpu\glCopyMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15404)
 
-  **Call shape [`glCopyMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13375):**
+  **Call shape [`glCopyMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15404):**
 
   ```lm2
   image\gpu\sdl\glCopyMultiTexImage2DEXT(input_texunit input_target input_level input_internalformat input_x input_y input_width input_height input_border)
@@ -1650,9 +1650,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ad5bcc49a2448c7).
 
-- [`image\gpu\glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13565)
+- [`image\gpu\glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15594)
 
-  **Call shape [`glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13565):**
+  **Call shape [`glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L15594):**
 
   ```lm2
   image\gpu\sdl\glCopyMultiTexSubImage1DEXT(input_texunit input_target input_level input_xoffset input_x input_y input_width)
@@ -1664,9 +1664,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f0c1bf9fec1105d).
 
-- [`image\gpu\glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13543)
+- [`image\gpu\glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15572)
 
-  **Call shape [`glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13543):**
+  **Call shape [`glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15572):**
 
   ```lm2
   image\gpu\sdl\glCopyMultiTexSubImage2DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_x input_y input_width input_height)
@@ -1678,9 +1678,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ada8c6d069cb1053).
 
-- [`image\gpu\glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13517)
+- [`image\gpu\glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15546)
 
-  **Call shape [`glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13517):**
+  **Call shape [`glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L15546):**
 
   ```lm2
   image\gpu\sdl\glCopyMultiTexSubImage3DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_zoffset input_x input_y input_width input_height)
@@ -1692,9 +1692,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc7d91b0a011fb19).
 
-- [`image\gpu\glCopyTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L17190)
+- [`image\gpu\glCopyTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L19899)
 
-  **Call shape [`glCopyTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L17190):**
+  **Call shape [`glCopyTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L19899):**
 
   ```lm2
   image\gpu\sdl\glCopyTexImage1D(input_target input_level input_internalformat input_x input_y input_width input_border)
@@ -1706,9 +1706,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1c020da1ad1d0ad).
 
-- [`image\gpu\glCopyTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L17211)
+- [`image\gpu\glCopyTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19872)
 
-  **Call shape [`glCopyTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L17211):**
+  **Call shape [`glCopyTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19872):**
 
   ```lm2
   image\gpu\sdl\glCopyTexImage1DEXT(input_target input_level input_internalformat input_x input_y input_width input_border)
@@ -1720,9 +1720,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b758f426711a0819).
 
-- [`image\gpu\glCopyTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L17258)
+- [`image\gpu\glCopyTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L19966)
 
-  **Call shape [`glCopyTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L17258):**
+  **Call shape [`glCopyTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L19966):**
 
   ```lm2
   image\gpu\sdl\glCopyTexImage2D(input_target input_level input_internalformat input_x input_y input_width input_height input_border)
@@ -1734,9 +1734,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf8c263b9b08140a).
 
-- [`image\gpu\glCopyTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L17235)
+- [`image\gpu\glCopyTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19933)
 
-  **Call shape [`glCopyTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L17235):**
+  **Call shape [`glCopyTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19933):**
 
   ```lm2
   image\gpu\sdl\glCopyTexImage2DEXT(input_target input_level input_internalformat input_x input_y input_width input_height input_border)
@@ -1748,9 +1748,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba801cca02a7d6c8).
 
-- [`image\gpu\glCopyTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L18004)
+- [`image\gpu\glCopyTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L20824)
 
-  **Call shape [`glCopyTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L18004):**
+  **Call shape [`glCopyTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L20824):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage1D(input_target input_level input_xoffset input_x input_y input_width)
@@ -1762,9 +1762,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cc37fd6cc2e5d91).
 
-- [`image\gpu\glCopyTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L17985)
+- [`image\gpu\glCopyTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L20803)
 
-  **Call shape [`glCopyTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L17985):**
+  **Call shape [`glCopyTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L20803):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage1DEXT(input_target input_level input_xoffset input_x input_y input_width)
@@ -1776,9 +1776,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7125bc3f673443d5).
 
-- [`image\gpu\glCopyTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L17899)
+- [`image\gpu\glCopyTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L20715)
 
-  **Call shape [`glCopyTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L17899):**
+  **Call shape [`glCopyTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L20715):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage2D(input_target input_level input_xoffset input_yoffset input_x input_y input_width input_height)
@@ -1790,9 +1790,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3c9cb8e83f474fb).
 
-- [`image\gpu\glCopyTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L17876)
+- [`image\gpu\glCopyTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L20686)
 
-  **Call shape [`glCopyTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L17876):**
+  **Call shape [`glCopyTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L20686):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage2DEXT(input_target input_level input_xoffset input_yoffset input_x input_y input_width input_height)
@@ -1804,9 +1804,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb41454e119efb9c).
 
-- [`image\gpu\glCopyTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L17827)
+- [`image\gpu\glCopyTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L20631)
 
-  **Call shape [`glCopyTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L17827):**
+  **Call shape [`glCopyTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L20631):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage3D(input_target input_level input_xoffset input_yoffset input_zoffset input_x input_y input_width input_height)
@@ -1818,9 +1818,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64a72e6f14b1f8a6).
 
-- [`image\gpu\glCopyTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L17802)
+- [`image\gpu\glCopyTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20602)
 
-  **Call shape [`glCopyTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L17802):**
+  **Call shape [`glCopyTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20602):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage3DEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_x input_y input_width input_height)
@@ -1832,9 +1832,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd7cc8849b29bfa3).
 
-- [`image\gpu\glCopyTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L17852)
+- [`image\gpu\glCopyTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20656)
 
-  **Call shape [`glCopyTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L17852):**
+  **Call shape [`glCopyTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L20656):**
 
   ```lm2
   image\gpu\sdl\glCopyTexSubImage3DOES(input_target input_level input_xoffset input_yoffset input_zoffset input_x input_y input_width input_height)
@@ -1846,9 +1846,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5a83cb64e0bf989).
 
-- [`image\gpu\glCopyTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L29820)
+- [`image\gpu\glCopyTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L33599)
 
-  **Call shape [`glCopyTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L29820):**
+  **Call shape [`glCopyTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L33599):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureImage1DEXT(input_texture input_target input_level input_internalformat input_x input_y input_width input_border)
@@ -1860,9 +1860,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04f56b594e951239).
 
-- [`image\gpu\glCopyTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L29846)
+- [`image\gpu\glCopyTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L33625)
 
-  **Call shape [`glCopyTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L29846):**
+  **Call shape [`glCopyTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L33625):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureImage2DEXT(input_texture input_target input_level input_internalformat input_x input_y input_width input_height input_border)
@@ -1874,9 +1874,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69fe1b13c02b3655).
 
-- [`image\gpu\glCopyTextureLevelsAPPLE`](../../docs/core_catalog/bindings/image.lm2#L39243)
+- [`image\gpu\glCopyTextureLevelsAPPLE`](../../docs/core_catalog/bindings/image.lm2#L43586)
 
-  **Call shape [`glCopyTextureLevelsAPPLE`](../../docs/core_catalog/bindings/image.lm2#L39243):**
+  **Call shape [`glCopyTextureLevelsAPPLE`](../../docs/core_catalog/bindings/image.lm2#L43586):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureLevelsAPPLE(input_destinationTexture input_sourceTexture input_sourceBaseLevel input_sourceLevelCount)
@@ -1888,9 +1888,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae4e6e15975c7258).
 
-- [`image\gpu\glCopyTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L34569)
+- [`image\gpu\glCopyTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L38690)
 
-  **Call shape [`glCopyTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L34569):**
+  **Call shape [`glCopyTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L38690):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureSubImage1D(input_texture input_level input_xoffset input_x input_y input_width)
@@ -1902,9 +1902,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef62f702b8b56f5b).
 
-- [`image\gpu\glCopyTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30071)
+- [`image\gpu\glCopyTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L33850)
 
-  **Call shape [`glCopyTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30071):**
+  **Call shape [`glCopyTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L33850):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureSubImage1DEXT(input_texture input_target input_level input_xoffset input_x input_y input_width)
@@ -1916,9 +1916,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a7445ae904a6f95).
 
-- [`image\gpu\glCopyTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L34517)
+- [`image\gpu\glCopyTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L38637)
 
-  **Call shape [`glCopyTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L34517):**
+  **Call shape [`glCopyTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L38637):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureSubImage2D(input_texture input_level input_xoffset input_yoffset input_x input_y input_width input_height)
@@ -1930,9 +1930,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_99bd81b6fbc1aee4).
 
-- [`image\gpu\glCopyTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30049)
+- [`image\gpu\glCopyTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L33828)
 
-  **Call shape [`glCopyTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30049):**
+  **Call shape [`glCopyTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L33828):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureSubImage2DEXT(input_texture input_target input_level input_xoffset input_yoffset input_x input_y input_width input_height)
@@ -1944,9 +1944,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cf1d46a9f254d31).
 
-- [`image\gpu\glCopyTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L34493)
+- [`image\gpu\glCopyTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L38610)
 
-  **Call shape [`glCopyTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L34493):**
+  **Call shape [`glCopyTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L38610):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureSubImage3D(input_texture input_level input_xoffset input_yoffset input_zoffset input_x input_y input_width input_height)
@@ -1958,9 +1958,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5749f43f4ebbd7e5).
 
-- [`image\gpu\glCopyTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30023)
+- [`image\gpu\glCopyTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33802)
 
-  **Call shape [`glCopyTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30023):**
+  **Call shape [`glCopyTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33802):**
 
   ```lm2
   image\gpu\sdl\glCopyTextureSubImage3DEXT(input_texture input_target input_level input_xoffset input_yoffset input_zoffset input_x input_y input_width input_height)
@@ -1972,9 +1972,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c14ea1223d58a56).
 
-- [`image\gpu\glEGLImageTargetTexture2DOES`](../../docs/core_catalog/bindings/image.lm2#L11906)
+- [`image\gpu\glEGLImageTargetTexture2DOES`](../../docs/core_catalog/bindings/image.lm2#L13800)
 
-  **Call shape [`glEGLImageTargetTexture2DOES`](../../docs/core_catalog/bindings/image.lm2#L11906):**
+  **Call shape [`glEGLImageTargetTexture2DOES`](../../docs/core_catalog/bindings/image.lm2#L13800):**
 
   ```lm2
   image\gpu\sdl\glEGLImageTargetTexture2DOES(input_target input_image)
@@ -1986,9 +1986,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9b8b3dd06b3b20d).
 
-- [`image\gpu\glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/bindings/image.lm2#L29960)
+- [`image\gpu\glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/bindings/image.lm2#L33739)
 
-  **Call shape [`glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/bindings/image.lm2#L29960):**
+  **Call shape [`glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/bindings/image.lm2#L33739):**
 
   ```lm2
   image\gpu\sdl\glExtGetTexLevelParameterivQCOM(input_texture input_face input_level input_pname input_params)
@@ -2000,9 +2000,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f9d1761c0907179).
 
-- [`image\gpu\glExtGetTexSubImageQCOM`](../../docs/core_catalog/bindings/image.lm2#L18093)
+- [`image\gpu\glExtGetTexSubImageQCOM`](../../docs/core_catalog/bindings/image.lm2#L21043)
 
-  **Call shape [`glExtGetTexSubImageQCOM`](../../docs/core_catalog/bindings/image.lm2#L18093):**
+  **Call shape [`glExtGetTexSubImageQCOM`](../../docs/core_catalog/bindings/image.lm2#L21043):**
 
   ```lm2
   image\gpu\sdl\glExtGetTexSubImageQCOM(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_texels)
@@ -2014,9 +2014,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec2b1633d0ba1890).
 
-- [`image\gpu\glExtGetTexturesQCOM`](../../docs/core_catalog/bindings/image.lm2#L41705)
+- [`image\gpu\glExtGetTexturesQCOM`](../../docs/core_catalog/bindings/image.lm2#L45933)
 
-  **Call shape [`glExtGetTexturesQCOM`](../../docs/core_catalog/bindings/image.lm2#L41705):**
+  **Call shape [`glExtGetTexturesQCOM`](../../docs/core_catalog/bindings/image.lm2#L45933):**
 
   ```lm2
   image\gpu\sdl\glExtGetTexturesQCOM(input_textures input_maxTextures input_numTextures)
@@ -2028,9 +2028,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b51349d9d14b4b29).
 
-- [`image\gpu\glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L13972)
+- [`image\gpu\glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L16031)
 
-  **Call shape [`glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L13972):**
+  **Call shape [`glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L16031):**
 
   ```lm2
   image\gpu\sdl\glGetCompressedMultiTexImageEXT(input_texunit input_target input_lod input_img)
@@ -2042,9 +2042,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_575db8714f13482d).
 
-- [`image\gpu\glGetCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L18923)
+- [`image\gpu\glGetCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L21826)
 
-  **Call shape [`glGetCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L18923):**
+  **Call shape [`glGetCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L21826):**
 
   ```lm2
   image\gpu\sdl\glGetCompressedTexImage(input_target input_lod input_img)
@@ -2056,9 +2056,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_89065a9af16b915b).
 
-- [`image\gpu\glGetCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L18881)
+- [`image\gpu\glGetCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L21776)
 
-  **Call shape [`glGetCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L18881):**
+  **Call shape [`glGetCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L21776):**
 
   ```lm2
   image\gpu\sdl\glGetCompressedTexImageARB(input_target input_level input_img)
@@ -2070,9 +2070,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_896a46bc335dd529).
 
-- [`image\gpu\glGetCompressedTextureImage`](../../docs/core_catalog/bindings/image.lm2#L35789)
+- [`image\gpu\glGetCompressedTextureImage`](../../docs/core_catalog/bindings/image.lm2#L39517)
 
-  **Call shape [`glGetCompressedTextureImage`](../../docs/core_catalog/bindings/image.lm2#L35789):**
+  **Call shape [`glGetCompressedTextureImage`](../../docs/core_catalog/bindings/image.lm2#L39517):**
 
   ```lm2
   image\gpu\sdl\glGetCompressedTextureImage(input_texture input_level input_bufSize input_pixels)
@@ -2084,9 +2084,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_77f8dc3ed971ac6e).
 
-- [`image\gpu\glGetCompressedTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L30536)
+- [`image\gpu\glGetCompressedTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L34267)
 
-  **Call shape [`glGetCompressedTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L30536):**
+  **Call shape [`glGetCompressedTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L34267):**
 
   ```lm2
   image\gpu\sdl\glGetCompressedTextureImageEXT(input_texture input_target input_lod input_img)
@@ -2098,9 +2098,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_851a74cbec4ef628).
 
-- [`image\gpu\glGetCompressedTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L34797)
+- [`image\gpu\glGetCompressedTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L38943)
 
-  **Call shape [`glGetCompressedTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L34797):**
+  **Call shape [`glGetCompressedTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L38943):**
 
   ```lm2
   image\gpu\sdl\glGetCompressedTextureSubImage(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_bufSize input_pixels)
@@ -2112,9 +2112,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_460f408d319c72f6).
 
-- [`image\gpu\glGetDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L24256)
+- [`image\gpu\glGetDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L26499)
 
-  **Call shape [`glGetDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L24256):**
+  **Call shape [`glGetDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L26499):**
 
   ```lm2
   image\gpu\sdl\glGetDetailTexFuncSGIS(input_target input_points)
@@ -2126,9 +2126,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa4274070022c4c7).
 
-- [`image\gpu\glGetImageHandleARB`](../../docs/core_catalog/bindings/image.lm2#L33614)
+- [`image\gpu\glGetImageHandleARB`](../../docs/core_catalog/bindings/image.lm2#L37647)
 
-  **Call shape [`glGetImageHandleARB`](../../docs/core_catalog/bindings/image.lm2#L33614):**
+  **Call shape [`glGetImageHandleARB`](../../docs/core_catalog/bindings/image.lm2#L37647):**
 
   ```lm2
   image\gpu\sdl\glGetImageHandleARB(input_texture input_level input_layered input_layer input_format)
@@ -2140,9 +2140,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76772b5304a4ee29).
 
-- [`image\gpu\glGetImageHandleNV`](../../docs/core_catalog/bindings/image.lm2#L33623)
+- [`image\gpu\glGetImageHandleNV`](../../docs/core_catalog/bindings/image.lm2#L37656)
 
-  **Call shape [`glGetImageHandleNV`](../../docs/core_catalog/bindings/image.lm2#L33623):**
+  **Call shape [`glGetImageHandleNV`](../../docs/core_catalog/bindings/image.lm2#L37656):**
 
   ```lm2
   image\gpu\sdl\glGetImageHandleNV(input_texture input_level input_layered input_layer input_format)
@@ -2154,9 +2154,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8acdd5c9f1b9c8c6).
 
-- [`image\gpu\glGetImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L15718)
+- [`image\gpu\glGetImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L17517)
 
-  **Call shape [`glGetImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L15718):**
+  **Call shape [`glGetImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L17517):**
 
   ```lm2
   image\gpu\sdl\glGetImageTransformParameterfvHP(input_target input_pname input_params)
@@ -2168,9 +2168,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a421750c24ae08c).
 
-- [`image\gpu\glGetImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L15987)
+- [`image\gpu\glGetImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L17832)
 
-  **Call shape [`glGetImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L15987):**
+  **Call shape [`glGetImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L17832):**
 
   ```lm2
   image\gpu\sdl\glGetImageTransformParameterivHP(input_target input_pname input_params)
@@ -2182,9 +2182,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e6f5336c28b006d).
 
-- [`image\gpu\glGetMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12773)
+- [`image\gpu\glGetMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14565)
 
-  **Call shape [`glGetMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12773):**
+  **Call shape [`glGetMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14565):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexEnvfvEXT(input_texunit input_target input_pname input_params)
@@ -2196,9 +2196,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d4ac6decd0a3af6).
 
-- [`image\gpu\glGetMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L12850)
+- [`image\gpu\glGetMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L14644)
 
-  **Call shape [`glGetMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L12850):**
+  **Call shape [`glGetMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L14644):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexEnvivEXT(input_texunit input_target input_pname input_params)
@@ -2210,9 +2210,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1fb7294b67a7ec8).
 
-- [`image\gpu\glGetMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L13325)
+- [`image\gpu\glGetMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L15354)
 
-  **Call shape [`glGetMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L13325):**
+  **Call shape [`glGetMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L15354):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexImageEXT(input_texunit input_target input_level input_format input_type input_pixels)
@@ -2224,9 +2224,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_110cb6f02ad6df9f).
 
-- [`image\gpu\glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13471)
+- [`image\gpu\glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15500)
 
-  **Call shape [`glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13471):**
+  **Call shape [`glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L15500):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexLevelParameterfvEXT(input_texunit input_target input_level input_pname input_params)
@@ -2238,9 +2238,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08c6491daece8a35).
 
-- [`image\gpu\glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13489)
+- [`image\gpu\glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15518)
 
-  **Call shape [`glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13489):**
+  **Call shape [`glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L15518):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexLevelParameterivEXT(input_texunit input_target input_level input_pname input_params)
@@ -2252,9 +2252,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a501aee2a9cd973).
 
-- [`image\gpu\glGetMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L12858)
+- [`image\gpu\glGetMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L14652)
 
-  **Call shape [`glGetMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L12858):**
+  **Call shape [`glGetMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L14652):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexParameterIivEXT(input_texunit input_target input_pname input_params)
@@ -2266,9 +2266,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31f43cbb881b6e37).
 
-- [`image\gpu\glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L12882)
+- [`image\gpu\glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L14676)
 
-  **Call shape [`glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L12882):**
+  **Call shape [`glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L14676):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexParameterIuivEXT(input_texunit input_target input_pname input_params)
@@ -2280,9 +2280,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27c9e38ce718c9f2).
 
-- [`image\gpu\glGetMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12781)
+- [`image\gpu\glGetMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14573)
 
-  **Call shape [`glGetMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L12781):**
+  **Call shape [`glGetMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L14573):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexParameterfvEXT(input_texunit input_target input_pname input_params)
@@ -2294,9 +2294,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be1f9c24dd38111c).
 
-- [`image\gpu\glGetMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L12866)
+- [`image\gpu\glGetMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L14660)
 
-  **Call shape [`glGetMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L12866):**
+  **Call shape [`glGetMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L14660):**
 
   ```lm2
   image\gpu\sdl\glGetMultiTexParameterivEXT(input_texunit input_target input_pname input_params)
@@ -2308,9 +2308,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_947fdf77e387b623).
 
-- [`image\gpu\glGetSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L24262)
+- [`image\gpu\glGetSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L26505)
 
-  **Call shape [`glGetSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L24262):**
+  **Call shape [`glGetSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L26505):**
 
   ```lm2
   image\gpu\sdl\glGetSharpenTexFuncSGIS(input_target input_points)
@@ -2322,9 +2322,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebcc0cb6417733a3).
 
-- [`image\gpu\glGetTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L24217)
+- [`image\gpu\glGetTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L26459)
 
-  **Call shape [`glGetTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L24217):**
+  **Call shape [`glGetTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L26459):**
 
   ```lm2
   image\gpu\sdl\glGetTexBumpParameterfvATI(input_pname input_param)
@@ -2336,9 +2336,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14304889396efaec).
 
-- [`image\gpu\glGetTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L24274)
+- [`image\gpu\glGetTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L26517)
 
-  **Call shape [`glGetTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L24274):**
+  **Call shape [`glGetTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L26517):**
 
   ```lm2
   image\gpu\sdl\glGetTexBumpParameterivATI(input_pname input_param)
@@ -2350,9 +2350,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c0d3158cb3ca8de).
 
-- [`image\gpu\glGetTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L15780)
+- [`image\gpu\glGetTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L17594)
 
-  **Call shape [`glGetTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L15780):**
+  **Call shape [`glGetTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L17594):**
 
   ```lm2
   image\gpu\sdl\glGetTexEnvfv(input_target input_pname input_params)
@@ -2364,9 +2364,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f34cab23432d4db2).
 
-- [`image\gpu\glGetTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L16098)
+- [`image\gpu\glGetTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L17988)
 
-  **Call shape [`glGetTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L16098):**
+  **Call shape [`glGetTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L17988):**
 
   ```lm2
   image\gpu\sdl\glGetTexEnviv(input_target input_pname input_params)
@@ -2378,9 +2378,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24dad9d14ab6d72d).
 
-- [`image\gpu\glGetTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L15539)
+- [`image\gpu\glGetTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L17326)
 
-  **Call shape [`glGetTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L15539):**
+  **Call shape [`glGetTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L17326):**
 
   ```lm2
   image\gpu\sdl\glGetTexEnvxvOES(input_target input_pname input_params)
@@ -2392,9 +2392,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f46d9dc955d3e7c3).
 
-- [`image\gpu\glGetTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L15677)
+- [`image\gpu\glGetTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L17471)
 
-  **Call shape [`glGetTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L15677):**
+  **Call shape [`glGetTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L17471):**
 
   ```lm2
   image\gpu\sdl\glGetTexFilterFuncSGIS(input_target input_filter input_weights)
@@ -2406,9 +2406,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f185380322ea09bd).
 
-- [`image\gpu\glGetTexImage`](../../docs/core_catalog/bindings/image.lm2#L17168)
+- [`image\gpu\glGetTexImage`](../../docs/core_catalog/bindings/image.lm2#L19844)
 
-  **Call shape [`glGetTexImage`](../../docs/core_catalog/bindings/image.lm2#L17168):**
+  **Call shape [`glGetTexImage`](../../docs/core_catalog/bindings/image.lm2#L19844):**
 
   ```lm2
   image\gpu\sdl\glGetTexImage(input_target input_level input_format input_type input_pixels)
@@ -2420,9 +2420,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_056c89d16ffeea10).
 
-- [`image\gpu\glGetTexLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17582)
+- [`image\gpu\glGetTexLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L20334)
 
-  **Call shape [`glGetTexLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17582):**
+  **Call shape [`glGetTexLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L20334):**
 
   ```lm2
   image\gpu\sdl\glGetTexLevelParameterfv(input_target input_level input_pname input_params)
@@ -2434,9 +2434,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42e78ec2568a0183).
 
-- [`image\gpu\glGetTexLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17598)
+- [`image\gpu\glGetTexLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L20362)
 
-  **Call shape [`glGetTexLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17598):**
+  **Call shape [`glGetTexLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L20362):**
 
   ```lm2
   image\gpu\sdl\glGetTexLevelParameteriv(input_target input_level input_pname input_params)
@@ -2448,9 +2448,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_595b5711bf9959a0).
 
-- [`image\gpu\glGetTexLevelParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17566)
+- [`image\gpu\glGetTexLevelParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L20306)
 
-  **Call shape [`glGetTexLevelParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17566):**
+  **Call shape [`glGetTexLevelParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L20306):**
 
   ```lm2
   image\gpu\sdl\glGetTexLevelParameterxvOES(input_target input_level input_pname input_params)
@@ -2462,9 +2462,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fcd96bcbfae06fec).
 
-- [`image\gpu\glGetTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L16050)
+- [`image\gpu\glGetTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L17914)
 
-  **Call shape [`glGetTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L16050):**
+  **Call shape [`glGetTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L17914):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterIiv(input_target input_pname input_params)
@@ -2476,9 +2476,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3da97aba84a458de).
 
-- [`image\gpu\glGetTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L16057)
+- [`image\gpu\glGetTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L17932)
 
-  **Call shape [`glGetTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L16057):**
+  **Call shape [`glGetTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L17932):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterIivEXT(input_target input_pname input_params)
@@ -2490,9 +2490,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0449ac105254fe61).
 
-- [`image\gpu\glGetTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L16125)
+- [`image\gpu\glGetTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L18037)
 
-  **Call shape [`glGetTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L16125):**
+  **Call shape [`glGetTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L18037):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterIivOES(input_target input_pname input_params)
@@ -2504,9 +2504,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cfc5ba18da63bfe).
 
-- [`image\gpu\glGetTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L16208)
+- [`image\gpu\glGetTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L18140)
 
-  **Call shape [`glGetTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L16208):**
+  **Call shape [`glGetTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L18140):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterIuiv(input_target input_pname input_params)
@@ -2518,9 +2518,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_baec9f44de5d811c).
 
-- [`image\gpu\glGetTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L16215)
+- [`image\gpu\glGetTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L18158)
 
-  **Call shape [`glGetTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L16215):**
+  **Call shape [`glGetTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L18158):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterIuivEXT(input_target input_pname input_params)
@@ -2532,9 +2532,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ba580f95132759c).
 
-- [`image\gpu\glGetTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L16228)
+- [`image\gpu\glGetTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L18182)
 
-  **Call shape [`glGetTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L16228):**
+  **Call shape [`glGetTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L18182):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterIuivOES(input_target input_pname input_params)
@@ -2546,9 +2546,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f334e911897cc240).
 
-- [`image\gpu\glGetTexParameterPointervAPPLE`](../../docs/core_catalog/bindings/image.lm2#L16270)
+- [`image\gpu\glGetTexParameterPointervAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18823)
 
-  **Call shape [`glGetTexParameterPointervAPPLE`](../../docs/core_catalog/bindings/image.lm2#L16270):**
+  **Call shape [`glGetTexParameterPointervAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18823):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterPointervAPPLE(input_target input_pname input_params)
@@ -2560,9 +2560,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2faaacb1a9f299b6).
 
-- [`image\gpu\glGetTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15787)
+- [`image\gpu\glGetTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17612)
 
-  **Call shape [`glGetTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L15787):**
+  **Call shape [`glGetTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17612):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterfv(input_target input_pname input_params)
@@ -2574,9 +2574,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3f1892fbedee16).
 
-- [`image\gpu\glGetTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16105)
+- [`image\gpu\glGetTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18006)
 
-  **Call shape [`glGetTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16105):**
+  **Call shape [`glGetTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L18006):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameteriv(input_target input_pname input_params)
@@ -2588,9 +2588,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20989085f3f3afd4).
 
-- [`image\gpu\glGetTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15546)
+- [`image\gpu\glGetTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17333)
 
-  **Call shape [`glGetTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15546):**
+  **Call shape [`glGetTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L17333):**
 
   ```lm2
   image\gpu\sdl\glGetTexParameterxvOES(input_target input_pname input_params)
@@ -2602,9 +2602,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86a8250c9383644b).
 
-- [`image\gpu\glGetTextureHandleARB`](../../docs/core_catalog/bindings/image.lm2#L7515)
+- [`image\gpu\glGetTextureHandleARB`](../../docs/core_catalog/bindings/image.lm2#L9484)
 
-  **Call shape [`glGetTextureHandleARB`](../../docs/core_catalog/bindings/image.lm2#L7515):**
+  **Call shape [`glGetTextureHandleARB`](../../docs/core_catalog/bindings/image.lm2#L9484):**
 
   ```lm2
   image\gpu\sdl\glGetTextureHandleARB(input_texture)
@@ -2616,9 +2616,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a61881f9d762ea25).
 
-- [`image\gpu\glGetTextureHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L7548)
+- [`image\gpu\glGetTextureHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L9517)
 
-  **Call shape [`glGetTextureHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L7548):**
+  **Call shape [`glGetTextureHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L9517):**
 
   ```lm2
   image\gpu\sdl\glGetTextureHandleIMG(input_texture)
@@ -2630,9 +2630,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44a7b9a71825f93f).
 
-- [`image\gpu\glGetTextureHandleNV`](../../docs/core_catalog/bindings/image.lm2#L7520)
+- [`image\gpu\glGetTextureHandleNV`](../../docs/core_catalog/bindings/image.lm2#L9489)
 
-  **Call shape [`glGetTextureHandleNV`](../../docs/core_catalog/bindings/image.lm2#L7520):**
+  **Call shape [`glGetTextureHandleNV`](../../docs/core_catalog/bindings/image.lm2#L9489):**
 
   ```lm2
   image\gpu\sdl\glGetTextureHandleNV(input_texture)
@@ -2644,9 +2644,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a3aa0d682ece619).
 
-- [`image\gpu\glGetTextureImage`](../../docs/core_catalog/bindings/image.lm2#L33863)
+- [`image\gpu\glGetTextureImage`](../../docs/core_catalog/bindings/image.lm2#L37929)
 
-  **Call shape [`glGetTextureImage`](../../docs/core_catalog/bindings/image.lm2#L33863):**
+  **Call shape [`glGetTextureImage`](../../docs/core_catalog/bindings/image.lm2#L37929):**
 
   ```lm2
   image\gpu\sdl\glGetTextureImage(input_texture input_level input_format input_type input_bufSize input_pixels)
@@ -2658,9 +2658,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb1c55506629b066).
 
-- [`image\gpu\glGetTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L29796)
+- [`image\gpu\glGetTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L33575)
 
-  **Call shape [`glGetTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L29796):**
+  **Call shape [`glGetTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L33575):**
 
   ```lm2
   image\gpu\sdl\glGetTextureImageEXT(input_texture input_target input_level input_format input_type input_pixels)
@@ -2672,9 +2672,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4c5b9e9b5e46618).
 
-- [`image\gpu\glGetTextureLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34042)
+- [`image\gpu\glGetTextureLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L38151)
 
-  **Call shape [`glGetTextureLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34042):**
+  **Call shape [`glGetTextureLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L38151):**
 
   ```lm2
   image\gpu\sdl\glGetTextureLevelParameterfv(input_texture input_level input_pname input_params)
@@ -2686,9 +2686,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_62eb6275bb3c66f3).
 
-- [`image\gpu\glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L29942)
+- [`image\gpu\glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33721)
 
-  **Call shape [`glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L29942):**
+  **Call shape [`glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33721):**
 
   ```lm2
   image\gpu\sdl\glGetTextureLevelParameterfvEXT(input_texture input_target input_level input_pname input_params)
@@ -2700,9 +2700,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cb7e33709a26a84).
 
-- [`image\gpu\glGetTextureLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34058)
+- [`image\gpu\glGetTextureLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L38172)
 
-  **Call shape [`glGetTextureLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34058):**
+  **Call shape [`glGetTextureLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L38172):**
 
   ```lm2
   image\gpu\sdl\glGetTextureLevelParameteriv(input_texture input_level input_pname input_params)
@@ -2714,9 +2714,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0171bd0eb41d5805).
 
-- [`image\gpu\glGetTextureLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L29977)
+- [`image\gpu\glGetTextureLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33756)
 
-  **Call shape [`glGetTextureLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L29977):**
+  **Call shape [`glGetTextureLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33756):**
 
   ```lm2
   image\gpu\sdl\glGetTextureLevelParameterivEXT(input_texture input_target input_level input_pname input_params)
@@ -2728,9 +2728,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d8c61e6d400133b).
 
-- [`image\gpu\glGetTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L32608)
+- [`image\gpu\glGetTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36203)
 
-  **Call shape [`glGetTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L32608):**
+  **Call shape [`glGetTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36203):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterIiv(input_texture input_pname input_params)
@@ -2742,9 +2742,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a1312b571813258).
 
-- [`image\gpu\glGetTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L29573)
+- [`image\gpu\glGetTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33282)
 
-  **Call shape [`glGetTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L29573):**
+  **Call shape [`glGetTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33282):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterIivEXT(input_texture input_target input_pname input_params)
@@ -2756,9 +2756,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_239130c538cdd3cd).
 
-- [`image\gpu\glGetTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L32856)
+- [`image\gpu\glGetTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36504)
 
-  **Call shape [`glGetTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L32856):**
+  **Call shape [`glGetTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36504):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterIuiv(input_texture input_pname input_params)
@@ -2770,9 +2770,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb38ca30bbc162ce).
 
-- [`image\gpu\glGetTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L29597)
+- [`image\gpu\glGetTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33306)
 
-  **Call shape [`glGetTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L29597):**
+  **Call shape [`glGetTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33306):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterIuivEXT(input_texture input_target input_pname input_params)
@@ -2784,9 +2784,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b54ff7cf1a1912b).
 
-- [`image\gpu\glGetTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L32228)
+- [`image\gpu\glGetTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L35762)
 
-  **Call shape [`glGetTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L32228):**
+  **Call shape [`glGetTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L35762):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterfv(input_texture input_pname input_params)
@@ -2798,9 +2798,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_497d3ca026a33dce).
 
-- [`image\gpu\glGetTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L29489)
+- [`image\gpu\glGetTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33193)
 
-  **Call shape [`glGetTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L29489):**
+  **Call shape [`glGetTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33193):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterfvEXT(input_texture input_target input_pname input_params)
@@ -2812,9 +2812,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_febb1a5afa9a0c08).
 
-- [`image\gpu\glGetTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L32615)
+- [`image\gpu\glGetTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36218)
 
-  **Call shape [`glGetTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L32615):**
+  **Call shape [`glGetTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36218):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameteriv(input_texture input_pname input_params)
@@ -2826,9 +2826,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ba9ba6ac6d68efa).
 
-- [`image\gpu\glGetTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L29581)
+- [`image\gpu\glGetTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33290)
 
-  **Call shape [`glGetTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L29581):**
+  **Call shape [`glGetTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33290):**
 
   ```lm2
   image\gpu\sdl\glGetTextureParameterivEXT(input_texture input_target input_pname input_params)
@@ -2840,9 +2840,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30a2a967cd1b7e51).
 
-- [`image\gpu\glGetTextureSamplerHandleARB`](../../docs/core_catalog/bindings/image.lm2#L7471)
+- [`image\gpu\glGetTextureSamplerHandleARB`](../../docs/core_catalog/bindings/image.lm2#L9440)
 
-  **Call shape [`glGetTextureSamplerHandleARB`](../../docs/core_catalog/bindings/image.lm2#L7471):**
+  **Call shape [`glGetTextureSamplerHandleARB`](../../docs/core_catalog/bindings/image.lm2#L9440):**
 
   ```lm2
   image\gpu\sdl\glGetTextureSamplerHandleARB(input_texture input_sampler)
@@ -2854,9 +2854,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8ba007f67ca6cfc).
 
-- [`image\gpu\glGetTextureSamplerHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L7488)
+- [`image\gpu\glGetTextureSamplerHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L9457)
 
-  **Call shape [`glGetTextureSamplerHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L7488):**
+  **Call shape [`glGetTextureSamplerHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L9457):**
 
   ```lm2
   image\gpu\sdl\glGetTextureSamplerHandleIMG(input_texture input_sampler)
@@ -2868,9 +2868,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19a00c3d4b9f24a1).
 
-- [`image\gpu\glGetTextureSamplerHandleNV`](../../docs/core_catalog/bindings/image.lm2#L7477)
+- [`image\gpu\glGetTextureSamplerHandleNV`](../../docs/core_catalog/bindings/image.lm2#L9446)
 
-  **Call shape [`glGetTextureSamplerHandleNV`](../../docs/core_catalog/bindings/image.lm2#L7477):**
+  **Call shape [`glGetTextureSamplerHandleNV`](../../docs/core_catalog/bindings/image.lm2#L9446):**
 
   ```lm2
   image\gpu\sdl\glGetTextureSamplerHandleNV(input_texture input_sampler)
@@ -2882,9 +2882,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_45d14a1de5997357).
 
-- [`image\gpu\glGetTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L34769)
+- [`image\gpu\glGetTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L38877)
 
-  **Call shape [`glGetTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L34769):**
+  **Call shape [`glGetTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L38877):**
 
   ```lm2
   image\gpu\sdl\glGetTextureSubImage(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_bufSize input_pixels)
@@ -2896,9 +2896,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02ab6b7d5aacc871).
 
-- [`image\gpu\glGetnCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L18717)
+- [`image\gpu\glGetnCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L21678)
 
-  **Call shape [`glGetnCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L18717):**
+  **Call shape [`glGetnCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L21678):**
 
   ```lm2
   image\gpu\sdl\glGetnCompressedTexImage(input_target input_lod input_bufSize input_pixels)
@@ -2910,9 +2910,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_553e5f44a8f87b0b).
 
-- [`image\gpu\glGetnCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L18702)
+- [`image\gpu\glGetnCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L21657)
 
-  **Call shape [`glGetnCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L18702):**
+  **Call shape [`glGetnCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L21657):**
 
   ```lm2
   image\gpu\sdl\glGetnCompressedTexImageARB(input_target input_lod input_bufSize input_img)
@@ -2924,9 +2924,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fb9ecb011b18950).
 
-- [`image\gpu\glGetnTexImage`](../../docs/core_catalog/bindings/image.lm2#L17150)
+- [`image\gpu\glGetnTexImage`](../../docs/core_catalog/bindings/image.lm2#L19812)
 
-  **Call shape [`glGetnTexImage`](../../docs/core_catalog/bindings/image.lm2#L17150):**
+  **Call shape [`glGetnTexImage`](../../docs/core_catalog/bindings/image.lm2#L19812):**
 
   ```lm2
   image\gpu\sdl\glGetnTexImage(input_target input_level input_format input_type input_bufSize input_pixels)
@@ -2938,9 +2938,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e81548512c2d521).
 
-- [`image\gpu\glGetnTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L17131)
+- [`image\gpu\glGetnTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L19779)
 
-  **Call shape [`glGetnTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L17131):**
+  **Call shape [`glGetnTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L19779):**
 
   ```lm2
   image\gpu\sdl\glGetnTexImageARB(input_target input_level input_format input_type input_bufSize input_img)
@@ -2952,9 +2952,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71acd1bd3b71c833).
 
-- [`image\gpu\glImageTransformParameterfHP`](../../docs/core_catalog/bindings/image.lm2#L13086)
+- [`image\gpu\glImageTransformParameterfHP`](../../docs/core_catalog/bindings/image.lm2#L15059)
 
-  **Call shape [`glImageTransformParameterfHP`](../../docs/core_catalog/bindings/image.lm2#L13086):**
+  **Call shape [`glImageTransformParameterfHP`](../../docs/core_catalog/bindings/image.lm2#L15059):**
 
   ```lm2
   image\gpu\sdl\glImageTransformParameterfHP(input_target input_pname input_param)
@@ -2966,9 +2966,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7608c53127c34d26).
 
-- [`image\gpu\glImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L15022)
+- [`image\gpu\glImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L18406)
 
-  **Call shape [`glImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L15022):**
+  **Call shape [`glImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L18406):**
 
   ```lm2
   image\gpu\sdl\glImageTransformParameterfvHP(input_target input_pname input_params)
@@ -2980,9 +2980,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00afb300ba2c27a1).
 
-- [`image\gpu\glImageTransformParameteriHP`](../../docs/core_catalog/bindings/image.lm2#L13239)
+- [`image\gpu\glImageTransformParameteriHP`](../../docs/core_catalog/bindings/image.lm2#L15244)
 
-  **Call shape [`glImageTransformParameteriHP`](../../docs/core_catalog/bindings/image.lm2#L13239):**
+  **Call shape [`glImageTransformParameteriHP`](../../docs/core_catalog/bindings/image.lm2#L15244):**
 
   ```lm2
   image\gpu\sdl\glImageTransformParameteriHP(input_target input_pname input_param)
@@ -2994,9 +2994,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0716ccfe1713fcf4).
 
-- [`image\gpu\glImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L15163)
+- [`image\gpu\glImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L18584)
 
-  **Call shape [`glImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L15163):**
+  **Call shape [`glImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L18584):**
 
   ```lm2
   image\gpu\sdl\glImageTransformParameterivHP(input_target input_pname input_params)
@@ -3008,9 +3008,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17e5f5ae56c6096).
 
-- [`image\gpu\glInvalidateTexImage`](../../docs/core_catalog/bindings/image.lm2#L33512)
+- [`image\gpu\glInvalidateTexImage`](../../docs/core_catalog/bindings/image.lm2#L37545)
 
-  **Call shape [`glInvalidateTexImage`](../../docs/core_catalog/bindings/image.lm2#L33512):**
+  **Call shape [`glInvalidateTexImage`](../../docs/core_catalog/bindings/image.lm2#L37545):**
 
   ```lm2
   image\gpu\sdl\glInvalidateTexImage(input_texture input_level)
@@ -3022,9 +3022,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_50a6e7d2906242e0).
 
-- [`image\gpu\glInvalidateTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L34711)
+- [`image\gpu\glInvalidateTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L38714)
 
-  **Call shape [`glInvalidateTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L34711):**
+  **Call shape [`glInvalidateTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L38714):**
 
   ```lm2
   image\gpu\sdl\glInvalidateTexSubImage(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth)
@@ -3036,9 +3036,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c53d38f3049b8169).
 
-- [`image\gpu\glIsImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7711)
+- [`image\gpu\glIsImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8267)
 
-  **Call shape [`glIsImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7711):**
+  **Call shape [`glIsImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8267):**
 
   ```lm2
   image\gpu\sdl\glIsImageHandleResidentARB(input_handle)
@@ -3050,9 +3050,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c24350ab0108bb89).
 
-- [`image\gpu\glIsImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7716)
+- [`image\gpu\glIsImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8272)
 
-  **Call shape [`glIsImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7716):**
+  **Call shape [`glIsImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8272):**
 
   ```lm2
   image\gpu\sdl\glIsImageHandleResidentNV(input_handle)
@@ -3064,9 +3064,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_abb8d5296f7faa7d).
 
-- [`image\gpu\glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L28288)
+- [`image\gpu\glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L31926)
 
-  **Call shape [`glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L28288):**
+  **Call shape [`glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L31926):**
 
   ```lm2
   image\gpu\sdl\glLGPUCopyImageSubDataNVX(input_sourceGpu input_destinationGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srxY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_width input_height input_depth)
@@ -3078,9 +3078,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_460f9388a6a31375).
 
-- [`image\gpu\glMakeImageHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7735)
+- [`image\gpu\glMakeImageHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8291)
 
-  **Call shape [`glMakeImageHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7735):**
+  **Call shape [`glMakeImageHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8291):**
 
   ```lm2
   image\gpu\sdl\glMakeImageHandleNonResidentARB(input_handle)
@@ -3092,9 +3092,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_960a1903036312e0).
 
-- [`image\gpu\glMakeImageHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7740)
+- [`image\gpu\glMakeImageHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8296)
 
-  **Call shape [`glMakeImageHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7740):**
+  **Call shape [`glMakeImageHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8296):**
 
   ```lm2
   image\gpu\sdl\glMakeImageHandleNonResidentNV(input_handle)
@@ -3106,9 +3106,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b548ef3f06fc0780).
 
-- [`image\gpu\glMakeImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L28149)
+- [`image\gpu\glMakeImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L31787)
 
-  **Call shape [`glMakeImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L28149):**
+  **Call shape [`glMakeImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L31787):**
 
   ```lm2
   image\gpu\sdl\glMakeImageHandleResidentARB(input_handle input_access)
@@ -3120,9 +3120,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05a7580b85aba4ca).
 
-- [`image\gpu\glMakeImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L28155)
+- [`image\gpu\glMakeImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L31793)
 
-  **Call shape [`glMakeImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L28155):**
+  **Call shape [`glMakeImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L31793):**
 
   ```lm2
   image\gpu\sdl\glMakeImageHandleResidentNV(input_handle input_access)
@@ -3145,11 +3145,11 @@ TextureRow:
 | `pname`, `params`, `value` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 | `texture_sampler_bindings`, `compute_pass`, `render_pass`, `first_slot`, `num_bindings`, `count` | Texture/sampler pairs, pass, first slot and binding/object count. |
 
-- [`image\gpu\BindGPUComputeSamplers`](../../docs/core_catalog/bindings/image.lm2#L41923)
+- [`image\gpu\BindGPUComputeSamplers`](../../docs/core_catalog/bindings/image.lm2#L46151)
 
   Binds texture-sampler pairs for use on the compute shader.
 
-  **Call shape [`SDL_BindGPUComputeSamplers`](../../docs/core_catalog/bindings/image.lm2#L41923):**
+  **Call shape [`SDL_BindGPUComputeSamplers`](../../docs/core_catalog/bindings/image.lm2#L46151):**
 
   ```lm2
   image\gpu\sdl\BindGPUComputeSamplers(input_compute_pass input_first_slot input_texture_sampler_bindings input_num_bindings)
@@ -3161,11 +3161,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64fbe637ed7a6f44).
 
-- [`image\gpu\BindGPUFragmentSamplers`](../../docs/core_catalog/bindings/image.lm2#L42621)
+- [`image\gpu\BindGPUFragmentSamplers`](../../docs/core_catalog/bindings/image.lm2#L46849)
 
   Binds texture-sampler pairs for use on the fragment shader.
 
-  **Call shape [`SDL_BindGPUFragmentSamplers`](../../docs/core_catalog/bindings/image.lm2#L42621):**
+  **Call shape [`SDL_BindGPUFragmentSamplers`](../../docs/core_catalog/bindings/image.lm2#L46849):**
 
   ```lm2
   image\gpu\sdl\BindGPUFragmentSamplers(input_render_pass input_first_slot input_texture_sampler_bindings input_num_bindings)
@@ -3177,11 +3177,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f742f57bdbca2f51).
 
-- [`image\gpu\BindGPUVertexSamplers`](../../docs/core_catalog/bindings/image.lm2#L42630)
+- [`image\gpu\BindGPUVertexSamplers`](../../docs/core_catalog/bindings/image.lm2#L46858)
 
   Binds texture-sampler pairs for use on the vertex shader.
 
-  **Call shape [`SDL_BindGPUVertexSamplers`](../../docs/core_catalog/bindings/image.lm2#L42630):**
+  **Call shape [`SDL_BindGPUVertexSamplers`](../../docs/core_catalog/bindings/image.lm2#L46858):**
 
   ```lm2
   image\gpu\sdl\BindGPUVertexSamplers(input_render_pass input_first_slot input_texture_sampler_bindings input_num_bindings)
@@ -3193,9 +3193,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c0792e9d1a3f7fc).
 
-- [`image\gpu\glBindSampler`](../../docs/core_catalog/bindings/image.lm2#L7559)
+- [`image\gpu\glBindSampler`](../../docs/core_catalog/bindings/image.lm2#L9528)
 
-  **Call shape [`glBindSampler`](../../docs/core_catalog/bindings/image.lm2#L7559):**
+  **Call shape [`glBindSampler`](../../docs/core_catalog/bindings/image.lm2#L9528):**
 
   ```lm2
   image\gpu\sdl\glBindSampler(input_unit input_sampler)
@@ -3207,9 +3207,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fda5900722909be6).
 
-- [`image\gpu\glBindSamplers`](../../docs/core_catalog/bindings/image.lm2#L37766)
+- [`image\gpu\glBindSamplers`](../../docs/core_catalog/bindings/image.lm2#L42233)
 
-  **Call shape [`glBindSamplers`](../../docs/core_catalog/bindings/image.lm2#L37766):**
+  **Call shape [`glBindSamplers`](../../docs/core_catalog/bindings/image.lm2#L42233):**
 
   ```lm2
   image\gpu\sdl\glBindSamplers(input_first input_count input_samplers)
@@ -3221,9 +3221,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb5cdab2eb0865d5).
 
-- [`image\gpu\glBindTextureUnitParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4029)
+- [`image\gpu\glBindTextureUnitParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5600)
 
-  **Call shape [`glBindTextureUnitParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4029):**
+  **Call shape [`glBindTextureUnitParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5600):**
 
   ```lm2
   image\gpu\sdl\glBindTextureUnitParameterEXT(input_unit input_value)
@@ -3235,9 +3235,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11de87cadf548f16).
 
-- [`image\gpu\glGetSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L32542)
+- [`image\gpu\glGetSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36119)
 
-  **Call shape [`glGetSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L32542):**
+  **Call shape [`glGetSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L36119):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterIiv(input_sampler input_pname input_params)
@@ -3249,9 +3249,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_173e6b147a0c3e14).
 
-- [`image\gpu\glGetSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L32562)
+- [`image\gpu\glGetSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L36145)
 
-  **Call shape [`glGetSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L32562):**
+  **Call shape [`glGetSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L36145):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterIivEXT(input_sampler input_pname input_params)
@@ -3263,9 +3263,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd1e938962992119).
 
-- [`image\gpu\glGetSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L32569)
+- [`image\gpu\glGetSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L36155)
 
-  **Call shape [`glGetSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L32569):**
+  **Call shape [`glGetSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L36155):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterIivOES(input_sampler input_pname input_params)
@@ -3277,9 +3277,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84738d7eb22d6582).
 
-- [`image\gpu\glGetSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L32823)
+- [`image\gpu\glGetSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36457)
 
-  **Call shape [`glGetSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L32823):**
+  **Call shape [`glGetSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36457):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterIuiv(input_sampler input_pname input_params)
@@ -3291,9 +3291,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba7c10d0faab1a27).
 
-- [`image\gpu\glGetSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32836)
+- [`image\gpu\glGetSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36473)
 
-  **Call shape [`glGetSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32836):**
+  **Call shape [`glGetSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36473):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterIuivEXT(input_sampler input_pname input_params)
@@ -3305,9 +3305,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b19ff8bff8ec52a8).
 
-- [`image\gpu\glGetSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L32843)
+- [`image\gpu\glGetSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L36483)
 
-  **Call shape [`glGetSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L32843):**
+  **Call shape [`glGetSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L36483):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterIuivOES(input_sampler input_pname input_params)
@@ -3319,9 +3319,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f619acd972a6f594).
 
-- [`image\gpu\glGetSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L32215)
+- [`image\gpu\glGetSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L35741)
 
-  **Call shape [`glGetSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L32215):**
+  **Call shape [`glGetSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L35741):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameterfv(input_sampler input_pname input_params)
@@ -3333,9 +3333,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a466e07df63c67f6).
 
-- [`image\gpu\glGetSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L32549)
+- [`image\gpu\glGetSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36129)
 
-  **Call shape [`glGetSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L32549):**
+  **Call shape [`glGetSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36129):**
 
   ```lm2
   image\gpu\sdl\glGetSamplerParameteriv(input_sampler input_pname input_params)
@@ -3347,9 +3347,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16926a1ac743e64e).
 
-- [`image\gpu\glIsSampler`](../../docs/core_catalog/bindings/image.lm2#L7410)
+- [`image\gpu\glIsSampler`](../../docs/core_catalog/bindings/image.lm2#L9379)
 
-  **Call shape [`glIsSampler`](../../docs/core_catalog/bindings/image.lm2#L7410):**
+  **Call shape [`glIsSampler`](../../docs/core_catalog/bindings/image.lm2#L9379):**
 
   ```lm2
   image\gpu\sdl\glIsSampler(input_sampler)
@@ -3372,11 +3372,11 @@ TextureRow:
 | `count`, `n` | Consecutive binding count or number of objects to check. |
 | `handle`, `residences` | Bindless handle and output texture-residency flags. |
 
-- [`image\gpu\glActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L3969)
+- [`image\gpu\glActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L5533)
 
   texture_border_clamp
 
-  **Call shape [`glActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L3969):**
+  **Call shape [`glActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L5533):**
 
   ```lm2
   image\gpu\sdl\glActiveTexture(input_texture)
@@ -3388,11 +3388,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d8d2d8066da3a42).
 
-- [`image\gpu\glActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L3975)
+- [`image\gpu\glActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L5541)
 
   GL_ARB_multitexture (ARB extension 1 and OpenGL 1.2.1)
 
-  **Call shape [`glActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L3975):**
+  **Call shape [`glActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L5541):**
 
   ```lm2
   image\gpu\sdl\glActiveTextureARB(input_texture)
@@ -3404,9 +3404,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4fdf28983e80d5af).
 
-- [`image\gpu\glAreTexturesResident`](../../docs/core_catalog/bindings/image.lm2#L27523)
+- [`image\gpu\glAreTexturesResident`](../../docs/core_catalog/bindings/image.lm2#L31458)
 
-  **Call shape [`glAreTexturesResident`](../../docs/core_catalog/bindings/image.lm2#L27523):**
+  **Call shape [`glAreTexturesResident`](../../docs/core_catalog/bindings/image.lm2#L31458):**
 
   ```lm2
   image\gpu\sdl\glAreTexturesResident(input_n input_textures input_residences)
@@ -3418,9 +3418,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63ab095e07acc3ff).
 
-- [`image\gpu\glAreTexturesResidentEXT`](../../docs/core_catalog/bindings/image.lm2#L27510)
+- [`image\gpu\glAreTexturesResidentEXT`](../../docs/core_catalog/bindings/image.lm2#L31444)
 
-  **Call shape [`glAreTexturesResidentEXT`](../../docs/core_catalog/bindings/image.lm2#L27510):**
+  **Call shape [`glAreTexturesResidentEXT`](../../docs/core_catalog/bindings/image.lm2#L31444):**
 
   ```lm2
   image\gpu\sdl\glAreTexturesResidentEXT(input_n input_textures input_residences)
@@ -3432,9 +3432,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_863b361a8dbc0b8d).
 
-- [`image\gpu\glBindMultiTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L14508)
+- [`image\gpu\glBindMultiTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L16726)
 
-  **Call shape [`glBindMultiTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L14508):**
+  **Call shape [`glBindMultiTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L16726):**
 
   ```lm2
   image\gpu\sdl\glBindMultiTextureEXT(input_texunit input_target input_texture)
@@ -3446,9 +3446,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55744567f833ef51).
 
-- [`image\gpu\glBindTexture`](../../docs/core_catalog/bindings/image.lm2#L21032)
+- [`image\gpu\glBindTexture`](../../docs/core_catalog/bindings/image.lm2#L24201)
 
-  **Call shape [`glBindTexture`](../../docs/core_catalog/bindings/image.lm2#L21032):**
+  **Call shape [`glBindTexture`](../../docs/core_catalog/bindings/image.lm2#L24201):**
 
   ```lm2
   image\gpu\sdl\glBindTexture(input_target input_texture)
@@ -3460,9 +3460,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_187af6af0897d6b8).
 
-- [`image\gpu\glBindTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L21021)
+- [`image\gpu\glBindTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L24187)
 
-  **Call shape [`glBindTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L21021):**
+  **Call shape [`glBindTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L24187):**
 
   ```lm2
   image\gpu\sdl\glBindTextureEXT(input_target input_texture)
@@ -3474,9 +3474,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fab96b2e1e02b0e1).
 
-- [`image\gpu\glBindTextureUnit`](../../docs/core_catalog/bindings/image.lm2#L7570)
+- [`image\gpu\glBindTextureUnit`](../../docs/core_catalog/bindings/image.lm2#L9539)
 
-  **Call shape [`glBindTextureUnit`](../../docs/core_catalog/bindings/image.lm2#L7570):**
+  **Call shape [`glBindTextureUnit`](../../docs/core_catalog/bindings/image.lm2#L9539):**
 
   ```lm2
   image\gpu\sdl\glBindTextureUnit(input_unit input_texture)
@@ -3488,9 +3488,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_662254826485dc54).
 
-- [`image\gpu\glBindTextures`](../../docs/core_catalog/bindings/image.lm2#L37786)
+- [`image\gpu\glBindTextures`](../../docs/core_catalog/bindings/image.lm2#L42253)
 
-  **Call shape [`glBindTextures`](../../docs/core_catalog/bindings/image.lm2#L37786):**
+  **Call shape [`glBindTextures`](../../docs/core_catalog/bindings/image.lm2#L42253):**
 
   ```lm2
   image\gpu\sdl\glBindTextures(input_first input_count input_textures)
@@ -3502,9 +3502,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_369407a3f1e90e58).
 
-- [`image\gpu\glClientActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L3980)
+- [`image\gpu\glClientActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L5548)
 
-  **Call shape [`glClientActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L3980):**
+  **Call shape [`glClientActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L5548):**
 
   ```lm2
   image\gpu\sdl\glClientActiveTexture(input_texture)
@@ -3516,9 +3516,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ec23cef59327869).
 
-- [`image\gpu\glClientActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L3985)
+- [`image\gpu\glClientActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L5555)
 
-  **Call shape [`glClientActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L3985):**
+  **Call shape [`glClientActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L5555):**
 
   ```lm2
   image\gpu\sdl\glClientActiveTextureARB(input_texture)
@@ -3530,9 +3530,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9dfbb8d1e36a977e).
 
-- [`image\gpu\glIsTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7721)
+- [`image\gpu\glIsTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8277)
 
-  **Call shape [`glIsTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7721):**
+  **Call shape [`glIsTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8277):**
 
   ```lm2
   image\gpu\sdl\glIsTextureHandleResidentARB(input_handle)
@@ -3544,9 +3544,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ce36636dab56650).
 
-- [`image\gpu\glIsTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7726)
+- [`image\gpu\glIsTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8282)
 
-  **Call shape [`glIsTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7726):**
+  **Call shape [`glIsTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8282):**
 
   ```lm2
   image\gpu\sdl\glIsTextureHandleResidentNV(input_handle)
@@ -3558,9 +3558,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c70e5b83a9cea32a).
 
-- [`image\gpu\glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7745)
+- [`image\gpu\glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8301)
 
-  **Call shape [`glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7745):**
+  **Call shape [`glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8301):**
 
   ```lm2
   image\gpu\sdl\glMakeTextureHandleNonResidentARB(input_handle)
@@ -3572,9 +3572,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_89a940c75d2dfde1).
 
-- [`image\gpu\glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7750)
+- [`image\gpu\glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8306)
 
-  **Call shape [`glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7750):**
+  **Call shape [`glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8306):**
 
   ```lm2
   image\gpu\sdl\glMakeTextureHandleNonResidentNV(input_handle)
@@ -3586,9 +3586,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8609e2917c19863b).
 
-- [`image\gpu\glMakeTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7755)
+- [`image\gpu\glMakeTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8311)
 
-  **Call shape [`glMakeTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L7755):**
+  **Call shape [`glMakeTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L8311):**
 
   ```lm2
   image\gpu\sdl\glMakeTextureHandleResidentARB(input_handle)
@@ -3600,9 +3600,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f6d26bcd7940170).
 
-- [`image\gpu\glMakeTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7760)
+- [`image\gpu\glMakeTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8316)
 
-  **Call shape [`glMakeTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L7760):**
+  **Call shape [`glMakeTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8316):**
 
   ```lm2
   image\gpu\sdl\glMakeTextureHandleResidentNV(input_handle)
@@ -3624,9 +3624,9 @@ TextureRow:
 | `s`, `t`, `v`, `coords` | Texture-coordinate components or their array. Vector variants read the number of components stated in the method name. |
 | `target`, `texture` | Texture unit or object whose coordinates are set/read. |
 
-- [`image\gpu\glMultiTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L11472)
+- [`image\gpu\glMultiTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L13306)
 
-  **Call shape [`glMultiTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L11472):**
+  **Call shape [`glMultiTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L13306):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1bOES(input_texture input_s)
@@ -3638,9 +3638,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7da5da1c394f6044).
 
-- [`image\gpu\glMultiTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L22953)
+- [`image\gpu\glMultiTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L26652)
 
-  **Call shape [`glMultiTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L22953):**
+  **Call shape [`glMultiTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L26652):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1bvOES(input_texture input_coords)
@@ -3652,9 +3652,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_001efa16009f6674).
 
-- [`image\gpu\glMultiTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L11592)
+- [`image\gpu\glMultiTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L13432)
 
-  **Call shape [`glMultiTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L11592):**
+  **Call shape [`glMultiTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L13432):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1d(input_target input_s)
@@ -3666,9 +3666,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5344e82c447862b9).
 
-- [`image\gpu\glMultiTexCoord1dARB`](../../docs/core_catalog/bindings/image.lm2#L11598)
+- [`image\gpu\glMultiTexCoord1dARB`](../../docs/core_catalog/bindings/image.lm2#L13441)
 
-  **Call shape [`glMultiTexCoord1dARB`](../../docs/core_catalog/bindings/image.lm2#L11598):**
+  **Call shape [`glMultiTexCoord1dARB`](../../docs/core_catalog/bindings/image.lm2#L13441):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1dARB(input_target input_s)
@@ -3680,9 +3680,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdee9cd9dca630c1).
 
-- [`image\gpu\glMultiTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L23070)
+- [`image\gpu\glMultiTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L26774)
 
-  **Call shape [`glMultiTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L23070):**
+  **Call shape [`glMultiTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L26774):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1dv(input_target input_v)
@@ -3694,9 +3694,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c7f471fd6431e1e).
 
-- [`image\gpu\glMultiTexCoord1dvARB`](../../docs/core_catalog/bindings/image.lm2#L23076)
+- [`image\gpu\glMultiTexCoord1dvARB`](../../docs/core_catalog/bindings/image.lm2#L26783)
 
-  **Call shape [`glMultiTexCoord1dvARB`](../../docs/core_catalog/bindings/image.lm2#L23076):**
+  **Call shape [`glMultiTexCoord1dvARB`](../../docs/core_catalog/bindings/image.lm2#L26783):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1dvARB(input_target input_v)
@@ -3708,9 +3708,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1167ed2643c1a258).
 
-- [`image\gpu\glMultiTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L16582)
+- [`image\gpu\glMultiTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L19155)
 
-  **Call shape [`glMultiTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L16582):**
+  **Call shape [`glMultiTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L19155):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1f(input_target input_s)
@@ -3722,9 +3722,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ca2c82b61ec9e04).
 
-- [`image\gpu\glMultiTexCoord1fARB`](../../docs/core_catalog/bindings/image.lm2#L16588)
+- [`image\gpu\glMultiTexCoord1fARB`](../../docs/core_catalog/bindings/image.lm2#L19164)
 
-  **Call shape [`glMultiTexCoord1fARB`](../../docs/core_catalog/bindings/image.lm2#L16588):**
+  **Call shape [`glMultiTexCoord1fARB`](../../docs/core_catalog/bindings/image.lm2#L19164):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1fARB(input_target input_s)
@@ -3736,9 +3736,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be53934328a12701).
 
-- [`image\gpu\glMultiTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L23401)
+- [`image\gpu\glMultiTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L27142)
 
-  **Call shape [`glMultiTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L23401):**
+  **Call shape [`glMultiTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L27142):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1fv(input_target input_v)
@@ -3750,9 +3750,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1923e16917c0fc0).
 
-- [`image\gpu\glMultiTexCoord1fvARB`](../../docs/core_catalog/bindings/image.lm2#L23407)
+- [`image\gpu\glMultiTexCoord1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27151)
 
-  **Call shape [`glMultiTexCoord1fvARB`](../../docs/core_catalog/bindings/image.lm2#L23407):**
+  **Call shape [`glMultiTexCoord1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27151):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1fvARB(input_target input_v)
@@ -3764,9 +3764,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba412fd0e12bc438).
 
-- [`image\gpu\glMultiTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L16856)
+- [`image\gpu\glMultiTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L19483)
 
-  **Call shape [`glMultiTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L16856):**
+  **Call shape [`glMultiTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L19483):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1hNV(input_target input_s)
@@ -3778,9 +3778,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8eec9127e0a828a).
 
-- [`image\gpu\glMultiTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L23455)
+- [`image\gpu\glMultiTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L27217)
 
-  **Call shape [`glMultiTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L23455):**
+  **Call shape [`glMultiTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L27217):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1hvNV(input_target input_v)
@@ -3792,9 +3792,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5199c84cb4f8bdd2).
 
-- [`image\gpu\glMultiTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L17105)
+- [`image\gpu\glMultiTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L19750)
 
-  **Call shape [`glMultiTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L17105):**
+  **Call shape [`glMultiTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L19750):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1i(input_target input_s)
@@ -3806,9 +3806,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fde5fa682fb7af9c).
 
-- [`image\gpu\glMultiTexCoord1iARB`](../../docs/core_catalog/bindings/image.lm2#L17111)
+- [`image\gpu\glMultiTexCoord1iARB`](../../docs/core_catalog/bindings/image.lm2#L19759)
 
-  **Call shape [`glMultiTexCoord1iARB`](../../docs/core_catalog/bindings/image.lm2#L17111):**
+  **Call shape [`glMultiTexCoord1iARB`](../../docs/core_catalog/bindings/image.lm2#L19759):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1iARB(input_target input_s)
@@ -3820,9 +3820,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1f4a33e72bfcf60).
 
-- [`image\gpu\glMultiTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L23589)
+- [`image\gpu\glMultiTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L27361)
 
-  **Call shape [`glMultiTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L23589):**
+  **Call shape [`glMultiTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L27361):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1iv(input_target input_v)
@@ -3834,9 +3834,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b47a6a667b97c47c).
 
-- [`image\gpu\glMultiTexCoord1ivARB`](../../docs/core_catalog/bindings/image.lm2#L23595)
+- [`image\gpu\glMultiTexCoord1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27370)
 
-  **Call shape [`glMultiTexCoord1ivARB`](../../docs/core_catalog/bindings/image.lm2#L23595):**
+  **Call shape [`glMultiTexCoord1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27370):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1ivARB(input_target input_v)
@@ -3848,9 +3848,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_097b559f7fc140bb).
 
-- [`image\gpu\glMultiTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L19149)
+- [`image\gpu\glMultiTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L22142)
 
-  **Call shape [`glMultiTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L19149):**
+  **Call shape [`glMultiTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L22142):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1s(input_target input_s)
@@ -3862,9 +3862,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43c3dc492d272370).
 
-- [`image\gpu\glMultiTexCoord1sARB`](../../docs/core_catalog/bindings/image.lm2#L19155)
+- [`image\gpu\glMultiTexCoord1sARB`](../../docs/core_catalog/bindings/image.lm2#L22151)
 
-  **Call shape [`glMultiTexCoord1sARB`](../../docs/core_catalog/bindings/image.lm2#L19155):**
+  **Call shape [`glMultiTexCoord1sARB`](../../docs/core_catalog/bindings/image.lm2#L22151):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1sARB(input_target input_s)
@@ -3876,9 +3876,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1adc93321f4cb5e).
 
-- [`image\gpu\glMultiTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L23717)
+- [`image\gpu\glMultiTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L27517)
 
-  **Call shape [`glMultiTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L23717):**
+  **Call shape [`glMultiTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L27517):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1sv(input_target input_v)
@@ -3890,9 +3890,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f69447d3395c9b1).
 
-- [`image\gpu\glMultiTexCoord1svARB`](../../docs/core_catalog/bindings/image.lm2#L23723)
+- [`image\gpu\glMultiTexCoord1svARB`](../../docs/core_catalog/bindings/image.lm2#L27526)
 
-  **Call shape [`glMultiTexCoord1svARB`](../../docs/core_catalog/bindings/image.lm2#L23723):**
+  **Call shape [`glMultiTexCoord1svARB`](../../docs/core_catalog/bindings/image.lm2#L27526):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1svARB(input_target input_v)
@@ -3904,9 +3904,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afc3cd4095f13c47).
 
-- [`image\gpu\glMultiTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L16346)
+- [`image\gpu\glMultiTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L18900)
 
-  **Call shape [`glMultiTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L16346):**
+  **Call shape [`glMultiTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L18900):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1xOES(input_texture input_s)
@@ -3918,9 +3918,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb0ace90067a32b9).
 
-- [`image\gpu\glMultiTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L23163)
+- [`image\gpu\glMultiTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L26888)
 
-  **Call shape [`glMultiTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L23163):**
+  **Call shape [`glMultiTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L26888):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord1xvOES(input_texture input_coords)
@@ -3932,9 +3932,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d45448f265e6b1f).
 
-- [`image\gpu\glMultiTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L11486)
+- [`image\gpu\glMultiTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L13320)
 
-  **Call shape [`glMultiTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L11486):**
+  **Call shape [`glMultiTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L13320):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2bOES(input_texture input_s input_t)
@@ -3946,9 +3946,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d01829cfa7a3544).
 
-- [`image\gpu\glMultiTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L22959)
+- [`image\gpu\glMultiTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L26658)
 
-  **Call shape [`glMultiTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L22959):**
+  **Call shape [`glMultiTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L26658):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2bvOES(input_texture input_coords)
@@ -3960,9 +3960,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7b35dcda3587ed9).
 
-- [`image\gpu\glMultiTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L11625)
+- [`image\gpu\glMultiTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L13472)
 
-  **Call shape [`glMultiTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L11625):**
+  **Call shape [`glMultiTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L13472):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2d(input_target input_s input_t)
@@ -3974,9 +3974,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_01e6b0005f1b8722).
 
-- [`image\gpu\glMultiTexCoord2dARB`](../../docs/core_catalog/bindings/image.lm2#L11632)
+- [`image\gpu\glMultiTexCoord2dARB`](../../docs/core_catalog/bindings/image.lm2#L13483)
 
-  **Call shape [`glMultiTexCoord2dARB`](../../docs/core_catalog/bindings/image.lm2#L11632):**
+  **Call shape [`glMultiTexCoord2dARB`](../../docs/core_catalog/bindings/image.lm2#L13483):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2dARB(input_target input_s input_t)
@@ -3988,9 +3988,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e52c898afef0e5b).
 
-- [`image\gpu\glMultiTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L23082)
+- [`image\gpu\glMultiTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L26792)
 
-  **Call shape [`glMultiTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L23082):**
+  **Call shape [`glMultiTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L26792):**
 
   ```lm2
   image\gpu\sdl\glMultiTexCoord2dv(input_target input_v)
@@ -4016,14 +4016,14 @@ TextureRow:
 | `flip`, `origin`, `right`, `down` | Rotation and center, flipping, or three points for affine texture placement. |
 | `top_height`, `bottom_height`, `left_width`, `right_width`, `scale`, `tileScale`, `u_mode`, `v_mode` | Nine-slice border sizes, scale and per-axis tiling modes. |
 
-- [`image\gpu\RenderTexture`](../../docs/core_catalog/bindings/image.lm2#L43429)
+- [`image\gpu\RenderTexture`](../../docs/core_catalog/bindings/image.lm2#L47545)
 
   Copy a portion of the texture to the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderTexture`](../../docs/core_catalog/bindings/image.lm2#L43429):**
+  **Call shape [`SDL_RenderTexture`](../../docs/core_catalog/bindings/image.lm2#L47545):**
 
   ```lm2
   image\gpu\sdl\RenderTexture(input_renderer input_texture input_srcrect input_dstrect)
@@ -4035,14 +4035,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e9a15e3a833c66b6).
 
-- [`image\gpu\RenderTexture9Grid`](../../docs/core_catalog/bindings/image.lm2#L43334)
+- [`image\gpu\RenderTexture9Grid`](../../docs/core_catalog/bindings/image.lm2#L47506)
 
   Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderTexture9Grid`](../../docs/core_catalog/bindings/image.lm2#L43334):**
+  **Call shape [`SDL_RenderTexture9Grid`](../../docs/core_catalog/bindings/image.lm2#L47506):**
 
   ```lm2
   image\gpu\sdl\RenderTexture9Grid(input_renderer input_texture input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_dstrect)
@@ -4054,14 +4054,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd8a33304f1022f8).
 
-- [`image\gpu\RenderTexture9GridTiled`](../../docs/core_catalog/bindings/image.lm2#L43498)
+- [`image\gpu\RenderTexture9GridTiled`](../../docs/core_catalog/bindings/image.lm2#L47476)
 
   Perform a scaled copy using the 9-grid algorithm to the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderTexture9GridTiled`](../../docs/core_catalog/bindings/image.lm2#L43498):**
+  **Call shape [`SDL_RenderTexture9GridTiled`](../../docs/core_catalog/bindings/image.lm2#L47476):**
 
   ```lm2
   image\gpu\sdl\RenderTexture9GridTiled(input_renderer input_texture input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_dstrect input_tileScale)
@@ -4073,14 +4073,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f0819b3e91e9479).
 
-- [`image\gpu\RenderTextureAffine`](../../docs/core_catalog/bindings/image.lm2#L43360)
+- [`image\gpu\RenderTextureAffine`](../../docs/core_catalog/bindings/image.lm2#L47571)
 
   Copy a portion of the source texture to the current rendering target, with affine transform, at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderTextureAffine`](../../docs/core_catalog/bindings/image.lm2#L43360):**
+  **Call shape [`SDL_RenderTextureAffine`](../../docs/core_catalog/bindings/image.lm2#L47571):**
 
   ```lm2
   image\gpu\sdl\RenderTextureAffine(input_renderer input_texture input_srcrect input_origin input_right input_down)
@@ -4092,14 +4092,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ab100cf852d2197).
 
-- [`image\gpu\RenderTextureRotated`](../../docs/core_catalog/bindings/image.lm2#L43387)
+- [`image\gpu\RenderTextureRotated`](../../docs/core_catalog/bindings/image.lm2#L47598)
 
   Copy a portion of the source texture to the current rendering target, with rotation and flipping, at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderTextureRotated`](../../docs/core_catalog/bindings/image.lm2#L43387):**
+  **Call shape [`SDL_RenderTextureRotated`](../../docs/core_catalog/bindings/image.lm2#L47598):**
 
   ```lm2
   image\gpu\sdl\RenderTextureRotated(input_renderer input_texture input_srcrect input_dstrect input_angle input_center input_flip)
@@ -4111,14 +4111,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f02acc166f37e90c).
 
-- [`image\gpu\RenderTextureTiled`](../../docs/core_catalog/bindings/image.lm2#L43519)
+- [`image\gpu\RenderTextureTiled`](../../docs/core_catalog/bindings/image.lm2#L47527)
 
   Tile a portion of the texture to the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderTextureTiled`](../../docs/core_catalog/bindings/image.lm2#L43519):**
+  **Call shape [`SDL_RenderTextureTiled`](../../docs/core_catalog/bindings/image.lm2#L47527):**
 
   ```lm2
   image\gpu\sdl\RenderTextureTiled(input_renderer input_texture input_srcrect input_scale input_dstrect)
@@ -4130,14 +4130,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97feda4e31d32c1b).
 
-- [`image\gpu\SetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L42815)
+- [`image\gpu\SetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L47043)
 
   Set the texture addressing mode used in SDL_RenderGeometry().
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L42815):**
+  **Call shape [`SDL_SetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L47043):**
 
   ```lm2
   image\gpu\sdl\SetRenderTextureAddressMode(input_renderer input_u_mode input_v_mode)
@@ -4149,9 +4149,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7646a9ceda3349c8).
 
-- [`image\gpu\glDrawTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38943)
+- [`image\gpu\glDrawTextureNV`](../../docs/core_catalog/bindings/image.lm2#L43273)
 
-  **Call shape [`glDrawTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38943):**
+  **Call shape [`glDrawTextureNV`](../../docs/core_catalog/bindings/image.lm2#L43273):**
 
   ```lm2
   image\gpu\sdl\glDrawTextureNV(input_texture input_sampler input_x0 input_y0 input_x1 input_y1 input_z input_s0 input_t0 input_s1 input_t1)
@@ -4175,7 +4175,7 @@ TextureRow:
 | `Yplane`, `Uplane`, `Vplane`, `UVplane`, `Ypitch`, `Upitch`, `Vpitch`, `UVpitch` | YUV planes and byte stride of each plane; UVplane stores interleaved components. |
 | `access`, `layout` | Native-resource access mode and required image layout. |
 
-- [`image\gpu\LockTexture`](../../docs/core_catalog/bindings/image.lm2#L43816)
+- [`image\gpu\LockTexture`](../../docs/core_catalog/bindings/image.lm2#L48150)
 
   Lock a portion of the texture for **write-only** pixel access.
 
@@ -4183,7 +4183,7 @@ TextureRow:
   created with `SDL_TEXTUREACCESS_STREAMING`; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_LockTexture`](../../docs/core_catalog/bindings/image.lm2#L43816):**
+  **Call shape [`SDL_LockTexture`](../../docs/core_catalog/bindings/image.lm2#L48150):**
 
   ```lm2
   image\gpu\sdl\LockTexture(input_texture input_rect input_pixels input_pitch)
@@ -4195,14 +4195,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dfde10da2591cf6).
 
-- [`image\gpu\LockTextureToSurface`](../../docs/core_catalog/bindings/image.lm2#L43753)
+- [`image\gpu\LockTextureToSurface`](../../docs/core_catalog/bindings/image.lm2#L48128)
 
   Lock a portion of the texture for **write-only** pixel access, and expose it as a SDL surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LockTextureToSurface`](../../docs/core_catalog/bindings/image.lm2#L43753):**
+  **Call shape [`SDL_LockTextureToSurface`](../../docs/core_catalog/bindings/image.lm2#L48128):**
 
   ```lm2
   image\gpu\sdl\LockTextureToSurface(input_texture input_rect input_surface)
@@ -4214,11 +4214,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f9ba76207d29464).
 
-- [`image\gpu\UnlockTexture`](../../docs/core_catalog/bindings/image.lm2#L44848)
+- [`image\gpu\UnlockTexture`](../../docs/core_catalog/bindings/image.lm2#L49305)
 
   Unlock a texture, uploading the changes to video memory, if needed.
 
-  **Call shape [`SDL_UnlockTexture`](../../docs/core_catalog/bindings/image.lm2#L44848):**
+  **Call shape [`SDL_UnlockTexture`](../../docs/core_catalog/bindings/image.lm2#L49305):**
 
   ```lm2
   image\gpu\sdl\UnlockTexture(input_texture)
@@ -4230,14 +4230,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f323dad2575df75).
 
-- [`image\gpu\UpdateNVTexture`](../../docs/core_catalog/bindings/image.lm2#L43794)
+- [`image\gpu\UpdateNVTexture`](../../docs/core_catalog/bindings/image.lm2#L48109)
 
   Update a rectangle within a planar NV12 or NV21 texture with new pixels.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UpdateNVTexture`](../../docs/core_catalog/bindings/image.lm2#L43794):**
+  **Call shape [`SDL_UpdateNVTexture`](../../docs/core_catalog/bindings/image.lm2#L48109):**
 
   ```lm2
   image\gpu\sdl\UpdateNVTexture(input_texture input_rect input_Yplane input_Ypitch input_UVplane input_UVpitch)
@@ -4249,14 +4249,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ffcb8b6d028dc3be).
 
-- [`image\gpu\UpdateTexture`](../../docs/core_catalog/bindings/image.lm2#L43772)
+- [`image\gpu\UpdateTexture`](../../docs/core_catalog/bindings/image.lm2#L48061)
 
   Update the given texture rectangle with new pixel data.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UpdateTexture`](../../docs/core_catalog/bindings/image.lm2#L43772):**
+  **Call shape [`SDL_UpdateTexture`](../../docs/core_catalog/bindings/image.lm2#L48061):**
 
   ```lm2
   image\gpu\sdl\UpdateTexture(input_texture input_rect input_pixels input_pitch)
@@ -4268,14 +4268,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_50958ef997950b97).
 
-- [`image\gpu\UpdateYUVTexture`](../../docs/core_catalog/bindings/image.lm2#L43734)
+- [`image\gpu\UpdateYUVTexture`](../../docs/core_catalog/bindings/image.lm2#L48087)
 
   Update a rectangle within a planar YV12 or IYUV texture with new pixel data.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UpdateYUVTexture`](../../docs/core_catalog/bindings/image.lm2#L43734):**
+  **Call shape [`SDL_UpdateYUVTexture`](../../docs/core_catalog/bindings/image.lm2#L48087):**
 
   ```lm2
   image\gpu\sdl\UpdateYUVTexture(input_texture input_rect input_Yplane input_Ypitch input_Uplane input_Upitch input_Vplane input_Vpitch)
@@ -4287,9 +4287,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6871d052e77aedeb).
 
-- [`image\gpu\glMapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L33596)
+- [`image\gpu\glMapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L37629)
 
-  **Call shape [`glMapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L33596):**
+  **Call shape [`glMapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L37629):**
 
   ```lm2
   image\gpu\sdl\glMapTexture2DINTEL(input_texture input_level input_access input_stride input_layout)
@@ -4315,14 +4315,14 @@ TextureRow:
 | `blendMode`, `scaleMode`, `scale_mode` | Blend/scale mode or selected face/texture-environment mode. |
 | `n`, `palette`, `points`, `text` | Texture count and priorities, color/control-point table or texture debug name. |
 
-- [`image\gpu\SetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L42797)
+- [`image\gpu\SetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L47025)
 
   Set default scale mode for new textures for given renderer.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L42797):**
+  **Call shape [`SDL_SetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L47025):**
 
   ```lm2
   image\gpu\sdl\SetDefaultTextureScaleMode(input_renderer input_scale_mode)
@@ -4334,11 +4334,11 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73de293b42ea9191).
 
-- [`image\gpu\SetGPUTextureName`](../../docs/core_catalog/bindings/image.lm2#L42343)
+- [`image\gpu\SetGPUTextureName`](../../docs/core_catalog/bindings/image.lm2#L46470)
 
   Sets an arbitrary string constant to label a texture.
 
-  **Call shape [`SDL_SetGPUTextureName`](../../docs/core_catalog/bindings/image.lm2#L42343):**
+  **Call shape [`SDL_SetGPUTextureName`](../../docs/core_catalog/bindings/image.lm2#L46470):**
 
   ```lm2
   image\gpu\sdl\SetGPUTextureName(input_device input_texture input_text)
@@ -4350,14 +4350,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d1ffa5bbbcfc3053).
 
-- [`image\gpu\SetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L43690)
+- [`image\gpu\SetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L47918)
 
   Set an additional alpha value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L43690):**
+  **Call shape [`SDL_SetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L47918):**
 
   ```lm2
   image\gpu\sdl\SetTextureAlphaMod(input_texture input_alpha)
@@ -4369,14 +4369,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_255fc04d8077bb72).
 
-- [`image\gpu\SetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L43830)
+- [`image\gpu\SetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L47950)
 
   Set an additional alpha value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L43830):**
+  **Call shape [`SDL_SetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L47950):**
 
   ```lm2
   image\gpu\sdl\SetTextureAlphaModFloat(input_texture input_alpha)
@@ -4388,14 +4388,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_803a2dbf4618f3a0).
 
-- [`image\gpu\SetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43662)
+- [`image\gpu\SetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L47890)
 
   Set the blend mode for a texture, used by SDL_RenderTexture().
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43662):**
+  **Call shape [`SDL_SetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L47890):**
 
   ```lm2
   image\gpu\sdl\SetTextureBlendMode(input_texture input_blendMode)
@@ -4407,14 +4407,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e15f8ea04ba47e57).
 
-- [`image\gpu\SetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L43708)
+- [`image\gpu\SetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L47936)
 
   Set an additional color value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L43708):**
+  **Call shape [`SDL_SetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L47936):**
 
   ```lm2
   image\gpu\sdl\SetTextureColorMod(input_texture input_r input_g input_b)
@@ -4426,14 +4426,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5376899b42fc693c).
 
-- [`image\gpu\SetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L43848)
+- [`image\gpu\SetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L47968)
 
   Set an additional color value multiplied into render copy operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L43848):**
+  **Call shape [`SDL_SetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L47968):**
 
   ```lm2
   image\gpu\sdl\SetTextureColorModFloat(input_texture input_r input_g input_b)
@@ -4445,14 +4445,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa42955623817226).
 
-- [`image\gpu\SetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L43876)
+- [`image\gpu\SetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L47996)
 
   Set the palette used by a texture.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L43876):**
+  **Call shape [`SDL_SetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L47996):**
 
   ```lm2
   image\gpu\sdl\SetTexturePalette(input_texture input_palette)
@@ -4464,14 +4464,14 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2ce660aa52236fa3).
 
-- [`image\gpu\SetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L43676)
+- [`image\gpu\SetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L47904)
 
   Set the scale mode used for texture scale operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L43676):**
+  **Call shape [`SDL_SetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L47904):**
 
   ```lm2
   image\gpu\sdl\SetTextureScaleMode(input_texture input_scaleMode)
@@ -4483,9 +4483,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a94df8c6ad2e0cd2).
 
-- [`image\gpu\glDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L20321)
+- [`image\gpu\glDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L23585)
 
-  **Call shape [`glDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L20321):**
+  **Call shape [`glDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L23585):**
 
   ```lm2
   image\gpu\sdl\glDetailTexFuncSGIS(input_target input_n input_points)
@@ -4497,9 +4497,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1665f86525715b0d).
 
-- [`image\gpu\glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/bindings/image.lm2#L13279)
+- [`image\gpu\glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/bindings/image.lm2#L15296)
 
-  **Call shape [`glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/bindings/image.lm2#L13279):**
+  **Call shape [`glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/bindings/image.lm2#L15296):**
 
   ```lm2
   image\gpu\sdl\glExtTexObjectStateOverrideiQCOM(input_target input_pname input_param)
@@ -4522,9 +4522,9 @@ TextureRow:
 | `internalformat` | Storage format and transferred component type. internalformat describes GPU storage; format/type describes transferred data. |
 | `buffer` | Buffer/memory object, byte offset/range length; pointer is an external-memory address. |
 
-- [`image\gpu\glMultiTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L12366)
+- [`image\gpu\glMultiTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L14287)
 
-  **Call shape [`glMultiTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L12366):**
+  **Call shape [`glMultiTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L14287):**
 
   ```lm2
   image\gpu\sdl\glMultiTexBufferEXT(input_texunit input_target input_internalformat input_buffer)
@@ -4545,9 +4545,9 @@ TextureRow:
 | --- | --- |
 | `texture`, `mode` | Texture to inspect or prepare mipmaps for, and the selected preparation mode. |
 
-- [`image\gpu\glApplyTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L3455)
+- [`image\gpu\glApplyTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L4956)
 
-  **Call shape [`glApplyTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L3455):**
+  **Call shape [`glApplyTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L4956):**
 
   ```lm2
   image\gpu\sdl\glApplyTextureEXT(input_mode)
@@ -4559,9 +4559,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_312bafccaf79e76e).
 
-- [`image\gpu\glIsTexture`](../../docs/core_catalog/bindings/image.lm2#L7506)
+- [`image\gpu\glIsTexture`](../../docs/core_catalog/bindings/image.lm2#L9475)
 
-  **Call shape [`glIsTexture`](../../docs/core_catalog/bindings/image.lm2#L7506):**
+  **Call shape [`glIsTexture`](../../docs/core_catalog/bindings/image.lm2#L9475):**
 
   ```lm2
   image\gpu\sdl\glIsTexture(input_texture)
@@ -4573,9 +4573,9 @@ TextureRow:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_243084fa425571c5).
 
-- [`image\gpu\glIsTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L7497)
+- [`image\gpu\glIsTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L9466)
 
-  **Call shape [`glIsTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L7497):**
+  **Call shape [`glIsTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L9466):**
 
   ```lm2
   image\gpu\sdl\glIsTextureEXT(input_texture)
@@ -4597,9 +4597,9 @@ TextureRow:
 | `src1`, `src2`, `output` | Two preceding frames in chronological order and the output-frame texture. All three textures share dimensions/format; the base mip level is used. |
 | `scaleFactor` | Prediction time beyond src2 measured in src1→src2 intervals: 1.0 advances one interval, 0.5 half an interval. The value must be nonzero. |
 
-- [`image\gpu\glExtrapolateTex2DQCOM`](../../docs/core_catalog/bindings/image.lm2#L39616)
+- [`image\gpu\glExtrapolateTex2DQCOM`](../../docs/core_catalog/bindings/image.lm2#L43971)
 
-  **Call shape [`glExtrapolateTex2DQCOM`](../../docs/core_catalog/bindings/image.lm2#L39616):**
+  **Call shape [`glExtrapolateTex2DQCOM`](../../docs/core_catalog/bindings/image.lm2#L43971):**
 
   ```lm2
   image\gpu\sdl\glExtrapolateTex2DQCOM(input_src1 input_src2 input_output input_scaleFactor)

@@ -4,6 +4,7 @@ C99Help_genann_genann:
     []char: component "genann:genann"
     []char: revision "2026-12-06"
     []char: adapterFile "ml.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/genann_genann.lmx"
     []char: methodGuide "help/genann_genann.md#method-capi_44616543c9845426"
     Brief:
@@ -48,7 +49,7 @@ C99Help_genann_genann:
     ---
     Examples:
         usage:
-            c.lmx_genann_genann_readonly_genann_5be5289624: ann
+            @ml\genann\const_genann: ann
             double: a
             return: double
             run:
@@ -62,11 +63,11 @@ C99Help_genann_genann:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "The linear activation preserves 3.25 exactly."
         behavior:
-            c.lmx_genann_genann_readonly_genann_5be5289624: ann
+            @ml\genann\const_genann: ann
             double: a
             return: int
             check:
-                c.lmx_genann_genann_readonly_genann_5be5289624: input00_00 ann
+                @ml\genann\const_genann: input00_00 ann
                 double: input00_01 a
                 double: actual00 C99Help_genann_genann\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3.25)

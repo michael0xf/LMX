@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | адрес, используемый для обратного поиска |
+| `address` | `@const_ENetAddress` | адрес, используемый для обратного поиска |
 | `hostName` | `@char` | место назначения для имени не должно быть NULL |
 | `nameLength` | `size_t` | максимальная длина hostName. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostName , size_t nameLength )
@@ -25,7 +27,7 @@ ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostNa
 
 **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
-**Форма вызова [`enet_address_get_host`](../net.lm2#L6695):**
+**Форма вызова [`enet_address_get_host`](../net.lm2#L9129):**
 
 ```lm2
 net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
@@ -43,9 +45,11 @@ net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | адрес напечатан |
+| `address` | `@const_ENetAddress` | адрес напечатан |
 | `hostName` | `@char` | место назначения для имени не должно быть NULL |
 | `nameLength` | `size_t` | максимальная длина hostName. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hostName , size_t nameLength )
@@ -55,7 +59,7 @@ ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hos
 
 **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
-**Форма вызова [`enet_address_get_host_ip`](../net.lm2#L6704):**
+**Форма вызова [`enet_address_get_host_ip`](../net.lm2#L9138):**
 
 ```lm2
 net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
@@ -73,8 +77,10 @@ net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `@c.ENetAddress` | пункт назначения для сохранения разрешенного адреса |
-| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | имя хоста для поиска |
+| `address` | `@ENetAddress` | пункт назначения для сохранения разрешенного адреса |
+| `hostName` | `const_char_ptr` | имя хоста для поиска |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )
@@ -84,7 +90,7 @@ ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostNa
 
 **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
-**Форма вызова [`enet_address_set_host`](../net.lm2#L6810):**
+**Форма вызова [`enet_address_set_host`](../net.lm2#L8761):**
 
 ```lm2
 net\enet\enet_address_set_host(input_address input_hostName)
@@ -102,8 +108,10 @@ net\enet\enet_address_set_host(input_address input_hostName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `address` | `@c.ENetAddress` | место назначения для хранения проанализированного адреса IP |
-| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | IP адрес для анализа |
+| `address` | `@ENetAddress` | место назначения для хранения проанализированного адреса IP |
+| `hostName` | `const_char_ptr` | IP адрес для анализа |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )
@@ -113,7 +121,7 @@ ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hos
 
 **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
-**Форма вызова [`enet_address_set_host_ip`](../net.lm2#L6819):**
+**Форма вызова [`enet_address_set_host_ip`](../net.lm2#L8770):**
 
 ```lm2
 net\enet\enet_address_set_host_ip(input_address input_hostName)
@@ -131,16 +139,18 @@ net\enet\enet_address_set_host_ip(input_address input_hostName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg1` | `@const_ENetBuffer` | — |
 | `arg2` | `size_t` | — |
+
+**Тип результата LMX:** `enet_uint32`.
 
 ```c
 ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
 ```
 
-**Native result:** `enet_uint32`.
+**Нативный результат:** `enet_uint32`.
 
-**Форма вызова [`enet_crc32`](../net.lm2#L6740):**
+**Форма вызова [`enet_crc32`](../net.lm2#L9174):**
 
 ```lm2
 net\enet\enet_crc32(input_arg1 input_arg2)
@@ -166,9 +176,9 @@ ENET_API void enet_deinitialize ( void )
 
 Отключает ENet глобально. Должен вызываться при выходе из программы, инициализировавшей ENet.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_deinitialize`](../net.lm2#L7175):**
+**Форма вызова [`enet_deinitialize`](../net.lm2#L9225):**
 
 ```lm2
 net\enet\enet_deinitialize()
@@ -192,9 +202,9 @@ net\enet\enet_deinitialize()
 extern void enet_free ( void * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_free`](../net.lm2#L7184):**
+**Форма вызова [`enet_free`](../net.lm2#L9234):**
 
 ```lm2
 net\enet\enet_free(input_arg1)
@@ -214,9 +224,9 @@ net\enet\enet_free(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост для настройки |
-| `arg2` | `c.enet_uint32` | новая входящая полоса пропускания |
-| `arg3` | `c.enet_uint32` | новая исходящая полоса пропускания |
+| `arg1` | `@ENetHost` | хост для настройки |
+| `arg2` | `enet_uint32` | новая входящая полоса пропускания |
+| `arg3` | `enet_uint32` | новая исходящая полоса пропускания |
 
 ```c
 ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )
@@ -224,9 +234,9 @@ ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32
 
 Регулирует ограничения пропускной способности хоста. parameter входящей и исходящей полосы пропускания идентичны по function parameter, указанным в enet_host_create().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_bandwidth_limit`](../net.lm2#L6834):**
+**Форма вызова [`enet_host_bandwidth_limit`](../net.lm2#L8785):**
 
 ```lm2
 net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
@@ -244,15 +254,15 @@ net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | — |
+| `arg1` | `@ENetHost` | — |
 
 ```c
 extern void enet_host_bandwidth_throttle ( ENetHost * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_bandwidth_throttle`](../net.lm2#L7207):**
+**Форма вызова [`enet_host_bandwidth_throttle`](../net.lm2#L9257):**
 
 ```lm2
 net\enet\enet_host_bandwidth_throttle(input_arg1)
@@ -272,9 +282,9 @@ net\enet\enet_host_bandwidth_throttle(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост, на который будет транслироваться packet |
-| `arg2` | `c.enet_uint8` | канал, на котором будет транслироваться |
-| `arg3` | `@c.ENetPacket` | packet для трансляции |
+| `arg1` | `@ENetHost` | хост, на который будет транслироваться packet |
+| `arg2` | `enet_uint8` | канал, на котором будет транслироваться |
+| `arg3` | `@ENetPacket` | packet для трансляции |
 
 ```c
 ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
@@ -282,9 +292,9 @@ ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
 
 Ставит packet в queue для отправки всем узлам, связанным с хостом.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_broadcast`](../net.lm2#L6848):**
+**Форма вызова [`enet_host_broadcast`](../net.lm2#L8799):**
 
 ```lm2
 net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
@@ -302,7 +312,7 @@ net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост для ограничения |
+| `arg1` | `@ENetHost` | хост для ограничения |
 | `arg2` | `size_t` | максимальное количество разрешенных каналов; если 0, то это эквивалентно ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
 
 ```c
@@ -311,9 +321,9 @@ ENET_API void enet_host_channel_limit ( ENetHost * , size_t )
 
 Ограничивает максимально разрешенные каналы будущих входящих соединений.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_channel_limit`](../net.lm2#L6923):**
+**Форма вызова [`enet_host_channel_limit`](../net.lm2#L8874):**
 
 ```lm2
 net\enet\enet_host_channel_limit(input_arg1 input_arg2)
@@ -331,8 +341,10 @@ net\enet\enet_host_channel_limit(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост для проверки событий |
-| `arg2` | `@c.ENetEvent` | structure события, в которой будут размещены сведения о событии, если они доступны |
+| `arg1` | `@ENetHost` | хост для проверки событий |
+| `arg2` | `@ENetEvent` | structure события, в которой будут размещены сведения о событии, если они доступны |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
@@ -342,7 +354,7 @@ ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
 
 **Результат:** > 0, если событие было отправлено. 0, если событий нет. < 0 в случае сбоя.
 
-**Форма вызова [`enet_host_check_events`](../net.lm2#L6893):**
+**Форма вызова [`enet_host_check_events`](../net.lm2#L8813):**
 
 ```lm2
 net\enet\enet_host_check_events(input_arg1 input_arg2)
@@ -360,8 +372,8 @@ net\enet\enet_host_check_events(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост, чтобы включить или отключить сжатие для |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetCompressor_eb59873d95` | callback для компрессора packet; если NULL, то сжатие отключено |
+| `arg1` | `@ENetHost` | хост, чтобы включить или отключить сжатие для |
+| `arg2` | `@const_ENetCompressor` | callback для компрессора packet; если NULL, то сжатие отключено |
 
 ```c
 ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
@@ -369,9 +381,9 @@ ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
 
 Устанавливает компрессор packet, который хост должен использовать для сжатия и распаковки packet.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_compress`](../net.lm2#L6879):**
+**Форма вызова [`enet_host_compress`](../net.lm2#L8861):**
 
 ```lm2
 net\enet\enet_host_compress(input_arg1 input_arg2)
@@ -389,7 +401,9 @@ net\enet\enet_host_compress(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `host` | `@c.ENetHost` | хост, чтобы включить кодер диапазона для |
+| `host` | `@ENetHost` | хост, чтобы включить кодер диапазона для |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
@@ -399,7 +413,7 @@ ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`enet_host_compress_with_range_coder`](../net.lm2#L7230):**
+**Форма вызова [`enet_host_compress_with_range_coder`](../net.lm2#L9280):**
 
 ```lm2
 net\enet\enet_host_compress_with_range_coder(input_host)
@@ -417,10 +431,12 @@ net\enet\enet_host_compress_with_range_coder(input_host)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост ищет соединение |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | пункт назначения для связи |
+| `arg1` | `@ENetHost` | хост ищет соединение |
+| `arg2` | `@const_ENetAddress` | пункт назначения для связи |
 | `arg3` | `size_t` | количество каналов для выделения |
-| `arg4` | `c.enet_uint32` | пользовательские данные, передаваемые принимающему хосту |
+| `arg4` | `enet_uint32` | пользовательские данные, передаваемые принимающему хосту |
+
+**Тип результата LMX:** `@ENetPeer`.
 
 ```c
 ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )
@@ -430,7 +446,7 @@ ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_
 
 **Результат:** одноранговый узел, представляющий внешний хост в случае успеха, NULL в случае неудачи
 
-**Форма вызова [`enet_host_connect`](../net.lm2#L6867):**
+**Форма вызова [`enet_host_connect`](../net.lm2#L8849):**
 
 ```lm2
 net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -448,11 +464,13 @@ net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | адрес, по которому другие узлы могут подключаться к этому хосту.  Если NULL, ни один одноранговый узел не может подключиться к хосту. |
+| `arg1` | `@const_ENetAddress` | адрес, по которому другие узлы могут подключаться к этому хосту.  Если NULL, ни один одноранговый узел не может подключиться к хосту. |
 | `arg2` | `size_t` | максимальное количество пиров, которое должно быть выделено для хоста. |
 | `arg3` | `size_t` | максимальное количество разрешенных каналов; если 0, то это эквивалентно ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
-| `arg4` | `c.enet_uint32` | нисходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
-| `arg5` | `c.enet_uint32` | восходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
+| `arg4` | `enet_uint32` | нисходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
+| `arg5` | `enet_uint32` | восходящая полоса пропускания хоста в byte/секунду; если 0, ENet предполагает неограниченную пропускную способность. |
+
+**Тип результата LMX:** `@ENetHost`.
 
 ```c
 ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )
@@ -464,7 +482,7 @@ ENet будет стратегически отбрасывать packet на о
 
 **Результат:** хост в случае успеха и NULL в случае неудачи
 
-**Форма вызова [`enet_host_create`](../net.lm2#L6728):**
+**Форма вызова [`enet_host_create`](../net.lm2#L9162):**
 
 ```lm2
 net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -482,7 +500,7 @@ net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | pointer на хост, который нужно уничтожить |
+| `arg1` | `@ENetHost` | pointer на хост, который нужно уничтожить |
 
 ```c
 ENET_API void enet_host_destroy ( ENetHost * )
@@ -490,9 +508,9 @@ ENET_API void enet_host_destroy ( ENetHost * )
 
 Уничтожает хост и все связанные с ним ресурсы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_destroy`](../net.lm2#L7213):**
+**Форма вызова [`enet_host_destroy`](../net.lm2#L9263):**
 
 ```lm2
 net\enet\enet_host_destroy(input_arg1)
@@ -510,7 +528,7 @@ net\enet\enet_host_destroy(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост для промывки |
+| `arg1` | `@ENetHost` | хост для промывки |
 
 ```c
 ENET_API void enet_host_flush ( ENetHost * )
@@ -520,9 +538,9 @@ ENET_API void enet_host_flush ( ENetHost * )
 
 эту function необходимо использовать только в случаях, когда необходимо отправить packet в очереди раньше, чем при вызове enet_host_service().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_host_flush`](../net.lm2#L7219):**
+**Форма вызова [`enet_host_flush`](../net.lm2#L9269):**
 
 ```lm2
 net\enet\enet_host_flush(input_arg1)
@@ -540,15 +558,17 @@ net\enet\enet_host_flush(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | — |
+| `arg1` | `@ENetHost` | — |
+
+**Тип результата LMX:** `enet_uint32`.
 
 ```c
 extern enet_uint32 enet_host_random ( ENetHost * )
 ```
 
-**Native result:** `enet_uint32`.
+**Нативный результат:** `enet_uint32`.
 
-**Форма вызова [`enet_host_random`](../net.lm2#L7199):**
+**Форма вызова [`enet_host_random`](../net.lm2#L9249):**
 
 ```lm2
 net\enet\enet_host_random(input_arg1)
@@ -568,13 +588,15 @@ net\enet\enet_host_random(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `enet_uint32`.
+
 ```c
 extern enet_uint32 enet_host_random_seed ( void )
 ```
 
-**Native result:** `enet_uint32`.
+**Нативный результат:** `enet_uint32`.
 
-**Форма вызова [`enet_host_random_seed`](../net.lm2#L7143):**
+**Форма вызова [`enet_host_random_seed`](../net.lm2#L9193):**
 
 ```lm2
 net\enet\enet_host_random_seed()
@@ -594,9 +616,11 @@ net\enet\enet_host_random_seed()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetHost` | хост для обслуживания |
-| `arg2` | `@c.ENetEvent` | structure событий, в которой будут размещены сведения о событии, если оно произойдет. Если событие == NULL, то никакие события не будут доставлены. |
-| `arg3` | `c.enet_uint32` | количество миллисекунд, в течение которых ENet должен ожидать событий |
+| `arg1` | `@ENetHost` | хост для обслуживания |
+| `arg2` | `@ENetEvent` | structure событий, в которой будут размещены сведения о событии, если оно произойдет. Если событие == NULL, то никакие события не будут доставлены. |
+| `arg3` | `enet_uint32` | количество миллисекунд, в течение которых ENet должен ожидать событий |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
@@ -608,7 +632,7 @@ enet_host_service следует вызывать достаточно регу�
 
 **Результат:** > 0, если событие произошло в течение указанного периода времени. 0, если событие не произошло. < 0 в случае сбоя.
 
-**Форма вызова [`enet_host_service`](../net.lm2#L6910):**
+**Форма вызова [`enet_host_service`](../net.lm2#L8830):**
 
 ```lm2
 net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
@@ -626,6 +650,8 @@ net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 ENET_API int enet_initialize ( void )
 ```
@@ -634,7 +660,7 @@ ENET_API int enet_initialize ( void )
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`enet_initialize`](../net.lm2#L7159):**
+**Форма вызова [`enet_initialize`](../net.lm2#L9209):**
 
 ```lm2
 net\enet\enet_initialize()
@@ -652,8 +678,10 @@ net\enet\enet_initialize()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `version` | `c.ENetVersion` | необходимо указать константу ENET_VERSION, чтобы ENet знал, какую версию структуры ENetCallbacks использовать. |
-| `inits` | `c.lmx_systems_enet_readonly_ENetCallbacks_f54725b6d1` | переопределяемые пользователем callback, где любые callback NULL будут использовать значения по умолчанию ENet |
+| `version` | `ENetVersion` | необходимо указать константу ENET_VERSION, чтобы ENet знал, какую версию структуры ENetCallbacks использовать. |
+| `inits` | `@const_ENetCallbacks` | переопределяемые пользователем callback, где любые callback NULL будут использовать значения по умолчанию ENet |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )
@@ -663,7 +691,7 @@ ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCa
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`enet_initialize_with_callbacks`](../net.lm2#L6679):**
+**Форма вызова [`enet_initialize_with_callbacks`](../net.lm2#L8729):**
 
 ```lm2
 net\enet\enet_initialize_with_callbacks(input_version input_inits)
@@ -681,6 +709,8 @@ net\enet\enet_initialize_with_callbacks(input_version input_inits)
 
 Без аргументов.
 
+**Тип результата LMX:** `ENetVersion`.
+
 ```c
 ENET_API ENetVersion enet_linked_version ( void )
 ```
@@ -689,7 +719,7 @@ ENET_API ENetVersion enet_linked_version ( void )
 
 **Результат:** номер версии
 
-**Форма вызова [`enet_linked_version`](../net.lm2#L7135):**
+**Форма вызова [`enet_linked_version`](../net.lm2#L9185):**
 
 ```lm2
 net\enet\enet_linked_version()
@@ -707,15 +737,15 @@ net\enet\enet_linked_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetList` | — |
+| `arg1` | `@ENetList` | — |
 
 ```c
 extern void enet_list_clear ( ENetList * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_list_clear`](../net.lm2#L7248):**
+**Форма вызова [`enet_list_clear`](../net.lm2#L9298):**
 
 ```lm2
 net\enet\enet_list_clear(input_arg1)
@@ -735,16 +765,18 @@ net\enet\enet_list_clear(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetListIterator` | — |
+| `arg1` | `ENetListIterator` | — |
 | `arg2` | `@` | — |
+
+**Тип результата LMX:** `ENetListIterator`.
 
 ```c
 extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
 ```
 
-**Native result:** `ENetListIterator`.
+**Нативный результат:** `ENetListIterator`.
 
-**Форма вызова [`enet_list_insert`](../net.lm2#L6493):**
+**Форма вызова [`enet_list_insert`](../net.lm2#L8543):**
 
 ```lm2
 net\enet\enet_list_insert(input_arg1 input_arg2)
@@ -764,17 +796,19 @@ net\enet\enet_list_insert(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetListIterator` | — |
+| `arg1` | `ENetListIterator` | — |
 | `arg2` | `@` | — |
 | `arg3` | `@` | — |
+
+**Тип результата LMX:** `ENetListIterator`.
 
 ```c
 extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
 ```
 
-**Native result:** `ENetListIterator`.
+**Нативный результат:** `ENetListIterator`.
 
-**Форма вызова [`enet_list_move`](../net.lm2#L6507):**
+**Форма вызова [`enet_list_move`](../net.lm2#L8557):**
 
 ```lm2
 net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
@@ -794,15 +828,17 @@ net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetListIterator` | — |
+| `arg1` | `ENetListIterator` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * enet_list_remove ( ENetListIterator )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`enet_list_remove`](../net.lm2#L6442):**
+**Форма вызова [`enet_list_remove`](../net.lm2#L8312):**
 
 ```lm2
 net\enet\enet_list_remove(input_arg1)
@@ -822,15 +858,17 @@ net\enet\enet_list_remove(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetList` | — |
+| `arg1` | `@ENetList` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t enet_list_size ( ENetList * )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`enet_list_size`](../net.lm2#L7240):**
+**Форма вызова [`enet_list_size`](../net.lm2#L9290):**
 
 ```lm2
 net\enet\enet_list_size(input_arg1)
@@ -852,13 +890,15 @@ net\enet\enet_list_size(input_arg1)
 |---|---|---|
 | `arg1` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern void * enet_malloc ( size_t )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`enet_malloc`](../net.lm2#L7311):**
+**Форма вызова [`enet_malloc`](../net.lm2#L9361):**
 
 ```lm2
 net\enet\enet_malloc(input_arg1)
@@ -878,9 +918,11 @@ net\enet\enet_malloc(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | исходное содержимое данных packet; данные packet останутся неинициализированными, если данные имеют вид NULL. |
+| `arg1` | `const_void_ptr` | исходное содержимое данных packet; данные packet останутся неинициализированными, если данные имеют вид NULL. |
 | `arg2` | `size_t` | размер данных, выделенных для этого packet |
-| `arg3` | `c.enet_uint32` | flag для этого packet, как описано для structure ENetPacket. |
+| `arg3` | `enet_uint32` | flag для этого packet, как описано для structure ENetPacket. |
+
+**Тип результата LMX:** `@ENetPacket`.
 
 ```c
 ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
@@ -890,7 +932,7 @@ ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
 
 **Результат:** packet в случае успеха, NULL в случае неудачи
 
-**Форма вызова [`enet_packet_create`](../net.lm2#L6757):**
+**Форма вызова [`enet_packet_create`](../net.lm2#L8746):**
 
 ```lm2
 net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
@@ -908,7 +950,7 @@ net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPacket` | packet, подлежащий уничтожению |
+| `arg1` | `@ENetPacket` | packet, подлежащий уничтожению |
 
 ```c
 ENET_API void enet_packet_destroy ( ENetPacket * )
@@ -916,9 +958,9 @@ ENET_API void enet_packet_destroy ( ENetPacket * )
 
 Уничтожает packet и освобождает его данные.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_packet_destroy`](../net.lm2#L7258):**
+**Форма вызова [`enet_packet_destroy`](../net.lm2#L9308):**
 
 ```lm2
 net\enet\enet_packet_destroy(input_arg1)
@@ -936,8 +978,10 @@ net\enet\enet_packet_destroy(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPacket` | packet для изменения размера |
+| `arg1` | `@ENetPacket` | packet для изменения размера |
 | `arg2` | `size_t` | новый размер пакетных данных |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_packet_resize ( ENetPacket * , size_t )
@@ -947,7 +991,7 @@ ENET_API int enet_packet_resize ( ENetPacket * , size_t )
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`enet_packet_resize`](../net.lm2#L6937):**
+**Форма вызова [`enet_packet_resize`](../net.lm2#L8888):**
 
 ```lm2
 net\enet\enet_packet_resize(input_arg1 input_arg2)
@@ -965,8 +1009,8 @@ net\enet\enet_packet_resize(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | одноранговый узел для запроса отключения |
-| `arg2` | `c.enet_uint32` | данные, описывающие отключение |
+| `arg1` | `@ENetPeer` | одноранговый узел для запроса отключения |
+| `arg2` | `enet_uint32` | данные, описывающие отключение |
 
 ```c
 ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
@@ -974,9 +1018,9 @@ ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
 
 Запросите отключение от узла. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_disconnect`](../net.lm2#L6961):**
+**Форма вызова [`enet_peer_disconnect`](../net.lm2#L8912):**
 
 ```lm2
 net\enet\enet_peer_disconnect(input_arg1 input_arg2)
@@ -994,8 +1038,8 @@ net\enet\enet_peer_disconnect(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | одноранговый узел для запроса отключения |
-| `arg2` | `c.enet_uint32` | данные, описывающие отключение |
+| `arg1` | `@ENetPeer` | одноранговый узел для запроса отключения |
+| `arg2` | `enet_uint32` | данные, описывающие отключение |
 
 ```c
 ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
@@ -1003,9 +1047,9 @@ ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
 
 Запросите отключение от узла, но только после отправки всех стоящих в очереди исходящих packet. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_disconnect_later`](../net.lm2#L6969):**
+**Форма вызова [`enet_peer_disconnect_later`](../net.lm2#L8920):**
 
 ```lm2
 net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
@@ -1023,8 +1067,8 @@ net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | одноранговый узел для отключения |
-| `arg2` | `c.enet_uint32` | данные, описывающие отключение |
+| `arg1` | `@ENetPeer` | одноранговый узел для отключения |
+| `arg2` | `enet_uint32` | данные, описывающие отключение |
 
 ```c
 ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
@@ -1032,9 +1076,9 @@ ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
 
 Принудительно отключиться от узла. Событие ENET_EVENT_DISCONNECT генерироваться не будет. Внешний узел не гарантированно получит уведомление об отключении и сбрасывается сразу после возврата из этой function.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_disconnect_now`](../net.lm2#L6978):**
+**Форма вызова [`enet_peer_disconnect_now`](../net.lm2#L8929):**
 
 ```lm2
 net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
@@ -1052,17 +1096,17 @@ net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `@c.ENetChannel` | — |
-| `arg3` | `@c.ENetIncomingCommand` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@ENetChannel` | — |
+| `arg3` | `@ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L7092):**
+**Форма вызова [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L8991):**
 
 ```lm2
 net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
@@ -1082,17 +1126,17 @@ net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `@c.ENetChannel` | — |
-| `arg3` | `@c.ENetIncomingCommand` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@ENetChannel` | — |
+| `arg3` | `@ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L7099):**
+**Форма вызова [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L8998):**
 
 ```lm2
 net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
@@ -1112,15 +1156,17 @@ net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int enet_peer_has_outgoing_commands ( ENetPeer * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_peer_has_outgoing_commands`](../net.lm2#L7268):**
+**Форма вызова [`enet_peer_has_outgoing_commands`](../net.lm2#L9318):**
 
 ```lm2
 net\enet\enet_peer_has_outgoing_commands(input_arg1)
@@ -1140,15 +1186,15 @@ net\enet\enet_peer_has_outgoing_commands(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_connect ( ENetPeer * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_on_connect`](../net.lm2#L7276):**
+**Форма вызова [`enet_peer_on_connect`](../net.lm2#L9326):**
 
 ```lm2
 net\enet\enet_peer_on_connect(input_arg1)
@@ -1168,15 +1214,15 @@ net\enet\enet_peer_on_connect(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_disconnect ( ENetPeer * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_on_disconnect`](../net.lm2#L7281):**
+**Форма вызова [`enet_peer_on_disconnect`](../net.lm2#L9331):**
 
 ```lm2
 net\enet\enet_peer_on_disconnect(input_arg1)
@@ -1196,7 +1242,7 @@ net\enet\enet_peer_on_disconnect(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | место назначения для запроса ping |
+| `arg1` | `@ENetPeer` | место назначения для запроса ping |
 
 ```c
 ENET_API void enet_peer_ping ( ENetPeer * )
@@ -1204,9 +1250,9 @@ ENET_API void enet_peer_ping ( ENetPeer * )
 
 Отправляет запрос ping партнеру. Запросы ping учитываются в среднем времени прохождения туда и обратно, как указано в field roundTripTime в structure ENetPeer. ENet автоматически проверяет все подключенные узлы через определенные промежутки времени, однако эту function можно вызывать для обеспечения более частых запросов проверки связи.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_ping`](../net.lm2#L7289):**
+**Форма вызова [`enet_peer_ping`](../net.lm2#L9339):**
 
 ```lm2
 net\enet\enet_peer_ping(input_arg1)
@@ -1224,8 +1270,8 @@ net\enet\enet_peer_ping(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | партнер для корректировки |
-| `arg2` | `c.enet_uint32` | интервал отправки пингов; по умолчанию ENET_PEER_PING_INTERVAL, если 0 |
+| `arg1` | `@ENetPeer` | партнер для корректировки |
+| `arg2` | `enet_uint32` | интервал отправки пингов; по умолчанию ENET_PEER_PING_INTERVAL, если 0 |
 
 ```c
 ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
@@ -1235,9 +1281,9 @@ ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 
 Пинги используются как для мониторинга работоспособности соединения, так и для динамической регулировки дроссельной заслонки в периоды низкого трафика, чтобы дроссельная заслонка имела разумную реакцию во время пиков трафика.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_ping_interval`](../net.lm2#L6985):**
+**Форма вызова [`enet_peer_ping_interval`](../net.lm2#L8936):**
 
 ```lm2
 net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
@@ -1255,17 +1301,19 @@ net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
-| `arg3` | `c.enet_uint16` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@const_ENetProtocol` | — |
+| `arg3` | `enet_uint16` | — |
+
+**Тип результата LMX:** `@ENetAcknowledgement`.
 
 ```c
 extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , const ENetProtocol * , enet_uint16 )
 ```
 
-**Native result:** `ENetAcknowledgement *`.
+**Нативный результат:** `ENetAcknowledgement *`.
 
-**Форма вызова [`enet_peer_queue_acknowledgement`](../net.lm2#L7041):**
+**Форма вызова [`enet_peer_queue_acknowledgement`](../net.lm2#L9043):**
 
 ```lm2
 net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
@@ -1285,20 +1333,22 @@ net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
-| `arg3` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@const_ENetProtocol` | — |
+| `arg3` | `const_void_ptr` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.enet_uint32` | — |
-| `arg6` | `c.enet_uint32` | — |
+| `arg5` | `enet_uint32` | — |
+| `arg6` | `enet_uint32` | — |
+
+**Тип результата LMX:** `@ENetIncomingCommand`.
 
 ```c
 extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , const ENetProtocol * , const void * , size_t , enet_uint32 , enet_uint32 )
 ```
 
-**Native result:** `ENetIncomingCommand *`.
+**Нативный результат:** `ENetIncomingCommand *`.
 
-**Форма вызова [`enet_peer_queue_incoming_command`](../net.lm2#L7079):**
+**Форма вызова [`enet_peer_queue_incoming_command`](../net.lm2#L9029):**
 
 ```lm2
 net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1318,19 +1368,21 @@ net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
-| `arg3` | `@c.ENetPacket` | — |
-| `arg4` | `c.enet_uint32` | — |
-| `arg5` | `c.enet_uint16` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@const_ENetProtocol` | — |
+| `arg3` | `@ENetPacket` | — |
+| `arg4` | `enet_uint32` | — |
+| `arg5` | `enet_uint16` | — |
+
+**Тип результата LMX:** `@ENetOutgoingCommand`.
 
 ```c
 extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , const ENetProtocol * , ENetPacket * , enet_uint32 , enet_uint16 )
 ```
 
-**Native result:** `ENetOutgoingCommand *`.
+**Нативный результат:** `ENetOutgoingCommand *`.
 
-**Форма вызова [`enet_peer_queue_outgoing_command`](../net.lm2#L7059):**
+**Форма вызова [`enet_peer_queue_outgoing_command`](../net.lm2#L9061):**
 
 ```lm2
 net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1350,8 +1402,10 @@ net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | одноранговый узел для удаления packet из очереди |
-| `channelID` | `@c.enet_uint8` | удерживает канал ID канала, на котором packet был получен в случае успеха |
+| `arg1` | `@ENetPeer` | одноранговый узел для удаления packet из очереди |
+| `channelID` | `@enet_uint8` | удерживает канал ID канала, на котором packet был получен в случае успеха |
+
+**Тип результата LMX:** `@ENetPacket`.
 
 ```c
 ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
@@ -1361,7 +1415,7 @@ ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
 
 **Результат:** pointer на packet или NULL, если нет доступных входящих packet в очереди
 
-**Форма вызова [`enet_peer_receive`](../net.lm2#L7124):**
+**Форма вызова [`enet_peer_receive`](../net.lm2#L9075):**
 
 ```lm2
 net\enet\enet_peer_receive(input_arg1 input_channelID)
@@ -1379,7 +1433,7 @@ net\enet\enet_peer_receive(input_arg1 input_channelID)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | одноранговый узел для принудительного отключения |
+| `arg1` | `@ENetPeer` | одноранговый узел для принудительного отключения |
 
 ```c
 ENET_API void enet_peer_reset ( ENetPeer * )
@@ -1387,9 +1441,9 @@ ENET_API void enet_peer_reset ( ENetPeer * )
 
 Принудительно отключает одноранговый узел. Внешний хост, представленный одноранговым узлом, не уведомляется об отключении, и при его подключении к локальному хосту истечет timeout.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_reset`](../net.lm2#L7296):**
+**Форма вызова [`enet_peer_reset`](../net.lm2#L9346):**
 
 ```lm2
 net\enet\enet_peer_reset(input_arg1)
@@ -1407,15 +1461,15 @@ net\enet\enet_peer_reset(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
+| `arg1` | `@ENetPeer` | — |
 
 ```c
 extern void enet_peer_reset_queues ( ENetPeer * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_reset_queues`](../net.lm2#L7301):**
+**Форма вызова [`enet_peer_reset_queues`](../net.lm2#L9351):**
 
 ```lm2
 net\enet\enet_peer_reset_queues(input_arg1)
@@ -1435,9 +1489,11 @@ net\enet\enet_peer_reset_queues(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | пункт назначения для packet |
-| `arg2` | `c.enet_uint8` | канал, по которому можно отправить |
-| `arg3` | `@c.ENetPacket` | packet для отправки |
+| `arg1` | `@ENetPeer` | пункт назначения для packet |
+| `arg2` | `enet_uint8` | канал, по которому можно отправить |
+| `arg3` | `@ENetPacket` | packet для отправки |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
@@ -1449,7 +1505,7 @@ ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 
 **Результат:** 0 в случае успеха < 0 в случае неудачи
 
-**Форма вызова [`enet_peer_send`](../net.lm2#L7027):**
+**Форма вызова [`enet_peer_send`](../net.lm2#L8978):**
 
 ```lm2
 net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
@@ -1467,16 +1523,16 @@ net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `@c.ENetOutgoingCommand` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `@ENetOutgoingCommand` | — |
 
 ```c
 extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_setup_outgoing_command`](../net.lm2#L7110):**
+**Форма вызова [`enet_peer_setup_outgoing_command`](../net.lm2#L9009):**
 
 ```lm2
 net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
@@ -1496,16 +1552,18 @@ net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | — |
-| `arg2` | `c.enet_uint32` | — |
+| `arg1` | `@ENetPeer` | — |
+| `arg2` | `enet_uint32` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_peer_throttle`](../net.lm2#L6949):**
+**Форма вызова [`enet_peer_throttle`](../net.lm2#L8900):**
 
 ```lm2
 net\enet\enet_peer_throttle(input_arg1 input_arg2)
@@ -1525,10 +1583,10 @@ net\enet\enet_peer_throttle(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | одноранговый узел для настройки |
-| `arg2` | `c.enet_uint32` | интервал в миллисекундах, в течение которого измеряется наименьшее среднее значение RTT; значение по умолчанию — ENET_PEER_PACKET_THROTTLE_INTERVAL. |
-| `arg3` | `c.enet_uint32` | скорость, с которой увеличивается вероятность дросселирования, поскольку среднее значение RTT снижается |
-| `arg4` | `c.enet_uint32` | скорость уменьшения вероятности дросселирования по мере увеличения среднего значения RTT |
+| `arg1` | `@ENetPeer` | одноранговый узел для настройки |
+| `arg2` | `enet_uint32` | интервал в миллисекундах, в течение которого измеряется наименьшее среднее значение RTT; значение по умолчанию — ENET_PEER_PACKET_THROTTLE_INTERVAL. |
+| `arg3` | `enet_uint32` | скорость, с которой увеличивается вероятность дросселирования, поскольку среднее значение RTT снижается |
+| `arg4` | `enet_uint32` | скорость уменьшения вероятности дросселирования по мере увеличения среднего значения RTT |
 
 ```c
 ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1539,9 +1597,9 @@ ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uin
 Ненадежные packet отбрасываются ENet в ответ на изменяющиеся условия интернет-соединения с одноранговым узлом.  Регулирование представляет собой вероятность того, что ненадежный packet не будет отброшен и, таким образом, отправлен ENet партнеру.
 Наименьшее среднее время прохождения туда и обратно от отправки надежного packet до получения его подтверждения измеряется в течение времени, заданного parameter интервала в миллисекундах.  Если измеренное время туда и обратно оказывается значительно меньше среднего времени туда и обратно, измеренного за интервал, то вероятность дросселирования увеличивается, чтобы разрешить больший трафик на величину, указанную в parameter ускорения, который является отношением к константе ENET_PEER_PACKET_THROTTLE_SCALE.  Если измеренное время туда и обратно оказывается значительно больше, чем среднее время туда и обратно, измеренное за интервал, то вероятность дросселирования уменьшается, чтобы ограничить трафик на величину, указанную в parameter замедления, который является отношением к константе ENET_PEER_PACKET_THROTTLE_SCALE.  Если дроссель имеет значение ENET_PEER_PACKET_THROTTLE_SCALE, ENet не отбрасывает ненадежные packet, поэтому будет отправлено 100% всех ненадежных packet.  Когда дроссель имеет значение 0, все ненадежные packet отбрасываются ENet, и поэтому будет отправлено 0% всех ненадежных packet.  Промежуточные значения дроссельной заслонки представляют собой промежуточные вероятности между 0% и 100% отправки ненадежных packet.  Ограничения пропускной способности локальных и зарубежных хостов принимаются во внимание для определения разумного предела вероятности дросселирования, выше которого она не должна подниматься даже в самых лучших условиях.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_throttle_configure`](../net.lm2#L7002):**
+**Форма вызова [`enet_peer_throttle_configure`](../net.lm2#L8953):**
 
 ```lm2
 net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1559,10 +1617,10 @@ net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.ENetPeer` | партнер для корректировки |
-| `arg2` | `c.enet_uint32` | лимит timeout; по умолчанию ENET_PEER_TIMEOUT_LIMIT, если 0 |
-| `arg3` | `c.enet_uint32` | минимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MINIMUM, если 0 |
-| `arg4` | `c.enet_uint32` | максимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MAXIMUM, если 0 |
+| `arg1` | `@ENetPeer` | партнер для корректировки |
+| `arg2` | `enet_uint32` | лимит timeout; по умолчанию ENET_PEER_TIMEOUT_LIMIT, если 0 |
+| `arg3` | `enet_uint32` | минимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MINIMUM, если 0 |
+| `arg4` | `enet_uint32` | максимальный timeout; по умолчанию ENET_PEER_TIMEOUT_MAXIMUM, если 0 |
 
 ```c
 ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1572,9 +1630,9 @@ ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_
 
 parameter timeout управляет тем, как и когда партнер истечет по timeout из-за неспособности подтвердить надежный трафик. В значениях timeout используется экспоненциальный механизм отсрочки, при котором, если надежный packet не подтверждается в пределах, кратных среднему значению RTT плюс допуск на отклонение, timeout будет удваиваться, пока не достигнет установленного предела. Если timeout достигает этого предела и надежные packet были отправлены, но не подтверждены в течение определенного минимального периода времени, партнер будет отключен. Альтернативно, если надежные packet были отправлены, но не подтверждены в течение определенного максимального периода времени, одноранговый узел будет отключен независимо от текущего предельного значения timeout.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_peer_timeout`](../net.lm2#L7011):**
+**Форма вызова [`enet_peer_timeout`](../net.lm2#L8962):**
 
 ```lm2
 net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1592,15 +1650,17 @@ net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.enet_uint8` | — |
+| `arg1` | `enet_uint8` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t enet_protocol_command_size ( enet_uint8 )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`enet_protocol_command_size`](../net.lm2#L6481):**
+**Форма вызова [`enet_protocol_command_size`](../net.lm2#L8531):**
 
 ```lm2
 net\enet\enet_protocol_command_size(input_arg1)
@@ -1621,19 +1681,21 @@ net\enet\enet_protocol_command_size(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg2` | `@const_ENetBuffer` | — |
 | `arg3` | `size_t` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `@c.enet_uint8` | — |
+| `arg5` | `@enet_uint8` | — |
 | `arg6` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t , size_t , enet_uint8 * , size_t )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`enet_range_coder_compress`](../net.lm2#L6777):**
+**Форма вызова [`enet_range_coder_compress`](../net.lm2#L9095):**
 
 ```lm2
 net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1653,13 +1715,15 @@ net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 Без аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 ENET_API void * enet_range_coder_create ( void )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`enet_range_coder_create`](../net.lm2#L7167):**
+**Форма вызова [`enet_range_coder_create`](../net.lm2#L9217):**
 
 ```lm2
 net\enet\enet_range_coder_create()
@@ -1680,18 +1744,20 @@ net\enet\enet_range_coder_create()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_enet_uint8_5ef4140f8f` | — |
+| `arg2` | `@const_enet_uint8` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.enet_uint8` | — |
+| `arg4` | `@enet_uint8` | — |
 | `arg5` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size_t , enet_uint8 * , size_t )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`enet_range_coder_decompress`](../net.lm2#L6795):**
+**Форма вызова [`enet_range_coder_decompress`](../net.lm2#L9113):**
 
 ```lm2
 net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1717,9 +1783,9 @@ net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4
 ENET_API void enet_range_coder_destroy ( void * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_range_coder_destroy`](../net.lm2#L7189):**
+**Форма вызова [`enet_range_coder_destroy`](../net.lm2#L9239):**
 
 ```lm2
 net\enet\enet_range_coder_destroy(input_arg1)
@@ -1739,16 +1805,18 @@ net\enet\enet_range_coder_destroy(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetAddress` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetAddress` | — |
+
+**Тип результата LMX:** `ENetSocket`.
 
 ```c
 ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
 ```
 
-**Native result:** `ENetSocket`.
+**Нативный результат:** `ENetSocket`.
 
-**Форма вызова [`enet_socket_accept`](../net.lm2#L6605):**
+**Форма вызова [`enet_socket_accept`](../net.lm2#L8621):**
 
 ```lm2
 net\enet\enet_socket_accept(input_arg1 input_arg2)
@@ -1768,16 +1836,18 @@ net\enet\enet_socket_accept(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@const_ENetAddress` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_bind`](../net.lm2#L6559):**
+**Форма вызова [`enet_socket_bind`](../net.lm2#L8676):**
 
 ```lm2
 net\enet\enet_socket_bind(input_arg1 input_arg2)
@@ -1797,16 +1867,18 @@ net\enet\enet_socket_bind(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@const_ENetAddress` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_connect`](../net.lm2#L6565):**
+**Форма вызова [`enet_socket_connect`](../net.lm2#L8682):**
 
 ```lm2
 net\enet\enet_socket_connect(input_arg1 input_arg2)
@@ -1826,15 +1898,17 @@ net\enet\enet_socket_connect(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocketType` | — |
+| `arg1` | `ENetSocketType` | — |
+
+**Тип результата LMX:** `ENetSocket`.
 
 ```c
 ENET_API ENetSocket enet_socket_create ( ENetSocketType )
 ```
 
-**Native result:** `ENetSocket`.
+**Нативный результат:** `ENetSocket`.
 
-**Форма вызова [`enet_socket_create`](../net.lm2#L6461):**
+**Форма вызова [`enet_socket_create`](../net.lm2#L8402):**
 
 ```lm2
 net\enet\enet_socket_create(input_arg1)
@@ -1854,15 +1928,15 @@ net\enet\enet_socket_create(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
+| `arg1` | `ENetSocket` | — |
 
 ```c
 ENET_API void enet_socket_destroy ( ENetSocket )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_socket_destroy`](../net.lm2#L6451):**
+**Форма вызова [`enet_socket_destroy`](../net.lm2#L8411):**
 
 ```lm2
 net\enet\enet_socket_destroy(input_arg1)
@@ -1882,16 +1956,18 @@ net\enet\enet_socket_destroy(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetAddress` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetAddress` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_get_address`](../net.lm2#L6616):**
+**Форма вызова [`enet_socket_get_address`](../net.lm2#L8632):**
 
 ```lm2
 net\enet\enet_socket_get_address(input_arg1 input_arg2)
@@ -1911,17 +1987,19 @@ net\enet\enet_socket_get_address(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.ENetSocketOption` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `ENetSocketOption` | — |
 | `arg3` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_get_option`](../net.lm2#L6535):**
+**Форма вызова [`enet_socket_get_option`](../net.lm2#L8585):**
 
 ```lm2
 net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
@@ -1941,16 +2019,18 @@ net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
+| `arg1` | `ENetSocket` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_listen ( ENetSocket , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_listen`](../net.lm2#L6593):**
+**Форма вызова [`enet_socket_listen`](../net.lm2#L8609):**
 
 ```lm2
 net\enet\enet_socket_listen(input_arg1 input_arg2)
@@ -1970,18 +2050,20 @@ net\enet\enet_socket_listen(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetAddress` | — |
-| `arg3` | `@c.ENetBuffer` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetAddress` | — |
+| `arg3` | `@ENetBuffer` | — |
 | `arg4` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , size_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_receive`](../net.lm2#L6632):**
+**Форма вызова [`enet_socket_receive`](../net.lm2#L8648):**
 
 ```lm2
 net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2001,18 +2083,20 @@ net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
-| `arg3` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@const_ENetAddress` | — |
+| `arg3` | `@const_ENetBuffer` | — |
 | `arg4` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuffer * , size_t )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_send`](../net.lm2#L6581):**
+**Форма вызова [`enet_socket_send`](../net.lm2#L8698):**
 
 ```lm2
 net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2032,17 +2116,19 @@ net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.ENetSocketOption` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `ENetSocketOption` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_set_option`](../net.lm2#L6521):**
+**Форма вызова [`enet_socket_set_option`](../net.lm2#L8571):**
 
 ```lm2
 net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
@@ -2062,16 +2148,18 @@ net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `c.ENetSocketShutdown` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `ENetSocketShutdown` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_shutdown`](../net.lm2#L6547):**
+**Форма вызова [`enet_socket_shutdown`](../net.lm2#L8597):**
 
 ```lm2
 net\enet\enet_socket_shutdown(input_arg1 input_arg2)
@@ -2091,17 +2179,19 @@ net\enet\enet_socket_shutdown(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.enet_uint32` | — |
-| `arg3` | `c.enet_uint32` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@enet_uint32` | — |
+| `arg3` | `enet_uint32` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socket_wait`](../net.lm2#L6662):**
+**Форма вызова [`enet_socket_wait`](../net.lm2#L8712):**
 
 ```lm2
 net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
@@ -2121,18 +2211,20 @@ net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.ENetSocket` | — |
-| `arg2` | `@c.ENetSocketSet` | — |
-| `arg3` | `@c.ENetSocketSet` | — |
-| `arg4` | `c.enet_uint32` | — |
+| `arg1` | `ENetSocket` | — |
+| `arg2` | `@ENetSocketSet` | — |
+| `arg3` | `@ENetSocketSet` | — |
+| `arg4` | `enet_uint32` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSet * , enet_uint32 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`enet_socketset_select`](../net.lm2#L6648):**
+**Форма вызова [`enet_socketset_select`](../net.lm2#L8664):**
 
 ```lm2
 net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2152,15 +2244,17 @@ net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Без аргументов.
 
+**Тип результата LMX:** `enet_uint32`.
+
 ```c
 ENET_API enet_uint32 enet_time_get ( void )
 ```
 
 Возвращает время стены в миллисекундах. Его начальное значение не указано, если не установлено иное.
 
-**Native result:** `enet_uint32`.
+**Нативный результат:** `enet_uint32`.
 
-**Форма вызова [`enet_time_get`](../net.lm2#L7149):**
+**Форма вызова [`enet_time_get`](../net.lm2#L9199):**
 
 ```lm2
 net\enet\enet_time_get()
@@ -2178,7 +2272,7 @@ net\enet\enet_time_get()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.enet_uint32` | — |
+| `arg1` | `enet_uint32` | — |
 
 ```c
 ENET_API void enet_time_set ( enet_uint32 )
@@ -2186,9 +2280,9 @@ ENET_API void enet_time_set ( enet_uint32 )
 
 Устанавливает текущее время стены в миллисекундах.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`enet_time_set`](../net.lm2#L6471):**
+**Форма вызова [`enet_time_set`](../net.lm2#L8511):**
 
 ```lm2
 net\enet\enet_time_set(input_arg1)

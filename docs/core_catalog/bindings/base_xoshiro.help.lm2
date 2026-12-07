@@ -4,6 +4,7 @@ C99Help_base_xoshiro:
     []char: component "base:xoshiro"
     []char: revision "2026-12-06"
     []char: adapterFile "random.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_xoshiro.lmx"
     []char: methodGuide "help/base_xoshiro.md#method-capi_7976a554554eb93e"
     Brief:
@@ -13,8 +14,8 @@ C99Help_base_xoshiro:
         []char: nativeSymbol "lmx_rng_next"
         []char: cDeclaration "uint64_t lmx_rng_next ( lmx_rng * rng )"
         []char: nativeResult "uint64_t"
-        []char: resultModel "c.uint64_t"
-        []char: adapterResult "c.uint64_t"
+        []char: resultModel "uint64_t"
+        []char: adapterResult "uint64_t"
         []char: version "author source snapshot 2026-11-25"
         []char: license "LicenseRef-Public-Domain-and-Permissive"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_base_xoshiro:
     ---
     Examples:
         usage:
-            @c.lmx_rng: rng
-            return: c.uint64_t
+            @random\xoshiro\lmx_rng: rng
+            return: uint64_t
             run:
                 return: random\lmx_rng_next(rng)
     ---
@@ -54,11 +55,11 @@ C99Help_base_xoshiro:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Advance the fixed state [1, 2, 3, 4] once and verify its first output."
         behavior:
-            @c.lmx_rng: rng
+            @random\xoshiro\lmx_rng: rng
             return: int
             check:
-                @c.lmx_rng: input00_00 rng
-                c.uint64_t: actual00 C99Help_base_xoshiro\Examples\usage\run(input00_00)
+                @random\xoshiro\lmx_rng: input00_00 rng
+                uint64_t: actual00 C99Help_base_xoshiro\Examples\usage\run(input00_00)
                 if: actual00 != (11520)
                     return: 0
                 return: 1

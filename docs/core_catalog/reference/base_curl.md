@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_curl.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L1451).
+Адаптеры: [net](../bindings/net.lm2#L1821).
 
 Версия: `8.23.0`.
 Записей: **318**; кандидатов вызова: **156**; scalar prototypes: **1**.

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libwapcaplet.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L3502).
+Адаптеры: [text](../bindings/text.lm2#L3891).
 
 Версия: `0.4.3`.
 Записей: **18**; кандидатов вызова: **8**; scalar prototypes: **0**.

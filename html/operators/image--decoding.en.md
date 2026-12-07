@@ -10,18 +10,18 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67935) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1977) | PNG processing and DEFLATE decompression. |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2207) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L60178) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63513) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L64743) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L65346) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
-| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73363) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L61013) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L59821) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L59960) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66063) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73826) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83213) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67081) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74883) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-decoding"></a>
 ## Decoding and reading
@@ -45,11 +45,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `webp_data` | Input WebP-animation byte-array description. |
 | `arg1`, `arg2`, `arg3`, `arg4` | WebPAnimDecoderNewInternal takes WebP data, options and ABI version. WebPGetFeaturesInternal takes input bytes, byte count, output features and ABI version, in arg1…arg4 order. |
 
-- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62928)
+- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L71112)
 
   Deletes the WebPAnimDecoder object. Parameters: dec - (in/out) decoder instance to be deleted
 
-  **Call shape [`WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62928):**
+  **Call shape [`WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L71112):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderDelete(input_dec)
@@ -61,13 +61,13 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_66075bf45dd6b172).
 
-- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L61205)
+- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L70510)
 
   Get global information about the animation. Parameters: dec - (in) decoder instance to get information from. info - (out) global information fetched from the animation.
 
   **Result:** True on success.
 
-  **Call shape [`WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L61205):**
+  **Call shape [`WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L70510):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
@@ -79,14 +79,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_02dde58c9e069586).
 
-- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L61270)
+- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L70643)
 
   Creates and initializes a WebPAnimDecoder object. Parameters: webp_data - (in) WebP bitstream. This should remain unchanged during the lifetime of the output WebPAnimDecoder object. dec_options - (in) decoding options. Can be passed NULL to choose reasonable defaults (in particular, color mode MODE_RGBA will be picked).
 
   **Result:** A pointer to the newly created WebPAnimDecoder object, or NULL in case of
   parsing error, invalid option or memory error.
 
-  **Call shape [`WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L61270):**
+  **Call shape [`WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L70643):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
@@ -98,11 +98,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_95db820e57ddacec).
 
-- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61253)
+- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L70658)
 
   Internal, version-checked, entry point.
 
-  **Call shape [`WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61253):**
+  **Call shape [`WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L70658):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
@@ -114,11 +114,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e22a86c2433a1f0e).
 
-- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L62936)
+- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L71120)
 
   Resets the WebPAnimDecoder object, so that next call to WebPAnimDecoderGetNext() will restart decoding from 1st frame. This would be helpful when all frames need to be decoded multiple times (e.g. info.loop_count times) without destroying and recreating the 'dec' object. Parameters: dec - (in/out) decoder instance to be reset
 
-  **Call shape [`WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L62936):**
+  **Call shape [`WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L71120):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderReset(input_dec)
@@ -130,7 +130,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98afffb434fd0f73).
 
-- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61907)
+- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69504)
 
   Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases. Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
 
@@ -154,7 +154,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61907):**
+  **Call shape [`WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69504):**
 
   ```lm2
   image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
@@ -166,11 +166,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c741ecf142d92c30).
 
-- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L61889)
+- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L69521)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L61889):**
+  **Call shape [`WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L69521):**
 
   ```lm2
   image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -182,11 +182,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_16104e47d61a86fa).
 
-- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L62081)
+- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591)
 
   Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant. Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
 
-  **Call shape [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L62081):**
+  **Call shape [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591):**
 
   ```lm2
   image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
@@ -198,11 +198,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7c1bbc2db18b2bae).
 
-- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L61425)
+- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L70734)
 
   Returns the RGB/A image decoded so far. Returns NULL if output params are not initialized yet. The RGB/A output type corresponds to the colorspace specified during call to WebPINewDecoder() or WebPINewRGB(). *last_y is the index of last decoded row in raster scan order. Some pointers (*last_y, *width etc.) can be NULL if corresponding information is not needed. The values in these pointers are only valid on successful (non-NULL) return.
 
-  **Call shape [`WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L61425):**
+  **Call shape [`WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L70734):**
 
   ```lm2
   image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
@@ -214,11 +214,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c2c085d0415ee669).
 
-- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L61502)
+- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L70811)
 
   Deprecated alpha-less version of WebPIDecGetYUVA(): it will ignore the alpha information (if present). Kept for backward compatibility.
 
-  **Call shape [`WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L61502):**
+  **Call shape [`WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L70811):**
 
   ```lm2
   image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
@@ -230,11 +230,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b2d698f8b40eca13).
 
-- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L61476)
+- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L70785)
 
   Same as above function to get a YUVA image. Returns pointer to the luma plane or NULL in case of error. If there is no alpha information the alpha pointer '*a' will be returned NULL.
 
-  **Call shape [`WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L61476):**
+  **Call shape [`WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L70785):**
 
   ```lm2
   image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
@@ -246,9 +246,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_40d124326ab6c82f).
 
-- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L68425)
+- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L77607)
 
-  **Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L68425):**
+  **Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L77607):**
 
   ```lm2
   image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
@@ -260,9 +260,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c66a0c5218e9642b).
 
-- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L70153)
+- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L78259)
 
-  **Call shape [`stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L70153):**
+  **Call shape [`stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L78259):**
 
   ```lm2
   image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
@@ -274,9 +274,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8762bef6a229dccd).
 
-- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L68446)
+- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L77628)
 
-  **Call shape [`stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L68446):**
+  **Call shape [`stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L77628):**
 
   ```lm2
   image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
@@ -307,14 +307,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `a_stride` | Byte row stride of pixels or a plane. GetRGB/GetYUV returns stride with decoded-data addresses; Into/New takes supplied-storage stride. |
 | `arg1`, `arg2` | In WebPInitDecBufferInternal/WebPInitDecoderConfigInternal, arg1 receives the buffer/configuration description; arg2 is the decoder ABI version. |
 
-- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L62286)
+- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L69929)
 
   Fetch the next frame from 'dec' based on options supplied to WebPAnimDecoderNew(). This will be a fully reconstructed canvas of size 'canvas_width * 4 * canvas_height', and not just the frame sub-rectangle. The returned buffer 'buf' is valid only until the next call to WebPAnimDecoderGetNext(), WebPAnimDecoderReset() or WebPAnimDecoderDelete(). Parameters: dec - (in/out) decoder instance from which the next frame is to be fetched. buf - (out) decoded frame. timestamp - (out) timestamp of the frame in milliseconds.
 
   **Result:** False if any of the arguments are NULL, or if there is a parsing or
   decoding error, or if there are no more frames. Otherwise, returns true.
 
-  **Call shape [`WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L62286):**
+  **Call shape [`WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L69929):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
@@ -326,14 +326,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_13a135dceeaaa027).
 
-- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L61055)
+- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L71423)
 
   Check if there are more frames left to decode. Parameters: dec - (in) decoder instance to be checked.
 
   **Result:** True if 'dec' is not NULL and some frames are yet to be decoded.
   Otherwise, returns false.
 
-  **Call shape [`WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L61055):**
+  **Call shape [`WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L71423):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
@@ -345,11 +345,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dfcac8f66bb386c1).
 
-- [`image\WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L62465)
+- [`image\WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L70114)
 
   Copies and decodes the next available data. Returns VP8_STATUS_OK when the image is successfully decoded. Returns VP8_STATUS_SUSPENDED when more data is expected. Returns error in other cases.
 
-  **Call shape [`WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L62465):**
+  **Call shape [`WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L70114):**
 
   ```lm2
   image\libwebp\WebPIAppend(input_idec input_data input_data_size)
@@ -361,11 +361,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bf53114ed94e0da4).
 
-- [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L61941)
+- [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555)
 
   Instantiate a new incremental decoder object with the requested configuration. The bitstream can be passed using 'data' and 'data_size' parameter, in which case the features will be parsed and stored into config->input. Otherwise, 'data' can be NULL and no parsing will occur. Note that 'config' can be NULL too, in which case a default configuration is used. If 'config' is not NULL, it must outlive the WebPIDecoder object as some references to its fields will be used. No internal copy of 'config' is made. The return WebPIDecoder object must always be deleted calling WebPIDelete(). Returns NULL in case of error (and config->status will then reflect the error condition, if available).
 
-  **Call shape [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L61941):**
+  **Call shape [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555):**
 
   ```lm2
   image\libwebp\WebPIDecode(input_data input_data_size input_config)
@@ -377,11 +377,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b7074d203398c28e).
 
-- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L61446)
+- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L70755)
 
   Generic call to retrieve information about the displayable area. If non NULL, the left/right/width/height pointers are filled with the visible rectangular area so far. Returns NULL in case the incremental decoder object is in an invalid state. Otherwise returns the pointer to the internal representation. This structure is read-only, tied to WebPIDecoder's lifespan and should not be modified.
 
-  **Call shape [`WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L61446):**
+  **Call shape [`WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L70755):**
 
   ```lm2
   image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
@@ -393,11 +393,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3decc44ce71f3c18).
 
-- [`image\WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L63110)
+- [`image\WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L71294)
 
   Deletes the WebPIDecoder object and associated memory. Must always be called if WebPINewDecoder, WebPINewRGB or WebPINewYUV succeeded.
 
-  **Call shape [`WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L63110):**
+  **Call shape [`WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L71294):**
 
   ```lm2
   image\libwebp\WebPIDelete(input_idec)
@@ -409,11 +409,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bce7062b00b5902f).
 
-- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L63077)
+- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261)
 
   Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object. The supplied 'output_buffer' content MUST NOT be changed between calls to WebPIAppend() or WebPIUpdate() unless 'output_buffer.is_external_memory' is not set to 0. In such a case, it is allowed to modify the pointers, size and stride of output_buffer.u.RGBA or output_buffer.u.YUVA, provided they remain within valid bounds. All other fields of WebPDecBuffer MUST remain constant between calls. Returns NULL if the allocation failed.
 
-  **Call shape [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L63077):**
+  **Call shape [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261):**
 
   ```lm2
   image\libwebp\WebPINewDecoder(input_output_buffer)
@@ -425,11 +425,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0c211d5c4434c924).
 
-- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L61149)
+- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303)
 
   This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'. The size of this buffer is at least 'output_buffer_size' and the stride (distance in bytes between two scanlines) is specified by 'output_stride'. Additionally, output_buffer can be passed NULL in which case the output buffer will be allocated automatically when the decoding starts. The colorspace 'csp' is taken into account for allocating this buffer. All other parameters are ignored. Returns NULL if the allocation failed, or if some parameters are invalid.
 
-  **Call shape [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L61149):**
+  **Call shape [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303):**
 
   ```lm2
   image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
@@ -441,11 +441,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7ff7f15c485b24fd).
 
-- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L62862)
+- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L71046)
 
   Deprecated version of the above, without the alpha plane. Kept for backward compatibility.
 
-  **Call shape [`WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L62862):**
+  **Call shape [`WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L71046):**
 
   ```lm2
   image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
@@ -457,11 +457,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0059a7469d5b820e).
 
-- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L62835)
+- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019)
 
   This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'. And same for the alpha-plane. The 'a' pointer can be pass NULL in case one is not interested in the transparency plane. Conversely, 'luma' can be passed NULL if no preallocated planes are supplied. In this case, the output buffer will be automatically allocated (using MODE_YUVA) when decoding starts. All parameters are then ignored. Returns NULL if the allocation failed or if a parameter is invalid.
 
-  **Call shape [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L62835):**
+  **Call shape [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019):**
 
   ```lm2
   image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
@@ -473,11 +473,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2cee5b557c32f941).
 
-- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L62475)
+- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L70124)
 
   A variant of the above function to be used when data buffer contains partial data from the beginning. In this case data buffer is not copied to the internal memory. Note that the value of the 'data' pointer can change between calls to WebPIUpdate, for instance when the data buffer is resized to fit larger data.
 
-  **Call shape [`WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L62475):**
+  **Call shape [`WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L70124):**
 
   ```lm2
   image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
@@ -489,11 +489,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ef922be3d8759220).
 
-- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L63054)
+- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71238)
 
   Initialize the structure as empty. Must be called before any other use. Returns false in case of version mismatch
 
-  **Call shape [`WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L63054):**
+  **Call shape [`WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71238):**
 
   ```lm2
   image\libwebp\WebPInitDecBuffer(input_buffer)
@@ -505,11 +505,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_1b850d7d394cb499).
 
-- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L62436)
+- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L70085)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L62436):**
+  **Call shape [`WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L70085):**
 
   ```lm2
   image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
@@ -521,11 +521,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_75c532d2ee127464).
 
-- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L63089)
+- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L71273)
 
   Initialize the configuration as empty. This function must always be called first, unless WebPGetFeatures() is to be called. Returns false in case of mismatched version.
 
-  **Call shape [`WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L63089):**
+  **Call shape [`WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L71273):**
 
   ```lm2
   image\libwebp\WebPInitDecoderConfig(input_config)
@@ -537,11 +537,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_f5a5d54ac7373102).
 
-- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L62449)
+- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L70098)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L62449):**
+  **Call shape [`WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L70098):**
 
   ```lm2
   image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
@@ -553,9 +553,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a70d581cb47c50cf).
 
-- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L61032)
+- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L68702)
 
-  **Call shape [`WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L61032):**
+  **Call shape [`WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L68702):**
 
   ```lm2
   image\libwebp\WebPIsAlphaMode(input_mode)
@@ -567,11 +567,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_f6024dfd2dc0da83).
 
-- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L61038)
+- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L68708)
 
   Some useful macros:
 
-  **Call shape [`WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L61038):**
+  **Call shape [`WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L68708):**
 
   ```lm2
   image\libwebp\WebPIsPremultipliedMode(input_mode)
@@ -583,9 +583,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_488d43f9ec949f60).
 
-- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L61043)
+- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L68713)
 
-  **Call shape [`WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L61043):**
+  **Call shape [`WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L68713):**
 
   ```lm2
   image\libwebp\WebPIsRGBMode(input_mode)
@@ -597,7 +597,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2dee8587081f65cc).
 
-- [`image\spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L60720)
+- [`image\spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L67769)
 
   **Upstream usage excerpt:**
 
@@ -619,7 +619,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-  **Call shape [`spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L60720):**
+  **Call shape [`spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L67769):**
 
   ```lm2
   image\libspng\spng_decode_row(input_ctx input_out input_len)
@@ -631,11 +631,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_9b1d4c0ba9c35ee1).
 
-- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60728)
+- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67777)
 
   Progressive decode
 
-  **Call shape [`spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60728):**
+  **Call shape [`spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67777):**
 
   ```lm2
   image\libspng\spng_decode_scanline(input_ctx input_out input_len)
@@ -647,11 +647,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ec227e9e25325ecb).
 
-- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68823)
+- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78729)
 
   for stbi_load_from_file, file pointer is left pointing immediately after image
 
-  **Call shape [`stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68823):**
+  **Call shape [`stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78729):**
 
   ```lm2
   image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
@@ -678,14 +678,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `x`, `y` | Output image dimensions in stbi_load*. |
 | `infunc`, `dev`, `pool`, `sz_pool` | JPEG input callback, its context and workspace with byte size. Keep pool alive while decoder jd uses it. |
 
-- [`image\LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L66174)
+- [`image\LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L75118)
 
   Load a BMP image from a file.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L66174):**
+  **Call shape [`SDL_LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L75118):**
 
   ```lm2
   image\sdl\LoadBMP(input_file)
@@ -697,14 +697,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a7bce868151416f).
 
-- [`image\LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L66651)
+- [`image\LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75371)
 
   Load a BMP image from a seekable SDL data stream.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L66651):**
+  **Call shape [`SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75371):**
 
   ```lm2
   image\sdl\LoadBMP_IO(input_src input_closeio)
@@ -716,14 +716,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39fc47f9b0415e49).
 
-- [`image\LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L66181)
+- [`image\LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L75125)
 
   Load a PNG image from a file.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L66181):**
+  **Call shape [`SDL_LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L75125):**
 
   ```lm2
   image\sdl\LoadPNG(input_file)
@@ -735,14 +735,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1608d6c1b448c77).
 
-- [`image\LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L66659)
+- [`image\LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75379)
 
   Load a PNG image from a seekable SDL data stream.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L66659):**
+  **Call shape [`SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75379):**
 
   ```lm2
   image\sdl\LoadPNG_IO(input_src input_closeio)
@@ -754,14 +754,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_439de9e0bb774c60).
 
-- [`image\LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L66188)
+- [`image\LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L75132)
 
   Load a BMP or PNG image from a file.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L66188):**
+  **Call shape [`SDL_LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L75132):**
 
   ```lm2
   image\sdl\LoadSurface(input_file)
@@ -773,14 +773,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a69859430d1651d).
 
-- [`image\LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L66667)
+- [`image\LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L75387)
 
   Load a BMP or PNG image from a seekable SDL data stream.
 
   **Result:** a pointer to a new SDL_Surface structure or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L66667):**
+  **Call shape [`SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L75387):**
 
   ```lm2
   image\sdl\LoadSurface_IO(input_src input_closeio)
@@ -792,11 +792,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_255061f3065f7ac7).
 
-- [`image\jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L73394)
+- [`image\jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L83284)
 
   TJpgDec API functions
 
-  **Call shape [`jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L73394):**
+  **Call shape [`jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L83284):**
 
   ```lm2
   image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
@@ -808,11 +808,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7).
 
-- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L64136)
+- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L72483)
 
   Same as lodepng_decode_file, but always decodes to 24-bit RGB raw image.
 
-  **Call shape [`lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L64136):**
+  **Call shape [`lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L72483):**
 
   ```lm2
   image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
@@ -824,7 +824,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_4ef60fb082640e25).
 
-- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L64145)
+- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L72492)
 
   Same as lodepng_decode_file, but always decodes to 32-bit RGBA raw image.
 
@@ -848,7 +848,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L64145):**
+  **Call shape [`lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L72492):**
 
   ```lm2
   image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
@@ -860,11 +860,11 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a957778a973168d6).
 
-- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L64119)
+- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L72514)
 
   Load PNG from disk, from file with given name. Same as the other decode functions, but instead takes a filename as input.
 
-  **Call shape [`lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L64119):**
+  **Call shape [`lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L72514):**
 
   ```lm2
   image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
@@ -876,7 +876,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0727a498dc88b698).
 
-- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L63922)
+- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L72291)
 
   Load a file from disk into buffer. The function allocates the out buffer, and after usage you should free it.
 
@@ -905,7 +905,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L63922):**
+  **Call shape [`lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L72291):**
 
   ```lm2
   image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
@@ -917,9 +917,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_849b11263f6983ce).
 
-- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68670)
+- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78595)
 
-  **Call shape [`stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68670):**
+  **Call shape [`stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78595):**
 
   ```lm2
   image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -931,9 +931,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_52b404e7dfec095c).
 
-- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68651)
+- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78576)
 
-  **Call shape [`stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68651):**
+  **Call shape [`stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78576):**
 
   ```lm2
   image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -945,9 +945,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_63f4398042afd023).
 
-- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L68927)
+- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L77883)
 
-  **Call shape [`stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L68927):**
+  **Call shape [`stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L77883):**
 
   ```lm2
   image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -959,9 +959,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_89715e7a5d12f9cc).
 
-- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L68944)
+- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L77900)
 
-  **Call shape [`stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L68944):**
+  **Call shape [`stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L77900):**
 
   ```lm2
   image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -973,9 +973,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_93e91ba8166864dd).
 
-- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68689)
+- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78557)
 
-  **Call shape [`stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68689):**
+  **Call shape [`stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78557):**
 
   ```lm2
   image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -987,9 +987,9 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_16e530e2fafb691d).
 
-- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L68961)
+- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L77866)
 
-  **Call shape [`stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L68961):**
+  **Call shape [`stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L77866):**
 
   ```lm2
   image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -1011,12 +1011,12 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.JDEC: jd
-        c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf: infunc
+        @image\tjpgdec\JDEC: jd
+        image\tjpgdec\jd_prepare_infunc_callback: infunc
         @: pool
         size_t: sz_pool
         @: dev
-        return: c.JRESULT
+        return: image\tjpgdec\JRESULT
         run:
             return: image\jd_prepare(jd infunc pool sz_pool dev)
 ```
@@ -1037,7 +1037,7 @@ Conditions of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L63) · [LMX test](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L80)
+[LMX example](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L64) · [LMX test](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L81)
 
 Test execution status: `NOT_RUN`.
 
@@ -1063,14 +1063,14 @@ Test execution status: `NOT_RUN`.
 | `flags`, `flag_true_if_should_flip`, `flag_true_if_should_unpremultiply` | Decode flags and stb_image vertical-flip/unpremultiply settings. |
 | `arg1`, `arg2` | In WebPAnimDecoderOptionsInitInternal: arg1 receives animation options; arg2 is the ABI version. |
 
-- [`image\ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67221)
+- [`image\ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L75698)
 
   Retrieves a single pixel from a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67221):**
+  **Call shape [`SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L75698):**
 
   ```lm2
   image\sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1082,14 +1082,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f49c37b8c186e64).
 
-- [`image\ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67249)
+- [`image\ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75726)
 
   Retrieves a single pixel from a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67249):**
+  **Call shape [`SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75726):**
 
   ```lm2
   image\sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1101,11 +1101,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c90578d59c7e9bab).
 
-- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L61067)
+- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L71435)
 
   Grab the internal demuxer object. Getting the demuxer object can be useful if one wants to use operations only available through demuxer; e.g. to get XMP/EXIF/ICC metadata. The returned demuxer object is owned by 'dec' and is valid only until the next call to WebPAnimDecoderDelete().
 
-  **Call shape [`WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L61067):**
+  **Call shape [`WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L71435):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
@@ -1117,11 +1117,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_18d57f56c95fea96).
 
-- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62949)
+- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71133)
 
   Should always be called, to initialize a fresh WebPAnimDecoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimDecoderOptionsInit() must have succeeded before using the 'dec_options' object.
 
-  **Call shape [`WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62949):**
+  **Call shape [`WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71133):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
@@ -1133,11 +1133,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_942e9c1c9740dc84).
 
-- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62266)
+- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69909)
 
   Internal, version-checked, entry point.
 
-  **Call shape [`WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62266):**
+  **Call shape [`WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69909):**
 
   ```lm2
   image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
@@ -1149,11 +1149,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_30b8d87f1888b07c).
 
-- [`image\WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L61924)
+- [`image\WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L69538)
 
   Non-incremental version. This version decodes the full data at once, taking 'config' into account. Returns decoding status (which should be VP8_STATUS_OK if the decoding was successful). Note that 'config' cannot be NULL.
 
-  **Call shape [`WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L61924):**
+  **Call shape [`WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L69538):**
 
   ```lm2
   image\libwebp\WebPDecode(input_data input_data_size input_config)
@@ -1165,11 +1165,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_591f64bd91e96981).
 
-- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L62097)
+- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L69607)
 
   Same as WebPDecodeRGBA, but returning A, R, G, B, A, R, G, B... ordered data.
 
-  **Call shape [`WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L62097):**
+  **Call shape [`WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L69607):**
 
   ```lm2
   image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
@@ -1181,9 +1181,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_cc476b7a228e3ee0).
 
-- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L61993)
+- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L69692)
 
-  **Call shape [`WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L61993):**
+  **Call shape [`WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L69692):**
 
   ```lm2
   image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1195,11 +1195,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7050e504f2cc5009).
 
-- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L62106)
+- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69616)
 
   Same as WebPDecodeRGB, but returning B, G, R, B, G, R... ordered data.
 
-  **Call shape [`WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L62106):**
+  **Call shape [`WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69616):**
 
   ```lm2
   image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
@@ -1211,11 +1211,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_acf44acd46b24af9).
 
-- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L62115)
+- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69625)
 
   Same as WebPDecodeRGBA, but returning B, G, R, A, B, G, R, A... ordered data.
 
-  **Call shape [`WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L62115):**
+  **Call shape [`WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69625):**
 
   ```lm2
   image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
@@ -1227,9 +1227,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_02837e3b1257497e).
 
-- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L62002)
+- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L69701)
 
-  **Call shape [`WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L62002):**
+  **Call shape [`WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L69701):**
 
   ```lm2
   image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1241,9 +1241,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c82e687311322e00).
 
-- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L62011)
+- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L69710)
 
-  **Call shape [`WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L62011):**
+  **Call shape [`WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L69710):**
 
   ```lm2
   image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1255,11 +1255,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dfc8b2d3fbe836af).
 
-- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L62125)
+- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69635)
 
   Same as WebPDecodeRGBA, but returning R, G, B, R, G, B... ordered data. If the bitstream contains transparency, it is ignored.
 
-  **Call shape [`WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L62125):**
+  **Call shape [`WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69635):**
 
   ```lm2
   image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
@@ -1271,11 +1271,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4b9f63238488dda1).
 
-- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L62136)
+- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69646)
 
   Decodes WebP images pointed to by 'data' and returns RGBA samples, along with the dimensions in *width and *height. The ordering of samples in memory is R, G, B, A, R, G, B, A... in scan order (endian-independent). The returned pointer should be deleted calling WebPFree(). Returns NULL in case of error.
 
-  **Call shape [`WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L62136):**
+  **Call shape [`WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69646):**
 
   ```lm2
   image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
@@ -1287,11 +1287,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bc8d3e78c0477a13).
 
-- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L62023)
+- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L69722)
 
   These five functions are variants of the above ones, that decode the image directly into a pre-allocated buffer 'output_buffer'. The maximum storage available in this buffer is indicated by 'output_buffer_size'. If this storage is not sufficient (or an error occurred), NULL is returned. Otherwise, output_buffer is returned, for convenience. The parameter 'output_stride' specifies the distance (in bytes) between scanlines. Hence, output_buffer_size is expected to be at least output_stride x picture-height.
 
-  **Call shape [`WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L62023):**
+  **Call shape [`WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L69722):**
 
   ```lm2
   image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1303,11 +1303,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c1b65e9bbb83cc6d).
 
-- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L62033)
+- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L69732)
 
   RGB and BGR variants. Here too the transparency information, if present, will be dropped and ignored.
 
-  **Call shape [`WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L62033):**
+  **Call shape [`WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L69732):**
 
   ```lm2
   image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1319,11 +1319,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_45e3764ce25cc545).
 
-- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L62061)
+- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674)
 
   Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned is the Y samples buffer. Upon return, *u and *v will point to the U and V chroma data. These U and V buffers need NOT be passed to WebPFree(), unlike the returned Y luma one. The dimension of the U and V planes are both (*width + 1) / 2 and (*height + 1) / 2. Upon return, the Y buffer has a stride returned as '*stride', while U and V have a common stride returned as '*uv_stride'. 'width' and 'height' may be NULL, the other pointers must not be. Returns NULL in case of error. (*) Also named Y'CbCr. See: https://en.wikipedia.org/wiki/YCbCr
 
-  **Call shape [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L62061):**
+  **Call shape [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674):**
 
   ```lm2
   image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
@@ -1335,11 +1335,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fc1103b16018c4f2).
 
-- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L61975)
+- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L69766)
 
   WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers. This function requires the strides to be passed: one for the luma plane and one for each of the chroma ones. The size of each plane buffer is passed as 'luma_size', 'u_size' and 'v_size' respectively. Pointer to the luma plane ('*luma') is returned or NULL if an error occurred during decoding (or because some buffers were found to be too small).
 
-  **Call shape [`WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L61975):**
+  **Call shape [`WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L69766):**
 
   ```lm2
   image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
@@ -1351,7 +1351,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2a8dbbe51df85a97).
 
-- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62889)
+- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71063)
 
   Return the decoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
@@ -1375,7 +1375,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
 
-  **Call shape [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62889):**
+  **Call shape [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71063):**
 
   ```lm2
   image\libwebp\WebPGetDecoderVersion()
@@ -1387,11 +1387,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b4fa37c89c11a23d).
 
-- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L61101)
+- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L71469)
 
   Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
 
-  **Call shape [`WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L61101):**
+  **Call shape [`WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L71469):**
 
   ```lm2
   image\libwebp\WebPValidateDecoderConfig(input_config)
@@ -1403,13 +1403,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_08225e06c96dde3f).
 
-- [`image\bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L59920)
+- [`image\bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L67220)
 
   Decode a BMP
 
   **Result:** BMP_OK on success
 
-  **Call shape [`bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L59920):**
+  **Call shape [`bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L67220):**
 
   ```lm2
   image\libnsbmp\bmp_decode(input_bmp)
@@ -1421,13 +1421,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_61e3e1c3a25bfd45).
 
-- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L59833)
+- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L67163)
 
   Decode a BMP using "limited transparency"
 
   **Result:** BMP_OK on success
 
-  **Call shape [`bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L59833):**
+  **Call shape [`bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L67163):**
 
   ```lm2
   image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
@@ -1439,11 +1439,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_a70ae5a64bd1bfb3).
 
-- [`image\cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2134)
+- [`image\cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2543)
 
   return 1 for success, 0 for failures
 
-  **Call shape [`cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2134):**
+  **Call shape [`cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2543):**
 
   ```lm2
   image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
@@ -1455,9 +1455,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc).
 
-- [`image\cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2022)
+- [`image\cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2431)
 
-  **Call shape [`cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2022):**
+  **Call shape [`cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2431):**
 
   ```lm2
   image\cute_png\cp_load_blank(input_w input_h)
@@ -1469,11 +1469,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_c045a2adb353bc95).
 
-- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L1999)
+- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2359)
 
   loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels these two functions return cp_indexed_image_t::pix as 0 in event of errors call free on cp_indexed_image_t::pix when done, or call cp_free_indexed_png
 
-  **Call shape [`cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L1999):**
+  **Call shape [`cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2359):**
 
   ```lm2
   image\cute_png\cp_load_indexed_png(input_file_name)
@@ -1485,9 +1485,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_d6624ab61d095213).
 
-- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2079)
+- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2488)
 
-  **Call shape [`cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2079):**
+  **Call shape [`cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2488):**
 
   ```lm2
   image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
@@ -1499,11 +1499,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_91c3e3dc9376e220).
 
-- [`image\cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L1987)
+- [`image\cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2347)
 
   these two functions return cp_image_t::pix as 0 in event of errors call free on cp_image_t::pix when done, or call cp_free_png
 
-  **Call shape [`cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L1987):**
+  **Call shape [`cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2347):**
 
   ```lm2
   image\cute_png\cp_load_png(input_file_name)
@@ -1515,9 +1515,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_c45af86eae44e39f).
 
-- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2068)
+- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2477)
 
-  **Call shape [`cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2068):**
+  **Call shape [`cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2477):**
 
   ```lm2
   image\cute_png\cp_load_png_mem(input_png_data input_png_length)
@@ -1529,11 +1529,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_45d4b590b141bf91).
 
-- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2095)
+- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2504)
 
   Reads the w/h of the png without doing any other decompression or parsing.
 
-  **Call shape [`cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2095):**
+  **Call shape [`cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2504):**
 
   ```lm2
   image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
@@ -1545,9 +1545,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_1f6c5ef8d872f001).
 
-- [`image\jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L73375)
+- [`image\jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L83265)
 
-  **Call shape [`jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L73375):**
+  **Call shape [`jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L83265):**
 
   ```lm2
   image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
@@ -1559,7 +1559,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_ad25fd77f65640fe).
 
-- [`image\lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L64097)
+- [`image\lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L72592)
 
   Same as lodepng_decode_memory, but uses a LodePNGState to allow custom settings and getting much more information about the PNG image and color mode.
 
@@ -1583,7 +1583,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L64097):**
+  **Call shape [`lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L72592):**
 
   ```lm2
   image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
@@ -1595,11 +1595,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_35d8146afdd8698b).
 
-- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L64065)
+- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L72533)
 
   Same as lodepng_decode_memory, but always decodes to 24-bit RGB raw image
 
-  **Call shape [`lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L64065):**
+  **Call shape [`lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L72533):**
 
   ```lm2
   image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
@@ -1611,7 +1611,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a3f6bf3e99e19775).
 
-- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L64075)
+- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L72543)
 
   Same as lodepng_decode_memory, but always decodes to 32-bit RGBA raw image
 
@@ -1635,7 +1635,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L64075):**
+  **Call shape [`lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L72543):**
 
   ```lm2
   image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
@@ -1647,13 +1647,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_caf3978dd36bb36a).
 
-- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L64046)
+- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L72570)
 
   Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out). Note: for 16-bit per channel colors, uses big endian format like PNG does.
 
   **Result:** LodePNG error code (0 means no error).
 
-  **Call shape [`lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L64046):**
+  **Call shape [`lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L72570):**
 
   ```lm2
   image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
@@ -1665,9 +1665,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_61b08626f94e1fb0).
 
-- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64408)
+- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72731)
 
-  **Call shape [`lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64408):**
+  **Call shape [`lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72731):**
 
   ```lm2
   image\lodepng\lodepng_decoder_settings_init(input_settings)
@@ -1679,11 +1679,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_55d09ab62f1b7a04).
 
-- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L63867)
+- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L72357)
 
   Inflate a buffer. Inflate is the decompression step of deflate. Out buffer must be freed after use.
 
-  **Call shape [`lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L63867):**
+  **Call shape [`lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L72357):**
 
   ```lm2
   image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
@@ -1695,13 +1695,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_68eb03b9f9913253).
 
-- [`image\njDecode`](../../docs/core_catalog/bindings/image.lm2#L64756)
+- [`image\njDecode`](../../docs/core_catalog/bindings/image.lm2#L73196)
 
   njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into internal buffers. Parameters: jpeg = The pointer to the memory dump. size = The size of the JPEG file.
 
   **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
-  **Call shape [`njDecode`](../../docs/core_catalog/bindings/image.lm2#L64756):**
+  **Call shape [`njDecode`](../../docs/core_catalog/bindings/image.lm2#L73196):**
 
   ```lm2
   image\nanojpeg\njDecode(input_jpeg input_size)
@@ -1713,13 +1713,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_1fe68c07d348c766).
 
-- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L60087)
+- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L67447)
 
   Decodes a GIF frame.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L60087):**
+  **Call shape [`nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L67447):**
 
   ```lm2
   image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
@@ -1731,11 +1731,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_bf297ee77f7bb39e).
 
-- [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L65408)
+- [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L73883)
 
   Decode a QOI image from memory.
 
-  **Call shape [`qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L65408):**
+  **Call shape [`qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L73883):**
 
   ```lm2
   image\qoi\qoi_decode(input_data input_size input_desc input_channels)
@@ -1747,9 +1747,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb).
 
-- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60884)
+- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68304)
 
-  **Call shape [`spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60884):**
+  **Call shape [`spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68304):**
 
   ```lm2
   image\libspng\spng_decode_chunks(input_ctx)
@@ -1761,7 +1761,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_8713fcb90bc83a7c).
 
-- [`image\spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L60747)
+- [`image\spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L67796)
 
   Decode
 
@@ -1785,7 +1785,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-  **Call shape [`spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L60747):**
+  **Call shape [`spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L67796):**
 
   ```lm2
   image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
@@ -1797,7 +1797,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ff43f251bf1564b7).
 
-- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L60706)
+- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L67743)
 
   **Upstream usage excerpt:**
 
@@ -1819,7 +1819,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-  **Call shape [`spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L60706):**
+  **Call shape [`spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L67743):**
 
   ```lm2
   image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
@@ -1831,9 +1831,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_990f3d70ee3bd816).
 
-- [`image\stbi_load`](../../docs/core_catalog/bindings/image.lm2#L68319)
+- [`image\stbi_load`](../../docs/core_catalog/bindings/image.lm2#L77701)
 
-  **Call shape [`stbi_load`](../../docs/core_catalog/bindings/image.lm2#L68319):**
+  **Call shape [`stbi_load`](../../docs/core_catalog/bindings/image.lm2#L77701):**
 
   ```lm2
   image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -1845,9 +1845,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ef4d228ee73a8300).
 
-- [`image\stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L68336)
+- [`image\stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L77718)
 
-  **Call shape [`stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L68336):**
+  **Call shape [`stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L77718):**
 
   ```lm2
   image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -1859,11 +1859,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f3d1c88d30a1d8ac).
 
-- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68778)
+- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78704)
 
   /////////////////////////////////
 
-  **Call shape [`stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68778):**
+  **Call shape [`stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78704):**
 
   ```lm2
   image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -1875,11 +1875,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a22a48a124f22b0).
 
-- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68758)
+- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78684)
 
   /////////////////////////////////
 
-  **Call shape [`stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68758):**
+  **Call shape [`stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78684):**
 
   ```lm2
   image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -1891,9 +1891,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_063ce5573bf961ee).
 
-- [`image\stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L68353)
+- [`image\stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L77684)
 
-  **Call shape [`stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L68353):**
+  **Call shape [`stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L77684):**
 
   ```lm2
   image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -1905,11 +1905,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e47d197b591ac2dc).
 
-- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68798)
+- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78664)
 
   /////////////////////////////////
 
-  **Call shape [`stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68798):**
+  **Call shape [`stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78664):**
 
   ```lm2
   image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -1921,11 +1921,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2ecb151984dd9342).
 
-- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L68008)
+- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L77258)
 
   flip the image vertically, so the first pixel in the output array is the bottom left
 
-  **Call shape [`stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L68008):**
+  **Call shape [`stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L77258):**
 
   ```lm2
   image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
@@ -1937,9 +1937,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6a8bf57c199493f).
 
-- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L68013)
+- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77263)
 
-  **Call shape [`stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L68013):**
+  **Call shape [`stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77263):**
 
   ```lm2
   image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
@@ -1951,11 +1951,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8aaf4d9f0d959019).
 
-- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L68023)
+- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L77273)
 
   for image formats that explicitly notate that they have premultiplied alpha, we just return the colors as stored in the file. set this flag to force unpremultiplication. results are undefined if the unpremultiply overflow.
 
-  **Call shape [`stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L68023):**
+  **Call shape [`stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L77273):**
 
   ```lm2
   image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
@@ -1967,11 +1967,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe812cfdf83974c7).
 
-- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L68031)
+- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77281)
 
   as above, but only applies to images loaded on the thread that calls the function this function is only available if your compiler supports thread-local variables; calling it will fail to link if your compiler doesn't
 
-  **Call shape [`stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L68031):**
+  **Call shape [`stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77281):**
 
   ```lm2
   image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
@@ -1983,9 +1983,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ef438d1748b09964).
 
-- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L70145)
+- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L78251)
 
-  **Call shape [`stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L70145):**
+  **Call shape [`stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L78251):**
 
   ```lm2
   image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
@@ -1997,9 +1997,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a9e633ae3dc3039a).
 
-- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L68439)
+- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L77621)
 
-  **Call shape [`stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L68439):**
+  **Call shape [`stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L77621):**
 
   ```lm2
   image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
@@ -2011,11 +2011,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6769853cc17a587f).
 
-- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L68407)
+- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L77589)
 
   ZLIB client - used by PNG, available for other purposes
 
-  **Call shape [`stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L68407):**
+  **Call shape [`stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L77589):**
 
   ```lm2
   image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
@@ -2052,7 +2052,7 @@ Conditions of this example:
 
 The check expects the native result: `67072`.
 
-[LMX example](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -2096,7 +2096,7 @@ The check observes the result and output data:
 | --- | --- |
 | Read the bytes produced in out. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[97, 98, 99]` |
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L87)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L66) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L88)
 
 Test execution status: `NOT_RUN`.
 
@@ -2110,9 +2110,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_graphics_qoi_readonly_void_6c3fac0109: data
+        const_void_ptr: data
         int: size
-        @c.qoi_desc: desc
+        @image\qoi\qoi_desc: desc
         int: channels
         return: @
         run:
@@ -2130,7 +2130,7 @@ Native inputs of this example:
 
 The check expects the native result: `NULL`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L59) · [LMX test](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L75)
+[LMX example](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L60) · [LMX test](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L76)
 
 Test execution status: `NOT_RUN`.
 
@@ -2144,7 +2144,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.spng_ctx: ctx
+        @image\libspng\spng_ctx: ctx
         int: fmt
         @size_t: len
         return: int
@@ -2172,7 +2172,7 @@ The check observes the result and output data:
 | --- | --- |
 | Read the size_t written through len after the successful return. | `4` |
 
-[LMX example](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L60) · [LMX test](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L81)
+[LMX example](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L61) · [LMX test](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L82)
 
 Test execution status: `NOT_RUN`.
 
@@ -2189,11 +2189,11 @@ Test execution status: `NOT_RUN`.
 | `desc`, `channels` | Output QOI description and requested channel count. |
 | `buffer` | Decoded-buffer description whose storage WebPFreeDecBuffer releases. |
 
-- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L63064)
+- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71248)
 
   Free any memory associated with the buffer. Must always be called last. Note: doesn't free the 'buffer' structure itself.
 
-  **Call shape [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L63064):**
+  **Call shape [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71248):**
 
   ```lm2
   image\libwebp\WebPFreeDecBuffer(input_buffer)
@@ -2205,13 +2205,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d20537252f8d2b7d).
 
-- [`image\bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L59863)
+- [`image\bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L67149)
 
   Analyse a BMP prior to decoding.
 
   **Result:** BMP_OK on success or error code on faliure.
 
-  **Call shape [`bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L59863):**
+  **Call shape [`bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L67149):**
 
   ```lm2
   image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
@@ -2223,9 +2223,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_8759baff11e227d5).
 
-- [`image\gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2215)
+- [`image\gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2635)
 
-  **Call shape [`gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2215):**
+  **Call shape [`gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2635):**
 
   ```lm2
   image\gifdec\gd_open_gif(input_fname)
@@ -2237,13 +2237,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_3f53eb9c0fa1f275).
 
-- [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L59908)
+- [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L67193)
 
   Analyse an ICO prior to decoding.
 
   **Result:** BMP_OK on success
 
-  **Call shape [`ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L59908):**
+  **Call shape [`ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L67193):**
 
   ```lm2
   image\libnsbmp\ico_analyse(input_ico input_size input_data)
@@ -2255,7 +2255,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_2baf7620b7ee73b3).
 
-- [`image\qoi_read`](../../docs/core_catalog/bindings/image.lm2#L65376)
+- [`image\qoi_read`](../../docs/core_catalog/bindings/image.lm2#L73866)
 
   Read and decode a QOI image from the file system. If channels is 0, the number of channels from the file header is used. If channels is 3 or 4 the output format will be forced into this number of channels.
 
@@ -2279,7 +2279,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
 
-  **Call shape [`qoi_read`](../../docs/core_catalog/bindings/image.lm2#L65376):**
+  **Call shape [`qoi_read`](../../docs/core_catalog/bindings/image.lm2#L73866):**
 
   ```lm2
   image\qoi\qoi_read(input_filename input_desc input_channels)

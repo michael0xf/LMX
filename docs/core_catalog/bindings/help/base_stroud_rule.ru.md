@@ -13,18 +13,20 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
 | `n` | `int` | [in] Размерность пространства. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Центр шара. |
+| `center` | `double_array_parameter` | [in] Центр шара. |
 | `r` | `double` | [in] Радиус шара. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_f1_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_f1_nd`](../math.lm2#L5760):**
+**Форма вызова [`lmx_stroud_ball_f1_nd`](../math.lm2#L6386):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
@@ -42,18 +44,20 @@ math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
 | `n` | `int` | [in] Размерность пространства. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Центр шара. |
+| `center` | `double_array_parameter` | [in] Центр шара. |
 | `r` | `double` | [in] Радиус шара. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_f3_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_f3_nd`](../math.lm2#L5768):**
+**Форма вызова [`lmx_stroud_ball_f3_nd`](../math.lm2#L6395):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
@@ -72,16 +76,18 @@ math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `p` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени X(1) … X(N) в monomial. Степени должны быть неотрицательными. |
+| `p` | `int_array_parameter` | [in] Степени X(1) … X(N) в monomial. Степени должны быть неотрицательными. |
 | `r` | `double` | [in] Радиус шара. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_monomial_nd ( int n , int p [ ] , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_monomial_nd`](../math.lm2#L6129):**
+**Форма вызова [`lmx_stroud_ball_monomial_nd`](../math.lm2#L7090):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
@@ -99,15 +105,17 @@ math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+| `func` | `lmx_stroud_ball_unit_07_3d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_07_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_unit_07_3d`](../math.lm2#L4451):**
+**Форма вызова [`lmx_stroud_ball_unit_07_3d`](../math.lm2#L5434):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
@@ -125,15 +133,17 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+| `func` | `lmx_stroud_ball_unit_14_3d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_14_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_unit_14_3d`](../math.lm2#L4456):**
+**Форма вызова [`lmx_stroud_ball_unit_14_3d`](../math.lm2#L5455):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
@@ -151,15 +161,17 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+| `func` | `lmx_stroud_ball_unit_15_3d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_15_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_unit_15_3d`](../math.lm2#L4461):**
+**Форма вызова [`lmx_stroud_ball_unit_15_3d`](../math.lm2#L5476):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
@@ -177,16 +189,18 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_f1_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_unit_f1_nd`](../math.lm2#L5640):**
+**Форма вызова [`lmx_stroud_ball_unit_f1_nd`](../math.lm2#L6282):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
@@ -204,16 +218,18 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя пользовательской функции, вычисляющей F в N-vector X. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_f3_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_unit_f3_nd`](../math.lm2#L5646):**
+**Форма вызова [`lmx_stroud_ball_unit_f3_nd`](../math.lm2#L6289):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
@@ -231,11 +247,13 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ball_unit_volume_3d ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -245,7 +263,7 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.1887902047863905. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`lmx_stroud_ball_unit_volume_3d`](../math.lm2#L6935):**
+**Форма вызова [`lmx_stroud_ball_unit_volume_3d`](../math.lm2#L8137):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
@@ -267,13 +285,15 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ball_unit_volume_nd ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_unit_volume_nd`](../math.lm2#L5013):**
+**Форма вызова [`lmx_stroud_ball_unit_volume_nd`](../math.lm2#L5297):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
@@ -293,13 +313,15 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
 |---|---|---|
 | `r` | `double` | [in] Радиус шара. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ball_volume_3d ( double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_volume_3d`](../math.lm2#L4566):**
+**Форма вызова [`lmx_stroud_ball_volume_3d`](../math.lm2#L4792):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
@@ -320,13 +342,15 @@ math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
 | `n` | `int` | [in] Размерность пространства. |
 | `r` | `double` | [in] Радиус шара. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ball_volume_nd ( int n , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ball_volume_nd`](../math.lm2#L6227):**
+**Форма вызова [`lmx_stroud_ball_volume_nd`](../math.lm2#L6544):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
@@ -347,13 +371,15 @@ math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
 | `alpha` | `double` | [in] Степень (1-X^2). - 1.0 < ALPHA. |
 | `expon` | `int` | [in] Степень. 0 <= EXPON. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_c1_geg_monomial_integral ( double alpha , int expon )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_c1_geg_monomial_integral`](../math.lm2#L5874):**
+**Форма вызова [`lmx_stroud_c1_geg_monomial_integral`](../math.lm2#L6247):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
@@ -375,13 +401,15 @@ math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input
 | `beta` | `double` | [in] Степень (1+X) в weight factor. |
 | `expon` | `int` | [in] показатель. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_c1_jac_monomial_integral ( double alpha , double beta , int expon )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_c1_jac_monomial_integral`](../math.lm2#L5862):**
+**Форма вызова [`lmx_stroud_c1_jac_monomial_integral`](../math.lm2#L6235):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
@@ -401,13 +429,15 @@ math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input
 |---|---|---|
 | `expon` | `int` | [in] Степень. 0 <= EXPON. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_c1_leg_monomial_integral ( int expon )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_c1_leg_monomial_integral`](../math.lm2#L4818):**
+**Форма вызова [`lmx_stroud_c1_leg_monomial_integral`](../math.lm2#L5101):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
@@ -425,19 +455,21 @@ math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем функции двух переменных для интегрирования. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр круга. |
+| `func` | `lmx_stroud_circle_annulus_func_callback` | [in] Имя предоставленной пользователем функции двух переменных для интегрирования. |
+| `center` | `double_array_2_parameter` | [in] Центр круга. |
 | `radius1` | `double` | [in] Радиусы окружностей. (Аргумент 1 исходной группы `radius1, radius2`.) |
 | `radius2` | `double` | [in] Радиусы окружностей. (Аргумент 2 исходной группы `radius1, radius2`.) |
 | `nr` | `int` | [in] Order rule. Это число различных используемых радиусов. Число углов равно 4*NR, что даёт всего 4*NR*NR точек. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_circle_annulus ( double func ( double x , double y ) , double center [ 2 ] , double radius1 , double radius2 , int nr )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_annulus`](../math.lm2#L5247):**
+**Форма вызова [`lmx_stroud_circle_annulus`](../math.lm2#L7544):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
@@ -458,13 +490,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center inp
 | `radius1` | `double` | [in] Радиусы окружностей. (Аргумент 1 исходной группы `radius1, radius2`.) |
 | `radius2` | `double` | [in] Радиусы окружностей. (Аргумент 2 исходной группы `radius1, radius2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_annulus_area_2d ( double radius1 , double radius2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_annulus_area_2d`](../math.lm2#L4689):**
+**Форма вызова [`lmx_stroud_circle_annulus_area_2d`](../math.lm2#L4921):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
@@ -482,21 +516,23 @@ math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр круга. |
+| `func` | `lmx_stroud_circle_annulus_sector_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Центр круга. |
 | `radius1` | `double` | [in] Радиусы окружностей. (Аргумент 1 исходной группы `radius1, radius2`.) |
 | `radius2` | `double` | [in] Радиусы окружностей. (Аргумент 2 исходной группы `radius1, radius2`.) |
 | `theta1` | `double` | [in] Углы, определяющие сектор. Сектор отсчитывается от THETA1 до THETA2. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы, определяющие сектор. Сектор отсчитывается от THETA1 до THETA2. (Аргумент 2 исходной группы `theta1, theta2`.) |
 | `nr` | `int` | [in] Order rule. Это число различных используемых радиусов. Число углов равно 4*NR, что даёт всего 4*NR*NR точек. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_annulus_sector ( double func ( double x , double y ) , double center [ 2 ] , double radius1 , double radius2 , double theta1 , double theta2 , int nr )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_annulus_sector`](../math.lm2#L5229):**
+**Форма вызова [`lmx_stroud_circle_annulus_sector`](../math.lm2#L7569):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
@@ -519,13 +555,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_cen
 | `theta1` | `double` | [in] Углы лучей. Обычно (THETA2-THETA1) находится между 0 и 2*PI. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы лучей. Обычно (THETA2-THETA1) находится между 0 и 2*PI. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_annulus_sector_area_2d ( double radius1 , double radius2 , double theta1 , double theta2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_annulus_sector_area_2d`](../math.lm2#L4704):**
+**Форма вызова [`lmx_stroud_circle_annulus_sector_area_2d`](../math.lm2#L4938):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
@@ -545,13 +583,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius
 |---|---|---|
 | `r` | `double` | [in] Радиус круга. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_area_2d ( double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_area_2d`](../math.lm2#L4571):**
+**Форма вызова [`lmx_stroud_circle_area_2d`](../math.lm2#L4797):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
@@ -572,13 +612,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
 | `r` | `double` | [in] Радиус круга. |
 | `h` | `double` | [in] "height" кругового сегмента. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_cap_area_2d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_cap_area_2d`](../math.lm2#L4715):**
+**Форма вызова [`lmx_stroud_circle_cap_area_2d`](../math.lm2#L4949):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
@@ -596,18 +638,20 @@ math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Координаты центра круга. |
+| `func` | `lmx_stroud_circle_cum_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Координаты центра круга. |
 | `radius` | `double` | [in] Радиус круга. |
 | `order` | `int` | [in] Число используемых точек. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_circle_cum ( double func ( double x , double y ) , double center [ 2 ] , double radius , int order )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_cum`](../math.lm2#L5331):**
+**Форма вызова [`lmx_stroud_circle_cum`](../math.lm2#L7585):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
@@ -629,19 +673,19 @@ math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_r
 | `nr` | `int` | [in] Число абсцисс R. |
 | `nt` | `int` | [in] Число абсцисс Theta. |
 | `nc` | `int` | [in] Число центральных абсцисс (0 или 1 ). |
-| `ra` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы и веса R. (Аргумент 1 исходной группы `ra, rw`.) |
-| `rw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы и веса R. (Аргумент 2 исходной группы `ra, rw`.) |
-| `ta` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы и веса THETA. (Аргумент 1 исходной группы `ta, tw`.) |
-| `tw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы и веса THETA. (Аргумент 2 исходной группы `ta, tw`.) |
+| `ra` | `double_array_parameter` | [out] Абсциссы и веса R. (Аргумент 1 исходной группы `ra, rw`.) |
+| `rw` | `double_array_parameter` | [out] Абсциссы и веса R. (Аргумент 2 исходной группы `ra, rw`.) |
+| `ta` | `double_array_parameter` | [out] Абсциссы и веса THETA. (Аргумент 1 исходной группы `ta, tw`.) |
+| `tw` | `double_array_parameter` | [out] Абсциссы и веса THETA. (Аргумент 2 исходной группы `ta, tw`.) |
 | `cw` | `@double` | — |
 
 ```c
 void lmx_stroud_circle_rt_set ( int rule , int nr , int nt , int nc , double ra [ ] , double rw [ ] , double ta [ ] , double tw [ ] , double * cw )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_circle_rt_set`](../math.lm2#L6886):**
+**Форма вызова [`lmx_stroud_circle_rt_set`](../math.lm2#L7509):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
@@ -668,9 +712,9 @@ math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt
 void lmx_stroud_circle_rt_size ( int rule , int * nr , int * nt , int * nc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_circle_rt_size`](../math.lm2#L6901):**
+**Форма вызова [`lmx_stroud_circle_rt_size`](../math.lm2#L7524):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
@@ -688,24 +732,26 @@ math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр круга. |
+| `func` | `lmx_stroud_circle_rt_sum_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Центр круга. |
 | `radius` | `double` | [in] Радиус круга. |
 | `nr` | `int` | [in] Число абсцисс R. |
-| `ra` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы и веса R. (Аргумент 1 исходной группы `ra, rw`.) |
-| `rw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы и веса R. (Аргумент 2 исходной группы `ra, rw`.) |
+| `ra` | `double_array_parameter` | [in] Абсциссы и веса R. (Аргумент 1 исходной группы `ra, rw`.) |
+| `rw` | `double_array_parameter` | [in] Абсциссы и веса R. (Аргумент 2 исходной группы `ra, rw`.) |
 | `nt` | `int` | [in] Число абсцисс Theta. |
-| `ta` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы и веса THETA. (Аргумент 1 исходной группы `ta, tw`.) |
-| `tw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы и веса THETA. (Аргумент 2 исходной группы `ta, tw`.) |
+| `ta` | `double_array_parameter` | [in] Абсциссы и веса THETA. (Аргумент 1 исходной группы `ta, tw`.) |
+| `tw` | `double_array_parameter` | [in] Абсциссы и веса THETA. (Аргумент 2 исходной группы `ta, tw`.) |
 | `zw` | `double` | [in] Вес для центра. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_circle_rt_sum ( double func ( double x , double y ) , double center [ 2 ] , double radius , int nr , double ra [ ] , double rw [ ] , int nt , double ta [ ] , double tw [ ] , double zw )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_rt_sum`](../math.lm2#L5359):**
+**Форма вызова [`lmx_stroud_circle_rt_sum`](../math.lm2#L7613):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
@@ -723,20 +769,22 @@ math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр круга. |
+| `func` | `lmx_stroud_circle_sector_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Центр круга. |
 | `radius` | `double` | [in] Радиус круга. |
 | `theta1` | `double` | [in] Углы, определяющие сектор. Сектор отсчитывается от THETA1 до THETA2. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы, определяющие сектор. Сектор отсчитывается от THETA1 до THETA2. (Аргумент 2 исходной группы `theta1, theta2`.) |
 | `nr` | `int` | [in] Число радиальных значений для приближения интеграла. NR должен быть не меньше 1. Большие значения повышают точность интегрирования ценой большего числа вычислений функции. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_sector ( double func ( double x , double y ) , double center [ 2 ] , double radius , double theta1 , double theta2 , int nr )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_sector`](../math.lm2#L5207):**
+**Форма вызова [`lmx_stroud_circle_sector`](../math.lm2#L7636):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
@@ -758,13 +806,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center inpu
 | `theta1` | `double` | [in] Углы лучей, ограничивающих сектор. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы лучей, ограничивающих сектор. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_sector_area_2d ( double r , double theta1 , double theta2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_sector_area_2d`](../math.lm2#L4664):**
+**Форма вызова [`lmx_stroud_circle_sector_area_2d`](../math.lm2#L4892):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
@@ -786,13 +836,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1
 | `theta1` | `double` | [in] Углы лучей, ограничивающих дугу. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы лучей, ограничивающих дугу. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_circle_triangle_area_2d ( double r , double theta1 , double theta2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_triangle_area_2d`](../math.lm2#L4671):**
+**Форма вызова [`lmx_stroud_circle_triangle_area_2d`](../math.lm2#L4901):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
@@ -812,17 +864,17 @@ math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_thet
 |---|---|---|
 | `rule` | `int` | [in] Выбираемая квадратурная формула: 1 — 1 узел, степень 1; 2 — 4 узла, степень 3, Stroud S2:3-1; 3 — 4 узла, степень 3, Lether #1; 4 — 4 узла, степень 3, Stroud S2:3-2; 5 — 5 узлов, степень 3; 6 — 7 узлов, степень 5; 7 — 9 узлов, степень 5; 8 — 9 узлов, степень 5, Lether #2; 9 — 12 узлов, степень 7; 10 — 16 узлов, степень 7, Lether #3; 11 — 21 узел, степень 9, Stroud S2:9-3; 12 — 25 узлов, степень 9, Lether #4 после исправления ошибки; 13 — 64 узла, степень 15, произведение формул Гаусса. |
 | `order` | `int` | [in] Order требуемого rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] ORDER весов rule. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы rule. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [out] Абсциссы rule. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [out] ORDER весов rule. |
 
 ```c
 void lmx_stroud_circle_xy_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_circle_xy_set`](../math.lm2#L6689):**
+**Форма вызова [`lmx_stroud_circle_xy_set`](../math.lm2#L7310):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -842,13 +894,15 @@ math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input
 |---|---|---|
 | `rule` | `int` | [in] Выбираемая квадратурная формула: 1 — 1 узел, степень 1; 2 — 4 узла, степень 3, Stroud S2:3-1; 3 — 4 узла, степень 3, Lether #1; 4 — 4 узла, степень 3, Stroud S2:3-2; 5 — 5 узлов, степень 3; 6 — 7 узлов, степень 5; 7 — 9 узлов, степень 5; 8 — 9 узлов, степень 5, Lether #2; 9 — 12 узлов, степень 7; 10 — 16 узлов, степень 7, Lether #3; 11 — 21 узел, степень 9, Stroud S2:9-3; 12 — 25 узлов, степень 9, Lether #4 после исправления ошибки; 13 — 64 узла, степень 15, произведение формул Гаусса. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_circle_xy_size ( int rule )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_circle_xy_size`](../math.lm2#L5082):**
+**Форма вызова [`lmx_stroud_circle_xy_size`](../math.lm2#L5371):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
@@ -866,21 +920,23 @@ math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Координаты центра круга. |
+| `func` | `lmx_stroud_circle_xy_sum_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Координаты центра круга. |
 | `r` | `double` | [in] Радиус круга. |
 | `order` | `int` | [in] Order rule. Предполагается, что rule определён на единичном круге. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты XY абсцисс quadrature rule для единичного круга. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты XY абсцисс quadrature rule для единичного круга. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Координаты XY абсцисс quadrature rule для единичного круга. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Координаты XY абсцисс quadrature rule для единичного круга. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_circle_xy_sum ( double func ( double x , double y ) , double center [ 2 ] , double r , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_circle_xy_sum`](../math.lm2#L5293):**
+**Форма вызова [`lmx_stroud_circle_xy_sum`](../math.lm2#L7660):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -901,16 +957,16 @@ math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center inpu
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_geg_00_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_geg_00_1`](../math.lm2#L6443):**
+**Форма вызова [`lmx_stroud_cn_geg_00_1`](../math.lm2#L6948):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
@@ -931,13 +987,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o in
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_00_1_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_geg_00_1_size`](../math.lm2#L6180):**
+**Форма вызова [`lmx_stroud_cn_geg_00_1_size`](../math.lm2#L6497):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
@@ -958,16 +1016,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_geg_01_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_geg_01_1`](../math.lm2#L6452):**
+**Форма вызова [`lmx_stroud_cn_geg_01_1`](../math.lm2#L6957):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
@@ -988,13 +1046,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o in
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_01_1_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_geg_01_1_size`](../math.lm2#L6186):**
+**Форма вызова [`lmx_stroud_cn_geg_01_1_size`](../math.lm2#L6503):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
@@ -1015,16 +1075,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_geg_02_xiu ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_geg_02_xiu`](../math.lm2#L6461):**
+**Форма вызова [`lmx_stroud_cn_geg_02_xiu`](../math.lm2#L6966):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
@@ -1045,13 +1105,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o 
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_02_xiu_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_geg_02_xiu_size`](../math.lm2#L6192):**
+**Форма вызова [`lmx_stroud_cn_geg_02_xiu_size`](../math.lm2#L6509):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
@@ -1072,16 +1134,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_geg_03_xiu ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_geg_03_xiu`](../math.lm2#L6470):**
+**Форма вызова [`lmx_stroud_cn_geg_03_xiu`](../math.lm2#L6975):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
@@ -1102,13 +1164,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o 
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Параметр. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_03_xiu_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_geg_03_xiu_size`](../math.lm2#L6198):**
+**Форма вызова [`lmx_stroud_cn_geg_03_xiu_size`](../math.lm2#L6515):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
@@ -1128,15 +1192,17 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень (1-X). -1.0 < ALPHA. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени. |
+| `expon` | `int_array_parameter` | [in] Степени. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_cn_geg_monomial_integral ( int n , double alpha , int expon [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cn_geg_monomial_integral`](../math.lm2#L6247):**
+**Форма вызова [`lmx_stroud_cn_geg_monomial_integral`](../math.lm2#L6918):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
@@ -1158,16 +1224,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alp
 | `alpha` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 1 исходной группы `alpha, beta`.) |
 | `beta` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 2 исходной группы `alpha, beta`.) |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_jac_00_1 ( int n , double alpha , double beta , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_jac_00_1`](../math.lm2#L6406):**
+**Форма вызова [`lmx_stroud_cn_jac_00_1`](../math.lm2#L6882):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
@@ -1189,13 +1255,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta
 | `alpha` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 1 исходной группы `alpha, beta`.) |
 | `beta` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 2 исходной группы `alpha, beta`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_jac_00_1_size ( int n , double alpha , double beta )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_jac_00_1_size`](../math.lm2#L6294):**
+**Форма вызова [`lmx_stroud_cn_jac_00_1_size`](../math.lm2#L6764):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
@@ -1217,16 +1285,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input
 | `alpha` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 1 исходной группы `alpha, beta`.) |
 | `beta` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 2 исходной группы `alpha, beta`.) |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_jac_01_1 ( int n , double alpha , double beta , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_jac_01_1`](../math.lm2#L6416):**
+**Форма вызова [`lmx_stroud_cn_jac_01_1`](../math.lm2#L6893):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
@@ -1248,13 +1316,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta
 | `alpha` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 1 исходной группы `alpha, beta`.) |
 | `beta` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 2 исходной группы `alpha, beta`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_jac_01_1_size ( int n , double alpha , double beta )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_jac_01_1_size`](../math.lm2#L6301):**
+**Форма вызова [`lmx_stroud_cn_jac_01_1_size`](../math.lm2#L6772):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
@@ -1276,16 +1346,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input
 | `alpha` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 1 исходной группы `alpha, beta`.) |
 | `beta` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 2 исходной группы `alpha, beta`.) |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_jac_02_xiu ( int n , double alpha , double beta , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_jac_02_xiu`](../math.lm2#L6426):**
+**Форма вызова [`lmx_stroud_cn_jac_02_xiu`](../math.lm2#L6904):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
@@ -1307,13 +1377,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_be
 | `alpha` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 1 исходной группы `alpha, beta`.) |
 | `beta` | `double` | [in] Параметры. -1.0 < ALPHA, -1.0 < BETA. (Аргумент 2 исходной группы `alpha, beta`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_jac_02_xiu_size ( int n , double alpha , double beta )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_jac_02_xiu_size`](../math.lm2#L6308):**
+**Форма вызова [`lmx_stroud_cn_jac_02_xiu_size`](../math.lm2#L6780):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
@@ -1334,15 +1406,17 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha inp
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень (1-X) в weight factor. |
 | `beta` | `double` | [in] Степень (1+X) в weight factor. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени. |
+| `expon` | `int_array_parameter` | [in] Степени. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_cn_jac_monomial_integral ( int n , double alpha , double beta , int expon [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cn_jac_monomial_integral`](../math.lm2#L6371):**
+**Форма вызова [`lmx_stroud_cn_jac_monomial_integral`](../math.lm2#L6862):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
@@ -1362,16 +1436,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alp
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_leg_01_1 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_leg_01_1`](../math.lm2#L6512):**
+**Форма вызова [`lmx_stroud_cn_leg_01_1`](../math.lm2#L7123):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
@@ -1391,13 +1465,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_01_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_leg_01_1_size`](../math.lm2#L4869):**
+**Форма вызова [`lmx_stroud_cn_leg_01_1_size`](../math.lm2#L5152):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
@@ -1417,16 +1493,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_leg_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_leg_02_xiu`](../math.lm2#L6520):**
+**Форма вызова [`lmx_stroud_cn_leg_02_xiu`](../math.lm2#L7131):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
@@ -1446,13 +1522,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x inpu
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_02_xiu_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_leg_02_xiu_size`](../math.lm2#L4874):**
+**Форма вызова [`lmx_stroud_cn_leg_02_xiu_size`](../math.lm2#L5157):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
@@ -1472,16 +1550,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_leg_03_1 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_leg_03_1`](../math.lm2#L6528):**
+**Форма вызова [`lmx_stroud_cn_leg_03_1`](../math.lm2#L7139):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
@@ -1501,13 +1579,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_03_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_leg_03_1_size`](../math.lm2#L4879):**
+**Форма вызова [`lmx_stroud_cn_leg_03_1_size`](../math.lm2#L5162):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
@@ -1527,16 +1607,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_leg_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_leg_03_xiu`](../math.lm2#L6536):**
+**Форма вызова [`lmx_stroud_cn_leg_03_xiu`](../math.lm2#L7147):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
@@ -1556,13 +1636,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x inpu
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_03_xiu_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_leg_03_xiu_size`](../math.lm2#L4884):**
+**Форма вызова [`lmx_stroud_cn_leg_03_xiu_size`](../math.lm2#L5167):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
@@ -1583,16 +1665,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
 | `n` | `int` | [in] Размерность пространства. N должен быть 4, 5 или 6. |
 | `option` | `int` | [in] Используется только при N = 4 или 5. Тогда OPTION должен быть 1 или 2 для выбора из двух вариантов rule. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_leg_05_1 ( int n , int option , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_leg_05_1`](../math.lm2#L6816):**
+**Форма вызова [`lmx_stroud_cn_leg_05_1`](../math.lm2#L7439):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
@@ -1612,13 +1694,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o i
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_05_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_leg_05_1_size`](../math.lm2#L4889):**
+**Форма вызова [`lmx_stroud_cn_leg_05_1_size`](../math.lm2#L5172):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
@@ -1638,16 +1722,16 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. N должен быть не меньше 2. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_cn_leg_05_2 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cn_leg_05_2`](../math.lm2#L6544):**
+**Форма вызова [`lmx_stroud_cn_leg_05_2`](../math.lm2#L7155):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
@@ -1667,13 +1751,15 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_05_2_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_cn_leg_05_2_size`](../math.lm2#L4894):**
+**Форма вызова [`lmx_stroud_cn_leg_05_2_size`](../math.lm2#L5177):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
@@ -1692,15 +1778,17 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени. |
+| `expon` | `int_array_parameter` | [in] Степени. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_cn_leg_monomial_integral ( int n , int expon [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cn_leg_monomial_integral`](../math.lm2#L6064):**
+**Форма вызова [`lmx_stroud_cn_leg_monomial_integral`](../math.lm2#L7025):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
@@ -1718,15 +1806,17 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_exp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+| `func` | `lmx_stroud_cone_unit_3d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_cone_unit_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cone_unit_3d`](../math.lm2#L4466):**
+**Форма вызова [`lmx_stroud_cone_unit_3d`](../math.lm2#L5557):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
@@ -1747,13 +1837,15 @@ math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
 | `r` | `double` | [in] Радиус основания конуса. |
 | `h` | `double` | [in] Высота конуса. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_cone_volume_3d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cone_volume_3d`](../math.lm2#L4721):**
+**Форма вызова [`lmx_stroud_cone_volume_3d`](../math.lm2#L4955):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
@@ -1771,18 +1863,20 @@ math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем функции. |
 | `n` | `int` | [in] Размерность пространства. |
 | `r1` | `double` | [in] Внутренний и внешний радиусы cubical shell. Сторона внешнего куба равна 2*R2; сторона отсутствующего внутреннего куба — 2*R1. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Внутренний и внешний радиусы cubical shell. Сторона внешнего куба равна 2*R2; сторона отсутствующего внутреннего куба — 2*R1. (Аргумент 2 исходной группы `r1, r2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_cube_shell_nd ( double func ( int n , double x [ ] ) , int n , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cube_shell_nd`](../math.lm2#L5800):**
+**Форма вызова [`lmx_stroud_cube_shell_nd`](../math.lm2#L6449):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
@@ -1804,13 +1898,15 @@ math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 
 | `r1` | `double` | [in] Внутренний и внешний радиусы cubic shell. Сторона внешнего куба равна 2*R2; сторона отсутствующего внутреннего куба — 2*R1. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Внутренний и внешний радиусы cubic shell. Сторона внешнего куба равна 2*R2; сторона отсутствующего внутреннего куба — 2*R1. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_cube_shell_volume_nd ( int n , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cube_shell_volume_nd`](../math.lm2#L6321):**
+**Форма вызова [`lmx_stroud_cube_shell_volume_nd`](../math.lm2#L6795):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
@@ -1828,15 +1924,17 @@ math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской routine для вычисления F(X,Y,Z). |
+| `func` | `lmx_stroud_cube_unit_3d_func_callback` | [in] Имя пользовательской routine для вычисления F(X,Y,Z). |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_cube_unit_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cube_unit_3d`](../math.lm2#L4471):**
+**Форма вызова [`lmx_stroud_cube_unit_3d`](../math.lm2#L5578):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
@@ -1854,9 +1952,9 @@ math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `qa` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Два набора оценок интеграла. Entries QB получаются из entries QA с помощью Richardson extrapolation; QB(K) — лучшая оценка интеграла. (Аргумент 1 исходной группы `qa, qb`.) |
-| `qb` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Два набора оценок интеграла. Entries QB получаются из entries QA с помощью Richardson extrapolation; QB(K) — лучшая оценка интеграла. (Аргумент 2 исходной группы `qa, qb`.) |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `qa` | `double_array_parameter` | [out] Два набора оценок интеграла. Entries QB получаются из entries QA с помощью Richardson extrapolation; QB(K) — лучшая оценка интеграла. (Аргумент 1 исходной группы `qa, qb`.) |
+| `qb` | `double_array_parameter` | [out] Два набора оценок интеграла. Entries QB получаются из entries QA с помощью Richardson extrapolation; QB(K) — лучшая оценка интеграла. (Аргумент 2 исходной группы `qa, qb`.) |
 | `n` | `int` | [in] Размерность куба. |
 | `k` | `int` | [in] Наивысший порядок интегрирования и порядок Richardson extrapolation. K не может превышать 10. |
 
@@ -1864,9 +1962,9 @@ math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
 void lmx_stroud_cube_unit_nd ( double func ( int n , double x [ ] ) , double qa [ ] , double qb [ ] , int n , int k )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_cube_unit_nd`](../math.lm2#L5628):**
+**Форма вызова [`lmx_stroud_cube_unit_nd`](../math.lm2#L6269):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
@@ -1886,13 +1984,15 @@ math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb 
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_cube_unit_volume_nd ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_cube_unit_volume_nd`](../math.lm2#L5018):**
+**Форма вызова [`lmx_stroud_cube_unit_volume_nd`](../math.lm2#L5302):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
@@ -1913,13 +2013,15 @@ math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
 | `r1` | `double` | [in] Большая и малая полуоси. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Большая и малая полуоси. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ellipse_area_2d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ellipse_area_2d`](../math.lm2#L4602):**
+**Форма вызова [`lmx_stroud_ellipse_area_2d`](../math.lm2#L4828):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
@@ -1940,13 +2042,15 @@ math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
 | `r1` | `double` | [in] Большая и малая полуоси. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Большая и малая полуоси. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ellipse_circumference_2d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ellipse_circumference_2d`](../math.lm2#L4608):**
+**Форма вызова [`lmx_stroud_ellipse_circumference_2d`](../math.lm2#L4834):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
@@ -1967,13 +2071,15 @@ math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2
 | `r1` | `double` | [in] Большая и малая полуоси. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Большая и малая полуоси. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ellipse_eccentricity_2d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ellipse_eccentricity_2d`](../math.lm2#L4614):**
+**Форма вызова [`lmx_stroud_ellipse_eccentricity_2d`](../math.lm2#L4840):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
@@ -1995,13 +2101,15 @@ math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
 | `r2` | `double` | [in] Полуоси эллипсоида. (Аргумент 2 исходной группы `r1, r2, r3`.) |
 | `r3` | `double` | [in] Полуоси эллипсоида. (Аргумент 3 исходной группы `r1, r2, r3`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ellipsoid_volume_3d ( double r1 , double r2 , double r3 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ellipsoid_volume_3d`](../math.lm2#L4651):**
+**Форма вызова [`lmx_stroud_ellipsoid_volume_3d`](../math.lm2#L4877):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
@@ -2021,16 +2129,16 @@ math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 inpu
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_01_1 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_01_1`](../math.lm2#L6552):**
+**Форма вызова [`lmx_stroud_en_r2_01_1`](../math.lm2#L7163):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
@@ -2050,13 +2158,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_01_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_01_1_size`](../math.lm2#L4899):**
+**Форма вызова [`lmx_stroud_en_r2_01_1_size`](../math.lm2#L5182):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
@@ -2076,16 +2186,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_02_xiu`](../math.lm2#L6560):**
+**Форма вызова [`lmx_stroud_en_r2_02_xiu`](../math.lm2#L7171):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
@@ -2105,13 +2215,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_02_xiu_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_02_xiu_size`](../math.lm2#L4904):**
+**Форма вызова [`lmx_stroud_en_r2_02_xiu_size`](../math.lm2#L5187):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
@@ -2131,16 +2243,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_03_1 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_03_1`](../math.lm2#L6568):**
+**Форма вызова [`lmx_stroud_en_r2_03_1`](../math.lm2#L7179):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
@@ -2160,13 +2272,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_03_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_03_1_size`](../math.lm2#L4909):**
+**Форма вызова [`lmx_stroud_en_r2_03_1_size`](../math.lm2#L5192):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
@@ -2186,16 +2300,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_03_2 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_03_2`](../math.lm2#L6576):**
+**Форма вызова [`lmx_stroud_en_r2_03_2`](../math.lm2#L7187):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
@@ -2215,13 +2329,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_03_2_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_03_2_size`](../math.lm2#L4914):**
+**Форма вызова [`lmx_stroud_en_r2_03_2_size`](../math.lm2#L5197):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
@@ -2241,16 +2357,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_03_xiu`](../math.lm2#L6584):**
+**Форма вызова [`lmx_stroud_en_r2_03_xiu`](../math.lm2#L7195):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
@@ -2270,13 +2386,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_03_xiu_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_03_xiu_size`](../math.lm2#L4919):**
+**Форма вызова [`lmx_stroud_en_r2_03_xiu_size`](../math.lm2#L5202):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
@@ -2297,16 +2415,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
 | `n` | `int` | [in] Размерность пространства. 2 <= N <= 7. |
 | `option` | `int` | [in] Выбирает option 1 или 2. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_05_1 ( int n , int option , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_1`](../math.lm2#L6825):**
+**Форма вызова [`lmx_stroud_en_r2_05_1`](../math.lm2#L7448):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
@@ -2326,13 +2444,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o in
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_1_size`](../math.lm2#L4924):**
+**Форма вызова [`lmx_stroud_en_r2_05_1_size`](../math.lm2#L5207):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
@@ -2352,16 +2472,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_05_2 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_2`](../math.lm2#L6592):**
+**Форма вызова [`lmx_stroud_en_r2_05_2`](../math.lm2#L7203):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
@@ -2381,13 +2501,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_2_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_2_size`](../math.lm2#L4929):**
+**Форма вызова [`lmx_stroud_en_r2_05_2_size`](../math.lm2#L5212):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
@@ -2407,16 +2529,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. 3 <= N. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_05_3 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_3`](../math.lm2#L6600):**
+**Форма вызова [`lmx_stroud_en_r2_05_3`](../math.lm2#L7211):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
@@ -2436,13 +2558,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_3_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_3_size`](../math.lm2#L4934):**
+**Форма вызова [`lmx_stroud_en_r2_05_3_size`](../math.lm2#L5217):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
@@ -2462,16 +2586,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_05_4 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_4`](../math.lm2#L6608):**
+**Форма вызова [`lmx_stroud_en_r2_05_4`](../math.lm2#L7219):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
@@ -2491,13 +2615,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_4_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_4_size`](../math.lm2#L4939):**
+**Форма вызова [`lmx_stroud_en_r2_05_4_size`](../math.lm2#L5222):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
@@ -2517,16 +2643,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_05_5 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_5`](../math.lm2#L6616):**
+**Форма вызова [`lmx_stroud_en_r2_05_5`](../math.lm2#L7227):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
@@ -2546,13 +2672,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_5_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_5_size`](../math.lm2#L4944):**
+**Форма вызова [`lmx_stroud_en_r2_05_5_size`](../math.lm2#L5227):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
@@ -2572,16 +2700,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. 5 <= N. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_05_6 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_6`](../math.lm2#L6624):**
+**Форма вызова [`lmx_stroud_en_r2_05_6`](../math.lm2#L7235):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
@@ -2601,13 +2729,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_6_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_05_6_size`](../math.lm2#L4949):**
+**Форма вызова [`lmx_stroud_en_r2_05_6_size`](../math.lm2#L5232):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
@@ -2628,16 +2758,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
 | `n` | `int` | [in] Размерность пространства. N = 3, 4, 6 или 7. |
 | `option` | `int` | [in] Выбирает option 1 или 2 для rule. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_07_1 ( int n , int option , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_07_1`](../math.lm2#L6834):**
+**Форма вызова [`lmx_stroud_en_r2_07_1`](../math.lm2#L7457):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
@@ -2657,13 +2787,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o in
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_07_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_07_1_size`](../math.lm2#L4954):**
+**Форма вызова [`lmx_stroud_en_r2_07_1_size`](../math.lm2#L5237):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
@@ -2683,16 +2815,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. 3 <= N. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_07_2 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_07_2`](../math.lm2#L6632):**
+**Форма вызова [`lmx_stroud_en_r2_07_2`](../math.lm2#L7243):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
@@ -2712,13 +2844,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_07_2_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_07_2_size`](../math.lm2#L4959):**
+**Форма вызова [`lmx_stroud_en_r2_07_2_size`](../math.lm2#L5242):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
@@ -2739,16 +2873,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
 | `n` | `int` | [in] Размерность пространства. 3 <= N <= 6. |
 | `option` | `int` | [in] Выбирает option 1 или 2 для rule. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_07_3 ( int n , int option , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_07_3`](../math.lm2#L6843):**
+**Форма вызова [`lmx_stroud_en_r2_07_3`](../math.lm2#L7466):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
@@ -2768,13 +2902,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o in
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_07_3_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_07_3_size`](../math.lm2#L4964):**
+**Форма вызова [`lmx_stroud_en_r2_07_3_size`](../math.lm2#L5247):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
@@ -2795,16 +2931,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
 | `n` | `int` | [in] Размерность пространства. 3 <= N <= 6. |
 | `option` | `int` | [in] Выбирает option 1 или 2 для rule. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_09_1 ( int n , int option , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_09_1`](../math.lm2#L6852):**
+**Форма вызова [`lmx_stroud_en_r2_09_1`](../math.lm2#L7475):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
@@ -2824,13 +2960,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o in
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_09_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_09_1_size`](../math.lm2#L4969):**
+**Форма вызова [`lmx_stroud_en_r2_09_1_size`](../math.lm2#L5252):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
@@ -2851,16 +2989,16 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
 | `n` | `int` | [in] Размерность пространства. 3 <= N <= 5. |
 | `option` | `int` | [in] Выбирает option 1 или 2 для rule. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_en_r2_11_1 ( int n , int option , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_en_r2_11_1`](../math.lm2#L6861):**
+**Форма вызова [`lmx_stroud_en_r2_11_1`](../math.lm2#L7484):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
@@ -2880,13 +3018,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o in
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_en_r2_11_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_en_r2_11_1_size`](../math.lm2#L4974):**
+**Форма вызова [`lmx_stroud_en_r2_11_1_size`](../math.lm2#L5257):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
@@ -2905,15 +3045,17 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `alpha` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени polynomial. 0 <= ALPHA[*]. |
+| `alpha` | `int_array_parameter` | [in] Степени polynomial. 0 <= ALPHA[*]. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_en_r2_monomial_integral ( int n , int alpha [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_en_r2_monomial_integral`](../math.lm2#L6053):**
+**Форма вызова [`lmx_stroud_en_r2_monomial_integral`](../math.lm2#L7014):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
@@ -2934,13 +3076,15 @@ math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alph
 | `expon` | `int` | [in] Степень. 0 <= EXPON. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ep1_glg_monomial_integral ( int expon , double alpha )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ep1_glg_monomial_integral`](../math.lm2#L6169):**
+**Форма вызова [`lmx_stroud_ep1_glg_monomial_integral`](../math.lm2#L6486):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
@@ -2960,13 +3104,15 @@ math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon inpu
 |---|---|---|
 | `expon` | `int` | [in] Степень. 0 <= EXPON. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_ep1_lag_monomial_integral ( int expon )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_ep1_lag_monomial_integral`](../math.lm2#L4823):**
+**Форма вызова [`lmx_stroud_ep1_lag_monomial_integral`](../math.lm2#L5106):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
@@ -2987,16 +3133,16 @@ math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_epn_glg_00_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_epn_glg_00_1`](../math.lm2#L6479):**
+**Форма вызова [`lmx_stroud_epn_glg_00_1`](../math.lm2#L6984):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
@@ -3017,13 +3163,15 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o i
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_epn_glg_00_1_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_epn_glg_00_1_size`](../math.lm2#L6204):**
+**Форма вызова [`lmx_stroud_epn_glg_00_1_size`](../math.lm2#L6521):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
@@ -3044,16 +3192,16 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_epn_glg_01_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_epn_glg_01_1`](../math.lm2#L6488):**
+**Форма вызова [`lmx_stroud_epn_glg_01_1`](../math.lm2#L6993):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
@@ -3074,13 +3222,15 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o i
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_epn_glg_01_1_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_epn_glg_01_1_size`](../math.lm2#L6210):**
+**Форма вызова [`lmx_stroud_epn_glg_01_1_size`](../math.lm2#L6527):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
@@ -3101,16 +3251,16 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_epn_glg_02_xiu ( int n , double alpha , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_epn_glg_02_xiu`](../math.lm2#L6497):**
+**Форма вызова [`lmx_stroud_epn_glg_02_xiu`](../math.lm2#L7002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
@@ -3131,13 +3281,15 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o
 | `n` | `int` | [in] Размерность пространства. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_epn_glg_02_xiu_size ( int n , double alpha )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_epn_glg_02_xiu_size`](../math.lm2#L6216):**
+**Форма вызова [`lmx_stroud_epn_glg_02_xiu_size`](../math.lm2#L6533):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
@@ -3156,16 +3308,18 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени. |
+| `expon` | `int_array_parameter` | [in] Степени. |
 | `alpha` | `double` | [in] Степень X в weight function. -1.0 < ALPHA. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_epn_glg_monomial_integral ( int n , int expon [ ] , double alpha )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_epn_glg_monomial_integral`](../math.lm2#L6116):**
+**Форма вызова [`lmx_stroud_epn_glg_monomial_integral`](../math.lm2#L7077):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
@@ -3185,16 +3339,16 @@ math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_ex
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_epn_lag_00_1 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_epn_lag_00_1`](../math.lm2#L6640):**
+**Форма вызова [`lmx_stroud_epn_lag_00_1`](../math.lm2#L7251):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
@@ -3214,13 +3368,15 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_epn_lag_00_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_epn_lag_00_1_size`](../math.lm2#L4979):**
+**Форма вызова [`lmx_stroud_epn_lag_00_1_size`](../math.lm2#L5262):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
@@ -3240,16 +3396,16 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_epn_lag_01_1 ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_epn_lag_01_1`](../math.lm2#L6648):**
+**Форма вызова [`lmx_stroud_epn_lag_01_1`](../math.lm2#L7259):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
@@ -3269,13 +3425,15 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_epn_lag_01_1_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_epn_lag_01_1_size`](../math.lm2#L4984):**
+**Форма вызова [`lmx_stroud_epn_lag_01_1_size`](../math.lm2#L5267):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
@@ -3295,16 +3453,16 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `o` | `int` | [in] Используемый order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_epn_lag_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_epn_lag_02_xiu`](../math.lm2#L6656):**
+**Форма вызова [`lmx_stroud_epn_lag_02_xiu`](../math.lm2#L7267):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
@@ -3324,13 +3482,15 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x inp
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_epn_lag_02_xiu_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_epn_lag_02_xiu_size`](../math.lm2#L4989):**
+**Форма вызова [`lmx_stroud_epn_lag_02_xiu_size`](../math.lm2#L5272):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
@@ -3349,15 +3509,17 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени. |
+| `expon` | `int_array_parameter` | [in] Степени. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_epn_lag_monomial_integral ( int n , int expon [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_epn_lag_monomial_integral`](../math.lm2#L6070):**
+**Форма вызова [`lmx_stroud_epn_lag_monomial_integral`](../math.lm2#L7031):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
@@ -3381,16 +3543,16 @@ math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_ex
 | `delta0` | `double` | [in] Отношение B0 / A0. |
 | `c1` | `double` | [in] Коэффициент P(0,X) в определении P(2,X). |
 | `volume_1d` | `double` | [in] 1D интеграл V(X). |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `x` | `double_array_parameter` | [out] Абсциссы. |
+| `w` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_gw_02_xiu ( int n , int o , double gamma0 , double delta0 , double c1 , double volume_1d , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_gw_02_xiu`](../math.lm2#L6799):**
+**Форма вызова [`lmx_stroud_gw_02_xiu`](../math.lm2#L7388):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
@@ -3410,13 +3572,15 @@ math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 inp
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_gw_02_xiu_size ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_gw_02_xiu_size`](../math.lm2#L4994):**
+**Форма вызова [`lmx_stroud_gw_02_xiu_size`](../math.lm2#L5277):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
@@ -3436,13 +3600,15 @@ math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
 |---|---|---|
 | `r` | `double` | [in] Радиус шестиугольника. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_hexagon_area_2d ( double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_hexagon_area_2d`](../math.lm2#L4576):**
+**Форма вызова [`lmx_stroud_hexagon_area_2d`](../math.lm2#L4802):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
@@ -3460,21 +3626,23 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем функции двух переменных для интегрирования. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр шестиугольника. |
+| `func` | `lmx_stroud_hexagon_sum_func_callback` | [in] Имя предоставленной пользователем функции двух переменных для интегрирования. |
+| `center` | `double_array_2_parameter` | [in] Центр шестиугольника. |
 | `r` | `double` | [in] Радиус шестиугольника. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_hexagon_sum ( double func ( double x , double y ) , double center [ 2 ] , double r , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_hexagon_sum`](../math.lm2#L5304):**
+**Форма вызова [`lmx_stroud_hexagon_sum`](../math.lm2#L7683):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -3492,13 +3660,15 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_hexagon_unit_area_2d ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_hexagon_unit_area_2d`](../math.lm2#L6940):**
+**Форма вызова [`lmx_stroud_hexagon_unit_area_2d`](../math.lm2#L8142):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
@@ -3520,17 +3690,17 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
 |---|---|---|
 | `rule` | `int` | [in] Выбираемая квадратурная формула: 1 — 1 узел, степень 1; 2 — 4 узла, степень 3; 3 — 7 узлов, степень 3; 4 — 7 узлов, степень 5. |
 | `order` | `int` | [in] Order требуемого rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса rule. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы rule. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [out] Абсциссы rule. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [out] Веса rule. |
 
 ```c
 void lmx_stroud_hexagon_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_hexagon_unit_set`](../math.lm2#L6698):**
+**Форма вызова [`lmx_stroud_hexagon_unit_set`](../math.lm2#L7320):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -3550,13 +3720,15 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order in
 |---|---|---|
 | `rule` | `int` | [in] Выбираемая квадратурная формула: 1 — 1 узел, степень 1; 2 — 4 узла, степень 3; 3 — 7 узлов, степень 3; 4 — 7 узлов, степень 5. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_hexagon_unit_size ( int rule )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_hexagon_unit_size`](../math.lm2#L5087):**
+**Форма вызова [`lmx_stroud_hexagon_unit_size`](../math.lm2#L5377):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
@@ -3576,13 +3748,15 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
 |---|---|---|
 | `n` | `int` | [in] Аргумент функции factorial. 0 <= N. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_i4_factorial ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_i4_factorial`](../math.lm2#L4999):**
+**Форма вызова [`lmx_stroud_i4_factorial`](../math.lm2#L5282):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
@@ -3602,13 +3776,15 @@ math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
 |---|---|---|
 | `n` | `int` | [in] Аргумент функции double factorial. Если N меньше 1, I4_FACTORIAL2 возвращается как 1. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_i4_factorial2 ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_i4_factorial2`](../math.lm2#L5004):**
+**Форма вызова [`lmx_stroud_i4_factorial2`](../math.lm2#L5288):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
@@ -3629,13 +3805,15 @@ math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
 | `i1` | `int` | [in] Два сравниваемых integers. (Аргумент 1 исходной группы `i1, i2`.) |
 | `i2` | `int` | [in] Два сравниваемых integers. (Аргумент 2 исходной группы `i1, i2`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_i4_max ( int i1 , int i2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_i4_max`](../math.lm2#L4834):**
+**Форма вызова [`lmx_stroud_i4_max`](../math.lm2#L5117):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
@@ -3656,13 +3834,15 @@ math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
 | `i1` | `int` | [in] Два сравниваемых integers. (Аргумент 1 исходной группы `i1, i2`.) |
 | `i2` | `int` | [in] Два сравниваемых integers. (Аргумент 2 исходной группы `i1, i2`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_i4_min ( int i1 , int i2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_i4_min`](../math.lm2#L4840):**
+**Форма вызова [`lmx_stroud_i4_min`](../math.lm2#L5123):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
@@ -3683,13 +3863,15 @@ math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
 | `i` | `int` | [in] Основание и степень. J должен быть неотрицательным. (Аргумент 1 исходной группы `i, j`.) |
 | `j` | `int` | [in] Основание и степень. J должен быть неотрицательным. (Аргумент 2 исходной группы `i, j`.) |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_i4_power ( int i , int j )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_i4_power`](../math.lm2#L4860):**
+**Форма вызова [`lmx_stroud_i4_power`](../math.lm2#L5143):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
@@ -3708,15 +3890,17 @@ math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Суммируемый vector. |
+| `a` | `int_array_parameter` | [in] Суммируемый vector. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_stroud_i4vec_sum ( int n , int a [ ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_i4vec_sum`](../math.lm2#L6081):**
+**Форма вызова [`lmx_stroud_i4vec_sum`](../math.lm2#L7042):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
@@ -3735,15 +3919,15 @@ math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [out] Vector нулей. |
+| `a` | `int_array_parameter` | [out] Vector нулей. |
 
 ```c
 void lmx_stroud_i4vec_zero ( int n , int a [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_i4vec_zero`](../math.lm2#L6091):**
+**Форма вызова [`lmx_stroud_i4vec_zero`](../math.lm2#L7052):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
@@ -3763,7 +3947,7 @@ math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
 |---|---|---|
 | `n` | `int` | [in] Размер set, из которого выбираются subsets. N должен быть положительным. |
 | `k` | `int` | [in] Размер нужного subset. K должен быть между 0 и N. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | — |
+| `a` | `int_array_parameter` | — |
 | `in` | `@int` | [out] Элемент выходного subset, отсутствовавший во входном set. Каждый новый subset отличается от предыдущего добавлением одного элемента и удалением другого. |
 | `iout` | `@int` | [out] Элемент входного subset, отсутствующий в выходном subset. |
 
@@ -3771,9 +3955,9 @@ math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
 void lmx_stroud_ksub_next2 ( int n , int k , int a [ ] , int * in , int * iout )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_ksub_next2`](../math.lm2#L6776):**
+**Форма вызова [`lmx_stroud_ksub_next2`](../math.lm2#L7421):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
@@ -3792,16 +3976,16 @@ math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `order` | `int` | [in] Order rule. N должен быть от 1 до 33 либо равен 63, 64, 65, 127 или 255. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса rule. Веса положительны, симметричны и должны в сумме давать 2. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы rule. |
+| `weight` | `double_array_parameter` | [out] Веса rule. Веса положительны, симметричны и должны в сумме давать 2. |
 
 ```c
 void lmx_stroud_legendre_set ( int order , double xtab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_legendre_set`](../math.lm2#L5987):**
+**Форма вызова [`lmx_stroud_legendre_set`](../math.lm2#L6675):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
@@ -3820,16 +4004,16 @@ math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `order` | `int` | [in] Order rule. ORDER должен быть между 1 и 9. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса rule. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы rule. |
+| `weight` | `double_array_parameter` | [out] Веса rule. |
 
 ```c
 void lmx_stroud_legendre_set_x1 ( int order , double xtab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_legendre_set_x1`](../math.lm2#L5994):**
+**Форма вызова [`lmx_stroud_legendre_set_x1`](../math.lm2#L6682):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
@@ -3848,16 +4032,16 @@ math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `order` | `int` | [in] Order rule. ORDER должен быть между 1 и 9. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы rule. |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса rule. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы rule. |
+| `weight` | `double_array_parameter` | [out] Веса rule. |
 
 ```c
 void lmx_stroud_legendre_set_x2 ( int order , double xtab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_legendre_set_x2`](../math.lm2#L6001):**
+**Форма вызова [`lmx_stroud_legendre_set_x2`](../math.lm2#L6689):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
@@ -3875,20 +4059,22 @@ math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр круга. |
+| `func` | `lmx_stroud_lens_half_2d_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Центр круга. |
 | `r` | `double` | [in] Радиус круга. |
 | `theta1` | `double` | [in] Углы лучей, задающих начало и конец дуги. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы лучей, задающих начало и конец дуги. (Аргумент 2 исходной группы `theta1, theta2`.) |
 | `order` | `int` | [in] Order используемого Gauss-Legendre rule. Допустимы значения от 1 до 20, а также 32 или 64. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_lens_half_2d ( double func ( double x , double y ) , double center [ 2 ] , double r , double theta1 , double theta2 , int order )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_lens_half_2d`](../math.lm2#L5188):**
+**Форма вызова [`lmx_stroud_lens_half_2d`](../math.lm2#L7706):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
@@ -3910,13 +4096,15 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input
 | `theta1` | `double` | [in] Углы лучей, задающих начало и конец дуги. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Углы лучей, задающих начало и конец дуги. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_lens_half_area_2d ( double r , double theta1 , double theta2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_lens_half_area_2d`](../math.lm2#L4678):**
+**Форма вызова [`lmx_stroud_lens_half_area_2d`](../math.lm2#L4910):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
@@ -3937,13 +4125,15 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 inp
 | `r` | `double` | [in] Радиус круга. |
 | `h` | `double` | [in] Высота области half lens. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_lens_half_h_area_2d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_lens_half_h_area_2d`](../math.lm2#L4727):**
+**Форма вызова [`lmx_stroud_lens_half_h_area_2d`](../math.lm2#L4961):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
@@ -3964,13 +4154,15 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
 | `r` | `double` | [in] Радиус круга. |
 | `w` | `double` | [in] Ширина области half lens. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_lens_half_w_area_2d ( double r , double w )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_lens_half_w_area_2d`](../math.lm2#L4768):**
+**Форма вызова [`lmx_stroud_lens_half_w_area_2d`](../math.lm2#L5002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
@@ -3990,16 +4182,18 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
 |---|---|---|
 | `dim_num` | `int` | [in] Размерность пространства. |
 | `point_num` | `int` | [in] Число точек, в которых требуется вычислить monomial. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты точки. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени. |
+| `x` | `double_array_parameter` | [in] Координаты точки. |
+| `expon` | `int_array_parameter` | [in] Степени. |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * lmx_stroud_monomial_value ( int dim_num , int point_num , double x [ ] , int expon [ ] )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_monomial_value`](../math.lm2#L6672):**
+**Форма вызова [`lmx_stroud_monomial_value`](../math.lm2#L7365):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
@@ -4017,16 +4211,18 @@ math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность октаэдра. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_octahedron_unit_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_octahedron_unit_nd`](../math.lm2#L5652):**
+**Форма вызова [`lmx_stroud_octahedron_unit_nd`](../math.lm2#L6295):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
@@ -4046,13 +4242,15 @@ math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_octahedron_unit_volume_nd ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_octahedron_unit_volume_nd`](../math.lm2#L5023):**
+**Форма вызова [`lmx_stroud_octahedron_unit_volume_nd`](../math.lm2#L5307):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
@@ -4070,17 +4268,19 @@ math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Координаты одной вершины параллелепипеда и её 3 непосредственных соседей. (Аргумент 1 исходной группы `x, y, z`.) |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Координаты одной вершины параллелепипеда и её 3 непосредственных соседей. (Аргумент 2 исходной группы `x, y, z`.) |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Координаты одной вершины параллелепипеда и её 3 непосредственных соседей. (Аргумент 3 исходной группы `x, y, z`.) |
+| `x` | `double_array_4_parameter` | [in] Координаты одной вершины параллелепипеда и её 3 непосредственных соседей. (Аргумент 1 исходной группы `x, y, z`.) |
+| `y` | `double_array_4_parameter` | [in] Координаты одной вершины параллелепипеда и её 3 непосредственных соседей. (Аргумент 2 исходной группы `x, y, z`.) |
+| `z` | `double_array_4_parameter` | [in] Координаты одной вершины параллелепипеда и её 3 непосредственных соседей. (Аргумент 3 исходной группы `x, y, z`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_parallelipiped_volume_3d ( double x [ 4 ] , double y [ 4 ] , double z [ 4 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_parallelipiped_volume_3d`](../math.lm2#L4434):**
+**Форма вызова [`lmx_stroud_parallelipiped_volume_3d`](../math.lm2#L5049):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
@@ -4099,15 +4299,17 @@ math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `v` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] N+1 columns матрицы V содержат координаты "corners" параллелепипеда. |
+| `v` | `double_array_parameter` | [in] N+1 columns матрицы V содержат координаты "corners" параллелепипеда. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_parallelipiped_volume_nd ( int n , double v [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_parallelipiped_volume_nd`](../math.lm2#L5907):**
+**Форма вызова [`lmx_stroud_parallelipiped_volume_nd`](../math.lm2#L6583):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
@@ -4126,16 +4328,18 @@ math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число вершин многоугольника. Для ненулевого результата N должен быть не меньше 3. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_polygon_1_2d ( int n , double x [ ] , double y [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_polygon_1_2d`](../math.lm2#L5940):**
+**Форма вызова [`lmx_stroud_polygon_1_2d`](../math.lm2#L6618):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
@@ -4154,16 +4358,18 @@ math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число вершин многоугольника. Для ненулевого результата N должен быть не меньше 3. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_polygon_x_2d ( int n , double x [ ] , double y [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_polygon_x_2d`](../math.lm2#L5947):**
+**Форма вызова [`lmx_stroud_polygon_x_2d`](../math.lm2#L6627):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
@@ -4182,16 +4388,18 @@ math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число вершин многоугольника. Для ненулевого результата N должен быть не меньше 3. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_polygon_xx_2d ( int n , double x [ ] , double y [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_polygon_xx_2d`](../math.lm2#L5954):**
+**Форма вызова [`lmx_stroud_polygon_xx_2d`](../math.lm2#L6636):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
@@ -4210,16 +4418,18 @@ math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число вершин многоугольника. Для ненулевого результата N должен быть не меньше 3. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_polygon_xy_2d ( int n , double x [ ] , double y [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_polygon_xy_2d`](../math.lm2#L5961):**
+**Форма вызова [`lmx_stroud_polygon_xy_2d`](../math.lm2#L6645):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
@@ -4238,16 +4448,18 @@ math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число вершин многоугольника. Для ненулевого результата N должен быть не меньше 3. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_polygon_y_2d ( int n , double x [ ] , double y [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_polygon_y_2d`](../math.lm2#L5968):**
+**Форма вызова [`lmx_stroud_polygon_y_2d`](../math.lm2#L6654):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
@@ -4266,16 +4478,18 @@ math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число вершин многоугольника. Для ненулевого результата N должен быть не меньше 3. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин многоугольника. Вершины должны быть заданы против часовой стрелки. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_polygon_yy_2d ( int n , double x [ ] , double y [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_polygon_yy_2d`](../math.lm2#L5975):**
+**Форма вызова [`lmx_stroud_polygon_yy_2d`](../math.lm2#L6663):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
@@ -4297,13 +4511,15 @@ math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
 | `beta` | `int` | [in] Степени X, Y и Z в monomial. (Аргумент 2 исходной группы `alpha, beta, gamma`.) |
 | `gamma` | `int` | [in] Степени X, Y и Z в monomial. (Аргумент 3 исходной группы `alpha, beta, gamma`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_pyramid_unit_monomial_3d ( int alpha , int beta , int gamma )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_monomial_3d`](../math.lm2#L4800):**
+**Форма вызова [`lmx_stroud_pyramid_unit_monomial_3d`](../math.lm2#L5083):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
@@ -4321,15 +4537,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o01_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o01_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o01_3d`](../math.lm2#L4476):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o01_3d`](../math.lm2#L5619):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
@@ -4347,15 +4565,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o05_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o05_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o05_3d`](../math.lm2#L4481):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o05_3d`](../math.lm2#L5640):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
@@ -4373,15 +4593,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o06_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o06_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o06_3d`](../math.lm2#L4486):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o06_3d`](../math.lm2#L5661):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
@@ -4399,15 +4621,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o08_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o08_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o08_3d`](../math.lm2#L4491):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o08_3d`](../math.lm2#L5682):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
@@ -4425,15 +4649,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o08b_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o08b_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o08b_3d`](../math.lm2#L4496):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o08b_3d`](../math.lm2#L5703):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
@@ -4451,15 +4677,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o09_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o09_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o09_3d`](../math.lm2#L4501):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o09_3d`](../math.lm2#L5724):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
@@ -4477,15 +4705,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o13_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o13_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o13_3d`](../math.lm2#L4506):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o13_3d`](../math.lm2#L5745):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
@@ -4503,15 +4733,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o18_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o18_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o18_3d`](../math.lm2#L4511):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o18_3d`](../math.lm2#L5766):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
@@ -4529,15 +4761,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o27_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o27_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o27_3d`](../math.lm2#L4516):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o27_3d`](../math.lm2#L5787):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
@@ -4555,15 +4789,17 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_pyramid_unit_o48_3d_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o48_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_o48_3d`](../math.lm2#L4521):**
+**Форма вызова [`lmx_stroud_pyramid_unit_o48_3d`](../math.lm2#L5808):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
@@ -4581,13 +4817,15 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_pyramid_unit_volume_3d ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_unit_volume_3d`](../math.lm2#L6945):**
+**Форма вызова [`lmx_stroud_pyramid_unit_volume_3d`](../math.lm2#L8147):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
@@ -4610,13 +4848,15 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
 | `r` | `double` | [in] "radius" пирамиды: половина длины одной из сторон квадратного основания. |
 | `h` | `double` | [in] Высота пирамиды. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_pyramid_volume_3d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_pyramid_volume_3d`](../math.lm2#L4733):**
+**Форма вызова [`lmx_stroud_pyramid_volume_3d`](../math.lm2#L4967):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
@@ -4634,17 +4874,19 @@ math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность куба. |
 | `nsub` | `int` | [in] Число subdivisions по каждой размерности. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_qmdpt ( double func ( int n , double x [ ] ) , int n , int nsub )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_qmdpt`](../math.lm2#L5814):**
+**Форма вызова [`lmx_stroud_qmdpt`](../math.lm2#L6463):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
@@ -4662,17 +4904,19 @@ math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | [in] Имя пользовательской функции, вычисляющей F(X). |
+| `func` | `lmx_stroud_qmult_1d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X). |
 | `a` | `double` | [in] Нижний и верхний пределы интегрирования. (Аргумент 1 исходной группы `a, b`.) |
 | `b` | `double` | [in] Нижний и верхний пределы интегрирования. (Аргумент 2 исходной группы `a, b`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_qmult_1d ( double func ( double x ) , double a , double b )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_qmult_1d`](../math.lm2#L5146):**
+**Форма вызова [`lmx_stroud_qmult_1d`](../math.lm2#L7720):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
@@ -4690,19 +4934,21 @@ math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя пользовательской функции, вычисляющей F(X,Y). |
+| `func` | `lmx_stroud_qmult_2d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X,Y). |
 | `a` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 1 исходной группы `a, b`.) |
 | `b` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 2 исходной группы `a, b`.) |
-| `fup` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | [in] double FLO ( double x ): имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Y. |
-| `flo` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | — |
+| `fup` | `lmx_stroud_qmult_2d_fup_callback` | [in] double FLO ( double x ): имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Y. |
+| `flo` | `lmx_stroud_qmult_2d_flo_callback` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_qmult_2d ( double func ( double x , double y ) , double a , double b , double fup ( double x ) , double flo ( double x ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_qmult_2d`](../math.lm2#L5401):**
+**Форма вызова [`lmx_stroud_qmult_2d`](../math.lm2#L7739):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
@@ -4720,21 +4966,23 @@ math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
+| `func` | `lmx_stroud_qmult_3d_func_callback` | [in] Имя пользовательской функции, вычисляющей F(X,Y,Z). |
 | `a` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 1 исходной группы `a, b`.) |
 | `b` | `double` | [in] Нижний и верхний пределы интегрирования по X. (Аргумент 2 исходной группы `a, b`.) |
-| `fup1` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | [in] double FLO1 ( double x ): имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Y. |
-| `flo1` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | — |
-| `fup2` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | — |
-| `flo2` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Z. |
+| `fup1` | `lmx_stroud_qmult_3d_fup1_callback` | [in] double FLO1 ( double x ): имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Y. |
+| `flo1` | `lmx_stroud_qmult_3d_flo1_callback` | — |
+| `fup2` | `lmx_stroud_qmult_3d_fup2_callback` | — |
+| `flo2` | `lmx_stroud_qmult_3d_flo2_callback` | [in] Имена пользовательских функций, вычисляющих верхнюю и нижнюю границы интегрирования по Z. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_qmult_3d ( double func ( double x , double y , double z ) , double a , double b , double fup1 ( double x ) , double flo1 ( double x ) , double fup2 ( double x , double y ) , double flo2 ( double x , double y ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_qmult_3d`](../math.lm2#L5565):**
+**Форма вызова [`lmx_stroud_qmult_3d`](../math.lm2#L7764):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
@@ -4754,13 +5002,15 @@ math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_
 |---|---|---|
 | `s` | `double` | [in] Аргумент. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_asin ( double s )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_asin`](../math.lm2#L4777):**
+**Форма вызова [`lmx_stroud_r8_asin`](../math.lm2#L5011):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
@@ -4781,13 +5031,15 @@ math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
 | `n` | `int` | [in] Значения N и K. (Аргумент 1 исходной группы `n, k`.) |
 | `k` | `int` | [in] Значения N и K. (Аргумент 2 исходной группы `n, k`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_choose ( int n , int k )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_choose`](../math.lm2#L5054):**
+**Форма вызова [`lmx_stroud_r8_choose`](../math.lm2#L5339):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
@@ -4807,13 +5059,15 @@ math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
 |---|---|---|
 | `n` | `int` | [in] Аргумент функции factorial. Если N меньше 1, значение функции возвращается как 1. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_factorial ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_factorial`](../math.lm2#L5028):**
+**Форма вызова [`lmx_stroud_r8_factorial`](../math.lm2#L5313):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
@@ -4836,13 +5090,15 @@ math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
 | `c` | `double` | [in] Аргументы функции. C не должен быть неположительным integer. X < 1. (Аргумент 3 исходной группы `a, b, c, x`.) |
 | `x` | `double` | [in] Аргументы функции. C не должен быть неположительным integer. X < 1. (Аргумент 4 исходной группы `a, b, c, x`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_hyper_2f1 ( double a , double b , double c , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_hyper_2f1`](../math.lm2#L4557):**
+**Форма вызова [`lmx_stroud_r8_hyper_2f1`](../math.lm2#L4783):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
@@ -4862,13 +5118,15 @@ math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input
 |---|---|---|
 | `i` | `int` | [in] Степень -1. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_mop ( int i )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_mop`](../math.lm2#L4849):**
+**Форма вызова [`lmx_stroud_r8_mop`](../math.lm2#L5132):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
@@ -4888,13 +5146,15 @@ math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
 |---|---|---|
 | `xx` | `double` | [in] Аргумент функции. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_psi ( double xx )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_psi`](../math.lm2#L4786):**
+**Форма вызова [`lmx_stroud_r8_psi`](../math.lm2#L5020):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
@@ -4919,9 +5179,9 @@ math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 void lmx_stroud_r8_swap ( double * x , double * y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_r8_swap`](../math.lm2#L6981):**
+**Форма вызова [`lmx_stroud_r8_swap`](../math.lm2#L8183):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
@@ -4947,9 +5207,9 @@ math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
 void lmx_stroud_r8_swap3 ( double * x , double * y , double * z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_r8_swap3`](../math.lm2#L6993):**
+**Форма вызова [`lmx_stroud_r8_swap3`](../math.lm2#L8195):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
@@ -4969,13 +5229,15 @@ math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
 |---|---|---|
 | `seed` | `@int` | [in] Seed для random number generator. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8_uniform_01 ( int * seed )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8_uniform_01`](../math.lm2#L7003):**
+**Форма вызова [`lmx_stroud_r8_uniform_01`](../math.lm2#L8205):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
@@ -4994,16 +5256,18 @@ math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order матрицы. N должен быть положительным. |
-| `a_lu` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] LU factors, полученные от R8GE_FA или R8GE_TRF. |
-| `pivot` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Вычисленные R8GE_FA или R8GE_TRF. |
+| `a_lu` | `double_array_parameter` | [in] LU factors, полученные от R8GE_FA или R8GE_TRF. |
+| `pivot` | `int_array_parameter` | [in] Вычисленные R8GE_FA или R8GE_TRF. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_r8ge_det ( int n , double a_lu [ ] , int pivot [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8ge_det`](../math.lm2#L6015):**
+**Форма вызова [`lmx_stroud_r8ge_det`](../math.lm2#L6703):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
@@ -5022,16 +5286,18 @@ math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order матрицы. N должен быть положительным. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Матрица для factorization. |
-| `pivot` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [out] Vector pivot indices. |
+| `a` | `double_array_parameter` | [in] Матрица для factorization. |
+| `pivot` | `int_array_parameter` | [out] Vector pivot indices. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_stroud_r8ge_fa ( int n , double a [ ] , int pivot [ ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_r8ge_fa`](../math.lm2#L6028):**
+**Форма вызова [`lmx_stroud_r8ge_fa`](../math.lm2#L6716):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
@@ -5050,16 +5316,18 @@ math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vectors. |
-| `a1` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Два рассматриваемых vectors. (Аргумент 1 исходной группы `a1, a2`.) |
-| `a2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Два рассматриваемых vectors. (Аргумент 2 исходной группы `a1, a2`.) |
+| `a1` | `double_array_parameter` | [in] Два рассматриваемых vectors. (Аргумент 1 исходной группы `a1, a2`.) |
+| `a2` | `double_array_parameter` | [in] Два рассматриваемых vectors. (Аргумент 2 исходной группы `a1, a2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8vec_dot_product`](../math.lm2#L5927):**
+**Форма вызова [`lmx_stroud_r8vec_dot_product`](../math.lm2#L6603):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
@@ -5082,13 +5350,15 @@ math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a
 | `xhi` | `double` | [in] Нижнее и верхнее значения. (Аргумент 2 исходной группы `xlo, xhi`.) |
 | `ival` | `int` | [in] Index нужной точки. IVAL обычно находится между 1 и N, но может быть любым integer. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_r8vec_even_select ( int n , double xlo , double xhi , int ival )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_r8vec_even_select`](../math.lm2#L6387):**
+**Форма вызова [`lmx_stroud_r8vec_even_select`](../math.lm2#L6846):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
@@ -5107,15 +5377,17 @@ math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Vector действительных чисел. |
+| `a` | `double_array_parameter` | [in] Vector действительных чисел. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_stroud_r8vec_mirror_next ( int n , double a [ ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_r8vec_mirror_next`](../math.lm2#L5886):**
+**Форма вызова [`lmx_stroud_r8vec_mirror_next`](../math.lm2#L6562):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
@@ -5134,16 +5406,16 @@ math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число компонентов vector. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Vector для печати. |
+| `a` | `double_array_parameter` | [in] Vector для печати. |
 | `title` | `@char` | [in] Заголовок. |
 
 ```c
 void lmx_stroud_r8vec_print ( int n , double a [ ] , char * title )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_r8vec_print`](../math.lm2#L6041):**
+**Форма вызова [`lmx_stroud_r8vec_print`](../math.lm2#L6729):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
@@ -5162,15 +5434,15 @@ math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Число entries в vector. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Vector нулей. |
+| `a` | `double_array_parameter` | [out] Vector нулей. |
 
 ```c
 void lmx_stroud_r8vec_zero ( int n , double a [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_r8vec_zero`](../math.lm2#L5896):**
+**Форма вызова [`lmx_stroud_r8vec_zero`](../math.lm2#L6572):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
@@ -5188,17 +5460,19 @@ math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции. |
-| `a` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Нижние и верхние пределы для X, Y и Z. (Аргумент 1 исходной группы `a, b`.) |
-| `b` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Нижние и верхние пределы для X, Y и Z. (Аргумент 2 исходной группы `a, b`.) |
+| `func` | `lmx_stroud_rectangle_3d_func_callback` | [in] Имя предоставленной пользователем функции. |
+| `a` | `double_array_3_parameter` | [in] Нижние и верхние пределы для X, Y и Z. (Аргумент 1 исходной группы `a, b`.) |
+| `b` | `double_array_3_parameter` | [in] Нижние и верхние пределы для X, Y и Z. (Аргумент 2 исходной группы `a, b`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_rectangle_3d ( double func ( double x , double y , double z ) , double a [ 3 ] , double b [ 3 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_rectangle_3d`](../math.lm2#L5543):**
+**Форма вызова [`lmx_stroud_rectangle_3d`](../math.lm2#L7778):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
@@ -5216,22 +5490,24 @@ math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя интегрируемой функции. |
-| `xval` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Левая и правая координаты X. |
-| `yval` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Нижняя и верхняя координаты Y. |
-| `nsub` | `c.lmx_base_stroud_rule_int_2_2965778c4d` | [in] Число subintervals по направлениям X и Y. |
+| `func` | `lmx_stroud_rectangle_sub_2d_func_callback` | [in] Имя интегрируемой функции. |
+| `xval` | `double_array_2_parameter` | [in] Левая и правая координаты X. |
+| `yval` | `double_array_2_parameter` | [in] Нижняя и верхняя координаты Y. |
+| `nsub` | `int_array_2_parameter` | [in] Число subintervals по направлениям X и Y. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_rectangle_sub_2d ( double func ( double x , double y ) , double xval [ 2 ] , double yval [ 2 ] , int nsub [ 2 ] , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_rectangle_sub_2d`](../math.lm2#L5271):**
+**Форма вызова [`lmx_stroud_rectangle_sub_2d`](../math.lm2#L7802):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
@@ -5254,16 +5530,16 @@ math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval inp
 | `c` | `double` | [in] Концы interval интегрирования. (Аргумент 1 исходной группы `c, d`.) |
 | `d` | `double` | [in] Концы interval интегрирования. (Аргумент 2 исходной группы `c, d`.) |
 | `order` | `int` | [in] Число абсцисс и весов. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы и веса. (Аргумент 1 исходной группы `x, w`.) |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы и веса. (Аргумент 2 исходной группы `x, w`.) |
+| `x` | `double_array_parameter` | [in] Абсциссы и веса. (Аргумент 1 исходной группы `x, w`.) |
+| `w` | `double_array_parameter` | [in] Абсциссы и веса. (Аргумент 2 исходной группы `x, w`.) |
 
 ```c
 void lmx_stroud_rule_adjust ( double a , double b , double c , double d , int order , double x [ ] , double w [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_rule_adjust`](../math.lm2#L5835):**
+**Форма вызова [`lmx_stroud_rule_adjust`](../math.lm2#L6208):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
@@ -5283,13 +5559,15 @@ math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_
 |---|---|---|
 | `s` | `@char` | [in] Pointer на string. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_s_len_trim ( char * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_s_len_trim`](../math.lm2#L6970):**
+**Форма вызова [`lmx_stroud_s_len_trim`](../math.lm2#L8172):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
@@ -5307,17 +5585,19 @@ math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя пользовательской функции, вычисляющей F(X). |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя пользовательской функции, вычисляющей F(X). |
 | `n` | `int` | [in] Размерность пространства. |
-| `v` | `c.lmx_base_stroud_rule_double_ddad5317ed` | — |
+| `v` | `double_array_parameter` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_simplex_nd ( double func ( int n , double x [ ] ) , int n , double v [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_nd`](../math.lm2#L5744):**
+**Форма вызова [`lmx_stroud_simplex_nd`](../math.lm2#L6369):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
@@ -5335,16 +5615,18 @@ math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_01_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_unit_01_nd`](../math.lm2#L5658):**
+**Форма вызова [`lmx_stroud_simplex_unit_01_nd`](../math.lm2#L6301):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
@@ -5362,16 +5644,18 @@ math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_03_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_unit_03_nd`](../math.lm2#L5664):**
+**Форма вызова [`lmx_stroud_simplex_unit_03_nd`](../math.lm2#L6307):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
@@ -5389,16 +5673,18 @@ math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_05_2_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_unit_05_2_nd`](../math.lm2#L5670):**
+**Форма вызова [`lmx_stroud_simplex_unit_05_2_nd`](../math.lm2#L6313):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
@@ -5416,16 +5702,18 @@ math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем функции для интегрирования. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем функции для интегрирования. |
 | `n` | `int` | [in] Размерность пространства. Для этой функции требуется 2 <= N <= 16. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_05_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_unit_05_nd`](../math.lm2#L5676):**
+**Форма вызова [`lmx_stroud_simplex_unit_05_nd`](../math.lm2#L6319):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
@@ -5445,13 +5733,15 @@ math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_simplex_unit_volume_nd ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_unit_volume_nd`](../math.lm2#L5033):**
+**Форма вызова [`lmx_stroud_simplex_unit_volume_nd`](../math.lm2#L5318):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
@@ -5470,15 +5760,17 @@ math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `v` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин. |
+| `v` | `double_array_parameter` | [in] Координаты вершин. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_simplex_volume_nd ( int n , double v [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_simplex_volume_nd`](../math.lm2#L5913):**
+**Форма вызова [`lmx_stroud_simplex_volume_nd`](../math.lm2#L6589):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
@@ -5500,13 +5792,15 @@ math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
 | `b` | `double` | [in] Пределы интегрирования. (Аргумент 2 исходной группы `a, b`.) |
 | `n` | `int` | [in] Степень sine function. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sin_power_int ( double a , double b , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sin_power_int`](../math.lm2#L5849):**
+**Форма вызова [`lmx_stroud_sin_power_int`](../math.lm2#L6222):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
@@ -5524,18 +5818,20 @@ math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Центр сферы. |
+| `center` | `double_array_parameter` | [in] Центр сферы. |
 | `r` | `double` | [in] Радиус сферы. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_05_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_05_nd`](../math.lm2#L5776):**
+**Форма вызова [`lmx_stroud_sphere_05_nd`](../math.lm2#L6403):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
@@ -5553,18 +5849,20 @@ math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_cent
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Центр сферы. |
+| `center` | `double_array_parameter` | [in] Центр сферы. |
 | `r` | `double` | [in] Радиус сферы. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_07_1_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_07_1_nd`](../math.lm2#L5784):**
+**Форма вызова [`lmx_stroud_sphere_07_1_nd`](../math.lm2#L6411):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
@@ -5584,13 +5882,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_ce
 |---|---|---|
 | `r` | `double` | [in] Радиус сферы. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_area_3d ( double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_area_3d`](../math.lm2#L4581):**
+**Форма вызова [`lmx_stroud_sphere_area_3d`](../math.lm2#L4807):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
@@ -5611,13 +5911,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
 | `n` | `int` | [in] Размерность пространства. |
 | `r` | `double` | [in] Радиус сферы. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_area_nd ( int n , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_area_nd`](../math.lm2#L6233):**
+**Форма вызова [`lmx_stroud_sphere_area_nd`](../math.lm2#L6550):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
@@ -5638,13 +5940,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "height" сферического сегмента. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_area_2d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_cap_area_2d`](../math.lm2#L4739):**
+**Форма вызова [`lmx_stroud_sphere_cap_area_2d`](../math.lm2#L4973):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
@@ -5665,13 +5969,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "height" сферического сегмента. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_area_3d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_cap_area_3d`](../math.lm2#L4745):**
+**Форма вызова [`lmx_stroud_sphere_cap_area_3d`](../math.lm2#L4979):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
@@ -5693,13 +5999,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "thickness" сферического сегмента, обычно между 0 и 2 * R. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_area_nd ( int dim_num , double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_cap_area_nd`](../math.lm2#L6274):**
+**Форма вызова [`lmx_stroud_sphere_cap_area_nd`](../math.lm2#L6743):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
@@ -5720,13 +6028,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r i
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "height" сферического сегмента. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_volume_2d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_cap_volume_2d`](../math.lm2#L4751):**
+**Форма вызова [`lmx_stroud_sphere_cap_volume_2d`](../math.lm2#L4985):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
@@ -5747,13 +6057,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "height" сферического сегмента. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_volume_3d ( double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_cap_volume_3d`](../math.lm2#L4757):**
+**Форма вызова [`lmx_stroud_sphere_cap_volume_3d`](../math.lm2#L4991):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
@@ -5775,13 +6087,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
 | `r` | `double` | [in] Радиус сферы. |
 | `h` | `double` | [in] "thickness" сферического сегмента, обычно между 0 и 2 * R. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_volume_nd ( int dim_num , double r , double h )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_cap_volume_nd`](../math.lm2#L6281):**
+**Форма вызова [`lmx_stroud_sphere_cap_volume_nd`](../math.lm2#L6750):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
@@ -5801,13 +6115,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_k ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_k`](../math.lm2#L5038):**
+**Форма вызова [`lmx_stroud_sphere_k`](../math.lm2#L5323):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
@@ -5827,15 +6143,17 @@ math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 | `r` | `double` | [in] Радиус сферы. |
-| `e` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени X, Y и Z в monomial. Каждая степень должна быть неотрицательной. |
+| `e` | `int_array_parameter` | [in] Степени X, Y и Z в monomial. Каждая степень должна быть неотрицательной. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_monomial_int_nd ( int n , double r , int e [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_monomial_int_nd`](../math.lm2#L6260):**
+**Форма вызова [`lmx_stroud_sphere_monomial_int_nd`](../math.lm2#L6931):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
@@ -5853,19 +6171,21 @@ math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Центр сфер. |
+| `center` | `double_array_parameter` | [in] Центр сфер. |
 | `r1` | `double` | [in] Внутренний и внешний радиусы, определяющие сферический слой. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Внутренний и внешний радиусы, определяющие сферический слой. (Аргумент 2 исходной группы `r1, r2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_shell_03_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_shell_03_nd`](../math.lm2#L5730):**
+**Форма вызова [`lmx_stroud_sphere_shell_03_nd`](../math.lm2#L6431):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
@@ -5887,13 +6207,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n inpu
 | `r1` | `double` | [in] Радиусы внутренней и внешней сфер. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Радиусы внутренней и внешней сфер. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_shell_volume_nd ( int n , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_shell_volume_nd`](../math.lm2#L6328):**
+**Форма вызова [`lmx_stroud_sphere_shell_volume_nd`](../math.lm2#L6802):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
@@ -5911,16 +6233,18 @@ math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_03_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_03_nd`](../math.lm2#L5682):**
+**Форма вызова [`lmx_stroud_sphere_unit_03_nd`](../math.lm2#L6325):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
@@ -5938,16 +6262,18 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_04_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_04_nd`](../math.lm2#L5688):**
+**Форма вызова [`lmx_stroud_sphere_unit_04_nd`](../math.lm2#L6331):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
@@ -5965,16 +6291,18 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_05_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_05_nd`](../math.lm2#L5694):**
+**Форма вызова [`lmx_stroud_sphere_unit_05_nd`](../math.lm2#L6337):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
@@ -5992,16 +6320,18 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_07_1_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_07_1_nd`](../math.lm2#L5700):**
+**Форма вызова [`lmx_stroud_sphere_unit_07_1_nd`](../math.lm2#L6343):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
@@ -6019,16 +6349,18 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_07_2_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_07_2_nd`](../math.lm2#L5706):**
+**Форма вызова [`lmx_stroud_sphere_unit_07_2_nd`](../math.lm2#L6349):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
@@ -6046,15 +6378,17 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_sphere_unit_07_3d_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_07_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_07_3d`](../math.lm2#L4526):**
+**Форма вызова [`lmx_stroud_sphere_unit_07_3d`](../math.lm2#L5939):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
@@ -6072,15 +6406,17 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_sphere_unit_11_3d_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_11_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_11_3d`](../math.lm2#L4531):**
+**Форма вызова [`lmx_stroud_sphere_unit_11_3d`](../math.lm2#L5960):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
@@ -6098,16 +6434,18 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `n` | `int` | [in] Размерность пространства. Для этой функции требуется 3 <= N <= 16. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_11_nd ( double func ( int n , double x [ ] ) , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_11_nd`](../math.lm2#L5712):**
+**Форма вызова [`lmx_stroud_sphere_unit_11_nd`](../math.lm2#L6355):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
@@ -6125,15 +6463,17 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_sphere_unit_14_3d_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_14_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_14_3d`](../math.lm2#L4536):**
+**Форма вызова [`lmx_stroud_sphere_unit_14_3d`](../math.lm2#L5981):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
@@ -6151,15 +6491,17 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_sphere_unit_15_3d_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_15_3d ( double func ( double x , double y , double z ) )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_15_3d`](../math.lm2#L4541):**
+**Форма вызова [`lmx_stroud_sphere_unit_15_3d`](../math.lm2#L6002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
@@ -6177,13 +6519,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_unit_area_3d ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_area_3d`](../math.lm2#L6950):**
+**Форма вызова [`lmx_stroud_sphere_unit_area_3d`](../math.lm2#L8152):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
@@ -6205,13 +6549,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_unit_area_nd ( int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_area_nd`](../math.lm2#L5043):**
+**Форма вызова [`lmx_stroud_sphere_unit_area_nd`](../math.lm2#L5328):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
@@ -6237,9 +6583,9 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
 void lmx_stroud_sphere_unit_area_values ( int * n_data , int * n , double * area )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_area_values`](../math.lm2#L6914):**
+**Форма вызова [`lmx_stroud_sphere_unit_area_values`](../math.lm2#L8116):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
@@ -6258,15 +6604,17 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Размерность пространства. |
-| `p` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] Степени X(1) … X(N) в monomial. Степени P(N) должны быть неотрицательными. |
+| `p` | `int_array_parameter` | [in] Степени X(1) … X(N) в monomial. Степени P(N) должны быть неотрицательными. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_monomial_nd ( int n , int p [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_monomial_nd`](../math.lm2#L6102):**
+**Форма вызова [`lmx_stroud_sphere_unit_monomial_nd`](../math.lm2#L7063):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
@@ -6286,13 +6634,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
 |---|---|---|
 | `dim_num` | `int` | [in] Размерность пространства. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_unit_volume_nd ( int dim_num )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_volume_nd`](../math.lm2#L4809):**
+**Форма вызова [`lmx_stroud_sphere_unit_volume_nd`](../math.lm2#L5092):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
@@ -6318,9 +6668,9 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
 void lmx_stroud_sphere_unit_volume_values ( int * n_data , int * n , double * volume )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_sphere_unit_volume_values`](../math.lm2#L6926):**
+**Форма вызова [`lmx_stroud_sphere_unit_volume_values`](../math.lm2#L8128):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
@@ -6340,13 +6690,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data inp
 |---|---|---|
 | `r` | `double` | [in] Радиус сферы. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_volume_2d ( double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_volume_2d`](../math.lm2#L4586):**
+**Форма вызова [`lmx_stroud_sphere_volume_2d`](../math.lm2#L4812):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
@@ -6366,13 +6718,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
 |---|---|---|
 | `r` | `double` | [in] Радиус сферы. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_volume_3d ( double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_volume_3d`](../math.lm2#L4591):**
+**Форма вызова [`lmx_stroud_sphere_volume_3d`](../math.lm2#L4817):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
@@ -6393,13 +6747,15 @@ math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
 | `dim_num` | `int` | [in] Размерность пространства. |
 | `r` | `double` | [in] Радиус сферы. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_sphere_volume_nd ( int dim_num , double r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_sphere_volume_nd`](../math.lm2#L6158):**
+**Форма вызова [`lmx_stroud_sphere_volume_nd`](../math.lm2#L6475):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
@@ -6417,21 +6773,23 @@ math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя интегрируемой функции. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] Центр квадрата. |
+| `func` | `lmx_stroud_square_sum_func_callback` | [in] Имя интегрируемой функции. |
+| `center` | `double_array_2_parameter` | [in] Центр квадрата. |
 | `r` | `double` | [in] Радиус квадрата. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы rule. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы rule. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы rule. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы rule. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_square_sum ( double func ( double x , double y ) , double center [ 2 ] , double r , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_square_sum`](../math.lm2#L5315):**
+**Форма вызова [`lmx_stroud_square_sum`](../math.lm2#L7824):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -6451,17 +6809,17 @@ math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r
 |---|---|---|
 | `rule` | `int` | [in] Номер rule. 1 — rule с order 1 и degree 1. 2 — rule с order 4 и degree 3. 3 — rule с order 9 и degree 5. 4 — rule с order 12 и degree 7, номер Stroud C2:7-1. 5 — rule с order 13 и degree 7, номер Stroud C2:7-3. 6 — product rule с order 64 и degree 15. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [out] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_square_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_square_unit_set`](../math.lm2#L6707):**
+**Форма вызова [`lmx_stroud_square_unit_set`](../math.lm2#L7331):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -6481,13 +6839,15 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order inp
 |---|---|---|
 | `rule` | `int` | [in] Номер rule. 1 — rule из 1 точки 1-й степени. 2 — rule из 4 точек 3-й степени. 3 — rule из 9 точек 5-й степени. 4 — rule из 12 точек 7-й степени, номер Stroud C2:7-1. 5 — rule из 13 точек 7-й степени, номер Stroud C2:7-3. 6 — product rule из 64 точек 15-й степени. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_square_unit_size ( int rule )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_square_unit_size`](../math.lm2#L5092):**
+**Форма вызова [`lmx_stroud_square_unit_size`](../math.lm2#L5384):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
@@ -6505,19 +6865,21 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя интегрируемой функции. |
+| `func` | `lmx_stroud_square_unit_sum_func_callback` | [in] Имя интегрируемой функции. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_square_unit_sum ( double func ( double x , double y ) , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_square_unit_sum`](../math.lm2#L5419):**
+**Форма вызова [`lmx_stroud_square_unit_sum`](../math.lm2#L7842):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
@@ -6536,7 +6898,7 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | [in] Order полного set, из которого выбираются subsets. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | — |
+| `a` | `int_array_parameter` | — |
 | `more` | `@int` | — |
 | `ncard` | `@int` | [in] Число элементов текущего возвращаемого множества. |
 | `iadd` | `@int` | [out] Элемент, добавленный к предыдущему subset или удалённый из него для получения текущего. Исключение: первый call возвращает empty set и устанавливает IADD в -1. |
@@ -6545,9 +6907,9 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order inp
 void lmx_stroud_subset_gray_next ( int n , int a [ ] , int * more , int * ncard , int * iadd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_subset_gray_next`](../math.lm2#L6146):**
+**Форма вызова [`lmx_stroud_subset_gray_next`](../math.lm2#L7108):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
@@ -6565,18 +6927,20 @@ math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_mor
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин. (Аргумент 1 исходной группы `x, y, z`.) |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин. (Аргумент 2 исходной группы `x, y, z`.) |
-| `z` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин. (Аргумент 3 исходной группы `x, y, z`.) |
+| `func` | `lmx_stroud_tetra_07_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `x` | `double_array_parameter` | [in] Координаты вершин. (Аргумент 1 исходной группы `x, y, z`.) |
+| `y` | `double_array_parameter` | [in] Координаты вершин. (Аргумент 2 исходной группы `x, y, z`.) |
+| `z` | `double_array_parameter` | [in] Координаты вершин. (Аргумент 3 исходной группы `x, y, z`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_tetra_07 ( double func ( double x , double y , double z ) , double x [ ] , double y [ ] , double z [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_tetra_07`](../math.lm2#L5529):**
+**Форма вызова [`lmx_stroud_tetra_07`](../math.lm2#L7859):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
@@ -6594,23 +6958,25 @@ math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины. (Аргумент 1 исходной группы `x, y, z`.) |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины. (Аргумент 2 исходной группы `x, y, z`.) |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины. (Аргумент 3 исходной группы `x, y, z`.) |
+| `func` | `lmx_stroud_tetra_sum_func_callback` | [in] Имя предоставленной пользователем функции, которую требуется интегрировать. |
+| `x` | `double_array_4_parameter` | [in] Вершины. (Аргумент 1 исходной группы `x, y, z`.) |
+| `y` | `double_array_4_parameter` | [in] Вершины. (Аргумент 2 исходной группы `x, y, z`.) |
+| `z` | `double_array_4_parameter` | [in] Вершины. (Аргумент 3 исходной группы `x, y, z`.) |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab, ztab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab, ztab`.) |
-| `ztab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 3 исходной группы `xtab, ytab, ztab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab, ztab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab, ztab`.) |
+| `ztab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 3 исходной группы `xtab, ytab, ztab`.) |
+| `weight` | `double_array_parameter` | [in] Веса. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_tetra_sum ( double func ( double x , double y , double z ) , double x [ 4 ] , double y [ 4 ] , double z [ 4 ] , int order , double xtab [ ] , double ytab [ ] , double ztab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_tetra_sum`](../math.lm2#L5591):**
+**Форма вызова [`lmx_stroud_tetra_sum`](../math.lm2#L7886):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
@@ -6628,19 +6994,21 @@ math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_tetra_tproduct_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `order` | `int` | [in] Order основных quadrature rules. ORDER должен быть между 1 и 9. |
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины тетраэдра. (Аргумент 1 исходной группы `x, y, z`.) |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины тетраэдра. (Аргумент 2 исходной группы `x, y, z`.) |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины тетраэдра. (Аргумент 3 исходной группы `x, y, z`.) |
+| `x` | `double_array_4_parameter` | [in] Вершины тетраэдра. (Аргумент 1 исходной группы `x, y, z`.) |
+| `y` | `double_array_4_parameter` | [in] Вершины тетраэдра. (Аргумент 2 исходной группы `x, y, z`.) |
+| `z` | `double_array_4_parameter` | [in] Вершины тетраэдра. (Аргумент 3 исходной группы `x, y, z`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_tetra_tproduct ( double func ( double x , double y , double z ) , int order , double x [ 4 ] , double y [ 4 ] , double z [ 4 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_tetra_tproduct`](../math.lm2#L5513):**
+**Форма вызова [`lmx_stroud_tetra_tproduct`](../math.lm2#L7905):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
@@ -6660,18 +7028,18 @@ math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order inpu
 |---|---|---|
 | `rule` | `int` | [in] Index rule. 1, order 1, precision 0, формула Newton Cotes #0, Zienkiewicz #1. 2, order 4, precision 1, формула Newton Cotes #1. 3, order 4, precision 2, Zienkiewicz #2. 4, order 10, precision 2, формула Newton Cotes #2. 5, order 5, precision 3, Zienkiewicz #3. 6, order 8, precision 3, формула Newton Cotes #3. 7, order 35, precision 4, формула Newton Cotes #4. 8, order 11, precision 4, Keast rule. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] ZTAB[ORDER], абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] ZTAB[ORDER], абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `ztab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | — |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса. |
+| `xtab` | `double_array_parameter` | [out] ZTAB[ORDER], абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [out] ZTAB[ORDER], абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `ztab` | `double_array_parameter` | — |
+| `weight` | `double_array_parameter` | [out] Веса. |
 
 ```c
 void lmx_stroud_tetra_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double ztab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_tetra_unit_set`](../math.lm2#L6744):**
+**Форма вызова [`lmx_stroud_tetra_unit_set`](../math.lm2#L7289):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
@@ -6691,13 +7059,15 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order inpu
 |---|---|---|
 | `rule` | `int` | [in] Index rule. 1, order 1, precision 0, формула Newton Cotes #0, Zienkiewicz #1. 2, order 4, precision 1, формула Newton Cotes #1. 3, order 4, precision 2, Zienkiewicz #2. 4, order 10, precision 2, формула Newton Cotes #2. 5, order 5, precision 3, Zienkiewicz #3. 6, order 8, precision 3, формула Newton Cotes #3. 7, order 35, precision 4, формула Newton Cotes #4. 8, order 11, precision 4, Keast rule. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_tetra_unit_size ( int rule )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_tetra_unit_size`](../math.lm2#L5097):**
+**Форма вызова [`lmx_stroud_tetra_unit_size`](../math.lm2#L5392):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
@@ -6715,20 +7085,22 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_tetra_unit_sum_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab, ztab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab, ztab`.) |
-| `ztab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 3 исходной группы `xtab, ytab, ztab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab, ztab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab, ztab`.) |
+| `ztab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 3 исходной группы `xtab, ytab, ztab`.) |
+| `weight` | `double_array_parameter` | [in] Веса. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_tetra_unit_sum ( double func ( double x , double y , double z ) , int order , double xtab [ ] , double ytab [ ] , double ztab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_tetra_unit_sum`](../math.lm2#L5611):**
+**Форма вызова [`lmx_stroud_tetra_unit_sum`](../math.lm2#L7926):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
@@ -6746,13 +7118,15 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_tetra_unit_volume ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_tetra_unit_volume`](../math.lm2#L6955):**
+**Форма вызова [`lmx_stroud_tetra_unit_volume`](../math.lm2#L8157):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
@@ -6772,17 +7146,19 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины. (Аргумент 1 исходной группы `x, y, z`.) |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины. (Аргумент 2 исходной группы `x, y, z`.) |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] Вершины. (Аргумент 3 исходной группы `x, y, z`.) |
+| `x` | `double_array_4_parameter` | [in] Вершины. (Аргумент 1 исходной группы `x, y, z`.) |
+| `y` | `double_array_4_parameter` | [in] Вершины. (Аргумент 2 исходной группы `x, y, z`.) |
+| `z` | `double_array_4_parameter` | [in] Вершины. (Аргумент 3 исходной группы `x, y, z`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_tetra_volume ( double x [ 4 ] , double y [ 4 ] , double z [ 4 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_tetra_volume`](../math.lm2#L4441):**
+**Форма вызова [`lmx_stroud_tetra_volume`](../math.lm2#L5056):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
@@ -6800,18 +7176,20 @@ math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_torus_1_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
 | `n` | `int` | [in] Задаёт степень формулы, используемой для приближения интеграла. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_torus_1 ( double func ( double x , double y , double z ) , double r1 , double r2 , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_1`](../math.lm2#L5495):**
+**Форма вызова [`lmx_stroud_torus_1`](../math.lm2#L7958):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
@@ -6829,17 +7207,19 @@ math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя пользовательской функции, которую требуется интегрировать. |
+| `func` | `lmx_stroud_torus_14s_func_callback` | [in] Имя пользовательской функции, которую требуется интегрировать. |
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_torus_14s ( double func ( double x , double y , double z ) , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_14s`](../math.lm2#L5451):**
+**Форма вызова [`lmx_stroud_torus_14s`](../math.lm2#L7941):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
@@ -6857,17 +7237,19 @@ math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_torus_5s2_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_torus_5s2 ( double func ( double x , double y , double z ) , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_5s2`](../math.lm2#L5458):**
+**Форма вызова [`lmx_stroud_torus_5s2`](../math.lm2#L7973):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
@@ -6885,17 +7267,19 @@ math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя интегрируемой пользовательской функции. |
+| `func` | `lmx_stroud_torus_6s2_func_callback` | [in] Имя интегрируемой пользовательской функции. |
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_torus_6s2 ( double func ( double x , double y , double z ) , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_6s2`](../math.lm2#L5465):**
+**Форма вызова [`lmx_stroud_torus_6s2`](../math.lm2#L7987):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
@@ -6916,13 +7300,15 @@ math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_torus_area_3d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_area_3d`](../math.lm2#L4620):**
+**Форма вызова [`lmx_stroud_torus_area_3d`](../math.lm2#L4846):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
@@ -6940,17 +7326,19 @@ math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_torus_square_14c_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `r1` | `double` | [in] Радиусы, определяющие тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Радиусы, определяющие тор. (Аргумент 2 исходной группы `r1, r2`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_torus_square_14c ( double func ( double x , double y , double z ) , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_square_14c`](../math.lm2#L5472):**
+**Форма вызова [`lmx_stroud_torus_square_14c`](../math.lm2#L8002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
@@ -6968,17 +7356,19 @@ math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_torus_square_5c2_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `r1` | `double` | [in] Основной радиус тора. |
 | `r2` | `double` | [in] Половина длины стороны квадратного поперечного сечения. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_torus_square_5c2 ( double func ( double x , double y , double z ) , double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_square_5c2`](../math.lm2#L5479):**
+**Форма вызова [`lmx_stroud_torus_square_5c2`](../math.lm2#L8017):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
@@ -6999,13 +7389,15 @@ math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_torus_square_area_3d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_square_area_3d`](../math.lm2#L4626):**
+**Форма вызова [`lmx_stroud_torus_square_area_3d`](../math.lm2#L4852):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
@@ -7026,13 +7418,15 @@ math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_torus_square_volume_3d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_square_volume_3d`](../math.lm2#L4632):**
+**Форма вызова [`lmx_stroud_torus_square_volume_3d`](../math.lm2#L4858):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
@@ -7053,13 +7447,15 @@ math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
 | `r1` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 1 исходной группы `r1, r2`.) |
 | `r2` | `double` | [in] Два радиуса, определяющих тор. (Аргумент 2 исходной группы `r1, r2`.) |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_torus_volume_3d ( double r1 , double r2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_torus_volume_3d`](../math.lm2#L4638):**
+**Форма вызова [`lmx_stroud_torus_volume_3d`](../math.lm2#L4864):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
@@ -7077,23 +7473,23 @@ math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Координаты узлов. (Аргумент 1 исходной группы `xval, yval`.) |
-| `yval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Координаты узлов. (Аргумент 2 исходной группы `xval, yval`.) |
+| `xval` | `double_array_3_parameter` | [in] Координаты узлов. (Аргумент 1 исходной группы `xval, yval`.) |
+| `yval` | `double_array_3_parameter` | [in] Координаты узлов. (Аргумент 2 исходной группы `xval, yval`.) |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы для единичного треугольника. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы для единичного треугольника. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса для единичного треугольника. |
-| `xtab2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Скорректированные абсциссы. (Аргумент 1 исходной группы `xtab2, ytab2`.) |
-| `ytab2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Скорректированные абсциссы. (Аргумент 2 исходной группы `xtab2, ytab2`.) |
-| `weight2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Скорректированные веса. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы для единичного треугольника. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы для единичного треугольника. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса для единичного треугольника. |
+| `xtab2` | `double_array_parameter` | [out] Скорректированные абсциссы. (Аргумент 1 исходной группы `xtab2, ytab2`.) |
+| `ytab2` | `double_array_parameter` | [out] Скорректированные абсциссы. (Аргумент 2 исходной группы `xtab2, ytab2`.) |
+| `weight2` | `double_array_parameter` | [out] Скорректированные веса. |
 
 ```c
 void lmx_stroud_triangle_rule_adjust ( double xval [ 3 ] , double yval [ 3 ] , int order , double xtab [ ] , double ytab [ ] , double weight [ ] , double xtab2 [ ] , double ytab2 [ ] , double weight2 [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_triangle_rule_adjust`](../math.lm2#L5132):**
+**Форма вызова [`lmx_stroud_triangle_rule_adjust`](../math.lm2#L6187):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
@@ -7111,22 +7507,24 @@ math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `xval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Координаты вершин треугольника. (Аргумент 1 исходной группы `xval, yval`.) |
-| `yval` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Координаты вершин треугольника. (Аргумент 2 исходной группы `xval, yval`.) |
+| `func` | `lmx_stroud_triangle_sub_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `xval` | `double_array_3_parameter` | [in] Координаты вершин треугольника. (Аргумент 1 исходной группы `xval, yval`.) |
+| `yval` | `double_array_parameter` | [in] Координаты вершин треугольника. (Аргумент 2 исходной группы `xval, yval`.) |
 | `nsub` | `int` | [in] Число subdivisions каждой стороны входного треугольника. NSUB = 1 означает отсутствие подразделения. При NSUB = 3 каждая сторона делится на три части, а исходный треугольник — на NSUB * NSUB треугольников. NSUB должен быть не меньше 1. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_triangle_sub ( double func ( double x , double y ) , double xval [ 3 ] , double yval [ ] , int nsub , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_triangle_sub`](../math.lm2#L5383):**
+**Форма вызова [`lmx_stroud_triangle_sub`](../math.lm2#L8045):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
@@ -7144,21 +7542,23 @@ math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_y
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
-| `xval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Координаты узлов. (Аргумент 1 исходной группы `xval, yval`.) |
-| `yval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Координаты узлов. (Аргумент 2 исходной группы `xval, yval`.) |
+| `func` | `lmx_stroud_triangle_sum_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `xval` | `double_array_3_parameter` | [in] Координаты узлов. (Аргумент 1 исходной группы `xval, yval`.) |
+| `yval` | `double_array_3_parameter` | [in] Координаты узлов. (Аргумент 2 исходной группы `xval, yval`.) |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_triangle_sum ( double func ( double x , double y ) , double xval [ 3 ] , double yval [ 3 ] , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_triangle_sum`](../math.lm2#L5168):**
+**Форма вызова [`lmx_stroud_triangle_sum`](../math.lm2#L8085):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
@@ -7176,19 +7576,21 @@ math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_y
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_triangle_sum_adjusted_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_triangle_sum_adjusted ( double func ( double x , double y ) , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_triangle_sum_adjusted`](../math.lm2#L5428):**
+**Форма вызова [`lmx_stroud_triangle_sum_adjusted`](../math.lm2#L8063):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
@@ -7208,17 +7610,17 @@ math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_ord
 |---|---|---|
 | `rule` | `int` | [in] Order 1D rule. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса rule. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [out] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [out] Веса rule. |
 
 ```c
 void lmx_stroud_triangle_unit_product_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_triangle_unit_product_set`](../math.lm2#L6716):**
+**Форма вызова [`lmx_stroud_triangle_unit_product_set`](../math.lm2#L7340):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -7238,13 +7640,15 @@ math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input
 |---|---|---|
 | `rule` | `int` | [in] Order 1D rule. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_triangle_unit_product_size ( int rule )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_triangle_unit_product_size`](../math.lm2#L5102):**
+**Форма вызова [`lmx_stroud_triangle_unit_product_size`](../math.lm2#L5397):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
@@ -7264,17 +7668,17 @@ math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
 |---|---|---|
 | `rule` | `int` | [in] Index rule. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] Веса rule. |
+| `xtab` | `double_array_parameter` | [out] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [out] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [out] Веса rule. |
 
 ```c
 void lmx_stroud_triangle_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_triangle_unit_set`](../math.lm2#L6725):**
+**Форма вызова [`lmx_stroud_triangle_unit_set`](../math.lm2#L7349):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -7294,13 +7698,15 @@ math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order i
 |---|---|---|
 | `rule` | `int` | [in] Index rule. 1, ORDER = 1, precision 1, Zienkiewicz #1. 2, ORDER = 2, precision 1, ("vertex rule"). 3, ORDER = 3, precision 2, формула Strang and Fix #1. 4, ORDER = 3, precision 2, формула Strang and Fix #2, Zienkiewicz #2. 5, ORDER = 4, precision 3, формула Strang and Fix #3, Zienkiewicz #3. 6, ORDER = 6, precision 3, формула Strang and Fix #4. 7, ORDER = 6, precision 3, формула Stroud T2:3-1. 8, ORDER = 6, precision 4, формула Strang and Fix #5. 9, ORDER = 7, precision 4, формула Strang and Fix #6. 10, ORDER = 7, precision 5, формула Strang and Fix #7, формула Stroud T2:5-1, Zienkiewicz #4, Schwarz Table 2.2. 11, ORDER = 9, precision 6, формула Strang and Fix #8. 12, ORDER = 12, precision 6, формула Strang and Fix #9. 13, ORDER = 13, precision 7, формула Strang and Fix #10. 14, ORDER = 7, precision ?. 15, ORDER = 16, precision 7, conical product Gauss, формула Stroud T2:7-1. 16, ORDER = 64, precision 15, triangular product Gauss rule. 17, ORDER = 19, precision 8, из CUBTRI, ACM TOMS #584. 18, ORDER = 19, precision 9, из TRIEX, Lyness and Jespersen. 19, ORDER = 28, precision 11, из TRIEX, Lyness and Jespersen. 20, ORDER = 37, precision 13, из ACM TOMS #706. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_stroud_triangle_unit_size ( int rule )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_stroud_triangle_unit_size`](../math.lm2#L5107):**
+**Форма вызова [`lmx_stroud_triangle_unit_size`](../math.lm2#L5413):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
@@ -7318,19 +7724,21 @@ math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] Имя предоставленной пользователем интегрируемой функции. |
+| `func` | `lmx_stroud_triangle_unit_sum_func_callback` | [in] Имя предоставленной пользователем интегрируемой функции. |
 | `order` | `int` | [in] Order rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] Веса rule. |
+| `xtab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 1 исходной группы `xtab, ytab`.) |
+| `ytab` | `double_array_parameter` | [in] Абсциссы. (Аргумент 2 исходной группы `xtab, ytab`.) |
+| `weight` | `double_array_parameter` | [in] Веса rule. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_triangle_unit_sum ( double func ( double x , double y ) , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_triangle_unit_sum`](../math.lm2#L5437):**
+**Форма вызова [`lmx_stroud_triangle_unit_sum`](../math.lm2#L8103):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
@@ -7348,13 +7756,15 @@ math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order i
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_stroud_triangle_unit_volume ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_triangle_unit_volume`](../math.lm2#L6960):**
+**Форма вызова [`lmx_stroud_triangle_unit_volume`](../math.lm2#L8162):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
@@ -7374,16 +7784,18 @@ math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Вершины треугольника. (Аргумент 1 исходной группы `x, y`.) |
-| `y` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] Вершины треугольника. (Аргумент 2 исходной группы `x, y`.) |
+| `x` | `double_array_3_parameter` | [in] Вершины треугольника. (Аргумент 1 исходной группы `x, y`.) |
+| `y` | `double_array_3_parameter` | [in] Вершины треугольника. (Аргумент 2 исходной группы `x, y`.) |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_stroud_triangle_volume ( double x [ 3 ] , double y [ 3 ] )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_stroud_triangle_volume`](../math.lm2#L4420):**
+**Форма вызова [`lmx_stroud_triangle_volume`](../math.lm2#L5032):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
@@ -7403,13 +7815,15 @@ math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
 |---|---|---|
 | `nt` | `int` | [in] Число вычисляемых значений. |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even ( int nt )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_tvec_even`](../math.lm2#L5063):**
+**Форма вызова [`lmx_stroud_tvec_even`](../math.lm2#L5348):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
@@ -7429,13 +7843,15 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
 |---|---|---|
 | `nt` | `int` | [in] Число вычисляемых значений. |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even2 ( int nt )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_tvec_even2`](../math.lm2#L5068):**
+**Форма вызова [`lmx_stroud_tvec_even2`](../math.lm2#L5353):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
@@ -7455,13 +7871,15 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
 |---|---|---|
 | `nt` | `int` | [in] Число вычисляемых значений. |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even3 ( int nt )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_tvec_even3`](../math.lm2#L5073):**
+**Форма вызова [`lmx_stroud_tvec_even3`](../math.lm2#L5358):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
@@ -7483,13 +7901,15 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
 | `theta1` | `double` | [in] Граничные углы. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Граничные углы. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even_bracket ( int nt , double theta1 , double theta2 )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_tvec_even_bracket`](../math.lm2#L6341):**
+**Форма вызова [`lmx_stroud_tvec_even_bracket`](../math.lm2#L6815):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
@@ -7511,13 +7931,15 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 in
 | `theta1` | `double` | [in] Граничные углы. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Граничные углы. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even_bracket2 ( int nt , double theta1 , double theta2 )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_tvec_even_bracket2`](../math.lm2#L6348):**
+**Форма вызова [`lmx_stroud_tvec_even_bracket2`](../math.lm2#L6822):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
@@ -7539,13 +7961,15 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 i
 | `theta1` | `double` | [in] Граничные углы. (Аргумент 1 исходной группы `theta1, theta2`.) |
 | `theta2` | `double` | [in] Граничные углы. (Аргумент 2 исходной группы `theta1, theta2`.) |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even_bracket3 ( int nt , double theta1 , double theta2 )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_stroud_tvec_even_bracket3`](../math.lm2#L6355):**
+**Форма вызова [`lmx_stroud_tvec_even_bracket3`](../math.lm2#L6829):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
@@ -7565,16 +7989,16 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 i
 |---|---|---|
 | `dim_num` | `int` | [in] Размер используемых vectors. |
 | `base` | `int` | [in] Используемое основание. Например, BASE = 2 даст vectors из 0 и 1. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [out] Следующий vector. |
+| `a` | `int_array_parameter` | [out] Следующий vector. |
 | `more` | `@int` | — |
 
 ```c
 void lmx_stroud_vec_lex_next ( int dim_num , int base , int a [ ] , int * more )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_stroud_vec_lex_next`](../math.lm2#L6759):**
+**Форма вызова [`lmx_stroud_vec_lex_next`](../math.lm2#L7403):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)

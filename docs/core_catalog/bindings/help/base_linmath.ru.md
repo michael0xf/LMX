@@ -13,17 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
-| `b` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `a` | `mat4x4_const` | — |
+| `b` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_add`](../math.lm2#L31732):**
+**Форма вызова [`mat4x4_add`](../math.lm2#L34409):**
 
 ```lm2
 math\linear\linmath\mat4x4_add(input_M input_a input_b)
@@ -43,19 +43,19 @@ math\linear\linmath\mat4x4_add(input_M input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
-| `_a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `_b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `R` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
+| `_a` | `vec2_const` | — |
+| `_b` | `vec2_const` | — |
 | `s` | `float` | — |
 
 ```c
 static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , vec2 const _b , float s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_arcball`](../math.lm2#L31776):**
+**Форма вызова [`mat4x4_arcball`](../math.lm2#L34453):**
 
 ```lm2
 math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
@@ -75,17 +75,17 @@ math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `r` | `vec4` | — |
+| `M` | `mat4x4_const` | — |
 | `i` | `int` | — |
 
 ```c
 static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_col`](../math.lm2#L32210):**
+**Форма вызова [`mat4x4_col`](../math.lm2#L34721):**
 
 ```lm2
 math\linear\linmath\mat4x4_col(input_r input_M input_i)
@@ -105,16 +105,16 @@ math\linear\linmath\mat4x4_col(input_r input_M input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `N` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `N` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_dup`](../math.lm2#L31693):**
+**Форма вызова [`mat4x4_dup`](../math.lm2#L34295):**
 
 ```lm2
 math\linear\linmath\mat4x4_dup(input_M input_N)
@@ -134,16 +134,16 @@ math\linear\linmath\mat4x4_dup(input_M input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
+| `M` | `mat4x4` | — |
+| `q` | `quat_const` | — |
 
 ```c
 static inline void mat4x4_from_quat ( mat4x4 M , quat const q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_from_quat`](../math.lm2#L31862):**
+**Форма вызова [`mat4x4_from_quat`](../math.lm2#L34464):**
 
 ```lm2
 math\linear\linmath\mat4x4_from_quat(input_M input_q)
@@ -163,17 +163,17 @@ math\linear\linmath\mat4x4_from_quat(input_M input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `M` | `mat4x4` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
 
 ```c
 static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_from_vec3_mul_outer`](../math.lm2#L31875):**
+**Форма вызова [`mat4x4_from_vec3_mul_outer`](../math.lm2#L34477):**
 
 ```lm2
 math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
@@ -193,7 +193,7 @@ math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
+| `M` | `mat4x4` | — |
 | `l` | `float` | — |
 | `r` | `float` | — |
 | `b` | `float` | — |
@@ -205,9 +205,9 @@ math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
 static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , float t , float n , float f )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_frustum`](../math.lm2#L31957):**
+**Форма вызова [`mat4x4_frustum`](../math.lm2#L34273):**
 
 ```lm2
 math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
@@ -227,15 +227,15 @@ math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
+| `M` | `mat4x4` | — |
 
 ```c
 static inline void mat4x4_identity ( mat4x4 M )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_identity`](../math.lm2#L31673):**
+**Форма вызова [`mat4x4_identity`](../math.lm2#L34196):**
 
 ```lm2
 math\linear\linmath\mat4x4_identity(input_M)
@@ -255,16 +255,16 @@ math\linear\linmath\mat4x4_identity(input_M)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `T` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_invert`](../math.lm2#L31719):**
+**Форма вызова [`mat4x4_invert`](../math.lm2#L34321):**
 
 ```lm2
 math\linear\linmath\mat4x4_invert(input_T input_M)
@@ -284,18 +284,18 @@ math\linear\linmath\mat4x4_invert(input_T input_M)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.mat4x4` | — |
-| `eye` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `center` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `up` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `m` | `mat4x4` | — |
+| `eye` | `vec3_const` | — |
+| `center` | `vec3_const` | — |
+| `up` | `vec3_const` | — |
 
 ```c
 static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const center , vec3 const up )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_look_at`](../math.lm2#L31890):**
+**Форма вызова [`mat4x4_look_at`](../math.lm2#L34492):**
 
 ```lm2
 math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
@@ -315,17 +315,17 @@ math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
-| `b` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `a` | `mat4x4_const` | — |
+| `b` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_mul`](../math.lm2#L31739):**
+**Форма вызова [`mat4x4_mul`](../math.lm2#L34416):**
 
 ```lm2
 math\linear\linmath\mat4x4_mul(input_M input_a input_b)
@@ -345,17 +345,17 @@ math\linear\linmath\mat4x4_mul(input_M input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
-| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `M` | `mat4x4_const` | — |
+| `v` | `vec4_const` | — |
 
 ```c
 static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_mul_vec4`](../math.lm2#L32197):**
+**Форма вызова [`mat4x4_mul_vec4`](../math.lm2#L34741):**
 
 ```lm2
 math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
@@ -375,7 +375,7 @@ math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
+| `M` | `mat4x4` | — |
 | `l` | `float` | — |
 | `r` | `float` | — |
 | `b` | `float` | — |
@@ -387,9 +387,9 @@ math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
 static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float t , float n , float f )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_ortho`](../math.lm2#L31968):**
+**Форма вызова [`mat4x4_ortho`](../math.lm2#L34284):**
 
 ```lm2
 math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
@@ -409,16 +409,16 @@ math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `R` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_orthonormalize`](../math.lm2#L31709):**
+**Форма вызова [`mat4x4_orthonormalize`](../math.lm2#L34311):**
 
 ```lm2
 math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
@@ -438,7 +438,7 @@ math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.mat4x4` | — |
+| `m` | `mat4x4` | — |
 | `y_fov` | `float` | — |
 | `aspect` | `float` | — |
 | `n` | `float` | — |
@@ -448,9 +448,9 @@ math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
 static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , float n , float f )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_perspective`](../math.lm2#L31936):**
+**Форма вызова [`mat4x4_perspective`](../math.lm2#L34252):**
 
 ```lm2
 math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
@@ -470,8 +470,8 @@ math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `R` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
@@ -481,9 +481,9 @@ math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n 
 static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y , float z , float angle )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_rotate`](../math.lm2#L31851):**
+**Форма вызова [`mat4x4_rotate`](../math.lm2#L34396):**
 
 ```lm2
 math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
@@ -503,17 +503,17 @@ math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `Q` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
 | `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_rotate_X`](../math.lm2#L31801):**
+**Форма вызова [`mat4x4_rotate_X`](../math.lm2#L34346):**
 
 ```lm2
 math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
@@ -533,17 +533,17 @@ math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `Q` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
 | `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_rotate_Y`](../math.lm2#L31808):**
+**Форма вызова [`mat4x4_rotate_Y`](../math.lm2#L34353):**
 
 ```lm2
 math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
@@ -563,17 +563,17 @@ math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `Q` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
 | `angle` | `float` | — |
 
 ```c
 static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_rotate_Z`](../math.lm2#L31815):**
+**Форма вызова [`mat4x4_rotate_Z`](../math.lm2#L34360):**
 
 ```lm2
 math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
@@ -593,17 +593,17 @@ math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `r` | `vec4` | — |
+| `M` | `mat4x4_const` | — |
 | `i` | `int` | — |
 
 ```c
 static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_row`](../math.lm2#L32217):**
+**Форма вызова [`mat4x4_row`](../math.lm2#L34728):**
 
 ```lm2
 math\linear\linmath\mat4x4_row(input_r input_M input_i)
@@ -623,17 +623,17 @@ math\linear\linmath\mat4x4_row(input_r input_M input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `a` | `mat4x4_const` | — |
 | `k` | `float` | — |
 
 ```c
 static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_scale`](../math.lm2#L31789):**
+**Форма вызова [`mat4x4_scale`](../math.lm2#L34334):**
 
 ```lm2
 math\linear\linmath\mat4x4_scale(input_M input_a input_k)
@@ -653,8 +653,8 @@ math\linear\linmath\mat4x4_scale(input_M input_a input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `a` | `mat4x4_const` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
@@ -663,9 +663,9 @@ math\linear\linmath\mat4x4_scale(input_M input_a input_k)
 static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_scale_aniso`](../math.lm2#L31832):**
+**Форма вызова [`mat4x4_scale_aniso`](../math.lm2#L34377):**
 
 ```lm2
 math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
@@ -685,17 +685,17 @@ math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `a` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
-| `b` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `a` | `mat4x4_const` | — |
+| `b` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_sub`](../math.lm2#L31746):**
+**Форма вызова [`mat4x4_sub`](../math.lm2#L34423):**
 
 ```lm2
 math\linear\linmath\mat4x4_sub(input_M input_a input_b)
@@ -715,7 +715,7 @@ math\linear\linmath\mat4x4_sub(input_M input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `c.mat4x4` | — |
+| `T` | `mat4x4` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
@@ -724,9 +724,9 @@ math\linear\linmath\mat4x4_sub(input_M input_a input_b)
 static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_translate`](../math.lm2#L31919):**
+**Форма вызова [`mat4x4_translate`](../math.lm2#L34235):**
 
 ```lm2
 math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
@@ -746,7 +746,7 @@ math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
+| `M` | `mat4x4` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
@@ -755,9 +755,9 @@ math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
 static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , float z )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_translate_in_place`](../math.lm2#L31905):**
+**Форма вызова [`mat4x4_translate_in_place`](../math.lm2#L34221):**
 
 ```lm2
 math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
@@ -777,16 +777,16 @@ math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `M` | `c.mat4x4` | — |
-| `N` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `M` | `mat4x4` | — |
+| `N` | `mat4x4_const` | — |
 
 ```c
 static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4_transpose`](../math.lm2#L31699):**
+**Форма вызова [`mat4x4_transpose`](../math.lm2#L34301):**
 
 ```lm2
 math\linear\linmath\mat4x4_transpose(input_M input_N)
@@ -806,17 +806,17 @@ math\linear\linmath\mat4x4_transpose(input_M input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `R` | `c.mat4x4` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
-| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
+| `R` | `mat4x4` | — |
+| `M` | `mat4x4_const` | — |
+| `q` | `quat_const` | — |
 
 ```c
 static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mat4x4o_mul_quat`](../math.lm2#L31759):**
+**Форма вызова [`mat4x4o_mul_quat`](../math.lm2#L34436):**
 
 ```lm2
 math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
@@ -836,16 +836,16 @@ math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.quat` | — |
-| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
+| `r` | `quat` | — |
+| `q` | `quat_const` | — |
 
 ```c
 static inline void quat_conj ( quat r , quat const q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quat_conj`](../math.lm2#L31990):**
+**Форма вызова [`quat_conj`](../math.lm2#L34527):**
 
 ```lm2
 math\linear\linmath\quat_conj(input_r input_q)
@@ -865,16 +865,16 @@ math\linear\linmath\quat_conj(input_r input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.quat` | — |
-| `M` | `c.lmx_base_linmath_mat4x4_const_c270044a97` | — |
+| `q` | `quat` | — |
+| `M` | `mat4x4_const` | — |
 
 ```c
 static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quat_from_mat4x4`](../math.lm2#L31979):**
+**Форма вызова [`quat_from_mat4x4`](../math.lm2#L34516):**
 
 ```lm2
 math\linear\linmath\quat_from_mat4x4(input_q input_M)
@@ -894,15 +894,15 @@ math\linear\linmath\quat_from_mat4x4(input_q input_M)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.quat` | — |
+| `q` | `quat` | — |
 
 ```c
 static inline void quat_identity ( quat q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quat_identity`](../math.lm2#L31682):**
+**Форма вызова [`quat_identity`](../math.lm2#L34847):**
 
 ```lm2
 math\linear\linmath\quat_identity(input_q)
@@ -922,17 +922,17 @@ math\linear\linmath\quat_identity(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.quat` | — |
-| `p` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
-| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
+| `r` | `quat` | — |
+| `p` | `quat_const` | — |
+| `q` | `quat_const` | — |
 
 ```c
 static inline void quat_mul ( quat r , quat const p , quat const q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quat_mul`](../math.lm2#L32003):**
+**Форма вызова [`quat_mul`](../math.lm2#L34540):**
 
 ```lm2
 math\linear\linmath\quat_mul(input_r input_p input_q)
@@ -952,17 +952,17 @@ math\linear\linmath\quat_mul(input_r input_p input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `q` | `c.lmx_base_linmath_quat_const_34dc5da195` | — |
-| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `q` | `quat_const` | — |
+| `v` | `vec3_const` | — |
 
 ```c
 static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quat_mul_vec3`](../math.lm2#L32097):**
+**Форма вызова [`quat_mul_vec3`](../math.lm2#L34621):**
 
 ```lm2
 math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
@@ -982,17 +982,17 @@ math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.quat` | — |
+| `r` | `quat` | — |
 | `angle` | `float` | — |
-| `axis` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `axis` | `vec3_const` | — |
 
 ```c
 static inline void quat_rotate ( quat r , float angle , vec3 const axis )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`quat_rotate`](../math.lm2#L32016):**
+**Форма вызова [`quat_rotate`](../math.lm2#L34505):**
 
 ```lm2
 math\linear\linmath\quat_rotate(input_r input_angle input_axis)
@@ -1012,17 +1012,17 @@ math\linear\linmath\quat_rotate(input_r input_angle input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `r` | `vec2` | — |
+| `a` | `vec2_const` | — |
+| `b` | `vec2_const` | — |
 
 ```c
 static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_add`](../math.lm2#L32063):**
+**Форма вызова [`vec2_add`](../math.lm2#L34587):**
 
 ```lm2
 math\linear\linmath\vec2_add(input_r input_a input_b)
@@ -1042,16 +1042,16 @@ math\linear\linmath\vec2_add(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `src` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `r` | `vec2` | — |
+| `src` | `vec2_const` | — |
 
 ```c
 static inline void vec2_dup ( vec2 r , vec2 const src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_dup`](../math.lm2#L32027):**
+**Форма вызова [`vec2_dup`](../math.lm2#L34551):**
 
 ```lm2
 math\linear\linmath\vec2_dup(input_r input_src)
@@ -1071,15 +1071,17 @@ math\linear\linmath\vec2_dup(input_r input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `v` | `vec2_const` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float vec2_len ( vec2 const v )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`vec2_len`](../math.lm2#L31622):**
+**Форма вызова [`vec2_len`](../math.lm2#L34898):**
 
 ```lm2
 math\linear\linmath\vec2_len(input_v)
@@ -1099,17 +1101,17 @@ math\linear\linmath\vec2_len(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `r` | `vec2` | — |
+| `a` | `vec2_const` | — |
+| `b` | `vec2_const` | — |
 
 ```c
 static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_max`](../math.lm2#L32070):**
+**Форма вызова [`vec2_max`](../math.lm2#L34594):**
 
 ```lm2
 math\linear\linmath\vec2_max(input_r input_a input_b)
@@ -1129,17 +1131,17 @@ math\linear\linmath\vec2_max(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `r` | `vec2` | — |
+| `a` | `vec2_const` | — |
+| `b` | `vec2_const` | — |
 
 ```c
 static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_min`](../math.lm2#L32077):**
+**Форма вызова [`vec2_min`](../math.lm2#L34601):**
 
 ```lm2
 math\linear\linmath\vec2_min(input_r input_a input_b)
@@ -1159,16 +1161,18 @@ math\linear\linmath\vec2_min(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `a` | `vec2_const` | — |
+| `b` | `vec2_const` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float vec2_mul_inner ( vec2 const a , vec2 const b )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`vec2_mul_inner`](../math.lm2#L31613):**
+**Форма вызова [`vec2_mul_inner`](../math.lm2#L34889):**
 
 ```lm2
 math\linear\linmath\vec2_mul_inner(input_a input_b)
@@ -1188,16 +1192,16 @@ math\linear\linmath\vec2_mul_inner(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `v` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `r` | `vec2` | — |
+| `v` | `vec2_const` | — |
 
 ```c
 static inline void vec2_norm ( vec2 r , vec2 const v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_norm`](../math.lm2#L32037):**
+**Форма вызова [`vec2_norm`](../math.lm2#L34561):**
 
 ```lm2
 math\linear\linmath\vec2_norm(input_r input_v)
@@ -1217,17 +1221,17 @@ math\linear\linmath\vec2_norm(input_r input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `v` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `s` | `c.lmx_base_linmath_float_const_7b1604574b` | — |
+| `r` | `vec2` | — |
+| `v` | `vec2_const` | — |
+| `s` | `const_float` | — |
 
 ```c
 static inline void vec2_scale ( vec2 r , vec2 const v , float const s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_scale`](../math.lm2#L32050):**
+**Форма вызова [`vec2_scale`](../math.lm2#L34574):**
 
 ```lm2
 math\linear\linmath\vec2_scale(input_r input_v input_s)
@@ -1247,17 +1251,17 @@ math\linear\linmath\vec2_scale(input_r input_v input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec2` | — |
-| `a` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
-| `b` | `c.lmx_base_linmath_vec2_const_ccf9ce96d0` | — |
+| `r` | `vec2` | — |
+| `a` | `vec2_const` | — |
+| `b` | `vec2_const` | — |
 
 ```c
 static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec2_sub`](../math.lm2#L32084):**
+**Форма вызова [`vec2_sub`](../math.lm2#L34608):**
 
 ```lm2
 math\linear\linmath\vec2_sub(input_r input_a input_b)
@@ -1277,17 +1281,17 @@ math\linear\linmath\vec2_sub(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
 
 ```c
 static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_add`](../math.lm2#L32131):**
+**Форма вызова [`vec3_add`](../math.lm2#L34668):**
 
 ```lm2
 math\linear\linmath\vec3_add(input_r input_a input_b)
@@ -1307,16 +1311,16 @@ math\linear\linmath\vec3_add(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `src` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `src` | `vec3_const` | — |
 
 ```c
 static inline void vec3_dup ( vec3 r , vec3 const src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_dup`](../math.lm2#L32108):**
+**Форма вызова [`vec3_dup`](../math.lm2#L34632):**
 
 ```lm2
 math\linear\linmath\vec3_dup(input_r input_src)
@@ -1336,15 +1340,17 @@ math\linear\linmath\vec3_dup(input_r input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `v` | `vec3_const` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float vec3_len ( vec3 const v )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`vec3_len`](../math.lm2#L31643):**
+**Форма вызова [`vec3_len`](../math.lm2#L34939):**
 
 ```lm2
 math\linear\linmath\vec3_len(input_v)
@@ -1364,17 +1370,17 @@ math\linear\linmath\vec3_len(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
 
 ```c
 static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_max`](../math.lm2#L32138):**
+**Форма вызова [`vec3_max`](../math.lm2#L34675):**
 
 ```lm2
 math\linear\linmath\vec3_max(input_r input_a input_b)
@@ -1394,17 +1400,17 @@ math\linear\linmath\vec3_max(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
 
 ```c
 static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_min`](../math.lm2#L32145):**
+**Форма вызова [`vec3_min`](../math.lm2#L34682):**
 
 ```lm2
 math\linear\linmath\vec3_min(input_r input_a input_b)
@@ -1424,17 +1430,17 @@ math\linear\linmath\vec3_min(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
 
 ```c
 static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_mul_cross`](../math.lm2#L32152):**
+**Форма вызова [`vec3_mul_cross`](../math.lm2#L34689):**
 
 ```lm2
 math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
@@ -1454,16 +1460,18 @@ math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float vec3_mul_inner ( vec3 const a , vec3 const b )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`vec3_mul_inner`](../math.lm2#L31634):**
+**Форма вызова [`vec3_mul_inner`](../math.lm2#L34930):**
 
 ```lm2
 math\linear\linmath\vec3_mul_inner(input_a input_b)
@@ -1483,16 +1491,16 @@ math\linear\linmath\vec3_mul_inner(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `v` | `vec3_const` | — |
 
 ```c
 static inline void vec3_norm ( vec3 r , vec3 const v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_norm`](../math.lm2#L32118):**
+**Форма вызова [`vec3_norm`](../math.lm2#L34642):**
 
 ```lm2
 math\linear\linmath\vec3_norm(input_r input_v)
@@ -1512,17 +1520,17 @@ math\linear\linmath\vec3_norm(input_r input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `n` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `v` | `vec3_const` | — |
+| `n` | `vec3_const` | — |
 
 ```c
 static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_reflect`](../math.lm2#L32171):**
+**Форма вызова [`vec3_reflect`](../math.lm2#L34708):**
 
 ```lm2
 math\linear\linmath\vec3_reflect(input_r input_v input_n)
@@ -1542,17 +1550,17 @@ math\linear\linmath\vec3_reflect(input_r input_v input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `v` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `s` | `c.lmx_base_linmath_float_const_7b1604574b` | — |
+| `r` | `vec3` | — |
+| `v` | `vec3_const` | — |
+| `s` | `const_float` | — |
 
 ```c
 static inline void vec3_scale ( vec3 r , vec3 const v , float const s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_scale`](../math.lm2#L32184):**
+**Форма вызова [`vec3_scale`](../math.lm2#L34655):**
 
 ```lm2
 math\linear\linmath\vec3_scale(input_r input_v input_s)
@@ -1572,17 +1580,17 @@ math\linear\linmath\vec3_scale(input_r input_v input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec3` | — |
-| `a` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
-| `b` | `c.lmx_base_linmath_vec3_const_bef78eeb67` | — |
+| `r` | `vec3` | — |
+| `a` | `vec3_const` | — |
+| `b` | `vec3_const` | — |
 
 ```c
 static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec3_sub`](../math.lm2#L32159):**
+**Форма вызова [`vec3_sub`](../math.lm2#L34696):**
 
 ```lm2
 math\linear\linmath\vec3_sub(input_r input_a input_b)
@@ -1602,17 +1610,17 @@ math\linear\linmath\vec3_sub(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `a` | `vec4_const` | — |
+| `b` | `vec4_const` | — |
 
 ```c
 static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_add`](../math.lm2#L32251):**
+**Форма вызова [`vec4_add`](../math.lm2#L34788):**
 
 ```lm2
 math\linear\linmath\vec4_add(input_r input_a input_b)
@@ -1632,16 +1640,16 @@ math\linear\linmath\vec4_add(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `src` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `src` | `vec4_const` | — |
 
 ```c
 static inline void vec4_dup ( vec4 r , vec4 const src )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_dup`](../math.lm2#L32228):**
+**Форма вызова [`vec4_dup`](../math.lm2#L34752):**
 
 ```lm2
 math\linear\linmath\vec4_dup(input_r input_src)
@@ -1661,15 +1669,17 @@ math\linear\linmath\vec4_dup(input_r input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `v` | `vec4_const` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float vec4_len ( vec4 const v )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`vec4_len`](../math.lm2#L31664):**
+**Форма вызова [`vec4_len`](../math.lm2#L34980):**
 
 ```lm2
 math\linear\linmath\vec4_len(input_v)
@@ -1689,17 +1699,17 @@ math\linear\linmath\vec4_len(input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `a` | `vec4_const` | — |
+| `b` | `vec4_const` | — |
 
 ```c
 static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_max`](../math.lm2#L32258):**
+**Форма вызова [`vec4_max`](../math.lm2#L34795):**
 
 ```lm2
 math\linear\linmath\vec4_max(input_r input_a input_b)
@@ -1719,17 +1729,17 @@ math\linear\linmath\vec4_max(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `a` | `vec4_const` | — |
+| `b` | `vec4_const` | — |
 
 ```c
 static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_min`](../math.lm2#L32265):**
+**Форма вызова [`vec4_min`](../math.lm2#L34802):**
 
 ```lm2
 math\linear\linmath\vec4_min(input_r input_a input_b)
@@ -1749,17 +1759,17 @@ math\linear\linmath\vec4_min(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `a` | `vec4_const` | — |
+| `b` | `vec4_const` | — |
 
 ```c
 static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_mul_cross`](../math.lm2#L32272):**
+**Форма вызова [`vec4_mul_cross`](../math.lm2#L34809):**
 
 ```lm2
 math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
@@ -1779,16 +1789,18 @@ math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `a` | `vec4_const` | — |
+| `b` | `vec4_const` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float vec4_mul_inner ( vec4 const a , vec4 const b )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`vec4_mul_inner`](../math.lm2#L31655):**
+**Форма вызова [`vec4_mul_inner`](../math.lm2#L34971):**
 
 ```lm2
 math\linear\linmath\vec4_mul_inner(input_a input_b)
@@ -1808,16 +1820,16 @@ math\linear\linmath\vec4_mul_inner(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `v` | `vec4_const` | — |
 
 ```c
 static inline void vec4_norm ( vec4 r , vec4 const v )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_norm`](../math.lm2#L32238):**
+**Форма вызова [`vec4_norm`](../math.lm2#L34762):**
 
 ```lm2
 math\linear\linmath\vec4_norm(input_r input_v)
@@ -1837,17 +1849,17 @@ math\linear\linmath\vec4_norm(input_r input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `n` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `v` | `vec4_const` | — |
+| `n` | `vec4_const` | — |
 
 ```c
 static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_reflect`](../math.lm2#L32291):**
+**Форма вызова [`vec4_reflect`](../math.lm2#L34828):**
 
 ```lm2
 math\linear\linmath\vec4_reflect(input_r input_v input_n)
@@ -1867,17 +1879,17 @@ math\linear\linmath\vec4_reflect(input_r input_v input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `v` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `s` | `c.lmx_base_linmath_float_const_7b1604574b` | — |
+| `r` | `vec4` | — |
+| `v` | `vec4_const` | — |
+| `s` | `const_float` | — |
 
 ```c
 static inline void vec4_scale ( vec4 r , vec4 const v , float const s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_scale`](../math.lm2#L32304):**
+**Форма вызова [`vec4_scale`](../math.lm2#L34775):**
 
 ```lm2
 math\linear\linmath\vec4_scale(input_r input_v input_s)
@@ -1897,17 +1909,17 @@ math\linear\linmath\vec4_scale(input_r input_v input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.vec4` | — |
-| `a` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
-| `b` | `c.lmx_base_linmath_vec4_const_ce8a67bb80` | — |
+| `r` | `vec4` | — |
+| `a` | `vec4_const` | — |
+| `b` | `vec4_const` | — |
 
 ```c
 static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vec4_sub`](../math.lm2#L32279):**
+**Форма вызова [`vec4_sub`](../math.lm2#L34816):**
 
 ```lm2
 math\linear\linmath\vec4_sub(input_r input_a input_b)

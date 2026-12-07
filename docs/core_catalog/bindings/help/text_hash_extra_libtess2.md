@@ -13,9 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | pointer to tesselator object. |
+| `tess` | `@TESStesselator` | pointer to tesselator object. |
 | `size` | `int` | number of coordinates per vertex. Must be 2 or 3. |
-| `pointer` | `c.lmx_text_hash_extra_libtess2_readonly_void_7811f1cbdc` | pointer to the first coordinate of the first vertex in the array. |
+| `pointer` | `const_void_ptr` | pointer to the first coordinate of the first vertex in the array. |
 | `stride` | `int` | defines offset in bytes between consecutive vertices. |
 | `count` | `int` | number of vertices in contour. |
 
@@ -27,7 +27,7 @@ tessAddContour() - Adds a contour to be tesselated. The type of the vertex coord
 
 **Native result:** `void`.
 
-**Call shape [`tessAddContour`](../geo.lm2#L4663):**
+**Call shape [`tessAddContour`](../geo.lm2#L5543):**
 
 ```lm2
 geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
@@ -45,7 +45,7 @@ Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | pointer to tesselator object to be deleted. |
+| `tess` | `@TESStesselator` | pointer to tesselator object to be deleted. |
 
 ```c
 void tessDeleteTess ( TESStesselator * tess )
@@ -55,7 +55,7 @@ tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselato
 
 **Native result:** `void`.
 
-**Call shape [`tessDeleteTess`](../geo.lm2#L4780):**
+**Call shape [`tessDeleteTess`](../geo.lm2#L5661):**
 
 ```lm2
 geo\tessellation\libtess2\tessDeleteTess(input_tess)
@@ -73,7 +73,9 @@ Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int tessGetElementCount ( TESStesselator * tess )
@@ -83,7 +85,7 @@ tessGetElementCount() - Returns number of elements in the the tesselated output.
 
 **Native result:** `int`.
 
-**Call shape [`tessGetElementCount`](../geo.lm2#L4765):**
+**Call shape [`tessGetElementCount`](../geo.lm2#L5618):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetElementCount(input_tess)
@@ -101,7 +103,9 @@ Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**LMX result type:** `@const_TESSindex`.
 
 ```c
 const TESSindex * tessGetElements ( TESStesselator * tess )
@@ -111,7 +115,7 @@ tessGetElements() - Returns pointer to the first element.
 
 **Native result:** `const TESSindex *`.
 
-**Call shape [`tessGetElements`](../geo.lm2#L4737):**
+**Call shape [`tessGetElements`](../geo.lm2#L5634):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetElements(input_tess)
@@ -129,7 +133,9 @@ Source: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**LMX result type:** `TESSstatus`.
 
 ```c
 TESSstatus tessGetStatus ( TESStesselator * tess )
@@ -139,7 +145,7 @@ Return the success or failure status. If tessTesselate fails (or will fail, e.g.
 
 **Native result:** `TESSstatus`.
 
-**Call shape [`tessGetStatus`](../geo.lm2#L4727):**
+**Call shape [`tessGetStatus`](../geo.lm2#L5608):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetStatus(input_tess)
@@ -157,7 +163,9 @@ Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int tessGetVertexCount ( TESStesselator * tess )
@@ -167,7 +175,7 @@ tessGetVertexCount() - Returns number of vertices in the tesselated output.
 
 **Native result:** `int`.
 
-**Call shape [`tessGetVertexCount`](../geo.lm2#L4771):**
+**Call shape [`tessGetVertexCount`](../geo.lm2#L5624):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetVertexCount(input_tess)
@@ -185,7 +193,9 @@ Source: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**LMX result type:** `@const_TESSindex`.
 
 ```c
 const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
@@ -195,7 +205,7 @@ tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices c
 
 **Native result:** `const TESSindex *`.
 
-**Call shape [`tessGetVertexIndices`](../geo.lm2#L4745):**
+**Call shape [`tessGetVertexIndices`](../geo.lm2#L5642):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
@@ -213,7 +223,9 @@ Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**LMX result type:** `@const_TESSreal`.
 
 ```c
 const TESSreal * tessGetVertices ( TESStesselator * tess )
@@ -223,7 +235,7 @@ tessGetVertices() - Returns pointer to first coordinate of first vertex.
 
 **Native result:** `const TESSreal *`.
 
-**Call shape [`tessGetVertices`](../geo.lm2#L4755):**
+**Call shape [`tessGetVertices`](../geo.lm2#L5652):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetVertices(input_tess)
@@ -241,7 +253,9 @@ Source: [tesselator.h:232](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `@c.TESSalloc` | pointer to a filled TESSalloc struct or NULL to use default malloc based allocator. |
+| `alloc` | `@TESSalloc` | pointer to a filled TESSalloc struct or NULL to use default malloc based allocator. |
+
+**LMX result type:** `@TESStesselator`.
 
 ```c
 TESStesselator * tessNewTess ( TESSalloc * alloc )
@@ -256,7 +270,7 @@ alloc - pointer to a filled TESSalloc struct or NULL to use default malloc based
 
 **Result:** new tesselator object.
 
-**Call shape [`tessNewTess`](../geo.lm2#L4714):**
+**Call shape [`tessNewTess`](../geo.lm2#L5595):**
 
 ```lm2
 geo\tessellation\libtess2\tessNewTess(input_alloc)
@@ -274,7 +288,7 @@ Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
 | `option` | `int` | one of TessOption |
 | `value` | `int` | 1 if enabled, 0 if disabled. |
 
@@ -286,7 +300,7 @@ tessSetOption() - Toggles optional tessellation parameters Parameters: option - 
 
 **Native result:** `void`.
 
-**Call shape [`tessSetOption`](../geo.lm2#L4678):**
+**Call shape [`tessSetOption`](../geo.lm2#L5558):**
 
 ```lm2
 geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
@@ -304,12 +318,14 @@ Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | pointer to tesselator object. |
+| `tess` | `@TESStesselator` | pointer to tesselator object. |
 | `windingRule` | `int` | winding rules used for tesselation, must be one of TessWindingRule. |
 | `elementType` | `int` | defines the tesselation result element type, must be one of TessElementType. |
 | `polySize` | `int` | defines maximum vertices per polygons if output is polygons. |
 | `vertexSize` | `int` | defines the number of coordinates in tesselation result vertex, must be 2 or 3. |
-| `normal` | `c.lmx_text_hash_extra_libtess2_readonly_TESSreal_bf67506ee9` | defines the normal of the input contours, of null the normal is calculated automatically. |
+| `normal` | `@const_TESSreal` | defines the normal of the input contours, of null the normal is calculated automatically. |
+
+**LMX result type:** `int`.
 
 ```c
 int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )
@@ -320,7 +336,7 @@ tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator o
 **Result:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
 specific failure status)
 
-**Call shape [`tessTesselate`](../geo.lm2#L4702):**
+**Call shape [`tessTesselate`](../geo.lm2#L5583):**
 
 ```lm2
 geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)

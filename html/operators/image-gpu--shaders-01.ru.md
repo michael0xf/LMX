@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2277) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2707) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-shaders"></a>
 ## Шейдеры, программы и uniform
@@ -30,13 +30,13 @@
 | `source`, `string`, `strings`, `count`, `length`, `binary`, `binaryFormat` | Массив строк исходника и их длины либо бинарный код с длиной и форматом. count у ShaderSource — число строк, у ShaderBinary — число shader-объектов. |
 | `n`, `id`, `index`, `name`, `namelen`, `path`, `programInterface`, `propCount`, `props`, `params`, `bufSize`, `maxLength` | Количество/номер объекта, имя ресурса и его длина либо интерфейс и список запрашиваемых свойств. bufSize/maxLength ограничивают выходной массив. |
 
-- [`image\gpu\CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L42131)
+- [`image\gpu\CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L46687)
 
   Создает shader, который будет использоваться при создании графического конвейера.
 
   **Результат:** object shader в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L42131):**
+  **Форма вызова [`SDL_CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L46687):**
 
   ```lm2
   image\gpu\sdl\CreateGPUShader(input_device input_createinfo)
@@ -48,11 +48,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82e0d8f475065ce9).
 
-- [`image\gpu\ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L42317)
+- [`image\gpu\ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L46444)
 
   Освобождает данный shader, как только это становится безопасным.
 
-  **Форма вызова [`SDL_ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L42317):**
+  **Форма вызова [`SDL_ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L46444):**
 
   ```lm2
   image\gpu\sdl\ReleaseGPUShader(input_device input_shader)
@@ -64,9 +64,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_301af869f9a85e04).
 
-- [`image\gpu\glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L7437)
+- [`image\gpu\glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L9406)
 
-  **Форма вызова [`glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L7437):**
+  **Форма вызова [`glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L9406):**
 
   ```lm2
   image\gpu\sdl\glCompileShader(input_shader)
@@ -78,9 +78,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_23a55945ecc190ca).
 
-- [`image\gpu\glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L5455)
+- [`image\gpu\glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L7140)
 
-  **Форма вызова [`glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L5455):**
+  **Форма вызова [`glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L7140):**
 
   ```lm2
   image\gpu\sdl\glCompileShaderARB(input_shaderObj)
@@ -92,9 +92,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_89e343339944fcc0).
 
-- [`image\gpu\glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L37179)
+- [`image\gpu\glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L41724)
 
-  **Форма вызова [`glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L37179):**
+  **Форма вызова [`glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L41724):**
 
   ```lm2
   image\gpu\sdl\glCompileShaderIncludeARB(input_shader input_count input_path input_length)
@@ -106,9 +106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fad375836df1f3d).
 
-- [`image\gpu\glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L44125)
+- [`image\gpu\glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L48571)
 
-  **Форма вызова [`glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L44125):**
+  **Форма вызова [`glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L48571):**
 
   ```lm2
   image\gpu\sdl\glCreateProgram()
@@ -120,9 +120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8385dd0231d3565e).
 
-- [`image\gpu\glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L44109)
+- [`image\gpu\glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L48555)
 
-  **Форма вызова [`glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L44109):**
+  **Форма вызова [`glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L48555):**
 
   ```lm2
   image\gpu\sdl\glCreateProgramObjectARB()
@@ -134,9 +134,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_342d23090b1f155c).
 
-- [`image\gpu\glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L27877)
+- [`image\gpu\glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L30870)
 
-  **Форма вызова [`glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L27877):**
+  **Форма вызова [`glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L30870):**
 
   ```lm2
   image\gpu\sdl\glCreateProgramPipelines(input_n input_pipelines)
@@ -148,9 +148,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d698ab304e635bab).
 
-- [`image\gpu\glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L4005)
+- [`image\gpu\glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L5576)
 
-  **Форма вызова [`glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L4005):**
+  **Форма вызова [`glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L5576):**
 
   ```lm2
   image\gpu\sdl\glCreateShader(input_type)
@@ -162,9 +162,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14a0b40dfbe243d3).
 
-- [`image\gpu\glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L3730)
+- [`image\gpu\glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5270)
 
-  **Форма вызова [`glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L3730):**
+  **Форма вызова [`glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5270):**
 
   ```lm2
   image\gpu\sdl\glCreateShaderObjectARB(input_shaderType)
@@ -176,9 +176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e4c6761bf5d2925).
 
-- [`image\gpu\glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22983)
+- [`image\gpu\glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L26682)
 
-  **Форма вызова [`glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22983):**
+  **Форма вызова [`glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L26682):**
 
   ```lm2
   image\gpu\sdl\glCreateShaderProgramEXT(input_type input_string)
@@ -190,9 +190,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2d1ee7dd9bc1d8e9).
 
-- [`image\gpu\glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L20245)
+- [`image\gpu\glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L23507)
 
-  **Форма вызова [`glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L20245):**
+  **Форма вызова [`glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L23507):**
 
   ```lm2
   image\gpu\sdl\glCreateShaderProgramv(input_type input_count input_strings)
@@ -204,9 +204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e7c5cc802f6a9977).
 
-- [`image\gpu\glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L20231)
+- [`image\gpu\glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L23722)
 
-  **Форма вызова [`glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L20231):**
+  **Форма вызова [`glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L23722):**
 
   ```lm2
   image\gpu\sdl\glCreateShaderProgramvEXT(input_type input_count input_strings)
@@ -218,9 +218,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5101409132a4d57d).
 
-- [`image\gpu\glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L6713)
+- [`image\gpu\glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8672)
 
-  **Форма вызова [`glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L6713):**
+  **Форма вызова [`glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8672):**
 
   ```lm2
   image\gpu\sdl\glDeleteFragmentShaderATI(input_id)
@@ -232,9 +232,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d6083ef9abde863e).
 
-- [`image\gpu\glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L26431)
+- [`image\gpu\glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L30023)
 
-  **Форма вызова [`glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L26431):**
+  **Форма вызова [`glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L30023):**
 
   ```lm2
   image\gpu\sdl\glDeleteNamedStringARB(input_namelen input_name)
@@ -246,9 +246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d1a853471fdf14eb).
 
-- [`image\gpu\glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5427)
+- [`image\gpu\glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7112)
 
-  **Форма вызова [`glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5427):**
+  **Форма вызова [`glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7112):**
 
   ```lm2
   image\gpu\sdl\glDeleteObjectARB(input_obj)
@@ -260,9 +260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_01df2511001a5094).
 
-- [`image\gpu\glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L7195)
+- [`image\gpu\glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L9161)
 
-  **Форма вызова [`glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L7195):**
+  **Форма вызова [`glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L9161):**
 
   ```lm2
   image\gpu\sdl\glDeleteProgram(input_program)
@@ -274,9 +274,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b269258d5ba902a).
 
-- [`image\gpu\glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L27227)
+- [`image\gpu\glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L31303)
 
-  **Форма вызова [`glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L27227):**
+  **Форма вызова [`glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L31303):**
 
   ```lm2
   image\gpu\sdl\glDeleteProgramPipelines(input_n input_pipelines)
@@ -288,9 +288,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d9ceb1be88f5276).
 
-- [`image\gpu\glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L27238)
+- [`image\gpu\glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L31314)
 
-  **Форма вызова [`glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L27238):**
+  **Форма вызова [`glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L31314):**
 
   ```lm2
   image\gpu\sdl\glDeleteProgramPipelinesEXT(input_n input_pipelines)
@@ -302,9 +302,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3647f5667bb2c95).
 
-- [`image\gpu\glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L27249)
+- [`image\gpu\glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L31325)
 
-  **Форма вызова [`glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L27249):**
+  **Форма вызова [`glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L31325):**
 
   ```lm2
   image\gpu\sdl\glDeleteProgramsARB(input_n input_programs)
@@ -316,9 +316,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be3b2280e170ab29).
 
-- [`image\gpu\glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L27255)
+- [`image\gpu\glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L31331)
 
-  **Форма вызова [`glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L27255):**
+  **Форма вызова [`glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L31331):**
 
   ```lm2
   image\gpu\sdl\glDeleteProgramsNV(input_n input_programs)
@@ -330,9 +330,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ee542a0e0abe32e).
 
-- [`image\gpu\glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L7442)
+- [`image\gpu\glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L9411)
 
-  **Форма вызова [`glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L7442):**
+  **Форма вызова [`glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L9411):**
 
   ```lm2
   image\gpu\sdl\glDeleteShader(input_shader)
@@ -344,9 +344,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cc86c3c0e8c2c2bf).
 
-- [`image\gpu\glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L6718)
+- [`image\gpu\glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8677)
 
-  **Форма вызова [`glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L6718):**
+  **Форма вызова [`glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8677):**
 
   ```lm2
   image\gpu\sdl\glDeleteVertexShaderEXT(input_id)
@@ -358,9 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10ce6871fcdc197c).
 
-- [`image\gpu\glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L32046)
+- [`image\gpu\glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L35537)
 
-  **Форма вызова [`glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L32046):**
+  **Форма вызова [`glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L35537):**
 
   ```lm2
   image\gpu\sdl\glExtGetProgramBinarySourceQCOM(input_program input_shadertype input_source input_length)
@@ -372,9 +372,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c6f1c1bf8adef34).
 
-- [`image\gpu\glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L7219)
+- [`image\gpu\glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L9186)
 
-  **Форма вызова [`glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L7219):**
+  **Форма вызова [`glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L9186):**
 
   ```lm2
   image\gpu\sdl\glExtIsProgramBinaryQCOM(input_program)
@@ -386,9 +386,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_acf4bf2647ea0752).
 
-- [`image\gpu\glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L38006)
+- [`image\gpu\glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L41634)
 
-  **Форма вызова [`glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L38006):**
+  **Форма вызова [`glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L41634):**
 
   ```lm2
   image\gpu\sdl\glGetProgramBinary(input_program input_bufSize input_length input_binaryFormat input_binary)
@@ -400,9 +400,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_77c21015bf462489).
 
-- [`image\gpu\glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L38023)
+- [`image\gpu\glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L41652)
 
-  **Форма вызова [`glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L38023):**
+  **Форма вызова [`glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L41652):**
 
   ```lm2
   image\gpu\sdl\glGetProgramBinaryOES(input_program input_bufSize input_length input_binaryFormat input_binary)
@@ -414,9 +414,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_54721b875ed166cd).
 
-- [`image\gpu\glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L31572)
+- [`image\gpu\glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L36640)
 
-  **Форма вызова [`glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L31572):**
+  **Форма вызова [`glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L36640):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourceIndex(input_program input_programInterface input_name)
@@ -428,9 +428,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc21477c7e015351).
 
-- [`image\gpu\glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L31552)
+- [`image\gpu\glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L36620)
 
-  **Форма вызова [`glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L31552):**
+  **Форма вызова [`glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L36620):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourceLocation(input_program input_programInterface input_name)
@@ -442,9 +442,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9666c9e529ce8b7b).
 
-- [`image\gpu\glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L31559)
+- [`image\gpu\glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L36627)
 
-  **Форма вызова [`glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L31559):**
+  **Форма вызова [`glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L36627):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourceLocationIndex(input_program input_programInterface input_name)
@@ -456,9 +456,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e969a7900eb73df).
 
-- [`image\gpu\glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L31585)
+- [`image\gpu\glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L36653)
 
-  **Форма вызова [`glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L31585):**
+  **Форма вызова [`glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L36653):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourceLocationIndexEXT(input_program input_programInterface input_name)
@@ -470,9 +470,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_396b29119ad36e78).
 
-- [`image\gpu\glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L31292)
+- [`image\gpu\glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L34974)
 
-  **Форма вызова [`glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L31292):**
+  **Форма вызова [`glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L34974):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourceName(input_program input_programInterface input_index input_bufSize input_length input_name)
@@ -484,9 +484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5a9d9a7fc0a0d127).
 
-- [`image\gpu\glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L31230)
+- [`image\gpu\glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L35033)
 
-  **Форма вызова [`glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L31230):**
+  **Форма вызова [`glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L35033):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourcefvNV(input_program input_programInterface input_index input_propCount input_props input_count input_length input_params)
@@ -498,9 +498,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d202df39c9b47cbb).
 
-- [`image\gpu\glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L31254)
+- [`image\gpu\glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L35058)
 
-  **Форма вызова [`glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L31254):**
+  **Форма вызова [`glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L35058):**
 
   ```lm2
   image\gpu\sdl\glGetProgramResourceiv(input_program input_programInterface input_index input_propCount input_props input_count input_length input_params)
@@ -512,9 +512,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb339551ba168236).
 
-- [`image\gpu\glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L37973)
+- [`image\gpu\glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L41600)
 
-  **Форма вызова [`glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L37973):**
+  **Форма вызова [`glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L41600):**
 
   ```lm2
   image\gpu\sdl\glGetShaderSource(input_shader input_bufSize input_length input_source)
@@ -526,9 +526,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0669c49e2221ba24).
 
-- [`image\gpu\glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L24565)
+- [`image\gpu\glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L27944)
 
-  **Форма вызова [`glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L24565):**
+  **Форма вызова [`glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L27944):**
 
   ```lm2
   image\gpu\sdl\glGetShaderSourceARB(input_obj input_maxLength input_length input_source)
@@ -540,9 +540,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d92de9828b0e0d35).
 
-- [`image\gpu\glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L37988)
+- [`image\gpu\glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L41615)
 
-  **Форма вызова [`glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L37988):**
+  **Форма вызова [`glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L41615):**
 
   ```lm2
   image\gpu\sdl\glGetTranslatedShaderSourceANGLE(input_shader input_bufSize input_length input_source)
@@ -554,9 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_136f1d9a9003aea1).
 
-- [`image\gpu\glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L6554)
+- [`image\gpu\glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L8513)
 
-  **Форма вызова [`glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L6554):**
+  **Форма вызова [`glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L8513):**
 
   ```lm2
   image\gpu\sdl\glMaxShaderCompilerThreadsARB(input_count)
@@ -568,9 +568,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee1cf311061132df).
 
-- [`image\gpu\glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L6559)
+- [`image\gpu\glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L8518)
 
-  **Форма вызова [`glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L6559):**
+  **Форма вызова [`glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L8518):**
 
   ```lm2
   image\gpu\sdl\glMaxShaderCompilerThreadsKHR(input_count)
@@ -582,9 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03e60d17ad2ff603).
 
-- [`image\gpu\glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L31910)
+- [`image\gpu\glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L35479)
 
-  **Форма вызова [`glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L31910):**
+  **Форма вызова [`glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L35479):**
 
   ```lm2
   image\gpu\sdl\glProgramBinary(input_program input_binaryFormat input_binary input_length)
@@ -596,9 +596,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_416832616e26228d).
 
-- [`image\gpu\glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L31894)
+- [`image\gpu\glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L35463)
 
-  **Форма вызова [`glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L31894):**
+  **Форма вызова [`glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L35463):**
 
   ```lm2
   image\gpu\sdl\glProgramBinaryOES(input_program input_binaryFormat input_binary input_length)
@@ -606,7 +606,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengles2_gl2ext.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L409) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Источник: [SDL_opengles2_gl2ext.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L409) · [glProgramBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramBinary.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52b8e162153b8fa2).
 
@@ -626,13 +626,13 @@
 | `dst`, `dstMask`, `dstMod`, `color`, `colorNumber`, `slot_index` | Регистр результата и маска/модификатор записи, номер цветовой константы либо слот ресурса. |
 | `data`, `state`, `value`, `values`, `pname`, `params`, `id`, `name`, `length`, `range`, `bufSize`, `maxCount`, `maxLength` | Данные параметра/состояния и выходные сведения о программе. length/size/range описывают результат; bufSize/maxCount/maxLength ограничивают выходную память. |
 
-- [`image\gpu\SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L42735)
+- [`image\gpu\SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L46963)
 
   Установите универсальные переменные фрагментного shader в пользовательском состоянии рендеринга GPU.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L42735):**
+  **Форма вызова [`SDL_SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L46963):**
 
   ```lm2
   image\gpu\sdl\SetGPURenderStateFragmentUniforms(input_state input_slot_index input_data input_length)
@@ -644,9 +644,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d783f9c6f9e77727).
 
-- [`image\gpu\glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L7190)
+- [`image\gpu\glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9156)
 
-  **Форма вызова [`glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L7190):**
+  **Форма вызова [`glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9156):**
 
   ```lm2
   image\gpu\sdl\glActiveProgramEXT(input_program)
@@ -658,9 +658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a904e6fecd285b80).
 
-- [`image\gpu\glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L7080)
+- [`image\gpu\glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L9046)
 
-  **Форма вызова [`glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L7080):**
+  **Форма вызова [`glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L9046):**
 
   ```lm2
   image\gpu\sdl\glActiveShaderProgram(input_pipeline input_program)
@@ -672,9 +672,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc6cf6b64e5532a9).
 
-- [`image\gpu\glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L7091)
+- [`image\gpu\glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9057)
 
-  **Форма вызова [`glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L7091):**
+  **Форма вызова [`glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9057):**
 
   ```lm2
   image\gpu\sdl\glActiveShaderProgramEXT(input_pipeline input_program)
@@ -686,9 +686,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ad4da0658ed660f).
 
-- [`image\gpu\glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L22188)
+- [`image\gpu\glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L25389)
 
-  **Форма вызова [`glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L22188):**
+  **Форма вызова [`glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L25389):**
 
   ```lm2
   image\gpu\sdl\glAlphaFragmentOp1ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod)
@@ -700,9 +700,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e11743b5ecfb576a).
 
-- [`image\gpu\glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L22359)
+- [`image\gpu\glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L25466)
 
-  **Форма вызова [`glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L22359):**
+  **Форма вызова [`glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L25466):**
 
   ```lm2
   image\gpu\sdl\glAlphaFragmentOp2ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod)
@@ -714,9 +714,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_11254c8ff8a982fe).
 
-- [`image\gpu\glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L22271)
+- [`image\gpu\glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L25526)
 
-  **Форма вызова [`glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L22271):**
+  **Форма вызова [`glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L25526):**
 
   ```lm2
   image\gpu\sdl\glAlphaFragmentOp3ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod input_arg3 input_arg3Rep input_arg3Mod)
@@ -728,9 +728,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5116254a9e0ce235).
 
-- [`image\gpu\glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5418)
+- [`image\gpu\glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7103)
 
-  **Форма вызова [`glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5418):**
+  **Форма вызова [`glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7103):**
 
   ```lm2
   image\gpu\sdl\glAttachObjectARB(input_containerObj input_obj)
@@ -742,9 +742,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e7b593acfeaabeb6).
 
-- [`image\gpu\glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L7148)
+- [`image\gpu\glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L9114)
 
-  **Форма вызова [`glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L7148):**
+  **Форма вызова [`glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L9114):**
 
   ```lm2
   image\gpu\sdl\glAttachShader(input_program input_shader)
@@ -756,9 +756,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0da02e3401669f3d).
 
-- [`image\gpu\glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L44143)
+- [`image\gpu\glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L48589)
 
-  **Форма вызова [`glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L44143):**
+  **Форма вызова [`glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L48589):**
 
   ```lm2
   image\gpu\sdl\glBeginFragmentShaderATI()
@@ -770,9 +770,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce6997b6a22a7b99).
 
-- [`image\gpu\glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L44148)
+- [`image\gpu\glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L48594)
 
-  **Форма вызова [`glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L44148):**
+  **Форма вызова [`glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L48594):**
 
   ```lm2
   image\gpu\sdl\glBeginVertexShaderEXT()
@@ -784,9 +784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91677fbe23073eaa).
 
-- [`image\gpu\glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L39910)
+- [`image\gpu\glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L44338)
 
-  **Форма вызова [`glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L39910):**
+  **Форма вызова [`glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L44338):**
 
   ```lm2
   image\gpu\sdl\glBindFragDataLocation(input_program input_color input_name)
@@ -798,9 +798,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_773e14d76797eb28).
 
-- [`image\gpu\glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L39917)
+- [`image\gpu\glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L44345)
 
-  **Форма вызова [`glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L39917):**
+  **Форма вызова [`glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L44345):**
 
   ```lm2
   image\gpu\sdl\glBindFragDataLocationEXT(input_program input_color input_name)
@@ -812,9 +812,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8258b5c4e9019e34).
 
-- [`image\gpu\glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L39835)
+- [`image\gpu\glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L44221)
 
-  **Форма вызова [`glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L39835):**
+  **Форма вызова [`glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L44221):**
 
   ```lm2
   image\gpu\sdl\glBindFragDataLocationIndexed(input_program input_colorNumber input_index input_name)
@@ -826,9 +826,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c25dc85605b69517).
 
-- [`image\gpu\glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L39850)
+- [`image\gpu\glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L44236)
 
-  **Форма вызова [`glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L39850):**
+  **Форма вызова [`glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L44236):**
 
   ```lm2
   image\gpu\sdl\glBindFragDataLocationIndexedEXT(input_program input_colorNumber input_index input_name)
@@ -840,9 +840,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90dc996b8237ca9a).
 
-- [`image\gpu\glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L6703)
+- [`image\gpu\glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8662)
 
-  **Форма вызова [`glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L6703):**
+  **Форма вызова [`glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8662):**
 
   ```lm2
   image\gpu\sdl\glBindFragmentShaderATI(input_id)
@@ -854,9 +854,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdb6f1190e5e5888).
 
-- [`image\gpu\glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4038)
+- [`image\gpu\glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5609)
 
-  **Форма вызова [`glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L4038):**
+  **Форма вызова [`glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5609):**
 
   ```lm2
   image\gpu\sdl\glBindParameterEXT(input_value)
@@ -868,9 +868,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4d411dbb2adb1e57).
 
-- [`image\gpu\glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L20987)
+- [`image\gpu\glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L24150)
 
-  **Форма вызова [`glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L20987):**
+  **Форма вызова [`glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L24150):**
 
   ```lm2
   image\gpu\sdl\glBindProgramARB(input_target input_program)
@@ -882,9 +882,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3960848456fbb665).
 
-- [`image\gpu\glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L20837)
+- [`image\gpu\glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L23999)
 
-  **Форма вызова [`glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L20837):**
+  **Форма вызова [`glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L23999):**
 
   ```lm2
   image\gpu\sdl\glBindProgramNV(input_target input_id)
@@ -896,9 +896,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9b1b21a7df164bc).
 
-- [`image\gpu\glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L7109)
+- [`image\gpu\glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9075)
 
-  **Форма вызова [`glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L7109):**
+  **Форма вызова [`glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9075):**
 
   ```lm2
   image\gpu\sdl\glBindProgramPipeline(input_pipeline)
@@ -910,9 +910,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d6825dc77e42cdc8).
 
-- [`image\gpu\glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L7132)
+- [`image\gpu\glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9098)
 
-  **Форма вызова [`glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L7132):**
+  **Форма вызова [`glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9098):**
 
   ```lm2
   image\gpu\sdl\glBindProgramPipelineEXT(input_pipeline)
@@ -924,9 +924,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3591388159cf0815).
 
-- [`image\gpu\glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L6708)
+- [`image\gpu\glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8667)
 
-  **Форма вызова [`glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L6708):**
+  **Форма вызова [`glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8667):**
 
   ```lm2
   image\gpu\sdl\glBindVertexShaderEXT(input_id)
@@ -938,9 +938,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6ad5913ce74d01a5).
 
-- [`image\gpu\glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L22239)
+- [`image\gpu\glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L25440)
 
-  **Форма вызова [`glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L22239):**
+  **Форма вызова [`glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L25440):**
 
   ```lm2
   image\gpu\sdl\glColorFragmentOp1ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod)
@@ -952,9 +952,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8eb0a675a1a6569c).
 
-- [`image\gpu\glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L22299)
+- [`image\gpu\glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L25494)
 
-  **Форма вызова [`glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L22299):**
+  **Форма вызова [`glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L25494):**
 
   ```lm2
   image\gpu\sdl\glColorFragmentOp2ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod)
@@ -966,9 +966,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d5057fb82b097ec).
 
-- [`image\gpu\glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L22333)
+- [`image\gpu\glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L25560)
 
-  **Форма вызова [`glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L22333):**
+  **Форма вызова [`glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L25560):**
 
   ```lm2
   image\gpu\sdl\glColorFragmentOp3ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod input_arg3 input_arg3Rep input_arg3Mod)
@@ -980,9 +980,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e0150dd567f46941).
 
-- [`image\gpu\glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5407)
+- [`image\gpu\glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7092)
 
-  **Форма вызова [`glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L5407):**
+  **Форма вызова [`glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7092):**
 
   ```lm2
   image\gpu\sdl\glDetachObjectARB(input_containerObj input_attachedObj)
@@ -994,9 +994,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e97cb098bc8f588).
 
-- [`image\gpu\glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L7154)
+- [`image\gpu\glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L9120)
 
-  **Форма вызова [`glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L7154):**
+  **Форма вызова [`glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L9120):**
 
   ```lm2
   image\gpu\sdl\glDetachShader(input_program input_shader)
@@ -1008,9 +1008,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e84cb4e9c56c60d).
 
-- [`image\gpu\glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L44178)
+- [`image\gpu\glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L48624)
 
-  **Форма вызова [`glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L44178):**
+  **Форма вызова [`glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L48624):**
 
   ```lm2
   image\gpu\sdl\glEndFragmentShaderATI()
@@ -1022,9 +1022,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3f9bd13085a89c7).
 
-- [`image\gpu\glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L44203)
+- [`image\gpu\glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L48649)
 
-  **Форма вызова [`glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L44203):**
+  **Форма вызова [`glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L48649):**
 
   ```lm2
   image\gpu\sdl\glEndVertexShaderEXT()
@@ -1036,9 +1036,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3ede8ccc82356e4a).
 
-- [`image\gpu\glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L7265)
+- [`image\gpu\glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L9233)
 
-  **Форма вызова [`glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L7265):**
+  **Форма вызова [`glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L9233):**
 
   ```lm2
   image\gpu\sdl\glGenVertexShadersEXT(input_range)
@@ -1050,9 +1050,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d46d1b7e0d57f90f).
 
-- [`image\gpu\glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L31311)
+- [`image\gpu\glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L34995)
 
-  **Форма вызова [`glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L31311):**
+  **Форма вызова [`glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L34995):**
 
   ```lm2
   image\gpu\sdl\glGetActiveSubroutineName(input_program input_shadertype input_index input_bufSize input_length input_name)
@@ -1064,9 +1064,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_63e10693aa4b4ae5).
 
-- [`image\gpu\glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L31321)
+- [`image\gpu\glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L35009)
 
-  **Форма вызова [`glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L31321):**
+  **Форма вызова [`glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L35009):**
 
   ```lm2
   image\gpu\sdl\glGetActiveSubroutineUniformName(input_program input_shadertype input_index input_bufSize input_length input_name)
@@ -1078,9 +1078,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14a8df0dcd5b0dcc).
 
-- [`image\gpu\glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L31039)
+- [`image\gpu\glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L34823)
 
-  **Форма вызова [`glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L31039):**
+  **Форма вызова [`glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L34823):**
 
   ```lm2
   image\gpu\sdl\glGetActiveSubroutineUniformiv(input_program input_shadertype input_index input_pname input_values)
@@ -1092,9 +1092,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a27c3f5036ec678).
 
-- [`image\gpu\glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L39514)
+- [`image\gpu\glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L43760)
 
-  **Форма вызова [`glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L39514):**
+  **Форма вызова [`glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L43760):**
 
   ```lm2
   image\gpu\sdl\glGetActiveUniform(input_program input_index input_bufSize input_length input_size input_type input_name)
@@ -1106,9 +1106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_84cfdf313a24ea0a).
 
-- [`image\gpu\glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L24614)
+- [`image\gpu\glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L28009)
 
-  **Форма вызова [`glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L24614):**
+  **Форма вызова [`glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L28009):**
 
   ```lm2
   image\gpu\sdl\glGetActiveUniformARB(input_programObj input_index input_maxLength input_length input_size input_type input_name)
@@ -1120,9 +1120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_704226775f15e6f8).
 
-- [`image\gpu\glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L39464)
+- [`image\gpu\glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L43703)
 
-  **Форма вызова [`glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L39464):**
+  **Форма вызова [`glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L43703):**
 
   ```lm2
   image\gpu\sdl\glGetActiveUniformBlockName(input_program input_uniformBlockIndex input_bufSize input_length input_uniformBlockName)
@@ -1134,9 +1134,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2514615f1583564a).
 
-- [`image\gpu\glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L38765)
+- [`image\gpu\glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L43020)
 
-  **Форма вызова [`glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L38765):**
+  **Форма вызова [`glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L43020):**
 
   ```lm2
   image\gpu\sdl\glGetActiveUniformBlockiv(input_program input_uniformBlockIndex input_pname input_params)
@@ -1148,9 +1148,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_410eeab8b5fcea2a).
 
-- [`image\gpu\glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L39481)
+- [`image\gpu\glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L43723)
 
-  **Форма вызова [`glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L39481):**
+  **Форма вызова [`glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L43723):**
 
   ```lm2
   image\gpu\sdl\glGetActiveUniformName(input_program input_uniformIndex input_bufSize input_length input_uniformName)
@@ -1162,9 +1162,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe330d668235d2b9).
 
-- [`image\gpu\glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L37703)
+- [`image\gpu\glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L42275)
 
-  **Форма вызова [`glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L37703):**
+  **Форма вызова [`glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L42275):**
 
   ```lm2
   image\gpu\sdl\glGetActiveUniformsiv(input_program input_uniformCount input_uniformIndices input_pname input_params)
@@ -1176,9 +1176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_263bbe8ea515a1df).
 
-- [`image\gpu\glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L38039)
+- [`image\gpu\glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L41668)
 
-  **Форма вызова [`glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L38039):**
+  **Форма вызова [`glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L41668):**
 
   ```lm2
   image\gpu\sdl\glGetAttachedShaders(input_program input_maxCount input_count input_shaders)
@@ -1190,9 +1190,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f268875bcba58ba7).
 
-- [`image\gpu\glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L7200)
+- [`image\gpu\glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L9166)
 
-  **Форма вызова [`glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L7200):**
+  **Форма вызова [`glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L9166):**
 
   ```lm2
   image\gpu\sdl\glLinkProgram(input_program)
@@ -1204,9 +1204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6445c3bf464b21ca).
 
-- [`image\gpu\glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L5436)
+- [`image\gpu\glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7121)
 
-  **Форма вызова [`glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L5436):**
+  **Форма вызова [`glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7121):**
 
   ```lm2
   image\gpu\sdl\glLinkProgramARB(input_programObj)
@@ -1218,9 +1218,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5eff4fdde1c9a0b5).
 
-- [`image\gpu\glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L29723)
+- [`image\gpu\glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L33495)
 
-  **Форма вызова [`glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L29723):**
+  **Форма вызова [`glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L33495):**
 
   ```lm2
   image\gpu\sdl\glProgramParameteri(input_program input_pname input_value)
@@ -1232,9 +1232,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b4b00e5aa9ae3a1).
 
-- [`image\gpu\glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L29730)
+- [`image\gpu\glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L33502)
 
-  **Форма вызова [`glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L29730):**
+  **Форма вызова [`glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L33502):**
 
   ```lm2
   image\gpu\sdl\glProgramParameteriARB(input_program input_pname input_value)
@@ -1246,9 +1246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67cdb5a8258b8927).
 
-- [`image\gpu\glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L29737)
+- [`image\gpu\glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L33509)
 
-  **Форма вызова [`glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L29737):**
+  **Форма вызова [`glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L33509):**
 
   ```lm2
   image\gpu\sdl\glProgramParameteriEXT(input_program input_pname input_value)
@@ -1260,9 +1260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03c1d54bba684d53).
 
-- [`image\gpu\glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L24581)
+- [`image\gpu\glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L27960)
 
-  **Форма вызова [`glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L24581):**
+  **Форма вызова [`glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L27960):**
 
   ```lm2
   image\gpu\sdl\glGetAttachedObjectsARB(input_containerObj input_maxCount input_count input_obj)
@@ -1287,13 +1287,13 @@
 | `programInterface`, `pname`, `cap`, `target`, `shadertype`, `precisiontype` | Интерфейс программы, выбранное свойство/возможность и тип точности, для которых запрашиваются сведения. |
 | `bufSize`, `length`, `len`, `stringlen`, `infoLog`, `string`, `data`, `param`, `params`, `value`, `values`, `range`, `precision` | Выходные данные запроса: журнал, строка, значение, диапазон и точность. bufSize задаёт ёмкость буфера, length/stringlen возвращает фактическую длину. |
 
-- [`image\gpu\GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L44576)
+- [`image\gpu\GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L49033)
 
   Возвращает поддерживаемые format shader для этого context GPU.
 
   **Результат:** битовый флаг, указывающий, какие format shader может использовать драйвер.
 
-  **Форма вызова [`SDL_GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L44576):**
+  **Форма вызова [`SDL_GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L49033):**
 
   ```lm2
   image\gpu\sdl\GetGPUShaderFormats(input_device)
@@ -1305,9 +1305,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bd3479b059b1ee64).
 
-- [`image\gpu\glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L40118)
+- [`image\gpu\glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L44572)
 
-  **Форма вызова [`glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L40118):**
+  **Форма вызова [`glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L44572):**
 
   ```lm2
   image\gpu\sdl\glGetFragDataLocation(input_program input_name)
@@ -1319,9 +1319,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_77b38a24829684fe).
 
-- [`image\gpu\glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L40124)
+- [`image\gpu\glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L44578)
 
-  **Форма вызова [`glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L40124):**
+  **Форма вызова [`glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L44578):**
 
   ```lm2
   image\gpu\sdl\glGetFragDataLocationEXT(input_program input_name)
@@ -1333,9 +1333,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fdd728aecee358f4).
 
-- [`image\gpu\glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L32016)
+- [`image\gpu\glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L35507)
 
-  **Форма вызова [`glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L32016):**
+  **Форма вызова [`glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L35507):**
 
   ```lm2
   image\gpu\sdl\glGetInvariantBooleanvEXT(input_id input_value input_data)
@@ -1347,9 +1347,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_226a09223a3e8bb3).
 
-- [`image\gpu\glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L32128)
+- [`image\gpu\glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L35639)
 
-  **Форма вызова [`glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L32128):**
+  **Форма вызова [`glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L35639):**
 
   ```lm2
   image\gpu\sdl\glGetInvariantFloatvEXT(input_id input_value input_data)
@@ -1361,9 +1361,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efeac21ce570e554).
 
-- [`image\gpu\glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L32369)
+- [`image\gpu\glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L35916)
 
-  **Форма вызова [`glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L32369):**
+  **Форма вызова [`glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L35916):**
 
   ```lm2
   image\gpu\sdl\glGetInvariantIntegervEXT(input_id input_value input_data)
@@ -1375,9 +1375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48b39584ff379429).
 
-- [`image\gpu\glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L32023)
+- [`image\gpu\glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L35514)
 
-  **Форма вызова [`glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L32023):**
+  **Форма вызова [`glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L35514):**
 
   ```lm2
   image\gpu\sdl\glGetLocalConstantBooleanvEXT(input_id input_value input_data)
@@ -1389,9 +1389,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d01ddac1cff0dd6).
 
-- [`image\gpu\glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L32135)
+- [`image\gpu\glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L35646)
 
-  **Форма вызова [`glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L32135):**
+  **Форма вызова [`glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L35646):**
 
   ```lm2
   image\gpu\sdl\glGetLocalConstantFloatvEXT(input_id input_value input_data)
@@ -1403,9 +1403,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef1574dc7f71ac73).
 
-- [`image\gpu\glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L32376)
+- [`image\gpu\glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L35923)
 
-  **Форма вызова [`glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L32376):**
+  **Форма вызова [`glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L35923):**
 
   ```lm2
   image\gpu\sdl\glGetLocalConstantIntegervEXT(input_id input_value input_data)
@@ -1417,9 +1417,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_93c2fbb5ef4249b9).
 
-- [`image\gpu\glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31491)
+- [`image\gpu\glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L35218)
 
-  **Форма вызова [`glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L31491):**
+  **Форма вызова [`glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L35218):**
 
   ```lm2
   image\gpu\sdl\glGetNamedProgramLocalParameterIivEXT(input_program input_target input_index input_params)
@@ -1431,9 +1431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f9122ae73e3bbdb).
 
-- [`image\gpu\glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31538)
+- [`image\gpu\glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L35271)
 
-  **Форма вызова [`glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L31538):**
+  **Форма вызова [`glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L35271):**
 
   ```lm2
   image\gpu\sdl\glGetNamedProgramLocalParameterIuivEXT(input_program input_target input_index input_params)
@@ -1445,9 +1445,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f19933dd6c9ff92).
 
-- [`image\gpu\glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L31459)
+- [`image\gpu\glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L35186)
 
-  **Форма вызова [`glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L31459):**
+  **Форма вызова [`glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L35186):**
 
   ```lm2
   image\gpu\sdl\glGetNamedProgramLocalParameterdvEXT(input_program input_target input_index input_params)
@@ -1459,9 +1459,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b685bb2f8dbdd0a).
 
-- [`image\gpu\glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L31475)
+- [`image\gpu\glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L35202)
 
-  **Форма вызова [`glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L31475):**
+  **Форма вызова [`glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L35202):**
 
   ```lm2
   image\gpu\sdl\glGetNamedProgramLocalParameterfvEXT(input_program input_target input_index input_params)
@@ -1473,9 +1473,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_668ce1a2e5424a93).
 
-- [`image\gpu\glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L29473)
+- [`image\gpu\glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L33177)
 
-  **Форма вызова [`glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L29473):**
+  **Форма вызова [`glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L33177):**
 
   ```lm2
   image\gpu\sdl\glGetNamedProgramStringEXT(input_program input_target input_pname input_string)
@@ -1487,9 +1487,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f18e0ea939c4fa8c).
 
-- [`image\gpu\glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L29558)
+- [`image\gpu\glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L33267)
 
-  **Форма вызова [`glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L29558):**
+  **Форма вызова [`glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L33267):**
 
   ```lm2
   image\gpu\sdl\glGetNamedProgramivEXT(input_program input_target input_pname input_params)
@@ -1501,9 +1501,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce56a27f66f65c05).
 
-- [`image\gpu\glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L26460)
+- [`image\gpu\glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L30068)
 
-  **Форма вызова [`glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L26460):**
+  **Форма вызова [`glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L30068):**
 
   ```lm2
   image\gpu\sdl\glGetNamedStringARB(input_namelen input_name input_bufSize input_stringlen input_string)
@@ -1515,9 +1515,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e23ca92bba4e3bfa).
 
-- [`image\gpu\glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L26476)
+- [`image\gpu\glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L30050)
 
-  **Форма вызова [`glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L26476):**
+  **Форма вызова [`glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L30050):**
 
   ```lm2
   image\gpu\sdl\glGetNamedStringivARB(input_namelen input_name input_pname input_params)
@@ -1529,9 +1529,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95b178185e45d4f4).
 
-- [`image\gpu\glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L22807)
+- [`image\gpu\glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L25840)
 
-  **Форма вызова [`glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L22807):**
+  **Форма вызова [`glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L25840):**
 
   ```lm2
   image\gpu\sdl\glGetProgramEnvParameterIivNV(input_target input_index input_params)
@@ -1543,9 +1543,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_beee7e30dd6cd4ef).
 
-- [`image\gpu\glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L22882)
+- [`image\gpu\glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L25916)
 
-  **Форма вызова [`glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L22882):**
+  **Форма вызова [`glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L25916):**
 
   ```lm2
   image\gpu\sdl\glGetProgramEnvParameterIuivNV(input_target input_index input_params)
@@ -1557,9 +1557,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b587a461445a74f).
 
-- [`image\gpu\glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L22659)
+- [`image\gpu\glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L25685)
 
-  **Форма вызова [`glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L22659):**
+  **Форма вызова [`glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L25685):**
 
   ```lm2
   image\gpu\sdl\glGetProgramEnvParameterdvARB(input_target input_index input_params)
@@ -1571,9 +1571,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_62470fa8503ed403).
 
-- [`image\gpu\glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L22753)
+- [`image\gpu\glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25784)
 
-  **Форма вызова [`glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L22753):**
+  **Форма вызова [`glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25784):**
 
   ```lm2
   image\gpu\sdl\glGetProgramEnvParameterfvARB(input_target input_index input_params)
@@ -1585,9 +1585,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c58ca8a2543dc63c).
 
-- [`image\gpu\glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L37943)
+- [`image\gpu\glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L41570)
 
-  **Форма вызова [`glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L37943):**
+  **Форма вызова [`glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L41570):**
 
   ```lm2
   image\gpu\sdl\glGetProgramInfoLog(input_program input_bufSize input_length input_infoLog)
@@ -1599,9 +1599,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b191c6fba8d88279).
 
-- [`image\gpu\glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L29528)
+- [`image\gpu\glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L33233)
 
-  **Форма вызова [`glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L29528):**
+  **Форма вызова [`glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L33233):**
 
   ```lm2
   image\gpu\sdl\glGetProgramInterfaceiv(input_program input_programInterface input_pname input_params)
@@ -1613,9 +1613,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f30a480afdef903).
 
-- [`image\gpu\glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L22814)
+- [`image\gpu\glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L25847)
 
-  **Форма вызова [`glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L22814):**
+  **Форма вызова [`glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L25847):**
 
   ```lm2
   image\gpu\sdl\glGetProgramLocalParameterIivNV(input_target input_index input_params)
@@ -1627,9 +1627,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd359298ce3981e1).
 
-- [`image\gpu\glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L22889)
+- [`image\gpu\glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L25923)
 
-  **Форма вызова [`glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L22889):**
+  **Форма вызова [`glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L25923):**
 
   ```lm2
   image\gpu\sdl\glGetProgramLocalParameterIuivNV(input_target input_index input_params)
@@ -1641,9 +1641,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_77b18fefed169ed2).
 
-- [`image\gpu\glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L22666)
+- [`image\gpu\glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L25692)
 
-  **Форма вызова [`glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L22666):**
+  **Форма вызова [`glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L25692):**
 
   ```lm2
   image\gpu\sdl\glGetProgramLocalParameterdvARB(input_target input_index input_params)
@@ -1655,9 +1655,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b898ca69c7f21aeb).
 
-- [`image\gpu\glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L22760)
+- [`image\gpu\glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25791)
 
-  **Форма вызова [`glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L22760):**
+  **Форма вызова [`glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25791):**
 
   ```lm2
   image\gpu\sdl\glGetProgramLocalParameterfvARB(input_target input_index input_params)
@@ -1669,9 +1669,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d5e2a98623e3a6c).
 
-- [`image\gpu\glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L37597)
+- [`image\gpu\glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L42171)
 
-  **Форма вызова [`glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L37597):**
+  **Форма вызова [`glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L42171):**
 
   ```lm2
   image\gpu\sdl\glGetProgramNamedParameterdvNV(input_id input_len input_name input_params)
@@ -1683,9 +1683,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7a543ad9e1fd6252).
 
-- [`image\gpu\glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L37559)
+- [`image\gpu\glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L42187)
 
-  **Форма вызова [`glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L37559):**
+  **Форма вызова [`glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L42187):**
 
   ```lm2
   image\gpu\sdl\glGetProgramNamedParameterfvNV(input_id input_len input_name input_params)
@@ -1697,9 +1697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7e1a0523a4a2fd4e).
 
-- [`image\gpu\glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L21292)
+- [`image\gpu\glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L24461)
 
-  **Форма вызова [`glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L21292):**
+  **Форма вызова [`glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L24461):**
 
   ```lm2
   image\gpu\sdl\glGetProgramParameterdvNV(input_target input_index input_pname input_params)
@@ -1711,9 +1711,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a5780114c8d5213).
 
-- [`image\gpu\glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L21316)
+- [`image\gpu\glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L24485)
 
-  **Форма вызова [`glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L21316):**
+  **Форма вызова [`glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L24485):**
 
   ```lm2
   image\gpu\sdl\glGetProgramParameterfvNV(input_target input_index input_pname input_params)
@@ -1725,9 +1725,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_11a71086024dc15a).
 
-- [`image\gpu\glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L37913)
+- [`image\gpu\glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L41540)
 
-  **Форма вызова [`glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L37913):**
+  **Форма вызова [`glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L41540):**
 
   ```lm2
   image\gpu\sdl\glGetProgramPipelineInfoLog(input_pipeline input_bufSize input_length input_infoLog)
@@ -1739,9 +1739,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_946f580e6f43c619).
 
-- [`image\gpu\glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L37928)
+- [`image\gpu\glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L41555)
 
-  **Форма вызова [`glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L37928):**
+  **Форма вызова [`glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L41555):**
 
   ```lm2
   image\gpu\sdl\glGetProgramPipelineInfoLogEXT(input_pipeline input_bufSize input_length input_infoLog)
@@ -1753,9 +1753,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f130381b85fcbc69).
 
-- [`image\gpu\glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L32483)
+- [`image\gpu\glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L36051)
 
-  **Форма вызова [`glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L32483):**
+  **Форма вызова [`glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L36051):**
 
   ```lm2
   image\gpu\sdl\glGetProgramPipelineiv(input_pipeline input_pname input_params)
@@ -1767,9 +1767,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_773a79507df2e491).
 
-- [`image\gpu\glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L32496)
+- [`image\gpu\glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L36064)
 
-  **Форма вызова [`glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L32496):**
+  **Форма вызова [`glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L36064):**
 
   ```lm2
   image\gpu\sdl\glGetProgramPipelineivEXT(input_pipeline input_pname input_params)
@@ -1781,9 +1781,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_988dbe27b9cbf915).
 
-- [`image\gpu\glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L29543)
+- [`image\gpu\glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L33252)
 
-  **Форма вызова [`glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L29543):**
+  **Форма вызова [`glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L33252):**
 
   ```lm2
   image\gpu\sdl\glGetProgramStageiv(input_program input_shadertype input_pname input_values)
@@ -1795,9 +1795,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c5e7c5e2e81fafc).
 
-- [`image\gpu\glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15458)
+- [`image\gpu\glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L17239)
 
-  **Форма вызова [`glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15458):**
+  **Форма вызова [`glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L17239):**
 
   ```lm2
   image\gpu\sdl\glGetProgramStringARB(input_target input_pname input_string)
@@ -1809,9 +1809,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f62eebd61a34512f).
 
-- [`image\gpu\glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L32749)
+- [`image\gpu\glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L36364)
 
-  **Форма вызова [`glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L32749):**
+  **Форма вызова [`glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L36364):**
 
   ```lm2
   image\gpu\sdl\glGetProgramStringNV(input_id input_pname input_program)
@@ -1823,9 +1823,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57aaac5ef7d6cceb).
 
-- [`image\gpu\glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L22869)
+- [`image\gpu\glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L25903)
 
-  **Форма вызова [`glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L22869):**
+  **Форма вызова [`glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L25903):**
 
   ```lm2
   image\gpu\sdl\glGetProgramSubroutineParameteruivNV(input_target input_index input_param)
@@ -1837,9 +1837,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_35ccad34b92c5a87).
 
-- [`image\gpu\glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L32509)
+- [`image\gpu\glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L36083)
 
-  **Форма вызова [`glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L32509):**
+  **Форма вызова [`glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L36083):**
 
   ```lm2
   image\gpu\sdl\glGetProgramiv(input_program input_pname input_params)
@@ -1851,9 +1851,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57e771111e381e16).
 
-- [`image\gpu\glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L16015)
+- [`image\gpu\glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L17860)
 
-  **Форма вызова [`glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L16015):**
+  **Форма вызова [`glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L17860):**
 
   ```lm2
   image\gpu\sdl\glGetProgramivARB(input_target input_pname input_params)
@@ -1865,9 +1865,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0bdfafbaf0d148ba).
 
-- [`image\gpu\glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L32322)
+- [`image\gpu\glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L35857)
 
-  **Форма вызова [`glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L32322):**
+  **Форма вызова [`glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L35857):**
 
   ```lm2
   image\gpu\sdl\glGetProgramivNV(input_id input_pname input_params)
@@ -1879,9 +1879,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2cd9aabd64d56922).
 
-- [`image\gpu\glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L37958)
+- [`image\gpu\glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L41585)
 
-  **Форма вызова [`glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L37958):**
+  **Форма вызова [`glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L41585):**
 
   ```lm2
   image\gpu\sdl\glGetShaderInfoLog(input_shader input_bufSize input_length input_infoLog)
@@ -1893,9 +1893,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_04405dc1edcaec2e).
 
-- [`image\gpu\glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L16194)
+- [`image\gpu\glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L18115)
 
-  **Форма вызова [`glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L16194):**
+  **Форма вызова [`glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L18115):**
 
   ```lm2
   image\gpu\sdl\glGetShaderPrecisionFormat(input_shadertype input_precisiontype input_range input_precision)
@@ -1907,9 +1907,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4204761f7b319695).
 
-- [`image\gpu\glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L32595)
+- [`image\gpu\glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L36182)
 
-  **Форма вызова [`glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L32595):**
+  **Форма вызова [`glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L36182):**
 
   ```lm2
   image\gpu\sdl\glGetShaderiv(input_shader input_pname input_params)
@@ -1921,9 +1921,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8297a8cc8d393213).
 
-- [`image\gpu\glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L31611)
+- [`image\gpu\glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L36683)
 
-  **Форма вызова [`glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L31611):**
+  **Форма вызова [`glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L36683):**
 
   ```lm2
   image\gpu\sdl\glGetSubroutineIndex(input_program input_shadertype input_name)
@@ -1935,9 +1935,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_467235329b68c898).
 
-- [`image\gpu\glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L31598)
+- [`image\gpu\glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L36668)
 
-  **Форма вызова [`glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L31598):**
+  **Форма вызова [`glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L36668):**
 
   ```lm2
   image\gpu\sdl\glGetSubroutineUniformLocation(input_program input_shadertype input_name)
@@ -1949,9 +1949,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24ef27094f7d03b2).
 
-- [`image\gpu\glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L40169)
+- [`image\gpu\glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L44625)
 
-  **Форма вызова [`glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L40169):**
+  **Форма вызова [`glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L44625):**
 
   ```lm2
   image\gpu\sdl\glGetUniformBlockIndex(input_program input_uniformBlockName)
@@ -1963,9 +1963,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f6c905e574db42e8).
 
-- [`image\gpu\glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L33490)
+- [`image\gpu\glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L37523)
 
-  **Форма вызова [`glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L33490):**
+  **Форма вызова [`glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L37523):**
 
   ```lm2
   image\gpu\sdl\glGetUniformBufferSizeEXT(input_program input_location)
@@ -1977,9 +1977,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0de22c7fc6106120).
 
-- [`image\gpu\glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L37163)
+- [`image\gpu\glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L41708)
 
-  **Форма вызова [`glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L37163):**
+  **Форма вызова [`glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L41708):**
 
   ```lm2
   image\gpu\sdl\glGetUniformIndices(input_program input_uniformCount input_uniformNames input_uniformIndices)
@@ -1991,9 +1991,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_93dbd120558b551b).
 
-- [`image\gpu\glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L40130)
+- [`image\gpu\glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L44585)
 
-  **Форма вызова [`glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L40130):**
+  **Форма вызова [`glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L44585):**
 
   ```lm2
   image\gpu\sdl\glGetUniformLocation(input_program input_name)
@@ -2005,9 +2005,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d067f25ad65e1e0b).
 
-- [`image\gpu\glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L24646)
+- [`image\gpu\glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L28041)
 
-  **Форма вызова [`glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L24646):**
+  **Форма вызова [`glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L28041):**
 
   ```lm2
   image\gpu\sdl\glGetUniformLocationARB(input_programObj input_name)
@@ -2019,9 +2019,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a0463ed1a36a772).
 
-- [`image\gpu\glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L33501)
+- [`image\gpu\glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L37534)
 
-  **Форма вызова [`glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L33501):**
+  **Форма вызова [`glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L37534):**
 
   ```lm2
   image\gpu\sdl\glGetUniformOffsetEXT(input_program input_location)
@@ -2033,9 +2033,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4fee0c665fe04938).
 
-- [`image\gpu\glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L18909)
+- [`image\gpu\glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L21807)
 
-  **Форма вызова [`glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L18909):**
+  **Форма вызова [`glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L21807):**
 
   ```lm2
   image\gpu\sdl\glGetUniformSubroutineuiv(input_shadertype input_location input_params)
@@ -2047,9 +2047,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5d95af3915140eae).
 
-- [`image\gpu\glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L36318)
+- [`image\gpu\glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L40588)
 
-  **Форма вызова [`glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L36318):**
+  **Форма вызова [`glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L40588):**
 
   ```lm2
   image\gpu\sdl\glGetUniformdv(input_program input_location input_params)
@@ -2061,9 +2061,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b76c12e70b687dae).
 
-- [`image\gpu\glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L36332)
+- [`image\gpu\glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L40602)
 
-  **Форма вызова [`glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L36332):**
+  **Форма вызова [`glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L40602):**
 
   ```lm2
   image\gpu\sdl\glGetUniformfv(input_program input_location input_params)
@@ -2075,9 +2075,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9125b4592ae72e57).
 
-- [`image\gpu\glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L24504)
+- [`image\gpu\glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L27899)
 
-  **Форма вызова [`glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L24504):**
+  **Форма вызова [`glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L27899):**
 
   ```lm2
   image\gpu\sdl\glGetUniformfvARB(input_programObj input_location input_params)
@@ -2089,9 +2089,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cfba1ec5be066f8a).
 
-- [`image\gpu\glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L36360)
+- [`image\gpu\glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L40630)
 
-  **Форма вызова [`glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L36360):**
+  **Форма вызова [`glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L40630):**
 
   ```lm2
   image\gpu\sdl\glGetUniformi64vARB(input_program input_location input_params)
@@ -2103,9 +2103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8a8ab1822b2b4c6).
 
-- [`image\gpu\glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L36374)
+- [`image\gpu\glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L40644)
 
-  **Форма вызова [`glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L36374):**
+  **Форма вызова [`glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L40644):**
 
   ```lm2
   image\gpu\sdl\glGetUniformi64vNV(input_program input_location input_params)
@@ -2117,9 +2117,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dda7f9e11a462929).
 
-- [`image\gpu\glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L36346)
+- [`image\gpu\glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L40616)
 
-  **Форма вызова [`glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L36346):**
+  **Форма вызова [`glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L40616):**
 
   ```lm2
   image\gpu\sdl\glGetUniformiv(input_program input_location input_params)
@@ -2131,9 +2131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d2b27218f62fe739).
 
-- [`image\gpu\glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L24518)
+- [`image\gpu\glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L27913)
 
-  **Форма вызова [`glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L24518):**
+  **Форма вызова [`glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L27913):**
 
   ```lm2
   image\gpu\sdl\glGetUniformivARB(input_programObj input_location input_params)
@@ -2145,9 +2145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_15b62312cde93a38).
 
-- [`image\gpu\glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L36409)
+- [`image\gpu\glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L40679)
 
-  **Форма вызова [`glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L36409):**
+  **Форма вызова [`glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L40679):**
 
   ```lm2
   image\gpu\sdl\glGetUniformui64vARB(input_program input_location input_params)
@@ -2159,9 +2159,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ce9c478a51191fe).
 
-- [`image\gpu\glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L36423)
+- [`image\gpu\glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40693)
 
-  **Форма вызова [`glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L36423):**
+  **Форма вызова [`glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40693):**
 
   ```lm2
   image\gpu\sdl\glGetUniformui64vNV(input_program input_location input_params)
@@ -2173,9 +2173,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff5f38608a3bce35).
 
-- [`image\gpu\glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L36388)
+- [`image\gpu\glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L40658)
 
-  **Форма вызова [`glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L36388):**
+  **Форма вызова [`glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L40658):**
 
   ```lm2
   image\gpu\sdl\glGetUniformuiv(input_program input_location input_params)
@@ -2187,9 +2187,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce3c0efc2865bc49).
 
-- [`image\gpu\glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36395)
+- [`image\gpu\glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L40665)
 
-  **Форма вызова [`glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36395):**
+  **Форма вызова [`glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L40665):**
 
   ```lm2
   image\gpu\sdl\glGetUniformuivEXT(input_program input_location input_params)
@@ -2201,9 +2201,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_586ed043481670b6).
 
-- [`image\gpu\glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L32115)
+- [`image\gpu\glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L35626)
 
-  **Форма вызова [`glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L32115):**
+  **Форма вызова [`glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L35626):**
 
   ```lm2
   image\gpu\sdl\glGetVariantArrayObjectfvATI(input_id input_pname input_params)
@@ -2215,9 +2215,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c0edff0efbdd98b).
 
-- [`image\gpu\glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L32343)
+- [`image\gpu\glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L35886)
 
-  **Форма вызова [`glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L32343):**
+  **Форма вызова [`glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L35886):**
 
   ```lm2
   image\gpu\sdl\glGetVariantArrayObjectivATI(input_id input_pname input_params)
@@ -2229,9 +2229,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_01ff70fe4d94e938).
 
-- [`image\gpu\glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L32030)
+- [`image\gpu\glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L35521)
 
-  **Форма вызова [`glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L32030):**
+  **Форма вызова [`glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L35521):**
 
   ```lm2
   image\gpu\sdl\glGetVariantBooleanvEXT(input_id input_value input_data)
@@ -2243,9 +2243,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a8b20ea0cb6c26b).
 
-- [`image\gpu\glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L32142)
+- [`image\gpu\glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L35653)
 
-  **Форма вызова [`glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L32142):**
+  **Форма вызова [`glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L35653):**
 
   ```lm2
   image\gpu\sdl\glGetVariantFloatvEXT(input_id input_value input_data)
@@ -2257,9 +2257,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24a80439e1d10a47).
 
-- [`image\gpu\glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L32383)
+- [`image\gpu\glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L35930)
 
-  **Форма вызова [`glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L32383):**
+  **Форма вызова [`glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L35930):**
 
   ```lm2
   image\gpu\sdl\glGetVariantIntegervEXT(input_id input_value input_data)
@@ -2271,9 +2271,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5e89b4fe40ad6984).
 
-- [`image\gpu\glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L32984)
+- [`image\gpu\glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L37002)
 
-  **Форма вызова [`glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L32984):**
+  **Форма вызова [`glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L37002):**
 
   ```lm2
   image\gpu\sdl\glGetVariantPointervEXT(input_id input_value input_data)
@@ -2285,9 +2285,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_60794051731210a7).
 
-- [`image\gpu\glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L35805)
+- [`image\gpu\glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L39533)
 
-  **Форма вызова [`glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L35805):**
+  **Форма вызова [`glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L39533):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformdv(input_program input_location input_bufSize input_params)
@@ -2299,9 +2299,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_53b9ff2a4b89acf5).
 
-- [`image\gpu\glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L35813)
+- [`image\gpu\glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L39541)
 
-  **Форма вызова [`glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L35813):**
+  **Форма вызова [`glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L39541):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformdvARB(input_program input_location input_bufSize input_params)
@@ -2313,9 +2313,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f91128b9989aa1a8).
 
-- [`image\gpu\glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L35829)
+- [`image\gpu\glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L39557)
 
-  **Форма вызова [`glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L35829):**
+  **Форма вызова [`glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L39557):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformfv(input_program input_location input_bufSize input_params)
@@ -2327,9 +2327,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_809dad2a0fe6a77d).
 
-- [`image\gpu\glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L35837)
+- [`image\gpu\glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L39565)
 
-  **Форма вызова [`glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L35837):**
+  **Форма вызова [`glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L39565):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformfvARB(input_program input_location input_bufSize input_params)
@@ -2341,9 +2341,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a40b6072469cc887).
 
-- [`image\gpu\glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L35852)
+- [`image\gpu\glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L39580)
 
-  **Форма вызова [`glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L35852):**
+  **Форма вызова [`glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L39580):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformfvEXT(input_program input_location input_bufSize input_params)
@@ -2355,9 +2355,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea54e4d00940614).
 
-- [`image\gpu\glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L35860)
+- [`image\gpu\glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L39588)
 
-  **Форма вызова [`glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L35860):**
+  **Форма вызова [`glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L39588):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformfvKHR(input_program input_location input_bufSize input_params)
@@ -2369,9 +2369,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6b76f16c80e0818).
 
-- [`image\gpu\glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L35923)
+- [`image\gpu\glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L39651)
 
-  **Форма вызова [`glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L35923):**
+  **Форма вызова [`glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L39651):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformi64vARB(input_program input_location input_bufSize input_params)
@@ -2383,9 +2383,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4a68d2ee4e6f2cb4).
 
-- [`image\gpu\glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L35876)
+- [`image\gpu\glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L39604)
 
-  **Форма вызова [`glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L35876):**
+  **Форма вызова [`glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L39604):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformiv(input_program input_location input_bufSize input_params)
@@ -2397,9 +2397,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f05d2b92e2dcc7b).
 
-- [`image\gpu\glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L35884)
+- [`image\gpu\glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L39612)
 
-  **Форма вызова [`glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L35884):**
+  **Форма вызова [`glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L39612):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformivARB(input_program input_location input_bufSize input_params)
@@ -2411,9 +2411,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_41830985cf34d8d0).
 
-- [`image\gpu\glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L35899)
+- [`image\gpu\glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L39627)
 
-  **Форма вызова [`glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L35899):**
+  **Форма вызова [`glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L39627):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformivEXT(input_program input_location input_bufSize input_params)
@@ -2425,9 +2425,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c58875c17c7a20b2).
 
-- [`image\gpu\glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L35907)
+- [`image\gpu\glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L39635)
 
-  **Форма вызова [`glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L35907):**
+  **Форма вызова [`glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L39635):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformivKHR(input_program input_location input_bufSize input_params)
@@ -2439,9 +2439,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8affaf553839bf7c).
 
-- [`image\gpu\glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L35978)
+- [`image\gpu\glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L39706)
 
-  **Форма вызова [`glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L35978):**
+  **Форма вызова [`glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L39706):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformui64vARB(input_program input_location input_bufSize input_params)
@@ -2453,9 +2453,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7b0d1af469941ac).
 
-- [`image\gpu\glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L35939)
+- [`image\gpu\glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L39667)
 
-  **Форма вызова [`glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L35939):**
+  **Форма вызова [`glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L39667):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformuiv(input_program input_location input_bufSize input_params)
@@ -2467,9 +2467,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6de17fb7787c8914).
 
-- [`image\gpu\glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L35947)
+- [`image\gpu\glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L39675)
 
-  **Форма вызова [`glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L35947):**
+  **Форма вызова [`glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L39675):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformuivARB(input_program input_location input_bufSize input_params)
@@ -2481,9 +2481,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a2c193529904a024).
 
-- [`image\gpu\glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L35962)
+- [`image\gpu\glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L39690)
 
-  **Форма вызова [`glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L35962):**
+  **Форма вызова [`glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L39690):**
 
   ```lm2
   image\gpu\sdl\glGetnUniformuivKHR(input_program input_location input_bufSize input_params)
@@ -2495,9 +2495,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61093158888a6f22).
 
-- [`image\gpu\glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L26420)
+- [`image\gpu\glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L30012)
 
-  **Форма вызова [`glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L26420):**
+  **Форма вызова [`glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L30012):**
 
   ```lm2
   image\gpu\sdl\glIsNamedStringARB(input_namelen input_name)
@@ -2509,9 +2509,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8dd5521098fd4234).
 
-- [`image\gpu\glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L7176)
+- [`image\gpu\glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L9142)
 
-  **Форма вызова [`glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L7176):**
+  **Форма вызова [`glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L9142):**
 
   ```lm2
   image\gpu\sdl\glIsProgram(input_program)
@@ -2523,9 +2523,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb235b0160e97adb).
 
-- [`image\gpu\glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7181)
+- [`image\gpu\glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L9147)
 
-  **Форма вызова [`glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7181):**
+  **Форма вызова [`glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L9147):**
 
   ```lm2
   image\gpu\sdl\glIsProgramARB(input_program)
@@ -2537,9 +2537,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_932facf509930c4c).
 
-- [`image\gpu\glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L6664)
+- [`image\gpu\glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L8623)
 
-  **Форма вызова [`glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L6664):**
+  **Форма вызова [`glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L8623):**
 
   ```lm2
   image\gpu\sdl\glIsProgramNV(input_id)
@@ -2551,9 +2551,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ecc86de5ebbe7b70).
 
-- [`image\gpu\glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L7100)
+- [`image\gpu\glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9066)
 
-  **Форма вызова [`glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L7100):**
+  **Форма вызова [`glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9066):**
 
   ```lm2
   image\gpu\sdl\glIsProgramPipeline(input_pipeline)
@@ -2565,9 +2565,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce2e1b5d8035b79d).
 
-- [`image\gpu\glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L7123)
+- [`image\gpu\glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9089)
 
-  **Форма вызова [`glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L7123):**
+  **Форма вызова [`glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9089):**
 
   ```lm2
   image\gpu\sdl\glIsProgramPipelineEXT(input_pipeline)
@@ -2579,9 +2579,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f649dd34d4c4816).
 
-- [`image\gpu\glIsShader`](../../docs/core_catalog/bindings/image.lm2#L7428)
+- [`image\gpu\glIsShader`](../../docs/core_catalog/bindings/image.lm2#L9397)
 
-  **Форма вызова [`glIsShader`](../../docs/core_catalog/bindings/image.lm2#L7428):**
+  **Форма вызова [`glIsShader`](../../docs/core_catalog/bindings/image.lm2#L9397):**
 
   ```lm2
   image\gpu\sdl\glIsShader(input_shader)
@@ -2593,9 +2593,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_783bb6dfb19841b8).
 
-- [`image\gpu\glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L28795)
+- [`image\gpu\glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L32468)
 
-  **Форма вызова [`glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L28795):**
+  **Форма вызова [`glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L32468):**
 
   ```lm2
   image\gpu\sdl\glIsVariantEnabledEXT(input_id input_cap)
@@ -2619,11 +2619,11 @@
 | `v0`, `v1`, `v2`, `x`, `y`, `z` | Отдельные компоненты скалярного или векторного значения. |
 | `command_buffer`, `slot_index`, `data`, `length` | Командный буфер, слот uniform-блока и передаваемый блок данных. length ограничивает копируемые данные в байтах. |
 
-- [`image\gpu\PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L41721)
+- [`image\gpu\PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L45949)
 
   Помещает данные в универсальный слот командного buffer.
 
-  **Форма вызова [`SDL_PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L41721):**
+  **Форма вызова [`SDL_PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L45949):**
 
   ```lm2
   image\gpu\sdl\PushGPUComputeUniformData(input_command_buffer input_slot_index input_data input_length)
@@ -2635,11 +2635,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1e624b211df726f).
 
-- [`image\gpu\PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L41730)
+- [`image\gpu\PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L45958)
 
   Помещает данные в универсальный слот фрагмента в командном buffer.
 
-  **Форма вызова [`SDL_PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L41730):**
+  **Форма вызова [`SDL_PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L45958):**
 
   ```lm2
   image\gpu\sdl\PushGPUFragmentUniformData(input_command_buffer input_slot_index input_data input_length)
@@ -2651,11 +2651,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_652aa8cd0f11791e).
 
-- [`image\gpu\PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L41739)
+- [`image\gpu\PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L45967)
 
   Помещает данные в универсальный слот vertex в командном buffer.
 
-  **Форма вызова [`SDL_PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L41739):**
+  **Форма вызова [`SDL_PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L45967):**
 
   ```lm2
   image\gpu\sdl\PushGPUVertexUniformData(input_command_buffer input_slot_index input_data input_length)
@@ -2667,9 +2667,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5006904278b430d1).
 
-- [`image\gpu\glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L33637)
+- [`image\gpu\glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L37670)
 
-  **Форма вызова [`glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L33637):**
+  **Форма вызова [`glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L37670):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1d(input_program input_location input_v0)
@@ -2681,9 +2681,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_161129a95ed29ead).
 
-- [`image\gpu\glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L33650)
+- [`image\gpu\glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L37683)
 
-  **Форма вызова [`glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L33650):**
+  **Форма вызова [`glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L37683):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1dEXT(input_program input_location input_x)
@@ -2695,9 +2695,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4621a6a73f18e9a3).
 
-- [`image\gpu\glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L35383)
+- [`image\gpu\glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L39722)
 
-  **Форма вызова [`glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L35383):**
+  **Форма вызова [`glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L39722):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1dv(input_program input_location input_count input_value)
@@ -2709,9 +2709,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d428cfe378717ca9).
 
-- [`image\gpu\glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35391)
+- [`image\gpu\glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L39730)
 
-  **Форма вызова [`glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35391):**
+  **Форма вызова [`glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L39730):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1dvEXT(input_program input_location input_count input_value)
@@ -2723,9 +2723,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9ad02fec35d48b7).
 
-- [`image\gpu\glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L34072)
+- [`image\gpu\glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L38186)
 
-  **Форма вызова [`glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L34072):**
+  **Форма вызова [`glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L38186):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1f(input_program input_location input_v0)
@@ -2737,9 +2737,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aef45e8958c49529).
 
-- [`image\gpu\glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L34079)
+- [`image\gpu\glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L38193)
 
-  **Форма вызова [`glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L34079):**
+  **Форма вызова [`glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L38193):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1fEXT(input_program input_location input_v0)
@@ -2751,9 +2751,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_559876ba1d6fdf56).
 
-- [`image\gpu\glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L35455)
+- [`image\gpu\glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L39796)
 
-  **Форма вызова [`glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L35455):**
+  **Форма вызова [`glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L39796):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1fv(input_program input_location input_count input_value)
@@ -2765,9 +2765,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3047b540f51c79b).
 
-- [`image\gpu\glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35463)
+- [`image\gpu\glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L39806)
 
-  **Форма вызова [`glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35463):**
+  **Форма вызова [`glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L39806):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1fvEXT(input_program input_location input_count input_value)
@@ -2779,9 +2779,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8b547fb0bcf805b).
 
-- [`image\gpu\glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L34194)
+- [`image\gpu\glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L38308)
 
-  **Форма вызова [`glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L34194):**
+  **Форма вызова [`glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L38308):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1i(input_program input_location input_v0)
@@ -2793,9 +2793,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_106735ecd7becac3).
 
-- [`image\gpu\glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L34215)
+- [`image\gpu\glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L38329)
 
-  **Форма вызова [`glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L34215):**
+  **Форма вызова [`glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L38329):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1i64ARB(input_program input_location input_x)
@@ -2807,9 +2807,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ef473e383a44c44).
 
-- [`image\gpu\glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L34229)
+- [`image\gpu\glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L38343)
 
-  **Форма вызова [`glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L34229):**
+  **Форма вызова [`glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L38343):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1i64NV(input_program input_location input_x)
@@ -2821,9 +2821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_545cc73ce17e7a85).
 
-- [`image\gpu\glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L35527)
+- [`image\gpu\glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L39970)
 
-  **Форма вызова [`glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L35527):**
+  **Форма вызова [`glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L39970):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1i64vARB(input_program input_location input_count input_value)
@@ -2835,9 +2835,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b65d228e9d7c1639).
 
-- [`image\gpu\glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L35343)
+- [`image\gpu\glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L40010)
 
-  **Форма вызова [`glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L35343):**
+  **Форма вызова [`glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L40010):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1i64vNV(input_program input_location input_count input_value)
@@ -2849,9 +2849,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fef29b2b44d7ef76).
 
-- [`image\gpu\glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L34201)
+- [`image\gpu\glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L38315)
 
-  **Форма вызова [`glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L34201):**
+  **Форма вызова [`glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L38315):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1iEXT(input_program input_location input_v0)
@@ -2863,9 +2863,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_975bb624c6f52769).
 
-- [`image\gpu\glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L35567)
+- [`image\gpu\glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L39884)
 
-  **Форма вызова [`glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L35567):**
+  **Форма вызова [`glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L39884):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1iv(input_program input_location input_count input_value)
@@ -2877,9 +2877,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_40f0c23e472a9265).
 
-- [`image\gpu\glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35575)
+- [`image\gpu\glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L39894)
 
-  **Форма вызова [`glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35575):**
+  **Форма вызова [`glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L39894):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1ivEXT(input_program input_location input_count input_value)
@@ -2891,9 +2891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06c2f1b4f7b57de2).
 
-- [`image\gpu\glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L36018)
+- [`image\gpu\glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L40288)
 
-  **Форма вызова [`glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L36018):**
+  **Форма вызова [`glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L40288):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1ui(input_program input_location input_v0)
@@ -2905,9 +2905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_31ef886f0221a143).
 
-- [`image\gpu\glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L36072)
+- [`image\gpu\glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40342)
 
-  **Форма вызова [`glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L36072):**
+  **Форма вызова [`glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40342):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1ui64ARB(input_program input_location input_x)
@@ -2919,9 +2919,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9cbb7aaf4054da8).
 
-- [`image\gpu\glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L36099)
+- [`image\gpu\glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40369)
 
-  **Форма вызова [`glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L36099):**
+  **Форма вызова [`glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40369):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1ui64NV(input_program input_location input_x)
@@ -2933,9 +2933,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff0ff1fb2b9d18ae).
 
-- [`image\gpu\glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L35639)
+- [`image\gpu\glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L40138)
 
-  **Форма вызова [`glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L35639):**
+  **Форма вызова [`glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L40138):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1ui64vARB(input_program input_location input_count input_value)
@@ -2947,9 +2947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e51d3248d857410).
 
-- [`image\gpu\glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L35295)
+- [`image\gpu\glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40216)
 
-  **Форма вызова [`glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L35295):**
+  **Форма вызова [`glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40216):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1ui64vNV(input_program input_location input_count input_value)
@@ -2961,9 +2961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdeea000112f7ecf).
 
-- [`image\gpu\glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L36025)
+- [`image\gpu\glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L40295)
 
-  **Форма вызова [`glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L36025):**
+  **Форма вызова [`glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L40295):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1uiEXT(input_program input_location input_v0)
@@ -2975,9 +2975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_151a7be0cc47e88a).
 
-- [`image\gpu\glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L35717)
+- [`image\gpu\glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L40052)
 
-  **Форма вызова [`glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L35717):**
+  **Форма вызова [`glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L40052):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1uiv(input_program input_location input_count input_value)
@@ -2989,9 +2989,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_323247786c460be8).
 
-- [`image\gpu\glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35725)
+- [`image\gpu\glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L40062)
 
-  **Форма вызова [`glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35725):**
+  **Форма вызова [`glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L40062):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform1uivEXT(input_program input_location input_count input_value)
@@ -3003,9 +3003,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_596ae983df6d45aa).
 
-- [`image\gpu\glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L33666)
+- [`image\gpu\glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L37699)
 
-  **Форма вызова [`glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L33666):**
+  **Форма вызова [`glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L37699):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2d(input_program input_location input_v0 input_v1)
@@ -3017,9 +3017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2dc01b0352a7862c).
 
-- [`image\gpu\glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L33681)
+- [`image\gpu\glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L37714)
 
-  **Форма вызова [`glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L33681):**
+  **Форма вызова [`glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L37714):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2dEXT(input_program input_location input_x input_y)
@@ -3031,9 +3031,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5dae98e17797c4a).
 
-- [`image\gpu\glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L35399)
+- [`image\gpu\glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L39738)
 
-  **Форма вызова [`glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L35399):**
+  **Форма вызова [`glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L39738):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2dv(input_program input_location input_count input_value)
@@ -3045,9 +3045,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bfdad5bab38d6e8b).
 
-- [`image\gpu\glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35407)
+- [`image\gpu\glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L39746)
 
-  **Форма вызова [`glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35407):**
+  **Форма вызова [`glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L39746):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2dvEXT(input_program input_location input_count input_value)
@@ -3059,9 +3059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf1766d71ff87b6f).
 
-- [`image\gpu\glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L34095)
+- [`image\gpu\glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L38209)
 
-  **Форма вызова [`glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L34095):**
+  **Форма вызова [`glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L38209):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2f(input_program input_location input_v0 input_v1)
@@ -3073,9 +3073,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_27b6ec742b9fce21).
 
-- [`image\gpu\glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L34103)
+- [`image\gpu\glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L38217)
 
-  **Форма вызова [`glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L34103):**
+  **Форма вызова [`glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L38217):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2fEXT(input_program input_location input_v0 input_v1)
@@ -3087,9 +3087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a09a78a84fcb02d8).
 
-- [`image\gpu\glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L35471)
+- [`image\gpu\glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L39816)
 
-  **Форма вызова [`glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L35471):**
+  **Форма вызова [`glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L39816):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2fv(input_program input_location input_count input_value)
@@ -3101,9 +3101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86513caf7368bc25).
 
-- [`image\gpu\glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35479)
+- [`image\gpu\glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L39826)
 
-  **Форма вызова [`glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35479):**
+  **Форма вызова [`glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L39826):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2fvEXT(input_program input_location input_count input_value)
@@ -3115,9 +3115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f7166c875e943d8b).
 
-- [`image\gpu\glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L34376)
+- [`image\gpu\glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L38490)
 
-  **Форма вызова [`glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L34376):**
+  **Форма вызова [`glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L38490):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2i(input_program input_location input_v0 input_v1)
@@ -3129,9 +3129,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3bd0d4f1aa8dee9).
 
-- [`image\gpu\glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L34299)
+- [`image\gpu\glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L38413)
 
-  **Форма вызова [`glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L34299):**
+  **Форма вызова [`glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L38413):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2i64ARB(input_program input_location input_x input_y)
@@ -3143,9 +3143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe856768b0a2e24b).
 
-- [`image\gpu\glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L34245)
+- [`image\gpu\glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L38359)
 
-  **Форма вызова [`glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L34245):**
+  **Форма вызова [`glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L38359):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2i64NV(input_program input_location input_x input_y)
@@ -3157,9 +3157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36e6e9a281238e0c).
 
-- [`image\gpu\glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L35535)
+- [`image\gpu\glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L39978)
 
-  **Форма вызова [`glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L35535):**
+  **Форма вызова [`glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L39978):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2i64vARB(input_program input_location input_count input_value)
@@ -3171,9 +3171,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b52f62622fc922d).
 
-- [`image\gpu\glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L35351)
+- [`image\gpu\glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L40018)
 
-  **Форма вызова [`glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L35351):**
+  **Форма вызова [`glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L40018):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2i64vNV(input_program input_location input_count input_value)
@@ -3185,9 +3185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d53cacd7976ecfb6).
 
-- [`image\gpu\glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L34384)
+- [`image\gpu\glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L38498)
 
-  **Форма вызова [`glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L34384):**
+  **Форма вызова [`glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L38498):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2iEXT(input_program input_location input_v0 input_v1)
@@ -3199,9 +3199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a7a0f0ea19e155c).
 
-- [`image\gpu\glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L35583)
+- [`image\gpu\glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L39904)
 
-  **Форма вызова [`glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L35583):**
+  **Форма вызова [`glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L39904):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2iv(input_program input_location input_count input_value)
@@ -3213,9 +3213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_25ec948967e59c69).
 
-- [`image\gpu\glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35591)
+- [`image\gpu\glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L39914)
 
-  **Форма вызова [`glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35591):**
+  **Форма вызова [`glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L39914):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2ivEXT(input_program input_location input_count input_value)
@@ -3227,9 +3227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b161fe0d22577ee).
 
-- [`image\gpu\glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L36239)
+- [`image\gpu\glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L40509)
 
-  **Форма вызова [`glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L36239):**
+  **Форма вызова [`glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L40509):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2ui(input_program input_location input_v0 input_v1)
@@ -3241,9 +3241,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a2bb5387d08db7d).
 
-- [`image\gpu\glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L36169)
+- [`image\gpu\glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40439)
 
-  **Форма вызова [`glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L36169):**
+  **Форма вызова [`glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40439):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2ui64ARB(input_program input_location input_x input_y)
@@ -3255,9 +3255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9f9635b6314d43c7).
 
-- [`image\gpu\glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L36115)
+- [`image\gpu\glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40385)
 
-  **Форма вызова [`glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L36115):**
+  **Форма вызова [`glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40385):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2ui64NV(input_program input_location input_x input_y)
@@ -3269,9 +3269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9881cea41b339eba).
 
-- [`image\gpu\glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L35647)
+- [`image\gpu\glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L40146)
 
-  **Форма вызова [`glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L35647):**
+  **Форма вызова [`glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L40146):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2ui64vARB(input_program input_location input_count input_value)
@@ -3283,9 +3283,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2107950851c17807).
 
-- [`image\gpu\glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L35303)
+- [`image\gpu\glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40224)
 
-  **Форма вызова [`glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L35303):**
+  **Форма вызова [`glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40224):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2ui64vNV(input_program input_location input_count input_value)
@@ -3297,9 +3297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c7b586fb99ec7fa).
 
-- [`image\gpu\glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L36247)
+- [`image\gpu\glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L40517)
 
-  **Форма вызова [`glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L36247):**
+  **Форма вызова [`glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L40517):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2uiEXT(input_program input_location input_v0 input_v1)
@@ -3311,9 +3311,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a4dd195b9ff3dfeb).
 
-- [`image\gpu\glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L35733)
+- [`image\gpu\glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L40072)
 
-  **Форма вызова [`glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L35733):**
+  **Форма вызова [`glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L40072):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2uiv(input_program input_location input_count input_value)
@@ -3325,9 +3325,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6baca001c4e143aa).
 
-- [`image\gpu\glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35741)
+- [`image\gpu\glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L40082)
 
-  **Форма вызова [`glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35741):**
+  **Форма вызова [`glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L40082):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform2uivEXT(input_program input_location input_count input_value)
@@ -3339,9 +3339,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_caf36ec29046e702).
 
-- [`image\gpu\glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L33699)
+- [`image\gpu\glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L37732)
 
-  **Форма вызова [`glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L33699):**
+  **Форма вызова [`glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L37732):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform3d(input_program input_location input_v0 input_v1 input_v2)
@@ -3353,9 +3353,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3b4d8a20dcb7cf87).
 
-- [`image\gpu\glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L33716)
+- [`image\gpu\glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L37749)
 
-  **Форма вызова [`glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L33716):**
+  **Форма вызова [`glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L37749):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform3dEXT(input_program input_location input_x input_y input_z)
@@ -3367,9 +3367,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed667466a92dc03b).
 
-- [`image\gpu\glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L35415)
+- [`image\gpu\glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L39754)
 
-  **Форма вызова [`glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L35415):**
+  **Форма вызова [`glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L39754):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform3dv(input_program input_location input_count input_value)
@@ -3381,9 +3381,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32dc9d191acb7cc5).
 
-- [`image\gpu\glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35423)
+- [`image\gpu\glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L39762)
 
-  **Форма вызова [`glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35423):**
+  **Форма вызова [`glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L39762):**
 
   ```lm2
   image\gpu\sdl\glProgramUniform3dvEXT(input_program input_location input_count input_value)
@@ -3407,9 +3407,9 @@
 | `n`, `numPrograms`, `maxPrograms`, `numShaders`, `maxShaders`, `residences` | Количество объектов/ёмкость списка и выходные признаки размещения в памяти GPU. |
 | `id`, `name`, `namelen`, `location`, `type`, `params`, `range`, `coeffs`, `components`, `genMode` | Идентификатор/имя параметра, место результата и параметры генерации значений программы. |
 
-- [`image\gpu\glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L27497)
+- [`image\gpu\glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L31431)
 
-  **Форма вызова [`glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L27497):**
+  **Форма вызова [`glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L31431):**
 
   ```lm2
   image\gpu\sdl\glAreProgramsResidentNV(input_n input_programs input_residences)
@@ -3421,9 +3421,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d91fe17d0a62a88).
 
-- [`image\gpu\glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L22472)
+- [`image\gpu\glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L25998)
 
-  **Форма вызова [`glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L22472):**
+  **Форма вызова [`glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L25998):**
 
   ```lm2
   image\gpu\sdl\glExecuteProgramNV(input_target input_id input_params)
@@ -3435,9 +3435,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b79f01c345a5b859).
 
-- [`image\gpu\glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L41666)
+- [`image\gpu\glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L45894)
 
-  **Форма вызова [`glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L41666):**
+  **Форма вызова [`glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L45894):**
 
   ```lm2
   image\gpu\sdl\glExtGetProgramsQCOM(input_programs input_maxPrograms input_numPrograms)
@@ -3449,9 +3449,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f963e823e97e76fd).
 
-- [`image\gpu\glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41692)
+- [`image\gpu\glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L45920)
 
-  **Форма вызова [`glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41692):**
+  **Форма вызова [`glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L45920):**
 
   ```lm2
   image\gpu\sdl\glExtGetShadersQCOM(input_shaders input_maxShaders input_numShaders)
@@ -3463,9 +3463,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a97bdb7d3bb0d2f8).
 
-- [`image\gpu\glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L7260)
+- [`image\gpu\glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L9228)
 
-  **Форма вызова [`glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L7260):**
+  **Форма вызова [`glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L9228):**
 
   ```lm2
   image\gpu\sdl\glGenFragmentShadersATI(input_range)
@@ -3477,9 +3477,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_53368d25c890b4db).
 
-- [`image\gpu\glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L27883)
+- [`image\gpu\glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L30876)
 
-  **Форма вызова [`glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L27883):**
+  **Форма вызова [`glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L30876):**
 
   ```lm2
   image\gpu\sdl\glGenProgramPipelines(input_n input_pipelines)
@@ -3491,9 +3491,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be64c3cd8df1fb8a).
 
-- [`image\gpu\glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L27894)
+- [`image\gpu\glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L30887)
 
-  **Форма вызова [`glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L27894):**
+  **Форма вызова [`glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L30887):**
 
   ```lm2
   image\gpu\sdl\glGenProgramPipelinesEXT(input_n input_pipelines)
@@ -3505,9 +3505,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1e430ba7d99bdf04).
 
-- [`image\gpu\glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L27905)
+- [`image\gpu\glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L30898)
 
-  **Форма вызова [`glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L27905):**
+  **Форма вызова [`glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L30898):**
 
   ```lm2
   image\gpu\sdl\glGenProgramsARB(input_n input_programs)
@@ -3519,9 +3519,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bad287c93cfb715d).
 
-- [`image\gpu\glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L27911)
+- [`image\gpu\glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L30904)
 
-  **Форма вызова [`glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L27911):**
+  **Форма вызова [`glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L30904):**
 
   ```lm2
   image\gpu\sdl\glGenProgramsNV(input_n input_programs)
@@ -3533,9 +3533,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7873378d67653e52).
 
-- [`image\gpu\glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L21681)
+- [`image\gpu\glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L24889)
 
-  **Форма вызова [`glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L21681):**
+  **Форма вызова [`glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L24889):**
 
   ```lm2
   image\gpu\sdl\glLoadProgramNV(input_target input_id input_len input_program)
@@ -3547,9 +3547,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2d89ad7f4149e41d).
 
-- [`image\gpu\glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L29295)
+- [`image\gpu\glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L33054)
 
-  **Форма вызова [`glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L29295):**
+  **Форма вызова [`glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L33054):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramStringEXT(input_program input_target input_format input_len input_string)
@@ -3561,9 +3561,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d1cb7ac8d223c84b).
 
-- [`image\gpu\glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L18779)
+- [`image\gpu\glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L21844)
 
-  **Форма вызова [`glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L18779):**
+  **Форма вызова [`glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L21844):**
 
   ```lm2
   image\gpu\sdl\glNamedStringARB(input_type input_namelen input_name input_stringlen input_string)
@@ -3575,9 +3575,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a22a00d5c5b1add1).
 
-- [`image\gpu\glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L33916)
+- [`image\gpu\glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L37982)
 
-  **Форма вызова [`glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L33916):**
+  **Форма вызова [`glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L37982):**
 
   ```lm2
   image\gpu\sdl\glProgramPathFragmentInputGenNV(input_program input_location input_genMode input_components input_coeffs)
@@ -3589,9 +3589,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_621e145ebfc1f4ca).
 
-- [`image\gpu\glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L14335)
+- [`image\gpu\glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L16515)
 
-  **Форма вызова [`glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L14335):**
+  **Форма вызова [`glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L16515):**
 
   ```lm2
   image\gpu\sdl\glProgramStringARB(input_target input_format input_len input_string)
@@ -3614,9 +3614,9 @@
 | `x`, `y`, `z`, `w`, `v`, `params`, `count` | Компоненты значения либо массив параметров и число записей. |
 | `name`, `len` | Имя параметра и длина имени. |
 
-- [`image\gpu\glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L30946)
+- [`image\gpu\glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L34727)
 
-  **Форма вызова [`glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L30946):**
+  **Форма вызова [`glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L34727):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameter4dEXT(input_program input_target input_index input_x input_y input_z input_w)
@@ -3628,9 +3628,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82cf280ab781ab92).
 
-- [`image\gpu\glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L31379)
+- [`image\gpu\glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35287)
 
-  **Форма вызова [`glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L31379):**
+  **Форма вызова [`glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L35287):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameter4dvEXT(input_program input_target input_index input_params)
@@ -3642,9 +3642,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80b9e2e883591859).
 
-- [`image\gpu\glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L31061)
+- [`image\gpu\glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L34845)
 
-  **Форма вызова [`glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L31061):**
+  **Форма вызова [`glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L34845):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameter4fEXT(input_program input_target input_index input_x input_y input_z input_w)
@@ -3656,9 +3656,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c86219a99c0ab255).
 
-- [`image\gpu\glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L31395)
+- [`image\gpu\glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35303)
 
-  **Форма вызова [`glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L31395):**
+  **Форма вызова [`glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35303):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameter4fvEXT(input_program input_target input_index input_params)
@@ -3670,9 +3670,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7d779f1c79e27a6).
 
-- [`image\gpu\glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L31152)
+- [`image\gpu\glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L34936)
 
-  **Форма вызова [`glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L31152):**
+  **Форма вызова [`glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L34936):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameterI4iEXT(input_program input_target input_index input_x input_y input_z input_w)
@@ -3684,9 +3684,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ddbfab5a941bf28b).
 
-- [`image\gpu\glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L31411)
+- [`image\gpu\glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35319)
 
-  **Форма вызова [`glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L31411):**
+  **Форма вызова [`glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35319):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameterI4ivEXT(input_program input_target input_index input_params)
@@ -3698,9 +3698,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afe5d8a1a37cce45).
 
-- [`image\gpu\glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L31363)
+- [`image\gpu\glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L35154)
 
-  **Форма вызова [`glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L31363):**
+  **Форма вызова [`glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L35154):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameterI4uiEXT(input_program input_target input_index input_x input_y input_z input_w)
@@ -3712,9 +3712,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_964313e146acefb7).
 
-- [`image\gpu\glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L31427)
+- [`image\gpu\glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35335)
 
-  **Форма вызова [`glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L31427):**
+  **Форма вызова [`glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35335):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameterI4uivEXT(input_program input_target input_index input_params)
@@ -3726,9 +3726,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_68752215fceec87f).
 
-- [`image\gpu\glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L31188)
+- [`image\gpu\glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35076)
 
-  **Форма вызова [`glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L31188):**
+  **Форма вызова [`glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L35076):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParameters4fvEXT(input_program input_target input_index input_count input_params)
@@ -3740,9 +3740,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_742bfc8c5759747e).
 
-- [`image\gpu\glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L31272)
+- [`image\gpu\glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35094)
 
-  **Форма вызова [`glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L31272):**
+  **Форма вызова [`glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L35094):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParametersI4ivEXT(input_program input_target input_index input_count input_params)
@@ -3754,9 +3754,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3ceacad5ef20b2bb).
 
-- [`image\gpu\glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L31206)
+- [`image\gpu\glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35112)
 
-  **Форма вызова [`glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L31206):**
+  **Форма вызова [`glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L35112):**
 
   ```lm2
   image\gpu\sdl\glNamedProgramLocalParametersI4uivEXT(input_program input_target input_index input_count input_params)
@@ -3768,9 +3768,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b7b39c42bbdf92d).
 
-- [`image\gpu\glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L22098)
+- [`image\gpu\glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L25317)
 
-  **Форма вызова [`glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L22098):**
+  **Форма вызова [`glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L25317):**
 
   ```lm2
   image\gpu\sdl\glProgramBufferParametersIivNV(input_target input_bindingIndex input_wordIndex input_count input_params)
@@ -3782,9 +3782,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c82cd64d4530712b).
 
-- [`image\gpu\glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L22116)
+- [`image\gpu\glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L25335)
 
-  **Форма вызова [`glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L22116):**
+  **Форма вызова [`glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L25335):**
 
   ```lm2
   image\gpu\sdl\glProgramBufferParametersIuivNV(input_target input_bindingIndex input_wordIndex input_count input_params)
@@ -3796,9 +3796,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1075d4478d1bc32).
 
-- [`image\gpu\glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L22134)
+- [`image\gpu\glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L25299)
 
-  **Форма вызова [`glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L22134):**
+  **Форма вызова [`glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L25299):**
 
   ```lm2
   image\gpu\sdl\glProgramBufferParametersfvNV(input_target input_bindingIndex input_wordIndex input_count input_params)
@@ -3810,9 +3810,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1dbbd225a8658d4b).
 
-- [`image\gpu\glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L21155)
+- [`image\gpu\glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L24324)
 
-  **Форма вызова [`glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L21155):**
+  **Форма вызова [`glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L24324):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameter4dARB(input_target input_index input_x input_y input_z input_w)
@@ -3824,9 +3824,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2586fde004103b55).
 
-- [`image\gpu\glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L22425)
+- [`image\gpu\glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25951)
 
-  **Форма вызова [`glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L22425):**
+  **Форма вызова [`glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25951):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameter4dvARB(input_target input_index input_params)
@@ -3838,9 +3838,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bc905543dd991566).
 
-- [`image\gpu\glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L21390)
+- [`image\gpu\glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L24562)
 
-  **Форма вызова [`glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L21390):**
+  **Форма вызова [`glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L24562):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameter4fARB(input_target input_index input_x input_y input_z input_w)
@@ -3852,9 +3852,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3744cefab27a959d).
 
-- [`image\gpu\glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L22485)
+- [`image\gpu\glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L26011)
 
-  **Форма вызова [`glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L22485):**
+  **Форма вызова [`glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L26011):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameter4fvARB(input_target input_index input_params)
@@ -3866,9 +3866,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_640b9a8d300d0204).
 
-- [`image\gpu\glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L21430)
+- [`image\gpu\glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L24602)
 
-  **Форма вызова [`glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L21430):**
+  **Форма вызова [`glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L24602):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameterI4iNV(input_target input_index input_x input_y input_z input_w)
@@ -3880,9 +3880,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7905353278d3b083).
 
-- [`image\gpu\glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L22532)
+- [`image\gpu\glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L26058)
 
-  **Форма вызова [`glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L22532):**
+  **Форма вызова [`glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L26058):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameterI4ivNV(input_target input_index input_params)
@@ -3894,9 +3894,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b72dcab04a2a32e).
 
-- [`image\gpu\glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L22207)
+- [`image\gpu\glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L25408)
 
-  **Форма вызова [`glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L22207):**
+  **Форма вызова [`glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L25408):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameterI4uiNV(input_target input_index input_x input_y input_z input_w)
@@ -3908,9 +3908,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8cb451ddf5a6ce20).
 
-- [`image\gpu\glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L22584)
+- [`image\gpu\glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L26110)
 
-  **Форма вызова [`glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L22584):**
+  **Форма вызова [`glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L26110):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameterI4uivNV(input_target input_index input_params)
@@ -3922,9 +3922,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48a6d7755428e616).
 
-- [`image\gpu\glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L21595)
+- [`image\gpu\glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L24803)
 
-  **Форма вызова [`glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L21595):**
+  **Форма вызова [`glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L24803):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParameters4fvEXT(input_target input_index input_count input_params)
@@ -3936,9 +3936,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_669b82c4de4704be).
 
-- [`image\gpu\glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L21657)
+- [`image\gpu\glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24865)
 
-  **Форма вызова [`glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L21657):**
+  **Форма вызова [`glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24865):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParametersI4ivNV(input_target input_index input_count input_params)
@@ -3950,9 +3950,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3f6307fa5d7e00c).
 
-- [`image\gpu\glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L21712)
+- [`image\gpu\glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24922)
 
-  **Форма вызова [`glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L21712):**
+  **Форма вызова [`glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24922):**
 
   ```lm2
   image\gpu\sdl\glProgramEnvParametersI4uivNV(input_target input_index input_count input_params)
@@ -3964,9 +3964,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f3ffa8ffedfd9d7).
 
-- [`image\gpu\glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L21165)
+- [`image\gpu\glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L24334)
 
-  **Форма вызова [`glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L21165):**
+  **Форма вызова [`glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L24334):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameter4dARB(input_target input_index input_x input_y input_z input_w)
@@ -3978,9 +3978,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b59b7d115a89281c).
 
-- [`image\gpu\glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L22432)
+- [`image\gpu\glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25958)
 
-  **Форма вызова [`glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L22432):**
+  **Форма вызова [`glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25958):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameter4dvARB(input_target input_index input_params)
@@ -3992,9 +3992,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f2e9c3e7b20f66c).
 
-- [`image\gpu\glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L21400)
+- [`image\gpu\glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L24572)
 
-  **Форма вызова [`glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L21400):**
+  **Форма вызова [`glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L24572):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameter4fARB(input_target input_index input_x input_y input_z input_w)
@@ -4006,9 +4006,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f55e9651d63d767).
 
-- [`image\gpu\glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L22492)
+- [`image\gpu\glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L26018)
 
-  **Форма вызова [`glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L22492):**
+  **Форма вызова [`glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L26018):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameter4fvARB(input_target input_index input_params)
@@ -4020,9 +4020,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1d90ca0a254fe08).
 
-- [`image\gpu\glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L21440)
+- [`image\gpu\glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L24612)
 
-  **Форма вызова [`glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L21440):**
+  **Форма вызова [`glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L24612):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameterI4iNV(input_target input_index input_x input_y input_z input_w)
@@ -4034,9 +4034,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e07f6c681bd31599).
 
-- [`image\gpu\glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L22539)
+- [`image\gpu\glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L26065)
 
-  **Форма вызова [`glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L22539):**
+  **Форма вызова [`glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L26065):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameterI4ivNV(input_target input_index input_params)
@@ -4048,9 +4048,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_33411cd6da061005).
 
-- [`image\gpu\glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L22217)
+- [`image\gpu\glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L25418)
 
-  **Форма вызова [`glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L22217):**
+  **Форма вызова [`glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L25418):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameterI4uiNV(input_target input_index input_x input_y input_z input_w)
@@ -4062,9 +4062,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b614625cf362ce5).
 
-- [`image\gpu\glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L22591)
+- [`image\gpu\glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L26117)
 
-  **Форма вызова [`glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L22591):**
+  **Форма вызова [`glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L26117):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameterI4uivNV(input_target input_index input_params)
@@ -4076,9 +4076,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e9fa8718d6c70f1).
 
-- [`image\gpu\glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L21603)
+- [`image\gpu\glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L24811)
 
-  **Форма вызова [`glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L21603):**
+  **Форма вызова [`glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L24811):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParameters4fvEXT(input_target input_index input_count input_params)
@@ -4090,9 +4090,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_592769f47d331058).
 
-- [`image\gpu\glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L21665)
+- [`image\gpu\glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24873)
 
-  **Форма вызова [`glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L21665):**
+  **Форма вызова [`glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24873):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParametersI4ivNV(input_target input_index input_count input_params)
@@ -4104,9 +4104,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49fda52289f51480).
 
-- [`image\gpu\glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L21720)
+- [`image\gpu\glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24930)
 
-  **Форма вызова [`glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L21720):**
+  **Форма вызова [`glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24930):**
 
   ```lm2
   image\gpu\sdl\glProgramLocalParametersI4uivNV(input_target input_index input_count input_params)
@@ -4118,9 +4118,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_21b2cc53e0c65606).
 
-- [`image\gpu\glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L37669)
+- [`image\gpu\glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L42113)
 
-  **Форма вызова [`glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L37669):**
+  **Форма вызова [`glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L42113):**
 
   ```lm2
   image\gpu\sdl\glProgramNamedParameter4dNV(input_id input_len input_name input_x input_y input_z input_w)
@@ -4132,9 +4132,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8c987c84804eb62f).
 
-- [`image\gpu\glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L37543)
+- [`image\gpu\glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L42203)
 
-  **Форма вызова [`glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L37543):**
+  **Форма вызова [`glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L42203):**
 
   ```lm2
   image\gpu\sdl\glProgramNamedParameter4dvNV(input_id input_len input_name input_v)
@@ -4146,9 +4146,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fea972996ab3e68a).
 
-- [`image\gpu\glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L37581)
+- [`image\gpu\glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L42135)
 
-  **Форма вызова [`glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L37581):**
+  **Форма вызова [`glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L42135):**
 
   ```lm2
   image\gpu\sdl\glProgramNamedParameter4fNV(input_id input_len input_name input_x input_y input_z input_w)
@@ -4160,9 +4160,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad06f994827f608e).
 
-- [`image\gpu\glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L37613)
+- [`image\gpu\glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L42219)
 
-  **Форма вызова [`glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L37613):**
+  **Форма вызова [`glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L42219):**
 
   ```lm2
   image\gpu\sdl\glProgramNamedParameter4fvNV(input_id input_len input_name input_v)
@@ -4174,9 +4174,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f2f379f578dcea36).
 
-- [`image\gpu\glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L21175)
+- [`image\gpu\glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L24344)
 
-  **Форма вызова [`glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L21175):**
+  **Форма вызова [`glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L24344):**
 
   ```lm2
   image\gpu\sdl\glProgramParameter4dNV(input_target input_index input_x input_y input_z input_w)
@@ -4188,9 +4188,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6a09cbfa811abd79).
 
-- [`image\gpu\glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L22445)
+- [`image\gpu\glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L25971)
 
-  **Форма вызова [`glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L22445):**
+  **Форма вызова [`glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L25971):**
 
   ```lm2
   image\gpu\sdl\glProgramParameter4dvNV(input_target input_index input_v)
@@ -4202,9 +4202,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_742ba87155ecfb9d).
 
-- [`image\gpu\glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L21410)
+- [`image\gpu\glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L24582)
 
-  **Форма вызова [`glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L21410):**
+  **Форма вызова [`glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L24582):**
 
   ```lm2
   image\gpu\sdl\glProgramParameter4fNV(input_target input_index input_x input_y input_z input_w)
@@ -4216,9 +4216,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a7112013c246592a).
 
-- [`image\gpu\glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L22505)
+- [`image\gpu\glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L26031)
 
-  **Форма вызова [`glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L22505):**
+  **Форма вызова [`glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L26031):**
 
   ```lm2
   image\gpu\sdl\glProgramParameter4fvNV(input_target input_index input_v)
@@ -4230,9 +4230,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a13aab6cb378bffc).
 
-- [`image\gpu\glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L21579)
+- [`image\gpu\glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L24787)
 
-  **Форма вызова [`glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L21579):**
+  **Форма вызова [`glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L24787):**
 
   ```lm2
   image\gpu\sdl\glProgramParameters4dvNV(input_target input_index input_count input_v)
@@ -4244,9 +4244,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df758fe60e85ba63).
 
-- [`image\gpu\glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L21618)
+- [`image\gpu\glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L24826)
 
-  **Форма вызова [`glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L21618):**
+  **Форма вызова [`glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L24826):**
 
   ```lm2
   image\gpu\sdl\glProgramParameters4fvNV(input_target input_index input_count input_v)
@@ -4258,9 +4258,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_25b99c504ee22cf6).
 
-- [`image\gpu\glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L20382)
+- [`image\gpu\glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L23651)
 
-  **Форма вызова [`glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L20382):**
+  **Форма вызова [`glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L23651):**
 
   ```lm2
   image\gpu\sdl\glProgramSubroutineParametersuivNV(input_target input_count input_params)
@@ -4281,9 +4281,9 @@
 | --- | --- |
 | `res`, `src`, `num` | Регистр результата, источник и индекс извлекаемой/вставляемой компоненты. |
 
-- [`image\gpu\glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L7383)
+- [`image\gpu\glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9352)
 
-  **Форма вызова [`glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L7383):**
+  **Форма вызова [`glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9352):**
 
   ```lm2
   image\gpu\sdl\glExtractComponentEXT(input_res input_src input_num)
@@ -4295,9 +4295,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_020f536b52fbcdc5).
 
-- [`image\gpu\glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L7390)
+- [`image\gpu\glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9359)
 
-  **Форма вызова [`glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L7390):**
+  **Форма вызова [`glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9359):**
 
   ```lm2
   image\gpu\sdl\glInsertComponentEXT(input_res input_src input_num)
@@ -4318,9 +4318,9 @@
 | --- | --- |
 | `id` | Идентификатор константы или variant-входа. |
 
-- [`image\gpu\glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L6723)
+- [`image\gpu\glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8682)
 
-  **Форма вызова [`glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L6723):**
+  **Форма вызова [`glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8682):**
 
   ```lm2
   image\gpu\sdl\glDisableVariantClientStateEXT(input_id)
@@ -4332,9 +4332,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_39a28209cf3a88f4).
 
-- [`image\gpu\glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L6728)
+- [`image\gpu\glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8687)
 
-  **Форма вызова [`glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L6728):**
+  **Форма вызова [`glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8687):**
 
   ```lm2
   image\gpu\sdl\glEnableVariantClientStateEXT(input_id)

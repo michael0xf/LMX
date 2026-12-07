@@ -12,7 +12,7 @@ A certificate binds a public key to subject information and an issuer signature.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L406) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L546) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 
 ## Contents
 
@@ -39,13 +39,13 @@ The following methods operate on the selected family’s state and data.
 | `f_rng`, `p_rng` | Random-byte generator and its state for signing the written object. |
 | `cn`, `dst` | IP-address text for `parse_cn_inet_pton`; `dst` receives 4 IPv4 bytes or 16 IPv6 bytes and must have 16-byte capacity. |
 
-- [`crypto\certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L592)
+- [`crypto\certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1107)
 
   Parse one or more CRLs and append them to the chained list
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L592):**
+  **Call shape [`mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1107):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
@@ -57,13 +57,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0d14d1fdf19ffc4e).
 
-- [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L601)
+- [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1116)
 
   Parse a DER-encoded CRL and append it to the chained list
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L601):**
+  **Call shape [`mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1116):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
@@ -75,13 +75,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c6bc1fc6a3b6ba75).
 
-- [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L576)
+- [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1091)
 
   Load one or more CRLs and append them to the chained list
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L576):**
+  **Call shape [`mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1091):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
@@ -93,7 +93,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f0c7221f1541f815).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L675)
+- [`crypto\certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1163)
 
   Parse one DER-encoded or one or more concatenated PEM-encoded certificates and add them to the chained list.
 
@@ -102,7 +102,7 @@ The following methods operate on the selected family’s state and data.
   be parsed if parsing was partly successful (see above).
   A negative X509 or PEM error code otherwise.
 
-  **Call shape [`mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L675):**
+  **Call shape [`mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1163):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
@@ -114,14 +114,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46af47601ae07962).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L469)
+- [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L880)
 
   This function parses a CN string as an IP address.
 
   **Result:** Length of binary IP address; num bytes written to target.
   `0` on failure to parse CN string as an IP address.
 
-  **Call shape [`mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L469):**
+  **Call shape [`mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L880):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
@@ -133,14 +133,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_24251fc87af1a86b).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L686)
+- [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1174)
 
   Parse a single DER formatted certificate and add it to the end of the provided chained list.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L686):**
+  **Call shape [`mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1174):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
@@ -152,14 +152,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0da59d2cf804a7f2).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L700)
+- [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L1188)
 
   Parse a single DER formatted certificate and add it to the end of the provided chained list. This is a variant of mbedtls_x509_crt_parse_der() which takes temporary ownership of the CRT buffer until the CRT is destroyed.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L700):**
+  **Call shape [`mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L1188):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
@@ -171,14 +171,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_433306324dbb20ac).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L656)
+- [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1215)
 
   Parse a single DER formatted certificate and add it to the end of the provided chained list.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L656):**
+  **Call shape [`mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1215):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
@@ -190,14 +190,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_802123720bb77952).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L618)
+- [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1133)
 
   Load one or more certificates and add them to the chained list. Parses permissively. If some certificates can be parsed, the result is the number of failed certificates it encountered. If none complete correctly, the first error is returned.
 
   **Result:** 0 if all certificates parsed successfully, a positive number
   if partly successful or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L618):**
+  **Call shape [`mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1133):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
@@ -209,14 +209,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e8c091efbdc9a5f5).
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L629)
+- [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L1144)
 
   Load one or more certificate files from a path and add them to the chained list. Parses permissively. If some certificates can be parsed, the result is the number of failed certificates it encountered. If none complete correctly, the first error is returned.
 
   **Result:** 0 if all certificates parsed successfully, a positive number
   if partly successful or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L629):**
+  **Call shape [`mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L1144):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
@@ -228,13 +228,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5420826c97e8cd42).
 
-- [`crypto\certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L874)
+- [`crypto\certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1369)
 
   Load a Certificate Signing Request (CSR), DER or PEM format
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L874):**
+  **Call shape [`mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1369):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
@@ -246,13 +246,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_92df9c82198c8ad1).
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L883)
+- [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1378)
 
   Load a Certificate Signing Request (CSR) in DER format
 
   **Result:** 0 if successful, or a specific X509 error code
 
-  **Call shape [`mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L883):**
+  **Call shape [`mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1378):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
@@ -264,13 +264,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f6ffc56bfee9c539).
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L858)
+- [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1398)
 
   Load a Certificate Signing Request (CSR) in DER format
 
   **Result:** 0 if successful, or a specific X509 error code
 
-  **Call shape [`mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L858):**
+  **Call shape [`mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1398):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
@@ -282,13 +282,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ba4458dff67d7ee).
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L838)
+- [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1353)
 
   Load a Certificate Signing Request (CSR)
 
   **Result:** 0 if successful, or a specific X509 or PEM error code
 
-  **Call shape [`mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L838):**
+  **Call shape [`mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1353):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
@@ -300,14 +300,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2aab7b3a8197bbc1).
 
-- [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1032)
+- [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1608)
 
   Write a built up certificate to a X509 DER structure Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
 
   **Result:** length of data written if successful, or a specific
   error code
 
-  **Call shape [`mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1032):**
+  **Call shape [`mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1608):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
@@ -319,13 +319,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14865bc8a9d3f1f7).
 
-- [`crypto\certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1043)
+- [`crypto\certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1619)
 
   Write a built up certificate to a X509 PEM string
 
   **Result:** 0 if successful, or a specific error code
 
-  **Call shape [`mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1043):**
+  **Call shape [`mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1619):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
@@ -337,14 +337,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a5126e6e7f715b5).
 
-- [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1204)
+- [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1743)
 
   Write a CSR (Certificate Signing Request) to a DER structure Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
 
   **Result:** length of data written if successful, or a specific
   error code
 
-  **Call shape [`mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1204):**
+  **Call shape [`mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1743):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
@@ -356,13 +356,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9be479a90fcb0045).
 
-- [`crypto\certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1215)
+- [`crypto\certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1754)
 
   Write a CSR (Certificate Signing Request) to a PEM string
 
   **Result:** 0 if successful, or a specific error code
 
-  **Call shape [`mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1215):**
+  **Call shape [`mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1754):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
@@ -380,7 +380,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `san_buf` contains one encoded Subject Alternative Name; `san` receives the parsed value.
 
-- [`crypto\certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L487)
+- [`crypto\certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1016)
 
   This function parses an item in the SubjectAlternativeNames extension. Please note that this function might allocate additional memory for a subject alternative name, thus mbedtls_x509_free_subject_alt_name has to be called to dispose of this additional memory afterwards.
 
@@ -389,7 +389,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   SAN type.
   Another negative value for any other failure.
 
-  **Call shape [`mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L487):**
+  **Call shape [`mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1016):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
@@ -414,11 +414,11 @@ Verification checks signatures, certificate constraints and selected trust ancho
 | `f_vrfy`, `p_vrfy`, `f_ca_cb`, `p_ca_cb`, `rs_ctx` | Verification and trusted-CA lookup callbacks with their contexts; `rs_ctx` retains restartable-verification state. |
 | `buf`, `size`, `prefix` | Output CRL/verification description, byte capacity and prefix for each line. |
 
-- [`crypto\certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1396)
+- [`crypto\certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1856)
 
   Unallocate all CRL data
 
-  **Call shape [`mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1396):**
+  **Call shape [`mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1856):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
@@ -430,14 +430,14 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_21b0539b97e3cbd4).
 
-- [`crypto\certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L1320)
+- [`crypto\certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L912)
 
   Returns an informational string about the CRL.
 
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape [`mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L1320):**
+  **Call shape [`mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L912):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
@@ -449,11 +449,11 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f3bd39e26a9d82a4).
 
-- [`crypto\certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1402)
+- [`crypto\certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1862)
 
   Initialize a CRL (chain)
 
-  **Call shape [`mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1402):**
+  **Call shape [`mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1862):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
@@ -465,14 +465,14 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1fc84afa09cee249).
 
-- [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L517)
+- [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1032)
 
   Check usage of certificate against extendedKeyUsage.
 
   **Result:** 0 if this use of the certificate is allowed,
   MBEDTLS_ERR_X509_BAD_INPUT_DATA if not.
 
-  **Call shape [`mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L517):**
+  **Call shape [`mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1032):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
@@ -484,7 +484,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0297778ad745001b).
 
-- [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L548)
+- [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1077)
 
   Check usage of certificate against keyUsage extension.
 
@@ -492,7 +492,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   MBEDTLS_ERR_X509_BAD_INPUT_DATA if the keyUsage extension
   is present but does not match the usage argument.
 
-  **Call shape [`mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L548):**
+  **Call shape [`mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1077):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
@@ -504,13 +504,13 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_05e0434116dbfcfc).
 
-- [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L501)
+- [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L1061)
 
   Verify the certificate revocation status
 
   **Result:** 1 if the certificate is revoked, 0 otherwise
 
-  **Call shape [`mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L501):**
+  **Call shape [`mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L1061):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
@@ -522,7 +522,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5eb58b4ce8e2f6d4).
 
-- [`crypto\certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L794)
+- [`crypto\certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L1339)
 
   Verify a chain of certificates.
 
@@ -533,7 +533,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Another negative error code in case of a fatal error
   encountered during the verification process.
 
-  **Call shape [`mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L794):**
+  **Call shape [`mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L1339):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
@@ -545,14 +545,14 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b984ac7c7a573ad).
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L1338)
+- [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L966)
 
   Returns an informational string about the verification status of a certificate.
 
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape [`mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L1338):**
+  **Call shape [`mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L966):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
@@ -564,7 +564,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1027134d524bac1c).
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L762)
+- [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L1307)
 
   Restartable version of `mbedtls_crt_verify_with_profile`()
 
@@ -572,7 +572,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   #MBEDTLS_ERR_ECP_IN_PROGRESS if maximum number of
   operations was reached: see `mbedtls_ecp_set_max_ops`().
 
-  **Call shape [`mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L762):**
+  **Call shape [`mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L1307):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
@@ -584,13 +584,13 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bf959222658cea2d).
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L730)
+- [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1245)
 
   Version of `mbedtls_x509_crt_verify_with_profile`() which uses a callback to acquire the list of trusted CA certificates.
 
   **Result:** See `mbedtls_crt_verify_with_profile`().
 
-  **Call shape [`mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L730):**
+  **Call shape [`mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1245):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
@@ -602,7 +602,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_acd863fb984df0ea).
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L824)
+- [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L1275)
 
   Verify a chain of certificates with respect to a configurable security profile.
 
@@ -613,7 +613,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Another negative error code in case of a fatal error
   encountered during the verification process.
 
-  **Call shape [`mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L824):**
+  **Call shape [`mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L1275):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
@@ -636,11 +636,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `csr` is a parsed certificate request; `ctx` is a certificate or request writer. Free releases the resources of its object type.
 
-- [`crypto\certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1444)
+- [`crypto\certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1904)
 
   Unallocate all CSR data
 
-  **Call shape [`mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1444):**
+  **Call shape [`mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1904):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
@@ -652,11 +652,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51658d764a5b20e8).
 
-- [`crypto\certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1503)
+- [`crypto\certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1963)
 
   Free the contents of a CRT write context
 
-  **Call shape [`mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1503):**
+  **Call shape [`mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1963):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
@@ -668,11 +668,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b57c28bc8a9f0654).
 
-- [`crypto\certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1519)
+- [`crypto\certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1979)
 
   Free the contents of a CSR context
 
-  **Call shape [`mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1519):**
+  **Call shape [`mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1979):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
@@ -693,14 +693,14 @@ The following methods operate on the selected family’s state and data.
 | `csr` | Parsed CSR whose details are formatted. |
 | `buf`, `size`, `prefix` | Output text, buffer capacity in bytes and prefix for each line. |
 
-- [`crypto\certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L1284)
+- [`crypto\certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L948)
 
   Returns an informational string about the CSR.
 
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape [`mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L1284):**
+  **Call shape [`mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L948):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
@@ -718,11 +718,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `csr` or `ctx` points to storage for a request/parser/writer; init prepares the corresponding object.
 
-- [`crypto\certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1450)
+- [`crypto\certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1910)
 
   Initialize a CSR
 
-  **Call shape [`mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1450):**
+  **Call shape [`mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1910):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
@@ -734,11 +734,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_29b7bbdb871e3583).
 
-- [`crypto\certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1509)
+- [`crypto\certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1969)
 
   Initialize a CRT writing context
 
-  **Call shape [`mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1509):**
+  **Call shape [`mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1969):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
@@ -750,11 +750,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b3bbf422f5ac1ae8).
 
-- [`crypto\certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1525)
+- [`crypto\certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1985)
 
   Initialize a CSR context
 
-  **Call shape [`mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1525):**
+  **Call shape [`mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1985):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
@@ -779,13 +779,13 @@ Settings control subsequent work; a callback connects an event to an application
 | `serial`, `serial_len` | Serial number as an MPI or big-endian byte array; `serial_len` is the array length. |
 | `not_before`, `not_after` | UTC validity endpoints as `YYYYMMDDhhmmss` strings. |
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1486)
+- [`crypto\certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1946)
 
   Set the authorityKeyIdentifier extension for a CRT Requires that mbedtls_x509write_crt_set_issuer_key() has been called before
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1486):**
+  **Call shape [`mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1946):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
@@ -797,13 +797,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_03e6724b606f7383).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1099)
+- [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1496)
 
   Set the basicConstraints extension for a CRT
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1099):**
+  **Call shape [`mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1496):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
@@ -815,13 +815,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3247c7e90639ebc3).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L966)
+- [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1523)
 
   Set the Extended Key Usage Extension (e.g. MBEDTLS_OID_SERVER_AUTH)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L966):**
+  **Call shape [`mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1523):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
@@ -833,13 +833,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c504870534cd20f1).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L951)
+- [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1466)
 
   Generic function to add to or replace an extension in the CRT
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L951):**
+  **Call shape [`mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1466):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
@@ -851,11 +851,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ee2b3155101d06dc).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1111)
+- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1563)
 
   Set the issuer key used for signing the certificate
 
-  **Call shape [`mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1111):**
+  **Call shape [`mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1563):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
@@ -867,13 +867,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9b843348583e6a46).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1132)
+- [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1647)
 
   Set the Key Usage Extension flags (e.g. MBEDTLS_X509_KU_DIGITAL_SIGNATURE | MBEDTLS_X509_KU_KEY_CERT_SIGN)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1132):**
+  **Call shape [`mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1647):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
@@ -885,11 +885,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_948b26ce13043c87).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1069)
+- [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1508)
 
   Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
 
-  **Call shape [`mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1069):**
+  **Call shape [`mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1508):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
@@ -901,13 +901,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_476b90a269518701).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1057)
+- [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1633)
 
   Set the Netscape Cert Type flags (e.g. MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT | MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1057):**
+  **Call shape [`mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1633):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
@@ -919,13 +919,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_534527cac3f2b72e).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L994)
+- [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1537)
 
   Set the serial number for a Certificate.
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L994):**
+  **Call shape [`mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1537):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
@@ -937,7 +937,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55fa5ddbe796efab).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1011)
+- [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1587)
 
   Set the serial number for a Certificate.
 
@@ -945,7 +945,7 @@ Settings control subsequent work; a callback connects an event to an application
   MBEDTLS_ERR_X509_BAD_INPUT_DATA if the provided input buffer
   is too big (longer than MBEDTLS_X509_RFC5280_MAX_SERIAL_LEN)
 
-  **Call shape [`mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1011):**
+  **Call shape [`mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1587):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
@@ -957,11 +957,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d10d8293e34a0524).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1118)
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1570)
 
   Set the subject public key for the certificate
 
-  **Call shape [`mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1118):**
+  **Call shape [`mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1570):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
@@ -973,13 +973,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4495b8b088474909).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1494)
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1954)
 
   Set the subjectKeyIdentifier extension for a CRT Requires that mbedtls_x509write_crt_set_subject_key() has been called before
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1494):**
+  **Call shape [`mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1954):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
@@ -991,14 +991,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ddab7ee83b58725f).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L929)
+- [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1444)
 
   Set the validity period for a Certificate Timestamps should be in string format for UTC timezone i.e. "YYYYMMDDhhmmss" e.g. "20131231235959" for December 31st 2013 at 23:59:59
 
   **Result:** 0 if timestamp was parsed successfully, or
   a specific error code
 
-  **Call shape [`mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L929):**
+  **Call shape [`mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1444):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
@@ -1010,13 +1010,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9b9e3543540394c6).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1169)
+- [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1684)
 
   Generic function to add to or replace an extension in the CSR
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1169):**
+  **Call shape [`mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1684):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
@@ -1028,11 +1028,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a97c6f41e8353990).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1266)
+- [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1722)
 
   Set the key for a CSR (public key will be included, private key used to sign the CSR when writing it)
 
-  **Call shape [`mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1266):**
+  **Call shape [`mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1722):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
@@ -1044,13 +1044,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0933532e21e7f696).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1229)
+- [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1768)
 
   Set the Key Usage Extension flags (e.g. MBEDTLS_X509_KU_DIGITAL_SIGNATURE | MBEDTLS_X509_KU_KEY_CERT_SIGN)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1229):**
+  **Call shape [`mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1768):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
@@ -1062,11 +1062,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9bc2077bfa830330).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1254)
+- [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1696)
 
   Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
 
-  **Call shape [`mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1254):**
+  **Call shape [`mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1696):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
@@ -1078,13 +1078,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_70e7080c35764806).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1242)
+- [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1781)
 
   Set the Netscape Cert Type flags (e.g. MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT | MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1242):**
+  **Call shape [`mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1781):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
@@ -1107,14 +1107,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `san_list` | Subject alternative-name list for the SAN extension. |
 | `version` | `MBEDTLS_X509_CRT_VERSION_*` version code. |
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L898)
+- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1413)
 
   Set the issuer name for a Certificate Issuer names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS CA"
 
   **Result:** 0 if issuer name was parsed successfully, or
   a specific error code
 
-  **Call shape [`mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L898):**
+  **Call shape [`mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1413):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
@@ -1126,13 +1126,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ff5f2ca2b133055e).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L980)
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1551)
 
   Set Subject Alternative Name
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L980):**
+  **Call shape [`mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1551):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
@@ -1144,14 +1144,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_407dcc0b3988c4e7).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L912)
+- [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1427)
 
   Set the subject name for a Certificate Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
   **Result:** 0 if subject name was parsed successfully, or
   a specific error code
 
-  **Call shape [`mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L912):**
+  **Call shape [`mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1427):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
@@ -1163,11 +1163,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e1ea0f1e05ce5e0e).
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1082)
+- [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1479)
 
   Set the version for a Certificate Default: MBEDTLS_X509_CRT_VERSION_3
 
-  **Call shape [`mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1082):**
+  **Call shape [`mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1479):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
@@ -1179,13 +1179,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b62a65e226a8b98a).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1183)
+- [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1710)
 
   Set Subject Alternative Name
 
   **Result:** 0 if successful, or MBEDTLS_ERR_X509_ALLOC_FAILED
 
-  **Call shape [`mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1183):**
+  **Call shape [`mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1710):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
@@ -1197,14 +1197,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cafe7e3533775b2d).
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1147)
+- [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1662)
 
   Set the subject name for a CSR Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
   **Result:** 0 if subject name was parsed successfully, or
   a specific error code
 
-  **Call shape [`mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1147):**
+  **Call shape [`mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1662):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
@@ -1230,11 +1230,11 @@ Queries read certificate fields; initialization and release manage the context l
 | `t1`, `t2`, `from`, `to` | Calendar values to compare; future/past checks compare `from/to` with the current system time. |
 | `tt`, `now` | Input `mbedtls_time_t` time and output UTC calendar fields. |
 
-- [`crypto\certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1412)
+- [`crypto\certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1872)
 
   Unallocate all certificate data
 
-  **Call shape [`mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1412):**
+  **Call shape [`mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1872):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
@@ -1246,7 +1246,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cbf9b5f159d97c14).
 
-- [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L417)
+- [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1810)
 
   Access the ca_istrue field
 
@@ -1254,7 +1254,7 @@ Queries read certificate fields; initialization and release manage the context l
   MBEDTLS_ERR_X509_INVALID_EXTENSIONS if the certificate does not contain
   the Optional Basic Constraint extension.
 
-  **Call shape [`mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L417):**
+  **Call shape [`mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1810):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
@@ -1266,14 +1266,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6c78e4f53ccd0681).
 
-- [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L532)
+- [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L1047)
 
   Query certificate for given extension type
 
   **Result:** 0 if the given extension type is not present,
   non-zero otherwise
 
-  **Call shape [`mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L532):**
+  **Call shape [`mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L1047):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
@@ -1285,14 +1285,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_699000f2ea9b5340).
 
-- [`crypto\certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L1302)
+- [`crypto\certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L930)
 
   Returns an informational string about the certificate.
 
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape [`mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L1302):**
+  **Call shape [`mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L930):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
@@ -1304,11 +1304,11 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_309f97a65d8aeffd).
 
-- [`crypto\certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1418)
+- [`crypto\certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1878)
 
   Initialize a certificate (chain)
 
-  **Call shape [`mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1418):**
+  **Call shape [`mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1878):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
@@ -1320,11 +1320,11 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b15720dcc292eb34).
 
-- [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1428)
+- [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1888)
 
   Free the components of a restart context
 
-  **Call shape [`mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1428):**
+  **Call shape [`mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1888):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
@@ -1336,11 +1336,11 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4db2f6af0d8766e5).
 
-- [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1434)
+- [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1894)
 
   Initialize a restart context
 
-  **Call shape [`mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1434):**
+  **Call shape [`mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1894):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
@@ -1352,14 +1352,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_57086e73b16227bf).
 
-- [`crypto\certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1462)
+- [`crypto\certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1922)
 
   Return the next relative DN in an X509 name.
 
   **Result:** Pointer to the first attribute-value pair of the
   next RDN in sequence, or NULL if end is reached.
 
-  **Call shape [`mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1462):**
+  **Call shape [`mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1922):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
@@ -1371,14 +1371,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4ce3df3163a60619).
 
-- [`crypto\certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1370)
+- [`crypto\certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L998)
 
   Store the certificate DN in printable form into buf; no more than size characters will be written.
 
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape [`mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1370):**
+  **Call shape [`mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L998):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
@@ -1390,11 +1390,11 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6a1ea28e36e0ccf3).
 
-- [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1473)
+- [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1933)
 
   Unallocate all data related to subject alternative name
 
-  **Call shape [`mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1473):**
+  **Call shape [`mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1933):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
@@ -1406,14 +1406,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_15e87e1e93d600a1).
 
-- [`crypto\certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1354)
+- [`crypto\certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L982)
 
   Store the certificate serial in printable form into buf; no more than size characters will be written.
 
   **Result:** The length of the string written (not including the
   terminated nul byte), or a negative error code.
 
-  **Call shape [`mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L1354):**
+  **Call shape [`mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L982):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
@@ -1425,13 +1425,13 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_27d7fb2f92d9ceea).
 
-- [`crypto\certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1386)
+- [`crypto\certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1797)
 
   Convert the certificate DN string `name` into a linked list of mbedtls_x509_name (equivalent to mbedtls_asn1_named_data).
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1386):**
+  **Call shape [`mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1797):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
@@ -1443,7 +1443,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9e93f22eaaacad15).
 
-- [`crypto\certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L442)
+- [`crypto\certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1835)
 
   Compare pair of mbedtls_x509_time.
 
@@ -1451,7 +1451,7 @@ Queries read certificate fields; initialization and release manage the context l
   0 if t1 equals t2
   > 0 if t1 is after t2
 
-  **Call shape [`mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L442):**
+  **Call shape [`mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1835):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
@@ -1463,14 +1463,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5fdf193c11a623cd).
 
-- [`crypto\certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L562)
+- [`crypto\certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L894)
 
   Fill mbedtls_x509_time with provided mbedtls_time_t.
 
   **Result:** `0` on success
   A non-zero return value on failure.
 
-  **Call shape [`mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L562):**
+  **Call shape [`mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L894):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
@@ -1482,14 +1482,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a90eb9fb7a2677e7).
 
-- [`crypto\certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L429)
+- [`crypto\certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1822)
 
   Check a given mbedtls_x509_time against the system time and tell if it's in the future.
 
   **Result:** 1 if the given time is in the future or an error occurred,
   0 otherwise.
 
-  **Call shape [`mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L429):**
+  **Call shape [`mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1822):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
@@ -1501,14 +1501,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2db30f68c895ef4f).
 
-- [`crypto\certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L453)
+- [`crypto\certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1846)
 
   Check a given mbedtls_x509_time against the system time and tell if it's in the past.
 
   **Result:** 1 if the given time is in the past or an error occurred,
   0 otherwise.
 
-  **Call shape [`mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L453):**
+  **Call shape [`mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1846):**
 
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)

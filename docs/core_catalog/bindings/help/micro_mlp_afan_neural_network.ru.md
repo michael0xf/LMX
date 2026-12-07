@@ -14,15 +14,17 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `double` | — |
-| `func` | `c.ActivationFunction` | — |
+| `func` | `ActivationFunction` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double activation_function ( double x , ActivationFunction func )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`activation_function`](../ml.lm2#L42):**
+**Форма вызова [`activation_function`](../ml.lm2#L72):**
 
 ```lm2
 ml\afan_neural_network\activation_function(input_x input_func)
@@ -43,15 +45,17 @@ ml\afan_neural_network\activation_function(input_x input_func)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `double` | — |
-| `func` | `c.ActivationFunction` | — |
+| `func` | `ActivationFunction` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double activation_function_derivative ( double x , ActivationFunction func )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`activation_function_derivative`](../ml.lm2#L48):**
+**Форма вызова [`activation_function_derivative`](../ml.lm2#L78):**
 
 ```lm2
 ml\afan_neural_network\activation_function_derivative(input_x input_func)
@@ -71,7 +75,7 @@ ml\afan_neural_network\activation_function_derivative(input_x input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | — |
 | `expected_output` | `@double` | — |
 | `learning_rate` | `double` | — |
 
@@ -79,9 +83,9 @@ ml\afan_neural_network\activation_function_derivative(input_x input_func)
 void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`backward_propagation`](../ml.lm2#L127):**
+**Форма вызова [`backward_propagation`](../ml.lm2#L157):**
 
 ```lm2
 ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
@@ -104,11 +108,13 @@ ml\afan_neural_network\backward_propagation(input_network input_expected_output 
 | `output` | `double` | — |
 | `expected_output` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double compute_error ( double output , double expected_output )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -118,7 +124,7 @@ ml\afan_neural_network\compute_error(3.0 1.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`compute_error`](../ml.lm2#L30):**
+**Форма вызова [`compute_error`](../ml.lm2#L60):**
 
 ```lm2
 ml\afan_neural_network\compute_error(input_output input_expected_output)
@@ -141,15 +147,17 @@ ml\afan_neural_network\compute_error(input_output input_expected_output)
 | `output` | `@double` | — |
 | `expected_output` | `@double` | — |
 | `length` | `int` | — |
-| `loss_function` | `c.LossFunction` | — |
+| `loss_function` | `LossFunction` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double compute_loss ( double * output , double * expected_output , int length , LossFunction loss_function )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`compute_loss`](../ml.lm2#L143):**
+**Форма вызова [`compute_loss`](../ml.lm2#L173):**
 
 ```lm2
 ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
@@ -171,15 +179,17 @@ ml\afan_neural_network\compute_loss(input_output input_expected_output input_len
 |---|---|---|
 | `output` | `double` | — |
 | `expected_output` | `double` | — |
-| `loss_function` | `c.LossFunction` | — |
+| `loss_function` | `LossFunction` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double compute_loss_derivative ( double output , double expected_output , LossFunction loss_function )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`compute_loss_derivative`](../ml.lm2#L62):**
+**Форма вызова [`compute_loss_derivative`](../ml.lm2#L92):**
 
 ```lm2
 ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
@@ -200,9 +210,11 @@ ml\afan_neural_network\compute_loss_derivative(input_output input_expected_outpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `num_layers` | `int` | — |
-| `neurons_per_layer` | `c.lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6f` | — |
-| `activation` | `c.ActivationFunction` | — |
-| `lossFunction` | `c.LossFunction` | — |
+| `neurons_per_layer` | `const_int_ptr` | — |
+| `activation` | `ActivationFunction` | — |
+| `lossFunction` | `LossFunction` | — |
+
+**Тип результата LMX:** `@NeuralNetwork`.
 
 ```c
 NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )
@@ -210,9 +222,9 @@ NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer 
 
 Создано afan на 2024/7/6.
 
-**Native result:** `NeuralNetwork *`.
+**Нативный результат:** `NeuralNetwork *`.
 
-**Форма вызова [`create_network`](../ml.lm2#L79):**
+**Форма вызова [`create_network`](../ml.lm2#L109):**
 
 ```lm2
 ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
@@ -230,16 +242,16 @@ ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
-| `input` | `c.lmx_micro_mlp_afan_neural_network_readonly_double_4429459082` | — |
+| `network` | `@NeuralNetwork` | — |
+| `input` | `const_double_ptr` | — |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`forward_propagation`](../ml.lm2#L101):**
+**Форма вызова [`forward_propagation`](../ml.lm2#L131):**
 
 ```lm2
 ml\afan_neural_network\forward_propagation(input_network input_input)
@@ -259,15 +271,15 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | — |
 
 ```c
 void free_network ( NeuralNetwork * network )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`free_network`](../ml.lm2#L152):**
+**Форма вызова [`free_network`](../ml.lm2#L182):**
 
 ```lm2
 ml\afan_neural_network\free_network(input_network)
@@ -287,7 +299,7 @@ ml\afan_neural_network\free_network(input_network)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
+| `network` | `@NeuralNetwork` | — |
 | `min` | `double` | — |
 | `max` | `double` | — |
 
@@ -295,9 +307,9 @@ ml\afan_neural_network\free_network(input_network)
 void initialize_weights ( NeuralNetwork * network , double min , double max )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`initialize_weights`](../ml.lm2#L114):**
+**Форма вызова [`initialize_weights`](../ml.lm2#L144):**
 
 ```lm2
 ml\afan_neural_network\initialize_weights(input_network input_min input_max)
@@ -317,15 +329,17 @@ ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@NeuralNetwork`.
 
 ```c
 NeuralNetwork * load_network ( const char * filename )
 ```
 
-**Native result:** `NeuralNetwork *`.
+**Нативный результат:** `NeuralNetwork *`.
 
-**Форма вызова [`load_network`](../ml.lm2#L18):**
+**Форма вызова [`load_network`](../ml.lm2#L48):**
 
 ```lm2
 ml\afan_neural_network\load_network(input_filename)
@@ -345,16 +359,16 @@ ml\afan_neural_network\load_network(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `network` | `@c.NeuralNetwork` | — |
-| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
+| `network` | `@NeuralNetwork` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 void save_network ( NeuralNetwork * network , const char * filename )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`save_network`](../ml.lm2#L90):**
+**Форма вызова [`save_network`](../ml.lm2#L120):**
 
 ```lm2
 ml\afan_neural_network\save_network(input_network input_filename)

@@ -4,6 +4,7 @@ C99Help_storage_extra_spiffs:
     []char: component "storage_extra:spiffs"
     []char: revision "2026-12-06"
     []char: adapterFile "fs.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/storage_extra_spiffs.lmx"
     []char: methodGuide "help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1"
     Brief:
@@ -13,8 +14,8 @@ C99Help_storage_extra_spiffs:
         []char: nativeSymbol "SPIFFS_read"
         []char: cDeclaration "s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )"
         []char: nativeResult "s32_t"
-        []char: resultModel "c.s32_t"
-        []char: adapterResult "c.s32_t"
+        []char: resultModel "s32_t"
+        []char: adapterResult "s32_t"
         []char: version "0.3.7 README version at pinned snapshot"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -54,15 +55,15 @@ C99Help_storage_extra_spiffs:
             []char: valueNotation "3"
     ---
     Contracts:
-        ObserveBuf :: (@c.spiffs: input0; c.spiffs_file: input1; @: input2; c.s32_t: input3; c.s32_t: nativeResult; return: []u8)
+        ObserveBuf :: (@fs\spiffs\spiffs: input0; fs\spiffs\spiffs_file: input1; @: input2; fs\spiffs\s32_t: input3; fs\spiffs\s32_t: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            @c.spiffs: fs
-            c.spiffs_file: fh
+            @fs\spiffs\spiffs: fs
+            fs\spiffs\spiffs_file: fh
             @: buf
-            c.s32_t: len
-            return: c.s32_t
+            fs\spiffs\s32_t: len
+            return: fs\spiffs\s32_t
             run:
                 return: fs\SPIFFS_read(fs fh buf len)
     ---
@@ -76,26 +77,26 @@ C99Help_storage_extra_spiffs:
         observationBuf:
             []char: argument "observeBuf"
             []char: meaning "The three file bytes; no terminator is added. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[76, 77, 88]"
         behavior:
-            @c.spiffs: fs
-            c.spiffs_file: fh
+            @fs\spiffs\spiffs: fs
+            fs\spiffs\spiffs_file: fh
             @: buf
-            c.s32_t: len
+            fs\spiffs\s32_t: len
             @C99Help_storage_extra_spiffs\Contracts\ObserveBuf: observeBuf
             return: int
             check:
                 throws: copy(@observeBuf\throws)
                 @C99Help_storage_extra_spiffs\Contracts\ObserveBuf: savedBuf observeBuf
-                @c.spiffs: input00_00 fs
-                c.spiffs_file: input00_01 fh
+                @fs\spiffs\spiffs: input00_00 fs
+                fs\spiffs\spiffs_file: input00_01 fh
                 @: input00_02 buf
-                c.s32_t: input00_03 len
-                c.s32_t: actual00 C99Help_storage_extra_spiffs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                fs\spiffs\s32_t: input00_03 len
+                fs\spiffs\s32_t: actual00 C99Help_storage_extra_spiffs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (3)
                     return: 0
-                []u8: observed0Buf savedBuf(input00_00 input00_01 input00_02 input00_03 actual00)
+                []uint8_t: observed0Buf savedBuf(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0Buf) != 3
                     return: 0
                 if: observed0Buf[0] != 76

@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
 | `addend` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
@@ -24,7 +26,7 @@ Atomics implementation. Use SDL3's implementation if available, otherwise WIN32 
 
 **Native result:** `int`.
 
-**Call shape [`cute_atomic_add`](../os.lm2#L8672):**
+**Call shape [`cute_atomic_add`](../os.lm2#L10811):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
@@ -42,9 +44,11 @@ Source: [cute_sync.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
 | `expected` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
@@ -54,7 +58,7 @@ Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of 
 
 **Native result:** `int`.
 
-**Call shape [`cute_atomic_cas`](../os.lm2#L8699):**
+**Call shape [`cute_atomic_cas`](../os.lm2#L10838):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
@@ -72,7 +76,9 @@ Source: [cute_sync.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_atomic_get ( cute_atomic_int_t * atomic )
@@ -82,7 +88,7 @@ Atomically fetches the value at `atomic`.
 
 **Native result:** `int`.
 
-**Call shape [`cute_atomic_get`](../os.lm2#L8766):**
+**Call shape [`cute_atomic_get`](../os.lm2#L10905):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_get(input_atomic)
@@ -104,6 +110,8 @@ Source: [cute_sync.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `expected` | `@` | — |
 | `value` | `@` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
 ```
@@ -112,7 +120,7 @@ Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of 
 
 **Native result:** `int`.
 
-**Call shape [`cute_atomic_ptr_cas`](../os.lm2#L8755):**
+**Call shape [`cute_atomic_ptr_cas`](../os.lm2#L10894):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
@@ -132,6 +140,8 @@ Source: [cute_sync.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `atomic` | `@@` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * cute_atomic_ptr_get ( void * * atomic )
 ```
@@ -140,7 +150,7 @@ Atomically fetches the value at `atomic`.
 
 **Native result:** `void *`.
 
-**Call shape [`cute_atomic_ptr_get`](../os.lm2#L8963):**
+**Call shape [`cute_atomic_ptr_get`](../os.lm2#L11102):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
@@ -161,6 +171,8 @@ Source: [cute_sync.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `atomic` | `@@` | — |
 | `value` | `@` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * cute_atomic_ptr_set ( void * * atomic , void * value )
 ```
@@ -169,7 +181,7 @@ Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
 **Native result:** `void *`.
 
-**Call shape [`cute_atomic_ptr_set`](../os.lm2#L8740):**
+**Call shape [`cute_atomic_ptr_set`](../os.lm2#L10879):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
@@ -187,8 +199,10 @@ Source: [cute_sync.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
@@ -198,7 +212,7 @@ Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
 **Native result:** `int`.
 
-**Call shape [`cute_atomic_set`](../os.lm2#L8684):**
+**Call shape [`cute_atomic_set`](../os.lm2#L10823):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
@@ -215,6 +229,8 @@ Source: [cute_sync.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `int`.
 
 ```c
 int cute_cacheline_size ( )
@@ -236,6 +252,8 @@ Source: [cute_sync.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The C declaration does not specify an argument prototype.
 
+**LMX result type:** `int`.
+
 ```c
 int cute_core_count ( )
 ```
@@ -255,6 +273,8 @@ Source: [cute_sync.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `cute_cv_t`.
 
 ```c
 cute_cv_t cute_cv_create ( )
@@ -276,7 +296,7 @@ Source: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | — |
 
 ```c
 void cute_cv_destroy ( cute_cv_t * cv )
@@ -284,7 +304,7 @@ void cute_cv_destroy ( cute_cv_t * cv )
 
 **Native result:** `void`.
 
-**Call shape [`cute_cv_destroy`](../os.lm2#L8793):**
+**Call shape [`cute_cv_destroy`](../os.lm2#L10932):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_destroy(input_cv)
@@ -304,8 +324,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
-| `mutex` | `@c.cute_mutex_t` | — |
+| `cv` | `@cute_cv_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
@@ -315,7 +337,7 @@ Places a thread to wait on the condition variable. Returns 1 on success, zero ot
 
 **Native result:** `int`.
 
-**Call shape [`cute_cv_wait`](../os.lm2#L8712):**
+**Call shape [`cute_cv_wait`](../os.lm2#L10851):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
@@ -333,7 +355,9 @@ Source: [cute_sync.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_cv_wake_all ( cute_cv_t * cv )
@@ -343,7 +367,7 @@ Signals all sleeping threads to wake that are waiting on the condition variable.
 
 **Native result:** `int`.
 
-**Call shape [`cute_cv_wake_all`](../os.lm2#L8778):**
+**Call shape [`cute_cv_wake_all`](../os.lm2#L10917):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_wake_all(input_cv)
@@ -361,7 +385,9 @@ Source: [cute_sync.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_cv_wake_one ( cute_cv_t * cv )
@@ -371,7 +397,7 @@ Signals a single thread to wake that are waiting on the condition variable. Retu
 
 **Native result:** `int`.
 
-**Call shape [`cute_cv_wake_one`](../os.lm2#L8785):**
+**Call shape [`cute_cv_wake_one`](../os.lm2#L10924):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_wake_one(input_cv)
@@ -389,7 +415,9 @@ Source: [cute_sync.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_lock ( cute_mutex_t * mutex )
@@ -399,7 +427,7 @@ Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`cute_lock`](../os.lm2#L8804):**
+**Call shape [`cute_lock`](../os.lm2#L10943):**
 
 ```lm2
 os\thread\cute_sync\cute_lock(input_mutex)
@@ -416,6 +444,8 @@ Source: [cute_sync.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `cute_mutex_t`.
 
 ```c
 cute_mutex_t cute_mutex_create ( )
@@ -437,7 +467,7 @@ Source: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
 
 ```c
 void cute_mutex_destroy ( cute_mutex_t * mutex )
@@ -445,7 +475,7 @@ void cute_mutex_destroy ( cute_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape [`cute_mutex_destroy`](../os.lm2#L8824):**
+**Call shape [`cute_mutex_destroy`](../os.lm2#L10963):**
 
 ```lm2
 os\thread\cute_sync\cute_mutex_destroy(input_mutex)
@@ -464,6 +494,8 @@ The retained source has no individual prose comment for this declaration. The si
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `int`.
 
 ```c
 int cute_ram_size ( )
@@ -485,7 +517,7 @@ Source: [cute_sync.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
@@ -495,7 +527,7 @@ Locks for reading. Many simultaneous readers are allowed.
 
 **Native result:** `void`.
 
-**Call shape [`cute_read_lock`](../os.lm2#L8834):**
+**Call shape [`cute_read_lock`](../os.lm2#L10973):**
 
 ```lm2
 os\thread\cute_sync\cute_read_lock(input_rw)
@@ -513,7 +545,7 @@ Source: [cute_sync.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
@@ -523,7 +555,7 @@ Undoes a single call to `cute_read_lock`.
 
 **Native result:** `void`.
 
-**Call shape [`cute_read_unlock`](../os.lm2#L8840):**
+**Call shape [`cute_read_unlock`](../os.lm2#L10979):**
 
 ```lm2
 os\thread\cute_sync\cute_read_unlock(input_rw)
@@ -540,6 +572,8 @@ Source: [cute_sync.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `cute_rw_lock_t`.
 
 ```c
 cute_rw_lock_t cute_rw_lock_create ( )
@@ -561,7 +595,7 @@ Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
@@ -571,7 +605,7 @@ Destroys the internal semaphores, and mutex.
 
 **Native result:** `void`.
 
-**Call shape [`cute_rw_lock_destroy`](../os.lm2#L8846):**
+**Call shape [`cute_rw_lock_destroy`](../os.lm2#L10985):**
 
 ```lm2
 os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
@@ -591,6 +625,8 @@ Source: [cute_sync.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `initial_count` | `int` | — |
 
+**LMX result type:** `cute_semaphore_t`.
+
 ```c
 cute_semaphore_t cute_semaphore_create ( int initial_count )
 ```
@@ -599,7 +635,7 @@ Creates a semaphore with an initial internal value of `initial_count`. Returns N
 
 **Native result:** `cute_semaphore_t`.
 
-**Call shape [`cute_semaphore_create`](../os.lm2#L8630):**
+**Call shape [`cute_semaphore_create`](../os.lm2#L10769):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_create(input_initial_count)
@@ -617,7 +653,7 @@ Source: [cute_sync.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
 
 ```c
 void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
@@ -625,7 +661,7 @@ void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
 
 **Native result:** `void`.
 
-**Call shape [`cute_semaphore_destroy`](../os.lm2#L8896):**
+**Call shape [`cute_semaphore_destroy`](../os.lm2#L11035):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
@@ -645,7 +681,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_semaphore_post ( cute_semaphore_t * semaphore )
@@ -655,7 +693,7 @@ Automically increments the semaphore's value and then wakes a sleeping thread. R
 
 **Native result:** `int`.
 
-**Call shape [`cute_semaphore_post`](../os.lm2#L8870):**
+**Call shape [`cute_semaphore_post`](../os.lm2#L11009):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_post(input_semaphore)
@@ -673,7 +711,9 @@ Source: [cute_sync.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_semaphore_try ( cute_semaphore_t * semaphore )
@@ -683,7 +723,7 @@ Non-blocking version of `cute_semaphore_wait`. Returns 1 on success, zero otherw
 
 **Native result:** `int`.
 
-**Call shape [`cute_semaphore_try`](../os.lm2#L8876):**
+**Call shape [`cute_semaphore_try`](../os.lm2#L11015):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_try(input_semaphore)
@@ -701,7 +741,9 @@ Source: [cute_sync.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_semaphore_value ( cute_semaphore_t * semaphore )
@@ -709,7 +751,7 @@ int cute_semaphore_value ( cute_semaphore_t * semaphore )
 
 **Native result:** `int`.
 
-**Call shape [`cute_semaphore_value`](../os.lm2#L8881):**
+**Call shape [`cute_semaphore_value`](../os.lm2#L11020):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_value(input_semaphore)
@@ -729,7 +771,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_semaphore_wait ( cute_semaphore_t * semaphore )
@@ -739,7 +783,7 @@ Suspends the calling thread's execution unless the semaphore's value is positive
 
 **Native result:** `int`.
 
-**Call shape [`cute_semaphore_wait`](../os.lm2#L8888):**
+**Call shape [`cute_semaphore_wait`](../os.lm2#L11027):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
@@ -757,9 +801,11 @@ Source: [cute_sync.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.cute_thread_fn` | — |
-| `name` | `c.lmx_bundles_extra_cute_sync_readonly_char_232e6cf982` | — |
+| `func` | `cute_thread_fn` | — |
+| `name` | `const_char_ptr` | — |
 | `udata` | `@` | — |
+
+**LMX result type:** `@cute_thread_t`.
 
 ```c
 cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , void * udata )
@@ -767,7 +813,7 @@ cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , v
 
 **Native result:** `cute_thread_t *`.
 
-**Call shape [`cute_thread_create`](../os.lm2#L8644):**
+**Call shape [`cute_thread_create`](../os.lm2#L10783):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
@@ -787,7 +833,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `@c.cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | — |
 
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
@@ -797,7 +843,7 @@ An optimization, meaning the thread will never have `cute_thread_wait` called on
 
 **Native result:** `void`.
 
-**Call shape [`cute_thread_detach`](../os.lm2#L8929):**
+**Call shape [`cute_thread_detach`](../os.lm2#L11068):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_detach(input_thread)
@@ -815,7 +861,9 @@ Source: [cute_sync.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `@c.cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | — |
+
+**LMX result type:** `cute_thread_id_t`.
 
 ```c
 cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
@@ -823,7 +871,7 @@ cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
 
 **Native result:** `cute_thread_id_t`.
 
-**Call shape [`cute_thread_get_id`](../os.lm2#L8906):**
+**Call shape [`cute_thread_get_id`](../os.lm2#L11045):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_get_id(input_thread)
@@ -842,6 +890,8 @@ The retained source has no individual prose comment for this declaration. The si
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `cute_thread_id_t`.
 
 ```c
 cute_thread_id_t cute_thread_id ( )
@@ -863,7 +913,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thread` | `@c.cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_thread_wait ( cute_thread_t * thread )
@@ -873,7 +925,7 @@ Waits until the thread exits (unless it has already exited), and returns the thr
 
 **Native result:** `int`.
 
-**Call shape [`cute_thread_wait`](../os.lm2#L8918):**
+**Call shape [`cute_thread_wait`](../os.lm2#L11057):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_wait(input_thread)
@@ -891,8 +943,8 @@ Source: [cute_sync.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
-| `func` | `c.lmx_bundles_extra_cute_sync_void_void_de52bd7e9a` | — |
+| `pool` | `@cute_threadpool_t` | — |
+| `func` | `cute_threadpool_add_task_func_callback` | — |
 | `param` | `@` | — |
 
 ```c
@@ -903,7 +955,7 @@ Atomically adds a single task to the internal task stack (FIFO order). The task 
 
 **Native result:** `void`.
 
-**Call shape [`cute_threadpool_add_task`](../os.lm2#L8727):**
+**Call shape [`cute_threadpool_add_task`](../os.lm2#L10866):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
@@ -924,6 +976,8 @@ Source: [cute_sync.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `thread_count` | `int` | — |
 | `mem_ctx` | `@` | — |
 
+**LMX result type:** `@cute_threadpool_t`.
+
 ```c
 cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 ```
@@ -938,7 +992,7 @@ Makes a modest attempt at memory aligning to avoid false sharing, as an optimiza
 
 **Native result:** `cute_threadpool_t *`.
 
-**Call shape [`cute_threadpool_create`](../os.lm2#L8658):**
+**Call shape [`cute_threadpool_create`](../os.lm2#L10797):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
@@ -956,7 +1010,7 @@ Source: [cute_sync.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
@@ -966,7 +1020,7 @@ Cleans up all resources created from `cute_threadpool_create`.
 
 **Native result:** `void`.
 
-**Call shape [`cute_threadpool_destroy`](../os.lm2#L8939):**
+**Call shape [`cute_threadpool_destroy`](../os.lm2#L11078):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_destroy(input_pool)
@@ -984,7 +1038,7 @@ Source: [cute_sync.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
@@ -994,7 +1048,7 @@ Wakes internal threads to perform tasks and immediately returns.
 
 **Native result:** `void`.
 
-**Call shape [`cute_threadpool_kick`](../os.lm2#L8945):**
+**Call shape [`cute_threadpool_kick`](../os.lm2#L11084):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_kick(input_pool)
@@ -1012,7 +1066,7 @@ Source: [cute_sync.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
@@ -1022,7 +1076,7 @@ Wakes internal threads to perform tasks, and waits for all tasks to complete bef
 
 **Native result:** `void`.
 
-**Call shape [`cute_threadpool_kick_and_wait`](../os.lm2#L8952):**
+**Call shape [`cute_threadpool_kick_and_wait`](../os.lm2#L11091):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
@@ -1040,7 +1094,9 @@ Source: [cute_sync.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_trylock ( cute_mutex_t * mutex )
@@ -1050,7 +1106,7 @@ Attempts to lock the mutex without blocking. Returns one if lock was acquired, o
 
 **Native result:** `int`.
 
-**Call shape [`cute_trylock`](../os.lm2#L8810):**
+**Call shape [`cute_trylock`](../os.lm2#L10949):**
 
 ```lm2
 os\thread\cute_sync\cute_trylock(input_mutex)
@@ -1068,7 +1124,9 @@ Source: [cute_sync.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cute_unlock ( cute_mutex_t * mutex )
@@ -1078,7 +1136,7 @@ Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`cute_unlock`](../os.lm2#L8816):**
+**Call shape [`cute_unlock`](../os.lm2#L10955):**
 
 ```lm2
 os\thread\cute_sync\cute_unlock(input_mutex)
@@ -1096,7 +1154,7 @@ Source: [cute_sync.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_write_lock ( cute_rw_lock_t * rw )
@@ -1109,7 +1167,7 @@ Will wait for active readers to call `cute_read_unlock`, or for active writers t
 
 **Native result:** `void`.
 
-**Call shape [`cute_write_lock`](../os.lm2#L8852):**
+**Call shape [`cute_write_lock`](../os.lm2#L10991):**
 
 ```lm2
 os\thread\cute_sync\cute_write_lock(input_rw)
@@ -1127,7 +1185,7 @@ Source: [cute_sync.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )
@@ -1137,7 +1195,7 @@ Undoes a single call to `cute_write_lock`.
 
 **Native result:** `void`.
 
-**Call shape [`cute_write_unlock`](../os.lm2#L8858):**
+**Call shape [`cute_write_unlock`](../os.lm2#L10997):**
 
 ```lm2
 os\thread\cute_sync\cute_write_unlock(input_rw)

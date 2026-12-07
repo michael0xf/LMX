@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibTIFF | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L70852) | Чтение и запись TIFF и вспомогательные преобразования цветовых пространств. |
+| LibTIFF | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80422) | Чтение и запись TIFF и вспомогательные преобразования цветовых пространств. |
 
 ## Содержание
 
@@ -40,11 +40,11 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFReadRGBATile*`: `arg2`, `arg3`, `arg4` | Колонка, строка начала плитки и выходной массив её RGBA-пикселей. |
 | `stop_on_error` | В вариантах Ext включает остановку декодирования при первой ошибке. |
 
-- [`image\tiff\TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L71781)
+- [`image\tiff\TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L81800)
 
   Считайте указанное изображение в растр format ABGR. По умолчанию используйте нижнее левое начало координат для растра.
 
-  **Форма вызова [`TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L71781):**
+  **Форма вызова [`TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L81800):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -56,11 +56,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ba6873cef6396084).
 
-- [`image\tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L71819)
+- [`image\tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L81838)
 
   Считайте указанное изображение в растр format ABGR с учетом указанной ориентации.
 
-  **Форма вызова [`TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L71819):**
+  **Форма вызова [`TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L81838):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -72,11 +72,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_863e3bba3696bc69).
 
-- [`image\tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L72002)
+- [`image\tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L81732)
 
   Считайте все данные из файла и преобразуйте их в форму RGBA. Если это последняя полоса, то она будет содержать только ту часть полосы, которая фактически находится в пространстве изображения. Результат организован снизу вверх.
 
-  **Форма вызова [`TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L72002):**
+  **Форма вызова [`TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L81732):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
@@ -88,9 +88,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4c9231f42126911b).
 
-- [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L72018)
+- [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L81748)
 
-  **Форма вызова [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L72018):**
+  **Форма вызова [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L81748):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
@@ -102,11 +102,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_cd8b457c903fdcb0).
 
-- [`image\tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L71762)
+- [`image\tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L81781)
 
   Считайте данные из файла целиком и преобразуйте их в форму RGBA. Возвращенные данные RGBA организованы снизу вверх по плитке и могут включать обнуленные области, если плитка выходит за пределы изображения.
 
-  **Форма вызова [`TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L71762):**
+  **Форма вызова [`TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L81781):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -118,9 +118,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ff4e3f3b2ecfd4ce).
 
-- [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L71798)
+- [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L81817)
 
-  **Форма вызова [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L71798):**
+  **Форма вызова [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L81817):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
@@ -143,11 +143,11 @@ TIFF можно читать построчно, полосами или пли�
 | `tile`; `x`, `y`, `z`, `s` | Номер плитки либо координаты её начала и номер цветовой плоскости при раздельном хранении каналов. |
 | `buf`, `size` | Выходная память и предел читаемых байтов. ReadEncodedTile декодирует плитку, ReadRawTile читает её сохранённые байты. |
 
-- [`image\tiff\TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L72619)
+- [`image\tiff\TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L82277)
 
   Возвращает ненулевое значение, если файл организован в виде плиток; ноль, если они организованы в виде полос.
 
-  **Форма вызова [`TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L72619):**
+  **Форма вызова [`TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L82277):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsTiled(input_arg1)
@@ -159,11 +159,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_79772dcd77b41f63).
 
-- [`image\tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71925)
+- [`image\tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L81632)
 
   Считайте фрагмент данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
-  **Форма вызова [`TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71925):**
+  **Форма вызова [`TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L81632):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
@@ -175,11 +175,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_319fbd1a381ed05a).
 
-- [`image\tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L71934)
+- [`image\tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L81641)
 
   Считайте фрагмент данных из файла.
 
-  **Форма вызова [`TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L71934):**
+  **Форма вызова [`TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L81641):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
@@ -191,11 +191,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f27dedd1d73e13c9).
 
-- [`image\tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L72185)
+- [`image\tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L81305)
 
   Прочитайте и распакуйте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
-  **Форма вызова [`TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L72185):**
+  **Форма вызова [`TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L81305):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
@@ -218,11 +218,11 @@ TIFF можно читать построчно, полосами или пли�
 | `strip` | Номер полосы изображения. |
 | `buf`, `size` | Выходной буфер и предел чтения в байтах. Encoded декодирует полосу, Raw возвращает сохранённые байты. |
 
-- [`image\tiff\TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71875)
+- [`image\tiff\TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L81582)
 
   Считайте полосу данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
-  **Форма вызова [`TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71875):**
+  **Форма вызова [`TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L81582):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
@@ -234,11 +234,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4ca06bd01fc79f91).
 
-- [`image\tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71884)
+- [`image\tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L81591)
 
   Прочитайте полосу данных из файла.
 
-  **Форма вызова [`TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71884):**
+  **Форма вызова [`TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L81591):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
@@ -262,11 +262,11 @@ TIFF можно читать построчно, полосами или пли�
 | `bp`, `size` | Рабочий входной буфер TIFF и его ёмкость в байтах. |
 | `strile`, `inbuf`, `insize`, `outbuf`, `outsize` | Номер полосы/плитки, её входные закодированные байты и выходной буфер декодирования; оба размера задаются в байтах. |
 
-- [`image\tiff\TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L72415)
+- [`image\tiff\TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L82137)
 
   Возвращает pointer на method чтения файла.
 
-  **Форма вызова [`TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L72415):**
+  **Форма вызова [`TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L82137):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetReadProc(input_arg1)
@@ -278,9 +278,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_cdc2701fa9b2720b).
 
-- [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72680)
+- [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82425)
 
-  **Форма вызова [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72680):**
+  **Форма вызова [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82425):**
 
   ```lm2
   image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
@@ -292,11 +292,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_3d3392e9d73b2725).
 
-- [`image\tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72726)
+- [`image\tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L82471)
 
   Возвращает количество byte, необходимое для хранения полной декодированной и упакованной растровой строки (в отличие от размера ввода-вывода, возвращаемого TIFFScanlineSize, который может быть меньше, если данные хранятся в отдельных плоскостях).
 
-  **Форма вызова [`TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72726):**
+  **Форма вызова [`TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L82471):**
 
   ```lm2
   image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
@@ -308,11 +308,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_11dfc8b0ba97efd3).
 
-- [`image\tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72132)
+- [`image\tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L81252)
 
   Настройте buffer необработанных данных для подготовки к чтению полосы необработанных данных. Если buffer указан как ноль, то библиотека выделяет buffer соответствующего размера. В противном случае клиент должен гарантировать, что buffer достаточно велик для хранения любой отдельной полосы необработанных данных.
 
-  **Форма вызова [`TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72132):**
+  **Форма вызова [`TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L81252):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
@@ -324,11 +324,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b4ffc73dad62de61).
 
-- [`image\tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L71985)
+- [`image\tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L81692)
 
   Используйте предоставленный input buffer (inbuf, insize) и распакуйте его в (outbuf, outsize). Эта function заменяет использование TIFFReadEncodedStrip()/TIFFReadEncodedTile(), когда пользователь может предоставить buffer для входных данных, например, когда он хочет избежать чтения libtiff значений offset/счета строк из array [Strip|Tile][Offsets/ByteCounts]. Содержимое inbuf должно быть доступно для записи (если требуется перестановка bit). Возвращает 1 в случае успеха, 0 в противном случае.
 
-  **Форма вызова [`TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L71985):**
+  **Форма вызова [`TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L81692):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
@@ -340,9 +340,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0aa823f358536136).
 
-- [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L72156)
+- [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L81276)
 
-  **Форма вызова [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L72156):**
+  **Форма вызова [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L81276):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
@@ -365,11 +365,11 @@ TIFF можно читать построчно, полосами или пли�
 | `diroff` | Смещение каталога в файле в байтах. Обычный TIFFReadDirectory переходит к следующему каталогу. |
 | `infoarray` | Описание допустимых тегов пользовательского каталога. |
 
-- [`image\tiff\TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71563)
+- [`image\tiff\TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81436)
 
   Считайте пользовательский каталог по произвольному offset. Код очень похож на TIFFReadDirectory().
 
-  **Форма вызова [`TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71563):**
+  **Форма вызова [`TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81436):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
@@ -381,11 +381,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4cde705b661748e6).
 
-- [`image\tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L72776)
+- [`image\tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L82416)
 
   Считайте следующий каталог TIFF из файла и преобразуйте его во внутренний format. Читаем каталоги последовательно.
 
-  **Форма вызова [`TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L72776):**
+  **Форма вызова [`TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L82416):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadDirectory(input_tif)
@@ -397,11 +397,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e9f0444ab9f7c29e).
 
-- [`image\tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L71529)
+- [`image\tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L81402)
 
   EXIF — это важный частный случай пользовательского IFD, поэтому у нас есть специальная function для его чтения.
 
-  **Форма вызова [`TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L71529):**
+  **Форма вызова [`TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L81402):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
@@ -413,11 +413,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ec3b982d4dd93cb4).
 
-- [`image\tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L71536)
+- [`image\tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L81409)
 
   --: EXIF-GPS Чтение пользовательского каталога как еще один частный случай пользовательского IFD.
 
-  **Форма вызова [`TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L71536):**
+  **Форма вызова [`TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L81409):**
 
   ```lm2
   image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
@@ -439,9 +439,9 @@ TIFF можно читать построчно, полосами или пли�
 | `arg1`, `arg2` | Выходные координаты цветности u′ и v′. |
 | `arg3` | Упакованный индекс цветности для декодирования. |
 
-- [`image\tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L72316)
+- [`image\tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L81942)
 
-  **Форма вызова [`uv_decode`](../../docs/core_catalog/bindings/image.lm2#L72316):**
+  **Форма вызова [`uv_decode`](../../docs/core_catalog/bindings/image.lm2#L81942):**
 
   ```lm2
   image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
@@ -469,11 +469,11 @@ TIFF можно читать построчно, полосами или пли�
 | `tile`; `x`, `y`, `z`, `s` | Номер плитки либо координаты и номер цветовой плоскости. |
 | `data`, `cc`; `buf` | Входная память и число байтов. WriteEncodedTile сжимает исходные отсчёты, WriteRawTile записывает уже закодированные байты; WriteTile принимает полную плитку отсчётов. |
 
-- [`image\tiff\TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71952)
+- [`image\tiff\TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L81659)
 
   Закодируйте предоставленные данные и запишите их в указанную плитку. Должно быть место для данных. function ограничивает отдельные записи в плитку размером плитки, но не проверяет (и не может) проверить, что множественные записи в одну и ту же плитку не записывают больше данных, чем размер плитки.
 
-  **Форма вызова [`TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71952):**
+  **Форма вызова [`TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L81659):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
@@ -485,11 +485,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_617db38a761fd4a2).
 
-- [`image\tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L71962)
+- [`image\tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L81669)
 
   Запишите предоставленные данные в указанную полосу. Должно быть место для данных; мы не проверяем, перекрываются ли полосы!
 
-  **Форма вызова [`TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L71962):**
+  **Форма вызова [`TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L81669):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
@@ -501,11 +501,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_9c328cc646a8e45b).
 
-- [`image\tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L72196)
+- [`image\tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L81316)
 
   Запишите и сжимайте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
-  **Форма вызова [`TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L72196):**
+  **Форма вызова [`TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L81316):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
@@ -528,11 +528,11 @@ TIFF можно читать построчно, полосами или пли�
 | `strip` | Номер записываемой полосы. |
 | `data`, `cc` | Входная память и число байтов. Encoded сжимает исходные отсчёты, Raw записывает готовые закодированные данные. |
 
-- [`image\tiff\TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71900)
+- [`image\tiff\TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L81607)
 
   Закодируйте предоставленные данные и запишите их в указанную полосу.
 
-  **Форма вызова [`TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71900):**
+  **Форма вызова [`TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L81607):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
@@ -544,11 +544,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_6b16e2d9fe14ac5b).
 
-- [`image\tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71909)
+- [`image\tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L81616)
 
   Запишите предоставленные данные в указанную полосу.
 
-  **Форма вызова [`TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71909):**
+  **Форма вызова [`TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L81616):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
@@ -571,11 +571,11 @@ TIFF можно читать построчно, полосами или пли�
 | `buf`, `row`, `sample` | Входные отсчёты строки, номер строки и цветовой плоскости. |
 | `bp`, `size` | Рабочий выходной буфер TIFF и его ёмкость в байтах. |
 
-- [`image\tiff\TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L72421)
+- [`image\tiff\TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L82143)
 
   Возвращает pointer на method записи файла.
 
-  **Форма вызова [`TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L72421):**
+  **Форма вызова [`TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L82143):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
@@ -587,11 +587,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_d7db1f3e93a3fddb).
 
-- [`image\tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72140)
+- [`image\tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L81260)
 
   Настройте buffer необработанных данных, используемый для кодирования.
 
-  **Форма вызова [`TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72140):**
+  **Форма вызова [`TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L81260):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
@@ -603,9 +603,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_96404151f108f5b0).
 
-- [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L72164)
+- [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L81284)
 
-  **Форма вызова [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L72164):**
+  **Форма вызова [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L81284):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
@@ -627,11 +627,11 @@ TIFF можно читать построчно, полосами или пли�
 | `arg1` | Открытый TIFF-файл с подготовленным текущим каталогом. |
 | `TIFFWriteCustomDirectory`: `arg2` | Выходное место для смещения записанного каталога в файле. |
 
-- [`image\tiff\TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72639)
+- [`image\tiff\TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L82297)
 
   Аналогично TIFFWriteDirectory(), но если каталог уже был записан один раз, он перемещается в конец файла, если его размер изменился. Обратите внимание, что это приведет к потере ранее использованного пространства каталога.
 
-  **Форма вызова [`TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72639):**
+  **Форма вызова [`TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L82297):**
 
   ```lm2
   image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
@@ -643,9 +643,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_5f569faf90aca047).
 
-- [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L72237)
+- [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81355)
 
-  **Форма вызова [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L72237):**
+  **Форма вызова [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81355):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
@@ -657,11 +657,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4d69ea5273519ed3).
 
-- [`image\tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72651)
+- [`image\tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L82309)
 
   Записать содержимое текущего каталога в указанный файл. Эта процедура не обрабатывает перезапись каталога с измененной дополнительной памятью.
 
-  **Форма вызова [`TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72651):**
+  **Форма вызова [`TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L82309):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
@@ -684,11 +684,11 @@ TIFF можно читать построчно, полосами или пли�
 | `off` | Новое смещение записи в файле в байтах. |
 | `TIFFWriteCheck`: `arg1`, `arg2`, `arg3` | TIFF-файл, признак записи плитками и имя модуля для диагностического сообщения. |
 
-- [`image\tiff\TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L72763)
+- [`image\tiff\TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L82403)
 
   Библиотека TIFF.
 
-  **Форма вызова [`TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L72763):**
+  **Форма вызова [`TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L82403):**
 
   ```lm2
   image\tiff\libtiff\TIFFFlush(input_tif)
@@ -700,11 +700,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f6195af5dbe83e48).
 
-- [`image\tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L72769)
+- [`image\tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L82409)
 
   Сбросить буферизованные данные в файл.
 
-  **Форма вызова [`TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L72769):**
+  **Форма вызова [`TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L82409):**
 
   ```lm2
   image\tiff\libtiff\TIFFFlushData(input_tif)
@@ -716,11 +716,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_559f8fa69fd607f2).
 
-- [`image\tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L71548)
+- [`image\tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L81421)
 
   Установите текущее offset записи. Это следует использовать только для установки offset к известному предыдущему местоположению (очень осторожно) или к 0, чтобы следующая запись добавлялась в конец файла.
 
-  **Форма вызова [`TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L71548):**
+  **Форма вызова [`TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L81421):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
@@ -732,11 +732,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_faa83f12d3a96423).
 
-- [`image\tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L72102)
+- [`image\tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L81208)
 
   Убедитесь, что файл доступен для записи и что информация о каталоге настроена правильно. При выполнении последнего мы также "freeze" состояние каталога, чтобы важная информация не менялась.
 
-  **Форма вызова [`TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L72102):**
+  **Форма вызова [`TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L81208):**
 
   ```lm2
   image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
@@ -758,9 +758,9 @@ TIFF можно читать построчно, полосами или пли�
 | `arg1`, `arg2` | Входные координаты цветности u′ и v′. |
 | `arg3` | Режим квантования: SGILOGENCODE_NODITHER либо вариант с dithering. Метод возвращает упакованный индекс цветности. |
 
-- [`image\tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L71170)
+- [`image\tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L80861)
 
-  **Форма вызова [`uv_encode`](../../docs/core_catalog/bindings/image.lm2#L71170):**
+  **Форма вызова [`uv_encode`](../../docs/core_catalog/bindings/image.lm2#L80861):**
 
   ```lm2
   image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
@@ -794,11 +794,11 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFAccessTagMethods`/`TIFFGetTagList*`: `arg1`; `tag_index` | TIFF-файл; tag_index выбирает запись в списке дополнительных тегов. |
 | `opts`, `warn_about_unknown_tags` | Настройки открытия и включение предупреждений о неизвестных тегах. |
 
-- [`image\tiff\TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L72662)
+- [`image\tiff\TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L82320)
 
   * Это обеспечивает доступ для чтения/записи к TIFFTagMethods в structure TIFF * для кода приложения без предоставления доступа к частной * structure TIFF.
 
-  **Форма вызова [`TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L72662):**
+  **Форма вызова [`TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L82320):**
 
   ```lm2
   image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
@@ -810,9 +810,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_dca1c65fad6c17d4).
 
-- [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L70911)
+- [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L82552)
 
-  **Форма вызова [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L70911):**
+  **Форма вызова [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L82552):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldDataType(input_arg1)
@@ -824,9 +824,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_5b670b232d17c9f4).
 
-- [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L70938)
+- [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L82570)
 
-  **Форма вызова [`TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L70938):**
+  **Форма вызова [`TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L82570):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
@@ -838,9 +838,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_23a61b4e5c0db6ca).
 
-- [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L70920)
+- [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L82561)
 
-  **Форма вызова [`TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L70920):**
+  **Форма вызова [`TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L82561):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldName(input_arg1)
@@ -852,9 +852,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_913e1579e5066dd2).
 
-- [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L70943)
+- [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L82575)
 
-  **Форма вызова [`TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L70943):**
+  **Форма вызова [`TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L82575):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
@@ -866,11 +866,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_8489bb758c25b9d5).
 
-- [`image\tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L70955)
+- [`image\tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L82587)
 
   Возвращает размер parameter count функций TIFFSetField() и TIFFGetField(), а также, если это необходимо: 0=none, 2=uint16_t, 4=uint32_t
 
-  **Форма вызова [`TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L70955):**
+  **Форма вызова [`TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L82587):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
@@ -882,11 +882,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_5230f1cf4da420d7).
 
-- [`image\tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L70963)
+- [`image\tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L82595)
 
   Возвращает размер внутренней памяти TIFFSetGetFieldType в byte. TIFFSetField() и TIFFGetField() должны предоставить соответствующий parameter. Заменяет внутренние function _TIFFDataSize() и _TIFFSetGetFieldSize() на доступную теперь внешнюю function TIFFFieldSetGetSize().
 
-  **Форма вызова [`TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L70963):**
+  **Форма вызова [`TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L82595):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
@@ -898,9 +898,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e14f409ed493cebb).
 
-- [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L70929)
+- [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L82609)
 
-  **Форма вызова [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L70929):**
+  **Форма вызова [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L82609):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldTag(input_arg1)
@@ -912,9 +912,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_a32cf226c4f86d2c).
 
-- [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L71459)
+- [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L81161)
 
-  **Форма вызова [`TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L71459):**
+  **Форма вызова [`TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L81161):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
@@ -926,9 +926,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_2fc87dccb6479729).
 
-- [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L71575)
+- [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L81460)
 
-  **Форма вызова [`TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L71575):**
+  **Форма вызова [`TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L81460):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
@@ -940,9 +940,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_1945b6f1842bfd18).
 
-- [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L71692)
+- [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L81565)
 
-  **Форма вызова [`TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L71692):**
+  **Форма вызова [`TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L81565):**
 
   ```lm2
   image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
@@ -970,11 +970,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b4fcd502ccb905ce).
 
-- [`image\tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L72589)
+- [`image\tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L82247)
 
   * Материалы, связанные с обработкой тегов и созданием пользовательских тегов.
 
-  **Форма вызова [`TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L72589):**
+  **Форма вызова [`TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L82247):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
@@ -986,9 +986,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_1b9d32b0a518e2f2).
 
-- [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L72086)
+- [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L81192)
 
-  **Форма вызова [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L72086):**
+  **Форма вызова [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L81192):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
@@ -1000,9 +1000,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_6e8a6abc74f90ea2).
 
-- [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L71447)
+- [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L81126)
 
-  **Форма вызова [`TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L71447):**
+  **Форма вызова [`TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L81126):**
 
   ```lm2
   image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
@@ -1014,11 +1014,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ecc289faeb7dc23e).
 
-- [`image\tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L71341)
+- [`image\tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L81005)
 
   Должно ли выдаваться предупреждение при обнаружении неизвестного тега. По умолчанию — FALSE, поскольку libtiff 4.7.1.
 
-  **Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L71341):**
+  **Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L81005):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
@@ -1038,9 +1038,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ab3690704a5f8f8a).
 
-- [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L70901)
+- [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L80561)
 
-  **Форма вызова [`TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L70901):**
+  **Форма вызова [`TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L80561):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
@@ -1052,11 +1052,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0e36a2e402132539).
 
-- [`image\tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L71587)
+- [`image\tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L81449)
 
   Очистите содержимое field во внутренней structure.
 
-  **Форма вызова [`TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L71587):**
+  **Форма вызова [`TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L81449):**
 
   ```lm2
   image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
@@ -1068,11 +1068,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_80116722000e87e3).
 
-- [`image\tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L71850)
+- [`image\tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L81906)
 
   Как TIFFGetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
-  **Форма вызова [`TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L71850):**
+  **Форма вызова [`TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L81906):**
 
   ```lm2
   image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
@@ -1084,11 +1084,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_6e9f2e354f94add4).
 
-- [`image\tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L71858)
+- [`image\tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L81914)
 
   Аналогично TIFFGetField, но возвращает любое значение по умолчанию, если тег отсутствует в каталоге.
 
-  **Форма вызова [`TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L71858):**
+  **Форма вызова [`TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L81914):**
 
   ```lm2
   image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
@@ -1100,11 +1100,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c10f304ef092d5dd).
 
-- [`image\tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L71835)
+- [`image\tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L81891)
 
   Подобно TIFFSetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
-  **Форма вызова [`TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L71835):**
+  **Форма вызова [`TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L81891):**
 
   ```lm2
   image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
@@ -1116,9 +1116,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e0de4c18a277a747).
 
-- [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L70948)
+- [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L82580)
 
-  **Форма вызова [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L70948):**
+  **Форма вызова [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L82580):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
@@ -1130,9 +1130,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0c2100868675643c).
 
-- [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L70968)
+- [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L82600)
 
-  **Форма вызова [`TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L70968):**
+  **Форма вызова [`TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L82600):**
 
   ```lm2
   image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
@@ -1158,11 +1158,11 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFPrintDirectory`: `arg2`, `arg3` | Выходной поток и флаги состава печатаемой информации. |
 | `strile`, `pbErr` | Номер полосы/плитки для запроса её смещения и выходной признак ошибки. |
 
-- [`image\tiff\TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L72537)
+- [`image\tiff\TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L82195)
 
   Подобно TIFFWriteDirectory(), записывает каталог, но оставляет все structure данных в memory, чтобы их можно было записать снова. Это сделает частично записанный файл TIFF доступным для чтения до его успешного завершения/закрытия.
 
-  **Форма вызова [`TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L72537):**
+  **Форма вызова [`TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L82195):**
 
   ```lm2
   image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
@@ -1174,9 +1174,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_5ee4b887845d9bf6).
 
-- [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71433)
+- [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81328)
 
-  **Форма вызова [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71433):**
+  **Форма вызова [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81328):**
 
   ```lm2
   image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
@@ -1188,11 +1188,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_6bf1c0aec1268038).
 
-- [`image\tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L72543)
+- [`image\tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L82201)
 
   Настройка нового каталога. Должны ли мы автоматически вызывать TIFFWriteDirectory(), если текущий грязный?
 
-  **Форма вызова [`TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L72543):**
+  **Форма вызова [`TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L82201):**
 
   ```lm2
   image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
@@ -1204,9 +1204,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_23b071c619d9eab0).
 
-- [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L72548)
+- [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L82206)
 
-  **Форма вызова [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L72548):**
+  **Форма вызова [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L82206):**
 
   ```lm2
   image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
@@ -1218,11 +1218,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_5a11271476b2fbd4).
 
-- [`image\tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L72554)
+- [`image\tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L82212)
 
   Создает каталог EXIF GPS custom.
 
-  **Форма вызова [`TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L72554):**
+  **Форма вызова [`TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L82212):**
 
   ```lm2
   image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
@@ -1234,11 +1234,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_38b3ee78405a08cc).
 
-- [`image\tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L72525)
+- [`image\tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L82384)
 
   Возвращает offset файла текущего каталога.
 
-  **Форма вызова [`TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L72525):**
+  **Форма вызова [`TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L82384):**
 
   ```lm2
   image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
@@ -1250,11 +1250,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_20a04f8ee4e0230f).
 
-- [`image\tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L72471)
+- [`image\tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L82330)
 
   Возвращает index текущего каталога.
 
-  **Форма вызова [`TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L72471):**
+  **Форма вызова [`TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L82330):**
 
   ```lm2
   image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
@@ -1266,11 +1266,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_868688993e9bc2fe).
 
-- [`image\tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L72671)
+- [`image\tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L82393)
 
   Освободите storage, связанное с каталогом.
 
-  **Форма вызова [`TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L72671):**
+  **Форма вызова [`TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L82393):**
 
   ```lm2
   image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
@@ -1282,11 +1282,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_8689ece2a64e6379).
 
-- [`image\tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L71655)
+- [`image\tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L81528)
 
   Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
-  **Форма вызова [`TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L71655):**
+  **Форма вызова [`TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L81528):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
@@ -1298,11 +1298,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_7875a8ce1a075a56).
 
-- [`image\tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L72041)
+- [`image\tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L81715)
 
   Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
-  **Форма вызова [`TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L72041):**
+  **Форма вызова [`TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L81715):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
@@ -1314,11 +1314,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b4d8378c3f655c3c).
 
-- [`image\tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L72631)
+- [`image\tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L82289)
 
   Возвращает указание того, находимся ли мы в последнем каталоге файла.
 
-  **Форма вызова [`TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L72631):**
+  **Форма вызова [`TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L82289):**
 
   ```lm2
   image\tiff\libtiff\TIFFLastDirectory(input_arg1)
@@ -1330,11 +1330,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_86ece1600e0f5b9e).
 
-- [`image\tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L72210)
+- [`image\tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L81222)
 
   Распечатайте содержимое текущего каталога в указанный файловый stream stdio.
 
-  **Форма вызова [`TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L72210):**
+  **Форма вызова [`TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L81222):**
 
   ```lm2
   image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
@@ -1346,11 +1346,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f9e78e8d853eec90).
 
-- [`image\tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L71495)
+- [`image\tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L81368)
 
   Установите n-й каталог в качестве текущего каталога. NB: Номера каталогов начинаются с 0.
 
-  **Форма вызова [`TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L71495):**
+  **Форма вызова [`TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L81368):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
@@ -1362,11 +1362,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ab883e94cc4792b6).
 
-- [`image\tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L72055)
+- [`image\tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L81928)
 
   Установите текущий каталог как каталог, расположенный по указанному offset файла. Этот интерфейс используется в основном для доступа к каталогам, связанным с тегом SubIFD (например, миниатюрам изображений).
 
-  **Форма вызова [`TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L72055):**
+  **Форма вызова [`TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L81928):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
@@ -1378,11 +1378,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f7611985755f4d20).
 
-- [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L71503)
+- [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L81376)
 
   Отсоедините указанный каталог от цепочки каталогов. Примечание. Первый каталог начинается с номера dirn=1. Это отличается от TIFFSetDirectory(), где первый каталог начинается с нуля.
 
-  **Форма вызова [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L71503):**
+  **Форма вызова [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L81376):**
 
   ```lm2
   image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
@@ -1404,11 +1404,11 @@ TIFF можно читать построчно, полосами или пли�
 | `tif`; `arg1` у одноаргументных TIFF-методов | Открытый TIFF-файл и его текущий каталог изображения. |
 | `strile`, `pbErr` | Номер полосы/плитки и выходной признак ошибки при чтении её размера. Методы Defer/Force управляют моментом записи таблиц для данного TIFF. |
 
-- [`image\tiff\TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72563)
+- [`image\tiff\TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L82221)
 
   Это расширенная function записи, которую необходимо использовать в определенной последовательности и обычно вместе с TIFFForceStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — изменить расположение array [Strip/Tile][Offsets/ByteCounts] в файле. Точнее, при вызове TIFFWriteCheck() записи тегов для этих array будут записаны с type = count = offset = 0 в качестве временного значения.
 
-  **Форма вызова [`TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72563):**
+  **Форма вызова [`TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L82221):**
 
   ```lm2
   image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
@@ -1420,11 +1420,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_3f451298305ee3fb).
 
-- [`image\tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72577)
+- [`image\tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L82235)
 
   Это расширенная function записи, которую необходимо использовать в определенной последовательности и вместе с TIFFDeferStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — принудительно записать array [Strip/Tile][Offsets/ByteCounts] в конец файла, когда они еще не были перезаписаны.
 
-  **Форма вызова [`TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72577):**
+  **Форма вызова [`TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L82235):**
 
   ```lm2
   image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
@@ -1436,11 +1436,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b15fa1d0e83e876a).
 
-- [`image\tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L71648)
+- [`image\tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L81521)
 
   Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
-  **Форма вызова [`TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L71648):**
+  **Форма вызова [`TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L81521):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
@@ -1452,11 +1452,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_415a7315472816f7).
 
-- [`image\tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L72033)
+- [`image\tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L81707)
 
   Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
-  **Форма вызова [`TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L72033):**
+  **Форма вызова [`TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L81707):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
@@ -1483,11 +1483,11 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFDefaultTileSize`: `arg2`, `arg3` | Изменяемые ширина и высота плитки: метод приводит предложенные размеры к подходящим значениям. |
 | `request`, `nrows`, `strip` | Желаемый размер полосы в строках, число строк для расчёта объёма либо номер уже записанной полосы. Методы Size возвращают требуемое число байтов. |
 
-- [`image\tiff\TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L71744)
+- [`image\tiff\TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L81857)
 
   Проверьте координату (x,y,z,s) по границам изображения.
 
-  **Форма вызова [`TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L71744):**
+  **Форма вызова [`TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L81857):**
 
   ```lm2
   image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
@@ -1499,11 +1499,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_d7d9a70488e0fc69).
 
-- [`image\tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L71707)
+- [`image\tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L81763)
 
   Вычислите, в какой полосе находится значение (строка, выборка).
 
-  **Форма вызова [`TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L71707):**
+  **Форма вызова [`TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L81763):**
 
   ```lm2
   image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
@@ -1515,11 +1515,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_843d1824801f5d1f).
 
-- [`image\tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L71726)
+- [`image\tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L81875)
 
   Вычислите, в какой плитке находится значение (x,y,z,s).
 
-  **Форма вызова [`TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L71726):**
+  **Форма вызова [`TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L81875):**
 
   ```lm2
   image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
@@ -1531,11 +1531,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e7ff8f0f575ff3c8).
 
-- [`image\tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L72497)
+- [`image\tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L82356)
 
   Возвращает текущую строку, читаемую/записываемую.
 
-  **Форма вызова [`TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L72497):**
+  **Форма вызова [`TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L82356):**
 
   ```lm2
   image\tiff\libtiff\TIFFCurrentRow(input_arg1)
@@ -1547,11 +1547,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_7887e78c9af88c88).
 
-- [`image\tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L72503)
+- [`image\tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L82362)
 
   Возвратная токовая полоса.
 
-  **Форма вызова [`TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L72503):**
+  **Форма вызова [`TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L82362):**
 
   ```lm2
   image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
@@ -1563,11 +1563,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_30d158839436359e).
 
-- [`image\tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L72710)
+- [`image\tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L82455)
 
   Вернуть текущую плитку.
 
-  **Форма вызова [`TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L72710):**
+  **Форма вызова [`TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L82455):**
 
   ```lm2
   image\tiff\libtiff\TIFFCurrentTile(input_tif)
@@ -1579,11 +1579,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_271b4d4a42e5ff5b).
 
-- [`image\tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L71636)
+- [`image\tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L81509)
 
   Вычислите размер полосы по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то размер полосы выбираем согласно определенной эвристике.
 
-  **Форма вызова [`TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L71636):**
+  **Форма вызова [`TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L81509):**
 
   ```lm2
   image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
@@ -1595,11 +1595,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_7f9680242e78a362).
 
-- [`image\tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L72225)
+- [`image\tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L81343)
 
   Вычислите размер плитки по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то мы выбираем размер согласно определенной эвристике.
 
-  **Форма вызова [`TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L72225):**
+  **Форма вызова [`TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L81343):**
 
   ```lm2
   image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
@@ -1611,11 +1611,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b1cf2f88c39b7d4e).
 
-- [`image\tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L72441)
+- [`image\tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L82163)
 
   Возвращает pointer на method запроса размера файла.
 
-  **Форма вызова [`TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L72441):**
+  **Форма вызова [`TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L82163):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
@@ -1627,11 +1627,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_792bd1bd025a65c6).
 
-- [`image\tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L72477)
+- [`image\tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L82336)
 
   Подсчитайте количество каталогов в файле.
 
-  **Форма вызова [`TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L72477):**
+  **Форма вызова [`TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L82336):**
 
   ```lm2
   image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
@@ -1643,11 +1643,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c3255f8fc70ac1b8).
 
-- [`image\tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L72509)
+- [`image\tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L82368)
 
   Вычислите, сколько полосок в изображении.
 
-  **Форма вызова [`TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L72509):**
+  **Форма вызова [`TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L82368):**
 
   ```lm2
   image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
@@ -1659,11 +1659,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_d4b9df1ecb67ba36).
 
-- [`image\tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L72515)
+- [`image\tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L82374)
 
   Вычислите, сколько плиток в изображении.
 
-  **Форма вызова [`TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L72515):**
+  **Форма вызова [`TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L82374):**
 
   ```lm2
   image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
@@ -1675,9 +1675,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_fe0f060a176adfa4).
 
-- [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L71666)
+- [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L81539)
 
-  **Форма вызова [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L71666):**
+  **Форма вызова [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L81539):**
 
   ```lm2
   image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
@@ -1689,11 +1689,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_3eac30a68537a58c).
 
-- [`image\tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71678)
+- [`image\tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L81551)
 
   Вычислите # byte в необработанной полосе.
 
-  **Форма вызова [`TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71678):**
+  **Форма вызова [`TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L81551):**
 
   ```lm2
   image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
@@ -1705,9 +1705,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_953253e1220d3ca5).
 
-- [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72685)
+- [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82430)
 
-  **Форма вызова [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72685):**
+  **Форма вызова [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82430):**
 
   ```lm2
   image\tiff\libtiff\TIFFScanlineSize(input_tif)
@@ -1719,11 +1719,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_041f379714864404).
 
-- [`image\tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72735)
+- [`image\tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L82480)
 
   Возвращает количество byte для чтения/записи при вызове одной из процедур ввода-вывода, ориентированных на строку сканирования. Обратите внимание, что это число может быть 1/выборок на пиксель, если данные хранятся в виде отдельных плоскостей. ScanlineSize в случае YCbCrSubsampling определяется как размер полосы, разделенный на высоту полосы, т. е. размер пакета вертикальных строк подвыборки, разделенный на вертикальную подвыборку. Таким образом, это должно иметь смысл при умножении на кратное значение вертикальной подвыборки.
 
-  **Форма вызова [`TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72735):**
+  **Форма вызова [`TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L82480):**
 
   ```lm2
   image\tiff\libtiff\TIFFScanlineSize64(input_tif)
@@ -1735,9 +1735,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_1a6ec3c9113a2c9e).
 
-- [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L72644)
+- [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L82302)
 
-  **Форма вызова [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L72644):**
+  **Форма вызова [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L82302):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetupStrips(input_arg1)
@@ -1749,9 +1749,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0a27f26c3b2c3576).
 
-- [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L72690)
+- [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L82435)
 
-  **Форма вызова [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L72690):**
+  **Форма вызова [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L82435):**
 
   ```lm2
   image\tiff\libtiff\TIFFStripSize(input_tif)
@@ -1763,11 +1763,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_41e4d8a19c0c0dc0).
 
-- [`image\tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L72741)
+- [`image\tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L82486)
 
   Вычислите # byte в полосе (выровненной по строкам).
 
-  **Форма вызова [`TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L72741):**
+  **Форма вызова [`TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L82486):**
 
   ```lm2
   image\tiff\libtiff\TIFFStripSize64(input_tif)
@@ -1779,9 +1779,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_aae128034e23d557).
 
-- [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L72695)
+- [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L82440)
 
-  **Форма вызова [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L72695):**
+  **Форма вызова [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L82440):**
 
   ```lm2
   image\tiff\libtiff\TIFFTileRowSize(input_tif)
@@ -1793,11 +1793,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_8b7337419c298b30).
 
-- [`image\tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L72747)
+- [`image\tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L82492)
 
   Вычислите # byte в каждой строке плитки.
 
-  **Форма вызова [`TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L72747):**
+  **Форма вызова [`TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L82492):**
 
   ```lm2
   image\tiff\libtiff\TIFFTileRowSize64(input_tif)
@@ -1809,9 +1809,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_8196b5263367e9b0).
 
-- [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L72700)
+- [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L82445)
 
-  **Форма вызова [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L72700):**
+  **Форма вызова [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L82445):**
 
   ```lm2
   image\tiff\libtiff\TIFFTileSize(input_tif)
@@ -1823,11 +1823,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f3d03e38144f0933).
 
-- [`image\tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L72753)
+- [`image\tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L82498)
 
   Вычислите # byte в плитке, выровненной по строкам.
 
-  **Форма вызова [`TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L72753):**
+  **Форма вызова [`TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L82498):**
 
   ```lm2
   image\tiff\libtiff\TIFFTileSize64(input_tif)
@@ -1839,9 +1839,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_1f5dab2d7c1602eb).
 
-- [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L71598)
+- [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L81471)
 
-  **Форма вызова [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L71598):**
+  **Форма вызова [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L81471):**
 
   ```lm2
   image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
@@ -1853,11 +1853,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_58e8ca0381008125).
 
-- [`image\tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71616)
+- [`image\tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L81489)
 
   Вычислите # byte в полосе переменной высоты с выравниванием по строкам.
 
-  **Форма вызова [`TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71616):**
+  **Форма вызова [`TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L81489):**
 
   ```lm2
   image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
@@ -1869,9 +1869,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ca5bede6ba017b51).
 
-- [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L71604)
+- [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L81477)
 
-  **Форма вызова [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L71604):**
+  **Форма вызова [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L81477):**
 
   ```lm2
   image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
@@ -1883,11 +1883,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c80a3d2af5e14b65).
 
-- [`image\tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L71623)
+- [`image\tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L81496)
 
   Вычислите # byte в плитке переменной длины с выравниванием по строкам.
 
-  **Форма вызова [`TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L71623):**
+  **Форма вызова [`TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L81496):**
 
   ```lm2
   image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
@@ -1920,11 +1920,11 @@ TIFF можно читать построчно, полосами или пли�
 | `LogL10fromY`/`LogL16fromY`: `arg1`, `arg2`; `LogL*toY`: `arg1` | FromY принимает яркость Y и режим quantization/dithering; ToY принимает упакованное LogL-значение и возвращает яркость. |
 | `LogLuv*fromXYZ`: `arg1`, `arg2`; `LogLuv*toXYZ`: `arg1`, `arg2` | FromXYZ принимает массив XYZ и режим quantization/dithering, возвращая упакованный цвет. ToXYZ принимает упакованный цвет и записывает выходной массив XYZ. |
 
-- [`image\tiff\TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71233)
+- [`image\tiff\TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L80946)
 
   Выделите structure состояний преобразования и создайте таблицы look_up для преобразований Yr,Yb,Yg <=> r,g,b.
 
-  **Форма вызова [`TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71233):**
+  **Форма вызова [`TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L80946):**
 
   ```lm2
   image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -1936,11 +1936,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_2a83eef3b8fde6e7).
 
-- [`image\tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L71255)
+- [`image\tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L80968)
 
   Преобразование значения цвета из пространства CIE L*a*b* 1976 в CIE XYZ..
 
-  **Форма вызова [`TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L71255):**
+  **Форма вызова [`TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L80968):**
 
   ```lm2
   image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1952,9 +1952,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_600338a7ca3e5721).
 
-- [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L71357)
+- [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L81048)
 
-  **Форма вызова [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L71357):**
+  **Форма вызова [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L81048):**
 
   ```lm2
   image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1966,9 +1966,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_42836e305fd73d7b).
 
-- [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L72820)
+- [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L82542)
 
-  **Форма вызова [`TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L72820):**
+  **Форма вызова [`TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L82542):**
 
   ```lm2
   image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
@@ -1980,9 +1980,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_2372a73a4af01b09).
 
-- [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L71373)
+- [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L81064)
 
-  **Форма вызова [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L71373):**
+  **Форма вызова [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L81064):**
 
   ```lm2
   image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1994,9 +1994,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_327d51e00922fa33).
 
-- [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L71421)
+- [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L81112)
 
-  **Форма вызова [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L71421):**
+  **Форма вызова [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L81112):**
 
   ```lm2
   image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
@@ -2008,9 +2008,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c3b86d9dcf1f64f7).
 
-- [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L72281)
+- [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L82037)
 
-  **Форма вызова [`TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L72281):**
+  **Форма вызова [`TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L82037):**
 
   ```lm2
   image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
@@ -2022,9 +2022,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_141fc35b342c54e2).
 
-- [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L72302)
+- [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L81953)
 
-  **Форма вызова [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L72302):**
+  **Форма вызова [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L81953):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
@@ -2036,9 +2036,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c75172a049f460f0).
 
-- [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L72327)
+- [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L81993)
 
-  **Форма вызова [`TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L72327):**
+  **Форма вызова [`TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L81993):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
@@ -2050,9 +2050,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_484c1f4b618834e4).
 
-- [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L72259)
+- [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L82015)
 
-  **Форма вызова [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L72259):**
+  **Форма вызова [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L82015):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
@@ -2064,9 +2064,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e4ee8b9e92d256d7).
 
-- [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L72270)
+- [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L82026)
 
-  **Форма вызова [`TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L72270):**
+  **Форма вызова [`TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L82026):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
@@ -2078,9 +2078,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_516882ab55283a80).
 
-- [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L72248)
+- [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L82004)
 
-  **Форма вызова [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L72248):**
+  **Форма вызова [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L82004):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
@@ -2092,9 +2092,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_9d52ebecbf3326b4).
 
-- [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L72291)
+- [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L82047)
 
-  **Форма вызова [`TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L72291):**
+  **Форма вызова [`TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L82047):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
@@ -2106,9 +2106,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_227d656ebd7432f7).
 
-- [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L72857)
+- [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L82618)
 
-  **Форма вызова [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L72857):**
+  **Форма вызова [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L82618):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabDouble(input_arg1)
@@ -2120,9 +2120,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_cf72dd17e4edf009).
 
-- [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L72866)
+- [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L82627)
 
-  **Форма вызова [`TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L72866):**
+  **Форма вызова [`TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L82627):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabFloat(input_arg1)
@@ -2134,9 +2134,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e2b5499b719023a9).
 
-- [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L72839)
+- [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L82646)
 
-  **Форма вызова [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L72839):**
+  **Форма вызова [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L82646):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabLong(input_arg1)
@@ -2148,9 +2148,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0b8054fd0565a9de).
 
-- [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L72848)
+- [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L82655)
 
-  **Форма вызова [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L72848):**
+  **Форма вызова [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L82655):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabLong8(input_arg1)
@@ -2162,11 +2162,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4173a3c9b4de31e9).
 
-- [`image\tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L72830)
+- [`image\tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L82637)
 
   TIFF Поддержка замены bit и byte библиотеки.
 
-  **Форма вызова [`TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L72830):**
+  **Форма вызова [`TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L82637):**
 
   ```lm2
   image\tiff\libtiff\TIFFSwabShort(input_arg1)
@@ -2178,11 +2178,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_734fa8948d2118f0).
 
-- [`image\tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L71277)
+- [`image\tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L80931)
 
   Преобразуйте значение цвета из пространства XYZ в RGB.
 
-  **Форма вызова [`TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L71277):**
+  **Форма вызова [`TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L80931):**
 
   ```lm2
   image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2194,11 +2194,11 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b89f3b03741355b3).
 
-- [`image\tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71409)
+- [`image\tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L81079)
 
   Инициализируйте таблицы преобразования YCbCr->RGB. Преобразование производится согласно спецификации 6.0:
 
-  **Форма вызова [`TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71409):**
+  **Форма вызова [`TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L81079):**
 
   ```lm2
   image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -2210,9 +2210,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_64f7e6315e64ab2c).
 
-- [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L71394)
+- [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L81100)
 
-  **Форма вызова [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L71394):**
+  **Форма вызова [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L81100):**
 
   ```lm2
   image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -2224,9 +2224,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_03f7623eee27e85d).
 
-- [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L72356)
+- [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L81982)
 
-  **Форма вызова [`XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L72356):**
+  **Форма вызова [`XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L81982):**
 
   ```lm2
   image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
@@ -2238,9 +2238,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_34f84cf4f4f0c972).
 
-- [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L71182)
+- [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L80873)
 
-  **Форма вызова [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L71182):**
+  **Форма вызова [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L80873):**
 
   ```lm2
   image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
@@ -2252,7 +2252,7 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_eeec952f04222238).
 
-- [`image\tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L71021)
+- [`image\tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L80743)
 
   **Пример LMX:**
 
@@ -2262,7 +2262,7 @@ TIFF можно читать построчно, полосами или пли�
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L71021):**
+  **Форма вызова [`LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L80743):**
 
   ```lm2
   image\tiff\libtiff\LogL10toY(input_arg1)
@@ -2274,9 +2274,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_a5bc24f63861b7ce).
 
-- [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L71188)
+- [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L80879)
 
-  **Форма вызова [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L71188):**
+  **Форма вызова [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L80879):**
 
   ```lm2
   image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
@@ -2288,9 +2288,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_6a8196a96eae671d).
 
-- [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L71026)
+- [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L80748)
 
-  **Форма вызова [`LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L71026):**
+  **Форма вызова [`LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L80748):**
 
   ```lm2
   image\tiff\libtiff\LogL16toY(input_arg1)
@@ -2302,9 +2302,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4fca2cdd7ed0edba).
 
-- [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72339)
+- [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81965)
 
-  **Форма вызова [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72339):**
+  **Форма вызова [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81965):**
 
   ```lm2
   image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
@@ -2316,9 +2316,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_5db8d9a7cc3299ac).
 
-- [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71150)
+- [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82072)
 
-  **Форма вызова [`LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71150):**
+  **Форма вызова [`LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82072):**
 
   ```lm2
   image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
@@ -2330,9 +2330,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_106d81dd4e0dadd6).
 
-- [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72345)
+- [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81971)
 
-  **Форма вызова [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72345):**
+  **Форма вызова [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81971):**
 
   ```lm2
   image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
@@ -2344,9 +2344,9 @@ TIFF можно читать построчно, полосами или пли�
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f4445094569745d7).
 
-- [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71156)
+- [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82078)
 
-  **Форма вызова [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71156):**
+  **Форма вызова [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82078):**
 
   ```lm2
   image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
@@ -2390,7 +2390,7 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
 Проверка ожидает нативный результат: `0.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2415,11 +2415,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 | `handler`, `errorhandler_user_data`, `warnhandler_user_data` | Обработчик ошибки/предупреждения и данные, которые ему будут передаваться. |
 | `max_single_mem_alloc`, `max_cumulated_mem_alloc` | Предел одной операции выделения памяти и суммарного выделения, в байтах. |
 
-- [`image\tiff\TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L72787)
+- [`image\tiff\TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L82509)
 
   Вспомогательная function для освобождения structure TIFF. Данная structure будет полностью освобождена, поэтому вам следует сохранить handle открытого файла и pointer на процедуру закрытия во внешних переменных перед вызовом _TIFFCleanup(), если они вам понадобятся для закрытия файла.
 
-  **Форма вызова [`TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L72787):**
+  **Форма вызова [`TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L82509):**
 
   ```lm2
   image\tiff\libtiff\TIFFCleanup(input_tif)
@@ -2431,9 +2431,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_dbb674a8e648e521).
 
-- [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L71054)
+- [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L80790)
 
-  **Форма вызова [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L71054):**
+  **Форма вызова [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L80790):**
 
   ```lm2
   image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
@@ -2445,9 +2445,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_af73a2540ee87539).
 
-- [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71084)
+- [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80820)
 
-  **Форма вызова [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71084):**
+  **Форма вызова [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80820):**
 
   ```lm2
   image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
@@ -2459,11 +2459,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_3ef190a6aebffb71).
 
-- [`image\tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L72487)
+- [`image\tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L82346)
 
   Вернуть клиентские данные открытого файла.
 
-  **Форма вызова [`TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L72487):**
+  **Форма вызова [`TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L82346):**
 
   ```lm2
   image\tiff\libtiff\TIFFClientdata(input_arg1)
@@ -2475,11 +2475,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b4cedcf31d41fe72).
 
-- [`image\tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L72793)
+- [`image\tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L82515)
 
   Закройте ранее открытый файл TIFF.
 
-  **Форма вызова [`TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L72793):**
+  **Форма вызова [`TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L82515):**
 
   ```lm2
   image\tiff\libtiff\TIFFClose(input_tif)
@@ -2491,9 +2491,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_29dfd2be8f6a5fce).
 
-- [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L71202)
+- [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L80893)
 
-  **Форма вызова [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L71202):**
+  **Форма вызова [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L80893):**
 
   ```lm2
   image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
@@ -2505,9 +2505,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b679ebb18f145e9c).
 
-- [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71218)
+- [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80909)
 
-  **Форма вызова [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71218):**
+  **Форма вызова [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80909):**
 
   ```lm2
   image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
@@ -2519,11 +2519,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_409086e7d13acead).
 
-- [`image\tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L72461)
+- [`image\tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L82183)
 
   Вернуть имя открытого файла.
 
-  **Форма вызова [`TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L72461):**
+  **Форма вызова [`TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L82183):**
 
   ```lm2
   image\tiff\libtiff\TIFFFileName(input_arg1)
@@ -2535,11 +2535,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_90a5af98a126e695).
 
-- [`image\tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L72569)
+- [`image\tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L82227)
 
   Возвращает descriptor ввода-вывода открытого файла.
 
-  **Форма вызова [`TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L72569):**
+  **Форма вызова [`TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L82227):**
 
   ```lm2
   image\tiff\libtiff\TIFFFileno(input_arg1)
@@ -2551,9 +2551,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_8529c80af56ed092).
 
-- [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L71482)
+- [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81150)
 
-  **Форма вызова [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L71482):**
+  **Форма вызова [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81150):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
@@ -2565,11 +2565,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_2086fcb9db45882b).
 
-- [`image\tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L72395)
+- [`image\tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L82117)
 
   Возвращает pointer на method закрытия файла.
 
-  **Форма вызова [`TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L72395):**
+  **Форма вызова [`TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L82117):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
@@ -2581,11 +2581,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_187370964aacabcd).
 
-- [`image\tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L72583)
+- [`image\tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L82241)
 
   Вернитесь в режим чтения/записи.
 
-  **Форма вызова [`TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L72583):**
+  **Форма вызова [`TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L82241):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetMode(input_arg1)
@@ -2597,11 +2597,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_2ddc4c296b2d696d).
 
-- [`image\tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L70981)
+- [`image\tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L80724)
 
   Откройте файл TIFF для чтения/записи.
 
-  **Форма вызова [`TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L70981):**
+  **Форма вызова [`TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L80724):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
@@ -2613,9 +2613,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_14f3b07949f990f4).
 
-- [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71098)
+- [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80762)
 
-  **Форма вызова [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71098):**
+  **Форма вызова [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80762):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
@@ -2627,9 +2627,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e1a1dc5ee55ded25).
 
-- [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L72384)
+- [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L82106)
 
-  **Форма вызова [`TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L72384):**
+  **Форма вызова [`TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L82106):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -2641,9 +2641,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_cc2c2737f00f8acd).
 
-- [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L72811)
+- [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L82533)
 
-  **Форма вызова [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L72811):**
+  **Форма вызова [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L82533):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
@@ -2655,9 +2655,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0d93ccd814d07697).
 
-- [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71290)
+- [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80981)
 
-  **Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71290):**
+  **Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80981):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
@@ -2669,11 +2669,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b6ed0ba09abd0ae8).
 
-- [`image\tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71316)
+- [`image\tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L81019)
 
   Определите ограничение в byte для совокупного выделения memory, выполняемого libtiff для данного handle TIFF. Если для max_cumulated_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxSingleMemAlloc() не будут применяться.
 
-  **Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71316):**
+  **Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L81019):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
@@ -2685,11 +2685,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_50f31fb7d12463c3).
 
-- [`image\tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71329)
+- [`image\tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L81032)
 
   Определите ограничение в byte для одного memory allocation, выполняемого libtiff. Если для max_single_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxCumulatedMemAlloc() применяться не будут.
 
-  **Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71329):**
+  **Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L81032):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
@@ -2701,9 +2701,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_70f4c4f33f29ecea).
 
-- [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71302)
+- [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80993)
 
-  **Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71302):**
+  **Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80993):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
@@ -2715,11 +2715,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_df072e46746d1476).
 
-- [`image\tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L71111)
+- [`image\tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L80833)
 
   Откройте файл TIFF с именем файла в Юникоде для чтения/записи.
 
-  **Форма вызова [`TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L71111):**
+  **Форма вызова [`TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L80833):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
@@ -2731,9 +2731,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0995f39b4a2e6f7d).
 
-- [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L71125)
+- [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L80847)
 
-  **Форма вызова [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L71125):**
+  **Форма вызова [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L80847):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
@@ -2745,9 +2745,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_7c022437737fc613).
 
-- [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L72115)
+- [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81235)
 
-  **Форма вызова [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L72115):**
+  **Форма вызова [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81235):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
@@ -2759,11 +2759,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_be2bc553eb1ac087).
 
-- [`image\tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L71516)
+- [`image\tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L81389)
 
   Установите клиентские данные открытого файла и верните предыдущее значение.
 
-  **Форма вызова [`TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L71516):**
+  **Форма вызова [`TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L81389):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
@@ -2775,11 +2775,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_93c995472fb61b11).
 
-- [`image\tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L71471)
+- [`image\tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L81139)
 
   Установите имя файла.
 
-  **Форма вызова [`TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L71471):**
+  **Форма вызова [`TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L81139):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
@@ -2791,11 +2791,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c99669b805e2d0d7).
 
-- [`image\tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L72068)
+- [`image\tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L81174)
 
   Установите descriptor ввода-вывода открытого файла и верните предыдущее значение.
 
-  **Форма вызова [`TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L72068):**
+  **Форма вызова [`TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L81174):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
@@ -2807,11 +2807,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_53024d794b1ce445).
 
-- [`image\tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L72075)
+- [`image\tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L81181)
 
   Вернитесь в режим чтения/записи.
 
-  **Форма вызова [`TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L72075):**
+  **Форма вызова [`TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L81181):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
@@ -2860,9 +2860,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_41497ac628389a63).
 
-- [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L70991)
+- [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L82716)
 
-  **Форма вызова [`TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L70991):**
+  **Форма вызова [`TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L82716):**
 
   ```lm2
   image\tiff\libtiff\TIFFFindCODEC(input_arg1)
@@ -2874,13 +2874,13 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_76e0c4e696c94d70).
 
-- [`image\tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L72376)
+- [`image\tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L82098)
 
   Получить список настроенных кодеков, как встроенных, так и зарегистрированных пользователем. Вызывающая сторона несет ответственность за освобождение этой structure.
 
   **Результат:** возвращает array record TIFFCodec (последняя record должна быть NULL) или NULL, если function не удалась.
 
-  **Форма вызова [`TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L72376):**
+  **Форма вызова [`TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L82098):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -2892,9 +2892,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_581ba05e313b9013).
 
-- [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L72365)
+- [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L82087)
 
-  **Форма вызова [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L72365):**
+  **Форма вызова [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L82087):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetVersion()
@@ -2906,13 +2906,13 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_e431c40c18f4fcd4).
 
-- [`image\tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L71002)
+- [`image\tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L82707)
 
   Проверяем, есть ли у нас рабочий кодек для конкретной схемы кодирования.
 
   **Результат:** возвращает 1, если кодек настроен и работает. В противном случае будет возвращен 0.
 
-  **Форма вызова [`TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L71002):**
+  **Форма вызова [`TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L82707):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
@@ -2924,9 +2924,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_f0701bb764382ae6).
 
-- [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L71139)
+- [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82061)
 
-  **Форма вызова [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L71139):**
+  **Форма вызова [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82061):**
 
   ```lm2
   image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
@@ -2938,9 +2938,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_0835b957c51240b4).
 
-- [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L70871)
+- [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L80536)
 
-  **Форма вызова [`TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L70871):**
+  **Форма вызова [`TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L80536):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
@@ -2952,9 +2952,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_ee236d3c225a9e82).
 
-- [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70886)
+- [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80521)
 
-  **Форма вызова [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70886):**
+  **Форма вызова [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80521):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
@@ -2966,9 +2966,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_dc3f46e3ee5abb15).
 
-- [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L70876)
+- [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L80541)
 
-  **Форма вызова [`TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L70876):**
+  **Форма вызова [`TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L80541):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
@@ -2980,9 +2980,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_687c3e87744108ea).
 
-- [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70891)
+- [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80526)
 
-  **Форма вызова [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70891):**
+  **Форма вызова [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80526):**
 
   ```lm2
   image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
@@ -2994,9 +2994,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_98db305019e654b9).
 
-- [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L72802)
+- [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82524)
 
-  **Форма вызова [`TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L72802):**
+  **Форма вызова [`TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82524):**
 
   ```lm2
   image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
@@ -3043,11 +3043,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 | `TIFFDataWidth`: `arg1` | Тип TIFF-данных, ширина которого запрашивается в байтах. |
 | `TIFFGetBitRevTable`: `arg1` | Выбор таблицы обращения порядка битов либо тождественной таблицы байтов. |
 
-- [`image\tiff\TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L70861)
+- [`image\tiff\TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L80481)
 
   таблица ширины datatype тегов в файле TIFF.
 
-  **Форма вызова [`TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L70861):**
+  **Форма вызова [`TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L80481):**
 
   ```lm2
   image\tiff\libtiff\TIFFDataWidth(input_arg1)
@@ -3059,9 +3059,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_b8fc4b2cb6320a09).
 
-- [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L71012)
+- [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L80734)
 
-  **Форма вызова [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L71012):**
+  **Форма вызова [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L80734):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
@@ -3073,9 +3073,9 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_4cf7b52b520f4da9).
 
-- [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L72719)
+- [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L82464)
 
-  **Форма вызова [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L72719):**
+  **Форма вызова [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L82464):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
@@ -3087,11 +3087,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_d3fb917aa6d28da6).
 
-- [`image\tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L72595)
+- [`image\tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L82253)
 
   Возвращает ненулевое значение, если данный файл был записан в порядке обратного байта.
 
-  **Форма вызова [`TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L72595):**
+  **Форма вызова [`TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L82253):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
@@ -3103,11 +3103,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_afdb2f613c7e81d6).
 
-- [`image\tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L72601)
+- [`image\tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L82259)
 
   Возвращает ненулевое значение, если данный файл имеет стиль BigTIFF.
 
-  **Форма вызова [`TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L72601):**
+  **Форма вызова [`TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L82259):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
@@ -3119,11 +3119,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_155e1eadb483a51f).
 
-- [`image\tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L72607)
+- [`image\tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L82265)
 
   Возвращайте ненулевое значение, если в файле есть данные с перестановкой byte.
 
-  **Форма вызова [`TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L72607):**
+  **Форма вызова [`TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L82265):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
@@ -3135,11 +3135,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c64e1b49f4c3aff0).
 
-- [`image\tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L72613)
+- [`image\tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L82271)
 
   Возвращает ненулевое значение, если данные возвращаются в порядке bit от MSB до LSB.
 
-  **Форма вызова [`TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L72613):**
+  **Форма вызова [`TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L82271):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
@@ -3151,11 +3151,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c92fe91053e52bbf).
 
-- [`image\tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L72625)
+- [`image\tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L82283)
 
   Возвращайте ненулевое значение, если данные возвращаются с повышенной выборкой.
 
-  **Форма вызова [`TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L72625):**
+  **Форма вызова [`TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L82283):**
 
   ```lm2
   image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
@@ -3176,11 +3176,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 | --- | --- |
 | `arg1` | Открытый TIFF-файл, у которого запрашивается обработчик seek, map или unmap. |
 
-- [`image\tiff\TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72405)
+- [`image\tiff\TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L82127)
 
   Возвращает pointer на method отображения memory.
 
-  **Форма вызова [`TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72405):**
+  **Форма вызова [`TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L82127):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
@@ -3192,11 +3192,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_137116ccc523adf8).
 
-- [`image\tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L72431)
+- [`image\tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L82153)
 
   Возвращает pointer на method поиска файла.
 
-  **Форма вызова [`TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L72431):**
+  **Форма вызова [`TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L82153):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
@@ -3208,11 +3208,11 @@ C99Help_knowledge_extra_libtiff\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_c19e78d8cd579d7f).
 
-- [`image\tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72451)
+- [`image\tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L82173)
 
   Возвращает pointer на method разображения memory.
 
-  **Форма вызова [`TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72451):**
+  **Форма вызова [`TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L82173):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)

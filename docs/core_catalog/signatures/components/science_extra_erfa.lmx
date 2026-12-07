@@ -3,69 +3,69 @@
 
 C99Signatures_science_extra_erfa:
     Facades:
-        eraA2af :: astro\erfa\mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_angle_sign_idmsf_to_void
-        eraA2tf :: astro\erfa\mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_angle_sign_ihmsf_to_void
-        eraAb :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_1f8d911c8a10\pnat_v_s_bm1_ppr_to_void
+        eraA2af :: astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_idmsf_to_void
+        eraA2tf :: astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_ihmsf_to_void
+        eraAb :: astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void
         eraAe2hd :: astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void
         eraAf2a :: astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int
         eraAnp :: astro\erfa\double\a
         eraAnpm :: astro\erfa\double\a
-        eraApcg :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_6a244f20f536\date1_date2_ebpv_ehp_astrom_to_void
-        eraApcg13 :: astro\erfa\mixed_double_double_ref_c_eraASTROM\date1_date2_astrom_to_void
-        eraApci :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_da5d5a055717\date1_date2_ebpv_ehp_x_y_s_astrom_to_void
-        eraApci13 :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double\date1_date2_astrom_eo_to_void
-        eraApco :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_813f921ed1a4\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void
-        eraApco13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_533b212d2a7a\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int
-        eraApcs :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_1cb8c1217545\date1_date2_pv_ebpv_ehp_astrom_to_void
-        eraApcs13 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_c_eraASTROM\date1_date2_pv_astrom_to_void
-        eraAper :: astro\erfa\mixed_double_ref_c_eraASTROM\theta_astrom_to_void
-        eraAper13 :: astro\erfa\mixed_double_double_ref_c_eraASTROM\ut11_ut12_astrom_to_void
-        eraApio :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_c_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void
-        eraApio13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_cb9f8287c44e\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int
+        eraApcg :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void
+        eraApcg13 :: astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void
+        eraApci :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void
+        eraApci13 :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double\date1_date2_astrom_eo_to_void
+        eraApco :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void
+        eraApco13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int
+        eraApcs :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc\date1_date2_pv_ebpv_ehp_astrom_to_void
+        eraApcs13 :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM\date1_date2_pv_astrom_to_void
+        eraAper :: astro\erfa\mixed_double_ref_eraASTROM\theta_astrom_to_void
+        eraAper13 :: astro\erfa\mixed_double_double_ref_eraASTROM\ut11_ut12_astrom_to_void
+        eraApio :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void
+        eraApio13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int
         eraAtcc13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_double_ref_double\rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void
-        eraAtccq :: astro\erfa\mixed_double_double_double_double_double_double_ref_c_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void
+        eraAtccq :: astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void
         eraAtci13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6\rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void
-        eraAtciq :: astro\erfa\mixed_double_double_double_double_double_double_ref_c_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void
-        eraAtciqn :: astro\erfa\mixed_double_double_double_double_double_double_ref_c_eraASTROM_int_6b1a8c8a4c9e\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void
-        eraAtciqz :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void
+        eraAtciq :: astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void
+        eraAtciqn :: astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void
+        eraAtciqz :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void
         eraAtco13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_f285975f640e\rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b
         eraAtic13 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\ri_di_date1_date2_rc_dc_eo_to_void
-        eraAticq :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void
-        eraAticqn :: astro\erfa\mixed_double_double_ref_c_eraASTROM_int_c_lmx_science_extra_erfa_era_7217793d09d0\ri_di_astrom_n_b_rc_dc_to_void
+        eraAticq :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void
+        eraAticqn :: astro\erfa\mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double\ri_di_astrom_n_b_rc_dc_to_void
         eraAtio13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d\ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int
-        eraAtioq :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double_ref_double_ref_double_ce031a2c55b6\ri_di_astrom_aob_zob_hob_dob_rob_to_void
-        eraAtoc13 :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_cf8dbdfdda0d\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int
-        eraAtoi13 :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_cf8dbdfdda0d\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int
-        eraAtoiq :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_885b5844cc8a\type_ob1_ob2_astrom_ri_di_to_void
+        eraAtioq :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double\ri_di_astrom_aob_zob_hob_dob_rob_to_void
+        eraAtoc13 :: astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int
+        eraAtoi13 :: astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int
+        eraAtoiq :: astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void
         eraBi00 :: astro\erfa\ref_double\dpsibi_depsbi_dra_to_void
-        eraBp00 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_4d712963423a\date1_date2_rb_rp_rbp_to_void
-        eraBp06 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_4d712963423a\date1_date2_rb_rp_rbp_to_void
-        eraBpn2xy :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_ref_double_ref_double\rbpn_x_y_to_void
-        eraC2i00a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rc2i_to_void
-        eraC2i00b :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rc2i_to_void
-        eraC2i06a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rc2i_to_void
-        eraC2ibpn :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_47d5ca9941f5\date1_date2_rbpn_rc2i_to_void
-        eraC2ixy :: astro\erfa\mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_x_y_rc2i_to_void
-        eraC2ixys :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\x_y_s_rc2i_to_void
-        eraC2s :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double\p_theta_phi_to_void
-        eraC2t00a :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18\tta_ttb_uta_utb_xp_yp_rc2t_to_void
-        eraC2t00b :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18\tta_ttb_uta_utb_xp_yp_rc2t_to_void
-        eraC2t06a :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18\tta_ttb_uta_utb_xp_yp_rc2t_to_void
-        eraC2tcio :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double_c_lmx_sc_b83dc1b77d8e\rc2i_era_rpom_rc2t_to_void
-        eraC2teqx :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double_c_lmx_sc_b83dc1b77d8e\rbpn_gst_rpom_rc2t_to_void
-        eraC2tpe :: astro\erfa\mixed_double_double_double_double_double_double_double_double_c_lmx_501e2613010c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void
-        eraC2txy :: astro\erfa\mixed_double_double_double_double_double_double_double_double_c_lmx_501e2613010c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void
+        eraBp00 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void
+        eraBp06 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void
+        eraBpn2xy :: astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void
+        eraC2i00a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void
+        eraC2i00b :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void
+        eraC2i06a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void
+        eraC2ibpn :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void
+        eraC2ixy :: astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void
+        eraC2ixys :: astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void
+        eraC2s :: astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void
+        eraC2t00a :: astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void
+        eraC2t00b :: astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void
+        eraC2t06a :: astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void
+        eraC2tcio :: astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void
+        eraC2teqx :: astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void
+        eraC2tpe :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void
+        eraC2txy :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void
         eraCal2jd :: astro\erfa\mixed_int_int_int_ref_double_ref_double\iy_im_id_djm0_djm
-        eraCp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\pc_to_void
-        eraCpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\pv_c_to_void
-        eraCr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\rc_to_void
-        eraD2dtf :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_int_double_d_bac92d5c2d0c\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int
-        eraD2tf :: astro\erfa\mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_days_sign_ihmsf_to_void
+        eraCp :: astro\erfa\double_array_3_parameter\pc_to_void
+        eraCpv :: astro\erfa\double_array_2_by_3_parameter\pv_c_to_void
+        eraCr :: astro\erfa\double_array_3_by_3_parameter\rc_to_void
+        eraD2dtf :: astro\erfa\mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_int_array_4_parameter\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int
+        eraD2tf :: astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_days_sign_ihmsf_to_void
         eraDat :: astro\erfa\mixed_int_int_int_double_ref_double\iy_im_id_fd_deltat
         eraDtdb :: astro\erfa\double\date1_date2_ut_elong_u_v
-        eraDtf2d :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_int_int_int_4714e93e3c29\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int
+        eraDtf2d :: astro\erfa\mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int
         eraEceq06 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void
-        eraEcm06 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rm_to_void
+        eraEcm06 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void
         eraEe00 :: astro\erfa\double\date1_date2_epsa_dpsi
         eraEe00a :: astro\erfa\double\date1_date2
         eraEe00b :: astro\erfa\double\date1_date2
@@ -73,12 +73,12 @@ C99Signatures_science_extra_erfa:
         eraEect00 :: astro\erfa\double\date1_date2
         eraEform :: astro\erfa\mixed_int_ref_double_ref_double\naf
         eraEo06a :: astro\erfa\double\date1_date2
-        eraEors :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double\rnpb_s_to_double
+        eraEors :: astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double
         eraEpb :: astro\erfa\double\dj1_dj2
         eraEpb2jd :: astro\erfa\mixed_double_ref_double_ref_double\epb_djm0_djm_to_void
         eraEpj :: astro\erfa\double\dj1_dj2
         eraEpj2jd :: astro\erfa\mixed_double_ref_double_ref_double\epj_djm0_djm_to_void
-        eraEpv00 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_03f9a62823c1\date1_date2_pvh_pvb_to_int
+        eraEpv00 :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\date1_date2_pvh_pvb_to_int
         eraEqec06 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void
         eraEqeq94 :: astro\erfa\double\date1_date2
         eraEra00 :: astro\erfa\double\dj1_dj2
@@ -101,22 +101,22 @@ C99Signatures_science_extra_erfa:
         eraFk524 :: astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void
         eraFk52h :: astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void
         eraFk54z :: astro\erfa\mixed_double_double_double_ref_double_ref_double_ref_double_ref_double\r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void
-        eraFk5hip :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_01fd398f766f\r5h_s5h_to_void
+        eraFk5hip :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\r5h_s5h_to_void
         eraFk5hz :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\r5_d5_date1_date2_rh_dh_to_void
-        eraFw2m :: astro\erfa\mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\gamb_phib_psi_eps_r_to_void
+        eraFw2m :: astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\gamb_phib_psi_eps_r_to_void
         eraFw2xy :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\gamb_phib_psi_eps_x_y_to_void
         eraG2icrs :: astro\erfa\mixed_double_double_ref_double_ref_double\dl_db_dr_dd_to_void
-        eraGc2gd :: astro\erfa\mixed_int_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double_ref_double\n_xyz_elong_phi_height
-        eraGc2gde :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_74cc4bab3980\a_f_xyz_elong_phi_height_to_int
-        eraGd2gc :: astro\erfa\mixed_int_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\n_elong_phi_height_xyz
-        eraGd2gce :: astro\erfa\mixed_double_double_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\a_f_elong_phi_height_xyz_to_int
-        eraGetLeapSeconds :: astro\erfa\ref_ref_c_eraLEAPSECOND\leapseconds_to_int
+        eraGc2gd :: astro\erfa\mixed_int_double_array_3_parameter_ref_double_ref_double_ref_double\n_xyz_elong_phi_height
+        eraGc2gde :: astro\erfa\mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double\a_f_xyz_elong_phi_height_to_int
+        eraGd2gc :: astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz
+        eraGd2gce :: astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int
+        eraGetLeapSeconds :: astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int
         eraGmst00 :: astro\erfa\double\uta_utb_tta_ttb
         eraGmst06 :: astro\erfa\double\uta_utb_tta_ttb
         eraGmst82 :: astro\erfa\double\dj1_dj2
         eraGst00a :: astro\erfa\double\uta_utb_tta_ttb
         eraGst00b :: astro\erfa\double\uta_utb
-        eraGst06 :: astro\erfa\mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\uta_utb_tta_ttb_rnpb
+        eraGst06 :: astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\uta_utb_tta_ttb_rnpb
         eraGst06a :: astro\erfa\double\uta_utb_tta_ttb
         eraGst94 :: astro\erfa\double\uta_utb
         eraH2fk5 :: astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void
@@ -124,101 +124,101 @@ C99Signatures_science_extra_erfa:
         eraHd2pa :: astro\erfa\double\ha_dec_phi
         eraHfk5z :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\rh_dh_date1_date2_r5_d5_dr5_dd5_to_void
         eraIcrs2g :: astro\erfa\mixed_double_double_ref_double_ref_double\dr_dd_dl_db_to_void
-        eraIr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\r_to_void
+        eraIr :: astro\erfa\double_array_3_by_3_parameter\r_to_void
         eraJd2cal :: astro\erfa\mixed_double_double_ref_int_ref_int_ref_int_ref_double\dj1_dj2_iy_im_id_fd_to_int
-        eraJdcalf :: astro\erfa\mixed_int_double_double_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_dj1_dj2_iymdf
-        eraLd :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_scie_9ccd8a7c978e\bm_p_q_e_em_dlim_p1_to_void
-        eraLdn :: astro\erfa\mixed_int_c_lmx_science_extra_erfa_eraLDBODY_6042e8b6d2_c_lmx_scienc_534a899dc5ce\n_b_ob_sc_sn_to_void
-        eraLdsun :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_78ffdf748b32\p_e_em_p1_to_void
+        eraJdcalf :: astro\erfa\mixed_int_double_double_int_array_4_parameter\ndp_dj1_dj2_iymdf
+        eraLd :: astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59\bm_p_q_e_em_dlim_p1_to_void
+        eraLdn :: astro\erfa\mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab\n_b_ob_sc_sn_to_void
+        eraLdsun :: astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter\p_e_em_p1_to_void
         eraLteceq :: astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dl_db_dr_dd_to_void
-        eraLtecm :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epj_rm_to_void
+        eraLtecm :: astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rm_to_void
         eraLteqec :: astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dr_dd_dl_db_to_void
-        eraLtp :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epj_rp_to_void
-        eraLtpb :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epj_rpb_to_void
-        eraLtpecl :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537\epj_vec_to_void
-        eraLtpequ :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537\epj_veq_to_void
-        eraMoon98 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6\date1_date2_pv_to_void
-        eraNum00a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
-        eraNum00b :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
-        eraNum06a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
-        eraNumat :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epsa_dpsi_deps_rmatn_to_void
+        eraLtp :: astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rp_to_void
+        eraLtpb :: astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rpb_to_void
+        eraLtpecl :: astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void
+        eraLtpequ :: astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void
+        eraMoon98 :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void
+        eraNum00a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
+        eraNum00b :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
+        eraNum06a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
+        eraNumat :: astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void
         eraNut00a :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
         eraNut00b :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
         eraNut06a :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
         eraNut80 :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
-        eraNutm80 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
+        eraNutm80 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
         eraObl06 :: astro\erfa\double\date1_date2
         eraObl80 :: astro\erfa\double\date1_date2
         eraP06e :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826
-        eraP2pv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_c3f678d70869\p_pv_to_void
-        eraP2s :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double_ref_double\p_theta_phi_r_to_void
-        eraPap :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\ab_to_double
+        eraP2pv :: astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void
+        eraP2s :: astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void
+        eraPap :: astro\erfa\double_array_3_parameter\ab_to_double
         eraPas :: astro\erfa\double\al_ap_bl_bp
         eraPb06 :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_bzeta_bz_btheta_to_void
-        eraPdp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\ab_to_double
+        eraPdp :: astro\erfa\double_array_3_parameter\ab_to_double
         eraPfw06 :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void
-        eraPlan94 :: astro\erfa\mixed_double_double_int_c_lmx_science_extra_erfa_double_2_3_63cc005da6\date1_date2_np_pv_to_int
-        eraPm :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\p_to_double
-        eraPmat00 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbp_to_void
-        eraPmat06 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbp_to_void
-        eraPmat76 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatp_to_void
-        eraPmp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\a_b_amb_to_void
-        eraPmpx :: astro\erfa\mixed_double_double_double_double_double_double_double_c_lmx_science_bc568c514326\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void
+        eraPlan94 :: astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int
+        eraPm :: astro\erfa\double_array_3_parameter\p_to_double
+        eraPmat00 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void
+        eraPmat06 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void
+        eraPmat76 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void
+        eraPmp :: astro\erfa\double_array_3_parameter\a_b_amb_to_void
+        eraPmpx :: astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void
         eraPmsafe :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int
-        eraPn :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_c_lmx_4dc9933e1ac7\pru_to_void
-        eraPn00 :: astro\erfa\mixed_double_double_double_double_ref_double_c_lmx_science_extra_erf_da8b1d16429d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn00a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn00b :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn06 :: astro\erfa\mixed_double_double_double_double_ref_double_c_lmx_science_extra_erf_da8b1d16429d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn06a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPnm00a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbpn_to_void
-        eraPnm00b :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbpn_to_void
-        eraPnm06a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rnpb_to_void
-        eraPnm80 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatpn_to_void
-        eraPom00 :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\xp_yp_sp_rpom_to_void
-        eraPpp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\a_b_apb_to_void
-        eraPpsp :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_double_c_lmx_scie_f24d58ff5e62\a_s_b_apsb_to_void
+        eraPn :: astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void
+        eraPn00 :: astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn00a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn00b :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn06 :: astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn06a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPnm00a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void
+        eraPnm00b :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void
+        eraPnm06a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void
+        eraPnm80 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void
+        eraPom00 :: astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void
+        eraPpp :: astro\erfa\double_array_3_parameter\a_b_apb_to_void
+        eraPpsp :: astro\erfa\mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter\a_s_b_apsb_to_void
         eraPr00 :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsipr_depspr_to_void
         eraPrec76 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\date01_date02_date11_date12_zeta_z_theta_to_void
-        eraPv2p :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_science_e_b67ffd9832f6\pv_p_to_void
-        eraPv2s :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_7a7cd77dfc89\pv_theta_phi_r_td_pd_rd_to_void
-        eraPvdpv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_science_e_f338ac74e3b3\a_b_adb_to_void
-        eraPvm :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_double\pv_r_s_to_void
-        eraPvmpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\a_b_amb_to_void
-        eraPvppv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\a_b_apb_to_void
-        eraPvstar :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_7a7cd77dfc89\pv_ra_dec_pmr_pmd_px_rv_to_int
-        eraPvtob :: astro\erfa\mixed_double_double_double_double_double_double_double_c_lmx_science_121c5209b1e0\elong_phi_height_xp_yp_sp_theta_pv_to_void
-        eraPvu :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_f9297dc83abd\dt_pv_upv_to_void
-        eraPvup :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_c493b0ff8fb4\dt_pv_p_to_void
-        eraPvxpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\a_b_axb_to_void
-        eraPxp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\a_b_axb_to_void
+        eraPv2p :: astro\erfa\mixed_double_array_2_by_3_parameter_double_array_3_parameter\pv_p_to_void
+        eraPv2s :: astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_theta_phi_r_td_pd_rd_to_void
+        eraPvdpv :: astro\erfa\mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28\a_b_adb_to_void
+        eraPvm :: astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double\pv_r_s_to_void
+        eraPvmpv :: astro\erfa\double_array_2_by_3_parameter\a_b_amb_to_void
+        eraPvppv :: astro\erfa\double_array_2_by_3_parameter\a_b_apb_to_void
+        eraPvstar :: astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_ra_dec_pmr_pmd_px_rv_to_int
+        eraPvtob :: astro\erfa\mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter\elong_phi_height_xp_yp_sp_theta_pv_to_void
+        eraPvu :: astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\dt_pv_upv_to_void
+        eraPvup :: astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_3_parameter\dt_pv_p_to_void
+        eraPvxpv :: astro\erfa\double_array_2_by_3_parameter\a_b_axb_to_void
+        eraPxp :: astro\erfa\double_array_3_parameter\a_b_axb_to_void
         eraRefco :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\phpa_tc_rh_wl_refa_refb_to_void
-        eraRm2v :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_01fd398f766f\rw_to_void
-        eraRv2m :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_1ebb15066617\wr_to_void
-        eraRx :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\phi_r_to_void
-        eraRxp :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_dac2f70a24fa\r_p_rp_to_void
-        eraRxpv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_02be942df99a\r_pv_rpv_to_void
-        eraRxr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\a_b_atb_to_void
-        eraRy :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\theta_r_to_void
-        eraRz :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\psi_r_to_void
+        eraRm2v :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\rw_to_void
+        eraRv2m :: astro\erfa\mixed_double_array_3_parameter_double_array_3_by_3_parameter\wr_to_void
+        eraRx :: astro\erfa\mixed_double_double_array_3_by_3_parameter\phi_r_to_void
+        eraRxp :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_rp_to_void
+        eraRxpv :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_rpv_to_void
+        eraRxr :: astro\erfa\double_array_3_by_3_parameter\a_b_atb_to_void
+        eraRy :: astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void
+        eraRz :: astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void
         eraS00 :: astro\erfa\double\date1_date2_x_y
         eraS00a :: astro\erfa\double\date1_date2
         eraS00b :: astro\erfa\double\date1_date2
         eraS06 :: astro\erfa\double\date1_date2_x_y
         eraS06a :: astro\erfa\double\date1_date2
-        eraS2c :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\theta_phi_c_to_void
-        eraS2p :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\theta_phi_r_p_to_void
-        eraS2pv :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_8e60094ee09a\theta_phi_r_td_pd_rd_pv_to_void
-        eraS2xpv :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_03f9a62823c1\s1_s2_pv_spv_to_void
-        eraSepp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\ab_to_double
+        eraS2c :: astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void
+        eraS2p :: astro\erfa\mixed_double_double_double_double_array_3_parameter\theta_phi_r_p_to_void
+        eraS2pv :: astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\theta_phi_r_td_pd_rd_pv_to_void
+        eraS2xpv :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s1_s2_pv_spv_to_void
+        eraSepp :: astro\erfa\double_array_3_parameter\ab_to_double
         eraSeps :: astro\erfa\double\al_ap_bl_bp
-        eraSetLeapSeconds :: astro\erfa\mixed_ref_c_eraLEAPSECOND_int\leapseconds_count_to_void
-        eraSofaVersion :: astro\erfa\none\empty_to_c_lmx_science_extra_erfa_readonly_char_eba4a46b67
+        eraSetLeapSeconds :: astro\erfa\mixed_ref_eraLEAPSECOND_int\leapseconds_count_to_void
+        eraSofaVersion :: astro\erfa\none\empty_to_const_char_ptr
         eraSp00 :: astro\erfa\double\date1_date2
         eraStarpm :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int
-        eraStarpv :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_8e60094ee09a\ra_dec_pmr_pmd_px_rv_pv_to_int
-        eraSxp :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_scie_fdfb642f7812\s_p_sp_to_void
-        eraSxpv :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_f9297dc83abd\s_pv_spv_to_void
+        eraStarpv :: astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\ra_dec_pmr_pmd_px_rv_pv_to_int
+        eraSxp :: astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter\s_p_sp_to_void
+        eraSxpv :: astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s_pv_spv_to_void
         eraTaitt :: astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_tt1_tt2_to_int
         eraTaiut1 :: astro\erfa\mixed_double_double_double_ref_double_ref_double\tai1_tai2_dta_ut11_ut12_to_int
         eraTaiutc :: astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_utc1_utc2_to_int
@@ -229,14 +229,14 @@ C99Signatures_science_extra_erfa:
         eraTf2a :: astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_rad_to_int
         eraTf2d :: astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_days_to_int
         eraTpors :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\xi_eta_a_b_a01_b01_a02_b02_to_int
-        eraTporv :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_l_06d0f249ea6d\xi_eta_v_v01_v02_to_int
+        eraTporv :: astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0\xi_eta_v_v01_v02_to_int
         eraTpsts :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\xi_eta_a0_b0_a_b_to_void
-        eraTpstv :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_l_7529dd9bf5c9\xi_eta_v0_v_to_void
+        eraTpstv :: astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_parameter\xi_eta_v0_v_to_void
         eraTpxes :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\a_b_a0_b0_xi_eta_to_int
-        eraTpxev :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_8918d8b5a3df\v_v0_xi_eta_to_int
-        eraTr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\r_rt_to_void
-        eraTrxp :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_dac2f70a24fa\r_p_trp_to_void
-        eraTrxpv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_02be942df99a\r_pv_trpv_to_void
+        eraTpxev :: astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double\v_v0_xi_eta_to_int
+        eraTr :: astro\erfa\double_array_3_by_3_parameter\r_rt_to_void
+        eraTrxp :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_trp_to_void
+        eraTrxpv :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_trpv_to_void
         eraTttai :: astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tai1_tai2_to_int
         eraTttcg :: astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tcg1_tcg2_to_int
         eraTttdb :: astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dtr_tdb1_tdb2_to_int
@@ -246,7 +246,7 @@ C99Signatures_science_extra_erfa:
         eraUt1utc :: astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dut1_utc1_utc2_to_int
         eraUtctai :: astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int
         eraUtcut1 :: astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int
-        eraVersion :: astro\erfa\none\empty_to_c_lmx_science_extra_erfa_readonly_char_eba4a46b67
+        eraVersion :: astro\erfa\none\empty_to_const_char_ptr
         eraVersionMajor :: astro\erfa\none\empty_to_int
         eraVersionMicro :: astro\erfa\none\empty_to_int
         eraVersionMinor :: astro\erfa\none\empty_to_int
@@ -254,73 +254,73 @@ C99Signatures_science_extra_erfa:
         eraXys00a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void
         eraXys00b :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void
         eraXys06a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void
-        eraZp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\p_to_void
-        eraZpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\pv_to_void
-        eraZr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\r_to_void
+        eraZp :: astro\erfa\double_array_3_parameter\p_to_void
+        eraZpv :: astro\erfa\double_array_2_by_3_parameter\pv_to_void
+        eraZr :: astro\erfa\double_array_3_by_3_parameter\r_to_void
     Native:
-        eraA2af :: astro\erfa\mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_angle_sign_idmsf_to_void
-        eraA2tf :: astro\erfa\mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_angle_sign_ihmsf_to_void
-        eraAb :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_1f8d911c8a10\pnat_v_s_bm1_ppr_to_void
+        eraA2af :: astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_idmsf_to_void
+        eraA2tf :: astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_ihmsf_to_void
+        eraAb :: astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void
         eraAe2hd :: astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void
         eraAf2a :: astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int
         eraAnp :: astro\erfa\double\a
         eraAnpm :: astro\erfa\double\a
-        eraApcg :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_6a244f20f536\date1_date2_ebpv_ehp_astrom_to_void
-        eraApcg13 :: astro\erfa\mixed_double_double_ref_c_eraASTROM\date1_date2_astrom_to_void
-        eraApci :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_da5d5a055717\date1_date2_ebpv_ehp_x_y_s_astrom_to_void
-        eraApci13 :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double\date1_date2_astrom_eo_to_void
-        eraApco :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_813f921ed1a4\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void
-        eraApco13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_533b212d2a7a\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int
-        eraApcs :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_1cb8c1217545\date1_date2_pv_ebpv_ehp_astrom_to_void
-        eraApcs13 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_c_eraASTROM\date1_date2_pv_astrom_to_void
-        eraAper :: astro\erfa\mixed_double_ref_c_eraASTROM\theta_astrom_to_void
-        eraAper13 :: astro\erfa\mixed_double_double_ref_c_eraASTROM\ut11_ut12_astrom_to_void
-        eraApio :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_c_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void
-        eraApio13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_cb9f8287c44e\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int
+        eraApcg :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void
+        eraApcg13 :: astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void
+        eraApci :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void
+        eraApci13 :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double\date1_date2_astrom_eo_to_void
+        eraApco :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void
+        eraApco13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int
+        eraApcs :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc\date1_date2_pv_ebpv_ehp_astrom_to_void
+        eraApcs13 :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM\date1_date2_pv_astrom_to_void
+        eraAper :: astro\erfa\mixed_double_ref_eraASTROM\theta_astrom_to_void
+        eraAper13 :: astro\erfa\mixed_double_double_ref_eraASTROM\ut11_ut12_astrom_to_void
+        eraApio :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void
+        eraApio13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int
         eraAtcc13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_double_ref_double\rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void
-        eraAtccq :: astro\erfa\mixed_double_double_double_double_double_double_ref_c_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void
+        eraAtccq :: astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void
         eraAtci13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6\rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void
-        eraAtciq :: astro\erfa\mixed_double_double_double_double_double_double_ref_c_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void
-        eraAtciqn :: astro\erfa\mixed_double_double_double_double_double_double_ref_c_eraASTROM_int_6b1a8c8a4c9e\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void
-        eraAtciqz :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void
+        eraAtciq :: astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void
+        eraAtciqn :: astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void
+        eraAtciqz :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void
         eraAtco13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_f285975f640e\rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b
         eraAtic13 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\ri_di_date1_date2_rc_dc_eo_to_void
-        eraAticq :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void
-        eraAticqn :: astro\erfa\mixed_double_double_ref_c_eraASTROM_int_c_lmx_science_extra_erfa_era_7217793d09d0\ri_di_astrom_n_b_rc_dc_to_void
+        eraAticq :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void
+        eraAticqn :: astro\erfa\mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double\ri_di_astrom_n_b_rc_dc_to_void
         eraAtio13 :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d\ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int
-        eraAtioq :: astro\erfa\mixed_double_double_ref_c_eraASTROM_ref_double_ref_double_ref_double_ce031a2c55b6\ri_di_astrom_aob_zob_hob_dob_rob_to_void
-        eraAtoc13 :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_cf8dbdfdda0d\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int
-        eraAtoi13 :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_cf8dbdfdda0d\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int
-        eraAtoiq :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_885b5844cc8a\type_ob1_ob2_astrom_ri_di_to_void
+        eraAtioq :: astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double\ri_di_astrom_aob_zob_hob_dob_rob_to_void
+        eraAtoc13 :: astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int
+        eraAtoi13 :: astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int
+        eraAtoiq :: astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void
         eraBi00 :: astro\erfa\ref_double\dpsibi_depsbi_dra_to_void
-        eraBp00 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_4d712963423a\date1_date2_rb_rp_rbp_to_void
-        eraBp06 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_4d712963423a\date1_date2_rb_rp_rbp_to_void
-        eraBpn2xy :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_ref_double_ref_double\rbpn_x_y_to_void
-        eraC2i00a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rc2i_to_void
-        eraC2i00b :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rc2i_to_void
-        eraC2i06a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rc2i_to_void
-        eraC2ibpn :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_47d5ca9941f5\date1_date2_rbpn_rc2i_to_void
-        eraC2ixy :: astro\erfa\mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_x_y_rc2i_to_void
-        eraC2ixys :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\x_y_s_rc2i_to_void
-        eraC2s :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double\p_theta_phi_to_void
-        eraC2t00a :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18\tta_ttb_uta_utb_xp_yp_rc2t_to_void
-        eraC2t00b :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18\tta_ttb_uta_utb_xp_yp_rc2t_to_void
-        eraC2t06a :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18\tta_ttb_uta_utb_xp_yp_rc2t_to_void
-        eraC2tcio :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double_c_lmx_sc_b83dc1b77d8e\rc2i_era_rpom_rc2t_to_void
-        eraC2teqx :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double_c_lmx_sc_b83dc1b77d8e\rbpn_gst_rpom_rc2t_to_void
-        eraC2tpe :: astro\erfa\mixed_double_double_double_double_double_double_double_double_c_lmx_501e2613010c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void
-        eraC2txy :: astro\erfa\mixed_double_double_double_double_double_double_double_double_c_lmx_501e2613010c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void
+        eraBp00 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void
+        eraBp06 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void
+        eraBpn2xy :: astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void
+        eraC2i00a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void
+        eraC2i00b :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void
+        eraC2i06a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void
+        eraC2ibpn :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void
+        eraC2ixy :: astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void
+        eraC2ixys :: astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void
+        eraC2s :: astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void
+        eraC2t00a :: astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void
+        eraC2t00b :: astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void
+        eraC2t06a :: astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void
+        eraC2tcio :: astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void
+        eraC2teqx :: astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void
+        eraC2tpe :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void
+        eraC2txy :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void
         eraCal2jd :: astro\erfa\mixed_int_int_int_ref_double_ref_double\iy_im_id_djm0_djm
-        eraCp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\pc_to_void
-        eraCpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\pv_c_to_void
-        eraCr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\rc_to_void
-        eraD2dtf :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_int_double_d_bac92d5c2d0c\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int
-        eraD2tf :: astro\erfa\mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_days_sign_ihmsf_to_void
+        eraCp :: astro\erfa\double_array_3_parameter\pc_to_void
+        eraCpv :: astro\erfa\double_array_2_by_3_parameter\pv_c_to_void
+        eraCr :: astro\erfa\double_array_3_by_3_parameter\rc_to_void
+        eraD2dtf :: astro\erfa\mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_int_array_4_parameter\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int
+        eraD2tf :: astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_days_sign_ihmsf_to_void
         eraDat :: astro\erfa\mixed_int_int_int_double_ref_double\iy_im_id_fd_deltat
         eraDtdb :: astro\erfa\double\date1_date2_ut_elong_u_v
-        eraDtf2d :: astro\erfa\mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_int_int_int_4714e93e3c29\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int
+        eraDtf2d :: astro\erfa\mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int
         eraEceq06 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void
-        eraEcm06 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rm_to_void
+        eraEcm06 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void
         eraEe00 :: astro\erfa\double\date1_date2_epsa_dpsi
         eraEe00a :: astro\erfa\double\date1_date2
         eraEe00b :: astro\erfa\double\date1_date2
@@ -328,12 +328,12 @@ C99Signatures_science_extra_erfa:
         eraEect00 :: astro\erfa\double\date1_date2
         eraEform :: astro\erfa\mixed_int_ref_double_ref_double\naf
         eraEo06a :: astro\erfa\double\date1_date2
-        eraEors :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double\rnpb_s_to_double
+        eraEors :: astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double
         eraEpb :: astro\erfa\double\dj1_dj2
         eraEpb2jd :: astro\erfa\mixed_double_ref_double_ref_double\epb_djm0_djm_to_void
         eraEpj :: astro\erfa\double\dj1_dj2
         eraEpj2jd :: astro\erfa\mixed_double_ref_double_ref_double\epj_djm0_djm_to_void
-        eraEpv00 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_03f9a62823c1\date1_date2_pvh_pvb_to_int
+        eraEpv00 :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\date1_date2_pvh_pvb_to_int
         eraEqec06 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void
         eraEqeq94 :: astro\erfa\double\date1_date2
         eraEra00 :: astro\erfa\double\dj1_dj2
@@ -356,22 +356,22 @@ C99Signatures_science_extra_erfa:
         eraFk524 :: astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void
         eraFk52h :: astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void
         eraFk54z :: astro\erfa\mixed_double_double_double_ref_double_ref_double_ref_double_ref_double\r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void
-        eraFk5hip :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_01fd398f766f\r5h_s5h_to_void
+        eraFk5hip :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\r5h_s5h_to_void
         eraFk5hz :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\r5_d5_date1_date2_rh_dh_to_void
-        eraFw2m :: astro\erfa\mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\gamb_phib_psi_eps_r_to_void
+        eraFw2m :: astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\gamb_phib_psi_eps_r_to_void
         eraFw2xy :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\gamb_phib_psi_eps_x_y_to_void
         eraG2icrs :: astro\erfa\mixed_double_double_ref_double_ref_double\dl_db_dr_dd_to_void
-        eraGc2gd :: astro\erfa\mixed_int_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double_ref_double\n_xyz_elong_phi_height
-        eraGc2gde :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_74cc4bab3980\a_f_xyz_elong_phi_height_to_int
-        eraGd2gc :: astro\erfa\mixed_int_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\n_elong_phi_height_xyz
-        eraGd2gce :: astro\erfa\mixed_double_double_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\a_f_elong_phi_height_xyz_to_int
-        eraGetLeapSeconds :: astro\erfa\ref_ref_c_eraLEAPSECOND\leapseconds_to_int
+        eraGc2gd :: astro\erfa\mixed_int_double_array_3_parameter_ref_double_ref_double_ref_double\n_xyz_elong_phi_height
+        eraGc2gde :: astro\erfa\mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double\a_f_xyz_elong_phi_height_to_int
+        eraGd2gc :: astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz
+        eraGd2gce :: astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int
+        eraGetLeapSeconds :: astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int
         eraGmst00 :: astro\erfa\double\uta_utb_tta_ttb
         eraGmst06 :: astro\erfa\double\uta_utb_tta_ttb
         eraGmst82 :: astro\erfa\double\dj1_dj2
         eraGst00a :: astro\erfa\double\uta_utb_tta_ttb
         eraGst00b :: astro\erfa\double\uta_utb
-        eraGst06 :: astro\erfa\mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\uta_utb_tta_ttb_rnpb
+        eraGst06 :: astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\uta_utb_tta_ttb_rnpb
         eraGst06a :: astro\erfa\double\uta_utb_tta_ttb
         eraGst94 :: astro\erfa\double\uta_utb
         eraH2fk5 :: astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void
@@ -379,101 +379,101 @@ C99Signatures_science_extra_erfa:
         eraHd2pa :: astro\erfa\double\ha_dec_phi
         eraHfk5z :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\rh_dh_date1_date2_r5_d5_dr5_dd5_to_void
         eraIcrs2g :: astro\erfa\mixed_double_double_ref_double_ref_double\dr_dd_dl_db_to_void
-        eraIr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\r_to_void
+        eraIr :: astro\erfa\double_array_3_by_3_parameter\r_to_void
         eraJd2cal :: astro\erfa\mixed_double_double_ref_int_ref_int_ref_int_ref_double\dj1_dj2_iy_im_id_fd_to_int
-        eraJdcalf :: astro\erfa\mixed_int_double_double_c_lmx_science_extra_erfa_int_4_fff91b6e71\ndp_dj1_dj2_iymdf
-        eraLd :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_scie_9ccd8a7c978e\bm_p_q_e_em_dlim_p1_to_void
-        eraLdn :: astro\erfa\mixed_int_c_lmx_science_extra_erfa_eraLDBODY_6042e8b6d2_c_lmx_scienc_534a899dc5ce\n_b_ob_sc_sn_to_void
-        eraLdsun :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_78ffdf748b32\p_e_em_p1_to_void
+        eraJdcalf :: astro\erfa\mixed_int_double_double_int_array_4_parameter\ndp_dj1_dj2_iymdf
+        eraLd :: astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59\bm_p_q_e_em_dlim_p1_to_void
+        eraLdn :: astro\erfa\mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab\n_b_ob_sc_sn_to_void
+        eraLdsun :: astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter\p_e_em_p1_to_void
         eraLteceq :: astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dl_db_dr_dd_to_void
-        eraLtecm :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epj_rm_to_void
+        eraLtecm :: astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rm_to_void
         eraLteqec :: astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dr_dd_dl_db_to_void
-        eraLtp :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epj_rp_to_void
-        eraLtpb :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epj_rpb_to_void
-        eraLtpecl :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537\epj_vec_to_void
-        eraLtpequ :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537\epj_veq_to_void
-        eraMoon98 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6\date1_date2_pv_to_void
-        eraNum00a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
-        eraNum00b :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
-        eraNum06a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
-        eraNumat :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\epsa_dpsi_deps_rmatn_to_void
+        eraLtp :: astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rp_to_void
+        eraLtpb :: astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rpb_to_void
+        eraLtpecl :: astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void
+        eraLtpequ :: astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void
+        eraMoon98 :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void
+        eraNum00a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
+        eraNum00b :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
+        eraNum06a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
+        eraNumat :: astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void
         eraNut00a :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
         eraNut00b :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
         eraNut06a :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
         eraNut80 :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void
-        eraNutm80 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatn_to_void
+        eraNutm80 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void
         eraObl06 :: astro\erfa\double\date1_date2
         eraObl80 :: astro\erfa\double\date1_date2
         eraP06e :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826
-        eraP2pv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_c3f678d70869\p_pv_to_void
-        eraP2s :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double_ref_double\p_theta_phi_r_to_void
-        eraPap :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\ab_to_double
+        eraP2pv :: astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void
+        eraP2s :: astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void
+        eraPap :: astro\erfa\double_array_3_parameter\ab_to_double
         eraPas :: astro\erfa\double\al_ap_bl_bp
         eraPb06 :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_bzeta_bz_btheta_to_void
-        eraPdp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\ab_to_double
+        eraPdp :: astro\erfa\double_array_3_parameter\ab_to_double
         eraPfw06 :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void
-        eraPlan94 :: astro\erfa\mixed_double_double_int_c_lmx_science_extra_erfa_double_2_3_63cc005da6\date1_date2_np_pv_to_int
-        eraPm :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\p_to_double
-        eraPmat00 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbp_to_void
-        eraPmat06 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbp_to_void
-        eraPmat76 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatp_to_void
-        eraPmp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\a_b_amb_to_void
-        eraPmpx :: astro\erfa\mixed_double_double_double_double_double_double_double_c_lmx_science_bc568c514326\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void
+        eraPlan94 :: astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int
+        eraPm :: astro\erfa\double_array_3_parameter\p_to_double
+        eraPmat00 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void
+        eraPmat06 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void
+        eraPmat76 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void
+        eraPmp :: astro\erfa\double_array_3_parameter\a_b_amb_to_void
+        eraPmpx :: astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void
         eraPmsafe :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int
-        eraPn :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_c_lmx_4dc9933e1ac7\pru_to_void
-        eraPn00 :: astro\erfa\mixed_double_double_double_double_ref_double_c_lmx_science_extra_erf_da8b1d16429d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn00a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn00b :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn06 :: astro\erfa\mixed_double_double_double_double_ref_double_c_lmx_science_extra_erf_da8b1d16429d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPn06a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
-        eraPnm00a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbpn_to_void
-        eraPnm00b :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rbpn_to_void
-        eraPnm06a :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rnpb_to_void
-        eraPnm80 :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\date1_date2_rmatpn_to_void
-        eraPom00 :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\xp_yp_sp_rpom_to_void
-        eraPpp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\a_b_apb_to_void
-        eraPpsp :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_double_c_lmx_scie_f24d58ff5e62\a_s_b_apsb_to_void
+        eraPn :: astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void
+        eraPn00 :: astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn00a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn00b :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn06 :: astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPn06a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void
+        eraPnm00a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void
+        eraPnm00b :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void
+        eraPnm06a :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void
+        eraPnm80 :: astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void
+        eraPom00 :: astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void
+        eraPpp :: astro\erfa\double_array_3_parameter\a_b_apb_to_void
+        eraPpsp :: astro\erfa\mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter\a_s_b_apsb_to_void
         eraPr00 :: astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsipr_depspr_to_void
         eraPrec76 :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\date01_date02_date11_date12_zeta_z_theta_to_void
-        eraPv2p :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_science_e_b67ffd9832f6\pv_p_to_void
-        eraPv2s :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_7a7cd77dfc89\pv_theta_phi_r_td_pd_rd_to_void
-        eraPvdpv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_science_e_f338ac74e3b3\a_b_adb_to_void
-        eraPvm :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_double\pv_r_s_to_void
-        eraPvmpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\a_b_amb_to_void
-        eraPvppv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\a_b_apb_to_void
-        eraPvstar :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_7a7cd77dfc89\pv_ra_dec_pmr_pmd_px_rv_to_int
-        eraPvtob :: astro\erfa\mixed_double_double_double_double_double_double_double_c_lmx_science_121c5209b1e0\elong_phi_height_xp_yp_sp_theta_pv_to_void
-        eraPvu :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_f9297dc83abd\dt_pv_upv_to_void
-        eraPvup :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_c493b0ff8fb4\dt_pv_p_to_void
-        eraPvxpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\a_b_axb_to_void
-        eraPxp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\a_b_axb_to_void
+        eraPv2p :: astro\erfa\mixed_double_array_2_by_3_parameter_double_array_3_parameter\pv_p_to_void
+        eraPv2s :: astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_theta_phi_r_td_pd_rd_to_void
+        eraPvdpv :: astro\erfa\mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28\a_b_adb_to_void
+        eraPvm :: astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double\pv_r_s_to_void
+        eraPvmpv :: astro\erfa\double_array_2_by_3_parameter\a_b_amb_to_void
+        eraPvppv :: astro\erfa\double_array_2_by_3_parameter\a_b_apb_to_void
+        eraPvstar :: astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_ra_dec_pmr_pmd_px_rv_to_int
+        eraPvtob :: astro\erfa\mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter\elong_phi_height_xp_yp_sp_theta_pv_to_void
+        eraPvu :: astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\dt_pv_upv_to_void
+        eraPvup :: astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_3_parameter\dt_pv_p_to_void
+        eraPvxpv :: astro\erfa\double_array_2_by_3_parameter\a_b_axb_to_void
+        eraPxp :: astro\erfa\double_array_3_parameter\a_b_axb_to_void
         eraRefco :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\phpa_tc_rh_wl_refa_refb_to_void
-        eraRm2v :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_01fd398f766f\rw_to_void
-        eraRv2m :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_1ebb15066617\wr_to_void
-        eraRx :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\phi_r_to_void
-        eraRxp :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_dac2f70a24fa\r_p_rp_to_void
-        eraRxpv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_02be942df99a\r_pv_rpv_to_void
-        eraRxr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\a_b_atb_to_void
-        eraRy :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\theta_r_to_void
-        eraRz :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\psi_r_to_void
+        eraRm2v :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\rw_to_void
+        eraRv2m :: astro\erfa\mixed_double_array_3_parameter_double_array_3_by_3_parameter\wr_to_void
+        eraRx :: astro\erfa\mixed_double_double_array_3_by_3_parameter\phi_r_to_void
+        eraRxp :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_rp_to_void
+        eraRxpv :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_rpv_to_void
+        eraRxr :: astro\erfa\double_array_3_by_3_parameter\a_b_atb_to_void
+        eraRy :: astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void
+        eraRz :: astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void
         eraS00 :: astro\erfa\double\date1_date2_x_y
         eraS00a :: astro\erfa\double\date1_date2
         eraS00b :: astro\erfa\double\date1_date2
         eraS06 :: astro\erfa\double\date1_date2_x_y
         eraS06a :: astro\erfa\double\date1_date2
-        eraS2c :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\theta_phi_c_to_void
-        eraS2p :: astro\erfa\mixed_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537\theta_phi_r_p_to_void
-        eraS2pv :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_8e60094ee09a\theta_phi_r_td_pd_rd_pv_to_void
-        eraS2xpv :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_03f9a62823c1\s1_s2_pv_spv_to_void
-        eraSepp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\ab_to_double
+        eraS2c :: astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void
+        eraS2p :: astro\erfa\mixed_double_double_double_double_array_3_parameter\theta_phi_r_p_to_void
+        eraS2pv :: astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\theta_phi_r_td_pd_rd_pv_to_void
+        eraS2xpv :: astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s1_s2_pv_spv_to_void
+        eraSepp :: astro\erfa\double_array_3_parameter\ab_to_double
         eraSeps :: astro\erfa\double\al_ap_bl_bp
-        eraSetLeapSeconds :: astro\erfa\mixed_ref_c_eraLEAPSECOND_int\leapseconds_count_to_void
-        eraSofaVersion :: astro\erfa\none\empty_to_c_lmx_science_extra_erfa_readonly_char_eba4a46b67
+        eraSetLeapSeconds :: astro\erfa\mixed_ref_eraLEAPSECOND_int\leapseconds_count_to_void
+        eraSofaVersion :: astro\erfa\none\empty_to_const_char_ptr
         eraSp00 :: astro\erfa\double\date1_date2
         eraStarpm :: astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int
-        eraStarpv :: astro\erfa\mixed_double_double_double_double_double_double_c_lmx_science_extra_8e60094ee09a\ra_dec_pmr_pmd_px_rv_pv_to_int
-        eraSxp :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_scie_fdfb642f7812\s_p_sp_to_void
-        eraSxpv :: astro\erfa\mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_f9297dc83abd\s_pv_spv_to_void
+        eraStarpv :: astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\ra_dec_pmr_pmd_px_rv_pv_to_int
+        eraSxp :: astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter\s_p_sp_to_void
+        eraSxpv :: astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s_pv_spv_to_void
         eraTaitt :: astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_tt1_tt2_to_int
         eraTaiut1 :: astro\erfa\mixed_double_double_double_ref_double_ref_double\tai1_tai2_dta_ut11_ut12_to_int
         eraTaiutc :: astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_utc1_utc2_to_int
@@ -484,14 +484,14 @@ C99Signatures_science_extra_erfa:
         eraTf2a :: astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_rad_to_int
         eraTf2d :: astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_days_to_int
         eraTpors :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\xi_eta_a_b_a01_b01_a02_b02_to_int
-        eraTporv :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_l_06d0f249ea6d\xi_eta_v_v01_v02_to_int
+        eraTporv :: astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0\xi_eta_v_v01_v02_to_int
         eraTpsts :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\xi_eta_a0_b0_a_b_to_void
-        eraTpstv :: astro\erfa\mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_l_7529dd9bf5c9\xi_eta_v0_v_to_void
+        eraTpstv :: astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_parameter\xi_eta_v0_v_to_void
         eraTpxes :: astro\erfa\mixed_double_double_double_double_ref_double_ref_double\a_b_a0_b0_xi_eta_to_int
-        eraTpxev :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_8918d8b5a3df\v_v0_xi_eta_to_int
-        eraTr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\r_rt_to_void
-        eraTrxp :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_dac2f70a24fa\r_p_trp_to_void
-        eraTrxpv :: astro\erfa\mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_02be942df99a\r_pv_trpv_to_void
+        eraTpxev :: astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double\v_v0_xi_eta_to_int
+        eraTr :: astro\erfa\double_array_3_by_3_parameter\r_rt_to_void
+        eraTrxp :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_trp_to_void
+        eraTrxpv :: astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_trpv_to_void
         eraTttai :: astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tai1_tai2_to_int
         eraTttcg :: astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tcg1_tcg2_to_int
         eraTttdb :: astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dtr_tdb1_tdb2_to_int
@@ -501,7 +501,7 @@ C99Signatures_science_extra_erfa:
         eraUt1utc :: astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dut1_utc1_utc2_to_int
         eraUtctai :: astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int
         eraUtcut1 :: astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int
-        eraVersion :: astro\erfa\none\empty_to_c_lmx_science_extra_erfa_readonly_char_eba4a46b67
+        eraVersion :: astro\erfa\none\empty_to_const_char_ptr
         eraVersionMajor :: astro\erfa\none\empty_to_int
         eraVersionMicro :: astro\erfa\none\empty_to_int
         eraVersionMinor :: astro\erfa\none\empty_to_int
@@ -509,9 +509,9 @@ C99Signatures_science_extra_erfa:
         eraXys00a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void
         eraXys00b :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void
         eraXys06a :: astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void
-        eraZp :: astro\erfa\c_lmx_science_extra_erfa_double_3_76a2e11537\p_to_void
-        eraZpv :: astro\erfa\c_lmx_science_extra_erfa_double_2_3_63cc005da6\pv_to_void
-        eraZr :: astro\erfa\c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5\r_to_void
+        eraZp :: astro\erfa\double_array_3_parameter\p_to_void
+        eraZpv :: astro\erfa\double_array_2_by_3_parameter\pv_to_void
+        eraZr :: astro\erfa\double_array_3_by_3_parameter\r_to_void
 
 C99SignatureIndex_science_extra_erfa:
     []char: format "lmx.named-c-contracts.v1"

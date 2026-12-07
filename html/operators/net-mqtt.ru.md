@@ -12,7 +12,7 @@ MQTT передаёт сообщения через broker по именован
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| coreMQTT | [Справка](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L22679) | Клиентское состояние MQTT с функциями транспорта, часов и обработки событий, предоставленными приложением. |
+| coreMQTT | [Справка](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L27409) | Клиентское состояние MQTT с функциями транспорта, часов и обработки событий, предоставленными приложением. |
 
 ## Содержание
 
@@ -40,11 +40,11 @@ MQTT передаёт сообщения через broker по именован
 | `remainingLength`, `pFixedBuffer`, `pReasonCode`, `pSessionPresent` | remainingLength — рассчитанное поле Remaining Length; pFixedBuffer — выход сериализации. pReasonCode задаёт причину отключения, pSessionPresent получает признак возобновлённого сеанса из CONNACK. |
 | `pOptionalMqttPacketType`, `isRequestProblemInfoSet`, `pPacketMaxSizeValue` | Необязательный тип пакета включает проверку допустимости добавляемого свойства. ValidateConnectProperties возвращает через isRequestProblemInfoSet наличие Request Problem Information, через pPacketMaxSizeValue — Maximum Packet Size. |
 
-- [`net\mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L24187)
+- [`net\mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28290)
 
   @[declare_mqttpropadd_sessionexpiry]
 
-  **Форма вызова [`MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L24187):**
+  **Форма вызова [`MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28290):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
@@ -56,11 +56,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_020adaadf5d8cbec).
 
-- [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L24215)
+- [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L28321)
 
   @[declare_mqttpropadd_willdelayinterval]
 
-  **Форма вызова [`MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L24215):**
+  **Форма вызова [`MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L28321):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
@@ -72,11 +72,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_5d34096de6257af0).
 
-- [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L22710)
+- [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L29420)
 
   @[declare_mqtt_checkconnectstatus]
 
-  **Форма вызова [`MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L22710):**
+  **Форма вызова [`MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L29420):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
@@ -88,11 +88,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_df2fdfdc9ff9f04e).
 
-- [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L23842)
+- [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27929)
 
   @[declare_mqtt_connect]
 
-  **Форма вызова [`MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L23842):**
+  **Форма вызова [`MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27929):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
@@ -104,11 +104,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9c0abddd63d2f0e4).
 
-- [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23018)
+- [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28600)
 
   @[declare_mqtt_deserializedisconnect]
 
-  **Форма вызова [`MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23018):**
+  **Форма вызова [`MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28600):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
@@ -120,11 +120,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bd30f87c1b39ba8a).
 
-- [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L23857)
+- [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27945)
 
   @[declare_mqtt_disconnect]
 
-  **Форма вызова [`MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L23857):**
+  **Форма вызова [`MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27945):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
@@ -136,11 +136,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8afa7f80f26697ca).
 
-- [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L24300)
+- [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L29393)
 
   @[declare_mqtt_processloop]
 
-  **Форма вызова [`MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L24300):**
+  **Форма вызова [`MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L29393):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
@@ -152,11 +152,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1a5922107cc84476).
 
-- [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L24306)
+- [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L29399)
 
   @[declare_mqtt_receiveloop]
 
-  **Форма вызова [`MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L24306):**
+  **Форма вызова [`MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L29399):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
@@ -168,11 +168,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0d2932f6e9ac996c).
 
-- [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L22834)
+- [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L28363)
 
   @[declare_mqtt_serializeconnect]
 
-  **Форма вызова [`MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L22834):**
+  **Форма вызова [`MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L28363):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
@@ -184,11 +184,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a2636d6222da806e).
 
-- [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23527)
+- [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28654)
 
   @[declare_mqtt_serializedisconnect]
 
-  **Форма вызова [`MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L23527):**
+  **Форма вызова [`MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28654):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
@@ -200,11 +200,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9ee650ab19994f55).
 
-- [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23510)
+- [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28671)
 
   @[declare_mqtt_validateconnectproperties]
 
-  **Форма вызова [`MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23510):**
+  **Форма вызова [`MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28671):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
@@ -216,11 +216,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_538191ebd0e4a50f).
 
-- [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23802)
+- [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L29365)
 
   @[declare_mqtt_validatedisconnectproperties]
 
-  **Форма вызова [`MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L23802):**
+  **Форма вызова [`MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L29365):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
@@ -232,11 +232,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9c32cba12688eeba).
 
-- [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L22744)
+- [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29457)
 
   @[declare_mqtt_validatewillproperties]
 
-  **Форма вызова [`MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L22744):**
+  **Форма вызова [`MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29457):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
@@ -248,7 +248,7 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_de7bafee284594c3).
 
-- [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L23353)
+- [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28634)
 
   Обновляет context MQTT свойствами подключения из конструктора свойств.
 
@@ -280,7 +280,7 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L23353):**
+  **Форма вызова [`updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28634):**
 
   ```lm2
   net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
@@ -302,11 +302,11 @@ MQTT передаёт сообщения через broker по именован
 | `pConnectInfo`, `pWillInfo`, `pConnectProperties`, `pWillProperties`, `pDisconnectProperties`, `pReasonCode` | Входные параметры подключения, завещания или отключения и их свойства определяют размер соответствующего пакета. |
 | `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Выходы получают поле Remaining Length и полный размер пакета; maxPacketSize задаёт допустимый максимум. Все размеры — байты. |
 
-- [`net\mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L23143)
+- [`net\mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28965)
 
   @[declare_mqttpropget_sessionexpiry]
 
-  **Форма вызова [`MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L23143):**
+  **Форма вызова [`MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28965):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
@@ -318,11 +318,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_37af41d7ad40d16b).
 
-- [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L22855)
+- [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28342)
 
   @[declare_mqtt_getconnectpacketsize]
 
-  **Форма вызова [`MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L22855):**
+  **Форма вызова [`MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28342):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
@@ -334,11 +334,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1c723857b704eeea).
 
-- [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23191)
+- [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29092)
 
   @[declare_mqtt_getdisconnectpacketsize]
 
-  **Форма вызова [`MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23191):**
+  **Форма вызова [`MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29092):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
@@ -356,11 +356,11 @@ MQTT передаёт сообщения через broker по именован
 
 `pConnectProperties` — изменяемая структура MQTTConnectionProperties_t; MQTT_InitConnect задаёт её начальные значения.
 
-- [`net\mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L24283)
+- [`net\mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L29376)
 
   @[declare_mqtt_initconnect]
 
-  **Форма вызова [`MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L24283):**
+  **Форма вызова [`MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L29376):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
@@ -383,11 +383,11 @@ MQTT передаёт сообщения через broker по именован
 | `authData`, `authDataLength`, `authMethod`, `authMethodLength` | Входные данные и имя метода аутентификации передаются с отдельными длинами в байтах. |
 | `pAuthData`, `pAuthDataLen`, `pAuthMethod`, `pAuthMethodLen` | Выходные указатели и длины получают данные и имя метода из свойства; строки передаются вместе с длиной. |
 
-- [`net\mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L24005)
+- [`net\mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28033)
 
   @[declare_mqttpropadd_authdata]
 
-  **Форма вызова [`MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L24005):**
+  **Форма вызова [`MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28033):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
@@ -399,11 +399,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9590823e0c0b715a).
 
-- [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L24021)
+- [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28050)
 
   @[declare_mqttpropadd_authmethod]
 
-  **Форма вызова [`MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L24021):**
+  **Форма вызова [`MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28050):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
@@ -415,11 +415,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d36690a449e2d66d).
 
-- [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L23208)
+- [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28706)
 
   @[declare_mqttpropget_authdata]
 
-  **Форма вызова [`MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L23208):**
+  **Форма вызова [`MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28706):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
@@ -431,11 +431,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f5d4a3ead5ec06ac).
 
-- [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L23224)
+- [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28723)
 
   @[declare_mqttpropget_authmethod]
 
-  **Форма вызова [`MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L23224):**
+  **Форма вызова [`MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28723):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
@@ -459,11 +459,11 @@ MQTT передаёт сообщения через broker по именован
 | `subscriptionId`, `pSubscriptionId`, `currentIndex`, `isSubscriptionIdAvailable` | subscriptionId добавляется в свойства; Get возвращает его через pSubscriptionId и продвигает currentIndex. isSubscriptionIdAvailable сообщает, разрешает ли сервер такие идентификаторы. |
 | `pRemainingLength`, `pPacketSize`, `remainingLength`, `maxPacketSize`, `pFixedBuffer` | Get вычисляет Remaining Length и полный размер в байтах с учётом maxPacketSize; Serialize получает рассчитанный remainingLength и записывает пакет в pFixedBuffer. |
 
-- [`net\mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L24201)
+- [`net\mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28306)
 
   @[declare_mqttpropadd_subscriptionid]
 
-  **Форма вызова [`MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L24201):**
+  **Форма вызова [`MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28306):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
@@ -475,11 +475,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f2eeb239943134d3).
 
-- [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L23157)
+- [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28980)
 
   @[declare_mqttpropget_subscriptionid]
 
-  **Форма вызова [`MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L23157):**
+  **Форма вызова [`MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28980):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
@@ -491,11 +491,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c647db9401085c99).
 
-- [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23701)
+- [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L29255)
 
   @[declare_mqtt_getsubscribepacketsize]
 
-  **Форма вызова [`MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23701):**
+  **Форма вызова [`MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L29255):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -507,11 +507,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9a79bd3e8d2cd692).
 
-- [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23721)
+- [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L29276)
 
   @[declare_mqtt_getunsubscribepacketsize]
 
-  **Форма вызова [`MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L23721):**
+  **Форма вызова [`MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L29276):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -523,11 +523,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a7215df37926e9d2).
 
-- [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L23660)
+- [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L29211)
 
   @[declare_mqtt_serializesubscribe]
 
-  **Форма вызова [`MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L23660):**
+  **Форма вызова [`MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L29211):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -539,11 +539,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_265485ba9a9cc30f).
 
-- [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23680)
+- [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L29233)
 
   @[declare_mqtt_serializeunsubscribe]
 
-  **Форма вызова [`MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23680):**
+  **Форма вызова [`MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L29233):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -555,11 +555,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c4646e035c9f179a).
 
-- [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L23893)
+- [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27981)
 
   @[declare_mqtt_subscribe]
 
-  **Форма вызова [`MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L23893):**
+  **Форма вызова [`MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27981):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
@@ -571,11 +571,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_03699fb2de384032).
 
-- [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23903)
+- [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27991)
 
   @[declare_mqtt_unsubscribe]
 
-  **Форма вызова [`MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L23903):**
+  **Форма вызова [`MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27991):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
@@ -587,11 +587,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_24bb9501aa341744).
 
-- [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22813)
+- [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27856)
 
   @[declare_mqtt_validatesubscribeproperties]
 
-  **Форма вызова [`MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22813):**
+  **Форма вызова [`MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27856):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
@@ -603,11 +603,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b0dfb4fc79c2b83c).
 
-- [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22738)
+- [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29450)
 
   @[declare_mqtt_validateunsubscribeproperties]
 
-  **Форма вызова [`MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L22738):**
+  **Форма вызова [`MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29450):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
@@ -637,11 +637,11 @@ MQTT передаёт сообщения через broker по именован
 | `opType`, `qos`, `pCursor`, `pNewState` | opType и qos выбирают переход состояния; pNewState получает новое состояние. pCursor хранит положение обхода публикаций для повторной отправки. |
 | `remainingLength`, `pFixedBuffer`, `pBuffer`, `pHeaderSize`, `headerSize`, `pHeader`, `set` | Сериализация пишет в pFixedBuffer/pBuffer, получая рассчитанный Remaining Length; pHeaderSize/headerSize возвращает длину заголовка в байтах. pHeader — изменяемый заголовок, set включает или снимает DUP. |
 
-- [`net\mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L24173)
+- [`net\mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L28275)
 
   @[declare_mqttpropadd_messageexpiry]
 
-  **Форма вызова [`MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L24173):**
+  **Форма вызова [`MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L28275):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
@@ -653,11 +653,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2c930bdfdfc96837).
 
-- [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L23960)
+- [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L28136)
 
   @[declare_mqttpropadd_payloadformat]
 
-  **Форма вызова [`MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L23960):**
+  **Форма вызова [`MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L28136):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
@@ -669,11 +669,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b7dfa846bf6e3535).
 
-- [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L24069)
+- [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28101)
 
   @[declare_mqttpropadd_responsetopic]
 
-  **Форма вызова [`MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L24069):**
+  **Форма вызова [`MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28101):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
@@ -685,11 +685,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_62aad1d266c3c4bf).
 
-- [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L24144)
+- [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28244)
 
   @[declare_mqttpropadd_topicalias]
 
-  **Форма вызова [`MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L24144):**
+  **Форма вызова [`MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28244):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
@@ -701,11 +701,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ad3351b550a5c591).
 
-- [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L24130)
+- [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28229)
 
   @[declare_mqttpropadd_topicaliasmax]
 
-  **Форма вызова [`MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L24130):**
+  **Форма вызова [`MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28229):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
@@ -717,11 +717,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c776ab01a844035e).
 
-- [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22785)
+- [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27787)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22785):**
+  **Форма вызова [`MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27787):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
@@ -733,11 +733,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a4fb5bb74c01c85d).
 
-- [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L23001)
+- [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28561)
 
   @[declare_mqtt_deserializepublish]
 
-  **Форма вызова [`MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L23001):**
+  **Форма вызова [`MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28561):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
@@ -749,7 +749,7 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_69ffa011f7f90bc5).
 
-- [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L23759)
+- [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27828)
 
   Вспомогательная function, определяющая соответствие переданного фильтра темы и имени темы спецификации протокола MQTT 5.0 .
 
@@ -783,7 +783,7 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L23759):**
+  **Форма вызова [`MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27828):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
@@ -795,11 +795,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_629031c47f1f59fa).
 
-- [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L23874)
+- [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27962)
 
   @[declare_mqtt_publish]
 
-  **Форма вызова [`MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L23874):**
+  **Форма вызова [`MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27962):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
@@ -811,11 +811,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e77f66c41ce981fa).
 
-- [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L22902)
+- [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L28376)
 
   @[declare_mqtt_publishtoresend]
 
-  **Форма вызова [`MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L22902):**
+  **Форма вызова [`MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L28376):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
@@ -827,11 +827,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c7ab69fbaf6e928b).
 
-- [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L23599)
+- [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L29153)
 
   @[declare_mqtt_serializepublish]
 
-  **Форма вызова [`MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L23599):**
+  **Форма вызова [`MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L29153):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
@@ -843,11 +843,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_6aa76bec08a441b6).
 
-- [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L23639)
+- [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L29133)
 
   @[declare_mqtt_serializepublishheader]
 
-  **Форма вызова [`MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L23639):**
+  **Форма вызова [`MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L29133):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
@@ -859,11 +859,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ea8ea10bc5c8b4b6).
 
-- [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L23580)
+- [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L29170)
 
   @[declare_mqtt_serializepublishheaderwithouttopic]
 
-  **Форма вызова [`MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L23580):**
+  **Форма вызова [`MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L29170):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
@@ -875,11 +875,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_938530d19bceb4f7).
 
-- [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L24260)
+- [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L29321)
 
   @[declare_mqtt_updateduplicatepublishflag]
 
-  **Форма вызова [`MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L24260):**
+  **Форма вызова [`MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L29321):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
@@ -891,11 +891,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bcd4ef9be2a65be0).
 
-- [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22889)
+- [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28469)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L22889):**
+  **Форма вызова [`MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28469):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
@@ -907,11 +907,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1e182755fee5f5cd).
 
-- [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L22732)
+- [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L29443)
 
   @[declare_mqtt_validatepublishackproperties]
 
-  **Форма вызова [`MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L22732):**
+  **Форма вызова [`MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L29443):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
@@ -923,11 +923,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d0381a9f9e922e05).
 
-- [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L23618)
+- [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L29189)
 
   @[declare_mqtt_validatepublishparams]
 
-  **Форма вызова [`MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L23618):**
+  **Форма вызова [`MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L29189):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
@@ -939,11 +939,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b41a2e035354b90f).
 
-- [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L23789)
+- [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L29350)
 
   @[declare_mqtt_validatepublishproperties]
 
-  **Форма вызова [`MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L23789):**
+  **Форма вызова [`MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L29350):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
@@ -965,11 +965,11 @@ MQTT передаёт сообщения через broker по именован
 | `pMessageExpiry`, `pPayloadFormat`, `pResponseTopic`, `pResponseTopicLength`, `pTopicAlias`, `pTopicAliasMax` | Выходы получают срок сообщения в секундах, признак формата, тему ответа с байтовой длиной, псевдоним темы или его максимальное значение. |
 | `pPublishInfo`, `pPublishProperties`, `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Сведения о публикации и свойства — вход расчёта; Remaining Length и полный размер возвращаются через указатели. maxPacketSize — предел в байтах. |
 
-- [`net\mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L23129)
+- [`net\mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28950)
 
   @[declare_mqttpropget_messageexpiryinterval]
 
-  **Форма вызова [`MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L23129):**
+  **Форма вызова [`MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28950):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
@@ -981,11 +981,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_6c4768da95a75b52).
 
-- [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L23439)
+- [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L29011)
 
   @[declare_mqttpropget_payloadformatindicator]
 
-  **Форма вызова [`MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L23439):**
+  **Форма вызова [`MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L29011):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
@@ -997,11 +997,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8b36683648f32e7d).
 
-- [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L23320)
+- [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28825)
 
   @[declare_mqttpropget_responsetopic]
 
-  **Форма вызова [`MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L23320):**
+  **Форма вызова [`MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28825):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
@@ -1013,11 +1013,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_718501402e74148a).
 
-- [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L23410)
+- [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28919)
 
   @[declare_mqttpropget_topicalias]
 
-  **Форма вызова [`MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L23410):**
+  **Форма вызова [`MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28919):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
@@ -1029,11 +1029,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_51b14ea12f0a4d41).
 
-- [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L23396)
+- [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28904)
 
   @[declare_mqttpropget_topicaliasmax]
 
-  **Форма вызова [`MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L23396):**
+  **Форма вызова [`MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28904):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
@@ -1045,11 +1045,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_50ab2678c1a342fa).
 
-- [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23563)
+- [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29111)
 
   @[declare_mqtt_getpublishpacketsize]
 
-  **Форма вызова [`MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23563):**
+  **Форма вызова [`MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29111):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
@@ -1080,11 +1080,11 @@ MQTT передаёт сообщения через broker по именован
 | `pBuffer`, `pIndex`, `pFixedBuffer`, `pAllocatedMem`, `pVec` | ProcessIncomingPacketTypeAndLength читает pBuffer до границы pIndex и заполняет pIncomingPacket. Сериализация пишет в pFixedBuffer; SerializeMQTTVec соединяет участки pVec в заранее выделенной pAllocatedMem. |
 | `state`, `status` | Значение состояния публикации или код статуса, для которого возвращается текстовое описание. |
 
-- [`net\mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L24037)
+- [`net\mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28067)
 
   @[declare_mqttpropadd_contenttype]
 
-  **Форма вызова [`MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L24037):**
+  **Форма вызова [`MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28067):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
@@ -1096,11 +1096,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2a3ca48202837f0b).
 
-- [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L24101)
+- [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28119)
 
   @[declare_mqttpropadd_correlationdata]
 
-  **Форма вызова [`MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L24101):**
+  **Форма вызова [`MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28119):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
@@ -1112,11 +1112,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d743d891e5e74115).
 
-- [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24159)
+- [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28260)
 
   @[declare_mqttpropadd_maxpacketsize]
 
-  **Форма вызова [`MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24159):**
+  **Форма вызова [`MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28260):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
@@ -1128,11 +1128,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8ff26d4df14604b6).
 
-- [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L24053)
+- [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28084)
 
   @[declare_mqttpropadd_reasonstring]
 
-  **Форма вызова [`MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L24053):**
+  **Форма вызова [`MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28084):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
@@ -1144,11 +1144,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a6358408d2ebaee5).
 
-- [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L24116)
+- [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28214)
 
   @[declare_mqttpropadd_receivemax]
 
-  **Форма вызова [`MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L24116):**
+  **Форма вызова [`MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28214):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
@@ -1160,11 +1160,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2f2fc5cf39ceddfb).
 
-- [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L23974)
+- [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L28151)
 
   @[declare_mqttpropadd_requestprobinfo]
 
-  **Форма вызова [`MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L23974):**
+  **Форма вызова [`MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L28151):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
@@ -1176,11 +1176,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b537bf9daa59358a).
 
-- [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L23988)
+- [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L28166)
 
   @[declare_mqttpropadd_requestrespinfo]
 
-  **Форма вызова [`MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L23988):**
+  **Форма вызова [`MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L28166):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
@@ -1192,11 +1192,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0e6d8357c5b44597).
 
-- [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L24084)
+- [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28182)
 
   @[declare_mqttpropadd_userprop]
 
-  **Форма вызова [`MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L24084):**
+  **Форма вызова [`MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28182):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
@@ -1208,11 +1208,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_30ec8b5e42c644d0).
 
-- [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22772)
+- [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27774)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22772):**
+  **Форма вызова [`MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27774):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
@@ -1224,11 +1224,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7c8d14d19559ee84).
 
-- [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L23066)
+- [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28583)
 
   @[declare_mqtt_deserializeack]
 
-  **Форма вызова [`MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L23066):**
+  **Форма вызова [`MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28583):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
@@ -1240,11 +1240,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9364256606c4f124).
 
-- [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L23083)
+- [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28507)
 
   @[declare_mqtt_deserializeconnack]
 
-  **Форма вызова [`MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L23083):**
+  **Форма вызова [`MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28507):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
@@ -1256,11 +1256,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c2e44f110d6ae810).
 
-- [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L24294)
+- [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L29387)
 
   @[declare_mqtt_ping]
 
-  **Форма вызова [`MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L24294):**
+  **Форма вызова [`MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L29387):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Ping(input_pContext)
@@ -1272,11 +1272,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a331a14a130a92ab).
 
-- [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L23774)
+- [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27843)
 
   @[declare_mqtt_processincomingpackettypeandlength]
 
-  **Форма вызова [`MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L23774):**
+  **Форма вызова [`MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27843):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
@@ -1288,11 +1288,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c7d4d4533a225913).
 
-- [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L22961)
+- [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L28391)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L22961):**
+  **Форма вызова [`MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L28391):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
@@ -1304,11 +1304,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_33f9218425ddcd0c).
 
-- [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L22946)
+- [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L28416)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L22946):**
+  **Форма вызова [`MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L28416):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
@@ -1320,11 +1320,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e79566c946346920).
 
-- [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L22870)
+- [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28450)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L22870):**
+  **Форма вызова [`MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28450):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
@@ -1336,11 +1336,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_25cd881128422a01).
 
-- [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L22980)
+- [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28488)
 
   @[declare_mqtt_serializeack]
 
-  **Форма вызова [`MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L22980):**
+  **Форма вызова [`MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28488):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
@@ -1352,11 +1352,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_444d9d9c84ecc699).
 
-- [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L24272)
+- [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L29335)
 
   @[declare_mqtt_serializemqttvec]
 
-  **Форма вызова [`MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L24272):**
+  **Форма вызова [`MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L29335):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
@@ -1368,11 +1368,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_27b90dde8054491a).
 
-- [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L22721)
+- [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L29431)
 
   @[declare_mqtt_serializepingreq]
 
-  **Форма вызова [`MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L22721):**
+  **Форма вызова [`MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L29431):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
@@ -1384,7 +1384,7 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0689370d10704bef).
 
-- [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L23100)
+- [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28688)
 
   Пропустите следующее свойство в конструкторе свойств, не извлекая его значение.
 
@@ -1441,7 +1441,7 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L23100):**
+  **Форма вызова [`MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28688):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
@@ -1453,11 +1453,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4d65f54fae9159ac).
 
-- [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L22688)
+- [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27528)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L22688):**
+  **Форма вызова [`MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27528):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_State_strerror(input_state)
@@ -1469,11 +1469,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bda955c889a987e4).
 
-- [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L22699)
+- [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27599)
 
   @[declare_mqtt_status_strerror]
 
-  **Форма вызова [`MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L22699):**
+  **Форма вызова [`MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27599):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
@@ -1485,11 +1485,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e18f22aa6bc5b44f).
 
-- [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22921)
+- [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L28435)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
-  **Форма вызова [`MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L22921):**
+  **Форма вызова [`MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L28435):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
@@ -1514,11 +1514,11 @@ MQTT передаёт сообщения через broker по именован
 | `pVec`, `pOutput`, `readFunc`, `pNetworkContext`, `pIncomingPacket` | pOutput получает суммарную длину участков pVec в байтах. readFunc читает транспорт с pNetworkContext и заполняет тип и длину пакета pIncomingPacket. |
 | `pContext`, `packetType`, `pSubackPacket`, `pUnsubackPacket`, `pPayloadStart`, `pPayloadSize` | pContext выдаёт очередной идентификатор пакета; packetType выбирает текстовое имя. Разбор SUBACK/UNSUBACK возвращает указатель на коды причин через pPayloadStart и длину через pPayloadSize. |
 
-- [`net\mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L23240)
+- [`net\mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28740)
 
   @[declare_mqttpropget_assignedclientid]
 
-  **Форма вызова [`MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L23240):**
+  **Форма вызова [`MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28740):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
@@ -1530,11 +1530,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4df13b8cc858d3dd).
 
-- [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L23256)
+- [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28757)
 
   @[declare_mqttpropget_contenttype]
 
-  **Форма вызова [`MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L23256):**
+  **Форма вызова [`MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28757):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
@@ -1546,11 +1546,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1bce9e276fbf2c61).
 
-- [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L23272)
+- [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28774)
 
   @[declare_mqttpropget_correlationdata]
 
-  **Форма вызова [`MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L23272):**
+  **Форма вызова [`MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28774):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
@@ -1562,11 +1562,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_994fcabe5bca3fc0).
 
-- [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23115)
+- [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28935)
 
   @[declare_mqttpropget_maxpacketsize]
 
-  **Форма вызова [`MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L23115):**
+  **Форма вызова [`MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28935):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
@@ -1578,11 +1578,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_313dd111494ea9cf).
 
-- [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L23425)
+- [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28996)
 
   @[declare_mqttpropget_maxqos]
 
-  **Форма вызова [`MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L23425):**
+  **Форма вызова [`MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28996):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
@@ -1594,11 +1594,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_afeb82016f0cac8d).
 
-- [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L23288)
+- [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28791)
 
   @[declare_mqttpropget_reasonstring]
 
-  **Форма вызова [`MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L23288):**
+  **Форма вызова [`MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28791):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
@@ -1610,11 +1610,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_af2ceab6c9c14cd1).
 
-- [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L23368)
+- [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28874)
 
   @[declare_mqttpropget_receivemax]
 
-  **Форма вызова [`MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L23368):**
+  **Форма вызова [`MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28874):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
@@ -1626,11 +1626,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ceb36551d122890d).
 
-- [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L23304)
+- [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28808)
 
   @[declare_mqttpropget_responseinfo]
 
-  **Форма вызова [`MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L23304):**
+  **Форма вызова [`MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28808):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
@@ -1642,11 +1642,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7085adc8c382cab7).
 
-- [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L23453)
+- [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L29026)
 
   @[declare_mqttpropget_retainavailable]
 
-  **Форма вызова [`MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L23453):**
+  **Форма вызова [`MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L29026):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
@@ -1658,11 +1658,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4df11d3c4cb3970e).
 
-- [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L23382)
+- [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28889)
 
   @[declare_mqttpropget_serverkeepalive]
 
-  **Форма вызова [`MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L23382):**
+  **Форма вызова [`MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28889):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
@@ -1674,11 +1674,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_de796e6810948947).
 
-- [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L23336)
+- [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28842)
 
   @[declare_mqttpropget_serverref]
 
-  **Форма вызова [`MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L23336):**
+  **Форма вызова [`MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28842):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
@@ -1690,11 +1690,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_fa824fe3a138a975).
 
-- [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L23467)
+- [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L29041)
 
   @[declare_mqttpropget_sharedsubavailable]
 
-  **Форма вызова [`MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L23467):**
+  **Форма вызова [`MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L29041):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
@@ -1706,11 +1706,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_223da0a4e30d4087).
 
-- [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L23481)
+- [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L29056)
 
   @[declare_mqttpropget_subsidavailable]
 
-  **Форма вызова [`MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L23481):**
+  **Форма вызова [`MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L29056):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
@@ -1722,11 +1722,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_aa57318c129bd9f3).
 
-- [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L23172)
+- [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28858)
 
   @[declare_mqttpropget_userprop]
 
-  **Форма вызова [`MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L23172):**
+  **Форма вызова [`MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28858):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
@@ -1738,11 +1738,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_49382cee898c331d).
 
-- [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L23495)
+- [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L29071)
 
   @[declare_mqttpropget_wildcardid]
 
-  **Форма вызова [`MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L23495):**
+  **Форма вызова [`MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L29071):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
@@ -1754,11 +1754,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7bce458e30f97dc3).
 
-- [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24247)
+- [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29308)
 
   @[declare_mqtt_getackpacketsize]
 
-  **Форма вызова [`MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24247):**
+  **Форма вызова [`MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29308):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
@@ -1770,11 +1770,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9a52b004f97be573).
 
-- [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L23734)
+- [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L29291)
 
   @[declare_mqtt_getbytesinmqttvec]
 
-  **Форма вызова [`MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L23734):**
+  **Форма вызова [`MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L29291):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
@@ -1786,11 +1786,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_268ae07e5f160dd7).
 
-- [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L22800)
+- [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27803)
 
   @[declare_mqtt_getincomingpackettypeandlength]
 
-  **Форма вызова [`MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L22800):**
+  **Форма вызова [`MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27803):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
@@ -1802,14 +1802,14 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_507192d317d912c5).
 
-- [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L23544)
+- [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28617)
 
   Получите type свойства по текущему index в конструкторе свойств.
 
   **Результат:** #MQTTSuccess, если type свойства получен и действителен;
   #MQTTBadParameter, если переданы недопустимые parameter, index выходит за пределы или type свойства не распознан.
 
-  **Форма вызова [`MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L23544):**
+  **Форма вызова [`MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28617):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
@@ -1821,11 +1821,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b1fbea9814f0582d).
 
-- [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L24316)
+- [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L29409)
 
   @[declare_mqtt_getpacketid]
 
-  **Форма вызова [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L24316):**
+  **Форма вызова [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L29409):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
@@ -1837,7 +1837,7 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_587391547ed397fb).
 
-- [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L22757)
+- [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29481)
 
   Получите удобочитаемое строковое представление type packet MQTT.
 
@@ -1854,7 +1854,7 @@ MQTT передаёт сообщения через broker по именован
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L22757):**
+  **Форма вызова [`MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29481):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
@@ -1866,11 +1866,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7f8485c0a53372a9).
 
-- [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24327)
+- [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29468)
 
   @[declare_mqtt_getpingreqpacketsize]
 
-  **Форма вызова [`MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L24327):**
+  **Форма вызова [`MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29468):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
@@ -1882,11 +1882,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f145150c079a04d4).
 
-- [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23033)
+- [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28524)
 
   @[declare_mqtt_getsubackstatuscodes]
 
-  **Форма вызова [`MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23033):**
+  **Форма вызова [`MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28524):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
@@ -1898,11 +1898,11 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3871823bbc064420).
 
-- [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23047)
+- [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28540)
 
   @[declare_mqtt_getunsubackstatuscodes]
 
-  **Форма вызова [`MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L23047):**
+  **Форма вызова [`MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28540):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
@@ -1924,8 +1924,8 @@ MQTT передаёт сообщения через broker по именован
 ```lm2
 Examples:
     usage:
-        @c.MQTTContext_t: pContext
-        return: c.uint16_t
+        @net\mqtt\coremqtt\MQTTContext_t: pContext
+        return: uint16_t
         run:
             return: net\mqtt\MQTT_GetPacketId(pContext)
 ```
@@ -1948,7 +1948,7 @@ Examples:
 | --- | --- |
 | Read the actual updated context field nextPacketId. | `2` |
 
-[Пример LMX](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L70)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L71)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1963,11 +1963,11 @@ Examples:
 | `storeFunction`, `retrieveFunction`, `clearFunction` | Обработчики сохраняют, извлекают и удаляют пакеты, ожидающие повторной передачи. |
 | `pOutgoingPublishRecords`, `outgoingPublishCount`, `pIncomingPublishRecords`, `incomingPublishCount`, `pAckPropsBuf`, `ackPropsBufLength` | Массивы записей QoS и их ёмкости в элементах хранят исходящие/входящие публикации; pAckPropsBuf — буфер свойств ACK ёмкостью ackPropsBufLength байтов. |
 
-- [`net\mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L24230)
+- [`net\mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L28197)
 
   @[declare_mqttpropertybuilder_init]
 
-  **Форма вызова [`MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L24230):**
+  **Форма вызова [`MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L28197):**
 
   ```lm2
   net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
@@ -1979,11 +1979,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_496dc9102fa575a2).
 
-- [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L23922)
+- [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L28015)
 
   @[declare_mqtt_init]
 
-  **Форма вызова [`MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L23922):**
+  **Форма вызова [`MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L28015):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
@@ -1995,11 +1995,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9490d2c3e51fdb36).
 
-- [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L23819)
+- [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27875)
 
   @[declare_mqtt_initretransmits]
 
-  **Форма вызова [`MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L23819):**
+  **Форма вызова [`MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27875):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
@@ -2011,11 +2011,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_415dc71e34f909ca).
 
-- [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L23945)
+- [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27903)
 
   @[declare_mqtt_initstatefulqos]
 
-  **Форма вызова [`MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L23945):**
+  **Форма вызова [`MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27903):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
@@ -2033,11 +2033,11 @@ Examples:
 
 `pContext` и `packetId` выбирают ожидающую подтверждения публикацию QoS > 0. CancelCallback снимает её callback с ожидания; уже отправленную публикацию он не отменяет.
 
-- [`net\mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L22934)
+- [`net\mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L28404)
 
   @[declare_mqtt_cancelcallback]
 
-  **Форма вызова [`MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L22934):**
+  **Форма вызова [`MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L28404):**
 
   ```lm2
   net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)

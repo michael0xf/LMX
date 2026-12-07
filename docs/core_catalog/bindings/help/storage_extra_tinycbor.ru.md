@@ -13,16 +13,18 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.bool` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `native_bool` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_boolean`](../document.lm2#L15056):**
+**Форма вызова [`cbor_encode_boolean`](../document.lm2#L15442):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
@@ -42,9 +44,11 @@ document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `encoder` | `@CborEncoder` | — |
+| `string` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
@@ -52,11 +56,11 @@ CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8
 
 Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encode_text_stringz, cbor_encode_text_string
 
-**Форма вызова [`cbor_encode_byte_string`](../document.lm2#L15151):**
+**Форма вызова [`cbor_encode_byte_string`](../document.lm2#L15375):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
@@ -74,16 +78,18 @@ document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
 | `value` | `double` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_double`](../document.lm2#L15214):**
+**Форма вызова [`cbor_encode_double`](../document.lm2#L15399):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
@@ -103,16 +109,18 @@ document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
 | `value` | `float` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_float`](../document.lm2#L15226):**
+**Форма вызова [`cbor_encode_float`](../document.lm2#L15411):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
@@ -132,16 +140,18 @@ document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
 | `value` | `float` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , float value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_float_as_half_float`](../document.lm2#L15232):**
+**Форма вызова [`cbor_encode_float_as_half_float`](../document.lm2#L15417):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
@@ -161,9 +171,11 @@ document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_val
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `fpType` | `c.CborType` | — |
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
+| `encoder` | `@CborEncoder` | — |
+| `fpType` | `CborType` | — |
+| `value` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
@@ -173,11 +185,11 @@ CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType
 
 Эта function полезна для кода, который должен передавать значения с плавающей запятой, но не желает иметь фактический код с плавающей запятой.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
 
-**Форма вызова [`cbor_encode_floating_point`](../document.lm2#L15044):**
+**Форма вызова [`cbor_encode_floating_point`](../document.lm2#L15314):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
@@ -195,16 +207,18 @@ document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const void * value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_half_float`](../document.lm2#L15163):**
+**Форма вызова [`cbor_encode_half_float`](../document.lm2#L15387):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
@@ -224,8 +238,10 @@ document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.int64_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `int64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
@@ -233,11 +249,11 @@ CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 
 Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encode_negative_int, cbor_encode_uint
 
-**Форма вызова [`cbor_encode_int`](../document.lm2#L15069):**
+**Форма вызова [`cbor_encode_int`](../document.lm2#L15430):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
@@ -255,8 +271,10 @@ document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `absolute_value` | `c.uint64_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `absolute_value` | `uint64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
@@ -266,11 +284,11 @@ CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t a
 
 Если значение `absolute_value` равно нулю, эта function кодирует -2^64.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encode_uint, cbor_encode_int
 
-**Форма вызова [`cbor_encode_negative_int`](../document.lm2#L15177):**
+**Форма вызова [`cbor_encode_negative_int`](../document.lm2#L15529):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
@@ -288,15 +306,17 @@ document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_null`](../document.lm2#L15351):**
+**Форма вызова [`cbor_encode_null`](../document.lm2#L15994):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_null(input_encoder)
@@ -316,9 +336,11 @@ document\binary\tinycbor\cbor_encode_null(input_encoder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `raw` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `encoder` | `@CborEncoder` | — |
+| `raw` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
@@ -326,11 +348,11 @@ CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw
 
 Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 sa: CborError cbor_encode_byte_string
 
-**Форма вызова [`cbor_encode_raw`](../document.lm2#L15136):**
+**Форма вызова [`cbor_encode_raw`](../document.lm2#L15360):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
@@ -348,8 +370,10 @@ document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.uint8_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `uint8_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
@@ -359,9 +383,9 @@ CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t va
 
 Эта function может вернуть ошибку CborErrorIllegalSimpleType, если переменная `value` содержит число, которое не является допустимым простым type.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_simple_value`](../document.lm2#L15202):**
+**Форма вызова [`cbor_encode_simple_value`](../document.lm2#L15554):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
@@ -379,8 +403,10 @@ document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `tag` | `c.CborTag` | — |
+| `encoder` | `@CborEncoder` | — |
+| `tag` | `CborTag` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
@@ -388,11 +414,11 @@ CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
 
 Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 sa: CborTag
 
-**Форма вызова [`cbor_encode_tag`](../document.lm2#L15027):**
+**Форма вызова [`cbor_encode_tag`](../document.lm2#L15297):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
@@ -410,9 +436,11 @@ document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `encoder` | `@CborEncoder` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
@@ -420,11 +448,11 @@ CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char 
 
 Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
-**Форма вызова [`cbor_encode_text_string`](../document.lm2#L15118):**
+**Форма вызова [`cbor_encode_text_string`](../document.lm2#L15342):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
@@ -442,16 +470,18 @@ document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `encoder` | `@CborEncoder` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , const char * string )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_text_stringz`](../document.lm2#L15102):**
+**Форма вызова [`cbor_encode_text_stringz`](../document.lm2#L15326):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
@@ -471,8 +501,10 @@ document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.uint64_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `uint64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
@@ -480,11 +512,11 @@ CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 
 Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encode_negative_int, cbor_encode_int
 
-**Форма вызова [`cbor_encode_uint`](../document.lm2#L15189):**
+**Форма вызова [`cbor_encode_uint`](../document.lm2#L15541):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
@@ -502,15 +534,17 @@ document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_encode_undefined`](../document.lm2#L15356):**
+**Форма вызова [`cbor_encode_undefined`](../document.lm2#L15999):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_undefined(input_encoder)
@@ -530,8 +564,10 @@ document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `containerEncoder` | `@const_CborEncoder` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -541,11 +577,11 @@ CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , 
 
 Начиная с версии 0.5, эта function проверяет правильность количества элементов (или пар элементов, в случае карты). Вместо этого больше нет необходимости вызывать cbor_encoder_close_container_checked().
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Форма вызова [`cbor_encoder_close_container`](../document.lm2#L15084):**
+**Форма вызова [`cbor_encoder_close_container`](../document.lm2#L15492):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
@@ -563,14 +599,16 @@ document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `containerEncoder` | `@const_CborEncoder` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 устарел:
 
@@ -580,7 +618,7 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 
 са: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Форма вызова [`cbor_encoder_close_container_checked`](../document.lm2#L15090):**
+**Форма вызова [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
@@ -598,9 +636,11 @@ document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncode
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `arrayEncoder` | `@c.CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `arrayEncoder` | `@CborEncoder` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
@@ -610,11 +650,11 @@ CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , Cbo
 
 Количество элементов, вставленных в array, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании array количество элементов неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создан array неопределенной длины.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encoder_create_map
 
-**Форма вызова [`cbor_encoder_create_array`](../document.lm2#L15250):**
+**Форма вызова [`cbor_encoder_create_array`](../document.lm2#L15460):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
@@ -632,9 +672,11 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `mapEncoder` | `@c.CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `mapEncoder` | `@CborEncoder` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
@@ -647,11 +689,11 @@ CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborE
 Ограничение реализации: TinyCBOR не может кодировать в stream более SIZE_MAX/2
  пар ключ-значение. Если длина `length` больше этого значения (и не равна `CborIndefiniteLength`), эта function возвращает ошибку CborErrorDataTooLarge.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_encoder_create_array
 
-**Форма вызова [`cbor_encoder_create_map`](../document.lm2#L15267):**
+**Форма вызова [`cbor_encoder_create_map`](../document.lm2#L15477):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
@@ -669,16 +711,18 @@ document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
-| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `encoder` | `@const_CborEncoder` | — |
+| `buffer` | `const_uint8_t_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`cbor_encoder_get_buffer_size`](../document.lm2#L14620):**
+**Форма вызова [`cbor_encoder_get_buffer_size`](../document.lm2#L15623):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
@@ -698,15 +742,17 @@ document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `encoder` | `@const_CborEncoder` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder * encoder )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L14443):**
+**Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L16057):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
@@ -726,8 +772,8 @@ document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `buffer` | `@c.uint8_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `buffer` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `flags` | `int` | — |
 
@@ -737,9 +783,9 @@ CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , siz
 
 Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cbor_encoder_init`](../document.lm2#L15284):**
+**Форма вызова [`cbor_encoder_init`](../document.lm2#L15515):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
@@ -757,17 +803,17 @@ document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `writer` | `c.CborEncoderWriteFunction` | — |
+| `encoder` | `@CborEncoder` | — |
+| `writer` | `CborEncoderWriteFunction` | — |
 | `arg3` | `@` | — |
 
 ```c
 CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cbor_encoder_init_writer`](../document.lm2#L15014):**
+**Форма вызова [`cbor_encoder_init_writer`](../document.lm2#L15284):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
@@ -787,15 +833,17 @@ document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.CborError` | — |
+| `error` | `CborError` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 CBOR_API const char * cbor_error_string ( CborError error )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`cbor_error_string`](../document.lm2#L14433):**
+**Форма вызова [`cbor_error_string`](../document.lm2#L15153):**
 
 ```lm2
 document\binary\tinycbor\cbor_error_string(input_error)
@@ -815,11 +863,13 @@ document\binary\tinycbor\cbor_error_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `buffer` | `const_uint8_t_ptr` | — |
 | `size` | `size_t` | — |
-| `flags` | `c.uint32_t` | — |
-| `parser` | `@c.CborParser` | — |
-| `it` | `@c.CborValue` | — |
+| `flags` | `uint32_t` | — |
+| `parser` | `@CborParser` | — |
+| `it` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
@@ -829,9 +879,9 @@ CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uin
 
 structure `parser` должна оставаться допустимой на протяжении всего процесса декодирования. Совместное использование одного CborParser несколькими thread, выполняющими итерацию одновременно, не является thread-safe, но object можно скопировать, чтобы несколько thread могли выполнять итерацию.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_parser_init`](../document.lm2#L15001):**
+**Форма вызова [`cbor_parser_init`](../document.lm2#L15271):**
 
 ```lm2
 document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
@@ -849,18 +899,20 @@ document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ops` | `c.lmx_storage_extra_tinycbor_readonly_struct_CborParserOperations_3cd04457c2` | — |
-| `parser` | `@c.CborParser` | — |
-| `it` | `@c.CborValue` | — |
+| `ops` | `@const_struct_CborParserOperations` | — |
+| `parser` | `@CborParser` | — |
+| `it` | `@CborValue` | — |
 | `token` | `@` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations * ops , CborParser * parser , CborValue * it , void * token )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_parser_init_reader`](../document.lm2#L14981):**
+**Форма вызова [`cbor_parser_init_reader`](../document.lm2#L15984):**
 
 ```lm2
 document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
@@ -880,7 +932,9 @@ document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_advance ( CborValue * it )
@@ -890,11 +944,11 @@ CBOR_API CborError cbor_value_advance ( CborValue * it )
 
 Количество рекурсий может быть ограничено во время компиляции, чтобы избежать исчерпания stack в системах с ограничениями.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Форма вызова [`cbor_value_advance`](../document.lm2#L15370):**
+**Форма вызова [`cbor_value_advance`](../document.lm2#L16013):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance(input_it)
@@ -912,7 +966,9 @@ document\binary\tinycbor\cbor_value_advance(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
@@ -924,11 +980,11 @@ CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 
 Если вызывающая сторона не может определить, является ли type фиксированным или нет, вместо этого код может использовать function cbor_value_advance().
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Форма вызова [`cbor_value_advance_fixed`](../document.lm2#L15377):**
+**Форма вызова [`cbor_value_advance_fixed`](../document.lm2#L16020):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance_fixed(input_it)
@@ -946,15 +1002,17 @@ document\binary\tinycbor\cbor_value_advance_fixed(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_at_end`](../document.lm2#L14465):**
+**Форма вызова [`cbor_value_at_end`](../document.lm2#L16088):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_at_end(input_it)
@@ -974,15 +1032,17 @@ document\binary\tinycbor\cbor_value_at_end(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `@c.CborValue` | — |
+| `value` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_begin_string_iteration`](../document.lm2#L15399):**
+**Форма вызова [`cbor_value_begin_string_iteration`](../document.lm2#L16042):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
@@ -1002,8 +1062,10 @@ document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
@@ -1013,13 +1075,13 @@ CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value 
 
 Эта function отличается от cbor_value_get_string_length() тем, что она вычисляет длину даже для string, отправленных частями. По этой причине эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Он использует постоянную memory (O(1)).
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 Примечание. На платформах с bit 32 эта function вернет состояние ошибки \ref CborErrorDataTooLarge, если stream указывает длину, которая слишком велика для размещения в bit 32.
 
 са: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
 
-**Форма вызова [`cbor_value_calculate_string_length`](../document.lm2#L14947):**
+**Форма вызова [`cbor_value_calculate_string_length`](../document.lm2#L15889):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
@@ -1037,18 +1099,20 @@ document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_le
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `buffer` | `@c.uint8_t` | — |
+| `value` | `@const_CborValue` | — |
+| `buffer` | `@uint8_t` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value , uint8_t * buffer , size_t * buflen , CborValue * next )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_copy_byte_string`](../document.lm2#L14878):**
+**Форма вызова [`cbor_value_copy_byte_string`](../document.lm2#L15953):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
@@ -1068,18 +1132,20 @@ document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `buffer` | `@char` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value , char * buffer , size_t * buflen , CborValue * next )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_copy_text_string`](../document.lm2#L14744):**
+**Форма вызова [`cbor_value_copy_text_string`](../document.lm2#L15743):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
@@ -1099,18 +1165,20 @@ document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `buffer` | `@@c.uint8_t` | — |
+| `value` | `@const_CborValue` | — |
+| `buffer` | `@@uint8_t` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value , uint8_t * * buffer , size_t * buflen , CborValue * next )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_dup_byte_string`](../document.lm2#L14728):**
+**Форма вызова [`cbor_value_dup_byte_string`](../document.lm2#L15863):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
@@ -1130,18 +1198,20 @@ document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `buffer` | `@@char` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value , char * * buffer , size_t * buflen , CborValue * next )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_dup_text_string`](../document.lm2#L14760):**
+**Форма вызова [`cbor_value_dup_text_string`](../document.lm2#L15847):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
@@ -1161,8 +1231,10 @@ document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `recursed` | `@c.CborValue` | — |
+| `it` | `@const_CborValue` | — |
+| `recursed` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
@@ -1172,11 +1244,11 @@ CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue
 
 iterator `it` CborValue должен указывать на контейнер.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
 
-**Форма вызова [`cbor_value_enter_container`](../document.lm2#L14787):**
+**Форма вызова [`cbor_value_enter_container`](../document.lm2#L15727):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
@@ -1194,15 +1266,17 @@ document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `@c.CborValue` | — |
+| `value` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_finish_string_iteration`](../document.lm2#L15404):**
+**Форма вызова [`cbor_value_finish_string_iteration`](../document.lm2#L16047):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
@@ -1222,16 +1296,18 @@ document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value , size_t * length )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_array_length`](../document.lm2#L14953):**
+**Форма вызова [`cbor_value_get_array_length`](../document.lm2#L15895):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
@@ -1251,16 +1327,18 @@ document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.bool` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , bool * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_boolean`](../document.lm2#L14799):**
+**Форма вызова [`cbor_value_get_boolean`](../document.lm2#L15831):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
@@ -1280,18 +1358,20 @@ document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_f768f5b5a3` | — |
+| `value` | `@const_CborValue` | — |
+| `bufferptr` | `const_uint8_t_ptr_ptr` | — |
 | `len` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * value , const uint8_t * * bufferptr , size_t * len , CborValue * next )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_byte_string_chunk`](../document.lm2#L14636):**
+**Форма вызова [`cbor_value_get_byte_string_chunk`](../document.lm2#L15688):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
@@ -1311,16 +1391,18 @@ document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_buff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@double` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , double * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_double`](../document.lm2#L14862):**
+**Форма вызова [`cbor_value_get_double`](../document.lm2#L15755):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_double(input_value input_result)
@@ -1340,16 +1422,18 @@ document\binary\tinycbor\cbor_value_get_double(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@float` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_float`](../document.lm2#L14890):**
+**Форма вызова [`cbor_value_get_float`](../document.lm2#L15767):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_float(input_value input_result)
@@ -1369,16 +1453,18 @@ document\binary\tinycbor\cbor_value_get_float(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , void * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_half_float`](../document.lm2#L14712):**
+**Форма вызова [`cbor_value_get_half_float`](../document.lm2#L15700):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
@@ -1398,8 +1484,10 @@ document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@float` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
@@ -1407,11 +1495,11 @@ CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value 
 
 Извлекает значение CBOR с плавающей запятой половинной точности (bit 16), на которое указывает значение \a, преобразует его в float и сохраняет в `result.`. Если iterator `value` не указывает на значение с плавающей запятой половинной точности, поведение не определено, поэтому проверка с помощью \ref Рекомендуется cbor_value_get_type или `cbor_value_is_half_float`.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
 
-**Форма вызова [`cbor_value_get_half_float_as_float`](../document.lm2#L14900):**
+**Форма вызова [`cbor_value_get_half_float_as_float`](../document.lm2#L15777):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
@@ -1429,16 +1517,18 @@ document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@int` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_int`](../document.lm2#L14912):**
+**Форма вызова [`cbor_value_get_int`](../document.lm2#L15789):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int(input_value input_result)
@@ -1458,16 +1548,18 @@ document\binary\tinycbor\cbor_value_get_int(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.int64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@int64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64_t * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_int64`](../document.lm2#L14811):**
+**Форма вызова [`cbor_value_get_int64`](../document.lm2#L15810):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
@@ -1487,8 +1579,10 @@ document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.int64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@int64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
@@ -1498,11 +1592,11 @@ CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int6
 
 В отличие от `cbor_value_get_int64`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае используйте либо cbor_value_get_uint64() (если число положительное), либо cbor_value_get_raw_integer().
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
 
-**Форма вызова [`cbor_value_get_int64_checked`](../document.lm2#L14820):**
+**Форма вызова [`cbor_value_get_int64_checked`](../document.lm2#L15819):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
@@ -1520,8 +1614,10 @@ document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@int` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
@@ -1531,12 +1627,12 @@ CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * 
 
 В отличие от `cbor_value_get_int`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае для получения значения используйте одну из других integer function.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
 cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
 
-**Форма вызова [`cbor_value_get_int_checked`](../document.lm2#L14921):**
+**Форма вызова [`cbor_value_get_int_checked`](../document.lm2#L15798):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
@@ -1554,16 +1650,18 @@ document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , size_t * length )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_map_length`](../document.lm2#L14959):**
+**Форма вызова [`cbor_value_get_map_length`](../document.lm2#L15901):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
@@ -1583,15 +1681,17 @@ document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `const_uint8_t_ptr`.
 
 ```c
 CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )
 ```
 
-**Native result:** `const uint8_t *`.
+**Нативный результат:** `const uint8_t *`.
 
-**Форма вызова [`cbor_value_get_next_byte`](../document.lm2#L14479):**
+**Форма вызова [`cbor_value_get_next_byte`](../document.lm2#L16079):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_next_byte(input_it)
@@ -1611,16 +1711,18 @@ document\binary\tinycbor\cbor_value_get_next_byte(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.uint64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@uint64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value , uint64_t * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_raw_integer`](../document.lm2#L14832):**
+**Форма вызова [`cbor_value_get_raw_integer`](../document.lm2#L15919):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
@@ -1640,16 +1742,18 @@ document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.uint8_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@uint8_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value , uint8_t * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_simple_type`](../document.lm2#L14850):**
+**Форма вызова [`cbor_value_get_simple_type`](../document.lm2#L15937):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
@@ -1669,16 +1773,18 @@ document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `len` | `@size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * value , size_t * len )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_string_chunk_size`](../document.lm2#L14933):**
+**Форма вызова [`cbor_value_get_string_chunk_size`](../document.lm2#L15875):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
@@ -1698,16 +1804,18 @@ document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value , size_t * length )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_string_length`](../document.lm2#L14965):**
+**Форма вызова [`cbor_value_get_string_length`](../document.lm2#L15907):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
@@ -1727,16 +1835,18 @@ document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.CborTag` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@CborTag` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_tag`](../document.lm2#L14772):**
+**Форма вызова [`cbor_value_get_tag`](../document.lm2#L15712):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
@@ -1756,18 +1866,20 @@ document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_char_ec0cf6ca03` | — |
+| `value` | `@const_CborValue` | — |
+| `bufferptr` | `const_char_ptr_ptr` | — |
 | `len` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * value , const char * * bufferptr , size_t * len , CborValue * next )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_text_string_chunk`](../document.lm2#L14685):**
+**Форма вызова [`cbor_value_get_text_string_chunk`](../document.lm2#L15639):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
@@ -1787,15 +1899,17 @@ document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_buff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `CborType`.
 
 ```c
 CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 ```
 
-**Native result:** `CborType`.
+**Нативный результат:** `CborType`.
 
-**Форма вызова [`cbor_value_get_type`](../document.lm2#L14488):**
+**Форма вызова [`cbor_value_get_type`](../document.lm2#L16102):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_type(input_value)
@@ -1815,16 +1929,18 @@ document\binary\tinycbor\cbor_value_get_type(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.uint64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@uint64_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint64_t * result )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_get_uint64`](../document.lm2#L14838):**
+**Форма вызова [`cbor_value_get_uint64`](../document.lm2#L15925):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
@@ -1844,7 +1960,9 @@ document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
@@ -1852,9 +1970,9 @@ CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 
 Карты и array
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_array`](../document.lm2#L14498):**
+**Форма вызова [`cbor_value_is_array`](../document.lm2#L16112):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_array(input_value)
@@ -1872,7 +1990,9 @@ document\binary\tinycbor\cbor_value_is_array(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
@@ -1880,9 +2000,9 @@ CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 
 логические значения
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_boolean`](../document.lm2#L14504):**
+**Форма вызова [`cbor_value_is_boolean`](../document.lm2#L16118):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_boolean(input_value)
@@ -1900,7 +2020,9 @@ document\binary\tinycbor\cbor_value_is_boolean(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
@@ -1908,9 +2030,9 @@ CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 
 Струны
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_byte_string`](../document.lm2#L14510):**
+**Форма вызова [`cbor_value_is_byte_string`](../document.lm2#L16124):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_byte_string(input_value)
@@ -1928,15 +2050,17 @@ document\binary\tinycbor\cbor_value_is_byte_string(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_container`](../document.lm2#L14470):**
+**Форма вызова [`cbor_value_is_container`](../document.lm2#L16093):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_container(input_it)
@@ -1956,15 +2080,17 @@ document\binary\tinycbor\cbor_value_is_container(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_double`](../document.lm2#L14515):**
+**Форма вызова [`cbor_value_is_double`](../document.lm2#L16129):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_double(input_value)
@@ -1984,15 +2110,17 @@ document\binary\tinycbor\cbor_value_is_double(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_float`](../document.lm2#L14520):**
+**Форма вызова [`cbor_value_is_float`](../document.lm2#L16134):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_float(input_value)
@@ -2012,7 +2140,9 @@ document\binary\tinycbor\cbor_value_is_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
@@ -2020,9 +2150,9 @@ CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
 
 floating point
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_half_float`](../document.lm2#L14526):**
+**Форма вызова [`cbor_value_is_half_float`](../document.lm2#L16140):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_half_float(input_value)
@@ -2040,7 +2170,9 @@ document\binary\tinycbor\cbor_value_is_half_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
@@ -2048,9 +2180,9 @@ CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
 
 integer
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_integer`](../document.lm2#L14532):**
+**Форма вызова [`cbor_value_is_integer`](../document.lm2#L16146):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_integer(input_value)
@@ -2068,15 +2200,17 @@ document\binary\tinycbor\cbor_value_is_integer(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_length_known`](../document.lm2#L14537):**
+**Форма вызова [`cbor_value_is_length_known`](../document.lm2#L16151):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_length_known(input_value)
@@ -2096,15 +2230,17 @@ document\binary\tinycbor\cbor_value_is_length_known(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_map`](../document.lm2#L14542):**
+**Форма вызова [`cbor_value_is_map`](../document.lm2#L16156):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_map(input_value)
@@ -2124,15 +2260,17 @@ document\binary\tinycbor\cbor_value_is_map(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_negative_integer`](../document.lm2#L14547):**
+**Форма вызова [`cbor_value_is_negative_integer`](../document.lm2#L16161):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
@@ -2152,7 +2290,9 @@ document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
@@ -2160,9 +2300,9 @@ CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 
 Нулевой и неопределенный type
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_null`](../document.lm2#L14553):**
+**Форма вызова [`cbor_value_is_null`](../document.lm2#L16167):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_null(input_value)
@@ -2180,7 +2320,9 @@ document\binary\tinycbor\cbor_value_is_null(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
@@ -2188,9 +2330,9 @@ CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 
 Простые type
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_simple_type`](../document.lm2#L14559):**
+**Форма вызова [`cbor_value_is_simple_type`](../document.lm2#L16173):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_simple_type(input_value)
@@ -2208,7 +2350,9 @@ document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
@@ -2216,9 +2360,9 @@ CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 
 Теги
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_tag`](../document.lm2#L14565):**
+**Форма вызова [`cbor_value_is_tag`](../document.lm2#L16179):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_tag(input_value)
@@ -2236,15 +2380,17 @@ document\binary\tinycbor\cbor_value_is_tag(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_text_string`](../document.lm2#L14570):**
+**Форма вызова [`cbor_value_is_text_string`](../document.lm2#L16184):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_text_string(input_value)
@@ -2264,15 +2410,17 @@ document\binary\tinycbor\cbor_value_is_text_string(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_undefined`](../document.lm2#L14575):**
+**Форма вызова [`cbor_value_is_undefined`](../document.lm2#L16189):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_undefined(input_value)
@@ -2292,15 +2440,17 @@ document\binary\tinycbor\cbor_value_is_undefined(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_unsigned_integer`](../document.lm2#L14580):**
+**Форма вызова [`cbor_value_is_unsigned_integer`](../document.lm2#L16194):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
@@ -2320,15 +2470,17 @@ document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_is_valid`](../document.lm2#L14585):**
+**Форма вызова [`cbor_value_is_valid`](../document.lm2#L16199):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_valid(input_value)
@@ -2348,8 +2500,10 @@ document\binary\tinycbor\cbor_value_is_valid(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
-| `recursed` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@CborValue` | — |
+| `recursed` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
@@ -2359,11 +2513,11 @@ CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue
 
 parameter `it` и `recursed` должны быть точно такими же, как переданные в cbor_value_enter_container().
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_enter_container(), cbor_value_at_end()
 
-**Форма вызова [`cbor_value_leave_container`](../document.lm2#L15300):**
+**Форма вызова [`cbor_value_leave_container`](../document.lm2#L15570):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
@@ -2381,9 +2535,11 @@ document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
-| `element` | `@c.CborValue` | — |
+| `map` | `@const_CborValue` | — |
+| `string` | `const_char_ptr` | — |
+| `element` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
@@ -2395,11 +2551,11 @@ CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const cha
 
 Эта function имеет временную сложность O(n), где n — количество элементов на карте, которые необходимо найти. Кроме того, эта function требует O(n) memory в зависимости от количества вложенных контейнеров (карт или array), найденных в качестве элементов этой карты.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
-**Форма вызова [`cbor_value_map_find_value`](../document.lm2#L14669):**
+**Форма вызова [`cbor_value_map_find_value`](../document.lm2#L15656):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
@@ -2417,7 +2573,9 @@ document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_reparse ( CborValue * it )
@@ -2434,11 +2592,11 @@ const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
 Эта function имеет смысл только при использовании линейного buffer (то есть, когда parser инициализируется с помощью cbor_parser_init()). При использовании внешнего источника эта function может возвращать мусор; вместо этого обратитесь к самому внешнему источнику, чтобы узнать более подробную информацию о наличии дополнительных данных.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_at_end()
 
-**Форма вызова [`cbor_value_reparse`](../document.lm2#L15383):**
+**Форма вызова [`cbor_value_reparse`](../document.lm2#L16026):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_reparse(input_it)
@@ -2456,7 +2614,9 @@ document\binary\tinycbor\cbor_value_reparse(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
@@ -2466,11 +2626,11 @@ CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 
 Эта function не работает за постоянное время: она будет работать за O(n), где n — количество тегов. Он использует постоянную memory (требования к memory O(1)).
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_advance_fixed(), cbor_value_advance()
 
-**Форма вызова [`cbor_value_skip_tag`](../document.lm2#L15390):**
+**Форма вызова [`cbor_value_skip_tag`](../document.lm2#L16033):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_skip_tag(input_it)
@@ -2488,15 +2648,17 @@ document\binary\tinycbor\cbor_value_skip_tag(input_it)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * value )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cbor_value_string_iteration_at_end`](../document.lm2#L14590):**
+**Форма вызова [`cbor_value_string_iteration_at_end`](../document.lm2#L16204):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
@@ -2516,9 +2678,11 @@ document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
-| `result` | `@c.bool` | — |
+| `value` | `@const_CborValue` | — |
+| `string` | `const_char_ptr` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
@@ -2532,11 +2696,11 @@ CBOR требует, чтобы текстовые string были закоди�
 
 Эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Для этого требуется постоянная memory (O(1)).
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
-**Форма вызова [`cbor_value_text_string_equals`](../document.lm2#L14652):**
+**Форма вызова [`cbor_value_text_string_equals`](../document.lm2#L15672):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
@@ -2554,16 +2718,18 @@ document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.FILE` | — |
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `out` | `@FILE` | — |
+| `value` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * value )
 ```
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
-**Форма вызова [`cbor_value_to_pretty`](../document.lm2#L15312):**
+**Форма вызова [`cbor_value_to_pretty`](../document.lm2#L15611):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
@@ -2583,8 +2749,10 @@ document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.FILE` | — |
-| `value` | `@c.CborValue` | — |
+| `out` | `@FILE` | — |
+| `value` | `@CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
@@ -2595,11 +2763,11 @@ CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value
 Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
 Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
 
-**Форма вызова [`cbor_value_to_pretty_advance`](../document.lm2#L15326):**
+**Форма вызова [`cbor_value_to_pretty_advance`](../document.lm2#L15584):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
@@ -2617,9 +2785,11 @@ document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.FILE` | — |
-| `value` | `@c.CborValue` | — |
+| `out` | `@FILE` | — |
+| `value` | `@CborValue` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
@@ -2634,11 +2804,11 @@ CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue *
 Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
 Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Форма вызова [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15341):**
+**Форма вызова [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
@@ -2656,10 +2826,12 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamFunction` | `c.CborStreamFunction` | — |
+| `streamFunction` | `CborStreamFunction` | — |
 | `token` | `@` | — |
-| `value` | `@c.CborValue` | — |
+| `value` | `@CborValue` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
@@ -2674,11 +2846,11 @@ CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFuncti
 
 function `streamFunction` будет вызываться со значением `token` в качестве первого parameter и string format в стиле printf в качестве второго, с переменным количеством дополнительных parameter.
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Форма вызова [`cbor_value_to_pretty_stream`](../document.lm2#L14608):**
+**Форма вызова [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
@@ -2696,8 +2868,10 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `flags` | `c.uint32_t` | — |
+| `it` | `@const_CborValue` | — |
+| `flags` | `uint32_t` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
@@ -2709,11 +2883,11 @@ CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
 
 Эта function имеет те же требования к времени и memory, что и cbor_value_advance() и cbor_value_validate_basic().
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
-**Форма вызова [`cbor_value_validate`](../document.lm2#L14700):**
+**Форма вызова [`cbor_value_validate`](../document.lm2#L15968):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate(input_it input_flags)
@@ -2731,7 +2905,9 @@ document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**Тип результата LMX:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
@@ -2749,11 +2925,11 @@ CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 
 Эта function имеет те же требования к времени и memory, что и cbor_value_advance().
 
-**Native result:** `CborError`.
+**Нативный результат:** `CborError`.
 
 са: cbor_value_validate(), cbor_value_advance()
 
-**Форма вызова [`cbor_value_validate_basic`](../document.lm2#L14456):**
+**Форма вызова [`cbor_value_validate_basic`](../document.lm2#L16070):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate_basic(input_it)

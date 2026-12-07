@@ -4,6 +4,7 @@ C99Help_systems_tinycthread:
     []char: component "systems:tinycthread"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_tinycthread.lmx"
     []char: methodGuide "help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27"
     Brief:
@@ -46,8 +47,8 @@ C99Help_systems_tinycthread:
     ---
     Examples:
         usage:
-            c.thrd_t: thr0
-            c.thrd_t: thr1
+            os\thread\tinycthread\thrd_t: thr0
+            os\thread\tinycthread\thrd_t: thr1
             return: int
             run:
                 return: os\thread\thrd_equal(thr0 thr1)
@@ -60,12 +61,12 @@ C99Help_systems_tinycthread:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare the identities of two distinct live or still-joinable native threads."
         behavior:
-            c.thrd_t: thr0
-            c.thrd_t: thr1
+            os\thread\tinycthread\thrd_t: thr0
+            os\thread\tinycthread\thrd_t: thr1
             return: int
             check:
-                c.thrd_t: input00_00 thr0
-                c.thrd_t: input00_01 thr1
+                os\thread\tinycthread\thrd_t: input00_00 thr0
+                os\thread\tinycthread\thrd_t: input00_01 thr1
                 int: actual00 C99Help_systems_tinycthread\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0

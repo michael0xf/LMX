@@ -12,8 +12,8 @@ An event loop waits for sockets, timers and signals and invokes registered handl
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7762) | Portable event dispatch and buffered I/O. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7449) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9499) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
 
 ## Operations by purpose
 
@@ -42,11 +42,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 `lev` is the listener. `cb` and `arg` set the new-connection callback and its user data; `errorcb` handles listener errors. Enable/disable takes only lev.
 
-- [`net\event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L8612)
+- [`net\event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15990)
 
   Stop listening for connections on an evconnlistener.
 
-  **Call shape [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L8612):**
+  **Call shape [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15990):**
 
   ```lm2
   net\event\libevent\evconnlistener_disable(input_lev)
@@ -58,11 +58,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9dbdf34711134aa9).
 
-- [`net\event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L8618)
+- [`net\event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15996)
 
   Re-enable an evconnlistener that has been disabled.
 
-  **Call shape [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L8618):**
+  **Call shape [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15996):**
 
   ```lm2
   net\event\libevent\evconnlistener_enable(input_lev)
@@ -74,11 +74,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b5d470def06317ef).
 
-- [`net\event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L10995)
+- [`net\event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13109)
 
   Change the callback on the listener to cb and its user_data to arg.
 
-  **Call shape [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L10995):**
+  **Call shape [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13109):**
 
   ```lm2
   net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
@@ -90,11 +90,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_80573c199290c681).
 
-- [`net\event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L11007)
+- [`net\event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13121)
 
   Set an evconnlistener's error callback.
 
-  **Call shape [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L11007):**
+  **Call shape [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13121):**
 
   ```lm2
   net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
@@ -112,11 +112,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `lev` is the listener to release. `sock` is the socket to close or mark close-on-exec.
 
-- [`net\event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L8627)
+- [`net\event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L16015)
 
   Disable and deallocate an evconnlistener.
 
-  **Call shape [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L8627):**
+  **Call shape [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L16015):**
 
   ```lm2
   net\event\libevent\evconnlistener_free(input_lev)
@@ -128,14 +128,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bd4cc8834e9ca45a).
 
-- [`net\event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L7817)
+- [`net\event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L11043)
 
   Do the platform-specific call needed to close a socket returned from socket() or accept().
 
   **Result:** 0 on success (whether the operation is supported or not),
   -1 on failure
 
-  **Call shape [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L7817):**
+  **Call shape [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L11043):**
 
   ```lm2
   net\event\libevent\evutil_closesocket(input_sock)
@@ -147,13 +147,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_685c0cf74515b762).
 
-- [`net\event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L7846)
+- [`net\event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L11072)
 
   Do platform-specific operations as needed to close a socket upon a successful execution of one of the exec*() functions.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L7846):**
+  **Call shape [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L11072):**
 
   ```lm2
   net\event\libevent\evutil_make_socket_closeonexec(input_sock)
@@ -171,11 +171,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `lev` selects the listener whose event base or socket is queried; `sock` selects the socket whose error code is requested.
 
-- [`net\event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L8602)
+- [`net\event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L16006)
 
   Return an evconnlistener's associated event_base.
 
-  **Call shape [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L8602):**
+  **Call shape [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L16006):**
 
   ```lm2
   net\event\libevent\evconnlistener_get_base(input_lev)
@@ -187,11 +187,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7194d1849c432b97).
 
-- [`net\event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8592)
+- [`net\event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15980)
 
   Return the socket that an evconnlistner is listening on.
 
-  **Call shape [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8592):**
+  **Call shape [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15980):**
 
   ```lm2
   net\event\libevent\evconnlistener_get_fd(input_lev)
@@ -203,11 +203,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce52c2ea240c76f3).
 
-- [`net\event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L7867)
+- [`net\event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L11093)
 
   Return the most recent socket error to occur on sock.
 
-  **Call shape [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L7867):**
+  **Call shape [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L11093):**
 
   ```lm2
   net\event\libevent\evutil_socket_geterror(input_sock)
@@ -225,11 +225,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `base` services the listener; `cb` receives connections and `ptr` user data. New takes an existing `fd`, while new_bind takes `sa` with size `socklen`. `flags` and `backlog` select behavior and the pending-connection queue.
 
-- [`net\event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L11631)
+- [`net\event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L13525)
 
   Allocate a new evconnlistener object to listen for incoming TCP connections on a given file descriptor.
 
-  **Call shape [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L11631):**
+  **Call shape [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L13525):**
 
   ```lm2
   net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
@@ -241,11 +241,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_73d6553b008a99e0).
 
-- [`net\event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L11494)
+- [`net\event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L13550)
 
   Allocate a new evconnlistener object to listen for incoming TCP connections on a given address.
 
-  **Call shape [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L11494):**
+  **Call shape [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L13550):**
 
   ```lm2
   net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
@@ -266,13 +266,13 @@ The following methods operate on the selected family’s state and data.
 | `sock`, `errcode` | Sock is the socket to configure. Errcode is converted to an error message. |
 | `d`, `type`, `protocol`, `sv` | Socketpair creates two sockets of domain d, type, and protocol; sv receives both descriptors. |
 
-- [`net\event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L7824)
+- [`net\event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L11050)
 
   Set ipv6 only bind socket option to make listener work only in ipv6 sockets.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L7824):**
+  **Call shape [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L11050):**
 
   ```lm2
   net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
@@ -284,13 +284,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f8e9b44e47313b35).
 
-- [`net\event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L7831)
+- [`net\event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L11057)
 
   Do platform-specific operations to make a listener socket reusable.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L7831):**
+  **Call shape [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L11057):**
 
   ```lm2
   net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
@@ -302,13 +302,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9a64732187328f5b).
 
-- [`net\event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L7838)
+- [`net\event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L11064)
 
   Do platform-specific operations to make a listener port reusable.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L7838):**
+  **Call shape [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L11064):**
 
   ```lm2
   net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
@@ -320,13 +320,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a5bc77ff4ae69835).
 
-- [`net\event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L7853)
+- [`net\event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L11079)
 
   Do platform-specific operations as needed to make a socket nonblocking.
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L7853):**
+  **Call shape [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L11079):**
 
   ```lm2
   net\event\libevent\evutil_make_socket_nonblocking(input_sock)
@@ -338,14 +338,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43587dccae11997f).
 
-- [`net\event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L7861)
+- [`net\event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L11087)
 
   Do platform-specific operations, if possible, to make a tcp listener socket defer accept()s until there is data to read.
 
   **Result:** 0 on success (whether the operation is supported or not),
   -1 on failure
 
-  **Call shape [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L7861):**
+  **Call shape [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L11087):**
 
   ```lm2
   net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
@@ -357,11 +357,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3cad4869ac051a72).
 
-- [`net\event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L9290)
+- [`net\event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L11146)
 
   Convert a socket error to a string.
 
-  **Call shape [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L9290):**
+  **Call shape [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L11146):**
 
   ```lm2
   net\event\libevent\evutil_socket_error_to_string(input_errcode)
@@ -373,11 +373,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_104a259a0f8c50d3).
 
-- [`net\event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L13073)
+- [`net\event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L11560)
 
   Create two new sockets that are connected to each other.
 
-  **Call shape [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L13073):**
+  **Call shape [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L11560):**
 
   ```lm2
   net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
@@ -400,13 +400,13 @@ A timeout determines the next handler invocation or the completion of a pending 
 | `base`, `duration`, `ev`, `timer`, `tp` | Base is the event loop. Duration supplies a common timeout as timeval; ev selects the timer to remove. Gettime writes monotonic time into tp using base or timer. |
 | `evbuf`, `tag`, `tv`, `need_tag`, `ptv` | Marshal appends tv to evbuf under tag; unmarshal expects need_tag and writes the time value into ptv. |
 
-- [`net\event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L7464)
+- [`net\event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9644)
 
   Wait for IO to occur or timeout.
 
   **Result:** APR_TIMEUP if we run out of time.
 
-  **Call shape [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L7464):**
+  **Call shape [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9644):**
 
   ```lm2
   net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
@@ -418,11 +418,11 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7394fa4c6174db2f).
 
-- [`net\event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L11696)
+- [`net\event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L13800)
 
   Prepare an event_base to use a large number of timeouts with the same duration.
 
-  **Call shape [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L11696):**
+  **Call shape [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L13800):**
 
   ```lm2
   net\event\libevent\base_init_common_timeout(input_base input_duration)
@@ -434,11 +434,11 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4fef9bfbb6a0040c).
 
-- [`net\event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L11767)
+- [`net\event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L13906)
 
   Query the current monotonic time from a the timer for a struct event_base.
 
-  **Call shape [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L11767):**
+  **Call shape [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L13906):**
 
   ```lm2
   net\event\libevent\gettime_monotonic(input_base input_tp)
@@ -450,13 +450,13 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eee68f0be5c6c451).
 
-- [`net\event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L8765)
+- [`net\event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L16153)
 
   Remove a timer from a pending event without removing the event itself.
 
   **Result:** 0 on success, or -1 if an error occurred.
 
-  **Call shape [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L8765):**
+  **Call shape [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L16153):**
 
   ```lm2
   net\event\libevent\remove_timer(input_ev)
@@ -468,9 +468,9 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_49cb31e91471149a).
 
-- [`net\event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10273)
+- [`net\event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L12596)
 
-  **Call shape [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10273):**
+  **Call shape [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L12596):**
 
   ```lm2
   net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
@@ -482,9 +482,9 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4f43af7f4265b792).
 
-- [`net\event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10261)
+- [`net\event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L12584)
 
-  **Call shape [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L10261):**
+  **Call shape [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L12584):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
@@ -496,11 +496,11 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3cc3bd78dc3dd428).
 
-- [`net\event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12934)
+- [`net\event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L15048)
 
   Query the current monotonic time from a struct evutil_monotonic_timer previously configured with evutil_configure_monotonic_time(). Monotonic time is guaranteed never to run in reverse, but is not necessarily epoch- based, or relative to any other definite point. Use it to make reliable measurements of elapsed time between events even when the system time may be changed.
 
-  **Call shape [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12934):**
+  **Call shape [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L15048):**
 
   ```lm2
   net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
@@ -512,11 +512,11 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8096affd41de0e9).
 
-- [`net\event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L9212)
+- [`net\event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L16600)
 
   Free a struct evutil_monotonic_timer that was allocated using evutil_monotonic_timer_new().
 
-  **Call shape [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L9212):**
+  **Call shape [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L16600):**
 
   ```lm2
   net\event\libevent\evutil_monotonic_timer_free(input_timer)
@@ -528,11 +528,11 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6a2a7b1ac1a381df).
 
-- [`net\event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L13348)
+- [`net\event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L15284)
 
   Allocate a new struct evutil_monotonic_timer for use with the evutil_configure_monotonic_time() and evutil_gettime_monotonic() functions. You must configure the timer with evutil_configure_monotonic_time() before using it.
 
-  **Call shape [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L13348):**
+  **Call shape [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L15284):**
 
   ```lm2
   net\event\libevent\evutil_monotonic_timer_new()
@@ -551,11 +551,11 @@ Registration connects a system signal with handling inside the event loop.
 
 `base` is the event loop; `sig` is the signal number whose registered events are to be activated.
 
-- [`net\event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L11845)
+- [`net\event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L13714)
 
   Activates all pending signals with a given signal number
 
-  **Call shape [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L11845):**
+  **Call shape [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L13714):**
 
   ```lm2
   net\event\libevent\base_active_by_signal(input_base input_sig)
@@ -584,13 +584,13 @@ The following methods operate on the selected family’s state and data.
 | `key`, `data`, `data_size` | Add_meta stores hook data under key; find_meta returns its pointer through data. Data_size supplies or receives the byte length. |
 | `req_new`, `req_new_arg`, `req_free`, `req_marshal`, `req_unmarshal`, `rpl_new`, `rpl_new_arg`, `rpl_free`, `rpl_clear`, `rpl_complete`, `rpl_marshal`, `rpl_unmarshal` | Paired req_*/rpl_* callbacks create, encode, decode, and release request/response objects. Req_new_arg/rpl_new_arg is passed to their constructors; rpl_complete tests response completeness, and rpl_clear clears it before decoding. |
 
-- [`net\event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L13108)
+- [`net\event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L11613)
 
   adds a processing hook to either an rpc base or rpc pool
 
   **Result:** a handle to the hook so it can be removed later
 
-  **Call shape [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L13108):**
+  **Call shape [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L11613):**
 
   ```lm2
   net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
@@ -602,11 +602,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9d054cbf265d8a77).
 
-- [`net\event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L13124)
+- [`net\event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L11576)
 
   adds meta data to request
 
-  **Call shape [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L13124):**
+  **Call shape [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L11576):**
 
   ```lm2
   net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
@@ -618,13 +618,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_10bb1a18e32c800a).
 
-- [`net\event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L13142)
+- [`net\event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L11594)
 
   retrieves meta data previously associated
 
   **Result:** 0 on success or -1 on failure
 
-  **Call shape [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L13142):**
+  **Call shape [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L11594):**
 
   ```lm2
   net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
@@ -636,13 +636,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f31252cafc16a73).
 
-- [`net\event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L9192)
+- [`net\event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L16570)
 
   Makes an RPC request based on the provided context.
 
   **Result:** 0 on success, -1 otherwise.
 
-  **Call shape [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L9192):**
+  **Call shape [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L16570):**
 
   ```lm2
   net\event\libevent\evrpc_make_request(input_ctx)
@@ -654,11 +654,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_966dce0f7cbcc8fa).
 
-- [`net\event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L12854)
+- [`net\event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14949)
 
   use EVRPC_GENERATE instead
 
-  **Call shape [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L12854):**
+  **Call shape [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14949):**
 
   ```lm2
   net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
@@ -670,11 +670,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_74bfa353d112b583).
 
-- [`net\event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L12805)
+- [`net\event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14988)
 
   Adds a connection over which rpc can be dispatched to the pool.
 
-  **Call shape [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L12805):**
+  **Call shape [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14988):**
 
   ```lm2
   net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
@@ -686,11 +686,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7e3d8ed5f2a1b849).
 
-- [`net\event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L12812)
+- [`net\event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14995)
 
   Removes a connection from the pool.
 
-  **Call shape [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L12812):**
+  **Call shape [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14995):**
 
   ```lm2
   net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
@@ -702,11 +702,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b49e1c150cf6c452).
 
-- [`net\event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L12779)
+- [`net\event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L14890)
 
   Function for registering a generic RPC with the RPC base.
 
-  **Call shape [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L12779):**
+  **Call shape [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L14890):**
 
   ```lm2
   net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
@@ -718,11 +718,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0a99ff060da2fda4).
 
-- [`net\event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L12744)
+- [`net\event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L14907)
 
   Low level function for registering an RPC with a server.
 
-  **Call shape [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L12744):**
+  **Call shape [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L14907):**
 
   ```lm2
   net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -734,13 +734,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0d9a3d9aa3b672e9).
 
-- [`net\event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L13089)
+- [`net\event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L11629)
 
   removes a previously added hook
 
   **Result:** 1 on success or 0 on failure
 
-  **Call shape [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L13089):**
+  **Call shape [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L11629):**
 
   ```lm2
   net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
@@ -752,11 +752,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f0424a84af0bb09d).
 
-- [`net\event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L9170)
+- [`net\event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L16558)
 
   completes the server response to an rpc request
 
-  **Call shape [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L9170):**
+  **Call shape [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L16558):**
 
   ```lm2
   net\event\libevent\evrpc_request_done(input_req)
@@ -768,11 +768,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b4cd00482f56b6d).
 
-- [`net\event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L13157)
+- [`net\event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L11644)
 
   resume a paused request
 
-  **Call shape [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L13157):**
+  **Call shape [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L11644):**
 
   ```lm2
   net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
@@ -784,11 +784,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_abc0d62a34f3ec1f).
 
-- [`net\event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L12881)
+- [`net\event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14976)
 
   Function for sending a generic RPC request.
 
-  **Call shape [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L12881):**
+  **Call shape [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14976):**
 
   ```lm2
   net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
@@ -800,13 +800,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9acf5d0c583da2a9).
 
-- [`net\event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L12793)
+- [`net\event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L14855)
 
   Unregisters an already registered RPC
 
   **Result:** -1 on error or 0 when successful.
 
-  **Call shape [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L12793):**
+  **Call shape [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L14855):**
 
   ```lm2
   net\event\libevent\evrpc_unregister_rpc(input_base input_name)
@@ -824,11 +824,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `base` is the RPC server to release; `pool` is the client RPC connection pool to release.
 
-- [`net\event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L9135)
+- [`net\event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L16523)
 
   Frees the evrpc base
 
-  **Call shape [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L9135):**
+  **Call shape [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L16523):**
 
   ```lm2
   net\event\libevent\evrpc_free(input_base)
@@ -840,11 +840,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_585cd8a103801b75).
 
-- [`net\event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L9145)
+- [`net\event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L16533)
 
   frees an rpc connection pool
 
-  **Call shape [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L9145):**
+  **Call shape [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L16533):**
 
   ```lm2
   net\event\libevent\evrpc_pool_free(input_pool)
@@ -862,9 +862,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `req` selects the RPC call whose request/reply is returned. `ctx` selects the hook whose HTTP connection is returned, or the request wrapper whose pool is returned.
 
-- [`net\event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L9155)
+- [`net\event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L16543)
 
-  **Call shape [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L9155):**
+  **Call shape [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L16543):**
 
   ```lm2
   net\event\libevent\evrpc_get_reply(input_req)
@@ -876,11 +876,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_24d17f6a1e1a7a52).
 
-- [`net\event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L9161)
+- [`net\event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L16549)
 
   accessors for request and reply
 
-  **Call shape [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L9161):**
+  **Call shape [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L16549):**
 
   ```lm2
   net\event\libevent\evrpc_get_request(input_req)
@@ -892,14 +892,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9fdb7246cbb76adb).
 
-- [`net\event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L13491)
+- [`net\event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15347)
 
   returns the connection object associated with the request
 
   **Result:** a pointer to the evhttp_connection object or NULL if an error
   occurred
 
-  **Call shape [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L13491):**
+  **Call shape [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15347):**
 
   ```lm2
   net\event\libevent\evrpc_hook_get_connection(input_ctx)
@@ -911,11 +911,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a984b15c8d7cbf8d).
 
-- [`net\event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L9181)
+- [`net\event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L16580)
 
   accessors for obscure and undocumented functionality
 
-  **Call shape [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L9181):**
+  **Call shape [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L16580):**
 
   ```lm2
   net\event\libevent\evrpc_request_get_pool(input_ctx)
@@ -933,13 +933,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `server` is the HTTP server used to create an RPC server; `base` is the event loop of a new client RPC pool.
 
-- [`net\event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L8933)
+- [`net\event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L16321)
 
   Creates a new rpc base from which RPC requests can be received
 
   **Result:** a newly allocated evrpc_base struct or NULL if an error occurred
 
-  **Call shape [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L8933):**
+  **Call shape [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L16321):**
 
   ```lm2
   net\event\libevent\evrpc_init(input_server)
@@ -951,14 +951,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b81032c41204fcf).
 
-- [`net\event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L8853)
+- [`net\event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L16266)
 
   creates an rpc connection pool
 
   **Result:** a newly allocated struct evrpc_pool object or NULL if an error
   occurred
 
-  **Call shape [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L8853):**
+  **Call shape [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L16266):**
 
   ```lm2
   net\event\libevent\evrpc_pool_new(input_base)
@@ -979,11 +979,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `pool`, `timeout_in_secs`, `ctx` | Pool is the client pool; timeout_in_secs sets the request timeout in seconds. Set_pool associates request wrapper ctx with pool. |
 | `cb`, `cb_arg` | Cb receives status, request, reply, and cb_arg when the call completes. |
 
-- [`net\event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12827)
+- [`net\event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14922)
 
   Sets the timeout in secs after which a request has to complete. The RPC is completely aborted if it does not complete by then. Setting the timeout to 0 means that it never timeouts and can be used to implement callback type RPCs.
 
-  **Call shape [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L12827):**
+  **Call shape [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14922):**
 
   ```lm2
   net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
@@ -995,9 +995,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e49265ae8f42a141).
 
-- [`net\event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12894)
+- [`net\event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L15008)
 
-  **Call shape [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12894):**
+  **Call shape [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L15008):**
 
   ```lm2
   net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
@@ -1009,9 +1009,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0ce11ee461b67cb5).
 
-- [`net\event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L12905)
+- [`net\event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L15019)
 
-  **Call shape [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L12905):**
+  **Call shape [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L15019):**
 
   ```lm2
   net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)

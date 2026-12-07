@@ -10,13 +10,13 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L189) | Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
-| microtar | [Help](../../docs/core_catalog/bindings/systems_microtar.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6589) | A small TAR reader/writer with explicit read, write, seek and close callbacks. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
-| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8789) | Reading and writing ZIP archives and finding named entries. |
+| zip | [Help](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L269) | Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3208) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12007) | DEFLATE/zlib compression with checksums and streaming state. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L958) | Fast lossless block compression. |
+| microtar | [Help](../../docs/core_catalog/bindings/systems_microtar.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8163) | A small TAR reader/writer with explicit read, write, seek and close callbacks. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| MiniZip | [Help](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L10699) | Reading and writing ZIP archives and finding named entries. |
 
 <a id="purpose-archives"></a>
 ## Archive entries and files
@@ -35,9 +35,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 | `comment`, `extrafield_local`, `size_extrafield_local`, `extrafield_global`, `size_extrafield_global`, `pComment`, `comment_size` | A ZIP comment and extra fields. Each field is supplied with its own length. |
 | `pCallback`, `pOpaque`, `read_callback`, `callback_opaque`, `on_extract`, `arg` | A read or extraction callback and the data passed back to that callback by the archive API. |
 
-- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637)
+- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8221)
 
-  **Call shape [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637):**
+  **Call shape [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8221):**
 
   ```lm2
   archive\microtar\mtar_find(input_tar input_name input_h)
@@ -49,9 +49,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_11a12f4594220cea).
 
-- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735)
+- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8339)
 
-  **Call shape [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735):**
+  **Call shape [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8339):**
 
   ```lm2
   archive\microtar\mtar_next(input_tar)
@@ -63,9 +63,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_d1ae9b003cb45e02).
 
-- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691)
+- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8263)
 
-  **Call shape [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691):**
+  **Call shape [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8263):**
 
   ```lm2
   archive\microtar\mtar_read_data(input_tar input_ptr input_size)
@@ -77,9 +77,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_423c7d59fa1ed388).
 
-- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703)
+- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8287)
 
-  **Call shape [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703):**
+  **Call shape [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8287):**
 
   ```lm2
   archive\microtar\mtar_read_header(input_tar input_h)
@@ -91,9 +91,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_77ed8f2eca2347c3).
 
-- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677)
+- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8249)
 
-  **Call shape [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677):**
+  **Call shape [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8249):**
 
   ```lm2
   archive\microtar\mtar_write_data(input_tar input_data input_size)
@@ -105,9 +105,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_a77791e16179c5fb).
 
-- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609)
+- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8193)
 
-  **Call shape [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609):**
+  **Call shape [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8193):**
 
   ```lm2
   archive\microtar\mtar_write_dir_header(input_tar input_name)
@@ -119,9 +119,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_5d1c70396ff66794).
 
-- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651)
+- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8235)
 
-  **Call shape [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651):**
+  **Call shape [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8235):**
 
   ```lm2
   archive\microtar\mtar_write_file_header(input_tar input_name input_size)
@@ -133,9 +133,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_b20585f4eb9815a5).
 
-- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663)
+- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8275)
 
-  **Call shape [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663):**
+  **Call shape [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8275):**
 
   ```lm2
   archive\microtar\mtar_write_header(input_tar input_h)
@@ -147,9 +147,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_6d312216e6c118e2).
 
-- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466)
+- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9171)
 
-  **Call shape [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466):**
+  **Call shape [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9171):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
@@ -161,9 +161,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0a7e6b12cbd734fc).
 
-- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718)
+- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9144)
 
-  **Call shape [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718):**
+  **Call shape [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9144):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
@@ -175,9 +175,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3c403419bfe8ba2d).
 
-- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528)
+- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9251)
 
-  **Call shape [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528):**
+  **Call shape [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9251):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
@@ -189,9 +189,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_274a0399d14e2618).
 
-- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622)
+- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8973)
 
-  **Call shape [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622):**
+  **Call shape [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8973):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
@@ -203,9 +203,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0ba2680377fa30b).
 
-- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512)
+- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9340)
 
-  **Call shape [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512):**
+  **Call shape [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9340):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
@@ -217,9 +217,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_256f055ca4bbe4ac).
 
-- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787)
+- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9302)
 
-  **Call shape [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787):**
+  **Call shape [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9302):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
@@ -231,9 +231,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d66a0a92147ec435).
 
-- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568)
+- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9324)
 
-  **Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568):**
+  **Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9324):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -245,9 +245,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8bfd2ca7927e2929).
 
-- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518)
+- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10358)
 
-  **Call shape [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518):**
+  **Call shape [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10358):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
@@ -259,11 +259,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1e1886203588749f).
 
-- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L8023)
+- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9520)
 
   Extract a file iteratively
 
-  **Call shape [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L8023):**
+  **Call shape [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9520):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
@@ -275,9 +275,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_787cc5e02ce1c355).
 
-- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252)
+- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9749)
 
-  **Call shape [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252):**
+  **Call shape [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9749):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
@@ -289,11 +289,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ea483ef97211220).
 
-- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7993)
+- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9490)
 
   Extracts a archive file using a callback function to output the file's data.
 
-  **Call shape [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7993):**
+  **Call shape [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9490):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
@@ -305,11 +305,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a70757ed9760c2f4).
 
-- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8082)
+- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9537)
 
   Extracts a archive file starting at the current position in the destination FILE stream.
 
-  **Call shape [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8082):**
+  **Call shape [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9537):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
@@ -321,11 +321,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c50dc4a3c9cd1dc9).
 
-- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7974)
+- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9471)
 
   This function only extracts files, not archive directory records.
 
-  **Call shape [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7974):**
+  **Call shape [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9471):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
@@ -337,11 +337,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1ef9142980cb1ef6).
 
-- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8132)
+- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9629)
 
   Returns NULL and sets the last error on failure.
 
-  **Call shape [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8132):**
+  **Call shape [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9629):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
@@ -353,11 +353,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b6d82fc62d83f0ad).
 
-- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8042)
+- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9556)
 
   Extracts a archive file to a memory buffer.
 
-  **Call shape [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8042):**
+  **Call shape [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9556):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
@@ -369,11 +369,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5f7cff571d993140).
 
-- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8065)
+- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9579)
 
   There must be at least enough room on the stack to store the inflator's state (~34KB or so).
 
-  **Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8065):**
+  **Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9579):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -385,11 +385,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4557f8f117573eef).
 
-- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7751)
+- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9284)
 
   Like mz_zip_writer_add_file(), except the file data is read from the specified FILE stream.
 
-  **Call shape [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7751):**
+  **Call shape [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9284):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -401,11 +401,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4b395dcb01a81447).
 
-- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L7590)
+- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8957)
 
   level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
 
-  **Call shape [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L7590):**
+  **Call shape [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8957):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
@@ -417,11 +417,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9c7988bc4af24edd).
 
-- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L8193)
+- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9690)
 
   This function fully clones the source file's compressed data (no recompression), along with its full filename, extra data (it may add or modify the zip64 local header extra data field), and the optional descriptor following the compressed data.
 
-  **Call shape [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L8193):**
+  **Call shape [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9690):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
@@ -433,11 +433,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f8f87816cfd0bfa6).
 
-- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L7807)
+- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L9091)
 
   level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
 
-  **Call shape [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L7807):**
+  **Call shape [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L9091):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
@@ -449,11 +449,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ad54bcfb5a8e1925).
 
-- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L7665)
+- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034)
 
   uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag is specified.
 
-  **Call shape [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L7665):**
+  **Call shape [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
@@ -465,9 +465,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ef1b429c0f61b7f1).
 
-- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843)
+- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L9070)
 
-  **Call shape [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843):**
+  **Call shape [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L9070):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -479,11 +479,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c56c3269c554a3e3).
 
-- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L7700)
+- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9126)
 
   File data is supplied via a read callback function. User mz_zip_writer_add_(c)file to add a file directly.
 
-  **Call shape [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L7700):**
+  **Call shape [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9126):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -495,11 +495,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_dc9aa06dd54011f6).
 
-- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8871)
+- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707)
 
   Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
 
-  **Call shape [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8871):**
+  **Call shape [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707):**
 
   ```lm2
   archive\minizip\unzCloseCurrentFile(input_file)
@@ -511,11 +511,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_060bf366faa7d41b).
 
-- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8890)
+- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11726)
 
   for reading the content of the current zipfile, you can open it, read data from it, and close it (you can close it before reading all the file)
 
-  **Call shape [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8890):**
+  **Call shape [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11726):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile(input_file)
@@ -527,11 +527,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_92019bb2d44087d9).
 
-- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L9327)
+- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L11069)
 
   Open for reading data the current file in the zipfile. password is a crypting password If there is no error, the return value is UNZ_OK.
 
-  **Call shape [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L9327):**
+  **Call shape [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L11069):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
@@ -543,11 +543,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_4bb39c54ace803a6).
 
-- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L9348)
+- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090)
 
   Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
 
-  **Call shape [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L9348):**
+  **Call shape [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
@@ -559,11 +559,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_783ed20d27140428).
 
-- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L9116)
+- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L11005)
 
   Open for reading data the current file in the zipfile. If there is no error, the return value is UNZ_OK.
 
-  **Call shape [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L9116):**
+  **Call shape [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L11005):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
@@ -575,11 +575,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ef97593434351b20).
 
-- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L9182)
+- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11237)
 
   Close the file in zip opened with unzOpenCurrentFile Return UNZ_CRCERROR if all the file was read but the CRC is not good
 
-  **Call shape [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L9182):**
+  **Call shape [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11237):**
 
   ```lm2
   archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
@@ -591,9 +591,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_09af489c1808d665).
 
-- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501)
+- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11535)
 
-  **Call shape [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501):**
+  **Call shape [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11535):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
@@ -605,11 +605,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7a03b01b20c55bee).
 
-- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L9660)
+- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430)
 
   Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
 
-  **Call shape [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L9660):**
+  **Call shape [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
@@ -621,9 +621,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_84de1cc0699c54b6).
 
-- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533)
+- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11396)
 
-  **Call shape [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533):**
+  **Call shape [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11396):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
@@ -635,11 +635,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_5075e2554c4099b3).
 
-- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L9431)
+- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11319)
 
   Same than zipOpenNewFileInZip, except if raw=1, we write raw file
 
-  **Call shape [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L9431):**
+  **Call shape [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11319):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
@@ -651,9 +651,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0a60ca66d565f827).
 
-- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473)
+- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11577)
 
-  **Call shape [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473):**
+  **Call shape [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11577):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
@@ -665,11 +665,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7534e31f1393b419).
 
-- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L9578)
+- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11364)
 
   Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see parameter strategy in deflateInit2
 
-  **Call shape [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L9578):**
+  **Call shape [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11364):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
@@ -681,11 +681,11 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1a19b90f198dc304).
 
-- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L9626)
+- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11507)
 
   NOTE. When writing RAW the ZIP64 extended information in extrafield_local and extrafield_global needs to be stripped before calling this function it can be done with zipRemoveExtraInfoBlock
 
-  **Call shape [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L9626):**
+  **Call shape [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11507):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
@@ -697,9 +697,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_3ef6beb11dd92c2a).
 
-- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689)
+- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
 
-  **Call shape [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689):**
+  **Call shape [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11459):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
@@ -711,7 +711,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_780c5fa16b887faa).
 
-- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L268)
+- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L731)
 
   Closes a zip entry, flushes buffer and releases resources.
 
@@ -737,7 +737,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L268):**
+  **Call shape [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L731):**
 
   ```lm2
   archive\kuba_zip\zip_entry_close(input_zip)
@@ -749,13 +749,13 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a9d9a36d16d6e7df).
 
-- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L601)
+- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L708)
 
   Extracts the current zip entry using a callback function (on_extract).
 
   **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-  **Call shape [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L601):**
+  **Call shape [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L708):**
 
   ```lm2
   archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -767,7 +767,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2c6db1713f7cb10c).
 
-- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L576)
+- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L561)
 
   Extracts the current zip entry into output file.
 
@@ -793,7 +793,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L576):**
+  **Call shape [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L561):**
 
   ```lm2
   archive\kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -805,7 +805,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a5c7a6280c53f37b).
 
-- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L584)
+- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L569)
 
   Compresses a file for the current zip entry.
 
@@ -831,7 +831,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L584):**
+  **Call shape [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L569):**
 
   ```lm2
   archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -843,7 +843,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_53802a76bc6d0a84).
 
-- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L650)
+- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L602)
 
   Extracts the current zip entry into a memory buffer using no memory allocation.
 
@@ -851,7 +851,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Otherwise a negative number (< 0) on error (e.g. bufsize is not
   large enough).
 
-  **Call shape [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L650):**
+  **Call shape [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L602):**
 
   ```lm2
   archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -863,7 +863,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2f6646e260c16e97).
 
-- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L723)
+- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L691)
 
   Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
 
@@ -871,7 +871,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Otherwise a negative number (< 0) on error (e.g. offset is too
   large).
 
-  **Call shape [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L723):**
+  **Call shape [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L691):**
 
   ```lm2
   archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -883,7 +883,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_365c13157eb57695).
 
-- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L555)
+- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L540)
 
   Opens an entry by name in the zip archive.
 
@@ -909,7 +909,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L555):**
+  **Call shape [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L540):**
 
   ```lm2
   archive\kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -921,7 +921,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_6b944e7fb95e80e3).
 
-- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L704)
+- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L656)
 
   Opens a new entry by index in the zip archive.
 
@@ -947,7 +947,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L704):**
+  **Call shape [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L656):**
 
   ```lm2
   archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -959,13 +959,13 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2395e31527190e2f).
 
-- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L563)
+- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L548)
 
   Opens an entry by name in the zip archive.
 
   **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-  **Call shape [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L563):**
+  **Call shape [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L548):**
 
   ```lm2
   archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -977,7 +977,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_b9101252565df1f9).
 
-- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L681)
+- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L619)
 
   Extracts the current zip entry into output buffer.
 
@@ -1004,7 +1004,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L681):**
+  **Call shape [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L619):**
 
   ```lm2
   archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1016,13 +1016,13 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4f17861b68c605b4).
 
-- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L617)
+- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L585)
 
   Compresses an input buffer for the current zip entry.
 
   **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-  **Call shape [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L617):**
+  **Call shape [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L585):**
 
   ```lm2
   archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1044,8 +1044,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.mtar_t: tar
-        @c.mtar_header_t: h
+        @archive\microtar\mtar_t: tar
+        @archive\microtar\mtar_header_t: h
         return: int
         run:
             return: archive\mtar_read_header(tar h)
@@ -1065,7 +1065,7 @@ Conditions of this example:
 
 The check expects the native result: `-7`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -1079,11 +1079,11 @@ Test execution status: `NOT_RUN`.
 | `szFileName`, `pfile_info`, `pglobal_info`, `fileNameBufferSize`, `szComment`, `commentBufferSize`, `pStat` | Entry or archive headers and metadata. Get operations receive result storage; text-buffer capacity bounds the written name or comment. |
 | `file_pos`, `pos`, `folderIndex`, `offset`, `indexInFolder` | A saved position or index in the archive structure, used to revisit an entry or locate its contents. |
 
-- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L3561)
+- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6531)
 
   if dest == NULL, the return value specifies the required size of the buffer, in 16-bit characters, including the null-terminating character. if dest != NULL, the return value specifies the number of 16-bit characters that are written to the dest, including the null-terminating character.
 
-  **Call shape [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L3561):**
+  **Call shape [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6531):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
@@ -1111,9 +1111,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc).
 
-- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437)
+- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10277)
 
-  **Call shape [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437):**
+  **Call shape [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10277):**
 
   ```lm2
   archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
@@ -1125,11 +1125,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac5ab639c45b18fd).
 
-- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L8097)
+- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9612)
 
   Returns detailed information about an archive file entry.
 
-  **Call shape [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L8097):**
+  **Call shape [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9612):**
 
   ```lm2
   archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
@@ -1141,11 +1141,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4eb6730c2964e017).
 
-- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L8115)
+- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9597)
 
   Returns the number of bytes written to pFilename, or if filename_buf_size is 0 this function returns the number of bytes needed to fully store the filename.
 
-  **Call shape [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L8115):**
+  **Call shape [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9597):**
 
   ```lm2
   archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
@@ -1157,11 +1157,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d8d4d64180a519).
 
-- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L8428)
+- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10268)
 
   Returns the total number of files in the archive.
 
-  **Call shape [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L8428):**
+  **Call shape [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10268):**
 
   ```lm2
   archive\miniz\mz_zip_reader_get_num_files(input_pZip)
@@ -1173,11 +1173,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e7b8bf4625e1259b).
 
-- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L7872)
+- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9369)
 
   MZ_TRUE if the archive file entry is a directory entry.
 
-  **Call shape [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L7872):**
+  **Call shape [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9369):**
 
   ```lm2
   archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
@@ -1189,11 +1189,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_32cb31bb1efc3d54).
 
-- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L7879)
+- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9376)
 
   MZ_TRUE if the file is encrypted/strong encrypted.
 
-  **Call shape [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L7879):**
+  **Call shape [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9376):**
 
   ```lm2
   archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
@@ -1205,11 +1205,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_68da552852528ac2).
 
-- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L7887)
+- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9384)
 
   MZ_TRUE if the compression method is supported, and the file is not encrypted, and the file is not a compressed patch file.
 
-  **Call shape [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L7887):**
+  **Call shape [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9384):**
 
   ```lm2
   archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
@@ -1221,11 +1221,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb8be476965a67ec).
 
-- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L7899)
+- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9396)
 
   Validates an entire archive by calling mz_zip_validate_file() on each file.
 
-  **Call shape [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L7899):**
+  **Call shape [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9396):**
 
   ```lm2
   archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
@@ -1237,11 +1237,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f8fbc6c1d3c1e544).
 
-- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L8009)
+- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9506)
 
   It also validates that each file can be successfully uncompressed unless the MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY is specified.
 
-  **Call shape [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L8009):**
+  **Call shape [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9506):**
 
   ```lm2
   archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
@@ -1253,9 +1253,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40fd7c8600304036).
 
-- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985)
+- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8550)
 
-  **Call shape [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985):**
+  **Call shape [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8550):**
 
   ```lm2
   archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
@@ -1267,11 +1267,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_2b04a0b726419578).
 
-- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L7062)
+- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8627)
 
   Misc utils/helpers, valid for ZIP reading or writing
 
-  **Call shape [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L7062):**
+  **Call shape [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8627):**
 
   ```lm2
   archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
@@ -1283,9 +1283,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6149d9992cf253b7).
 
-- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246)
+- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11154)
 
-  **Call shape [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246):**
+  **Call shape [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11154):**
 
   ```lm2
   archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -1297,11 +1297,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_658d1495b170d3e4).
 
-- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9222)
+- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11130)
 
   Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
-  **Call shape [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9222):**
+  **Call shape [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11130):**
 
   ```lm2
   archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -1313,9 +1313,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e4570cbb5862b97d).
 
-- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258)
+- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11166)
 
-  **Call shape [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258):**
+  **Call shape [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11166):**
 
   ```lm2
   archive\minizip\unzGetFilePos(input_file input_file_pos)
@@ -1327,11 +1327,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_33db17ed768f4f15).
 
-- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9196)
+- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11104)
 
   typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset in file ZPOS64_T num_of_file; // # of file } unz_file_pos;
 
-  **Call shape [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9196):**
+  **Call shape [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11104):**
 
   ```lm2
   archive\minizip\unzGetFilePos64(input_file input_file_pos)
@@ -1343,11 +1343,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_96ab2e37489b222f).
 
-- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L9279)
+- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11187)
 
   Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened with unzOpenCurrentFile (see later), these files MUST be closed with unzCloseCurrentFile before call unzClose. return UNZ_OK if there is no problem.
 
-  **Call shape [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L9279):**
+  **Call shape [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11187):**
 
   ```lm2
   archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
@@ -1359,11 +1359,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_b6d41243e73d8c91).
 
-- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9293)
+- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11201)
 
   Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
-  **Call shape [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9293):**
+  **Call shape [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11201):**
 
   ```lm2
   archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
@@ -1375,9 +1375,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_466001e5c810b993).
 
-- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841)
+- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11741)
 
-  **Call shape [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841):**
+  **Call shape [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11741):**
 
   ```lm2
   archive\minizip\unzGetOffset(input_file)
@@ -1389,11 +1389,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f620c092b8f55548).
 
-- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L8827)
+- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11683)
 
   Get the current file offset
 
-  **Call shape [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L8827):**
+  **Call shape [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11683):**
 
   ```lm2
   archive\minizip\unzGetOffset64(input_file)
@@ -1405,9 +1405,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_696813c9ed34092e).
 
-- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264)
+- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11172)
 
-  **Call shape [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264):**
+  **Call shape [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11172):**
 
   ```lm2
   archive\minizip\unzGoToFilePos(input_file input_file_pos)
@@ -1419,9 +1419,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0032e1989976e501).
 
-- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146)
+- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11051)
 
-  **Call shape [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146):**
+  **Call shape [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11051):**
 
   ```lm2
   archive\minizip\unzGoToFilePos64(input_file input_file_pos)
@@ -1433,11 +1433,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_84bd2d59413cb3ba).
 
-- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L8877)
+- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11713)
 
   Unzip package allow you browse the directory of the zipfile
 
-  **Call shape [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L8877):**
+  **Call shape [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11713):**
 
   ```lm2
   archive\minizip\unzGoToFirstFile(input_file)
@@ -1449,11 +1449,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_d0f4c7de13fd12e0).
 
-- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L8883)
+- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11719)
 
   Set the current file of the zipfile to the first file. return UNZ_OK if there is no problem
 
-  **Call shape [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L8883):**
+  **Call shape [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11719):**
 
   ```lm2
   archive\minizip\unzGoToNextFile(input_file)
@@ -1465,14 +1465,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_a7d25b7166257f0e).
 
-- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L9134)
+- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L11023)
 
   Set the current file of the zipfile to the next file. return UNZ_OK if there is no problem return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 
   **Result:** UNZ_OK if the file is found. It becomes the current file.
   UNZ_END_OF_LIST_OF_FILE if the file is not found
 
-  **Call shape [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L9134):**
+  **Call shape [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L11023):**
 
   ```lm2
   archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
@@ -1484,9 +1484,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_66e0e9bcdded63f0).
 
-- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158)
+- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11213)
 
-  **Call shape [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158):**
+  **Call shape [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11213):**
 
   ```lm2
   archive\minizip\unzSetOffset(input_file input_pos)
@@ -1498,11 +1498,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7168f26e441cb5a5).
 
-- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L9103)
+- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10992)
 
   Set the current file offset
 
-  **Call shape [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L9103):**
+  **Call shape [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10992):**
 
   ```lm2
   archive\minizip\unzSetOffset64(input_file input_pos)
@@ -1514,11 +1514,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_97d995308904cca8).
 
-- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L8943)
+- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10806)
 
   Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
-  **Call shape [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L8943):**
+  **Call shape [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10806):**
 
   ```lm2
   archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
@@ -1530,7 +1530,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7663e78276659375).
 
-- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L210)
+- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L792)
 
   Returns the compressed size of the current zip entry.
 
@@ -1556,7 +1556,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L210):**
+  **Call shape [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L792):**
 
   ```lm2
   archive\kuba_zip\zip_entry_comp_size(input_zip)
@@ -1568,13 +1568,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_00c60ebb8e58b467).
 
-- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L217)
+- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L799)
 
   Returns byte offset of the current zip entry in the archive's central directory.
 
   **Result:** the offset in bytes.
 
-  **Call shape [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L217):**
+  **Call shape [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L799):**
 
   ```lm2
   archive\kuba_zip\zip_entry_dir_offset(input_zip)
@@ -1586,13 +1586,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2beb7545f08ce267).
 
-- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L224)
+- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L806)
 
   Returns the current zip entry's local header file offset in bytes.
 
   **Result:** the entry's local header file offset in bytes.
 
-  **Call shape [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L224):**
+  **Call shape [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L806):**
 
   ```lm2
   archive\kuba_zip\zip_entry_header_offset(input_zip)
@@ -1604,13 +1604,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2e8ec1f70a1f0c9b).
 
-- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L257)
+- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L770)
 
   Returns an index of the current zip entry.
 
   **Result:** the index on success, negative number (< 0) on error.
 
-  **Call shape [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L257):**
+  **Call shape [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L770):**
 
   ```lm2
   archive\kuba_zip\zip_entry_index(input_zip)
@@ -1622,7 +1622,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a6c3caf17c7afbd3).
 
-- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L275)
+- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L738)
 
   Determines if the current zip entry is a directory entry.
 
@@ -1649,7 +1649,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L275):**
+  **Call shape [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L738):**
 
   ```lm2
   archive\kuba_zip\zip_entry_isdir(input_zip)
@@ -1661,14 +1661,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_912de4f45cdab70e).
 
-- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L282)
+- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L745)
 
   Determines if the current zip entry is a symlink.
 
   **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
   error.
 
-  **Call shape [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L282):**
+  **Call shape [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L745):**
 
   ```lm2
   archive\kuba_zip\zip_entry_issymlink(input_zip)
@@ -1680,7 +1680,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_24fc15f4a09683db).
 
-- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L199)
+- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L720)
 
   Returns a local name of the current zip entry.
 
@@ -1706,7 +1706,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L199):**
+  **Call shape [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L720):**
 
   ```lm2
   archive\kuba_zip\zip_entry_name(input_zip)
@@ -1718,7 +1718,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_3b5826a9745bb4f1).
 
-- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L232)
+- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L814)
 
   Returns the uncompressed size of the current zip entry. Alias for zip_entry_uncomp_size (for backward compatibility).
 
@@ -1744,7 +1744,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L232):**
+  **Call shape [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L814):**
 
   ```lm2
   archive\kuba_zip\zip_entry_size(input_zip)
@@ -1756,13 +1756,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f65ca532064869ff).
 
-- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L239)
+- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L821)
 
   Returns the uncompressed size of the current zip entry.
 
   **Result:** the uncompressed size in bytes.
 
-  **Call shape [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L239):**
+  **Call shape [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L821):**
 
   ```lm2
   archive\kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1774,13 +1774,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_229c88073ab9303c).
 
-- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L664)
+- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L642)
 
   Returns the offset in the stream where the zip header is located.
 
   **Result:** the return code - 0 if successful, negative number (< 0) on error.
 
-  **Call shape [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L664):**
+  **Call shape [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L642):**
 
   ```lm2
   archive\kuba_zip\zip_offset(input_zip input_offset)
@@ -1802,8 +1802,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
-        c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+        const_char_ptr: fileName1
+        const_char_ptr: fileName2
         int: iCaseSensitivity
         return: int
         run:
@@ -1824,7 +1824,7 @@ Conditions of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L70)
+[LMX example](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L71)
 
 Test execution status: `NOT_RUN`.
 
@@ -1838,8 +1838,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
-        return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
+        @archive\kuba_zip\struct_zip_t: zip
+        return: ulonglong
         run:
             return: archive\zip_entry_size(zip)
 ```
@@ -1856,7 +1856,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -1870,11 +1870,11 @@ Test execution status: `NOT_RUN`.
 | `szComment`, `uSizeBuf`, `buf`, `len` | Storage for a comment or extra field and the permitted write length. |
 | `level`, `mode`, `stream`, `zipname`, `password`, `size` | ZIP-stream settings: source, open mode, compression level and password; size specifies the length of an in-memory source. |
 
-- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L10367)
+- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12326)
 
   Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w() is only for use when writing or appending. The advantage to using these instead of gzclose() is that they avoid linking in zlib compression or decompression code that is not used when only reading or only writing respectively. If gzclose() is used, then both compression and decompression code will be included the application when linking to a static zlib library.
 
-  **Call shape [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L10367):**
+  **Call shape [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12326):**
 
   ```lm2
   archive\zlib\gzerror(input_file input_errnum)
@@ -1886,9 +1886,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2e5cfd16b44b5c42).
 
-- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597)
+- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8181)
 
-  **Call shape [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597):**
+  **Call shape [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8181):**
 
   ```lm2
   archive\microtar\mtar_strerror(input_err)
@@ -1900,9 +1900,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_e87b93434283606d).
 
-- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451)
+- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10291)
 
-  **Call shape [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451):**
+  **Call shape [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10291):**
 
   ```lm2
   archive\miniz\mz_zip_clear_last_error(input_pZip)
@@ -1914,9 +1914,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_099c57af46554ca3).
 
-- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442)
+- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10282)
 
-  **Call shape [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442):**
+  **Call shape [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10282):**
 
   ```lm2
   archive\miniz\mz_zip_get_archive_size(input_pZip)
@@ -1928,11 +1928,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f720f9c2ca0bc019).
 
-- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L8499)
+- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10339)
 
   The current max supported size is <= MZ_UINT32_MAX.
 
-  **Call shape [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L8499):**
+  **Call shape [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10339):**
 
   ```lm2
   archive\miniz\mz_zip_get_central_dir_size(input_pZip)
@@ -1944,9 +1944,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_677316e56f9910b4).
 
-- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489)
+- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10329)
 
-  **Call shape [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489):**
+  **Call shape [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10329):**
 
   ```lm2
   archive\miniz\mz_zip_get_cfile(input_pZip)
@@ -1958,9 +1958,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3df01b7b32766438).
 
-- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856)
+- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L10141)
 
-  **Call shape [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856):**
+  **Call shape [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L10141):**
 
   ```lm2
   archive\miniz\mz_zip_get_error_string(input_mz_err)
@@ -1972,9 +1972,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6df54e900dd639c6).
 
-- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456)
+- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10296)
 
-  **Call shape [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456):**
+  **Call shape [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10296):**
 
   ```lm2
   archive\miniz\mz_zip_get_last_error(input_pZip)
@@ -1986,11 +1986,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ea8d3f33599b4797).
 
-- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L8471)
+- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10311)
 
   ------------------- Misc utils
 
-  **Call shape [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L8471):**
+  **Call shape [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10311):**
 
   ```lm2
   archive\miniz\mz_zip_get_mode(input_pZip)
@@ -2002,9 +2002,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c95dbd979ed5591f).
 
-- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480)
+- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10320)
 
-  **Call shape [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480):**
+  **Call shape [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10320):**
 
   ```lm2
   archive\miniz\mz_zip_get_type(input_pZip)
@@ -2016,11 +2016,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6d359dfce558031b).
 
-- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L8398)
+- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L10238)
 
   A file is considered zip64 if it contained a zip64 end of central directory marker, or if it contained any zip64 extended file information fields in the central directory.
 
-  **Call shape [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L8398):**
+  **Call shape [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L10238):**
 
   ```lm2
   archive\miniz\mz_zip_is_zip64(input_pZip)
@@ -2032,9 +2032,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fc118c6b35ce121c).
 
-- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461)
+- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10301)
 
-  **Call shape [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461):**
+  **Call shape [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10301):**
 
   ```lm2
   archive\miniz\mz_zip_peek_last_error(input_pZip)
@@ -2046,11 +2046,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e9df8140cd0e9383).
 
-- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8145)
+- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9642)
 
   Note that the m_last_error functionality is not thread safe.
 
-  **Call shape [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8145):**
+  **Call shape [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9642):**
 
   ```lm2
   archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
@@ -2062,11 +2062,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_77f6932b6bb735b5).
 
-- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L8821)
+- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11677)
 
   Addition for GDAL : START
 
-  **Call shape [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L8821):**
+  **Call shape [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11677):**
 
   ```lm2
   archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
@@ -2078,11 +2078,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_fa8be89d24bf47e5).
 
-- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L9309)
+- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L11039)
 
   Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
-  **Call shape [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L9309):**
+  **Call shape [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L11039):**
 
   ```lm2
   archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
@@ -2094,11 +2094,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e1c12f37dd13b9a3).
 
-- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L9173)
+- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11228)
 
   return 1 if the end of file was reached, 0 elsewhere
 
-  **Call shape [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L9173):**
+  **Call shape [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11228):**
 
   ```lm2
   archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
@@ -2110,11 +2110,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0b2b96eeee1a3952).
 
-- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L8896)
+- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11732)
 
   Give the current position in uncompressed data
 
-  **Call shape [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L8896):**
+  **Call shape [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11732):**
 
   ```lm2
   archive\minizip\unzeof(input_file)
@@ -2126,11 +2126,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1ee9a514ffe55428).
 
-- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L8852)
+- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L11752)
 
   Read bytes from the current file (opened by unzOpenCurrentFile) buf contain buffer where data must be copied len the size of buf.
 
-  **Call shape [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L8852):**
+  **Call shape [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L11752):**
 
   ```lm2
   archive\minizip\unztell(input_file)
@@ -2142,9 +2142,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_77e0ca4e49272a13).
 
-- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832)
+- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11688)
 
-  **Call shape [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832):**
+  **Call shape [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11688):**
 
   ```lm2
   archive\minizip\unztell64(input_file)
@@ -2156,13 +2156,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_3cab8238d2b9846a).
 
-- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L762)
+- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L510)
 
   Opens zip archive from existing FILE stream with compression level using the given mode. The function additionally returns @param errnum - The stream will not be closed when calling zip_close.
 
   **Result:** the zip archive handler or NULL on error
 
-  **Call shape [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L762):**
+  **Call shape [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L510):**
 
   ```lm2
   archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -2174,7 +2174,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_e02077be556131c7).
 
-- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L250)
+- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L763)
 
   Returns the number of all entries (files and directories) in the zip archive.
 
@@ -2201,7 +2201,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L250):**
+  **Call shape [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L763):**
 
   ```lm2
   archive\kuba_zip\zip_entries_total(input_zip)
@@ -2213,14 +2213,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_cafd60720e1ee524).
 
-- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L289)
+- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L752)
 
   Determines if the archive has a zip64 end of central directory headers.
 
   **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
   error.
 
-  **Call shape [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L289):**
+  **Call shape [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L752):**
 
   ```lm2
   archive\kuba_zip\zip_is64(input_zip)
@@ -2232,7 +2232,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_530dcb56943e3feb).
 
-- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L405)
+- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L370)
 
   Opens zip archive with a password, additionally returning an error code.
 
@@ -2258,7 +2258,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L405):**
+  **Call shape [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L370):**
 
   ```lm2
   archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -2270,7 +2270,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4c9bd5bcf68436db).
 
-- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L443)
+- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L389)
 
   Opens zip archive with compression level using the given mode. The function additionally returns @param errnum -
 
@@ -2296,7 +2296,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L443):**
+  **Call shape [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L389):**
 
   ```lm2
   archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -2308,13 +2308,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_91d8527519970d95).
 
-- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L525)
+- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L471)
 
   Opens zip archive stream into memory. The function additionally returns @param errnum -
 
   **Result:** the zip archive handler or NULL on error
 
-  **Call shape [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L525):**
+  **Call shape [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L471):**
 
   ```lm2
   archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -2326,7 +2326,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_954666ac4401e4b1).
 
-- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L333)
+- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L279)
 
   Looks up the error message string corresponding to an error number.
 
@@ -2353,7 +2353,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L333):**
+  **Call shape [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L279):**
 
   ```lm2
   archive\kuba_zip\zip_strerror(input_errnum)
@@ -2377,11 +2377,11 @@ Test execution status: `NOT_RUN`.
 | `outBuffer`, `outBufferSize`, `offset`, `outSizeProcessed`, `blockIndex` | In SzArEx_Extract, the buffer and its size retain the decompressed block; offset and outSizeProcessed identify the requested file within it. blockIndex allows that block to be reused. |
 | `entries`, `len`, `dir` | Entries to delete and their count, or an extraction destination directory and filename. |
 
-- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3544)
+- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6514)
 
   SzArEx_Extract extracts file from archive
 
-  **Call shape [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3544):**
+  **Call shape [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6514):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
@@ -2393,11 +2393,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_129fb708ed963e15).
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L6927)
+- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8495)
 
   TODO: Perhaps add an option to leave the existing central dir in place in case the add dies? We could then truncate the file (so the old central dir would be at the end) if something goes wrong.
 
-  **Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L6927):**
+  **Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8495):**
 
   ```lm2
   archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
@@ -2409,9 +2409,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a41c31a5fb0745bc).
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951)
+- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8519)
 
-  **Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951):**
+  **Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8519):**
 
   ```lm2
   archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
@@ -2423,11 +2423,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_aa4632b7dca09c00).
 
-- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L6903)
+- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8536)
 
   Returns NULL on failure.
 
-  **Call shape [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L6903):**
+  **Call shape [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8536):**
 
   ```lm2
   archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
@@ -2439,9 +2439,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_606d07360d716d0f).
 
-- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971)
+- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8470)
 
-  **Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971):**
+  **Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8470):**
 
   ```lm2
   archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
@@ -2453,13 +2453,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8e41cdb6c3e1f423).
 
-- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L541)
+- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L526)
 
   Deletes zip archive entries.
 
   **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-  **Call shape [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L541):**
+  **Call shape [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L526):**
 
   ```lm2
   archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -2471,13 +2471,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_58c22a1bf46c20dd).
 
-- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L633)
+- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L672)
 
   Deletes zip archive entries.
 
   **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-  **Call shape [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L633):**
+  **Call shape [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L672):**
 
   ```lm2
   archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -2489,13 +2489,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_7310ee83d2f9a8a6).
 
-- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L367)
+- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L313)
 
   Extracts a zip archive file into directory.
 
   **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-  **Call shape [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L367):**
+  **Call shape [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L313):**
 
   ```lm2
   archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -2507,13 +2507,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_d77a201e748c0329).
 
-- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L463)
+- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L409)
 
   Extracts a zip archive stream into directory.
 
   **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-  **Call shape [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L463):**
+  **Call shape [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L409):**
 
   ```lm2
   archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -2536,9 +2536,9 @@ Test execution status: `NOT_RUN`.
 | `size_to_reserve_at_beginning`, `initial_allocation_size`, `file_start_ofs`, `file_ofs`, `ppBuf`, `pSize` | Allocation reserves and offsets control archive placement. When finalizing a heap archive, ppBuf and pSize receive its buffer and size. |
 | `p`, `pzlib_filefunc_def`, `alloc`, `allocMain`, `allocTemp` | Archive API state and its allocators or file callbacks. Cleanup uses the same set of functions as creation. |
 
-- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616)
+- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5896)
 
-  **Call shape [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616):**
+  **Call shape [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5896):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
@@ -2550,9 +2550,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_045ea1790a6ee0bc).
 
-- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896)
+- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7376)
 
-  **Call shape [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896):**
+  **Call shape [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7376):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Init(input_p)
@@ -2564,11 +2564,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e593529153a14804).
 
-- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L4605)
+- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5885)
 
   SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
-  **Call shape [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L4605):**
+  **Call shape [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5885):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
@@ -2580,9 +2580,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_095cda4e784a1bfd).
 
-- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725)
+- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8329)
 
-  **Call shape [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725):**
+  **Call shape [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8329):**
 
   ```lm2
   archive\microtar\mtar_close(input_tar)
@@ -2594,9 +2594,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_cca171f37c2023c0).
 
-- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730)
+- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8334)
 
-  **Call shape [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730):**
+  **Call shape [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8334):**
 
   ```lm2
   archive\microtar\mtar_finalize(input_tar)
@@ -2608,9 +2608,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_111876a16fbcacac).
 
-- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623)
+- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8207)
 
-  **Call shape [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623):**
+  **Call shape [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8207):**
 
   ```lm2
   archive\microtar\mtar_open(input_tar input_filename input_mode)
@@ -2622,9 +2622,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_0ee291788cf66b28).
 
-- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740)
+- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344)
 
-  **Call shape [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740):**
+  **Call shape [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344):**
 
   ```lm2
   archive\microtar\mtar_rewind(input_tar)
@@ -2636,9 +2636,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_06b4c6c00e0ad7a1).
 
-- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715)
+- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8299)
 
-  **Call shape [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715):**
+  **Call shape [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8299):**
 
   ```lm2
   archive\microtar\mtar_seek(input_tar input_pos)
@@ -2650,11 +2650,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_a978d58cd6b21922).
 
-- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L8391)
+- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L10231)
 
   Universal end function - calls either mz_zip_reader_end() or mz_zip_writer_end().
 
-  **Call shape [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L8391):**
+  **Call shape [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L10231):**
 
   ```lm2
   archive\miniz\mz_zip_end(input_pZip)
@@ -2666,11 +2666,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_21edc3a5dfdb25e9).
 
-- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L7957)
+- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9454)
 
   Reads n bytes of raw archive data, starting at file offset file_ofs, to pBuf.
 
-  **Call shape [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L7957):**
+  **Call shape [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9454):**
 
   ```lm2
   archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
@@ -2682,11 +2682,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cfe6ba38ba6a2fd1).
 
-- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L8405)
+- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10245)
 
   Ends archive reading, freeing all allocations, and closing the input archive file if mz_zip_reader_init_file() was used.
 
-  **Call shape [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L8405):**
+  **Call shape [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10245):**
 
   ```lm2
   archive\miniz\mz_zip_reader_end(input_pZip)
@@ -2698,11 +2698,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_df964912ef8e0cf4).
 
-- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L7940)
+- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9437)
 
   These functions read and validate the archive's central directory.
 
-  **Call shape [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L7940):**
+  **Call shape [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9437):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
@@ -2714,11 +2714,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e4c7bf92a2047e04).
 
-- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8176)
+- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9673)
 
   The FILE will NOT be closed when mz_zip_reader_end() is called.
 
-  **Call shape [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8176):**
+  **Call shape [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9673):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
@@ -2730,11 +2730,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7636df47a151009c).
 
-- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7482)
+- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9187)
 
   actual_archive_size is the true total size of the archive, which may be smaller than the file's actual size on disk. If zero the entire file is treated as the archive.
 
-  **Call shape [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7482):**
+  **Call shape [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9187):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
@@ -2746,9 +2746,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3d02419a21deb369).
 
-- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546)
+- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9235)
 
-  **Call shape [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546):**
+  **Call shape [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9235):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
@@ -2760,9 +2760,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0fa82d35d7c05e01).
 
-- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859)
+- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9356)
 
-  **Call shape [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859):**
+  **Call shape [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9356):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
@@ -2774,11 +2774,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_292fc6aa020da570).
 
-- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L7638)
+- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8989)
 
   Returns -1 if the file cannot be found.
 
-  **Call shape [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L7638):**
+  **Call shape [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8989):**
 
   ```lm2
   archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
@@ -2790,9 +2790,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_84c7483c28731ef1).
 
-- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769)
+- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9007)
 
-  **Call shape [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769):**
+  **Call shape [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9007):**
 
   ```lm2
   archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
@@ -2804,11 +2804,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f4f78a04726e62a3).
 
-- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L8412)
+- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10252)
 
   Note for the archive to be valid, it *must* have been finalized before ending (this function will not do it for you).
 
-  **Call shape [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L8412):**
+  **Call shape [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10252):**
 
   ```lm2
   archive\miniz\mz_zip_writer_end(input_pZip)
@@ -2820,11 +2820,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_20b479f72a9b9e72).
 
-- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L8418)
+- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10258)
 
   An archive must be manually finalized by calling this function for it to be valid.
 
-  **Call shape [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L8418):**
+  **Call shape [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10258):**
 
   ```lm2
   archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
@@ -2836,11 +2836,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_70e24b1555acbb44).
 
-- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L8208)
+- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9705)
 
   The heap block will be allocated using the mz_zip_archive's alloc/realloc callbacks.
 
-  **Call shape [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L8208):**
+  **Call shape [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9705):**
 
   ```lm2
   archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
@@ -2852,11 +2852,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9aa063607a9573ca).
 
-- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L7912)
+- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9409)
 
   The output is streamable, i.e. file_ofs in mz_file_write_func always increases only by n
 
-  **Call shape [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L7912):**
+  **Call shape [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9409):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
@@ -2868,9 +2868,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5d3c30f1d34ec896).
 
-- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159)
+- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9656)
 
-  **Call shape [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159):**
+  **Call shape [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9656):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
@@ -2882,9 +2882,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3f3879afaa98d9e).
 
-- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496)
+- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9201)
 
-  **Call shape [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496):**
+  **Call shape [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9201):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
@@ -2896,9 +2896,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_67c431d4531c4df0).
 
-- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606)
+- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9217)
 
-  **Call shape [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606):**
+  **Call shape [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9217):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
@@ -2910,11 +2910,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_99d878f08204a54f).
 
-- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L7439)
+- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8934)
 
   the archive is finalized the file's central directory will be hosed.
 
-  **Call shape [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L7439):**
+  **Call shape [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8934):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
@@ -2926,9 +2926,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d5809562365996a8).
 
-- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453)
+- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9158)
 
-  **Call shape [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453):**
+  **Call shape [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9158):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
@@ -2940,9 +2940,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3820213b9243617).
 
-- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222)
+- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9719)
 
-  **Call shape [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222):**
+  **Call shape [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9719):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
@@ -2954,9 +2954,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ea7a21b05a1a8db5).
 
-- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238)
+- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9735)
 
-  **Call shape [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238):**
+  **Call shape [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9735):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
@@ -2968,9 +2968,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d44c78959e5cd605).
 
-- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926)
+- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9423)
 
-  **Call shape [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926):**
+  **Call shape [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9423):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
@@ -2982,11 +2982,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_db91236935cc660b).
 
-- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L8508)
+- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10348)
 
   Important: This must be done before passing the struct to any mz_zip functions.
 
-  **Call shape [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L8508):**
+  **Call shape [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10348):**
 
   ```lm2
   archive\miniz\mz_zip_zero_struct(input_pZip)
@@ -2998,11 +2998,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0719b95f14a76238).
 
-- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L8863)
+- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11699)
 
   Open a Zip file, like unz64Open, but provide a set of file low level API for read/write the zip file (see ioapi.h)
 
-  **Call shape [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L8863):**
+  **Call shape [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11699):**
 
   ```lm2
   archive\minizip\unzClose(input_file)
@@ -3014,11 +3014,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e62997b436c6391e).
 
-- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L8800)
+- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10720)
 
   Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
-  **Call shape [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L8800):**
+  **Call shape [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10720):**
 
   ```lm2
   archive\minizip\unzOpen(input_path)
@@ -3030,11 +3030,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7ffb05db4a74ddd6).
 
-- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8989)
+- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852)
 
   Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
 
-  **Call shape [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8989):**
+  **Call shape [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852):**
 
   ```lm2
   archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
@@ -3046,11 +3046,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_26f05af6945b412b).
 
-- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9046)
+- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10909)
 
   Open a Zip file, like unzOpen, but provide a set of file low level API for read/write the zip file (see ioapi.h)
 
-  **Call shape [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9046):**
+  **Call shape [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10909):**
 
   ```lm2
   archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
@@ -3062,9 +3062,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0cef6383b6d85974).
 
-- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810)
+- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10740)
 
-  **Call shape [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810):**
+  **Call shape [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10740):**
 
   ```lm2
   archive\minizip\unzOpen64(input_path)
@@ -3076,11 +3076,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_df6cfdd7f86c6f30).
 
-- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L8926)
+- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10789)
 
   Repair a ZIP file (missing central directory)
 
-  **Call shape [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L8926):**
+  **Call shape [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10789):**
 
   ```lm2
   archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
@@ -3092,7 +3092,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_8eee807b56a7a573).
 
-- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L309)
+- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L830)
 
   Closes the zip archive, releases resources - always finalize.
 
@@ -3116,7 +3116,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L309):**
+  **Call shape [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L830):**
 
   ```lm2
   archive\kuba_zip\zip_close(input_zip)
@@ -3128,13 +3128,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_8ac385023df4bdf0).
 
-- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L349)
+- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L295)
 
   Creates a new archive and puts files into a single zip archive.
 
   **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-  **Call shape [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L349):**
+  **Call shape [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L295):**
 
   ```lm2
   archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -3146,11 +3146,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_cd79a07b71af3108).
 
-- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L315)
+- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L836)
 
   Closes the zip archive, releases resources - always finalize. This function is an alias for zip_close function.
 
-  **Call shape [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L315):**
+  **Call shape [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L836):**
 
   ```lm2
   archive\kuba_zip\zip_cstream_close(input_zip)
@@ -3162,13 +3162,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_51d14c89a1023d41).
 
-- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L742)
+- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L490)
 
   Opens zip archive from existing FILE stream with compression level using the given mode. The stream will not be closed when calling zip_close.
 
   **Result:** the zip archive handler or NULL on error
 
-  **Call shape [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L742):**
+  **Call shape [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L490):**
 
   ```lm2
   archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -3180,7 +3180,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_605708a1f79615e9).
 
-- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L384)
+- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L330)
 
   Opens zip archive with compression level using the given mode.
 
@@ -3206,7 +3206,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L384):**
+  **Call shape [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L330):**
 
   ```lm2
   archive\kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -3218,7 +3218,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_04eb4cc70b84b6f0).
 
-- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L424)
+- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L349)
 
   Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
 
@@ -3244,7 +3244,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-  **Call shape [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L424):**
+  **Call shape [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L349):**
 
   ```lm2
   archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -3256,11 +3256,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_91cecfc8b91873e3).
 
-- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L321)
+- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L842)
 
   Close zip archive releases resources.
 
-  **Call shape [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L321):**
+  **Call shape [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L842):**
 
   ```lm2
   archive\kuba_zip\zip_stream_close(input_zip)
@@ -3272,13 +3272,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_852d4628b1e51572).
 
-- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L690)
+- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L628)
 
   Copy zip archive stream output buffer.
 
   **Result:** copy size
 
-  **Call shape [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L690):**
+  **Call shape [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L628):**
 
   ```lm2
   archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -3290,13 +3290,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_3e8e7542a5e49038).
 
-- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L503)
+- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L429)
 
   Opens zip archive stream into memory.
 
   **Result:** the zip archive handler or NULL on error
 
-  **Call shape [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L503):**
+  **Call shape [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L429):**
 
   ```lm2
   archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -3308,13 +3308,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_6cf5f7a2e65c7a2d).
 
-- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L483)
+- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L449)
 
   Opens zip archive stream into memory with a password.
 
   **Result:** the zip archive handler or NULL on error
 
-  **Call shape [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L483):**
+  **Call shape [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L449):**
 
   ```lm2
   archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -3335,9 +3335,9 @@ Test execution status: `NOT_RUN`.
 | `file`, `p`, `stream` | File, stream or match-finder state. Pass the object prepared by the matching open/init operation and retain it between successive operations. |
 | `name`, `path`, `mode`, `pos`, `origin`, `offset`, `processedSize`, `flush` | The name and open mode select a file; position and origin specify a seek. processedSize reports transferred bytes, while flush controls buffered-write completion. |
 
-- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513)
+- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6993)
 
-  **Call shape [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513):**
+  **Call shape [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6993):**
 
   ```lm2
   archive\lzma_sdk\FileInStream_CreateVTable(input_p)
@@ -3349,9 +3349,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1ae921a255d716a5).
 
-- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522)
+- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7002)
 
-  **Call shape [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522):**
+  **Call shape [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7002):**
 
   ```lm2
   archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
@@ -3363,9 +3363,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e5c38d8c75813511).
 
-- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531)
+- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7011)
 
-  **Call shape [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531):**
+  **Call shape [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7011):**
 
   ```lm2
   archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
@@ -3377,9 +3377,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ba03e4c3ec966d20).
 
-- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906)
+- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7386)
 
-  **Call shape [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906):**
+  **Call shape [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7386):**
 
   ```lm2
   archive\lzma_sdk\File_Close(input_p)
@@ -3391,11 +3391,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bfcf00c1bb1e0d60).
 
-- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5918)
+- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7398)
 
   ReadFile and WriteFile functions in Windows have BUG: If you Read or Write 64MB or more (probably min_failure_size = 64MB - 32KB + 1) from/to Network file, it returns ERROR_NO_SYSTEM_RESOURCES (Insufficient system resources exist to complete the requested service). Probably in some version of Windows there are problems with other sizes: for 32 MB (maybe also for 16 MB). And message can be "Network connection was lost"
 
-  **Call shape [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5918):**
+  **Call shape [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7398):**
 
   ```lm2
   archive\lzma_sdk\File_Construct(input_p)
@@ -3407,9 +3407,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cef4c69fcb86a3ed).
 
-- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708)
+- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5955)
 
-  **Call shape [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708):**
+  **Call shape [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5955):**
 
   ```lm2
   archive\lzma_sdk\File_GetLength(input_p input_length)
@@ -3421,11 +3421,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1c281f14de85fefe).
 
-- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L4682)
+- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5970)
 
   reads max(*size, remain file's size) bytes
 
-  **Call shape [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L4682):**
+  **Call shape [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5970):**
 
   ```lm2
   archive\lzma_sdk\File_Read(input_p input_data input_size)
@@ -3437,9 +3437,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_88b7ec68c55a7bc7).
 
-- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696)
+- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5943)
 
-  **Call shape [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696):**
+  **Call shape [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
 
   ```lm2
   archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
@@ -3451,11 +3451,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8adcec46ac4d9fed).
 
-- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L4667)
+- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5929)
 
   writes *size bytes
 
-  **Call shape [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L4667):**
+  **Call shape [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5929):**
 
   ```lm2
   archive\lzma_sdk\File_Write(input_p input_data input_size)
@@ -3467,9 +3467,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2ac31661116890ca).
 
-- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646)
+- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5908)
 
-  **Call shape [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646):**
+  **Call shape [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5908):**
 
   ```lm2
   archive\lzma_sdk\InFile_Open(input_p input_name)
@@ -3481,9 +3481,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9230b9fb3288f6ac).
 
-- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628)
+- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5982)
 
-  **Call shape [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628):**
+  **Call shape [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5982):**
 
   ```lm2
   archive\lzma_sdk\InFile_OpenW(input_p input_name)
@@ -3495,9 +3495,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b9e19c1fd3036a0a).
 
-- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272)
+- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4729)
 
-  **Call shape [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272):**
+  **Call shape [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4729):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
@@ -3509,9 +3509,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_601d0a1570807f6a).
 
-- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286)
+- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4743)
 
-  **Call shape [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286):**
+  **Call shape [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4743):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
@@ -3523,11 +3523,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5d8f69b62c82dc20).
 
-- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3303)
+- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4760)
 
   reads via ILookInStream::Read
 
-  **Call shape [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3303):**
+  **Call shape [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4760):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
@@ -3539,9 +3539,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_56f634c61f74c9bb).
 
-- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258)
+- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4715)
 
-  **Call shape [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258):**
+  **Call shape [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4715):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
@@ -3553,9 +3553,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_abcac241f253cb48).
 
-- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652)
+- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5914)
 
-  **Call shape [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652):**
+  **Call shape [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5914):**
 
   ```lm2
   archive\lzma_sdk\OutFile_Open(input_p input_name)
@@ -3567,9 +3567,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bb3fcdeabc8cc937).
 
-- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634)
+- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5988)
 
-  **Call shape [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634):**
+  **Call shape [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
 
   ```lm2
   archive\lzma_sdk\OutFile_OpenW(input_p input_name)
@@ -3581,11 +3581,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28118bd0c223b982).
 
-- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3332)
+- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4774)
 
   SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size); SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType);
 
-  **Call shape [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3332):**
+  **Call shape [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4774):**
 
   ```lm2
   archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
@@ -3597,11 +3597,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3af223889aafd1b0).
 
-- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3318)
+- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4789)
 
   try to read as much as avail in stream and limited by (*processedSize)
 
-  **Call shape [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3318):**
+  **Call shape [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4789):**
 
   ```lm2
   archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
@@ -3613,11 +3613,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e604efaf8baf89a2).
 
-- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L9980)
+- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12171)
 
   Return the error message for the last error which occurred on file. If errnum is not NULL, *errnum is set to zlib error number. If an error occurred in the file system and not in the compression library, *errnum is set to Z_ERRNO and the application may consult errno to get the exact error code. The error is reported by gzerror() as soon as it is detected, which may be before all of the data read prior to the error has been returned.
 
-  **Call shape [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L9980):**
+  **Call shape [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12171):**
 
   ```lm2
   archive\zlib\gzclearerr(input_file)
@@ -3629,11 +3629,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1810fb9c7e729028).
 
-- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L9920)
+- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L12111)
 
   Return true (1) if file is being copied directly while reading, or false (0) if file is a gzip stream being decompressed.
 
-  **Call shape [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L9920):**
+  **Call shape [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L12111):**
 
   ```lm2
   archive\zlib\gzclose(input_file)
@@ -3645,11 +3645,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6d54667e67cd07d8).
 
-- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L9928)
+- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L12119)
 
   Flush all pending output for file, if necessary, close file and deallocate the (de)compression state. Note that once file is closed, you cannot call gzerror with file, since its structures have been deallocated. gzclose must not be called more than once on the same file, just as free must not be called more than once on the same allocation.
 
-  **Call shape [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L9928):**
+  **Call shape [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L12119):**
 
   ```lm2
   archive\zlib\gzclose_r(input_file)
@@ -3661,11 +3661,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_79a3d1a6a6c1cc3e).
 
-- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L9934)
+- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L12125)
 
   -- see zlib.h --
 
-  **Call shape [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L9934):**
+  **Call shape [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L12125):**
 
   ```lm2
   archive\zlib\gzclose_w(input_file)
@@ -3677,11 +3677,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_031f6828d460df24).
 
-- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L9949)
+- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12140)
 
   ZEXTERN z_off_t ZEXPORT gzoffset(gzFile file);
 
-  **Call shape [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L9949):**
+  **Call shape [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12140):**
 
   ```lm2
   archive\zlib\gzeof(input_file)
@@ -3693,11 +3693,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_170b26f56b8111e3).
 
-- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L10318)
+- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12277)
 
   Push c back onto the stream for file to be read as the first character on the next read. At least one character of push-back is always allowed. gzungetc() returns the character pushed, or -1 on failure. gzungetc() will fail if c is -1, and may fail if a character has been pushed but not read yet. If gzungetc is used immediately after gzopen or gzdopen, at least the output buffer size of pushed characters is allowed. (See gzbuffer above.) The pushed character will be discarded if the stream is repositioned with gzseek() or gzrewind().
 
-  **Call shape [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L10318):**
+  **Call shape [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12277):**
 
   ```lm2
   archive\zlib\gzflush(input_file input_flush)
@@ -3709,11 +3709,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_39c9b673b8c6afb6).
 
-- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L9956)
+- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12147)
 
   Compress and write c, converted to an unsigned char, into file. gzputc returns the value that was written, or -1 in case of error.
 
-  **Call shape [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L9956):**
+  **Call shape [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12147):**
 
   ```lm2
   archive\zlib\gzgetc(input_file)
@@ -3725,11 +3725,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_be5fc5f0501c8383).
 
-- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L9962)
+- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12153)
 
   backward compatibility
 
-  **Call shape [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L9962):**
+  **Call shape [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12153):**
 
   ```lm2
   archive\zlib\gzgetc_(input_file)
@@ -3741,11 +3741,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d9c28913cbc51c6e).
 
-- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L9993)
+- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L12038)
 
   -- see zlib.h --
 
-  **Call shape [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L9993):**
+  **Call shape [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L12038):**
 
   ```lm2
   archive\zlib\gzopen(input_arg1 input_arg2)
@@ -3757,11 +3757,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_17cd3a7d21342928).
 
-- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L10002)
+- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L12047)
 
   provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if both are true, the application gets the *64 functions, and the regular functions are changed to 64 bits) -- in case these are set on systems without large file support, _LFS64_LARGEFILE must also be true, except on native Windows, where 64-bit offsets are always available
 
-  **Call shape [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L10002):**
+  **Call shape [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L12047):**
 
   ```lm2
   archive\zlib\gzopen64(input_arg1 input_arg2)
@@ -3773,11 +3773,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_51bf3d064f33db40).
 
-- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L10396)
+- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12215)
 
   -- see zlib.h --
 
-  **Call shape [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L10396):**
+  **Call shape [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12215):**
 
   ```lm2
   archive\zlib\gzopen_w(input_path input_mode)
@@ -3799,11 +3799,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082).
 
-- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L10303)
+- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12262)
 
   Read and decompress bytes from file into buf, until len-1 characters are read, or until a newline character is read and transferred to buf, or an end-of-file condition is encountered. If any characters are read or if len is one, the string is terminated with a null character. If no characters are read due to an end-of-file or len is less than one, then the buffer is left untouched.
 
-  **Call shape [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L10303):**
+  **Call shape [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12262):**
 
   ```lm2
   archive\zlib\gzputc(input_file input_c)
@@ -3815,11 +3815,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_3d5b0067bcb615e0).
 
-- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L10208)
+- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12231)
 
   Convert, format, compress, and write the arguments (...) to file under control of the string format, as in fprintf. gzprintf returns the number of uncompressed bytes actually written, or a negative zlib error code in case of error. The number of uncompressed bytes written is limited to 8191, or one less than the buffer size given to gzbuffer(). The caller should assure that this limit is not exceeded. If it is exceeded, then gzprintf() will return an error (0) with nothing written.
 
-  **Call shape [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L10208):**
+  **Call shape [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12231):**
 
   ```lm2
   archive\zlib\gzputs(input_file input_s)
@@ -3831,11 +3831,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_35d590cff62f0579).
 
-- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L10239)
+- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L12358)
 
   Dynamically update the compression level and strategy for file. See the description of deflateInit2 for the meaning of these parameters. Previously provided data is flushed before applying the parameter changes.
 
-  **Call shape [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L10239):**
+  **Call shape [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L12358):**
 
   ```lm2
   archive\zlib\gzread(input_file input_buf input_len)
@@ -3847,11 +3847,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7dbf06d55aafa756).
 
-- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L10287)
+- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12406)
 
   -- see zlib.h --
 
-  **Call shape [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L10287):**
+  **Call shape [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12406):**
 
   ```lm2
   archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
@@ -3863,11 +3863,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_87e00f770687a721).
 
-- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L10272)
+- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12391)
 
   -- see zlib.h --
 
-  **Call shape [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L10272):**
+  **Call shape [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12391):**
 
   ```lm2
   archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
@@ -3879,11 +3879,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0b19132193476a02).
 
-- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L9909)
+- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L12100)
 
   -- see zlib.h --
 
-  **Call shape [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L9909):**
+  **Call shape [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L12100):**
 
   ```lm2
   archive\zlib\gztell(input_arg1)
@@ -3895,11 +3895,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_298564dd244a2d0a).
 
-- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L9893)
+- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L12084)
 
   -- see zlib.h --
 
-  **Call shape [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L9893):**
+  **Call shape [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L12084):**
 
   ```lm2
   archive\zlib\gztell64(input_arg1)
@@ -3911,11 +3911,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d7b505a2f7facb20).
 
-- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L10257)
+- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12376)
 
   Read and decompress up to nitems items of size size from file into buf, otherwise operating as gzread() does. This duplicates the interface of stdio's fread(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
 
-  **Call shape [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L10257):**
+  **Call shape [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12376):**
 
   ```lm2
   archive\zlib\gzwrite(input_file input_buf input_len)
@@ -3927,11 +3927,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_941515acb3004feb).
 
-- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9705)
+- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11593)
 
   Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by field flag : value for flag field (compression level info will be added)
 
-  **Call shape [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9705):**
+  **Call shape [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11593):**
 
   ```lm2
   archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
@@ -3953,9 +3953,9 @@ Test execution status: `NOT_RUN`.
 | `distances`, `num`, `lim`, `lookahead`, `offset`, `origin` | For a match finder, distances receives match lengths and distances, and num specifies positions to skip. In seek operations, offset and origin specify the stream position. |
 | `pImage`, `w`, `h`, `num_chans`, `pLen_out`, `flip` | The PNG helper takes pixels, width, height, channel count and row direction; pLen_out receives the encoded image length. |
 
-- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397)
+- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5677)
 
-  **Call shape [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397):**
+  **Call shape [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5677):**
 
   ```lm2
   archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -3967,9 +3967,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f66efaa964e1378f).
 
-- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348)
+- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5628)
 
-  **Call shape [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348):**
+  **Call shape [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5628):**
 
   ```lm2
   archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
@@ -3981,9 +3981,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f5de13fc57269c4c).
 
-- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040)
+- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5315)
 
-  **Call shape [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040):**
+  **Call shape [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5315):**
 
   ```lm2
   archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
@@ -3995,9 +3995,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c38f24d9a2682f0).
 
-- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026)
+- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301)
 
-  **Call shape [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026):**
+  **Call shape [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301):**
 
   ```lm2
   archive\lzma_sdk\Buf_Free(input_p input_alloc)
@@ -4009,11 +4009,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1b70b6dc7a2d51c0).
 
-- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L5436)
+- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916)
 
   7zBuf.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
 
-  **Call shape [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L5436):**
+  **Call shape [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916):**
 
   ```lm2
   archive\lzma_sdk\Buf_Init(input_p)
@@ -4025,11 +4025,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63c5cf29c35b6006).
 
-- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5474)
+- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6954)
 
   7zBuf2.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
 
-  **Call shape [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5474):**
+  **Call shape [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6954):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_Construct(input_p)
@@ -4041,9 +4041,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c48af674e304c716).
 
-- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051)
+- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5326)
 
-  **Call shape [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051):**
+  **Call shape [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5326):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
@@ -4055,9 +4055,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_80f32b08facb9c83).
 
-- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479)
+- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6959)
 
-  **Call shape [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479):**
+  **Call shape [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6959):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
@@ -4069,9 +4069,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_14104f65dd6358ab).
 
-- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067)
+- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5342)
 
-  **Call shape [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067):**
+  **Call shape [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5342):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
@@ -4083,9 +4083,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_98a720ba8fdfaefb).
 
-- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403)
+- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5683)
 
-  **Call shape [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403):**
+  **Call shape [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5683):**
 
   ```lm2
   archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -4097,9 +4097,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5d5cb52426b75b50).
 
-- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354)
+- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5634)
 
-  **Call shape [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354):**
+  **Call shape [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5634):**
 
   ```lm2
   archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
@@ -4111,7 +4111,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3dc5590b434607c3).
 
-- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1761)
+- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1984)
 
   Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf` read data buffer. `size` read data buffer size.
 
@@ -4119,7 +4119,7 @@ Test execution status: `NOT_RUN`.
   A file ending within a frame (truncated) is reported as an error (ERROR_io_read).
   After a decoding error (corrupted data), it keeps returning that error, until a backward LZ4F_seek().
 
-  **Call shape [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1761):**
+  **Call shape [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1984):**
 
   ```lm2
   archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
@@ -4131,11 +4131,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_be6f4b92f91ba64e).
 
-- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2455)
+- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2842)
 
   Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
 
-  **Call shape [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2455):**
+  **Call shape [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2842):**
 
   ```lm2
   archive\lz4\LZ4F_readClose(input_lz4fRead)
@@ -4147,14 +4147,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_67cb41926cdfbb18).
 
-- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2201)
+- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2588)
 
   Opens an LZ4 file for reading. Note that the FILE* handle `fp` must be opened in binary mode.
 
   **Result:** LZ4F_OK_NoError on success, or error code on failure.
   Can be tested with LZ4F_isError().
 
-  **Call shape [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2201):**
+  **Call shape [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2588):**
 
   ```lm2
   archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
@@ -4166,11 +4166,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_32e69b164d929bb7).
 
-- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2217)
+- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2604)
 
   v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
 
-  **Call shape [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2217):**
+  **Call shape [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2604):**
 
   ```lm2
   archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
@@ -4182,14 +4182,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_027bf0813a7a4eb3).
 
-- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1742)
+- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1965)
 
   v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SET (from the beginning) or SEEK_CUR (from current position). SEEK_END is not supported. Seeking forward decodes and discards data up to the requested position. Seeking backward requires the FILE* to be seekable : decoding restarts from the closest preceding resume point, recorded automatically while reading : frame starts, and block starts within frames using independent blocks. Within frames using linked blocks, decoding restarts from the frame start : prefer independent blocks for files meant for random access.
 
   **Result:** : 0 on success, or an error code (can be tested using LZ4F_isError()).
   Seeking beyond the end of decoded data stops at the end, and returns an error.
 
-  **Call shape [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1742):**
+  **Call shape [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1965):**
 
   ```lm2
   archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
@@ -4201,13 +4201,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_66bf90bcd786c72d).
 
-- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L902)
+- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2948)
 
   v1.11.0+
 
   **Result:** : current reading position within decoded data.
 
-  **Call shape [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L902):**
+  **Call shape [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2948):**
 
   ```lm2
   archive\lz4\LZ4F_tell(input_lz4fRead)
@@ -4219,11 +4219,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c34335bc4eeab175).
 
-- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2052)
+- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2275)
 
   Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
 
-  **Call shape [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2052):**
+  **Call shape [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2275):**
 
   ```lm2
   archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
@@ -4235,7 +4235,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f695ee67bdc6b0ed).
 
-- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2508)
+- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2895)
 
   Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
 
@@ -4243,7 +4243,7 @@ Test execution status: `NOT_RUN`.
   including one from a previous LZ4F_write() : the frame is then incomplete.
   Resources are released in all cases.
 
-  **Call shape [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2508):**
+  **Call shape [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2895):**
 
   ```lm2
   archive\lz4\LZ4F_writeClose(input_lz4fWrite)
@@ -4255,14 +4255,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_ca77e4e57f45a637).
 
-- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2235)
+- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2622)
 
   Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in write binary mode.
 
   **Result:** LZ4F_OK_NoError on success, or error code on failure.
   Can be tested with LZ4F_isError().
 
-  **Call shape [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2235):**
+  **Call shape [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2622):**
 
   ```lm2
   archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
@@ -4274,11 +4274,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_9f7c9d1543b4b367).
 
-- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2253)
+- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2640)
 
   v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
 
-  **Call shape [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2253):**
+  **Call shape [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2640):**
 
   ```lm2
   archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
@@ -4290,9 +4290,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_01133ac1c3853fb0).
 
-- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078)
+- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5353)
 
-  **Call shape [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078):**
+  **Call shape [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
 
   ```lm2
   archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
@@ -4304,11 +4304,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e185c0c5cb4c4dcc).
 
-- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L4490)
+- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5770)
 
   void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
-  **Call shape [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L4490):**
+  **Call shape [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5770):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
@@ -4320,9 +4320,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cffad1c5bc3d1803).
 
-- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813)
+- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7293)
 
-  **Call shape [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813):**
+  **Call shape [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7293):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
@@ -4334,9 +4334,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7a7443e8c6e09c65).
 
-- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818)
+- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7298)
 
-  **Call shape [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818):**
+  **Call shape [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7298):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
@@ -4348,9 +4348,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dc4661165c5a4a2b).
 
-- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844)
+- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7324)
 
-  **Call shape [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844):**
+  **Call shape [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7324):**
 
   ```lm2
   archive\lzma_sdk\SecToLook_CreateVTable(input_p)
@@ -4362,9 +4362,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c83bc8c5436dd03e).
 
-- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853)
+- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7333)
 
-  **Call shape [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853):**
+  **Call shape [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7333):**
 
   ```lm2
   archive\lzma_sdk\SecToRead_CreateVTable(input_p)
@@ -4376,11 +4376,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c3761bb2a237aab).
 
-- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3378)
+- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4846)
 
   7zAlloc.h -- Allocation functions 2023-03-04 : Igor Pavlov : Public domain
 
-  **Call shape [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3378):**
+  **Call shape [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4846):**
 
   ```lm2
   archive\lzma_sdk\SzAlloc(input_p input_size)
@@ -4392,9 +4392,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_46dd6a691edb7b39).
 
-- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389)
+- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4834)
 
-  **Call shape [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389):**
+  **Call shape [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4834):**
 
   ```lm2
   archive\lzma_sdk\SzAllocTemp(input_p input_size)
@@ -4406,9 +4406,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a8513a999a59f4c9).
 
-- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359)
+- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4816)
 
-  **Call shape [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359):**
+  **Call shape [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4816):**
 
   ```lm2
   archive\lzma_sdk\SzFree(input_p input_address)
@@ -4420,9 +4420,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0fde5807fe2e6492).
 
-- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365)
+- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4822)
 
-  **Call shape [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365):**
+  **Call shape [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4822):**
 
   ```lm2
   archive\lzma_sdk\SzFreeTemp(input_p input_address)
@@ -4434,9 +4434,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6380116b057a9c7a).
 
-- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720)
+- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L6000)
 
-  **Call shape [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720):**
+  **Call shape [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L6000):**
 
   ```lm2
   archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
@@ -4448,9 +4448,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b7c78653b4b87f51).
 
-- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755)
+- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11617)
 
-  **Call shape [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755):**
+  **Call shape [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11617):**
 
   ```lm2
   archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
@@ -4462,9 +4462,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f85d4a1843b7361c).
 
-- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764)
+- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11626)
 
-  **Call shape [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764):**
+  **Call shape [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11626):**
 
   ```lm2
   archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
@@ -4476,9 +4476,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_36a8aa57a3417ebf).
 
-- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731)
+- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10979)
 
-  **Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731):**
+  **Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10979):**
 
   ```lm2
   archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
@@ -4490,11 +4490,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_9bd14a0bfea4b759).
 
-- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L6886)
+- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8450)
 
   strategy may be either MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, or MZ_FIXED
 
-  **Call shape [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L6886):**
+  **Call shape [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8450):**
 
   ```lm2
   archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
@@ -4506,9 +4506,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fe101b284fd175d5).
 
-- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027)
+- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8568)
 
-  **Call shape [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027):**
+  **Call shape [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8568):**
 
   ```lm2
   archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
@@ -4520,11 +4520,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8874763e3c9bfeae).
 
-- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L7009)
+- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8592)
 
   The caller must mz_free() the returned heap block (which will typically be larger than *pLen_out) when it's no longer needed.
 
-  **Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L7009):**
+  **Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8592):**
 
   ```lm2
   archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
@@ -4536,11 +4536,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb266e447308f882).
 
-- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L9376)
+- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11278)
 
   Return 0 if name is not in the central directory so far, 1 if it is, -1 if the central directory is invalid, -2 if out of memory, or ZIP_PARAMERROR if file is NULL.
 
-  **Call shape [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L9376):**
+  **Call shape [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11278):**
 
   ```lm2
   archive\minizip\zipAlreadyThere(input_file input_name)
@@ -4552,11 +4552,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_117b749d313fa3eb).
 
-- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L9390)
+- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11265)
 
   Close the current file in the zipfile, for file opened with parameter raw=1 in zipOpenNewFileInZip2 uncompressed_size and crc32 are value for the uncompressed size
 
-  **Call shape [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L9390):**
+  **Call shape [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11265):**
 
   ```lm2
   archive\minizip\zipClose(input_file input_global_comment)
@@ -4568,11 +4568,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_b6ce2a1878178583).
 
-- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L8907)
+- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11853)
 
   Write data in the zipfile
 
-  **Call shape [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L8907):**
+  **Call shape [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11853):**
 
   ```lm2
   archive\minizip\zipCloseFileInZip(input_file)
@@ -4584,11 +4584,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ba5531c475088d1b).
 
-- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L9720)
+- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11608)
 
   Close the current file in the zipfile
 
-  **Call shape [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L9720):**
+  **Call shape [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11608):**
 
   ```lm2
   archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
@@ -4600,9 +4600,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_33523d0cb3332d3e).
 
-- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362)
+- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11251)
 
-  **Call shape [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362):**
+  **Call shape [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11251):**
 
   ```lm2
   archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
@@ -4614,9 +4614,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_cbfb00ff16015f23).
 
-- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955)
+- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10818)
 
-  **Call shape [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955):**
+  **Call shape [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10818):**
 
   ```lm2
   archive\minizip\zipOpen(input_pathname input_append)
@@ -4628,11 +4628,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1cd9d54730ac100a).
 
-- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8974)
+- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10837)
 
   Note : there is no delete function into a zipfile. If you want delete file into a zipfile, you must open a zipfile, and create another Of course, you can use RAW reading and writing to copy the file you did not want delete
 
-  **Call shape [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8974):**
+  **Call shape [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10837):**
 
   ```lm2
   archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -4644,9 +4644,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e6d33797337cf63e).
 
-- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033)
+- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10896)
 
-  **Call shape [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033):**
+  **Call shape [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10896):**
 
   ```lm2
   archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -4658,9 +4658,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_178e1f0e96ece663).
 
-- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017)
+- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10880)
 
-  **Call shape [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017):**
+  **Call shape [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10880):**
 
   ```lm2
   archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
@@ -4672,9 +4672,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f83ead02103c95db).
 
-- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001)
+- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10864)
 
-  **Call shape [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001):**
+  **Call shape [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10864):**
 
   ```lm2
   archive\minizip\zipOpen64(input_pathname input_append)
@@ -4686,11 +4686,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_88278fe620d004fc).
 
-- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L9746)
+- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10924)
 
   Close the zipfile
 
-  **Call shape [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L9746):**
+  **Call shape [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10924):**
 
   ```lm2
   archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)

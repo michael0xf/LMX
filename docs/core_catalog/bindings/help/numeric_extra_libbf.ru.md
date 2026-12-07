@@ -13,18 +13,20 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_acos`](../number.lm2#L15200):**
+**Форма вызова [`bf_acos`](../number.lm2#L16439):**
 
 ```lm2
 number\real\libbf\acos(input_r input_a input_prec input_flags)
@@ -44,19 +46,21 @@ number\real\libbf\acos(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_add`](../number.lm2#L15282):**
+**Форма вызова [`bf_add`](../number.lm2#L16573):**
 
 ```lm2
 number\real\libbf\add(input_r input_a input_b input_prec input_flags)
@@ -76,19 +80,21 @@ number\real\libbf\add(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_add_si`](../number.lm2#L15362):**
+**Форма вызова [`bf_add_si`](../number.lm2#L16414):**
 
 ```lm2
 number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
@@ -108,18 +114,20 @@ number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_asin`](../number.lm2#L15208):**
+**Форма вызова [`bf_asin`](../number.lm2#L16447):**
 
 ```lm2
 number\real\libbf\asin(input_r input_a input_prec input_flags)
@@ -139,18 +147,20 @@ number\real\libbf\asin(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_atan`](../number.lm2#L15216):**
+**Форма вызова [`bf_atan`](../number.lm2#L16455):**
 
 ```lm2
 number\real\libbf\atan(input_r input_a input_prec input_flags)
@@ -170,19 +180,21 @@ number\real\libbf\atan(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `y` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `x` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `y` | `@const_bf_t` | — |
+| `x` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_atan2`](../number.lm2#L15344):**
+**Форма вызова [`bf_atan2`](../number.lm2#L16635):**
 
 ```lm2
 number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
@@ -202,12 +214,14 @@ number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.bf_t` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `a` | `@bf_t` | — |
+| `str` | `const_char_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | — |
 | `radix` | `int` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
@@ -215,9 +229,9 @@ int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , l
 
 вернуть показатель степени отдельно
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_atof`](../number.lm2#L15427):**
+**Форма вызова [`bf_atof`](../number.lm2#L16217):**
 
 ```lm2
 number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
@@ -235,13 +249,15 @@ number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `pexponent` | `@c.slimb_t` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `r` | `@bf_t` | — |
+| `pexponent` | `@slimb_t` | — |
+| `str` | `const_char_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | — |
 | `radix` | `int` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
@@ -253,9 +269,9 @@ int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * 
 
 Если (flags & BF_ATOF_EXPONENT) и если основание системы счисления не является степенью двойки, анализируемое число равно r * (*pexComponent)^radix. В противном случае *pexComponent = 0.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_atof2`](../number.lm2#L15560):**
+**Форма вызова [`bf_atof2`](../number.lm2#L16713):**
 
 ```lm2
 number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
@@ -273,10 +289,12 @@ number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.slimb_t` | — |
-| `rnd_mode` | `c.bf_rnd_t` | — |
-| `k` | `c.slimb_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `slimb_t` | — |
+| `rnd_mode` | `bf_rnd_t` | — |
+| `k` | `slimb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k )
@@ -284,9 +302,9 @@ int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k
 
 XXX: проверьте случай, когда показатель степени будет увеличиваться за счет округления.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_can_round`](../number.lm2#L14680):**
+**Форма вызова [`bf_can_round`](../number.lm2#L17098):**
 
 ```lm2
 number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
@@ -304,7 +322,7 @@ number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 
 ```c
 void bf_clear_cache ( bf_context_t * s )
@@ -312,9 +330,9 @@ void bf_clear_cache ( bf_context_t * s )
 
 свободная memory, выделенная для данных cache bf
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_clear_cache`](../number.lm2#L16112):**
+**Форма вызова [`bf_clear_cache`](../number.lm2#L17344):**
 
 ```lm2
 number\real\libbf\clear_cache(input_s)
@@ -332,8 +350,10 @@ number\real\libbf\clear_cache(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_cmp ( const bf_t * a , const bf_t * b )
@@ -341,9 +361,9 @@ int bf_cmp ( const bf_t * a , const bf_t * b )
 
 Стандартное сравнение с плавающей запятой: возвращает 2, если один из операндов имеет значение NaN (неупорядоченный) или -1, 0, 1 , в зависимости от порядка, предполагающего -0 == +0.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp`](../number.lm2#L14480):**
+**Форма вызова [`bf_cmp`](../number.lm2#L17451):**
 
 ```lm2
 number\real\libbf\cmp(input_a input_b)
@@ -361,16 +381,18 @@ number\real\libbf\cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_eq`](../number.lm2#L14486):**
+**Форма вызова [`bf_cmp_eq`](../number.lm2#L17457):**
 
 ```lm2
 number\real\libbf\cmp_eq(input_a input_b)
@@ -390,8 +412,10 @@ number\real\libbf\cmp_eq(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_cmp_full ( const bf_t * a , const bf_t * b )
@@ -399,9 +423,9 @@ int bf_cmp_full ( const bf_t * a , const bf_t * b )
 
 Полный порядок: -0 < 0, NaN == NaN и NaN больше всех остальных чисел.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_full`](../number.lm2#L14493):**
+**Форма вызова [`bf_cmp_full`](../number.lm2#L17464):**
 
 ```lm2
 number\real\libbf\cmp_full(input_a input_b)
@@ -419,16 +443,18 @@ number\real\libbf\cmp_full(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_le`](../number.lm2#L14499):**
+**Форма вызова [`bf_cmp_le`](../number.lm2#L17470):**
 
 ```lm2
 number\real\libbf\cmp_le(input_a input_b)
@@ -448,16 +474,18 @@ number\real\libbf\cmp_le(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_lt`](../number.lm2#L14505):**
+**Форма вызова [`bf_cmp_lt`](../number.lm2#L17476):**
 
 ```lm2
 number\real\libbf\cmp_lt(input_a input_b)
@@ -477,8 +505,10 @@ number\real\libbf\cmp_lt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_cmpu ( const bf_t * a , const bf_t * b )
@@ -486,9 +516,9 @@ int bf_cmpu ( const bf_t * a , const bf_t * b )
 
 сравните абсолютное значение 'a' и 'b'. Верните < 0, если a < b, 0, если a = b, и > 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmpu`](../number.lm2#L14512):**
+**Форма вызова [`bf_cmpu`](../number.lm2#L17483):**
 
 ```lm2
 number\real\libbf\cmpu(input_a input_b)
@@ -506,9 +536,11 @@ number\real\libbf\cmpu(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@c.bf_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `T` | `@bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
@@ -516,9 +548,9 @@ int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
 
 трансцендентные function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_const_log2`](../number.lm2#L15054):**
+**Форма вызова [`bf_const_log2`](../number.lm2#L16299):**
 
 ```lm2
 number\real\libbf\const_log2(input_T input_prec input_flags)
@@ -536,17 +568,19 @@ number\real\libbf\const_log2(input_T input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@c.bf_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `T` | `@bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_const_pi`](../number.lm2#L15061):**
+**Форма вызова [`bf_const_pi`](../number.lm2#L16306):**
 
 ```lm2
 number\real\libbf\const_pi(input_T input_prec input_flags)
@@ -566,15 +600,15 @@ number\real\libbf\const_pi(input_T input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 
 ```c
 void bf_context_end ( bf_context_t * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_context_end`](../number.lm2#L16117):**
+**Форма вызова [`bf_context_end`](../number.lm2#L17349):**
 
 ```lm2
 number\real\libbf\context_end(input_s)
@@ -594,17 +628,17 @@ number\real\libbf\context_end(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `realloc_func` | `@c.bf_realloc_func_t` | — |
+| `s` | `@bf_context_t` | — |
+| `realloc_func` | `@bf_realloc_func_t` | — |
 | `realloc_opaque` | `@` | — |
 
 ```c
 void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , void * realloc_opaque )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_context_init`](../number.lm2#L14921):**
+**Форма вызова [`bf_context_init`](../number.lm2#L16104):**
 
 ```lm2
 number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
@@ -624,18 +658,20 @@ number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_cos`](../number.lm2#L15224):**
+**Форма вызова [`bf_cos`](../number.lm2#L16463):**
 
 ```lm2
 number\real\libbf\cos(input_r input_a input_prec input_flags)
@@ -655,15 +691,15 @@ number\real\libbf\cos(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 static inline void bf_delete ( bf_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_delete`](../number.lm2#L16126):**
+**Форма вызова [`bf_delete`](../number.lm2#L17358):**
 
 ```lm2
 number\real\libbf\delete(input_r)
@@ -683,19 +719,21 @@ number\real\libbf\delete(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_div`](../number.lm2#L15291):**
+**Форма вызова [`bf_div`](../number.lm2#L16582):**
 
 ```lm2
 number\real\libbf\div(input_r input_a input_b input_prec input_flags)
@@ -715,13 +753,15 @@ number\real\libbf\div(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@c.bf_t` | — |
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `q` | `@bf_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -733,9 +773,9 @@ rnd_mode — режим округления частного. Поддержи�
 
 'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_divrem`](../number.lm2#L15537):**
+**Форма вызова [`bf_divrem`](../number.lm2#L16373):**
 
 ```lm2
 number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -753,18 +793,20 @@ number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_exp`](../number.lm2#L15232):**
+**Форма вызова [`bf_exp`](../number.lm2#L16471):**
 
 ```lm2
 number\real\libbf\exp(input_r input_a input_prec input_flags)
@@ -784,16 +826,16 @@ number\real\libbf\exp(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 | `ptr` | `@` | — |
 
 ```c
 static inline void bf_free ( bf_context_t * s , void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_free`](../number.lm2#L14894):**
+**Форма вызова [`bf_free`](../number.lm2#L16077):**
 
 ```lm2
 number\real\libbf\free(input_s input_ptr)
@@ -814,10 +856,12 @@ number\real\libbf\free(input_s input_ptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plen` | `@size_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
 | `radix` | `int` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_flags_t flags )
@@ -825,9 +869,9 @@ char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_f
 
 верните "Infinity" вместо "Inf" и добавьте "+" для положительных показателей
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`bf_ftoa`](../number.lm2#L16063):**
+**Форма вызова [`bf_ftoa`](../number.lm2#L17207):**
 
 ```lm2
 number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
@@ -845,15 +889,17 @@ number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `c.bf_flags_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_get_exp_bits ( bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_exp_bits`](../number.lm2#L14426):**
+**Форма вызова [`bf_get_exp_bits`](../number.lm2#L15749):**
 
 ```lm2
 number\real\libbf\get_exp_bits(input_flags)
@@ -873,7 +919,9 @@ number\real\libbf\get_exp_bits(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `slimb_t`.
 
 ```c
 slimb_t bf_get_exp_min ( const bf_t * a )
@@ -881,9 +929,9 @@ slimb_t bf_get_exp_min ( const bf_t * a )
 
 Возвращает e, например a=m*2^e с m нечетным integer. верните 0, если a равно нулю, бесконечно или Nan.
 
-**Native result:** `slimb_t`.
+**Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_get_exp_min`](../number.lm2#L14448):**
+**Форма вызова [`bf_get_exp_min`](../number.lm2#L17438):**
 
 ```lm2
 number\real\libbf\get_exp_min(input_a)
@@ -903,15 +951,17 @@ number\real\libbf\get_exp_min(input_a)
 |---|---|---|
 | `pdpl` | `@int` | — |
 | `pnb_mods` | `@int` | — |
-| `len` | `c.limb_t` | — |
+| `len` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_fft_size`](../number.lm2#L16044):**
+**Форма вызова [`bf_get_fft_size`](../number.lm2#L17156):**
 
 ```lm2
 number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
@@ -931,17 +981,19 @@ number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
 | `pres` | `@double` | — |
-| `rnd_mode` | `c.bf_rnd_t` | — |
+| `rnd_mode` | `bf_rnd_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_float64`](../number.lm2#L14694):**
+**Форма вызова [`bf_get_float64`](../number.lm2#L17081):**
 
 ```lm2
 number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
@@ -962,8 +1014,10 @@ number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pres` | `@int` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_get_int32 ( int * pres , const bf_t * a , int flags )
@@ -973,9 +1027,9 @@ int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 
 Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_int32`](../number.lm2#L16016):**
+**Форма вызова [`bf_get_int32`](../number.lm2#L17128):**
 
 ```lm2
 number\real\libbf\get_int32(input_pres input_a input_flags)
@@ -993,9 +1047,11 @@ number\real\libbf\get_int32(input_pres input_a input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pres` | `@c.int64_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `pres` | `@int64_t` | — |
+| `a` | `@const_bf_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
@@ -1003,9 +1059,9 @@ int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
 
 Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_int64`](../number.lm2#L15872):**
+**Форма вызова [`bf_get_int64`](../number.lm2#L17113):**
 
 ```lm2
 number\real\libbf\get_int64(input_pres input_a input_flags)
@@ -1023,8 +1079,10 @@ number\real\libbf\get_int64(input_pres input_a input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pres` | `@c.uint64_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `pres` | `@uint64_t` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
@@ -1032,9 +1090,9 @@ int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
 
 Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_uint64`](../number.lm2#L15939):**
+**Форма вызова [`bf_get_uint64`](../number.lm2#L17258):**
 
 ```lm2
 number\real\libbf\get_uint64(input_pres input_a)
@@ -1052,16 +1110,16 @@ number\real\libbf\get_uint64(input_pres input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `r` | `@c.bf_t` | — |
+| `s` | `@bf_context_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 void bf_init ( bf_context_t * s , bf_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_init`](../number.lm2#L14932):**
+**Форма вызова [`bf_init`](../number.lm2#L16115):**
 
 ```lm2
 number\real\libbf\init(input_s input_r)
@@ -1081,15 +1139,17 @@ number\real\libbf\init(input_s input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_is_finite ( const bf_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_is_finite`](../number.lm2#L14457):**
+**Форма вызова [`bf_is_finite`](../number.lm2#L17418):**
 
 ```lm2
 number\real\libbf\is_finite(input_a)
@@ -1109,15 +1169,17 @@ number\real\libbf\is_finite(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_is_nan ( const bf_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_is_nan`](../number.lm2#L14462):**
+**Форма вызова [`bf_is_nan`](../number.lm2#L17423):**
 
 ```lm2
 number\real\libbf\is_nan(input_a)
@@ -1137,15 +1199,17 @@ number\real\libbf\is_nan(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bf_is_zero ( const bf_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_is_zero`](../number.lm2#L14467):**
+**Форма вызова [`bf_is_zero`](../number.lm2#L17428):**
 
 ```lm2
 number\real\libbf\is_zero(input_a)
@@ -1165,7 +1229,9 @@ number\real\libbf\is_zero(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.limb_t` | — |
+| `a` | `limb_t` | — |
+
+**Тип результата LMX:** `limb_t`.
 
 ```c
 limb_t bf_isqrt ( limb_t a )
@@ -1173,9 +1239,9 @@ limb_t bf_isqrt ( limb_t a )
 
 возвратный этаж(кв.(а))
 
-**Native result:** `limb_t`.
+**Нативный результат:** `limb_t`.
 
-**Форма вызова [`bf_isqrt`](../number.lm2#L14437):**
+**Форма вызова [`bf_isqrt`](../number.lm2#L15895):**
 
 ```lm2
 number\real\libbf\isqrt(input_a)
@@ -1193,18 +1259,20 @@ number\real\libbf\isqrt(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_log`](../number.lm2#L15240):**
+**Форма вызова [`bf_log`](../number.lm2#L16479):**
 
 ```lm2
 number\real\libbf\log(input_r input_a input_prec input_flags)
@@ -1224,9 +1292,11 @@ number\real\libbf\log(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1234,9 +1304,9 @@ int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 
 'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_logic_and`](../number.lm2#L15168):**
+**Форма вызова [`bf_logic_and`](../number.lm2#L16539):**
 
 ```lm2
 number\real\libbf\logic_and(input_r input_a input_b)
@@ -1254,9 +1324,11 @@ number\real\libbf\logic_and(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1264,9 +1336,9 @@ int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 
 'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_logic_or`](../number.lm2#L15176):**
+**Форма вызова [`bf_logic_or`](../number.lm2#L16547):**
 
 ```lm2
 number\real\libbf\logic_or(input_r input_a input_b)
@@ -1284,9 +1356,11 @@ number\real\libbf\logic_or(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
@@ -1294,9 +1368,9 @@ int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 
 'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_logic_xor`](../number.lm2#L15184):**
+**Форма вызова [`bf_logic_xor`](../number.lm2#L16555):**
 
 ```lm2
 number\real\libbf\logic_xor(input_r input_a input_b)
@@ -1314,8 +1388,10 @@ number\real\libbf\logic_xor(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static inline void * bf_malloc ( bf_context_t * s , size_t size )
@@ -1323,9 +1399,9 @@ static inline void * bf_malloc ( bf_context_t * s , size_t size )
 
 'size' должно быть != 0
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`bf_malloc`](../number.lm2#L15013):**
+**Форма вызова [`bf_malloc`](../number.lm2#L16196):**
 
 ```lm2
 number\real\libbf\malloc(input_s input_size)
@@ -1343,16 +1419,18 @@ number\real\libbf\malloc(input_s input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.slimb_t` | — |
-| `b` | `c.slimb_t` | — |
+| `a` | `slimb_t` | — |
+| `b` | `slimb_t` | — |
+
+**Тип результата LMX:** `slimb_t`.
 
 ```c
 static inline slimb_t bf_max ( slimb_t a , slimb_t b )
 ```
 
-**Native result:** `slimb_t`.
+**Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_max`](../number.lm2#L14600):**
+**Форма вызова [`bf_max`](../number.lm2#L17566):**
 
 ```lm2
 number\real\libbf\max(input_a input_b)
@@ -1372,16 +1450,16 @@ number\real\libbf\max(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
 
 ```c
 static inline void bf_memcpy ( bf_t * r , const bf_t * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_memcpy`](../number.lm2#L15112):**
+**Форма вызова [`bf_memcpy`](../number.lm2#L16396):**
 
 ```lm2
 number\real\libbf\memcpy(input_r input_a)
@@ -1401,16 +1479,18 @@ number\real\libbf\memcpy(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.slimb_t` | — |
-| `b` | `c.slimb_t` | — |
+| `a` | `slimb_t` | — |
+| `b` | `slimb_t` | — |
+
+**Тип результата LMX:** `slimb_t`.
 
 ```c
 static inline slimb_t bf_min ( slimb_t a , slimb_t b )
 ```
 
-**Native result:** `slimb_t`.
+**Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_min`](../number.lm2#L14606):**
+**Форма вызова [`bf_min`](../number.lm2#L17572):**
 
 ```lm2
 number\real\libbf\min(input_a input_b)
@@ -1430,8 +1510,8 @@ number\real\libbf\min(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@bf_t` | — |
 
 ```c
 void bf_move ( bf_t * r , bf_t * a )
@@ -1439,9 +1519,9 @@ void bf_move ( bf_t * r , bf_t * a )
 
 эквивалент bf_set(r, a); bf_delete(а)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_move`](../number.lm2#L16147):**
+**Форма вызова [`bf_move`](../number.lm2#L17379):**
 
 ```lm2
 number\real\libbf\move(input_r input_a)
@@ -1459,19 +1539,21 @@ number\real\libbf\move(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul`](../number.lm2#L15300):**
+**Форма вызова [`bf_mul`](../number.lm2#L16591):**
 
 ```lm2
 number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
@@ -1491,10 +1573,12 @@ number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `e` | `c.slimb_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `e` | `slimb_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
@@ -1502,9 +1586,9 @@ int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
 
 умножьте 'r' на 2^e
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_2exp`](../number.lm2#L15444):**
+**Форма вызова [`bf_mul_2exp`](../number.lm2#L16730):**
 
 ```lm2
 number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
@@ -1522,10 +1606,12 @@ number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a1` | `c.slimb_t` | — |
-| `radix` | `unsigned` | — |
+| `a1` | `slimb_t` | — |
+| `radix` | `uint` | — |
 | `is_inv` | `int` | — |
 | `is_ceil1` | `int` | — |
+
+**Тип результата LMX:** `slimb_t`.
 
 ```c
 slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int is_ceil1 )
@@ -1533,9 +1619,9 @@ slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int i
 
 вычислить пол(a*b) или потолок(a*b) с b = log2(основание) или b=1/log2(основание). Для is_inv = 0, строгая точность не гарантируется, если основание системы счисления не является степенью двойки.
 
-**Native result:** `slimb_t`.
+**Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_mul_log2_radix`](../number.lm2#L14779):**
+**Форма вызова [`bf_mul_log2_radix`](../number.lm2#L17311):**
 
 ```lm2
 number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
@@ -1553,12 +1639,14 @@ number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `T` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `radix` | `c.limb_t` | — |
-| `expn` | `c.slimb_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `T` | `@const_bf_t` | — |
+| `radix` | `limb_t` | — |
+| `expn` | `slimb_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn , limb_t prec , bf_flags_t flags )
@@ -1566,9 +1654,9 @@ int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn ,
 
 вычислить и округлить T * radix^expn.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_pow_radix`](../number.lm2#L15153):**
+**Форма вызова [`bf_mul_pow_radix`](../number.lm2#L16524):**
 
 ```lm2
 number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
@@ -1586,19 +1674,21 @@ number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_pre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_si`](../number.lm2#L15371):**
+**Форма вызова [`bf_mul_si`](../number.lm2#L16423):**
 
 ```lm2
 number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -1618,19 +1708,21 @@ number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b1` | `c.uint64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b1` | `uint64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_ui`](../number.lm2#L15389):**
+**Форма вызова [`bf_mul_ui`](../number.lm2#L16673):**
 
 ```lm2
 number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
@@ -1650,15 +1742,15 @@ number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 static inline void bf_neg ( bf_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_neg`](../number.lm2#L16131):**
+**Форма вызова [`bf_neg`](../number.lm2#L17363):**
 
 ```lm2
 number\real\libbf\neg(input_r)
@@ -1678,9 +1770,11 @@ number\real\libbf\neg(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `prec1` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `prec1` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
@@ -1688,9 +1782,9 @@ int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 
 'r' должно быть конечным числом.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_normalize_and_round`](../number.lm2#L15075):**
+**Форма вызова [`bf_normalize_and_round`](../number.lm2#L16320):**
 
 ```lm2
 number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
@@ -1708,11 +1802,13 @@ number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `x` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `y` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `x` | `@const_bf_t` | — |
+| `y` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags_t flags )
@@ -1720,9 +1816,9 @@ int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags
 
 prec = BF_PREC_INF принимается для целых чисел x и y и y >= 0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_pow`](../number.lm2#L15327):**
+**Форма вызова [`bf_pow`](../number.lm2#L16618):**
 
 ```lm2
 number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
@@ -1740,8 +1836,8 @@ number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `str` | `const_char_ptr` | — |
+| `a` | `@const_bf_t` | — |
 
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
@@ -1749,9 +1845,9 @@ void bf_print_str ( const char * str , const bf_t * a )
 
 для отладки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_print_str`](../number.lm2#L14706):**
+**Форма вызова [`bf_print_str`](../number.lm2#L15921):**
 
 ```lm2
 number\real\libbf\print_str(input_str input_a)
@@ -1769,17 +1865,19 @@ number\real\libbf\print_str(input_str input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
+| `s` | `@bf_context_t` | — |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`bf_realloc`](../number.lm2#L14908):**
+**Форма вызова [`bf_realloc`](../number.lm2#L16091):**
 
 ```lm2
 number\real\libbf\realloc(input_s input_ptr input_size)
@@ -1799,20 +1897,22 @@ number\real\libbf\realloc(input_s input_ptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_rem`](../number.lm2#L15132):**
+**Форма вызова [`bf_rem`](../number.lm2#L16655):**
 
 ```lm2
 number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1832,21 +1932,23 @@ number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pq` | `@c.slimb_t` | — |
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `pq` | `@slimb_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_remquo`](../number.lm2#L15926):**
+**Форма вызова [`bf_remquo`](../number.lm2#L17245):**
 
 ```lm2
 number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1866,8 +1968,10 @@ number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `len` | `c.limb_t` | — |
+| `r` | `@bf_t` | — |
+| `len` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_resize ( bf_t * r , limb_t len )
@@ -1875,9 +1979,9 @@ int bf_resize ( bf_t * r , limb_t len )
 
 верните 0, если OK, -1 если ошибка распределения
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_resize`](../number.lm2#L15039):**
+**Форма вызова [`bf_resize`](../number.lm2#L16284):**
 
 ```lm2
 number\real\libbf\resize(input_r input_len)
@@ -1895,8 +1999,10 @@ number\real\libbf\resize(input_r input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_rint ( bf_t * r , int rnd_mode )
@@ -1906,9 +2012,9 @@ int bf_rint ( bf_t * r , int rnd_mode )
 
 преобразовать в integer (бесконечная точность)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_rint`](../number.lm2#L15498):**
+**Форма вызова [`bf_rint`](../number.lm2#L16258):**
 
 ```lm2
 number\real\libbf\rint(input_r input_rnd_mode)
@@ -1926,9 +2032,11 @@ number\real\libbf\rint(input_r input_rnd_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
@@ -1936,9 +2044,9 @@ int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
 
 Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_round`](../number.lm2#L15089):**
+**Форма вызова [`bf_round`](../number.lm2#L16334):**
 
 ```lm2
 number\real\libbf\round(input_r input_prec input_flags)
@@ -1956,8 +2064,10 @@ number\real\libbf\round(input_r input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_set ( bf_t * r , const bf_t * a )
@@ -1965,9 +2075,9 @@ int bf_set ( bf_t * r , const bf_t * a )
 
 вернуть 0 или BF_ST_MEM_ERROR
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_set`](../number.lm2#L15102):**
+**Форма вызова [`bf_set`](../number.lm2#L16386):**
 
 ```lm2
 number\real\libbf\set(input_r input_a)
@@ -1987,13 +2097,15 @@ number\real\libbf\set(input_r input_a)
 |---|---|---|
 | `n` | `int` | — |
 
+**Тип результата LMX:** `bf_flags_t`.
+
 ```c
 static inline bf_flags_t bf_set_exp_bits ( int n )
 ```
 
-**Native result:** `bf_flags_t`.
+**Нативный результат:** `bf_flags_t`.
 
-**Форма вызова [`bf_set_exp_bits`](../number.lm2#L14650):**
+**Форма вызова [`bf_set_exp_bits`](../number.lm2#L15861):**
 
 ```lm2
 number\real\libbf\set_exp_bits(input_n)
@@ -2013,16 +2125,18 @@ number\real\libbf\set_exp_bits(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.bf_t` | — |
+| `a` | `@bf_t` | — |
 | `d` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_set_float64 ( bf_t * a , double d )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_set_float64`](../number.lm2#L15469):**
+**Форма вызова [`bf_set_float64`](../number.lm2#L16229):**
 
 ```lm2
 number\real\libbf\set_float64(input_a input_d)
@@ -2042,16 +2156,16 @@ number\real\libbf\set_float64(input_a input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
 void bf_set_inf ( bf_t * r , int is_neg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_set_inf`](../number.lm2#L15480):**
+**Форма вызова [`bf_set_inf`](../number.lm2#L16240):**
 
 ```lm2
 number\real\libbf\set_inf(input_r input_is_neg)
@@ -2071,15 +2185,15 @@ number\real\libbf\set_inf(input_r input_is_neg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 
 ```c
 void bf_set_nan ( bf_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_set_nan`](../number.lm2#L16136):**
+**Форма вызова [`bf_set_nan`](../number.lm2#L17368):**
 
 ```lm2
 number\real\libbf\set_nan(input_r)
@@ -2099,8 +2213,10 @@ number\real\libbf\set_nan(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.int64_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `int64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_set_si ( bf_t * r , int64_t a )
@@ -2108,9 +2224,9 @@ int bf_set_si ( bf_t * r , int64_t a )
 
 вернуть 0 или BF_ST_MEM_ERROR
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_set_si`](../number.lm2#L15026):**
+**Форма вызова [`bf_set_si`](../number.lm2#L16271):**
 
 ```lm2
 number\real\libbf\set_si(input_r input_a)
@@ -2128,8 +2244,10 @@ number\real\libbf\set_si(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.uint64_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_set_ui ( bf_t * r , uint64_t a )
@@ -2137,9 +2255,9 @@ int bf_set_ui ( bf_t * r , uint64_t a )
 
 вернуть 0 или BF_ST_MEM_ERROR
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_set_ui`](../number.lm2#L15457):**
+**Форма вызова [`bf_set_ui`](../number.lm2#L16743):**
 
 ```lm2
 number\real\libbf\set_ui(input_r input_a)
@@ -2157,16 +2275,16 @@ number\real\libbf\set_ui(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
+| `r` | `@bf_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
 void bf_set_zero ( bf_t * r , int is_neg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bf_set_zero`](../number.lm2#L15486):**
+**Форма вызова [`bf_set_zero`](../number.lm2#L16246):**
 
 ```lm2
 number\real\libbf\set_zero(input_r input_is_neg)
@@ -2186,18 +2304,20 @@ number\real\libbf\set_zero(input_r input_is_neg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_sin`](../number.lm2#L15248):**
+**Форма вызова [`bf_sin`](../number.lm2#L16487):**
 
 ```lm2
 number\real\libbf\sin(input_r input_a input_prec input_flags)
@@ -2217,18 +2337,20 @@ number\real\libbf\sin(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_sqrt`](../number.lm2#L15256):**
+**Форма вызова [`bf_sqrt`](../number.lm2#L16495):**
 
 ```lm2
 number\real\libbf\sqrt(input_r input_a input_prec input_flags)
@@ -2248,9 +2370,11 @@ number\real\libbf\sqrt(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `rem1` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
+| `r` | `@bf_t` | — |
+| `rem1` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
@@ -2258,9 +2382,9 @@ int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
 
 Целый квадратный корень с остатком. 'a' должно быть integer. r = Floor(sqrt(a)) и rem = a - r^2. BF_ST_INEXACT  устанавливается, если результат неточный. 'rem' может быть NULL, если остаток не нужен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_sqrtrem`](../number.lm2#L15514):**
+**Форма вызова [`bf_sqrtrem`](../number.lm2#L16350):**
 
 ```lm2
 number\real\libbf\sqrtrem(input_r input_rem1 input_a)
@@ -2278,19 +2402,21 @@ number\real\libbf\sqrtrem(input_r input_rem1 input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `b` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_sub`](../number.lm2#L15309):**
+**Форма вызова [`bf_sub`](../number.lm2#L16600):**
 
 ```lm2
 number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
@@ -2310,18 +2436,20 @@ number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bf_tan`](../number.lm2#L15264):**
+**Форма вызова [`bf_tan`](../number.lm2#L16503):**
 
 ```lm2
 number\real\libbf\tan(input_r input_a input_prec input_flags)
@@ -2341,19 +2469,21 @@ number\real\libbf\tan(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_add`](../number.lm2#L15701):**
+**Форма вызова [`bfdec_add`](../number.lm2#L16981):**
 
 ```lm2
 number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
@@ -2373,19 +2503,21 @@ number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_add_si`](../number.lm2#L15766):**
+**Форма вызова [`bfdec_add_si`](../number.lm2#L16923):**
 
 ```lm2
 number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
@@ -2405,19 +2537,21 @@ number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `pnext` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `str` | `const_char_ptr` | — |
+| `pnext` | `const_char_ptr_ptr` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_atof`](../number.lm2#L15793):**
+**Форма вызова [`bfdec_atof`](../number.lm2#L16761):**
 
 ```lm2
 number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
@@ -2437,16 +2571,18 @@ number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp`](../number.lm2#L14543):**
+**Форма вызова [`bfdec_cmp`](../number.lm2#L17514):**
 
 ```lm2
 number\real\libbf\bfdec_cmp(input_a input_b)
@@ -2466,16 +2602,18 @@ number\real\libbf\bfdec_cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_eq`](../number.lm2#L14549):**
+**Форма вызова [`bfdec_cmp_eq`](../number.lm2#L17520):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_eq(input_a input_b)
@@ -2495,16 +2633,18 @@ number\real\libbf\bfdec_cmp_eq(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_full`](../number.lm2#L14555):**
+**Форма вызова [`bfdec_cmp_full`](../number.lm2#L17526):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_full(input_a input_b)
@@ -2524,16 +2664,18 @@ number\real\libbf\bfdec_cmp_full(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_le`](../number.lm2#L14561):**
+**Форма вызова [`bfdec_cmp_le`](../number.lm2#L17532):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_le(input_a input_b)
@@ -2553,16 +2695,18 @@ number\real\libbf\bfdec_cmp_le(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_lt`](../number.lm2#L14567):**
+**Форма вызова [`bfdec_cmp_lt`](../number.lm2#L17538):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_lt(input_a input_b)
@@ -2582,16 +2726,18 @@ number\real\libbf\bfdec_cmp_lt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmpu`](../number.lm2#L14573):**
+**Форма вызова [`bfdec_cmpu`](../number.lm2#L17544):**
 
 ```lm2
 number\real\libbf\bfdec_cmpu(input_a input_b)
@@ -2611,15 +2757,15 @@ number\real\libbf\bfdec_cmpu(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_delete ( bfdec_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_delete`](../number.lm2#L16156):**
+**Форма вызова [`bfdec_delete`](../number.lm2#L17388):**
 
 ```lm2
 number\real\libbf\bfdec_delete(input_r)
@@ -2639,19 +2785,21 @@ number\real\libbf\bfdec_delete(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_div`](../number.lm2#L15710):**
+**Форма вызова [`bfdec_div`](../number.lm2#L16990):**
 
 ```lm2
 number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
@@ -2671,13 +2819,15 @@ number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@c.bfdec_t` | — |
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `q` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
@@ -2689,9 +2839,9 @@ rnd_mode — режим округления частного. Поддержи�
 
 'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_divrem`](../number.lm2#L15857):**
+**Форма вызова [`bfdec_divrem`](../number.lm2#L16866):**
 
 ```lm2
 number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2709,10 +2859,12 @@ number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bf_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
@@ -2720,9 +2872,9 @@ int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags
 
 преобразовать двоичное число float в десятичное float.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_from_f`](../number.lm2#L15630):**
+**Форма вызова [`bfdec_from_f`](../number.lm2#L16883):**
 
 ```lm2
 number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
@@ -2741,17 +2893,19 @@ number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plen` | `@size_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`bfdec_ftoa`](../number.lm2#L16079):**
+**Форма вызова [`bfdec_ftoa`](../number.lm2#L17223):**
 
 ```lm2
 number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
@@ -2772,7 +2926,9 @@ number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pres` | `@int` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_get_int32 ( int * pres , const bfdec_t * a )
@@ -2780,9 +2936,9 @@ int bfdec_get_int32 ( int * pres , const bfdec_t * a )
 
 Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае. Ошибка memory невозможна.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_get_int32`](../number.lm2#L16030):**
+**Форма вызова [`bfdec_get_int32`](../number.lm2#L17142):**
 
 ```lm2
 number\real\libbf\bfdec_get_int32(input_pres input_a)
@@ -2800,8 +2956,8 @@ number\real\libbf\bfdec_get_int32(input_pres input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `r` | `@c.bfdec_t` | — |
+| `s` | `@bf_context_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
@@ -2809,9 +2965,9 @@ static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
 
 десятичная с плавающей запятой
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_init`](../number.lm2#L14944):**
+**Форма вызова [`bfdec_init`](../number.lm2#L16127):**
 
 ```lm2
 number\real\libbf\bfdec_init(input_s input_r)
@@ -2829,15 +2985,17 @@ number\real\libbf\bfdec_init(input_s input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_is_finite ( const bfdec_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_is_finite`](../number.lm2#L14522):**
+**Форма вызова [`bfdec_is_finite`](../number.lm2#L17493):**
 
 ```lm2
 number\real\libbf\bfdec_is_finite(input_a)
@@ -2857,15 +3015,17 @@ number\real\libbf\bfdec_is_finite(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_is_nan ( const bfdec_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_is_nan`](../number.lm2#L14527):**
+**Форма вызова [`bfdec_is_nan`](../number.lm2#L17498):**
 
 ```lm2
 number\real\libbf\bfdec_is_nan(input_a)
@@ -2885,15 +3045,17 @@ number\real\libbf\bfdec_is_nan(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_is_zero ( const bfdec_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_is_zero`](../number.lm2#L14532):**
+**Форма вызова [`bfdec_is_zero`](../number.lm2#L17503):**
 
 ```lm2
 number\real\libbf\bfdec_is_zero(input_a)
@@ -2913,16 +3075,16 @@ number\real\libbf\bfdec_is_zero(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
 
 ```c
 static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_memcpy`](../number.lm2#L15652):**
+**Форма вызова [`bfdec_memcpy`](../number.lm2#L16905):**
 
 ```lm2
 number\real\libbf\bfdec_memcpy(input_r input_a)
@@ -2942,16 +3104,16 @@ number\real\libbf\bfdec_memcpy(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_move`](../number.lm2#L16176):**
+**Форма вызова [`bfdec_move`](../number.lm2#L17408):**
 
 ```lm2
 number\real\libbf\bfdec_move(input_r input_a)
@@ -2971,19 +3133,21 @@ number\real\libbf\bfdec_move(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_mul`](../number.lm2#L15719):**
+**Форма вызова [`bfdec_mul`](../number.lm2#L16999):**
 
 ```lm2
 number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
@@ -3003,19 +3167,21 @@ number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b1` | `c.int64_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b1` | `int64_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_mul_si`](../number.lm2#L15775):**
+**Форма вызова [`bfdec_mul_si`](../number.lm2#L16932):**
 
 ```lm2
 number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -3035,15 +3201,15 @@ number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_neg ( bfdec_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_neg`](../number.lm2#L16161):**
+**Форма вызова [`bfdec_neg`](../number.lm2#L17393):**
 
 ```lm2
 number\real\libbf\bfdec_neg(input_r)
@@ -3063,9 +3229,11 @@ number\real\libbf\bfdec_neg(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `prec1` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `prec1` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
@@ -3073,9 +3241,9 @@ int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 
 'r' должно быть конечным числом. Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_normalize_and_round`](../number.lm2#L15599):**
+**Форма вызова [`bfdec_normalize_and_round`](../number.lm2#L16829):**
 
 ```lm2
 number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
@@ -3093,9 +3261,11 @@ number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.limb_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
@@ -3103,9 +3273,9 @@ int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
 
 степень до integer с бесконечной точностью
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_pow_ui`](../number.lm2#L15667):**
+**Форма вызова [`bfdec_pow_ui`](../number.lm2#L16947):**
 
 ```lm2
 number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
@@ -3123,8 +3293,8 @@ number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `str` | `const_char_ptr` | — |
+| `a` | `@const_bfdec_t` | — |
 
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
@@ -3132,9 +3302,9 @@ void bfdec_print_str ( const char * str , const bfdec_t * a )
 
 для отладки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_print_str`](../number.lm2#L14718):**
+**Форма вызова [`bfdec_print_str`](../number.lm2#L15933):**
 
 ```lm2
 number\real\libbf\bfdec_print_str(input_str input_a)
@@ -3152,20 +3322,22 @@ number\real\libbf\bfdec_print_str(input_str input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_rem`](../number.lm2#L15748):**
+**Форма вызова [`bfdec_rem`](../number.lm2#L17028):**
 
 ```lm2
 number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -3185,16 +3357,18 @@ number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `len` | `c.limb_t` | — |
+| `r` | `@bfdec_t` | — |
+| `len` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_resize ( bfdec_t * r , limb_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_resize`](../number.lm2#L15584):**
+**Форма вызова [`bfdec_resize`](../number.lm2#L16814):**
 
 ```lm2
 number\real\libbf\bfdec_resize(input_r input_len)
@@ -3214,8 +3388,10 @@ number\real\libbf\bfdec_resize(input_r input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 | `rnd_mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_rint ( bfdec_t * r , int rnd_mode )
@@ -3223,9 +3399,9 @@ int bfdec_rint ( bfdec_t * r , int rnd_mode )
 
 преобразовать в integer (бесконечная точность)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_rint`](../number.lm2#L15834):**
+**Форма вызова [`bfdec_rint`](../number.lm2#L16790):**
 
 ```lm2
 number\real\libbf\bfdec_rint(input_r input_rnd_mode)
@@ -3243,9 +3419,11 @@ number\real\libbf\bfdec_rint(input_r input_rnd_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
@@ -3253,9 +3431,9 @@ int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
 
 Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_round`](../number.lm2#L15613):**
+**Форма вызова [`bfdec_round`](../number.lm2#L16843):**
 
 ```lm2
 number\real\libbf\bfdec_round(input_r input_prec input_flags)
@@ -3273,16 +3451,18 @@ number\real\libbf\bfdec_round(input_r input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_set`](../number.lm2#L15642):**
+**Форма вызова [`bfdec_set`](../number.lm2#L16895):**
 
 ```lm2
 number\real\libbf\bfdec_set(input_r input_a)
@@ -3302,16 +3482,16 @@ number\real\libbf\bfdec_set(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
 static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_set_inf`](../number.lm2#L15816):**
+**Форма вызова [`bfdec_set_inf`](../number.lm2#L16772):**
 
 ```lm2
 number\real\libbf\bfdec_set_inf(input_r input_is_neg)
@@ -3331,15 +3511,15 @@ number\real\libbf\bfdec_set_inf(input_r input_is_neg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 
 ```c
 static inline void bfdec_set_nan ( bfdec_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_set_nan`](../number.lm2#L16166):**
+**Форма вызова [`bfdec_set_nan`](../number.lm2#L17398):**
 
 ```lm2
 number\real\libbf\bfdec_set_nan(input_r)
@@ -3359,16 +3539,18 @@ number\real\libbf\bfdec_set_nan(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.int64_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `int64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_set_si ( bfdec_t * r , int64_t a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_set_si`](../number.lm2#L15572):**
+**Форма вызова [`bfdec_set_si`](../number.lm2#L16802):**
 
 ```lm2
 number\real\libbf\bfdec_set_si(input_r input_a)
@@ -3388,16 +3570,18 @@ number\real\libbf\bfdec_set_si(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.uint64_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_set_ui ( bfdec_t * r , uint64_t a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_set_ui`](../number.lm2#L15805):**
+**Форма вызова [`bfdec_set_ui`](../number.lm2#L17040):**
 
 ```lm2
 number\real\libbf\bfdec_set_ui(input_r input_a)
@@ -3417,16 +3601,16 @@ number\real\libbf\bfdec_set_ui(input_r input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
+| `r` | `@bfdec_t` | — |
 | `is_neg` | `int` | — |
 
 ```c
 static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_set_zero`](../number.lm2#L15822):**
+**Форма вызова [`bfdec_set_zero`](../number.lm2#L16778):**
 
 ```lm2
 number\real\libbf\bfdec_set_zero(input_r input_is_neg)
@@ -3446,18 +3630,20 @@ number\real\libbf\bfdec_set_zero(input_r input_is_neg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_sqrt`](../number.lm2#L15683):**
+**Форма вызова [`bfdec_sqrt`](../number.lm2#L16963):**
 
 ```lm2
 number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
@@ -3477,19 +3663,21 @@ number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bfdec_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `b` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bfdec_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `b` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_sub`](../number.lm2#L15728):**
+**Форма вызова [`bfdec_sub`](../number.lm2#L17008):**
 
 ```lm2
 number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
@@ -3509,10 +3697,12 @@ number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.bf_t` | — |
-| `a` | `c.lmx_numeric_extra_libbf_readonly_bfdec_t_f088f3b181` | — |
-| `prec` | `c.limb_t` | — |
-| `flags` | `c.bf_flags_t` | — |
+| `r` | `@bf_t` | — |
+| `a` | `@const_bfdec_t` | — |
+| `prec` | `limb_t` | — |
+| `flags` | `bf_flags_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
@@ -3520,9 +3710,9 @@ int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 
 преобразовать десятичное число float в двоичное float.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_to_f`](../number.lm2#L15406):**
+**Форма вызова [`bfdec_to_f`](../number.lm2#L16690):**
 
 ```lm2
 number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
@@ -3544,13 +3734,15 @@ number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
 | `min_val` | `int` | — |
 | `max_val` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 static inline int clamp_int ( int val , int min_val , int max_val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`clamp_int`](../number.lm2#L14663):**
+**Форма вызова [`clamp_int`](../number.lm2#L15874):**
 
 ```lm2
 number\real\libbf\clamp_int(input_val input_min_val input_max_val)
@@ -3570,7 +3762,9 @@ number\real\libbf\clamp_int(input_val input_min_val input_max_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `unsigned` | — |
+| `a` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int clz32 ( unsigned int a )
@@ -3578,9 +3772,9 @@ static inline int clz32 ( unsigned int a )
 
 предупреждение: не определено, если a = 0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`clz32`](../number.lm2#L16187):**
+**Форма вызова [`clz32`](../number.lm2#L17583):**
 
 ```lm2
 number\real\libbf\clz32(input_a)
@@ -3598,7 +3792,9 @@ number\real\libbf\clz32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint64_t` | — |
+| `a` | `uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int clz64 ( uint64_t a )
@@ -3606,9 +3802,9 @@ static inline int clz64 ( uint64_t a )
 
 предупреждение: не определено, если a = 0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`clz64`](../number.lm2#L14617):**
+**Форма вызова [`clz64`](../number.lm2#L17600):**
 
 ```lm2
 number\real\libbf\clz64(input_a)
@@ -3626,7 +3822,9 @@ number\real\libbf\clz64(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `unsigned` | — |
+| `a` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int ctz32 ( unsigned int a )
@@ -3634,9 +3832,9 @@ static inline int ctz32 ( unsigned int a )
 
 предупреждение: не определено, если a = 0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ctz32`](../number.lm2#L16193):**
+**Форма вызова [`ctz32`](../number.lm2#L17589):**
 
 ```lm2
 number\real\libbf\ctz32(input_a)
@@ -3654,7 +3852,9 @@ number\real\libbf\ctz32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.uint64_t` | — |
+| `a` | `uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int ctz64 ( uint64_t a )
@@ -3662,9 +3862,9 @@ static inline int ctz64 ( uint64_t a )
 
 предупреждение: не определено, если a = 0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ctz64`](../number.lm2#L14623):**
+**Форма вызова [`ctz64`](../number.lm2#L17606):**
 
 ```lm2
 number\real\libbf\ctz64(input_a)
@@ -3682,15 +3882,17 @@ number\real\libbf\ctz64(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
+
+**Тип результата LMX:** `BOOL`.
 
 ```c
 static inline BOOL dbuf_error ( DynBuf * s )
 ```
 
-**Native result:** `BOOL`.
+**Нативный результат:** `BOOL`.
 
-**Форма вызова [`dbuf_error`](../number.lm2#L16089):**
+**Форма вызова [`dbuf_error`](../number.lm2#L17321):**
 
 ```lm2
 number\real\libbf\dbuf_error(input_s)
@@ -3710,15 +3912,15 @@ number\real\libbf\dbuf_error(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 
 ```c
 void dbuf_free ( DynBuf * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dbuf_free`](../number.lm2#L16097):**
+**Форма вызова [`dbuf_free`](../number.lm2#L17329):**
 
 ```lm2
 number\real\libbf\dbuf_free(input_s)
@@ -3738,15 +3940,15 @@ number\real\libbf\dbuf_free(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 
 ```c
 void dbuf_init ( DynBuf * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dbuf_init`](../number.lm2#L16102):**
+**Форма вызова [`dbuf_init`](../number.lm2#L17334):**
 
 ```lm2
 number\real\libbf\dbuf_init(input_s)
@@ -3766,17 +3968,17 @@ number\real\libbf\dbuf_init(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 | `opaque` | `@` | — |
-| `realloc_func` | `@c.DynBufReallocFunc` | — |
+| `realloc_func` | `@DynBufReallocFunc` | — |
 
 ```c
 void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dbuf_init2`](../number.lm2#L14854):**
+**Форма вызова [`dbuf_init2`](../number.lm2#L16001):**
 
 ```lm2
 number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
@@ -3796,8 +3998,8 @@ number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `fmt` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `s` | `@DynBuf` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -3806,7 +4008,7 @@ number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
 int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , const char * fmt , ... )
 ```
 
-**Native result:** `int )`.
+**Нативный результат:** `int )`.
 
 **Форма вызова `dbuf_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Результат: несбалансированное объявление C
 
@@ -3822,17 +4024,19 @@ int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `data` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `s` | `@DynBuf` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_put`](../number.lm2#L14805):**
+**Форма вызова [`dbuf_put`](../number.lm2#L15988):**
 
 ```lm2
 number\real\libbf\dbuf_put(input_s input_data input_len)
@@ -3852,16 +4056,18 @@ number\real\libbf\dbuf_put(input_s input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `val` | `c.uint16_t` | — |
+| `s` | `@DynBuf` | — |
+| `val` | `uint16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_put_u16`](../number.lm2#L14817):**
+**Форма вызова [`dbuf_put_u16`](../number.lm2#L16042):**
 
 ```lm2
 number\real\libbf\dbuf_put_u16(input_s input_val)
@@ -3881,16 +4087,18 @@ number\real\libbf\dbuf_put_u16(input_s input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `val` | `c.uint32_t` | — |
+| `s` | `@DynBuf` | — |
+| `val` | `uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_put_u32`](../number.lm2#L14829):**
+**Форма вызова [`dbuf_put_u32`](../number.lm2#L16054):**
 
 ```lm2
 number\real\libbf\dbuf_put_u32(input_s input_val)
@@ -3910,16 +4118,18 @@ number\real\libbf\dbuf_put_u32(input_s input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `c` | `c.uint8_t` | — |
+| `s` | `@DynBuf` | — |
+| `c` | `uint8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dbuf_putc ( DynBuf * s , uint8_t c )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_putc`](../number.lm2#L14841):**
+**Форма вызова [`dbuf_putc`](../number.lm2#L16066):**
 
 ```lm2
 number\real\libbf\dbuf_putc(input_s input_c)
@@ -3939,16 +4149,18 @@ number\real\libbf\dbuf_putc(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `s` | `@DynBuf` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dbuf_putstr ( DynBuf * s , const char * str )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_putstr`](../number.lm2#L14791):**
+**Форма вызова [`dbuf_putstr`](../number.lm2#L15974):**
 
 ```lm2
 number\real\libbf\dbuf_putstr(input_s input_str)
@@ -3968,8 +4180,10 @@ number\real\libbf\dbuf_putstr(input_s input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 | `new_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dbuf_realloc ( DynBuf * s , size_t new_size )
@@ -3977,9 +4191,9 @@ int dbuf_realloc ( DynBuf * s , size_t new_size )
 
 вернуть < 0, если ошибка
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_realloc`](../number.lm2#L14867):**
+**Форма вызова [`dbuf_realloc`](../number.lm2#L16014):**
 
 ```lm2
 number\real\libbf\dbuf_realloc(input_s input_new_size)
@@ -3997,18 +4211,20 @@ number\real\libbf\dbuf_realloc(input_s input_new_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.DynBuf` | — |
+| `s` | `@DynBuf` | — |
 | `offset` | `size_t` | — |
-| `data` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_write`](../number.lm2#L14883):**
+**Форма вызова [`dbuf_write`](../number.lm2#L16030):**
 
 ```lm2
 number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
@@ -4028,15 +4244,17 @@ number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `tab` | `const_uint8_t_ptr` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t get_u16 ( const uint8_t * tab )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`get_u16`](../number.lm2#L14583):**
+**Форма вызова [`get_u16`](../number.lm2#L15829):**
 
 ```lm2
 number\real\libbf\get_u16(input_tab)
@@ -4056,15 +4274,17 @@ number\real\libbf\get_u16(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `tab` | `const_uint8_t_ptr` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t get_u32 ( const uint8_t * tab )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`get_u32`](../number.lm2#L14588):**
+**Форма вызова [`get_u32`](../number.lm2#L15834):**
 
 ```lm2
 number\real\libbf\get_u32(input_tab)
@@ -4087,13 +4307,15 @@ number\real\libbf\get_u32(input_tab)
 | `a` | `int` | — |
 | `b` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 static inline int max_int ( int a , int b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`max_int`](../number.lm2#L14635):**
+**Форма вызова [`max_int`](../number.lm2#L15846):**
 
 ```lm2
 number\real\libbf\max_int(input_a input_b)
@@ -4116,13 +4338,15 @@ number\real\libbf\max_int(input_a input_b)
 | `a` | `int` | — |
 | `b` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 static inline int min_int ( int a , int b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`min_int`](../number.lm2#L14641):**
+**Форма вызова [`min_int`](../number.lm2#L15852):**
 
 ```lm2
 number\real\libbf\min_int(input_a input_b)
@@ -4142,19 +4366,21 @@ number\real\libbf\min_int(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.limb_t` | — |
-| `op1` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `op2` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `n` | `c.limb_t` | — |
-| `carry` | `c.limb_t` | — |
+| `res` | `@limb_t` | — |
+| `op1` | `@const_limb_t` | — |
+| `op2` | `@const_limb_t` | — |
+| `n` | `limb_t` | — |
+| `carry` | `limb_t` | — |
+
+**Тип результата LMX:** `limb_t`.
 
 ```c
 limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t n , limb_t carry )
 ```
 
-**Native result:** `limb_t`.
+**Нативный результат:** `limb_t`.
 
-**Форма вызова [`mp_add`](../number.lm2#L15904):**
+**Форма вызова [`mp_add`](../number.lm2#L17188):**
 
 ```lm2
 number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
@@ -4174,17 +4400,19 @@ number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@c.limb_t` | — |
-| `b` | `c.limb_t` | — |
+| `tab` | `@limb_t` | — |
+| `b` | `limb_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `limb_t`.
 
 ```c
 limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
 ```
 
-**Native result:** `limb_t`.
+**Нативный результат:** `limb_t`.
 
-**Форма вызова [`mp_add_ui`](../number.lm2#L15886):**
+**Форма вызова [`mp_add_ui`](../number.lm2#L17170):**
 
 ```lm2
 number\real\libbf\mp_add_ui(input_tab input_b input_n)
@@ -4204,12 +4432,14 @@ number\real\libbf\mp_add_ui(input_tab input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `result` | `@c.limb_t` | — |
-| `op1` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `op1_size` | `c.limb_t` | — |
-| `op2` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `op2_size` | `c.limb_t` | — |
+| `s` | `@bf_context_t` | — |
+| `result` | `@limb_t` | — |
+| `op1` | `@const_limb_t` | — |
+| `op1_size` | `limb_t` | — |
+| `op2` | `@const_limb_t` | — |
+| `op2_size` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op1_size , const limb_t * op2 , limb_t op2_size )
@@ -4217,9 +4447,9 @@ int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op
 
 XXX: измените API, чтобы можно было распределить результат.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_mul`](../number.lm2#L14983):**
+**Форма вызова [`mp_mul`](../number.lm2#L16166):**
 
 ```lm2
 number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
@@ -4237,9 +4467,9 @@ number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `tab` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `n` | `c.limb_t` | — |
+| `str` | `const_char_ptr` | — |
+| `tab` | `@const_limb_t` | — |
+| `n` | `limb_t` | — |
 
 ```c
 void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
@@ -4247,9 +4477,9 @@ void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
 
 следующие function экспортируются только для тестирования.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_print_str`](../number.lm2#L14746):**
+**Форма вызова [`mp_print_str`](../number.lm2#L15947):**
 
 ```lm2
 number\real\libbf\mp_print_str(input_str input_tab input_n)
@@ -4267,10 +4497,12 @@ number\real\libbf\mp_print_str(input_str input_tab input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `tabr` | `@c.limb_t` | — |
-| `taba` | `c.lmx_numeric_extra_libbf_readonly_limb_t_f5d0eb2c8b` | — |
-| `n` | `c.limb_t` | — |
+| `s` | `@bf_context_t` | — |
+| `tabr` | `@limb_t` | — |
+| `taba` | `@const_limb_t` | — |
+| `n` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n )
@@ -4280,9 +4512,9 @@ int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n
 
 См. «Современная компьютерная арифметика» Ричарда П. Брента и Пола Циммермана, алгоритм 3.5.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_recip`](../number.lm2#L14962):**
+**Форма вызова [`mp_recip`](../number.lm2#L16145):**
 
 ```lm2
 number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
@@ -4300,10 +4532,12 @@ number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.bf_context_t` | — |
-| `tabs` | `@c.limb_t` | — |
-| `taba` | `@c.limb_t` | — |
-| `n` | `c.limb_t` | — |
+| `s` | `@bf_context_t` | — |
+| `tabs` | `@limb_t` | — |
+| `taba` | `@limb_t` | — |
+| `n` | `limb_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
@@ -4311,9 +4545,9 @@ int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
 
 Алгоритм из статьи "Karatsuba Square Root" Пола Циммермана, вдохновленный его реализацией GMP.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_sqrtrem`](../number.lm2#L15000):**
+**Форма вызова [`mp_sqrtrem`](../number.lm2#L16183):**
 
 ```lm2
 number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
@@ -4333,7 +4567,9 @@ number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
 |---|---|---|
 | `buf` | `@char` | — |
 | `buf_size` | `int` | — |
-| `s` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * pstrcat ( char * buf , int buf_size , const char * s )
@@ -4341,9 +4577,9 @@ char * pstrcat ( char * buf , int buf_size , const char * s )
 
 strcat и обрезать.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`pstrcat`](../number.lm2#L15989):**
+**Форма вызова [`pstrcat`](../number.lm2#L17055):**
 
 ```lm2
 number\real\libbf\pstrcat(input_buf input_buf_size input_s)
@@ -4363,15 +4599,15 @@ number\real\libbf\pstrcat(input_buf input_buf_size input_s)
 |---|---|---|
 | `buf` | `@char` | — |
 | `buf_size` | `int` | — |
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 void pstrcpy ( char * buf , int buf_size , const char * str )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pstrcpy`](../number.lm2#L16001):**
+**Форма вызова [`pstrcpy`](../number.lm2#L17067):**
 
 ```lm2
 number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
@@ -4391,16 +4627,16 @@ number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@c.uint8_t` | — |
-| `val` | `c.uint16_t` | — |
+| `tab` | `@uint8_t` | — |
+| `val` | `uint16_t` | — |
 
 ```c
 static inline void put_u16 ( uint8_t * tab , uint16_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`put_u16`](../number.lm2#L15950):**
+**Форма вызова [`put_u16`](../number.lm2#L17282):**
 
 ```lm2
 number\real\libbf\put_u16(input_tab input_val)
@@ -4420,16 +4656,16 @@ number\real\libbf\put_u16(input_tab input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@c.uint8_t` | — |
-| `val` | `c.uint32_t` | — |
+| `tab` | `@uint8_t` | — |
+| `val` | `uint32_t` | — |
 
 ```c
 static inline void put_u32 ( uint8_t * tab , uint32_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`put_u32`](../number.lm2#L15961):**
+**Форма вызова [`put_u32`](../number.lm2#L17293):**
 
 ```lm2
 number\real\libbf\put_u32(input_tab input_val)
@@ -4449,17 +4685,19 @@ number\real\libbf\put_u32(input_tab input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `val` | `c.lmx_numeric_extra_libbf_readonly_char_1b94855ec6` | — |
-| `ptr` | `c.lmx_numeric_extra_libbf_readonly_char_7200dac8ec` | — |
+| `str` | `const_char_ptr` | — |
+| `val` | `const_char_ptr` | — |
+| `ptr` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int strstart ( const char * str , const char * val , const char * * ptr )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`strstart`](../number.lm2#L14732):**
+**Форма вызова [`strstart`](../number.lm2#L15909):**
 
 ```lm2
 number\real\libbf\strstart(input_str input_val input_ptr)
@@ -4479,9 +4717,11 @@ number\real\libbf\strstart(input_str input_val input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_0f3cfc12db` | — |
+| `p` | `const_uint8_t_ptr` | — |
 | `max_len` | `int` | — |
-| `pp` | `c.lmx_numeric_extra_libbf_readonly_uint8_t_a1f291f149` | — |
+| `pp` | `const_uint8_t_ptr_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
@@ -4489,9 +4729,9 @@ int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
 
 верните -1 в случае ошибки. *pp в этом случае не обновляется. max_len должен быть >= 1.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unicode_from_utf8`](../number.lm2#L14761):**
+**Форма вызова [`unicode_from_utf8`](../number.lm2#L15962):**
 
 ```lm2
 number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
@@ -4509,8 +4749,10 @@ number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@c.uint8_t` | — |
-| `c` | `unsigned` | — |
+| `buf` | `@uint8_t` | — |
+| `c` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
@@ -4518,9 +4760,9 @@ int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
 
 Примечание. Закодировано не более bit 21. Выводится не более UTF8_CHAR_LEN_MAX byte.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`unicode_to_utf8`](../number.lm2#L15974):**
+**Форма вызова [`unicode_to_utf8`](../number.lm2#L17271):**
 
 ```lm2
 number\real\libbf\unicode_to_utf8(input_buf input_c)

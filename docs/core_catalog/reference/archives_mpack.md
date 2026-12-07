@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_mpack.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L2466).
+Адаптеры: [document\binary](../bindings/document.lm2#L2566).
 
 Версия: `v1.1.1`.
 Записей: **450**; кандидатов вызова: **400**; scalar prototypes: **0**.

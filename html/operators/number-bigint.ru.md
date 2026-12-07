@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibTomMath | [Справка](../../docs/core_catalog/bindings/base_libtommath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L1557) | Знаковые целые произвольной точности с явной инициализацией и освобождением. |
+| LibTomMath | [Справка](../../docs/core_catalog/bindings/base_libtommath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L1647) | Знаковые целые произвольной точности с явной инициализацией и освобождением. |
 | imath | [Справка](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L13) | Целая и рациональная арифметика произвольной точности с явной нативной инициализацией и освобождением. |
 
 ## Содержание
@@ -41,11 +41,11 @@
 | `str`, `end`, `radix`, `limit` | Текст, позиция окончания разбора, основание записи и вместимость выходного буфера. |
 | `prec`, `round` | Число дробных знаков и режим округления при десятичном представлении. |
 
-- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390)
+- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1146)
 
   Вернуть pointer на знаменатель.
 
-  **Форма вызова [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L390):**
+  **Форма вызова [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1146):**
 
   ```lm2
   number\bigint\imath\MP_DENOM_P(input_Q)
@@ -57,11 +57,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6c029f92d5d97c0f).
 
-- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396)
+- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1152)
 
   Вернуть pointer на числитель.
 
-  **Форма вызова [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L396):**
+  **Форма вызова [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1152):**
 
   ```lm2
   number\bigint\imath\MP_NUMER_P(input_Q)
@@ -73,11 +73,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2066ad8a01c5a038).
 
-- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190)
+- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L585)
 
   Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
 
-  **Форма вызова [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L1190):**
+  **Форма вызова [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L585):**
 
   ```lm2
   number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
@@ -89,11 +89,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_936f8596980e70a6).
 
-- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080)
+- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L475)
 
   Устанавливает `ipart` в целую часть `r`, а `fpart` в разность `r - ipart`. Если `r < 0`, то знаки `ipart` и `fpart` также будут отрицательными, если только они не равны нулю.
 
-  **Форма вызова [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L1080):**
+  **Форма вызова [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L475):**
 
   ```lm2
   number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
@@ -105,11 +105,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_895d13f9d2c85fec).
 
-- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003)
+- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L398)
 
   Устанавливает `z` в копию знаменателя `r`.
 
-  **Форма вызова [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L1003):**
+  **Форма вызова [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L398):**
 
   ```lm2
   number\bigint\imath\mp_rat_denom(input_r input_z)
@@ -121,11 +121,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b8554b551bafdefc).
 
-- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521)
+- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1277)
 
   Возвращает pointer на знаменатель `r`.
 
-  **Форма вызова [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L521):**
+  **Форма вызова [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1277):**
 
   ```lm2
   number\bigint\imath\mp_rat_denom_ref(input_r)
@@ -137,11 +137,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_da4c46ca09d72adc).
 
-- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010)
+- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L405)
 
   Устанавливает `z` в копию числителя `r`.
 
-  **Форма вызова [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L1010):**
+  **Форма вызова [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L405):**
 
   ```lm2
   number\bigint\imath\mp_rat_numer(input_r input_z)
@@ -153,11 +153,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e08e388871cc6a1d).
 
-- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527)
+- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1283)
 
   Возвращает pointer на числитель `r`.
 
-  **Форма вызова [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L527):**
+  **Форма вызова [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1283):**
 
   ```lm2
   number\bigint\imath\mp_rat_numer_ref(input_r)
@@ -169,11 +169,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_34578fcb3935d52c).
 
-- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138)
+- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L533)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
-  **Форма вызова [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L1138):**
+  **Форма вызова [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L533):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
@@ -185,11 +185,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6324c619a1c48b7e).
 
-- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149)
+- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L544)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
-  **Форма вызова [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L1149):**
+  **Форма вызова [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L544):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
@@ -201,11 +201,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f1a0b5ecc56967b4).
 
-- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110)
+- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L505)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
 
-  **Форма вызова [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L1110):**
+  **Форма вызова [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L505):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
@@ -217,11 +217,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b693b785233c4072).
 
-- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119)
+- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L514)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
 
-  **Форма вызова [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L1119):**
+  **Форма вызова [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L514):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
@@ -233,11 +233,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_5e217f5e6e1ed70a).
 
-- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159)
+- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L554)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str`, имеющей один из следующих format, каждый из которых имеет необязательный flag ведущего знака:
 
-  **Форма вызова [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L1159):**
+  **Форма вызова [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L554):**
 
   ```lm2
   number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
@@ -249,11 +249,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c21089cb931a2c21).
 
-- [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026)
+- [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L421)
 
   Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-  **Форма вызова [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L1026):**
+  **Форма вызова [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L421):**
 
   ```lm2
   number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
@@ -265,11 +265,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_1c8f971181dceefa).
 
-- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293)
+- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L688)
 
   Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-  **Форма вызова [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L1293):**
+  **Форма вызова [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L688):**
 
   ```lm2
   number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
@@ -281,11 +281,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3b166587f8914a12).
 
-- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263)
+- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L658)
 
   Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-  **Форма вызова [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L1263):**
+  **Форма вызова [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L658):**
 
   ```lm2
   number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
@@ -297,11 +297,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_bb4bf10c19d0be68).
 
-- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094)
+- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L489)
 
   Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L1094):**
+  **Форма вызова [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L489):**
 
   ```lm2
   number\bigint\imath\mp_rat_string_len(input_r input_radix)
@@ -313,11 +313,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_399cc43d1c10239e).
 
-- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213)
+- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L608)
 
   Преобразует значение `r` в string в формате десятичной точки с указанным основанием, записывая не более `limit` byte данных в заданный output buffer. Он генерирует цифры точности `prec` и требует `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L1213):**
+  **Форма вызова [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L608):**
 
   ```lm2
   number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
@@ -329,11 +329,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d9b61b5273142beb).
 
-- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309)
+- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L704)
 
   Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
-  **Форма вызова [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L1309):**
+  **Форма вызова [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L704):**
 
   ```lm2
   number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
@@ -345,11 +345,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_70ad8bb14b39f78a).
 
-- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232)
+- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L627)
 
   Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L1232):**
+  **Форма вызова [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L627):**
 
   ```lm2
   number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
@@ -371,11 +371,11 @@
 | `radix`, `order`, `endian`, `nails`, `count` | Основание текста либо порядок слов/байтов, пропускаемые старшие биты слова и число слов двоичного представления. |
 | `stream` | Поток для чтения или записи текстового представления. |
 
-- [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597)
+- [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1363)
 
   Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
 
-  **Форма вызова [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L597):**
+  **Форма вызова [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1363):**
 
   ```lm2
   number\bigint\imath\mp_error_string(input_res)
@@ -387,11 +387,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_61613ec43d1f13c1).
 
-- [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729)
+- [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2830)
 
   error code в string char*
 
-  **Форма вызова [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L1729):**
+  **Форма вызова [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2830):**
 
   ```lm2
   number\bigint\libtommath\error_to_string(input_code)
@@ -413,11 +413,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0fc6532b84edda47).
 
-- [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2830)
+- [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2541)
 
   прочитать bigint из файлового stream в ASCII
 
-  **Форма вызова [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2830):**
+  **Форма вызова [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2541):**
 
   ```lm2
   number\bigint\libtommath\fread(input_a input_radix input_stream)
@@ -429,11 +429,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_608cf2ee02bed00d).
 
-- [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587)
+- [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2369)
 
   чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
 
-  **Форма вызова [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2587):**
+  **Форма вызова [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2369):**
 
   ```lm2
   number\bigint\libtommath\from_sbin(input_a input_buf input_size)
@@ -445,11 +445,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_426a4324c0e76b23).
 
-- [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595)
+- [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2377)
 
   читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
 
-  **Форма вызова [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2595):**
+  **Форма вызова [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2377):**
 
   ```lm2
   number\bigint\libtommath\from_ubin(input_a input_buf input_size)
@@ -461,9 +461,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_09b55f04473abaa4).
 
-- [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091)
+- [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1706)
 
-  **Форма вызова [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L2091):**
+  **Форма вызова [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L1706):**
 
   ```lm2
   number\bigint\libtommath\fwrite(input_a input_radix input_stream)
@@ -485,11 +485,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_32cab9aadde67e17).
 
-- [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L1667)
+- [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2901)
 
   получить и установить дубли
 
-  **Форма вызова [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L1667):**
+  **Форма вызова [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L2901):**
 
   ```lm2
   number\bigint\libtommath\get_double(input_a)
@@ -501,11 +501,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7bb8b38fbbb2da64).
 
-- [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576)
+- [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2927)
 
   получить integer, установить integer и инициализировать integer (int32_t)
 
-  **Форма вызова [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L1576):**
+  **Форма вызова [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L2927):**
 
   ```lm2
   number\bigint\libtommath\get_i32(input_a)
@@ -517,11 +517,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e7123a0906c409f3).
 
-- [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586)
+- [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2937)
 
   получить integer, установить integer и инициализировать integer (int64_t)
 
-  **Форма вызова [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L1586):**
+  **Форма вызова [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L2937):**
 
   ```lm2
   number\bigint\libtommath\get_i64(input_a)
@@ -543,11 +543,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_08da9e5ced56110e).
 
-- [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L1605)
+- [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2947)
 
   получить integer, установить integer (длинное)
 
-  **Форма вызова [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L1605):**
+  **Форма вызова [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L2947):**
 
   ```lm2
   number\bigint\libtommath\get_l(input_a)
@@ -585,11 +585,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d8e24dc8034caa63).
 
-- [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648)
+- [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L3006)
 
   получить величину
 
-  **Форма вызова [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L1648):**
+  **Форма вызова [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L3006):**
 
   ```lm2
   number\bigint\libtommath\get_mag_u32(input_a)
@@ -601,9 +601,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2981800eef7812b1).
 
-- [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657)
+- [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L3015)
 
-  **Форма вызова [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L1657):**
+  **Форма вызова [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L3015):**
 
   ```lm2
   number\bigint\libtommath\get_mag_u64(input_a)
@@ -615,9 +615,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7f39d6886f66be56).
 
-- [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595)
+- [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3024)
 
-  **Форма вызова [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L1595):**
+  **Форма вызова [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3024):**
 
   ```lm2
   number\bigint\libtommath\get_mag_ul(input_a)
@@ -647,11 +647,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c6f34384de7490a4).
 
-- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329)
+- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1075)
 
   Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
 
-  **Форма вызова [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L329):**
+  **Форма вызова [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1075):**
 
   ```lm2
   number\bigint\imath\mp_int_binary_len(input_z)
@@ -663,11 +663,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_4d775b35e5bd191f).
 
-- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632)
+- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L349)
 
   Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
 
-  **Форма вызова [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L632):**
+  **Форма вызова [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L349):**
 
   ```lm2
   number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
@@ -679,11 +679,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d847595ac8c9ac00).
 
-- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731)
+- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L74)
 
   Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
-  **Форма вызова [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L731):**
+  **Форма вызова [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L74):**
 
   ```lm2
   number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
@@ -695,11 +695,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d6d75c8af1de6e1a).
 
-- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712)
+- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L55)
 
   Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
-  **Форма вызова [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L712):**
+  **Форма вызова [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L55):**
 
   ```lm2
   number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
@@ -711,11 +711,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_84623b25606c0555).
 
-- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641)
+- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L358)
 
   Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
-  **Форма вызова [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L641):**
+  **Форма вызова [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L358):**
 
   ```lm2
   number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
@@ -727,11 +727,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_0ed53a411b8f7a17).
 
-- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962)
+- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L305)
 
   Устанавливает `z` в значение указанного unsigned `value`.
 
-  **Форма вызова [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L962):**
+  **Форма вызова [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L305):**
 
   ```lm2
   number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
@@ -743,11 +743,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f9108b91d68b06c1).
 
-- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781)
+- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L124)
 
   Устанавливает `z` в значение указанного `value` со знаком.
 
-  **Форма вызова [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L781):**
+  **Форма вызова [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L124):**
 
   ```lm2
   number\bigint\imath\mp_int_set_value(input_z input_value)
@@ -759,11 +759,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2717fa8493ff6241).
 
-- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695)
+- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L38)
 
   Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-  **Форма вызова [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L695):**
+  **Форма вызова [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L38):**
 
   ```lm2
   number\bigint\imath\mp_int_string_len(input_z input_radix)
@@ -775,11 +775,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b80bee1c7d2efbfd).
 
-- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657)
+- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L374)
 
   Преобразует `z` в дополнительный двоичный файл 2, записывая не более byte `limit` в заданный `buf`. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое buf будет фактически мусором, поскольку function использует buffer как scratch space.
 
-  **Форма вызова [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L657):**
+  **Форма вызова [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L374):**
 
   ```lm2
   number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
@@ -791,11 +791,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_286a280fb38ca646).
 
-- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976)
+- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L319)
 
   Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
-  **Форма вызова [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L976):**
+  **Форма вызова [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L319):**
 
   ```lm2
   number\bigint\imath\mp_int_to_int(input_z input_out)
@@ -807,11 +807,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_473f2adc8e8f2f24).
 
-- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749)
+- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L92)
 
   Преобразует `z` в string символов с нулевым завершением в указанном `radix`, записывая не более символов `limit` в `str`, включая завершающее значение NUL. Ведущий `-` используется для обозначения отрицательного значения.
 
-  **Форма вызова [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L749):**
+  **Форма вызова [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L92):**
 
   ```lm2
   number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
@@ -823,11 +823,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_68fcae8ec425509c).
 
-- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990)
+- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L333)
 
   Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
-  **Форма вызова [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L990):**
+  **Форма вызова [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L333):**
 
   ```lm2
   number\bigint\imath\mp_int_to_uint(input_z input_out)
@@ -839,11 +839,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_369b5a6d6e82f4f4).
 
-- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668)
+- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L385)
 
   Преобразует величину `z` в unsigned двоичный формат, записывая не более byte `limit` в заданный `buf`. Знак `z` игнорируется, но `z` не изменяется. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое `buf` будет фактически мусором, поскольку function использует buffer в качестве scratch space во время преобразования.
 
-  **Форма вызова [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L668):**
+  **Форма вызова [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L385):**
 
   ```lm2
   number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
@@ -855,11 +855,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_46528c690621ca17).
 
-- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341)
+- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1087)
 
   Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
-  **Форма вызова [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L341):**
+  **Форма вызова [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1087):**
 
   ```lm2
   number\bigint\imath\mp_int_unsigned_len(input_z)
@@ -871,11 +871,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c824387efddb610e).
 
-- [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L2413)
+- [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1692)
 
   на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
-  **Форма вызова [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L2413):**
+  **Форма вызова [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L1692):**
 
   ```lm2
   number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
@@ -887,11 +887,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c27f9d4f1a89b30f).
 
-- [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388)
+- [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2339)
 
   упаковать двоичные данные
 
-  **Форма вызова [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2388):**
+  **Форма вызова [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2339):**
 
   ```lm2
   number\bigint\libtommath\pack_count(input_a input_nails input_size)
@@ -903,11 +903,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_83901ec919793590).
 
-- [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472)
+- [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2354)
 
   прочитать string [ASCII] в заданном основании
 
-  **Форма вызова [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2472):**
+  **Форма вызова [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2354):**
 
   ```lm2
   number\bigint\libtommath\read_radix(input_a input_str input_radix)
@@ -935,11 +935,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a9efc5ed0670483a).
 
-- [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2664)
+- [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2587)
 
   устанавливается на одну unsigned цифру, до MP_DIGIT_MAX
 
-  **Форма вызова [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2664):**
+  **Форма вызова [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2587):**
 
   ```lm2
   number\bigint\libtommath\set(input_a input_b)
@@ -951,9 +951,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_23260085fb192654).
 
-- [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2722)
+- [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2389)
 
-  **Форма вызова [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2722):**
+  **Форма вызова [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2389):**
 
   ```lm2
   number\bigint\libtommath\set_double(input_a input_b)
@@ -965,9 +965,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d97b97682247eeac).
 
-- [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435)
+- [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2473)
 
-  **Форма вызова [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2435):**
+  **Форма вызова [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2473):**
 
   ```lm2
   number\bigint\libtommath\set_i32(input_a input_b)
@@ -979,9 +979,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ba41119b5e7d809f).
 
-- [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457)
+- [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2495)
 
-  **Форма вызова [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2457):**
+  **Форма вызова [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2495):**
 
   ```lm2
   number\bigint\libtommath\set_i64(input_a input_b)
@@ -1001,9 +1001,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5144b5e315e767c4).
 
-- [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2640)
+- [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2563)
 
-  **Форма вызова [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2640):**
+  **Форма вызова [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2563):**
 
   ```lm2
   number\bigint\libtommath\set_l(input_a input_b)
@@ -1039,11 +1039,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cfef607d4d87abd1).
 
-- [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687)
+- [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2733)
 
   получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
 
-  **Форма вызова [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2687):**
+  **Форма вызова [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2733):**
 
   ```lm2
   number\bigint\libtommath\set_u32(input_a input_b)
@@ -1055,11 +1055,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_29c46e11ec87e5ad).
 
-- [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710)
+- [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2756)
 
   получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
 
-  **Форма вызова [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2710):**
+  **Форма вызова [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2756):**
 
   ```lm2
   number\bigint\libtommath\set_u64(input_a input_b)
@@ -1071,11 +1071,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1cb43a1015d00d1c).
 
-- [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618)
+- [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2779)
 
   получить integer, установить integer (длинное без знака)
 
-  **Форма вызова [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2618):**
+  **Форма вызова [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2779):**
 
   ```lm2
   number\bigint\libtommath\set_ul(input_a input_b)
@@ -1097,11 +1097,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_65d0c1ad7749ee64).
 
-- [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373)
+- [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1911)
 
   хранит большое число в виде string ASCII в заданном основании (2..64)
 
-  **Форма вызова [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L2373):**
+  **Форма вызова [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L1911):**
 
   ```lm2
   number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
@@ -1113,11 +1113,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5692dd8af0803e2d).
 
-- [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864)
+- [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2315)
 
   хранить в подписанном format [big endian]
 
-  **Форма вызова [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L1864):**
+  **Форма вызова [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2315):**
 
   ```lm2
   number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
@@ -1145,11 +1145,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_129283116da75af2).
 
-- [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873)
+- [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2324)
 
   хранить в unsigned format [с прямым порядком байтов]
 
-  **Форма вызова [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L1873):**
+  **Форма вызова [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2324):**
 
   ```lm2
   number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
@@ -1193,11 +1193,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cae0ffc1e379c7a2).
 
-- [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2853)
+- [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2710)
 
   распаковать двоичные данные
 
-  **Форма вызова [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2853):**
+  **Форма вызова [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2710):**
 
   ```lm2
   number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
@@ -1218,9 +1218,9 @@
 | `uv`, `v`, `n`, `d` | Малое целое либо числитель/знаменатель для сравнения с рациональным числом. |
 | `ret` | Место для результата проверки в формах с отдельным выходом. |
 
-- [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21)
+- [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L767)
 
-  **Форма вызова [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L21):**
+  **Форма вызова [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L767):**
 
   ```lm2
   number\bigint\imath\MP_SIGN(input_Z)
@@ -1232,11 +1232,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_0241d12befccdc4d).
 
-- [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L2891)
+- [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3081)
 
   обрезать неиспользуемые цифры
 
-  **Форма вызова [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L2891):**
+  **Форма вызова [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L3081):**
 
   ```lm2
   number\bigint\libtommath\clamp(input_a)
@@ -1248,11 +1248,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f8d948a89afb2526).
 
-- [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L1711)
+- [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3036)
 
   сравнить а и б
 
-  **Форма вызова [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L1711):**
+  **Форма вызова [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L3036):**
 
   ```lm2
   number\bigint\libtommath\cmp(input_a input_b)
@@ -1264,11 +1264,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_704cd97626f0a092).
 
-- [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014)
+- [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1829)
 
   сравнить с одной цифрой
 
-  **Форма вызова [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L2014):**
+  **Форма вызова [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1829):**
 
   ```lm2
   number\bigint\libtommath\cmp_d(input_a input_b)
@@ -1280,11 +1280,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_534f0222676992be).
 
-- [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718)
+- [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3043)
 
   сравнить |а| до |b|
 
-  **Форма вызова [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L1718):**
+  **Форма вызова [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3043):**
 
   ```lm2
   number\bigint\libtommath\cmp_mag(input_a input_b)
@@ -1296,11 +1296,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9c6423daf619404a).
 
-- [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75)
+- [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L821)
 
   Возвращает компаратор `a` и `b`.
 
-  **Форма вызова [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L75):**
+  **Форма вызова [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L821):**
 
   ```lm2
   number\bigint\imath\mp_int_compare(input_a input_b)
@@ -1312,11 +1312,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_28ef9e3874b200d0).
 
-- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83)
+- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L829)
 
   Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
-  **Форма вызова [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L83):**
+  **Форма вызова [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L829):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
@@ -1328,11 +1328,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_58741ae668a8c73a).
 
-- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943)
+- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L286)
 
   Возвращает компаратор `z` и unsigned значения `uv`.
 
-  **Форма вызова [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L943):**
+  **Форма вызова [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L286):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
@@ -1344,11 +1344,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_ed591dcb02fc1dd1).
 
-- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793)
+- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L136)
 
   Возвращает компаратор `z` и значения со знаком `v`.
 
-  **Форма вызова [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L793):**
+  **Форма вызова [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L136):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_value(input_z input_v)
@@ -1360,11 +1360,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_49f432690079a7f5).
 
-- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351)
+- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1049)
 
   Возвращает компаратор `z` и нуля.
 
-  **Форма вызова [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L351):**
+  **Форма вызова [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1049):**
 
   ```lm2
   number\bigint\imath\mp_int_compare_zero(input_z)
@@ -1376,11 +1376,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c005a5e48cc4df6e).
 
-- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303)
+- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1097)
 
   Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
-  **Форма вызова [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L303):**
+  **Форма вызова [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1097):**
 
   ```lm2
   number\bigint\imath\mp_int_is_even(input_z)
@@ -1392,11 +1392,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c2a6fddac5e7cdd7).
 
-- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309)
+- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1103)
 
   Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
 
-  **Форма вызова [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L309):**
+  **Форма вызова [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1103):**
 
   ```lm2
   number\bigint\imath\mp_int_is_odd(input_z)
@@ -1408,11 +1408,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_dfac7ebaa3ab30bf).
 
-- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357)
+- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1055)
 
   Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
 
-  **Форма вызова [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L357):**
+  **Форма вызова [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1055):**
 
   ```lm2
   number\bigint\imath\mp_int_is_pow2(input_z)
@@ -1424,11 +1424,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c6478bccac6c5fc4).
 
-- [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2239)
+- [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2183)
 
   число квадратное?
 
-  **Форма вызова [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2239):**
+  **Форма вызова [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2183):**
 
   ```lm2
   number\bigint\libtommath\is_square(input_arg input_ret)
@@ -1440,11 +1440,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3cb3a209ffa2e9ec).
 
-- [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L1621)
+- [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2963)
 
   ---> Основные манипуляции <---
 
-  **Форма вызова [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L1621):**
+  **Форма вызова [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L2963):**
 
   ```lm2
   number\bigint\libtommath\iseven(input_a)
@@ -1456,9 +1456,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_61830b6d38b9039d).
 
-- [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L1626)
+- [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2968)
 
-  **Форма вызова [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L1626):**
+  **Форма вызова [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L2968):**
 
   ```lm2
   number\bigint\libtommath\isodd(input_a)
@@ -1470,11 +1470,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d7e4ae3a77aee60e).
 
-- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408)
+- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1164)
 
   Возвращает компаратор `a` и `b`.
 
-  **Форма вызова [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L408):**
+  **Форма вызова [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1164):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare(input_a input_b)
@@ -1486,11 +1486,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6f1c6f444a15142b).
 
-- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416)
+- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1172)
 
   Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
-  **Форма вызова [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L416):**
+  **Форма вызова [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1172):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
@@ -1502,11 +1502,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_24fed9fa4d24941e).
 
-- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277)
+- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L672)
 
   Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
 
-  **Форма вызова [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L1277):**
+  **Форма вызова [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L672):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
@@ -1518,11 +1518,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_a1086fd046ebdd7c).
 
-- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563)
+- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1267)
 
   Возвращает компаратор `r` и нуля.
 
-  **Форма вызова [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L563):**
+  **Форма вызова [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1267):**
 
   ```lm2
   number\bigint\imath\mp_rat_compare_zero(input_r)
@@ -1534,11 +1534,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2cd1b46b20b44186).
 
-- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511)
+- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1319)
 
   Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
-  **Форма вызова [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L511):**
+  **Форма вызова [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1319):**
 
   ```lm2
   number\bigint\imath\mp_rat_is_integer(input_r)
@@ -1550,11 +1550,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_18774102c75c9d7c).
 
-- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553)
+- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1309)
 
   Сообщает знак `r`.
 
-  **Форма вызова [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L553):**
+  **Форма вызова [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1309):**
 
   ```lm2
   number\bigint\imath\mp_rat_sign(input_r)
@@ -1574,11 +1574,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4947d9db285bfb16).
 
-- [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155)
+- [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1799)
 
   сдвиг вправо на определенное количество bit с расширением знака
 
-  **Форма вызова [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L2155):**
+  **Форма вызова [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1799):**
 
   ```lm2
   number\bigint\libtommath\signed_rsh(input_a input_b input_c)
@@ -1600,7 +1600,7 @@
 ```lm2
 Examples:
     usage:
-        c.mp_int: z
+        number\bigint\imath\mp_int: z
         return: int
         run:
             return: number\bigint\mp_int_compare_zero(z)
@@ -1618,7 +1618,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1637,11 +1637,11 @@ Examples:
 | `c`, `q`, `r` | Обычное назначение `c`; деление отдельно записывает частное `q` и остаток `r`. |
 | `value`, `p2` | Малое целое значение либо степень двойки для смешанной арифметики. |
 
-- [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2288)
+- [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2232)
 
   б = |а|
 
-  **Форма вызова [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2288):**
+  **Форма вызова [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2232):**
 
   ```lm2
   number\bigint\libtommath\abs(input_a input_b)
@@ -1653,11 +1653,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f48f701633b0e71e).
 
-- [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L1888)
+- [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2015)
 
   в = а + б
 
-  **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L1888):**
+  **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L2015):**
 
   ```lm2
   number\bigint\libtommath\add(input_a input_b input_c)
@@ -1669,11 +1669,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_03a2cbfe161da319).
 
-- [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L2061)
+- [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1859)
 
   в = а + б
 
-  **Форма вызова [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L2061):**
+  **Форма вызова [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L1859):**
 
   ```lm2
   number\bigint\libtommath\add_d(input_a input_b input_c)
@@ -1685,11 +1685,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_6c2c62ecfa3479fe).
 
-- [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L1829)
+- [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L1944)
 
   d = a + b (по модулю c)
 
-  **Форма вызова [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L1829):**
+  **Форма вызова [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L1944):**
 
   ```lm2
   number\bigint\libtommath\addmod(input_a input_b input_c input_d)
@@ -1701,11 +1701,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9255715cc5162f3a).
 
-- [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L2864)
+- [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3054)
 
   Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
-  **Форма вызова [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L2864):**
+  **Форма вызова [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L3054):**
 
   ```lm2
   number\bigint\libtommath\decr(input_a)
@@ -1717,11 +1717,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4f3c05bc6a799252).
 
-- [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L1758)
+- [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2126)
 
   a/b => cb + d == а
 
-  **Форма вызова [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L1758):**
+  **Форма вызова [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L2126):**
 
   ```lm2
   number\bigint\libtommath\div(input_a input_b input_c input_d)
@@ -1733,11 +1733,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c19155abc8c40dd9).
 
-- [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2309)
+- [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2253)
 
   б = а/2
 
-  **Форма вызова [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2309):**
+  **Форма вызова [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2253):**
 
   ```lm2
   number\bigint\libtommath\div_2(input_a input_b)
@@ -1749,11 +1749,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_64a128886b35665d).
 
-- [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172)
+- [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1816)
 
   c = a / 2**b, реализовано как c = a >> b
 
-  **Форма вызова [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L2172):**
+  **Форма вызова [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L1816):**
 
   ```lm2
   number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
@@ -1775,11 +1775,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3f7d19478fbf95a1).
 
-- [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L2031)
+- [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1892)
 
   a/b => cb + d == а
 
-  **Форма вызова [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L2031):**
+  **Форма вызова [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L1892):**
 
   ```lm2
   number\bigint\libtommath\div_d(input_a input_b input_c input_d)
@@ -1791,11 +1791,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_23b30b0685478908).
 
-- [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L2870)
+- [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3060)
 
   Увеличьте "a" на единицу, например "a++". Меняет ввод!
 
-  **Форма вызова [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L2870):**
+  **Форма вызова [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L3060):**
 
   ```lm2
   number\bigint\libtommath\incr(input_a)
@@ -1807,11 +1807,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1f7658d910c8c9ee).
 
-- [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202)
+- [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L948)
 
   Устанавливает `c` в абсолютное значение `a`.
 
-  **Форма вызова [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L202):**
+  **Форма вызова [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L948):**
 
   ```lm2
   number\bigint\imath\mp_int_abs(input_a input_c)
@@ -1823,11 +1823,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_31a805f6f25f2a2e).
 
-- [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97)
+- [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L843)
 
   Устанавливает `c` в сумму `a` и `b`.
 
-  **Форма вызова [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L97):**
+  **Форма вызова [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L843):**
 
   ```lm2
   number\bigint\imath\mp_int_add(input_a input_b input_c)
@@ -1839,11 +1839,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_8c73713c543b2e41).
 
-- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822)
+- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L165)
 
   Устанавливает `c` в сумму `a` и `value`.
 
-  **Форма вызова [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L822):**
+  **Форма вызова [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L165):**
 
   ```lm2
   number\bigint\imath\mp_int_add_value(input_a input_value input_c)
@@ -1855,11 +1855,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6c32e66a4cd2e18c).
 
-- [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190)
+- [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L936)
 
   Устанавливает `q` и `r` в частное и остаток от `a / b`, так что уравнение `a == b*q + r` удовлетворяется и `0 <= |r| < |b|`. Деление по степеням 2 обнаруживается и эффективно обрабатывается.
 
-  **Форма вызова [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L190):**
+  **Форма вызова [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L936):**
 
   ```lm2
   number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
@@ -1871,11 +1871,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_31417285b56fcab7).
 
-- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880)
+- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L223)
 
   Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
-  **Форма вызова [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L880):**
+  **Форма вызова [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L223):**
 
   ```lm2
   number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
@@ -1887,11 +1887,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3f3907bcb31b2ee0).
 
-- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915)
+- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L258)
 
   Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
 
-  **Форма вызова [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L915):**
+  **Форма вызова [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L258):**
 
   ```lm2
   number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
@@ -1903,11 +1903,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_226aaceb3fbbdfe0).
 
-- [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267)
+- [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1013)
 
   Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
-  **Форма вызова [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L267):**
+  **Форма вызова [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1013):**
 
   ```lm2
   number\bigint\imath\mp_int_mod(input_a input_m input_c)
@@ -1919,11 +1919,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f872e5d5283e216b).
 
-- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930)
+- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L273)
 
   Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
 
-  **Форма вызова [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L930):**
+  **Форма вызова [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L273):**
 
   ```lm2
   number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
@@ -1935,11 +1935,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_17ed5bf29462926b).
 
-- [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129)
+- [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L875)
 
   Устанавливает `c` в продукт `a` и `b`.
 
-  **Форма вызова [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L129):**
+  **Форма вызова [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L875):**
 
   ```lm2
   number\bigint\imath\mp_int_mul(input_a input_b input_c)
@@ -1951,11 +1951,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d66396d4601772dd).
 
-- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808)
+- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L151)
 
   Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
 
-  **Форма вызова [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L808):**
+  **Форма вызова [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L151):**
 
   ```lm2
   number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
@@ -1967,11 +1967,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e60f0ab22992d195).
 
-- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830)
+- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L173)
 
   Устанавливает `c` в продукт `a` и `value`.
 
-  **Форма вызова [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L830):**
+  **Форма вызова [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L173):**
 
   ```lm2
   number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
@@ -1983,11 +1983,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_8d09e862e98daecd).
 
-- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616)
+- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1412)
 
   Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
 
-  **Форма вызова [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L616):**
+  **Форма вызова [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1412):**
 
   ```lm2
   number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
@@ -1999,11 +1999,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b52ac918d1653fb7).
 
-- [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217)
+- [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L963)
 
   Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
 
-  **Форма вызова [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L217):**
+  **Форма вызова [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L963):**
 
   ```lm2
   number\bigint\imath\mp_int_neg(input_a input_c)
@@ -2015,11 +2015,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_ba2bc2199161c812).
 
-- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224)
+- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L970)
 
   Устанавливает `c` в квадрат `a`.
 
-  **Форма вызова [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L224):**
+  **Форма вызова [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L970):**
 
   ```lm2
   number\bigint\imath\mp_int_sqr(input_a input_c)
@@ -2031,11 +2031,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b82de3fe9268837b).
 
-- [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137)
+- [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L883)
 
   Устанавливает `c` на разницу `a` минус `b`.
 
-  **Форма вызова [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L137):**
+  **Форма вызова [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L883):**
 
   ```lm2
   number\bigint\imath\mp_int_sub(input_a input_b input_c)
@@ -2047,11 +2047,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e6f519e77770ae96).
 
-- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838)
+- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L181)
 
   Устанавливает `c` на разницу `a` минус `value`.
 
-  **Форма вызова [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L838):**
+  **Форма вызова [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L181):**
 
   ```lm2
   number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
@@ -2063,11 +2063,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d3be7e16a782a2e5).
 
-- [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379)
+- [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1125)
 
   Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
 
-  **Форма вызова [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L379):**
+  **Форма вызова [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1125):**
 
   ```lm2
   number\bigint\imath\mp_int_zero(input_z)
@@ -2079,11 +2079,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b795f89fa70a50ac).
 
-- [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L1928)
+- [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2055)
 
   c = a mod b, 0 <= c < b
 
-  **Форма вызова [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L1928):**
+  **Форма вызова [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L2055):**
 
   ```lm2
   number\bigint\libtommath\mod(input_a input_b input_c)
@@ -2095,11 +2095,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3eefdf9ddf1279f9).
 
-- [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131)
+- [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1775)
 
   c = мод 2**b
 
-  **Форма вызова [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L2131):**
+  **Форма вызова [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1775):**
 
   ```lm2
   number\bigint\libtommath\mod_2d(input_a input_b input_c)
@@ -2111,11 +2111,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9134862c7215b2b2).
 
-- [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046)
+- [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1844)
 
   c = a mod b, 0 <= c < b
 
-  **Форма вызова [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L2046):**
+  **Форма вызова [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L1844):**
 
   ```lm2
   number\bigint\libtommath\mod_d(input_a input_b input_c)
@@ -2127,11 +2127,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_244c199681f044b3).
 
-- [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L1936)
+- [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2063)
 
   в = а * б
 
-  **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L1936):**
+  **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L2063):**
 
   ```lm2
   number\bigint\libtommath\mul(input_a input_b input_c)
@@ -2143,11 +2143,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_36b2e2a232e5145c).
 
-- [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316)
+- [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2260)
 
   б = а*2
 
-  **Форма вызова [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2316):**
+  **Форма вызова [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2260):**
 
   ```lm2
   number\bigint\libtommath\mul_2(input_a input_b)
@@ -2159,11 +2159,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_486af8a475fa80f7).
 
-- [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139)
+- [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1783)
 
   c = a * 2**b, реализовано как c = a << b
 
-  **Форма вызова [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L2139):**
+  **Форма вызова [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1783):**
 
   ```lm2
   number\bigint\libtommath\mul_2d(input_a input_b input_c)
@@ -2175,11 +2175,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_20dda597d58ddc90).
 
-- [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069)
+- [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1867)
 
   в = а * б
 
-  **Форма вызова [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L2069):**
+  **Форма вызова [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L1867):**
 
   ```lm2
   number\bigint\libtommath\mul_d(input_a input_b input_c)
@@ -2191,11 +2191,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e80714d0610555ea).
 
-- [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838)
+- [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L1953)
 
   d = a * b (модуль c)
 
-  **Форма вызова [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L1838):**
+  **Форма вызова [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L1953):**
 
   ```lm2
   number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
@@ -2207,11 +2207,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b3cc9f9592b75f54).
 
-- [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2323)
+- [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2267)
 
   б = -а
 
-  **Форма вызова [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2323):**
+  **Форма вызова [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2267):**
 
   ```lm2
   number\bigint\libtommath\neg(input_a input_b)
@@ -2223,11 +2223,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_500cb103e5b222ac).
 
-- [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2330)
+- [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2274)
 
   б = а*а
 
-  **Форма вызова [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2330):**
+  **Форма вызова [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2274):**
 
   ```lm2
   number\bigint\libtommath\sqr(input_a input_b)
@@ -2239,11 +2239,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_29d19bbe125cfcf4).
 
-- [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L1960)
+- [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2087)
 
   в = а - б
 
-  **Форма вызова [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L1960):**
+  **Форма вызова [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L2087):**
 
   ```lm2
   number\bigint\libtommath\sub(input_a input_b input_c)
@@ -2255,11 +2255,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_bd98e352b1f932dd).
 
-- [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077)
+- [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1875)
 
   в = а - б
 
-  **Форма вызова [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L2077):**
+  **Форма вызова [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L1875):**
 
   ```lm2
   number\bigint\libtommath\sub_d(input_a input_b input_c)
@@ -2271,11 +2271,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7d7b4366cdb86145).
 
-- [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L1847)
+- [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L1962)
 
   d = a - b (по модулю c)
 
-  **Форма вызова [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L1847):**
+  **Форма вызова [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L1962):**
 
   ```lm2
   number\bigint\libtommath\submod(input_a input_b input_c input_d)
@@ -2297,11 +2297,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_29a3ec7f5530c3d9).
 
-- [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L2903)
+- [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3093)
 
   установить на ноль
 
-  **Форма вызова [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L2903):**
+  **Форма вызова [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L3093):**
 
   ```lm2
   number\bigint\libtommath\zero(input_a)
@@ -2321,11 +2321,11 @@ Examples:
 | `a`, `b` | Входные рациональные числа; в формах `_int` второй операнд — целое число. |
 | `c`, `r` | Результат арифметики; `reduce` сокращает `r` на месте. |
 
-- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466)
+- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1222)
 
   Устанавливает `c` в абсолютное значение `a`.
 
-  **Форма вызова [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L466):**
+  **Форма вызова [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1222):**
 
   ```lm2
   number\bigint\imath\mp_rat_abs(input_a input_c)
@@ -2337,11 +2337,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f07f86521bc86108).
 
-- [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430)
+- [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1186)
 
   Устанавливает `c` в сумму `a` и `b`.
 
-  **Форма вызова [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L430):**
+  **Форма вызова [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1186):**
 
   ```lm2
   number\bigint\imath\mp_rat_add(input_a input_b input_c)
@@ -2353,11 +2353,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c4eb05351ba24690).
 
-- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041)
+- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L436)
 
   Устанавливает `c` в сумму `a` и integer `b`.
 
-  **Форма вызова [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L1041):**
+  **Форма вызова [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L436):**
 
   ```lm2
   number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
@@ -2369,11 +2369,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b23fb5c0f7f1da01).
 
-- [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438)
+- [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1194)
 
   Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
-  **Форма вызова [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L438):**
+  **Форма вызова [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1194):**
 
   ```lm2
   number\bigint\imath\mp_rat_div(input_a input_b input_c)
@@ -2385,11 +2385,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_2b90c0fcb939a8b5).
 
-- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049)
+- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L444)
 
   Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
-  **Форма вызова [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L1049):**
+  **Форма вызова [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L444):**
 
   ```lm2
   number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
@@ -2401,11 +2401,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_7756f6525637e8ac).
 
-- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446)
+- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1202)
 
   Устанавливает `c` в продукт `a` и `b`.
 
-  **Форма вызова [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L446):**
+  **Форма вызова [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1202):**
 
   ```lm2
   number\bigint\imath\mp_rat_mul(input_a input_b input_c)
@@ -2417,11 +2417,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_a803704972e074a1).
 
-- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057)
+- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L452)
 
   Устанавливает `c` в произведение `a` и integer `b`.
 
-  **Форма вызова [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L1057):**
+  **Форма вызова [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L452):**
 
   ```lm2
   number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
@@ -2433,11 +2433,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9105874e25186fd0).
 
-- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481)
+- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1237)
 
   Устанавливает `c` в абсолютное значение `a`.
 
-  **Форма вызова [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L481):**
+  **Форма вызова [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1237):**
 
   ```lm2
   number\bigint\imath\mp_rat_neg(input_a input_c)
@@ -2449,11 +2449,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_00a85e93572b2406).
 
-- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488)
+- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1244)
 
   Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
-  **Форма вызова [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L488):**
+  **Форма вызова [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1244):**
 
   ```lm2
   number\bigint\imath\mp_rat_recip(input_a input_c)
@@ -2465,11 +2465,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_093edffecb5608ac).
 
-- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454)
+- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1210)
 
   Устанавливает `c` на разницу `a` минус `b`.
 
-  **Форма вызова [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L454):**
+  **Форма вызова [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1210):**
 
   ```lm2
   number\bigint\imath\mp_rat_sub(input_a input_b input_c)
@@ -2481,11 +2481,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9c2acb0d119e956d).
 
-- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065)
+- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L460)
 
   Устанавливает `c` на разницу `a` минус integer `b`.
 
-  **Форма вызова [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L1065):**
+  **Форма вызова [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L460):**
 
   ```lm2
   number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
@@ -2497,11 +2497,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_46f5bce4b1b8dd63).
 
-- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585)
+- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1341)
 
   Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
 
-  **Форма вызова [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L585):**
+  **Форма вызова [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1341):**
 
   ```lm2
   number\bigint\imath\mp_rat_zero(input_r)
@@ -2521,11 +2521,11 @@ Examples:
 | `a`, `b` | Целые операнды логической операции; в shift-формах `b` задаёт число битов. |
 | `c`, `z` | Место для результата; операции без отдельного назначения меняют переданное число. |
 
-- [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L1896)
+- [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L2023)
 
   два дополнения и
 
-  **Форма вызова [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L1896):**
+  **Форма вызова [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L2023):**
 
   ```lm2
   number\bigint\libtommath\and(input_a input_b input_c)
@@ -2537,11 +2537,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a961e3c61cc8ca81).
 
-- [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677)
+- [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2911)
 
   Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
-  **Форма вызова [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L1677):**
+  **Форма вызова [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2911):**
 
   ```lm2
   number\bigint\libtommath\cnt_lsb(input_a)
@@ -2553,11 +2553,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9670897f3a7aa1e7).
 
-- [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2295)
+- [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2239)
 
   b = ~a (побитовое нет, два дополнения)
 
-  **Форма вызова [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2295):**
+  **Форма вызова [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2239):**
 
   ```lm2
   number\bigint\libtommath\complement(input_a input_b)
@@ -2569,11 +2569,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_43aee53d3bdb5673).
 
-- [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683)
+- [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2917)
 
   ---> преобразование системы счисления <---
 
-  **Форма вызова [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1683):**
+  **Форма вызова [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L2917):**
 
   ```lm2
   number\bigint\libtommath\count_bits(input_a)
@@ -2585,11 +2585,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_4bbad46bb4a08c8e).
 
-- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335)
+- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1081)
 
   Возвращает количество значащих bit в `z`.
 
-  **Форма вызова [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L335):**
+  **Форма вызова [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1081):**
 
   ```lm2
   number\bigint\imath\mp_int_count_bits(input_z)
@@ -2601,11 +2601,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_4035b2b0b90684c3).
 
-- [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2766)
+- [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2433)
 
   сдвиг влево на цифры "b"
 
-  **Форма вызова [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2766):**
+  **Форма вызова [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2433):**
 
   ```lm2
   number\bigint\libtommath\lshd(input_a input_b)
@@ -2617,11 +2617,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b09432b6bd8cbebd).
 
-- [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L1944)
+- [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2071)
 
   два дополнения или
 
-  **Форма вызова [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L1944):**
+  **Форма вызова [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L2071):**
 
   ```lm2
   number\bigint\libtommath\or(input_a input_b input_c)
@@ -2633,11 +2633,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3681e4c001570eff).
 
-- [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2784)
+- [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2451)
 
   сдвиг вправо на цифры "b"
 
-  **Форма вызова [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2784):**
+  **Форма вызова [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2451):**
 
   ```lm2
   number\bigint\libtommath\rshd(input_a input_b)
@@ -2679,11 +2679,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_daec448a93946ab0).
 
-- [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L1968)
+- [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2095)
 
   два дополнения XOR
 
-  **Форма вызова [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L1968):**
+  **Форма вызова [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L2095):**
 
   ```lm2
   number\bigint\libtommath\xor(input_a input_b input_c)
@@ -2700,11 +2700,11 @@ Examples:
 
 **Аргументы:** `ndigits` — Число машинных цифр, задающее стандартную вместимость вновь создаваемых чисел imath.
 
-- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609)
+- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1405)
 
   Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
 
-  **Форма вызова [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L609):**
+  **Форма вызова [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1405):**
 
   ```lm2
   number\bigint\imath\mp_int_default_precision(input_ndigits)
@@ -2725,11 +2725,11 @@ Examples:
 | `c`, `ret` | Место для результата. |
 | `fast` | Выбор ускоренного алгоритма в форме, принимающей этот параметр. |
 
-- [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773)
+- [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2440)
 
   вычисляет a = 2**b
 
-  **Форма вызова [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2773):**
+  **Форма вызова [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2440):**
 
   ```lm2
   number\bigint\libtommath\op_2expt(input_a input_b)
@@ -2757,11 +2757,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_faa180432200c00b).
 
-- [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123)
+- [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1767)
 
   с = а**б
 
-  **Форма вызова [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L2123):**
+  **Форма вызова [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L1767):**
 
   ```lm2
   number\bigint\libtommath\expt_n(input_a input_b input_c)
@@ -2781,11 +2781,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e96d4cc438076720).
 
-- [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852)
+- [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L195)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-  **Форма вызова [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L852):**
+  **Форма вызова [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L195):**
 
   ```lm2
   number\bigint\imath\mp_int_expt(input_a input_b input_c)
@@ -2797,11 +2797,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f662a9524940e68c).
 
-- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105)
+- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L851)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
 
-  **Форма вызова [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L105):**
+  **Форма вызова [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L851):**
 
   ```lm2
   number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
@@ -2813,11 +2813,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c1beb035c3b8a404).
 
-- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342)
+- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L737)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-  **Форма вызова [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L1342):**
+  **Форма вызова [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L737):**
 
   ```lm2
   number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
@@ -2829,11 +2829,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3797a1aa9e1d36b9).
 
-- [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861)
+- [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L204)
 
   Устанавливает для `c` наибольшее integer, не меньшее `b`-го корня из `a`, используя алгоритм поиска корня Ньютона. Он возвращает `MP_UNDEF`, если `a < 0` и `b` четные.
 
-  **Форма вызова [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L861):**
+  **Форма вызова [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L204):**
 
   ```lm2
   number\bigint\imath\mp_int_root(input_a input_b input_c)
@@ -2845,11 +2845,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d4756115fe9df6f5).
 
-- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232)
+- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L978)
 
   Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
 
-  **Форма вызова [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L232):**
+  **Форма вызова [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L978):**
 
   ```lm2
   number\bigint\imath\mp_int_sqrt(input_a input_c)
@@ -2861,11 +2861,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_329d8178587c8d73).
 
-- [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L2187)
+- [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1721)
 
   integer логарифм по основанию integer
 
-  **Форма вызова [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L2187):**
+  **Форма вызова [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L1721):**
 
   ```lm2
   number\bigint\libtommath\log_n(input_a input_base input_c)
@@ -2901,11 +2901,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c0e5e0c8808e062d).
 
-- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247)
+- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L642)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-  **Форма вызова [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L1247):**
+  **Форма вызова [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L642):**
 
   ```lm2
   number\bigint\imath\mp_rat_expt(input_a input_b input_c)
@@ -2917,11 +2917,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6f728d6bf0d2ed23).
 
-- [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L2147)
+- [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1791)
 
   находит один из корней b-й степени a, такой что |c|**b <= |a|
 
-  **Форма вызова [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L2147):**
+  **Форма вызова [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L1791):**
 
   ```lm2
   number\bigint\libtommath\root_n(input_a input_b input_c)
@@ -2941,11 +2941,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0b572148d32896ad).
 
-- [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354)
+- [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2298)
 
   специальный алгоритм sqrt
 
-  **Форма вызова [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2354):**
+  **Форма вызова [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2298):**
 
   ```lm2
   number\bigint\libtommath\sqrt(input_arg input_ret)
@@ -2973,11 +2973,11 @@ Examples:
 | `t`, `size`, `flags` | Число раундов проверки простоты, требуемая разрядность и свойства генерируемого простого числа. |
 | `mu`, `rho` | Заранее подготовленные коэффициенты редукции Barrett/Montgomery. |
 
-- [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615)
+- [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2957)
 
   возвращает 1, если a является допустимым модулем DR
 
-  **Форма вызова [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L1615):**
+  **Форма вызова [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2957):**
 
   ```lm2
   number\bigint\libtommath\dr_is_modulus(input_a)
@@ -2989,11 +2989,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1fcb3bc6774ec982).
 
-- [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572)
+- [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2658)
 
   уменьшает по модулю n, используя method уменьшенного основания
 
-  **Форма вызова [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2572):**
+  **Форма вызова [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2658):**
 
   ```lm2
   number\bigint\libtommath\dr_reduce(input_x input_n input_k)
@@ -3005,11 +3005,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9978f7ce57f85710).
 
-- [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263)
+- [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2207)
 
   устанавливает значение "d", необходимое для mp_dr_reduce
 
-  **Форма вызова [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2263):**
+  **Форма вызова [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2207):**
 
   ```lm2
   number\bigint\libtommath\dr_setup(input_a input_d)
@@ -3021,11 +3021,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_9ad190ad064b1d0c).
 
-- [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813)
+- [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L1928)
 
   Y = G**X (мод. P)
 
-  **Форма вызова [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L1813):**
+  **Форма вызова [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L1928):**
 
   ```lm2
   number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
@@ -3037,11 +3037,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5d958ebb15a49453).
 
-- [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001)
+- [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2145)
 
   выдает такое значение, что U1*a + U2*b = U3
 
-  **Форма вызова [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2001):**
+  **Форма вызова [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2145):**
 
   ```lm2
   number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
@@ -3053,11 +3053,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cf3d22fd7e46915b).
 
-- [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L1904)
+- [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2031)
 
   в = (а, б)
 
-  **Форма вызова [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L1904):**
+  **Форма вызова [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L2031):**
 
   ```lm2
   number\bigint\libtommath\gcd(input_a input_b input_c)
@@ -3069,11 +3069,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_957948db98088987).
 
-- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762)
+- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L105)
 
   Сообщает, делится ли `a` на `v`.
 
-  **Форма вызова [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L762):**
+  **Форма вызова [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L105):**
 
   ```lm2
   number\bigint\imath\mp_int_divisible_value(input_a input_v)
@@ -3085,11 +3085,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_931e35ff38e82c55).
 
-- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156)
+- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L902)
 
   Устанавливает для `c` наибольший общий делитель `a` и `b`, а для `x` и `y` — значения, удовлетворяющие тождеству Безу `gcd(a, b) = ax + by`.
 
-  **Форма вызова [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L156):**
+  **Форма вызова [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L902):**
 
   ```lm2
   number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
@@ -3101,11 +3101,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_0cd46d6c9fb571c6).
 
-- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173)
+- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L919)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-  **Форма вызова [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L173):**
+  **Форма вызова [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L919):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
@@ -3117,11 +3117,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_e364ac30c62b8c42).
 
-- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327)
+- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L722)
 
   Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-  **Форма вызова [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L1327):**
+  **Форма вызова [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L722):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
@@ -3133,11 +3133,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b2ba632e27016e7a).
 
-- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897)
+- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L240)
 
   Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
 
-  **Форма вызова [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L897):**
+  **Форма вызова [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L240):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
@@ -3149,11 +3149,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_1310bc4b8815a33e).
 
-- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63)
+- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L809)
 
   Устанавливает `c` в значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`, с учетом заранее вычисленной константы приведения `mu`, определенной для алгоритма модульного приведения Барретта.
 
-  **Форма вызова [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L63):**
+  **Форма вызова [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L809):**
 
   ```lm2
   number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
@@ -3165,11 +3165,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_fea09f096e2b1d49).
 
-- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113)
+- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L859)
 
   Устанавливает `c` как наибольший общий делитель `a` и `b`.
 
-  **Форма вызова [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L113):**
+  **Форма вызова [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L859):**
 
   ```lm2
   number\bigint\imath\mp_int_gcd(input_a input_b input_c)
@@ -3181,11 +3181,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f23ac49ce2bca728).
 
-- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258)
+- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1004)
 
   Устанавливает `c` в мультипликативное значение, обратное `a` по модулю `m`, если он существует. Вычисляется наименьший неотрицательный представитель class конгруэнтности.
 
-  **Форма вызова [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L258):**
+  **Форма вызова [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1004):**
 
   ```lm2
   number\bigint\imath\mp_int_invmod(input_a input_m input_c)
@@ -3197,11 +3197,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_bfef9b59978f030f).
 
-- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121)
+- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L867)
 
   Устанавливает `c` как наименьшее общее кратное `a` и `b`.
 
-  **Форма вызова [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L121):**
+  **Форма вызова [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L867):**
 
   ```lm2
   number\bigint\imath\mp_int_lcm(input_a input_b input_c)
@@ -3213,11 +3213,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_24fc9dc031de6058).
 
-- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280)
+- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1026)
 
   Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
 
-  **Форма вызова [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L280):**
+  **Форма вызова [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1026):**
 
   ```lm2
   number\bigint\imath\mp_int_redux_const(input_m input_c)
@@ -3229,11 +3229,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9bfc475f99818b9b).
 
-- [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L1912)
+- [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2039)
 
   c = 1/a (мод b)
 
-  **Форма вызова [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L1912):**
+  **Форма вызова [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L2039):**
 
   ```lm2
   number\bigint\libtommath\invmod(input_a input_b input_c)
@@ -3255,11 +3255,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_07e0ef36e514c2ef).
 
-- [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796)
+- [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L1977)
 
   вычисляет символ Кронекера c = (a | p) (как jacobi(), но с {a,p} в Z
 
-  **Форма вызова [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L1796):**
+  **Форма вызова [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L1977):**
 
   ```lm2
   number\bigint\libtommath\kronecker(input_a input_p input_c)
@@ -3271,11 +3271,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_fad1032de6d70a03).
 
-- [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L1920)
+- [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2047)
 
   c = [a, b] или (a*b)/(a, b)
 
-  **Форма вызова [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L1920):**
+  **Форма вызова [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L2047):**
 
   ```lm2
   number\bigint\libtommath\lcm(input_a input_b input_c)
@@ -3287,11 +3287,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_fb359c2124716241).
 
-- [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493)
+- [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2608)
 
   вычисляет a = B**n mod b без деления и умножения, что полезно для нормализации чисел в системе Монтгомери.
 
-  **Форма вызова [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2493):**
+  **Форма вызова [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2608):**
 
   ```lm2
   number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
@@ -3303,11 +3303,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_266cc35cff4714bc).
 
-- [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558)
+- [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2644)
 
   вычисляет x/R == x (mod N) с помощью сокращения Монтгомери
 
-  **Форма вызова [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2558):**
+  **Форма вызова [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2644):**
 
   ```lm2
   number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
@@ -3319,11 +3319,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b5f6805170af69c2).
 
-- [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275)
+- [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2219)
 
   настраивает редукцию Монтгомери
 
-  **Форма вызова [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2275):**
+  **Форма вызова [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2219):**
 
   ```lm2
   number\bigint\libtommath\montgomery_setup(input_n input_rho)
@@ -3335,11 +3335,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_049ed31fad62616e).
 
-- [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773)
+- [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1992)
 
   выполняет один тест Ферма "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1773):**
+  **Форма вызова [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L1992):**
 
   ```lm2
   number\bigint\libtommath\prime_fermat(input_a input_b input_result)
@@ -3351,11 +3351,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c0a71bb2daac7a72).
 
-- [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215)
+- [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2159)
 
   выполняет один тест Фробениуса "a", как описано Полом Андервудом. Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2215):**
+  **Форма вызова [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2159):**
 
   ```lm2
   number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
@@ -3377,11 +3377,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_3643562065c28013).
 
-- [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108)
+- [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1752)
 
   выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
 
-  **Форма вызова [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L2108):**
+  **Форма вызова [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1752):**
 
   ```lm2
   number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
@@ -3393,11 +3393,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_641289b3554a64c4).
 
-- [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781)
+- [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2000)
 
   выполняет один тест Миллера-Рабина "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L1781):**
+  **Форма вызова [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2000):**
 
   ```lm2
   number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
@@ -3409,11 +3409,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_016e56216d0bc901).
 
-- [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799)
+- [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2510)
 
   находит следующее простое число после числа "a", используя "t" испытания Миллера-Рабина.
 
-  **Форма вызова [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2799):**
+  **Форма вызова [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2510):**
 
   ```lm2
   number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
@@ -3425,7 +3425,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_1b4d6b38da939111).
 
-- [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741)
+- [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1667)
 
   Это дает [для заданного размера bit] необходимое количество попыток, при котором Миллер-Рабин дает вероятность отказа ниже, чем 2^-96.
 
@@ -3437,7 +3437,7 @@ Examples:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1741):**
+  **Форма вызова [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1667):**
 
   ```lm2
   number\bigint\libtommath\prime_rabin_miller_trials(input_size)
@@ -3449,9 +3449,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b86a2b9115a978ef).
 
-- [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815)
+- [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2526)
 
-  **Форма вызова [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2815):**
+  **Форма вызова [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2526):**
 
   ```lm2
   number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
@@ -3473,11 +3473,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0363f1f66d54e477).
 
-- [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227)
+- [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2171)
 
   выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-  **Форма вызова [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2227):**
+  **Форма вызова [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2171):**
 
   ```lm2
   number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
@@ -3489,11 +3489,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_97f5ed29ae1080d9).
 
-- [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2529)
+- [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2687)
 
   Сокращение Барретта: вычисляет a (mod b) с заранее вычисленным значением c.
 
-  **Форма вызова [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2529):**
+  **Форма вызова [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2687):**
 
   ```lm2
   number\bigint\libtommath\reduce(input_x input_m input_mu)
@@ -3505,11 +3505,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5e685ac402914bfd).
 
-- [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544)
+- [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
   уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
-  **Форма вызова [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2544):**
+  **Форма вызова [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2630):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k(input_a input_n input_d)
@@ -3521,11 +3521,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d8f07865e7540aba).
 
-- [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515)
+- [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2673)
 
   уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
-  **Форма вызова [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2515):**
+  **Форма вызова [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2673):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
@@ -3537,11 +3537,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_a7c481b0834a2316).
 
-- [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252)
+- [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2196)
 
   определяет значение k для уменьшения на 2k
 
-  **Форма вызова [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2252):**
+  **Форма вызова [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2196):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k_setup(input_a input_d)
@@ -3553,11 +3553,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_6feb6fffda545ecc).
 
-- [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342)
+- [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2286)
 
   определяет значение k для уменьшения на 2k
 
-  **Форма вызова [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2342):**
+  **Форма вызова [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2286):**
 
   ```lm2
   number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
@@ -3569,11 +3569,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_2870094ed61a8b14).
 
-- [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632)
+- [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2974)
 
   возвращает true, если a можно уменьшить с помощью mp_reduce_2k
 
-  **Форма вызова [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L1632):**
+  **Форма вызова [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2974):**
 
   ```lm2
   number\bigint\libtommath\reduce_is_2k(input_a)
@@ -3585,11 +3585,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f6114f046903487d).
 
-- [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638)
+- [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2980)
 
   возвращает true, если a можно уменьшить с помощью mp_reduce_2k_l
 
-  **Форма вызова [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L1638):**
+  **Форма вызова [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2980):**
 
   ```lm2
   number\bigint\libtommath\reduce_is_2k_l(input_a)
@@ -3601,11 +3601,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ddf698368aa81c27).
 
-- [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500)
+- [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2615)
 
   используется для настройки уменьшения Барретта для данного модуля b
 
-  **Форма вызова [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2500):**
+  **Форма вызова [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2615):**
 
   ```lm2
   number\bigint\libtommath\reduce_setup(input_a input_b)
@@ -3617,11 +3617,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cb1c0ff43043e897).
 
-- [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952)
+- [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2079)
 
   с = а * а (мод b)
 
-  **Форма вызова [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L1952):**
+  **Форма вызова [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2079):**
 
   ```lm2
   number\bigint\libtommath\sqrmod(input_a input_b input_c)
@@ -3633,11 +3633,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_0f563d79693cd2c7).
 
-- [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982)
+- [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2109)
 
   специальный sqrt (мод прайм)
 
-  **Форма вызова [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L1982):**
+  **Форма вызова [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2109):**
 
   ```lm2
   number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
@@ -3671,7 +3671,7 @@ C99Help_base_libtommath\Examples\usage\run()
 
 Проверка ожидает нативный результат: `6`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L57)
+[Пример LMX](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L58)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3680,11 +3680,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
 **Аргументы:** `r` — Рациональное число, сокращаемое на месте до канонической формы.
 
-- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543)
+- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1299)
 
   Сокращает `r` на месте до наименьших значений и канонической формы.
 
-  **Форма вызова [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L543):**
+  **Форма вызова [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1299):**
 
   ```lm2
   number\bigint\imath\mp_rat_reduce(input_r)
@@ -3704,11 +3704,11 @@ C99Help_base_libtommath\Examples\usage\run()
 | `a`, `digits` | Назначение для случайного целого и число машинных цифр результата. |
 | `r`, `source` | Объект/функция источника случайных данных, выбираемые конкретной формой. |
 
-- [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2735)
+- [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2402)
 
   создает псевдослучайный mp_int заданного размера
 
-  **Форма вызова [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2735):**
+  **Форма вызова [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2402):**
 
   ```lm2
   number\bigint\libtommath\rand(input_a input_digits)
@@ -3730,11 +3730,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_5b82b6295ee2ce15).
 
-- [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565)
+- [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2880)
 
   использовать собственный источник случайных данных вместо источника, предоставленного платформой
 
-  **Форма вызова [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L1565):**
+  **Форма вызова [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L2880):**
 
   ```lm2
   number\bigint\libtommath\rand_source(input_source)
@@ -3760,9 +3760,9 @@ C99Help_base_libtommath\Examples\usage\run()
 | `size`, `prec` | Резервируемая вместимость в машинных цифрах, а не десятичных знаках. |
 | `value`, `uvalue` | Начальное знаковое либо беззнаковое малое целое. |
 
-- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30)
+- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L776)
 
-  **Форма вызова [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L30):**
+  **Форма вызова [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L776):**
 
   ```lm2
   number\bigint\imath\MP_ALLOC(input_Z)
@@ -3774,9 +3774,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_ceb94e7caef29233).
 
-- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44)
+- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L790)
 
-  **Форма вызова [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L44):**
+  **Форма вызова [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L790):**
 
   ```lm2
   number\bigint\imath\MP_DIGITS(input_Z)
@@ -3788,9 +3788,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_cf43fab1583f7689).
 
-- [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35)
+- [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L781)
 
-  **Форма вызова [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L35):**
+  **Форма вызова [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L781):**
 
   ```lm2
   number\bigint\imath\MP_USED(input_Z)
@@ -3802,11 +3802,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_8259ec6d432ff155).
 
-- [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L2897)
+- [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3087)
 
   освободить бигнум
 
-  **Форма вызова [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L2897):**
+  **Форма вызова [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L3087):**
 
   ```lm2
   number\bigint\libtommath\clear(input_a)
@@ -3828,11 +3828,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b740e224d8a03aea).
 
-- [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2302)
+- [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2246)
 
   копия, б = а
 
-  **Форма вызова [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2302):**
+  **Форма вызова [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2246):**
 
   ```lm2
   number\bigint\libtommath\copy(input_a input_b)
@@ -3844,11 +3844,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f505c364daa01929).
 
-- [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L2914)
+- [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3104)
 
   поменять два целых числа
 
-  **Форма вызова [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L2914):**
+  **Форма вызова [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L3104):**
 
   ```lm2
   number\bigint\libtommath\exch(input_a input_b)
@@ -3860,11 +3860,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_91fa7c0c1f9a25a4).
 
-- [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2747)
+- [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2414)
 
   вырастить int до заданного размера
 
-  **Форма вызова [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2747):**
+  **Форма вызова [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2414):**
 
   ```lm2
   number\bigint\libtommath\grow(input_a input_size)
@@ -3876,11 +3876,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_07adb676375e08b3).
 
-- [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L2876)
+- [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3066)
 
   инициализировать большое число
 
-  **Форма вызова [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L2876):**
+  **Форма вызова [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L3066):**
 
   ```lm2
   number\bigint\libtommath\init(input_a)
@@ -3892,11 +3892,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_cb2a6d9bbfc3fddf).
 
-- [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485)
+- [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2600)
 
   инициализации и копии, a = b
 
-  **Форма вызова [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2485):**
+  **Форма вызова [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2600):**
 
   ```lm2
   number\bigint\libtommath\init_copy(input_a input_b)
@@ -3908,9 +3908,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_53d36f2f4c60e9fb).
 
-- [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425)
+- [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2463)
 
-  **Форма вызова [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2425):**
+  **Форма вызова [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2463):**
 
   ```lm2
   number\bigint\libtommath\init_i32(input_a input_b)
@@ -3922,9 +3922,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_8a5a7cf8d76bf5f0).
 
-- [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447)
+- [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2485)
 
-  **Форма вызова [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2447):**
+  **Форма вызова [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2485):**
 
   ```lm2
   number\bigint\libtommath\init_i64(input_a input_b)
@@ -3936,9 +3936,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_91a9cbdd4e4e1854).
 
-- [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
+- [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2553)
 
-  **Форма вызова [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2630):**
+  **Форма вызова [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2553):**
 
   ```lm2
   number\bigint\libtommath\init_l(input_a input_b)
@@ -3968,11 +3968,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_d55bf0188cd67d83).
 
-- [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2653)
+- [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2576)
 
   инициализировать и установить цифру
 
-  **Форма вызова [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2653):**
+  **Форма вызова [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2576):**
 
   ```lm2
   number\bigint\libtommath\init_set(input_a input_b)
@@ -3992,11 +3992,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_31a7332a96b2a366).
 
-- [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2754)
+- [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2421)
 
   инициализировать заданное количество цифр
 
-  **Форма вызова [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2754):**
+  **Форма вызова [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2421):**
 
   ```lm2
   number\bigint\libtommath\init_size(input_a input_size)
@@ -4008,9 +4008,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_e5ca473c67c58de4).
 
-- [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676)
+- [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2722)
 
-  **Форма вызова [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2676):**
+  **Форма вызова [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2722):**
 
   ```lm2
   number\bigint\libtommath\init_u32(input_a input_b)
@@ -4022,9 +4022,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f47b19ba33c66943).
 
-- [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699)
+- [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2745)
 
-  **Форма вызова [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2699):**
+  **Форма вызова [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2745):**
 
   ```lm2
   number\bigint\libtommath\init_u64(input_a input_b)
@@ -4036,9 +4036,9 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_63dfcf291fca99f5).
 
-- [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607)
+- [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2768)
 
-  **Форма вызова [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2607):**
+  **Форма вызова [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2768):**
 
   ```lm2
   number\bigint\libtommath\init_ul(input_a input_b)
@@ -4058,11 +4058,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_c355d766de326d31).
 
-- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353)
+- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1443)
 
   Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
-  **Форма вызова [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1353):**
+  **Форма вызова [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1443):**
 
   ```lm2
   number\bigint\imath\mp_int_alloc()
@@ -4074,11 +4074,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_5d2ffadd6783e2b3).
 
-- [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366)
+- [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1112)
 
   Освобождает storage, используемое `z`.
 
-  **Форма вызова [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L366):**
+  **Форма вызова [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1112):**
 
   ```lm2
   number\bigint\imath\mp_int_clear(input_z)
@@ -4090,11 +4090,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_f6555e5f00705415).
 
-- [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210)
+- [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L956)
 
   Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
 
-  **Форма вызова [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L210):**
+  **Форма вызова [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L956):**
 
   ```lm2
   number\bigint\imath\mp_int_copy(input_a input_c)
@@ -4106,11 +4106,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_d243b2a5a275e3e0).
 
-- [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373)
+- [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1119)
 
   Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
 
-  **Форма вызова [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L373):**
+  **Форма вызова [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1119):**
 
   ```lm2
   number\bigint\imath\mp_int_free(input_z)
@@ -4122,11 +4122,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_1c6d156e5ad62687).
 
-- [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319)
+- [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1065)
 
   Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
-  **Форма вызова [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L319):**
+  **Форма вызова [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1065):**
 
   ```lm2
   number\bigint\imath\mp_int_init(input_z)
@@ -4138,11 +4138,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_9cd02ab70e1ad721).
 
-- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293)
+- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1039)
 
   Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
-  **Форма вызова [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L293):**
+  **Форма вызова [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1039):**
 
   ```lm2
   number\bigint\imath\mp_int_init_copy(input_z input_old)
@@ -4154,11 +4154,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_70ec603aec211b81).
 
-- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682)
+- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L25)
 
   Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
 
-  **Форма вызова [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L682):**
+  **Форма вызова [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L25):**
 
   ```lm2
   number\bigint\imath\mp_int_init_size(input_z input_prec)
@@ -4170,11 +4170,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_59bd4bcdd34f3bda).
 
-- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955)
+- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L298)
 
   Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
 
-  **Форма вызова [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L955):**
+  **Форма вызова [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L298):**
 
   ```lm2
   number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
@@ -4186,11 +4186,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_5508fc498619a890).
 
-- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774)
+- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L117)
 
   Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
 
-  **Форма вызова [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L774):**
+  **Форма вызова [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L117):**
 
   ```lm2
   number\bigint\imath\mp_int_init_value(input_z input_value)
@@ -4202,11 +4202,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b56e9ea04452b660).
 
-- [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243)
+- [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L989)
 
   Меняет местами значения и storage между `a` и `c`.
 
-  **Форма вызова [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L243):**
+  **Форма вызова [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L989):**
 
   ```lm2
   number\bigint\imath\mp_int_swap(input_a input_c)
@@ -4218,11 +4218,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_eb88df08dc4c6244).
 
-- [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201)
+- [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1735)
 
   возвращает размер представления ASCII
 
-  **Форма вызова [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L2201):**
+  **Форма вызова [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L1735):**
 
   ```lm2
   number\bigint\libtommath\radix_size(input_a input_radix input_size)
@@ -4234,11 +4234,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_ec510dbc03221436).
 
-- [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693)
+- [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2990)
 
   получить размер подписанного эквивалента
 
-  **Форма вызова [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L1693):**
+  **Форма вызова [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2990):**
 
   ```lm2
   number\bigint\libtommath\sbin_size(input_a)
@@ -4250,11 +4250,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_64f7b3ffed7be063).
 
-- [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L2882)
+- [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3072)
 
   для бигнума требуется термоусадочный плунжер
 
-  **Форма вызова [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L2882):**
+  **Форма вызова [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L3072):**
 
   ```lm2
   number\bigint\libtommath\shrink(input_a)
@@ -4266,11 +4266,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_f818a2efc282cd70).
 
-- [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699)
+- [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2996)
 
   получить размер unsigned эквивалента
 
-  **Форма вызова [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L1699):**
+  **Форма вызова [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2996):**
 
   ```lm2
   number\bigint\libtommath\ubin_size(input_a)
@@ -4298,11 +4298,11 @@ C99Help_base_libtommath\Examples\usage\run()
 | `r`, `a`, `c`, `old` | Рациональное число для управления памятью, источник копирования или два обмениваемых объекта. |
 | `n_prec`, `d_prec` | Резервируемое число машинных цифр числителя и знаменателя. |
 
-- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363)
+- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1453)
 
   Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
-  **Форма вызова [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1363):**
+  **Форма вызова [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1453):**
 
   ```lm2
   number\bigint\imath\mp_rat_alloc()
@@ -4314,11 +4314,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_6f86228b28f84d07).
 
-- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572)
+- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1328)
 
   Освобождает storage, используемое `r`.
 
-  **Форма вызова [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L572):**
+  **Форма вызова [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1328):**
 
   ```lm2
   number\bigint\imath\mp_rat_clear(input_r)
@@ -4330,11 +4330,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_30bff19178cfebf1).
 
-- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474)
+- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1230)
 
   Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
 
-  **Форма вызова [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L474):**
+  **Форма вызова [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1230):**
 
   ```lm2
   number\bigint\imath\mp_rat_copy(input_a input_c)
@@ -4346,11 +4346,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_7a4fc3b0b31d2e1c).
 
-- [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579)
+- [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1335)
 
   Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
 
-  **Форма вызова [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L579):**
+  **Форма вызова [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1335):**
 
   ```lm2
   number\bigint\imath\mp_rat_free(input_r)
@@ -4362,11 +4362,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_3b6f7a46509d55ae).
 
-- [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537)
+- [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1293)
 
   Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
 
-  **Форма вызова [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L537):**
+  **Форма вызова [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1293):**
 
   ```lm2
   number\bigint\imath\mp_rat_init(input_r)
@@ -4378,11 +4378,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_207f48dc405c5b5b).
 
-- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501)
+- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1257)
 
   Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
-  **Форма вызова [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L501):**
+  **Форма вызова [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1257):**
 
   ```lm2
   number\bigint\imath\mp_rat_init_copy(input_r input_old)
@@ -4394,11 +4394,11 @@ C99Help_base_libtommath\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_b8a62edcae53a666).
 
-- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175)
+- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L570)
 
   Инициализирует `r`, используя не менее `n_prec` цифр для хранения числителя и `d_prec` цифр для хранения знаменателя, а также нулевое значение.
 
-  **Форма вызова [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L1175):**
+  **Форма вызова [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L570):**
 
   ```lm2
   number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)

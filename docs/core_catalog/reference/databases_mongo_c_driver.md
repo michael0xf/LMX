@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/databases_mongo_c_driver.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\document](../bindings/db.lm2#L769) · [document\bson](../bindings/document.lm2#L16721).
+Адаптеры: [db\document](../bindings/db.lm2#L959) · [document\bson](../bindings/document.lm2#L17521).
 
 Версия: `2.5.9`.
 Записей: **2466**; кандидатов вызова: **1258**; scalar prototypes: **2**.

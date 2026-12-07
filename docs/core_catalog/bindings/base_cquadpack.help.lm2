@@ -4,6 +4,7 @@ C99Help_base_cquadpack:
     []char: component "base:cquadpack"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_cquadpack.lmx"
     []char: methodGuide "help/base_cquadpack.md#method-capi_1ac1cfcc2ebda39f"
     Brief:

@@ -12,9 +12,9 @@ Key agreement derives a shared secret from a local private key and a peer public
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Encryption, hashing, key exchange and digital signatures. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-key-exchange"></a>
 ## Key agreement
@@ -31,11 +31,11 @@ Peer keys and a nonce define the message context; open verifies and decrypts the
 
 Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses a zero prefix according to ZEROBYTES/BOXZEROBYTES; easy and detached take a message without that prefix.
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3196)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4392)
 
   -- Precomputation interface --
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3196):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4392):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
@@ -47,9 +47,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_41dcaa3eab80c653).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6457)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7353)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6457):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7353):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
@@ -61,9 +61,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c67e4ab2f235cfc).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3418)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5450)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3418):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5450):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
@@ -75,9 +75,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d45aa3c512685a1d).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4125)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5513)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4125):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5513):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
@@ -89,9 +89,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3d799db22ce972c0).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3005)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4879)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3005):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4879):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
@@ -103,9 +103,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_be437771e8fa0d5b).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2626)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4999)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2626):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4999):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
@@ -117,9 +117,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63030973f7b3de83).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1825)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8979)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1825):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8979):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
@@ -131,9 +131,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e226c1c08335c0cc).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6462)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7358)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6462):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7358):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
@@ -145,9 +145,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a7ec65a5ae04e80).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6467)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7363)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6467):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7363):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
@@ -159,9 +159,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8ca7ac853c782db8).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6472)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7368)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6472):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7368):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
@@ -173,9 +173,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aba21e1f9fc78f1e).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4377)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4675)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4377):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4675):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
@@ -187,9 +187,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1e706948ccd5dcc2).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3144)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4614)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3144):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4614):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
@@ -201,9 +201,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2ff4f378d382be1a).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3044)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4928)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L3044):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4928):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
@@ -215,9 +215,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c86433b427f9950).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2769)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5169)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2769):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5169):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
@@ -229,9 +229,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03dd7d2e601bd5bb).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6477)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7373)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6477):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7373):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
@@ -243,9 +243,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33736fcbab0ae76f).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L3643)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4746)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L3643):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4746):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
@@ -257,9 +257,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_659a4df01dede12b).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L2849)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L5264)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L2849):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L5264):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
@@ -271,9 +271,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a43699e8e2c3c758).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6482)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7378)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6482):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7378):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
@@ -285,9 +285,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d43b81ae49224387).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6487)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7383)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6487):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7383):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
@@ -299,9 +299,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7a05c2d4f2428c4d).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5383)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4415):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5383):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
@@ -313,9 +313,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0918f49e4a3f42c).
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6492)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7388)
 
-  **Call shape [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6492):**
+  **Call shape [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7388):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
@@ -327,9 +327,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b9bdc843978416e5).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3015)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4893)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L3015):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4893):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
@@ -341,9 +341,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_80fa07e9c5887cac).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2635)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5011)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2635):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5011):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
@@ -355,9 +355,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54e27c6bb58565).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3203)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4402)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3203):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4402):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
@@ -369,9 +369,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3366708b2ccf973a).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6497)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7393)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6497):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7393):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
@@ -383,11 +383,11 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_40484ea358fb6f45).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6503)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7399)
 
   -- NaCl compatibility interface ; Requires padding --
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6503):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7399):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
@@ -399,9 +399,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d6adce4a84795977).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1831)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8987)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L1831):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8987):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
@@ -413,9 +413,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b97195cdce7d0e58).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6508)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7404)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6508):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7404):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
@@ -427,9 +427,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_28b74d98f44e99ff).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6513)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7409)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6513):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7409):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
@@ -441,9 +441,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_90af8c1dcbe8bebd).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6518)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7414)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6518):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7414):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
@@ -455,9 +455,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0118b0c7ceb0d399).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L3054)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4942)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L3054):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4942):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
@@ -469,9 +469,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f5b760a9e7fbb651).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2778)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5181)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2778):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5181):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
@@ -483,9 +483,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e63569c31022dede).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6523)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7419)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6523):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7419):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
@@ -497,9 +497,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a24c0e4da2500fc0).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6528)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7424)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6528):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7424):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
@@ -511,9 +511,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ba4499e170d8b35a).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4422)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5393)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4422):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5393):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
@@ -525,9 +525,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c231c86d93785601).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6533)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7429)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6533):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7429):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
@@ -539,9 +539,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_488be996e0cb2de9).
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6538)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7434)
 
-  **Call shape [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6538):**
+  **Call shape [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7434):**
 
   ```lm2
   crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
@@ -563,9 +563,9 @@ Client and server forms derive separate receive and transmit keys.
 | `client_pk`, `client_sk`, `server_pk`, `server_sk` | Client/server session-key generation takes the local pair and the other side’s public key. |
 | `rx`, `tx` | Output receive and transmit keys: client rx matches server tx, and client tx matches server rx. Family size functions return their sizes. |
 
-- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5053)
+- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6881)
 
-  **Call shape [`crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5053):**
+  **Call shape [`crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6881):**
 
   ```lm2
   crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
@@ -577,9 +577,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71772a08077e8b9b).
 
-- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
+- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6849)
 
-  **Call shape [`crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5021):**
+  **Call shape [`crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6849):**
 
   ```lm2
   crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
@@ -591,9 +591,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7d50767ae7769312).
 
-- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6090)
+- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7029)
 
-  **Call shape [`crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6090):**
+  **Call shape [`crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7029):**
 
   ```lm2
   crypto\libsodium\crypto_kx_primitive()
@@ -605,9 +605,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_151cc178675cf2b8).
 
-- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
+- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971)
 
-  **Call shape [`crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075):**
+  **Call shape [`crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971):**
 
   ```lm2
   crypto\libsodium\crypto_kx_publickeybytes()
@@ -619,9 +619,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8748a7d48209f00e).
 
-- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
+- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7976)
 
-  **Call shape [`crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080):**
+  **Call shape [`crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7976):**
 
   ```lm2
   crypto\libsodium\crypto_kx_secretkeybytes()
@@ -633,9 +633,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b776d79e737ce07).
 
-- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5035)
+- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6863)
 
-  **Call shape [`crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5035):**
+  **Call shape [`crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6863):**
 
   ```lm2
   crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
@@ -647,9 +647,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea00f13feea4d622).
 
-- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
+- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981)
 
-  **Call shape [`crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085):**
+  **Call shape [`crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981):**
 
   ```lm2
   crypto\libsodium\crypto_kx_seedbytes()
@@ -661,9 +661,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2e9791bb3578b8af).
 
-- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5070)
+- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6898)
 
-  **Call shape [`crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L5070):**
+  **Call shape [`crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6898):**
 
   ```lm2
   crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
@@ -675,9 +675,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cfdebc6301b469e8).
 
-- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
+- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986)
 
-  **Call shape [`crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090):**
+  **Call shape [`crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986):**
 
   ```lm2
   crypto\libsodium\crypto_kx_sessionkeybytes()
@@ -704,11 +704,11 @@ The computation uses a local private key and a peer public key; choose group par
 | `alg`, `key`, `peer_key`, `peer_key_length`, `output_length` | For PSA, `alg` selects the algorithm, `peer_key` holds the peer public key of `peer_key_length` bytes, and `output_length` receives the secret size. For ECDH, `key` is the Mbed TLS key pair to import. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3217)
+- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L4416)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape [`crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3217):**
+  **Call shape [`crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L4416):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
@@ -720,9 +720,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c4ccb01e98572c3).
 
-- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
+- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L4274)
 
-  **Call shape [`crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3557):**
+  **Call shape [`crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L4274):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_base(input_q input_n)
@@ -734,9 +734,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4dbe1b778c7fc29e).
 
-- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
+- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8331)
 
-  **Call shape [`crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7435):**
+  **Call shape [`crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8331):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_bytes()
@@ -748,11 +748,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9e9209d0ac8436cc).
 
-- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3225)
+- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4424)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape [`crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3225):**
+  **Call shape [`crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L4424):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
@@ -764,9 +764,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81ff33abd79bf195).
 
-- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3563)
+- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L4280)
 
-  **Call shape [`crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3563):**
+  **Call shape [`crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L4280):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
@@ -778,9 +778,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_906ae1f67710f387).
 
-- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
+- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8336)
 
-  **Call shape [`crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7440):**
+  **Call shape [`crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8336):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519_bytes()
@@ -792,9 +792,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03d04b6964d23d99).
 
-- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
+- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8341)
 
-  **Call shape [`crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7445):**
+  **Call shape [`crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8341):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
@@ -806,9 +806,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4107c57c416e135).
 
-- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6125)
+- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7064)
 
-  **Call shape [`crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6125):**
+  **Call shape [`crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7064):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_primitive()
@@ -820,11 +820,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_260a04dcca335ace).
 
-- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3248)
+- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L4447)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
-  **Call shape [`crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3248):**
+  **Call shape [`crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L4447):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
@@ -836,9 +836,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eb11abe146ab3a3b).
 
-- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
+- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L4298)
 
-  **Call shape [`crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3581):**
+  **Call shape [`crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L4298):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
@@ -850,9 +850,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b794fc5e2f7d5ea).
 
-- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
+- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8356)
 
-  **Call shape [`crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460):**
+  **Call shape [`crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8356):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
@@ -864,9 +864,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33e7500d6061f8f0).
 
-- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
+- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8361)
 
-  **Call shape [`crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465):**
+  **Call shape [`crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8361):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
@@ -878,9 +878,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7da76e9c4f5ec47).
 
-- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
+- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8366)
 
-  **Call shape [`crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470):**
+  **Call shape [`crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8366):**
 
   ```lm2
   crypto\libsodium\crypto_scalarmult_scalarbytes()
@@ -892,9 +892,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1ca5b40ff9e44101).
 
-- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23643)
+- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L27775)
 
-  **Call shape [`crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L23643):**
+  **Call shape [`crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L27775):**
 
   ```lm2
   crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
@@ -906,9 +906,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_fcbcd438516c5b1d).
 
-- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L23566)
+- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709)
 
-  **Call shape [`crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L23566):**
+  **Call shape [`crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709):**
 
   ```lm2
   crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
@@ -920,11 +920,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1016e58fc612ff24).
 
-- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L23573)
+- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L27716)
 
   "Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
 
-  **Call shape [`crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L23573):**
+  **Call shape [`crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L27716):**
 
   ```lm2
   crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
@@ -936,11 +936,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_bff702dac6edc445).
 
-- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L23631)
+- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L27763)
 
   scalar "division" Used for OPRF. Be aware that exponential blinding is less secure than Diffie-Hellman key exchange.
 
-  **Call shape [`crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L23631):**
+  **Call shape [`crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L27763):**
 
   ```lm2
   crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
@@ -952,11 +952,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9b94762901977381).
 
-- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L23594)
+- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L27737)
 
   Key exchange (X-25519) ----------------------
 
-  **Call shape [`crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L23594):**
+  **Call shape [`crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L27737):**
 
   ```lm2
   crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
@@ -968,14 +968,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_ed05323c05397ef7).
 
-- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15756)
+- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L17753)
 
   This function derives and exports the shared secret (G^Y)^X mod `P.`
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape [`mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15756):**
+  **Call shape [`mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L17753):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
@@ -987,11 +987,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e74bea513a26805d).
 
-- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21113)
+- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L24658)
 
   This function frees and clears the components of a DHM context.
 
-  **Call shape [`mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21113):**
+  **Call shape [`mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L24658):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_free(input_ctx)
@@ -1003,14 +1003,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4150a3f29ff2ca5b).
 
-- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9300)
+- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23946)
 
   This function returns the size of the prime modulus in bits.
 
   **Result:** The size of the prime modulus in bits,
   i.e. the number n such that 2^(n-1) <= P < 2^n.
 
-  **Call shape [`mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L9300):**
+  **Call shape [`mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23946):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
@@ -1022,14 +1022,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_29eb9ccde53fa04a).
 
-- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L9307)
+- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L23953)
 
   This function returns the size of the prime modulus in bytes.
 
   **Result:** The size of the prime modulus in bytes,
   i.e. the number n such that 2^(8*(n-1)) <= P < 2^(8*n).
 
-  **Call shape [`mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L9307):**
+  **Call shape [`mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L23953):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
@@ -1041,7 +1041,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2638bc299427e9e9).
 
-- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L10666)
+- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L14647)
 
   This function copies a parameter of a DHM key.
 
@@ -1049,7 +1049,7 @@ The computation uses a local private key and a peer public key; choose group par
   #MBEDTLS_ERR_DHM_BAD_INPUT_DATA if `param` is invalid.
   An `MBEDTLS_ERR_MPI_XXX` error code if the copy fails.
 
-  **Call shape [`mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L10666):**
+  **Call shape [`mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L14647):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
@@ -1061,11 +1061,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cffe5b006fa3aff3).
 
-- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21119)
+- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L24664)
 
   This function initializes the DHM context.
 
-  **Call shape [`mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21119):**
+  **Call shape [`mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L24664):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_init(input_ctx)
@@ -1077,14 +1077,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b63c0c380273ab07).
 
-- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15829)
+- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L17667)
 
   This function generates a DHM key pair and exports its public part together with the DHM parameters in the format used in a TLS ServerKeyExchange handshake message.
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape [`mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15829):**
+  **Call shape [`mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L17667):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
@@ -1096,14 +1096,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64ff9a5aa4ed23eb).
 
-- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15801)
+- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L17692)
 
   This function creates a DHM key pair and exports the raw public key in big-endian format.
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape [`mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15801):**
+  **Call shape [`mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L17692):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
@@ -1115,7 +1115,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c729e349bc4d3a09).
 
-- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15731)
+- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L17639)
 
   This function parses DHM parameters in PEM or DER format.
 
@@ -1123,7 +1123,7 @@ The computation uses a local private key and a peer public key; choose group par
   An `MBEDTLS_ERR_DHM_XXX` or `MBEDTLS_ERR_PEM_XXX` error
   code on failure.
 
-  **Call shape [`mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15731):**
+  **Call shape [`mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L17639):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
@@ -1135,7 +1135,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ca194a05a3571706).
 
-- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15682)
+- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L17606)
 
   This function loads and parses DHM parameters from a file.
 
@@ -1143,7 +1143,7 @@ The computation uses a local private key and a peer public key; choose group par
   An `MBEDTLS_ERR_DHM_XXX` or `MBEDTLS_ERR_PEM_XXX`
   error code on failure.
 
-  **Call shape [`mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15682):**
+  **Call shape [`mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L17606):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
@@ -1155,14 +1155,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d8681b7abe988ce).
 
-- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15776)
+- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L17728)
 
   This function parses the DHM parameters in a TLS ServerKeyExchange handshake message (DHM modulus, generator, and public key).
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape [`mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15776):**
+  **Call shape [`mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L17728):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
@@ -1174,14 +1174,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e60ad086d4ab218).
 
-- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15716)
+- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L17624)
 
   This function imports the raw public value of the peer.
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape [`mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15716):**
+  **Call shape [`mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L17624):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
@@ -1193,14 +1193,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_32fbaee02b6b64c1).
 
-- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10168)
+- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11562)
 
   The DMH checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10168):**
+  **Call shape [`mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11562):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
@@ -1212,14 +1212,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_58e3839c231bff56).
 
-- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15698)
+- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L17708)
 
   This function sets the prime modulus and generator.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_DHM_XXX` error code on failure.
 
-  **Call shape [`mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15698):**
+  **Call shape [`mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L17708):**
 
   ```lm2
   crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
@@ -1231,7 +1231,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_901c14c73b41455c).
 
-- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15923)
+- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L17847)
 
   This function derives and exports the shared secret.
 
@@ -1260,7 +1260,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15923):**
+  **Call shape [`mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L17847):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
@@ -1272,13 +1272,13 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14b251e8ddaccc1e).
 
-- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9852)
+- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12069)
 
   Check whether a given group can be used for ECDH.
 
   **Result:** `1` if the group can be used, `0` otherwise
 
-  **Call shape [`mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L9852):**
+  **Call shape [`mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12069):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_can_do(input_gid)
@@ -1290,14 +1290,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_582cf1f3dee3d645).
 
-- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16532)
+- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L18456)
 
   This function computes the shared secret.
 
   **Result:** `0` on success.
   Another `MBEDTLS_ERR_ECP_XXX` or
 
-  **Call shape [`mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16532):**
+  **Call shape [`mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L18456):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
@@ -1309,11 +1309,11 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e25ab38ec7f7425e).
 
-- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21140)
+- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L24685)
 
   This function enables restartable EC computations for this context. (Default: disabled.)
 
-  **Call shape [`mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21140):**
+  **Call shape [`mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L24685):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
@@ -1325,7 +1325,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc8592c6ead0a671).
 
-- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21147)
+- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L24692)
 
   This function frees a context.
 
@@ -1349,7 +1349,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21147):**
+  **Call shape [`mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L24692):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
@@ -1361,14 +1361,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5f8f34bb3228620f).
 
-- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16553)
+- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L18477)
 
   This function generates an ECDH keypair on an elliptic curve.
 
   **Result:** `0` on success.
   Another `MBEDTLS_ERR_ECP_XXX` or
 
-  **Call shape [`mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16553):**
+  **Call shape [`mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L18477):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
@@ -1380,13 +1380,13 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_563e67105ec47fa3).
 
-- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21131)
+- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L24676)
 
   Return the ECP group for provided context.
 
   **Result:** The `mbedtls_ecp_group_id` of the context.
 
-  **Call shape [`mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21131):**
+  **Call shape [`mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L24676):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
@@ -1398,14 +1398,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_39acbbee270091b4).
 
-- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15846)
+- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L17821)
 
   This function sets up an ECDH context from an EC key.
 
   **Result:** `0` on success.
   Another `MBEDTLS_ERR_ECP_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15846):**
+  **Call shape [`mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L17821):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
@@ -1417,7 +1417,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9367fcc276d43c0d).
 
-- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21153)
+- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L24698)
 
   This function initializes an ECDH context.
 
@@ -1441,7 +1441,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21153):**
+  **Call shape [`mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L24698):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
@@ -1453,7 +1453,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66f46bf339fab42f).
 
-- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15938)
+- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L17862)
 
   This function generates an EC key pair and exports its in the format used in a TLS ServerKeyExchange handshake message.
 
@@ -1482,7 +1482,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15938):**
+  **Call shape [`mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L17862):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
@@ -1494,7 +1494,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7b107838cfcb980e).
 
-- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15952)
+- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L17876)
 
   This function generates a public key and exports it as a TLS ClientKeyExchange payload.
 
@@ -1523,7 +1523,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15952):**
+  **Call shape [`mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L17876):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
@@ -1535,7 +1535,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc4b62ebccfc4c0).
 
-- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15865)
+- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L17772)
 
   This function parses the ECDHE parameters in a TLS ServerKeyExchange handshake message.
 
@@ -1562,7 +1562,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15865):**
+  **Call shape [`mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L17772):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
@@ -1574,7 +1574,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb2140df2921c02b).
 
-- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15883)
+- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L17790)
 
   This function parses and processes the ECDHE payload of a TLS ClientKeyExchange message.
 
@@ -1601,7 +1601,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15883):**
+  **Call shape [`mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L17790):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
@@ -1613,7 +1613,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e5a70c8e6e17be6a).
 
-- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15897)
+- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17804)
 
   This function sets up the ECDH context with the information given.
 
@@ -1639,7 +1639,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15897):**
+  **Call shape [`mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17804):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
@@ -1651,7 +1651,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99a70451a69ccac).
 
-- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L13758)
+- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L14150)
 
   Perform a key agreement and return the raw shared secret.
 
@@ -1672,7 +1672,7 @@ The computation uses a local private key and a peer public key; choose group par
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L13758):**
+  **Call shape [`psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L14150):**
 
   ```lm2
   crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)

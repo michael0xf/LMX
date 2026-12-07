@@ -13,16 +13,18 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 ```
 
-**Native result:** `css_fixed`.
+**Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_add_fixed`](../document.lm2#L22858):**
+**Форма вызова [`css_add_fixed`](../document.lm2#L24371):**
 
 ```lm2
 document\css\libcss\css_add_fixed(input_x input_y)
@@ -42,15 +44,17 @@ document\css\libcss\css_add_fixed(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_align_content ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_content`](../document.lm2#L22595):**
+**Форма вызова [`css_computed_align_content`](../document.lm2#L25719):**
 
 ```lm2
 document\css\libcss\css_computed_align_content(input_style)
@@ -70,15 +74,17 @@ document\css\libcss\css_computed_align_content(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_align_items ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_items`](../document.lm2#L22600):**
+**Форма вызова [`css_computed_align_items`](../document.lm2#L25724):**
 
 ```lm2
 document\css\libcss\css_computed_align_items(input_style)
@@ -98,15 +104,17 @@ document\css\libcss\css_computed_align_items(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_align_self ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_self`](../document.lm2#L22605):**
+**Форма вызова [`css_computed_align_self`](../document.lm2#L25729):**
 
 ```lm2
 document\css\libcss\css_computed_align_self(input_style)
@@ -126,15 +134,17 @@ document\css\libcss\css_computed_align_self(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_attachment ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_attachment`](../document.lm2#L22610):**
+**Форма вызова [`css_computed_background_attachment`](../document.lm2#L25734):**
 
 ```lm2
 document\css\libcss\css_computed_background_attachment(input_style)
@@ -154,16 +164,18 @@ document\css\libcss\css_computed_background_attachment(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_color`](../document.lm2#L23407):**
+**Форма вызова [`css_computed_background_color`](../document.lm2#L24802):**
 
 ```lm2
 document\css\libcss\css_computed_background_color(input_style input_color)
@@ -183,16 +195,18 @@ document\css\libcss\css_computed_background_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `url` | `@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `url` | `@@lwc_string` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_image ( const css_computed_style * style , lwc_string * * url )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_image`](../document.lm2#L23248):**
+**Форма вызова [`css_computed_background_image`](../document.lm2#L25279):**
 
 ```lm2
 document\css\libcss\css_computed_background_image(input_style input_url)
@@ -212,19 +226,21 @@ document\css\libcss\css_computed_background_image(input_style input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `hlength` | `@c.css_fixed` | — |
-| `hunit` | `@c.css_unit` | — |
-| `vlength` | `@c.css_fixed` | — |
-| `vunit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `hlength` | `@css_fixed` | — |
+| `hunit` | `@css_unit` | — |
+| `vlength` | `@css_fixed` | — |
+| `vunit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_position ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_position`](../document.lm2#L23284):**
+**Форма вызова [`css_computed_background_position`](../document.lm2#L25172):**
 
 ```lm2
 document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -244,15 +260,17 @@ document\css\libcss\css_computed_background_position(input_style input_hlength i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_repeat ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_repeat`](../document.lm2#L22615):**
+**Форма вызова [`css_computed_background_repeat`](../document.lm2#L25739):**
 
 ```lm2
 document\css\libcss\css_computed_background_repeat(input_style)
@@ -272,16 +290,18 @@ document\css\libcss\css_computed_background_repeat(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_bottom_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_color`](../document.lm2#L23413):**
+**Форма вызова [`css_computed_border_bottom_color`](../document.lm2#L24808):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -301,15 +321,17 @@ document\css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_style`](../document.lm2#L22620):**
+**Форма вызова [`css_computed_border_bottom_style`](../document.lm2#L25744):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_style(input_style)
@@ -329,17 +351,19 @@ document\css\libcss\css_computed_border_bottom_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_bottom_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_width`](../document.lm2#L23003):**
+**Форма вызова [`css_computed_border_bottom_width`](../document.lm2#L24921):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -359,15 +383,17 @@ document\css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_collapse ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_collapse`](../document.lm2#L22625):**
+**Форма вызова [`css_computed_border_collapse`](../document.lm2#L25749):**
 
 ```lm2
 document\css\libcss\css_computed_border_collapse(input_style)
@@ -387,16 +413,18 @@ document\css\libcss\css_computed_border_collapse(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_left_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_color`](../document.lm2#L23419):**
+**Форма вызова [`css_computed_border_left_color`](../document.lm2#L24814):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_color(input_style input_color)
@@ -416,15 +444,17 @@ document\css\libcss\css_computed_border_left_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_left_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_style`](../document.lm2#L22630):**
+**Форма вызова [`css_computed_border_left_style`](../document.lm2#L25754):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_style(input_style)
@@ -444,17 +474,19 @@ document\css\libcss\css_computed_border_left_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_left_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_width`](../document.lm2#L23010):**
+**Форма вызова [`css_computed_border_left_width`](../document.lm2#L24928):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -474,16 +506,18 @@ document\css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_right_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_color`](../document.lm2#L23425):**
+**Форма вызова [`css_computed_border_right_color`](../document.lm2#L24820):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_color(input_style input_color)
@@ -503,15 +537,17 @@ document\css\libcss\css_computed_border_right_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_right_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_style`](../document.lm2#L22635):**
+**Форма вызова [`css_computed_border_right_style`](../document.lm2#L25759):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_style(input_style)
@@ -531,17 +567,19 @@ document\css\libcss\css_computed_border_right_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_right_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_width`](../document.lm2#L23017):**
+**Форма вызова [`css_computed_border_right_width`](../document.lm2#L24935):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -561,19 +599,21 @@ document\css\libcss\css_computed_border_right_width(input_style input_length inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `hlength` | `@c.css_fixed` | — |
-| `hunit` | `@c.css_unit` | — |
-| `vlength` | `@c.css_fixed` | — |
-| `vunit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `hlength` | `@css_fixed` | — |
+| `hunit` | `@css_unit` | — |
+| `vlength` | `@css_fixed` | — |
+| `vunit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_spacing`](../document.lm2#L23293):**
+**Форма вызова [`css_computed_border_spacing`](../document.lm2#L25181):**
 
 ```lm2
 document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -593,16 +633,18 @@ document\css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_top_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_color`](../document.lm2#L23431):**
+**Форма вызова [`css_computed_border_top_color`](../document.lm2#L24826):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_color(input_style input_color)
@@ -622,15 +664,17 @@ document\css\libcss\css_computed_border_top_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_top_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_style`](../document.lm2#L22640):**
+**Форма вызова [`css_computed_border_top_style`](../document.lm2#L25764):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_style(input_style)
@@ -650,17 +694,19 @@ document\css\libcss\css_computed_border_top_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_top_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_width`](../document.lm2#L23024):**
+**Форма вызова [`css_computed_border_top_width`](../document.lm2#L24942):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -680,17 +726,19 @@ document\css\libcss\css_computed_border_top_width(input_style input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_bottom`](../document.lm2#L23031):**
+**Форма вызова [`css_computed_bottom`](../document.lm2#L24949):**
 
 ```lm2
 document\css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -710,15 +758,17 @@ document\css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_box_sizing ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_box_sizing`](../document.lm2#L22645):**
+**Форма вызова [`css_computed_box_sizing`](../document.lm2#L25769):**
 
 ```lm2
 document\css\libcss\css_computed_box_sizing(input_style)
@@ -738,15 +788,17 @@ document\css\libcss\css_computed_box_sizing(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_break_after ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_after`](../document.lm2#L22650):**
+**Форма вызова [`css_computed_break_after`](../document.lm2#L25774):**
 
 ```lm2
 document\css\libcss\css_computed_break_after(input_style)
@@ -766,15 +818,17 @@ document\css\libcss\css_computed_break_after(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_break_before ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_before`](../document.lm2#L22655):**
+**Форма вызова [`css_computed_break_before`](../document.lm2#L25779):**
 
 ```lm2
 document\css\libcss\css_computed_break_before(input_style)
@@ -794,15 +848,17 @@ document\css\libcss\css_computed_break_before(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_break_inside ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_inside`](../document.lm2#L22660):**
+**Форма вызова [`css_computed_break_inside`](../document.lm2#L25784):**
 
 ```lm2
 document\css\libcss\css_computed_break_inside(input_style)
@@ -822,15 +878,17 @@ document\css\libcss\css_computed_break_inside(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_caption_side ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_caption_side`](../document.lm2#L22665):**
+**Форма вызова [`css_computed_caption_side`](../document.lm2#L25789):**
 
 ```lm2
 document\css\libcss\css_computed_caption_side(input_style)
@@ -850,15 +908,17 @@ document\css\libcss\css_computed_caption_side(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_clear ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_clear`](../document.lm2#L22670):**
+**Форма вызова [`css_computed_clear`](../document.lm2#L25794):**
 
 ```lm2
 document\css\libcss\css_computed_clear(input_style)
@@ -878,16 +938,18 @@ document\css\libcss\css_computed_clear(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `rect` | `@c.css_computed_clip_rect` | — |
+| `style` | `@const_css_computed_style` | — |
+| `rect` | `@css_computed_clip_rect` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip_rect * rect )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_clip`](../document.lm2#L22950):**
+**Форма вызова [`css_computed_clip`](../document.lm2#L24856):**
 
 ```lm2
 document\css\libcss\css_computed_clip(input_style input_rect)
@@ -907,16 +969,18 @@ document\css\libcss\css_computed_clip(input_style input_rect)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_color`](../document.lm2#L23437):**
+**Форма вызова [`css_computed_color`](../document.lm2#L24832):**
 
 ```lm2
 document\css\libcss\css_computed_color(input_style input_color)
@@ -936,16 +1000,18 @@ document\css\libcss\css_computed_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `column_count` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `column_count` | `@int32_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_count ( const css_computed_style * style , int32_t * column_count )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_count`](../document.lm2#L23512):**
+**Форма вызова [`css_computed_column_count`](../document.lm2#L25193):**
 
 ```lm2
 document\css\libcss\css_computed_column_count(input_style input_column_count)
@@ -965,15 +1031,17 @@ document\css\libcss\css_computed_column_count(input_style input_column_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_fill ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_fill`](../document.lm2#L22675):**
+**Форма вызова [`css_computed_column_fill`](../document.lm2#L25799):**
 
 ```lm2
 document\css\libcss\css_computed_column_fill(input_style)
@@ -993,17 +1061,19 @@ document\css\libcss\css_computed_column_fill(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_gap`](../document.lm2#L23038):**
+**Форма вызова [`css_computed_column_gap`](../document.lm2#L24956):**
 
 ```lm2
 document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1023,16 +1093,18 @@ document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_color`](../document.lm2#L23443):**
+**Форма вызова [`css_computed_column_rule_color`](../document.lm2#L24838):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1052,15 +1124,17 @@ document\css\libcss\css_computed_column_rule_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_style`](../document.lm2#L22680):**
+**Форма вызова [`css_computed_column_rule_style`](../document.lm2#L25804):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_style(input_style)
@@ -1080,17 +1154,19 @@ document\css\libcss\css_computed_column_rule_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_width`](../document.lm2#L23045):**
+**Форма вызова [`css_computed_column_rule_width`](../document.lm2#L24963):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1110,15 +1186,17 @@ document\css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_span ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_span`](../document.lm2#L22685):**
+**Форма вызова [`css_computed_column_span`](../document.lm2#L25809):**
 
 ```lm2
 document\css\libcss\css_computed_column_span(input_style)
@@ -1138,17 +1216,19 @@ document\css\libcss\css_computed_column_span(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_width`](../document.lm2#L23052):**
+**Форма вызова [`css_computed_column_width`](../document.lm2#L24970):**
 
 ```lm2
 document\css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1168,16 +1248,18 @@ document\css\libcss\css_computed_column_width(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `content` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_content_item_283f6986a2` | — |
+| `style` | `@const_css_computed_style` | — |
+| `content` | `@@const_css_computed_content_item` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_content ( const css_computed_style * style , const css_computed_content_item * * content )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_content`](../document.lm2#L23266):**
+**Форма вызова [`css_computed_content`](../document.lm2#L25249):**
 
 ```lm2
 document\css\libcss\css_computed_content(input_style input_content)
@@ -1197,16 +1279,18 @@ document\css\libcss\css_computed_content(input_style input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `counters` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85` | — |
+| `style` | `@const_css_computed_style` | — |
+| `counters` | `@@const_css_computed_counter` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_counter_increment ( const css_computed_style * style , const css_computed_counter * * counters )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_counter_increment`](../document.lm2#L23305):**
+**Форма вызова [`css_computed_counter_increment`](../document.lm2#L25261):**
 
 ```lm2
 document\css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1226,16 +1310,18 @@ document\css\libcss\css_computed_counter_increment(input_style input_counters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `counters` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85` | — |
+| `style` | `@const_css_computed_style` | — |
+| `counters` | `@@const_css_computed_counter` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_counter_reset ( const css_computed_style * style , const css_computed_counter * * counters )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_counter_reset`](../document.lm2#L23311):**
+**Форма вызова [`css_computed_counter_reset`](../document.lm2#L25267):**
 
 ```lm2
 document\css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1255,16 +1341,18 @@ document\css\libcss\css_computed_counter_reset(input_style input_counters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `urls` | `@@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `urls` | `@@@lwc_string` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * * urls )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_cursor`](../document.lm2#L23345):**
+**Форма вызова [`css_computed_cursor`](../document.lm2#L25319):**
 
 ```lm2
 document\css\libcss\css_computed_cursor(input_style input_urls)
@@ -1284,15 +1372,17 @@ document\css\libcss\css_computed_cursor(input_style input_urls)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_direction ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_direction`](../document.lm2#L22690):**
+**Форма вызова [`css_computed_direction`](../document.lm2#L25814):**
 
 ```lm2
 document\css\libcss\css_computed_direction(input_style)
@@ -1312,16 +1402,18 @@ document\css\libcss\css_computed_direction(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `root` | `c.bool` | — |
+| `style` | `@const_css_computed_style` | — |
+| `root` | `native_bool` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_display ( const css_computed_style * style , bool root )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_display`](../document.lm2#L23395):**
+**Форма вызова [`css_computed_display`](../document.lm2#L24734):**
 
 ```lm2
 document\css\libcss\css_computed_display(input_style input_root)
@@ -1341,15 +1433,17 @@ document\css\libcss\css_computed_display(input_style input_root)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_display_static ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_display_static`](../document.lm2#L22695):**
+**Форма вызова [`css_computed_display_static`](../document.lm2#L25819):**
 
 ```lm2
 document\css\libcss\css_computed_display_static(input_style)
@@ -1369,15 +1463,17 @@ document\css\libcss\css_computed_display_static(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_empty_cells ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_empty_cells`](../document.lm2#L22700):**
+**Форма вызова [`css_computed_empty_cells`](../document.lm2#L25824):**
 
 ```lm2
 document\css\libcss\css_computed_empty_cells(input_style)
@@ -1397,16 +1493,18 @@ document\css\libcss\css_computed_empty_cells(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `fill_opacity` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `fill_opacity` | `@css_fixed` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed * fill_opacity )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_fill_opacity`](../document.lm2#L23461):**
+**Форма вызова [`css_computed_fill_opacity`](../document.lm2#L24868):**
 
 ```lm2
 document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1426,17 +1524,19 @@ document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_basis`](../document.lm2#L23059):**
+**Форма вызова [`css_computed_flex_basis`](../document.lm2#L24977):**
 
 ```lm2
 document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1456,15 +1556,17 @@ document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_direction ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_direction`](../document.lm2#L22705):**
+**Форма вызова [`css_computed_flex_direction`](../document.lm2#L25829):**
 
 ```lm2
 document\css\libcss\css_computed_flex_direction(input_style)
@@ -1484,16 +1586,18 @@ document\css\libcss\css_computed_flex_direction(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `number` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `number` | `@css_fixed` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * number )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_grow`](../document.lm2#L23472):**
+**Форма вызова [`css_computed_flex_grow`](../document.lm2#L24879):**
 
 ```lm2
 document\css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1513,16 +1617,18 @@ document\css\libcss\css_computed_flex_grow(input_style input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `number` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `number` | `@css_fixed` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed * number )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_shrink`](../document.lm2#L23478):**
+**Форма вызова [`css_computed_flex_shrink`](../document.lm2#L24885):**
 
 ```lm2
 document\css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1542,15 +1648,17 @@ document\css\libcss\css_computed_flex_shrink(input_style input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_wrap`](../document.lm2#L22710):**
+**Форма вызова [`css_computed_flex_wrap`](../document.lm2#L25834):**
 
 ```lm2
 document\css\libcss\css_computed_flex_wrap(input_style)
@@ -1570,15 +1678,17 @@ document\css\libcss\css_computed_flex_wrap(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_float ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_float`](../document.lm2#L22715):**
+**Форма вызова [`css_computed_float`](../document.lm2#L25839):**
 
 ```lm2
 document\css\libcss\css_computed_float(input_style)
@@ -1598,16 +1708,18 @@ document\css\libcss\css_computed_float(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `names` | `@@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `names` | `@@@lwc_string` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string * * * names )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_family`](../document.lm2#L23323):**
+**Форма вызова [`css_computed_font_family`](../document.lm2#L25297):**
 
 ```lm2
 document\css\libcss\css_computed_font_family(input_style input_names)
@@ -1627,17 +1739,19 @@ document\css\libcss\css_computed_font_family(input_style input_names)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_size`](../document.lm2#L23066):**
+**Форма вызова [`css_computed_font_size`](../document.lm2#L24984):**
 
 ```lm2
 document\css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1657,15 +1771,17 @@ document\css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_style`](../document.lm2#L22720):**
+**Форма вызова [`css_computed_font_style`](../document.lm2#L25844):**
 
 ```lm2
 document\css\libcss\css_computed_font_style(input_style)
@@ -1685,15 +1801,17 @@ document\css\libcss\css_computed_font_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_variant ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_variant`](../document.lm2#L22725):**
+**Форма вызова [`css_computed_font_variant`](../document.lm2#L25849):**
 
 ```lm2
 document\css\libcss\css_computed_font_variant(input_style)
@@ -1713,15 +1831,17 @@ document\css\libcss\css_computed_font_variant(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_weight ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_weight`](../document.lm2#L22730):**
+**Форма вызова [`css_computed_font_weight`](../document.lm2#L25854):**
 
 ```lm2
 document\css\libcss\css_computed_font_weight(input_style)
@@ -1741,11 +1861,13 @@ document\css\libcss\css_computed_font_weight(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Вычисленный стиль, используемый для форматирования. |
+| `style` | `@const_css_computed_style` | [in] Вычисленный стиль, используемый для форматирования. |
 | `value` | `int` | [in] Значение для форматирования. |
 | `buffer` | `@char` | [out] buffer для получения форматированного результата. |
 | `buffer_length` | `size_t` | [in] Длина buffer |
 | `format_length` | `@size_t` | [out] Полная длина форматированного результата, которая может превышать buffer_length, и в этом случае данные buffer не будут полными. |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )
@@ -1757,7 +1879,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 
 **Результат:** CSS_OK об успехе и buffer и format_length обновлены.
 
-**Форма вызова [`css_computed_format_list_style`](../document.lm2#L22989):**
+**Форма вызова [`css_computed_format_list_style`](../document.lm2#L24722):**
 
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1775,17 +1897,19 @@ document\css\libcss\css_computed_format_list_style(input_style input_value input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_height`](../document.lm2#L23073):**
+**Форма вызова [`css_computed_height`](../document.lm2#L24991):**
 
 ```lm2
 document\css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1805,15 +1929,17 @@ document\css\libcss\css_computed_height(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_justify_content ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_justify_content`](../document.lm2#L22735):**
+**Форма вызова [`css_computed_justify_content`](../document.lm2#L25859):**
 
 ```lm2
 document\css\libcss\css_computed_justify_content(input_style)
@@ -1833,17 +1959,19 @@ document\css\libcss\css_computed_justify_content(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_left`](../document.lm2#L23080):**
+**Форма вызова [`css_computed_left`](../document.lm2#L24998):**
 
 ```lm2
 document\css\libcss\css_computed_left(input_style input_length input_unit)
@@ -1863,9 +1991,11 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1873,9 +2003,9 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **************************************************************************** Средства доступа к свойствам * *************************************************************************
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_letter_spacing`](../document.lm2#L23089):**
+**Форма вызова [`css_computed_letter_spacing`](../document.lm2#L25007):**
 
 ```lm2
 document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -1893,17 +2023,19 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_line_height`](../document.lm2#L23096):**
+**Форма вызова [`css_computed_line_height`](../document.lm2#L25014):**
 
 ```lm2
 document\css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -1923,16 +2055,18 @@ document\css\libcss\css_computed_line_height(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `url` | `@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `url` | `@@lwc_string` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_string * * url )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_image`](../document.lm2#L23254):**
+**Форма вызова [`css_computed_list_style_image`](../document.lm2#L25285):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_image(input_style input_url)
@@ -1952,15 +2086,17 @@ document\css\libcss\css_computed_list_style_image(input_style input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_list_style_position ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_position`](../document.lm2#L22740):**
+**Форма вызова [`css_computed_list_style_position`](../document.lm2#L25864):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_position(input_style)
@@ -1980,15 +2116,17 @@ document\css\libcss\css_computed_list_style_position(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_list_style_type ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_type`](../document.lm2#L22745):**
+**Форма вызова [`css_computed_list_style_type`](../document.lm2#L25869):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_type(input_style)
@@ -2008,17 +2146,19 @@ document\css\libcss\css_computed_list_style_type(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_bottom`](../document.lm2#L23103):**
+**Форма вызова [`css_computed_margin_bottom`](../document.lm2#L25021):**
 
 ```lm2
 document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2038,17 +2178,19 @@ document\css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_left`](../document.lm2#L23110):**
+**Форма вызова [`css_computed_margin_left`](../document.lm2#L25028):**
 
 ```lm2
 document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2068,17 +2210,19 @@ document\css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_right`](../document.lm2#L23117):**
+**Форма вызова [`css_computed_margin_right`](../document.lm2#L25035):**
 
 ```lm2
 document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2098,17 +2242,19 @@ document\css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_top`](../document.lm2#L23124):**
+**Форма вызова [`css_computed_margin_top`](../document.lm2#L25042):**
 
 ```lm2
 document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2128,17 +2274,19 @@ document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_max_height`](../document.lm2#L23131):**
+**Форма вызова [`css_computed_max_height`](../document.lm2#L25049):**
 
 ```lm2
 document\css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2158,17 +2306,19 @@ document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_max_width`](../document.lm2#L23138):**
+**Форма вызова [`css_computed_max_width`](../document.lm2#L25056):**
 
 ```lm2
 document\css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2188,17 +2338,19 @@ document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_min_height`](../document.lm2#L23145):**
+**Форма вызова [`css_computed_min_height`](../document.lm2#L25063):**
 
 ```lm2
 document\css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2218,17 +2370,19 @@ document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_min_width`](../document.lm2#L23152):**
+**Форма вызова [`css_computed_min_width`](../document.lm2#L25070):**
 
 ```lm2
 document\css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2248,16 +2402,18 @@ document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `opacity` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `opacity` | `@css_fixed` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * opacity )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_opacity`](../document.lm2#L23489):**
+**Форма вызова [`css_computed_opacity`](../document.lm2#L24896):**
 
 ```lm2
 document\css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2277,16 +2433,18 @@ document\css\libcss\css_computed_opacity(input_style input_opacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `order` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `order` | `@int32_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_order ( const css_computed_style * style , int32_t * order )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_order`](../document.lm2#L23523):**
+**Форма вызова [`css_computed_order`](../document.lm2#L25204):**
 
 ```lm2
 document\css\libcss\css_computed_order(input_style input_order)
@@ -2306,16 +2464,18 @@ document\css\libcss\css_computed_order(input_style input_order)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `orphans` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `orphans` | `@int32_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orphans )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_orphans`](../document.lm2#L23534):**
+**Форма вызова [`css_computed_orphans`](../document.lm2#L25215):**
 
 ```lm2
 document\css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2335,16 +2495,18 @@ document\css\libcss\css_computed_orphans(input_style input_orphans)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_outline_color ( const css_computed_style * style , css_color * color )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_color`](../document.lm2#L23449):**
+**Форма вызова [`css_computed_outline_color`](../document.lm2#L24844):**
 
 ```lm2
 document\css\libcss\css_computed_outline_color(input_style input_color)
@@ -2364,15 +2526,17 @@ document\css\libcss\css_computed_outline_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_outline_style ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_style`](../document.lm2#L22750):**
+**Форма вызова [`css_computed_outline_style`](../document.lm2#L25874):**
 
 ```lm2
 document\css\libcss\css_computed_outline_style(input_style)
@@ -2392,17 +2556,19 @@ document\css\libcss\css_computed_outline_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_width`](../document.lm2#L23159):**
+**Форма вызова [`css_computed_outline_width`](../document.lm2#L25077):**
 
 ```lm2
 document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2422,15 +2588,17 @@ document\css\libcss\css_computed_outline_width(input_style input_length input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_overflow_x ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_overflow_x`](../document.lm2#L22755):**
+**Форма вызова [`css_computed_overflow_x`](../document.lm2#L25879):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_x(input_style)
@@ -2450,15 +2618,17 @@ document\css\libcss\css_computed_overflow_x(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_overflow_y ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_overflow_y`](../document.lm2#L22760):**
+**Форма вызова [`css_computed_overflow_y`](../document.lm2#L25884):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_y(input_style)
@@ -2478,17 +2648,19 @@ document\css\libcss\css_computed_overflow_y(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_bottom`](../document.lm2#L23166):**
+**Форма вызова [`css_computed_padding_bottom`](../document.lm2#L25084):**
 
 ```lm2
 document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2508,17 +2680,19 @@ document\css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_left`](../document.lm2#L23173):**
+**Форма вызова [`css_computed_padding_left`](../document.lm2#L25091):**
 
 ```lm2
 document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2538,17 +2712,19 @@ document\css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_right`](../document.lm2#L23180):**
+**Форма вызова [`css_computed_padding_right`](../document.lm2#L25098):**
 
 ```lm2
 document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2568,17 +2744,19 @@ document\css\libcss\css_computed_padding_right(input_style input_length input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_top`](../document.lm2#L23187):**
+**Форма вызова [`css_computed_padding_top`](../document.lm2#L25105):**
 
 ```lm2
 document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2598,15 +2776,17 @@ document\css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_page_break_after ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_after`](../document.lm2#L22765):**
+**Форма вызова [`css_computed_page_break_after`](../document.lm2#L25889):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_after(input_style)
@@ -2626,15 +2806,17 @@ document\css\libcss\css_computed_page_break_after(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_page_break_before ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_before`](../document.lm2#L22770):**
+**Форма вызова [`css_computed_page_break_before`](../document.lm2#L25894):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_before(input_style)
@@ -2654,15 +2836,17 @@ document\css\libcss\css_computed_page_break_before(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_inside`](../document.lm2#L22775):**
+**Форма вызова [`css_computed_page_break_inside`](../document.lm2#L25899):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_inside(input_style)
@@ -2682,15 +2866,17 @@ document\css\libcss\css_computed_page_break_inside(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_position ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_position`](../document.lm2#L22780):**
+**Форма вызова [`css_computed_position`](../document.lm2#L25904):**
 
 ```lm2
 document\css\libcss\css_computed_position(input_style)
@@ -2710,16 +2896,18 @@ document\css\libcss\css_computed_position(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `quotes` | `@@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `quotes` | `@@@lwc_string` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * * quotes )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_quotes`](../document.lm2#L23334):**
+**Форма вызова [`css_computed_quotes`](../document.lm2#L25308):**
 
 ```lm2
 document\css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2739,17 +2927,19 @@ document\css\libcss\css_computed_quotes(input_style input_quotes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_right`](../document.lm2#L23194):**
+**Форма вызова [`css_computed_right`](../document.lm2#L25112):**
 
 ```lm2
 document\css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2769,17 +2959,19 @@ document\css\libcss\css_computed_right(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_row_gap`](../document.lm2#L23201):**
+**Форма вызова [`css_computed_row_gap`](../document.lm2#L25119):**
 
 ```lm2
 document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -2799,16 +2991,18 @@ document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `stroke_opacity` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `stroke_opacity` | `@css_fixed` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fixed * stroke_opacity )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_stroke_opacity`](../document.lm2#L23500):**
+**Форма вызова [`css_computed_stroke_opacity`](../document.lm2#L24907):**
 
 ```lm2
 document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -2828,10 +3022,12 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b` | Родительский стиль |
-| `child` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b` | Детский стиль |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | — |
-| `result` | `c.lmx_netsurf_extra_libcss_css_computed_style_restrict_5c84c69a5c` | Обновлено, чтобы указать на новый составной стиль. Право собственности передано клиенту. |
+| `parent` | `const_css_computed_style_ptr_restrict` | Родительский стиль |
+| `child` | `const_css_computed_style_ptr_restrict` | Детский стиль |
+| `unit_ctx` | `@const_css_unit_ctx` | — |
+| `result` | `css_computed_style_ptr_ptr_restrict` | Обновлено, чтобы указать на новый составной стиль. Право собственности передано клиенту. |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )
@@ -2843,7 +3039,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 
 pre: `parent` — полностью составленный стиль (поэтому не имеет наследственных свойств)
 
-**Форма вызова [`css_computed_style_compose`](../document.lm2#L23574):**
+**Форма вызова [`css_computed_style_compose`](../document.lm2#L24701):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -2861,7 +3057,9 @@ document\css\libcss\css_computed_style_compose(input_parent input_child input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@c.css_computed_style` | Стиль, который нужно уничтожить |
+| `style` | `@css_computed_style` | Стиль, который нужно уничтожить |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_computed_style_destroy ( css_computed_style * style )
@@ -2871,7 +3069,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_computed_style_destroy`](../document.lm2#L23976):**
+**Форма вызова [`css_computed_style_destroy`](../document.lm2#L25998):**
 
 ```lm2
 document\css\libcss\css_computed_style_destroy(input_style)
@@ -2889,15 +3087,17 @@ document\css\libcss\css_computed_style_destroy(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_table_layout ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_table_layout`](../document.lm2#L22785):**
+**Форма вызова [`css_computed_table_layout`](../document.lm2#L25909):**
 
 ```lm2
 document\css\libcss\css_computed_table_layout(input_style)
@@ -2917,15 +3117,17 @@ document\css\libcss\css_computed_table_layout(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_align ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_align`](../document.lm2#L22790):**
+**Форма вызова [`css_computed_text_align`](../document.lm2#L25914):**
 
 ```lm2
 document\css\libcss\css_computed_text_align(input_style)
@@ -2945,15 +3147,17 @@ document\css\libcss\css_computed_text_align(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_decoration ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_decoration`](../document.lm2#L22795):**
+**Форма вызова [`css_computed_text_decoration`](../document.lm2#L25919):**
 
 ```lm2
 document\css\libcss\css_computed_text_decoration(input_style)
@@ -2973,17 +3177,19 @@ document\css\libcss\css_computed_text_decoration(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_indent`](../document.lm2#L23208):**
+**Форма вызова [`css_computed_text_indent`](../document.lm2#L25126):**
 
 ```lm2
 document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3003,15 +3209,17 @@ document\css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_transform ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_transform`](../document.lm2#L22800):**
+**Форма вызова [`css_computed_text_transform`](../document.lm2#L25924):**
 
 ```lm2
 document\css\libcss\css_computed_text_transform(input_style)
@@ -3031,17 +3239,19 @@ document\css\libcss\css_computed_text_transform(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_top`](../document.lm2#L23215):**
+**Форма вызова [`css_computed_top`](../document.lm2#L25133):**
 
 ```lm2
 document\css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3061,15 +3271,17 @@ document\css\libcss\css_computed_top(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_unicode_bidi`](../document.lm2#L22805):**
+**Форма вызова [`css_computed_unicode_bidi`](../document.lm2#L25929):**
 
 ```lm2
 document\css\libcss\css_computed_unicode_bidi(input_style)
@@ -3089,17 +3301,19 @@ document\css\libcss\css_computed_unicode_bidi(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_vertical_align`](../document.lm2#L23222):**
+**Форма вызова [`css_computed_vertical_align`](../document.lm2#L25140):**
 
 ```lm2
 document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3119,15 +3333,17 @@ document\css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_visibility ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_visibility`](../document.lm2#L22810):**
+**Форма вызова [`css_computed_visibility`](../document.lm2#L25934):**
 
 ```lm2
 document\css\libcss\css_computed_visibility(input_style)
@@ -3147,15 +3363,17 @@ document\css\libcss\css_computed_visibility(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_white_space ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_white_space`](../document.lm2#L22815):**
+**Форма вызова [`css_computed_white_space`](../document.lm2#L25939):**
 
 ```lm2
 document\css\libcss\css_computed_white_space(input_style)
@@ -3175,16 +3393,18 @@ document\css\libcss\css_computed_white_space(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `widows` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `widows` | `@int32_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widows )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_widows`](../document.lm2#L23545):**
+**Форма вызова [`css_computed_widows`](../document.lm2#L25226):**
 
 ```lm2
 document\css\libcss\css_computed_widows(input_style input_widows)
@@ -3204,17 +3424,19 @@ document\css\libcss\css_computed_widows(input_style input_widows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_width`](../document.lm2#L23229):**
+**Форма вызова [`css_computed_width`](../document.lm2#L25147):**
 
 ```lm2
 document\css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3234,10 +3456,12 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Компьютерный стиль. |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] context преобразования единиц измерения. |
+| `style` | `@const_css_computed_style` | [in] Компьютерный стиль. |
+| `unit_ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц измерения. |
 | `available_px` | `int` | [in] Доступная ширина в пикселях. |
 | `px_out` | `@int` | [out] Возвращает ширину в пикселях тогда и только тогда, когда вызов возвращает CSS_WIDTH_SET. |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )
@@ -3251,7 +3475,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 
 Это преобразует выражения `calc()` в используемые значения.
 
-**Форма вызова [`css_computed_width_px`](../document.lm2#L22968):**
+**Форма вызова [`css_computed_width_px`](../document.lm2#L24790):**
 
 ```lm2
 document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3269,17 +3493,19 @@ document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_avail
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_word_spacing`](../document.lm2#L23236):**
+**Форма вызова [`css_computed_word_spacing`](../document.lm2#L25154):**
 
 ```lm2
 document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3299,15 +3525,17 @@ document\css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_writing_mode ( const css_computed_style * style )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_writing_mode`](../document.lm2#L22820):**
+**Форма вызова [`css_computed_writing_mode`](../document.lm2#L25944):**
 
 ```lm2
 document\css\libcss\css_computed_writing_mode(input_style)
@@ -3327,16 +3555,18 @@ document\css\libcss\css_computed_writing_mode(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `z_index` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `z_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_index )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_z_index`](../document.lm2#L23556):**
+**Форма вызова [`css_computed_z_index`](../document.lm2#L25237):**
 
 ```lm2
 document\css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3356,16 +3586,18 @@ document\css\libcss\css_computed_z_index(input_style input_z_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y )
 ```
 
-**Native result:** `css_fixed`.
+**Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_divide_fixed`](../document.lm2#L22864):**
+**Форма вызова [`css_divide_fixed`](../document.lm2#L24377):**
 
 ```lm2
 document\css\libcss\css_divide_fixed(input_x input_y)
@@ -3385,7 +3617,9 @@ document\css\libcss\css_divide_fixed(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.css_error` | error code для преобразования |
+| `error` | `css_error` | error code для преобразования |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * css_error_to_string ( css_error error )
@@ -3397,7 +3631,7 @@ const char * css_error_to_string ( css_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`css_error_to_string`](../document.lm2#L22573):**
+**Форма вызова [`css_error_to_string`](../document.lm2#L24541):**
 
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
@@ -3415,15 +3649,17 @@ document\css\libcss\css_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_netsurf_extra_libcss_readonly_float_6bd86abe1c` | — |
+| `a` | `const_float` | — |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_float_to_fixed ( const float a )
 ```
 
-**Native result:** `css_fixed`.
+**Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_float_to_fixed`](../document.lm2#L22928):**
+**Форма вызова [`css_float_to_fixed`](../document.lm2#L24469):**
 
 ```lm2
 document\css\libcss\css_float_to_fixed(input_a)
@@ -3443,8 +3679,10 @@ document\css\libcss\css_float_to_fixed(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | Шрифт-лицо |
-| `count` | `@c.uint32_t` | pointer на местоположение для получения результата |
+| `font_face` | `@const_css_font_face` | Шрифт-лицо |
+| `count` | `@uint32_t` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )
@@ -3454,7 +3692,7 @@ css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t 
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_count_srcs`](../document.lm2#L23604):**
+**Форма вызова [`css_font_face_count_srcs`](../document.lm2#L25347):**
 
 ```lm2
 document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3472,7 +3710,9 @@ document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | — |
+| `font_face` | `@const_css_font_face` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_font_face_font_style ( const css_font_face * font_face )
@@ -3482,7 +3722,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 
 **Результат:** Стиль, как css_font_style_e
 
-**Форма вызова [`css_font_face_font_style`](../document.lm2#L22888):**
+**Форма вызова [`css_font_face_font_style`](../document.lm2#L25956):**
 
 ```lm2
 document\css\libcss\css_font_face_font_style(input_font_face)
@@ -3500,7 +3740,9 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | — |
+| `font_face` | `@const_css_font_face` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t css_font_face_font_weight ( const css_font_face * font_face )
@@ -3510,7 +3752,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 
 **Результат:** Стиль, как css_font_weight_e
 
-**Форма вызова [`css_font_face_font_weight`](../document.lm2#L22895):**
+**Форма вызова [`css_font_face_font_weight`](../document.lm2#L25963):**
 
 ```lm2
 document\css\libcss\css_font_face_font_weight(input_font_face)
@@ -3528,8 +3770,10 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | Шрифт-лицо |
-| `font_family` | `@@c.lwc_string` | — |
+| `font_face` | `@const_css_font_face` | Шрифт-лицо |
+| `font_family` | `@@lwc_string` | — |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )
@@ -3539,7 +3783,7 @@ css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_get_font_family`](../document.lm2#L23618):**
+**Форма вызова [`css_font_face_get_font_family`](../document.lm2#L25333):**
 
 ```lm2
 document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3557,9 +3801,11 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | Шрифт-лицо |
-| `index` | `c.uint32_t` | index разыскиваемого источника. |
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_5db814b1de` | — |
+| `font_face` | `@const_css_font_face` | Шрифт-лицо |
+| `index` | `uint32_t` | index разыскиваемого источника. |
+| `src` | `@@const_css_font_face_src` | — |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )
@@ -3569,7 +3815,7 @@ css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t ind
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_get_src`](../document.lm2#L23590):**
+**Форма вызова [`css_font_face_get_src`](../document.lm2#L25377):**
 
 ```lm2
 document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3587,7 +3833,9 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | Источник шрифта |
+| `src` | `@const_css_font_face_src` | Источник шрифта |
+
+**Тип результата LMX:** `css_font_face_format`.
 
 ```c
 css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
@@ -3597,7 +3845,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 
 **Результат:** format, если он указан
 
-**Форма вызова [`css_font_face_src_format`](../document.lm2#L22907):**
+**Форма вызова [`css_font_face_src_format`](../document.lm2#L25975):**
 
 ```lm2
 document\css\libcss\css_font_face_src_format(input_src)
@@ -3615,8 +3863,10 @@ document\css\libcss\css_font_face_src_format(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | — |
-| `location` | `@@c.lwc_string` | — |
+| `src` | `@const_css_font_face_src` | — |
+| `location` | `@@lwc_string` | — |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )
@@ -3628,7 +3878,7 @@ css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_s
 
 Примечание. type местоположения (локальный или URL) можно получить из css_font_face_src_location_type, а format шрифта (если указан) из css_font_face_src_format.
 
-**Форма вызова [`css_font_face_src_get_location`](../document.lm2#L23632):**
+**Форма вызова [`css_font_face_src_get_location`](../document.lm2#L25361):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -3646,7 +3896,9 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | Источник шрифта |
+| `src` | `@const_css_font_face_src` | Источник шрифта |
+
+**Тип результата LMX:** `css_font_face_location_type`.
 
 ```c
 css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )
@@ -3656,7 +3908,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 
 **Результат:** type местоположения
 
-**Форма вызова [`css_font_face_src_location_type`](../document.lm2#L22918):**
+**Форма вызова [`css_font_face_src_location_type`](../document.lm2#L25986):**
 
 ```lm2
 document\css\libcss\css_font_face_src_location_type(input_src)
@@ -3674,15 +3926,17 @@ document\css\libcss\css_font_face_src_location_type(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f` | — |
+| `a` | `const_int` | — |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_int_to_fixed ( const int a )
 ```
 
-**Native result:** `css_fixed`.
+**Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_int_to_fixed`](../document.lm2#L22938):**
+**Форма вызова [`css_int_to_fixed`](../document.lm2#L24479):**
 
 ```lm2
 document\css\libcss\css_int_to_fixed(input_a)
@@ -3702,12 +3956,14 @@ document\css\libcss\css_int_to_fixed(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `@c.css_select_handler` | Обработчик выбора vtable |
-| `action` | `c.css_node_data_action` | type действия узла. |
+| `handler` | `@css_select_handler` | Обработчик выбора vtable |
+| `action` | `css_node_data_action` | type действия узла. |
 | `pw` | `@` | Данные клиента |
 | `node` | `@` | Узел DOM для получения данных |
 | `clone_node` | `@` | Клонировать узел, или NULL |
 | `libcss_node_data` | `@` | Данные узла (не NULL) |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )
@@ -3728,7 +3984,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 **Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L23818):**
+**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25563):**
 
 ```lm2
 document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -3746,16 +4002,18 @@ document\css\libcss\css_libcss_node_data_handler(input_handler input_action inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed y )
 ```
 
-**Native result:** `css_fixed`.
+**Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_multiply_fixed`](../document.lm2#L22870):**
+**Форма вызова [`css_multiply_fixed`](../document.lm2#L24383):**
 
 ```lm2
 document\css\libcss\css_multiply_fixed(input_x input_y)
@@ -3775,7 +4033,9 @@ document\css\libcss\css_multiply_fixed(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.css_fixed` | [in] Значение, которое необходимо округлить. |
+| `value` | `css_fixed` | [in] Значение, которое необходимо округлить. |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_round_fixed ( css_fixed value )
@@ -3787,7 +4047,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 
 **Результат:** Значение округляется до целого числа.
 
-**Форма вызова [`css_round_fixed`](../document.lm2#L22585):**
+**Форма вызова [`css_round_fixed`](../document.lm2#L24563):**
 
 ```lm2
 document\css\libcss\css_round_fixed(input_value)
@@ -3805,10 +4065,12 @@ document\css\libcss\css_round_fixed(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context для добавления |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Лист для добавления |
-| `origin` | `c.css_origin` | Происхождение листа |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_char_bf6e16c899` | Медиа-string для таблицы стилей |
+| `ctx` | `@css_select_ctx` | context для добавления |
+| `sheet` | `@const_css_stylesheet` | Лист для добавления |
+| `origin` | `css_origin` | Происхождение листа |
+| `media` | `const_char_ptr` | Медиа-string для таблицы стилей |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )
@@ -3818,7 +4080,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_append_sheet`](../document.lm2#L23684):**
+**Форма вызова [`css_select_ctx_append_sheet`](../document.lm2#L25473):**
 
 ```lm2
 document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -3836,8 +4098,10 @@ document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context для рассмотрения |
-| `count` | `@c.uint32_t` | pointer на место для получения количества листов |
+| `ctx` | `@css_select_ctx` | context для рассмотрения |
+| `count` | `@uint32_t` | pointer на место для получения количества листов |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )
@@ -3847,7 +4111,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_count_sheets`](../document.lm2#L23796):**
+**Форма вызова [`css_select_ctx_count_sheets`](../document.lm2#L25525):**
 
 ```lm2
 document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -3865,7 +4129,9 @@ document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `@@c.css_select_ctx` | pointer на местоположение для получения созданного context |
+| `result` | `@@css_select_ctx` | pointer на местоположение для получения созданного context |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_create ( css_select_ctx * * result )
@@ -3875,7 +4141,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_create`](../document.lm2#L24057):**
+**Форма вызова [`css_select_ctx_create`](../document.lm2#L26079):**
 
 ```lm2
 document\css\libcss\css_select_ctx_create(input_result)
@@ -3893,7 +4159,9 @@ document\css\libcss\css_select_ctx_create(input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context, который нужно уничтожить |
+| `ctx` | `@css_select_ctx` | context, который нужно уничтожить |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_destroy ( css_select_ctx * ctx )
@@ -3903,7 +4171,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_destroy`](../document.lm2#L23988):**
+**Форма вызова [`css_select_ctx_destroy`](../document.lm2#L26010):**
 
 ```lm2
 document\css\libcss\css_select_ctx_destroy(input_ctx)
@@ -3921,9 +4189,11 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context для поиска |
-| `index` | `c.uint32_t` | index в context для просмотра |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_247197d1d1` | pointer на место получения листа |
+| `ctx` | `@css_select_ctx` | context для поиска |
+| `index` | `uint32_t` | index в context для просмотра |
+| `sheet` | `@@const_css_stylesheet` | pointer на место получения листа |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )
@@ -3933,7 +4203,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_get_sheet`](../document.lm2#L23734):**
+**Форма вызова [`css_select_ctx_get_sheet`](../document.lm2#L25541):**
 
 ```lm2
 document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -3951,11 +4221,13 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context для вставки |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Лист для вставки |
-| `index` | `c.uint32_t` | index в context для вставки листа |
-| `origin` | `c.css_origin` | Происхождение листа |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_char_bf6e16c899` | Медиа-string для таблицы стилей |
+| `ctx` | `@css_select_ctx` | context для вставки |
+| `sheet` | `@const_css_stylesheet` | Лист для вставки |
+| `index` | `uint32_t` | index в context для вставки листа |
+| `origin` | `css_origin` | Происхождение листа |
+| `media` | `const_char_ptr` | Медиа-string для таблицы стилей |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )
@@ -3965,7 +4237,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_insert_sheet`](../document.lm2#L23704):**
+**Форма вызова [`css_select_ctx_insert_sheet`](../document.lm2#L25493):**
 
 ```lm2
 document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -3983,8 +4255,10 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context, из которого нужно удалить |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Лист для удаления |
+| `ctx` | `@css_select_ctx` | context, из которого нужно удалить |
+| `sheet` | `@const_css_stylesheet` | Лист для удаления |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )
@@ -3994,7 +4268,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_remove_sheet`](../document.lm2#L23718):**
+**Форма вызова [`css_select_ctx_remove_sheet`](../document.lm2#L25455):**
 
 ```lm2
 document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4012,10 +4286,12 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context выбора (используется, чтобы избежать повторного создания значения по умолчанию) |
-| `handler` | `@c.css_select_handler` | Таблица диспетчеризации function-обработчиков |
+| `ctx` | `@css_select_ctx` | context выбора (используется, чтобы избежать повторного создания значения по умолчанию) |
+| `handler` | `@css_select_handler` | Таблица диспетчеризации function-обработчиков |
 | `pw` | `@` | Персональные данные, специфичные для клиента, для function обработчика |
-| `style` | `@@c.css_computed_style` | pointer на местоположение для получения стиля по умолчанию |
+| `style` | `@@css_computed_style` | pointer на местоположение для получения стиля по умолчанию |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )
@@ -4025,7 +4301,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_default_style`](../document.lm2#L23782):**
+**Форма вызова [`css_select_default_style`](../document.lm2#L25511):**
 
 ```lm2
 document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4043,11 +4319,13 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context выбора |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea` | Действующая в настоящее время медиа-спецификация |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | Текущий context преобразования единиц. |
-| `font_family` | `@c.lwc_string` | Семейство шрифтов для поиска |
-| `result` | `@@c.css_select_font_faces_results` | pointer на местоположение для получения результата |
+| `ctx` | `@css_select_ctx` | context выбора |
+| `media` | `@const_css_media` | Действующая в настоящее время медиа-спецификация |
+| `unit_ctx` | `@const_css_unit_ctx` | Текущий context преобразования единиц. |
+| `font_family` | `@lwc_string` | Семейство шрифтов для поиска |
+| `result` | `@@css_select_font_faces_results` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )
@@ -4057,7 +4335,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_font_faces`](../document.lm2#L23666):**
+**Форма вызова [`css_select_font_faces`](../document.lm2#L25441):**
 
 ```lm2
 document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4075,7 +4353,9 @@ document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `results` | `@c.css_select_font_faces_results` | Набор результатов для уничтожения |
+| `results` | `@css_select_font_faces_results` | Набор результатов для уничтожения |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )
@@ -4085,7 +4365,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_font_faces_results_destroy`](../document.lm2#L24000):**
+**Форма вызова [`css_select_font_faces_results_destroy`](../document.lm2#L26022):**
 
 ```lm2
 document\css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4103,7 +4383,9 @@ document\css\libcss\css_select_font_faces_results_destroy(input_results)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `results` | `@c.css_select_results` | Набор результатов для уничтожения |
+| `results` | `@css_select_results` | Набор результатов для уничтожения |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_results_destroy ( css_select_results * results )
@@ -4113,7 +4395,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_results_destroy`](../document.lm2#L24012):**
+**Форма вызова [`css_select_results_destroy`](../document.lm2#L26034):**
 
 ```lm2
 document\css\libcss\css_select_results_destroy(input_results)
@@ -4131,14 +4413,16 @@ document\css\libcss\css_select_results_destroy(input_results)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | context выбора для использования |
+| `ctx` | `@css_select_ctx` | context выбора для использования |
 | `node` | `@` | Узел для выбора стиля |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | context для преобразования единиц длины. |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea` | Текущая активная спецификация носителя |
-| `inline_style` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Соответствующий встроенный стиль для узла или NULL. |
-| `handler` | `@c.css_select_handler` | Таблица диспетчеризации function-обработчиков |
+| `unit_ctx` | `@const_css_unit_ctx` | context для преобразования единиц длины. |
+| `media` | `@const_css_media` | Текущая активная спецификация носителя |
+| `inline_style` | `@const_css_stylesheet` | Соответствующий встроенный стиль для узла или NULL. |
+| `handler` | `@css_select_handler` | Таблица диспетчеризации function-обработчиков |
 | `pw` | `@` | Персональные данные, специфичные для клиента, для function обработчика |
-| `result` | `@@c.css_select_results` | pointer на местоположение для получения набора результатов |
+| `result` | `@@css_select_results` | pointer на местоположение для получения набора результатов |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )
@@ -4153,7 +4437,7 @@ css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit
 
 Этот двухэтапный подход к вычислению стиля позволяет клиенту сохранять частично вычисленный стиль и эффективно обновлять полностью вычисленный стиль узла при изменении макета.
 
-**Форма вызова [`css_select_style`](../document.lm2#L23764):**
+**Форма вызова [`css_select_style`](../document.lm2#L25421):**
 
 ```lm2
 document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4171,9 +4455,11 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, в которую добавляются данные |
-| `data` | `c.lmx_netsurf_extra_libcss_readonly_uint8_t_c8fbfd3d5a` | pointer на данные для добавления |
+| `sheet` | `@css_stylesheet` | Таблица стилей, в которую добавляются данные |
+| `data` | `const_uint8_t_ptr` | pointer на данные для добавления |
 | `len` | `size_t` | Длина добавляемых данных в byte |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * data , size_t len )
@@ -4183,7 +4469,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_append_data`](../document.lm2#L23875):**
+**Форма вызова [`css_stylesheet_append_data`](../document.lm2#L25606):**
 
 ```lm2
 document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4201,8 +4487,10 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_params_be3517c9ed` | parameter таблицы стилей |
-| `stylesheet` | `@@c.css_stylesheet` | pointer на место для получения таблицы стилей |
+| `params` | `@const_css_stylesheet_params` | parameter таблицы стилей |
+| `stylesheet` | `@@css_stylesheet` | pointer на место для получения таблицы стилей |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )
@@ -4212,7 +4500,7 @@ css_error css_stylesheet_create ( const css_stylesheet_params * params , css_sty
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при неверных parameter, CSS_NOMEM при нехватке memory
 
-**Форма вызова [`css_stylesheet_create`](../document.lm2#L23646):**
+**Форма вызова [`css_stylesheet_create`](../document.lm2#L25391):**
 
 ```lm2
 document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4230,7 +4518,9 @@ document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, о которой идет речь |
+| `sheet` | `@css_stylesheet` | Таблица стилей, о которой идет речь |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_data_done ( css_stylesheet * sheet )
@@ -4240,7 +4530,7 @@ css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 
 **Результат:** CSS_OK в случае успеха, CSS_IMPORTS_PENDING, если ожидается импорт, в противном случае соответствующая ошибка
 
-**Форма вызова [`css_stylesheet_data_done`](../document.lm2#L24038):**
+**Форма вызова [`css_stylesheet_data_done`](../document.lm2#L26060):**
 
 ```lm2
 document\css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4258,7 +4548,9 @@ document\css\libcss\css_stylesheet_data_done(input_sheet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, которую нужно уничтожить |
+| `sheet` | `@css_stylesheet` | Таблица стилей, которую нужно уничтожить |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_destroy ( css_stylesheet * sheet )
@@ -4268,7 +4560,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_destroy`](../document.lm2#L24045):**
+**Форма вызова [`css_stylesheet_destroy`](../document.lm2#L26067):**
 
 ```lm2
 document\css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4286,8 +4578,10 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, которую следует учитывать |
-| `disabled` | `@c.bool` | pointer на местоположение для получения отключенного состояния |
+| `sheet` | `@css_stylesheet` | Таблица стилей, которую следует учитывать |
+| `disabled` | `@native_bool` | pointer на местоположение для получения отключенного состояния |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )
@@ -4297,7 +4591,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_disabled`](../document.lm2#L23902):**
+**Форма вызова [`css_stylesheet_get_disabled`](../document.lm2#L25661):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4315,8 +4609,10 @@ document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей для получения уровня языка |
-| `level` | `@c.css_language_level` | pointer местоположения для получения уровня языка |
+| `sheet` | `@css_stylesheet` | Таблица стилей для получения уровня языка |
+| `level` | `@css_language_level` | pointer местоположения для получения уровня языка |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )
@@ -4326,7 +4622,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_language_level`](../document.lm2#L23929):**
+**Форма вызова [`css_stylesheet_get_language_level`](../document.lm2#L25634):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4344,8 +4640,10 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, из которой нужно получить заголовок |
-| `title` | `c.lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf` | pointer на местоположение, чтобы получить pointer на заголовок |
+| `sheet` | `@css_stylesheet` | Таблица стилей, из которой нужно получить заголовок |
+| `title` | `const_char_ptr_ptr` | pointer на местоположение, чтобы получить pointer на заголовок |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )
@@ -4355,7 +4653,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 
 **Результат:** CSS_Ok в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_title`](../document.lm2#L23846):**
+**Форма вызова [`css_stylesheet_get_title`](../document.lm2#L25577):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4373,8 +4671,10 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей для получения URL из |
-| `url` | `c.lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf` | pointer на местоположение для получения pointer на URL |
+| `sheet` | `@css_stylesheet` | Таблица стилей для получения URL из |
+| `url` | `const_char_ptr_ptr` | pointer на местоположение для получения pointer на URL |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
@@ -4384,7 +4684,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_url`](../document.lm2#L23859):**
+**Форма вызова [`css_stylesheet_get_url`](../document.lm2#L25590):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4402,8 +4702,10 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `@c.css_stylesheet` | Родительская таблица стилей |
-| `url` | `@@c.lwc_string` | pointer на object, который будет заполнен деталями URL импортированной таблицы стилей (возможно, относительной). |
+| `parent` | `@css_stylesheet` | Родительская таблица стилей |
+| `url` | `@@lwc_string` | pointer на object, который будет заполнен деталями URL импортированной таблицы стилей (возможно, относительной). |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )
@@ -4419,7 +4721,7 @@ css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_str
 
 Если клиент не может получить импортированную таблицу стилей, он должен зарегистрировать на ее месте пустую таблицу стилей с родительским элементом.
 
-**Форма вызова [`css_stylesheet_next_pending_import`](../document.lm2#L23950):**
+**Форма вызова [`css_stylesheet_next_pending_import`](../document.lm2#L25695):**
 
 ```lm2
 document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -4437,8 +4739,10 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, которую следует учитывать |
-| `allowed` | `@c.bool` | — |
+| `sheet` | `@css_stylesheet` | Таблица стилей, которую следует учитывать |
+| `allowed` | `@native_bool` | — |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )
@@ -4448,7 +4752,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_quirks_allowed`](../document.lm2#L23889):**
+**Форма вызова [`css_stylesheet_quirks_allowed`](../document.lm2#L25648):**
 
 ```lm2
 document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -4466,8 +4770,10 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `@c.css_stylesheet` | Родительская таблица стилей |
-| `child` | `@c.css_stylesheet` | Импортированный лист |
+| `parent` | `@css_stylesheet` | Родительская таблица стилей |
+| `child` | `@css_stylesheet` | Импортированный лист |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )
@@ -4479,7 +4785,7 @@ css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesh
 
 Право собственности на импортированную таблицу стилей сохраняется за клиентом.
 
-**Форма вызова [`css_stylesheet_register_import`](../document.lm2#L24027):**
+**Форма вызова [`css_stylesheet_register_import`](../document.lm2#L26049):**
 
 ```lm2
 document\css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -4497,8 +4803,10 @@ document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, которую нужно изменить |
-| `disabled` | `c.bool` | Новое отключенное состояние |
+| `sheet` | `@css_stylesheet` | Таблица стилей, которую нужно изменить |
+| `disabled` | `native_bool` | Новое отключенное состояние |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
@@ -4508,7 +4816,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_set_disabled`](../document.lm2#L23832):**
+**Форма вызова [`css_stylesheet_set_disabled`](../document.lm2#L25620):**
 
 ```lm2
 document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -4526,8 +4834,10 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Лист для рассмотрения |
+| `sheet` | `@css_stylesheet` | Лист для рассмотрения |
 | `size` | `@size_t` | pointer на местоположение для получения количества byte |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
@@ -4539,7 +4849,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 
 Примечание. Возвращаемый размер не будет включать размер встроенных string или импортированных таблиц стилей.
 
-**Форма вызова [`css_stylesheet_size`](../document.lm2#L23964):**
+**Форма вызова [`css_stylesheet_size`](../document.lm2#L25709):**
 
 ```lm2
 document\css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -4557,8 +4867,10 @@ document\css\libcss\css_stylesheet_size(input_sheet input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Таблица стилей, которую следует учитывать |
-| `quirks` | `@c.bool` | pointer на местоположение, чтобы получить необычность |
+| `sheet` | `@css_stylesheet` | Таблица стилей, которую следует учитывать |
+| `quirks` | `@native_bool` | pointer на местоположение, чтобы получить необычность |
+
+**Тип результата LMX:** `css_error`.
 
 ```c
 css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
@@ -4568,7 +4880,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_used_quirks`](../document.lm2#L23915):**
+**Форма вызова [`css_stylesheet_used_quirks`](../document.lm2#L25674):**
 
 ```lm2
 document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -4586,16 +4898,18 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed y )
 ```
 
-**Native result:** `css_fixed`.
+**Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_subtract_fixed`](../document.lm2#L22876):**
+**Форма вызова [`css_subtract_fixed`](../document.lm2#L24389):**
 
 ```lm2
 document\css\libcss\css_subtract_fixed(input_x input_y)
@@ -4615,8 +4929,10 @@ document\css\libcss\css_subtract_fixed(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `css_pixels` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Длина в CSS-пикселях. |
-| `device_dpi` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Устройство точек на дюйм. |
+| `css_pixels` | `const_css_fixed` | [in] Длина в CSS-пикселях. |
+| `device_dpi` | `const_css_fixed` | [in] Устройство точек на дюйм. |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )
@@ -4626,7 +4942,7 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 
 **Результат:** Длина в пикселях устройства.
 
-**Форма вызова [`css_unit_css2device_px`](../document.lm2#L22834):**
+**Форма вызова [`css_unit_css2device_px`](../document.lm2#L24347):**
 
 ```lm2
 document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
@@ -4644,8 +4960,10 @@ document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `device_pixels` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Длина в физических пикселях. |
-| `device_dpi` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Устройство точек на дюйм. |
+| `device_pixels` | `const_css_fixed` | [in] Длина в физических пикселях. |
+| `device_dpi` | `const_css_fixed` | [in] Устройство точек на дюйм. |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )
@@ -4655,7 +4973,7 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 
 **Результат:** Длина в CSS-пикселях.
 
-**Форма вызова [`css_unit_device2css_px`](../document.lm2#L22847):**
+**Форма вызова [`css_unit_device2css_px`](../document.lm2#L24360):**
 
 ```lm2
 document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
@@ -4673,10 +4991,12 @@ document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Стиль для выполнения преобразования или NULL. |
-| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] context преобразования единиц длины. |
-| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Длина для преобразования. |
-| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Текущая единица длины. |
+| `style` | `@const_css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
+| `ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц длины. |
+| `length` | `const_css_fixed` | [in] Длина для преобразования. |
+| `unit` | `const_css_unit` | [in] Текущая единица длины. |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4688,7 +5008,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 
 **Результат:** Длина в пунктах.
 
-**Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L23363):**
+**Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L24752):**
 
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -4706,10 +5026,12 @@ document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Стиль для выполнения преобразования или NULL. |
-| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] context преобразования единиц длины. |
-| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Длина для преобразования. |
-| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Текущая единица длины. |
+| `style` | `@const_css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
+| `ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц длины. |
+| `length` | `const_css_fixed` | [in] Длина для преобразования. |
+| `unit` | `const_css_unit` | [in] Текущая единица длины. |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4721,7 +5043,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 
 **Результат:** Длина в пикселях CSS.
 
-**Форма вызова [`css_unit_len2css_px`](../document.lm2#L23373):**
+**Форма вызова [`css_unit_len2css_px`](../document.lm2#L24762):**
 
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -4739,10 +5061,12 @@ document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Стиль для выполнения преобразования или NULL. |
-| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] context преобразования единиц длины. |
-| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Длина для преобразования. |
-| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Текущая единица длины. |
+| `style` | `@const_css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
+| `ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц длины. |
+| `length` | `const_css_fixed` | [in] Длина для преобразования. |
+| `unit` | `const_css_unit` | [in] Текущая единица длины. |
+
+**Тип результата LMX:** `css_fixed`.
 
 ```c
 css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4754,7 +5078,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 
 **Результат:** Длина в пикселях устройства.
 
-**Форма вызова [`css_unit_len2device_px`](../document.lm2#L23383):**
+**Форма вызова [`css_unit_len2device_px`](../document.lm2#L24772):**
 
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)

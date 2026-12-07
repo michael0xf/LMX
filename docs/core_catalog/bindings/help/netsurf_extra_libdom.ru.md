@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `select` | `@c.dom_html_select_element` | — |
-| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `before` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `select` | `@dom_html_select_element` | — |
+| `ele` | `@struct_dom_html_element` | — |
+| `before` | `@struct_dom_html_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom__html_select_element_add ( dom_html_select_element * select , struct dom_html_element * ele , struct dom_html_element * before )
@@ -23,9 +25,9 @@ dom_exception dom__html_select_element_add ( dom_html_select_element * select , 
 
 function
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom__html_select_element_add`](../document.lm2#L31422):**
+**Форма вызова [`dom__html_select_element_add`](../document.lm2#L32753):**
 
 ```lm2
 document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
@@ -43,8 +45,10 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_options_collection_a348dc17d5` | Возвращенный object коллекции |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `col` | `@@struct_dom_html_options_collection` | Возвращенный object коллекции |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom__html_select_element_get_options ( dom_html_select_element * ele , struct dom_html_options_collection * * col )
@@ -54,7 +58,7 @@ dom_exception dom__html_select_element_get_options ( dom_html_select_element * e
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom__html_select_element_get_options`](../document.lm2#L31436):**
+**Форма вызова [`dom__html_select_element_get_options`](../document.lm2#L32738):**
 
 ```lm2
 document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
@@ -72,8 +76,10 @@ document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | object атрибута |
-| `value` | `@c.bool` | Возвращаемое значение |
+| `a` | `@dom_attr` | object атрибута |
+| `value` | `@native_bool` | Возвращаемое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_attr_get_bool ( dom_attr * a , bool * value )
@@ -83,7 +89,7 @@ dom_exception dom_attr_get_bool ( dom_attr * a , bool * value )
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool.
 
-**Форма вызова [`dom_attr_get_bool`](../document.lm2#L26455):**
+**Форма вызова [`dom_attr_get_bool`](../document.lm2#L27576):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_bool(input_a input_value)
@@ -101,8 +107,10 @@ document\dom\libdom\dom_attr_get_bool(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | object атрибута |
-| `value` | `@c.uint32_t` | Возвращаемое значение |
+| `a` | `@dom_attr` | object атрибута |
+| `value` | `@uint32_t` | Возвращаемое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_attr_get_integer ( dom_attr * a , uint32_t * value )
@@ -112,7 +120,7 @@ dom_exception dom_attr_get_integer ( dom_attr * a , uint32_t * value )
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом.
 
-**Форма вызова [`dom_attr_get_integer`](../document.lm2#L26469):**
+**Форма вызова [`dom_attr_get_integer`](../document.lm2#L27590):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_integer(input_a input_value)
@@ -130,16 +138,18 @@ document\dom\libdom\dom_attr_get_integer(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `@@c.dom_string` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_get_name ( struct dom_attr * attr , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_get_name`](../document.lm2#L24824):**
+**Форма вызова [`dom_attr_get_name`](../document.lm2#L34679):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_name(input_attr input_result)
@@ -159,16 +169,18 @@ document\dom\libdom\dom_attr_get_name(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_get_owner_element ( struct dom_attr * attr , struct dom_element * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_get_owner_element`](../document.lm2#L24770):**
+**Форма вызова [`dom_attr_get_owner_element`](../document.lm2#L34698):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
@@ -176,9 +188,7 @@ document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L86)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L86) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_95c13a912ab02a0f"></a>
@@ -188,16 +198,18 @@ document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_type_info_a27e447c4c` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@struct_dom_type_info` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_get_schema_type_info ( struct dom_attr * attr , struct dom_type_info * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_get_schema_type_info`](../document.lm2#L24782):**
+**Форма вызова [`dom_attr_get_schema_type_info`](../document.lm2#L34710):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
@@ -217,8 +229,10 @@ document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | object атрибута |
-| `value` | `c.lmx_netsurf_extra_libdom_unsigned_short_12a2dffc03` | Возвращаемое значение |
+| `a` | `@dom_attr` | object атрибута |
+| `value` | `@ushort` | Возвращаемое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_attr_get_short ( dom_attr * a , unsigned short * value )
@@ -228,7 +242,7 @@ dom_exception dom_attr_get_short ( dom_attr * a , unsigned short * value )
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом.
 
-**Форма вызова [`dom_attr_get_short`](../document.lm2#L26411):**
+**Форма вызова [`dom_attr_get_short`](../document.lm2#L27604):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_short(input_a input_value)
@@ -246,16 +260,18 @@ document\dom\libdom\dom_attr_get_short(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `@c.bool` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_get_specified ( struct dom_attr * attr , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_get_specified`](../document.lm2#L24794):**
+**Форма вызова [`dom_attr_get_specified`](../document.lm2#L34661):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_specified(input_attr input_result)
@@ -275,7 +291,9 @@ document\dom\libdom\dom_attr_get_specified(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | Узел атрибута |
+| `a` | `@dom_attr` | Узел атрибута |
+
+**Тип результата LMX:** `dom_attr_type`.
 
 ```c
 dom_attr_type dom_attr_get_type ( dom_attr * a )
@@ -300,7 +318,7 @@ it нельзя изменить в будущем.
 
 **Результат:** type
 
-**Форма вызова [`dom_attr_get_type`](../document.lm2#L33491):**
+**Форма вызова [`dom_attr_get_type`](../document.lm2#L36446):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_type(input_a)
@@ -318,16 +336,18 @@ document\dom\libdom\dom_attr_get_type(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `@@c.dom_string` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_get_value ( struct dom_attr * attr , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_get_value`](../document.lm2#L24830):**
+**Форма вызова [`dom_attr_get_value`](../document.lm2#L34685):**
 
 ```lm2
 document\dom\libdom\dom_attr_get_value(input_attr input_result)
@@ -347,16 +367,18 @@ document\dom\libdom\dom_attr_get_value(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `@c.bool` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_is_id ( struct dom_attr * attr , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_is_id`](../document.lm2#L24800):**
+**Форма вызова [`dom_attr_is_id`](../document.lm2#L34667):**
 
 ```lm2
 document\dom\libdom\dom_attr_is_id(input_attr input_result)
@@ -376,7 +398,7 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | Атрибут |
+| `a` | `@dom_attr` | Атрибут |
 
 ```c
 void dom_attr_mark_readonly ( dom_attr * a )
@@ -386,9 +408,9 @@ void dom_attr_mark_readonly ( dom_attr * a )
 
 Установите узел как атрибут только для чтения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_attr_mark_readonly`](../document.lm2#L33500):**
+**Форма вызова [`dom_attr_mark_readonly`](../document.lm2#L36455):**
 
 ```lm2
 document\dom\libdom\dom_attr_mark_readonly(input_a)
@@ -406,8 +428,10 @@ document\dom\libdom\dom_attr_mark_readonly(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | object атрибута |
-| `value` | `c.bool` | Новое значение |
+| `a` | `@dom_attr` | object атрибута |
+| `value` | `native_bool` | Новое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_attr_set_bool ( dom_attr * a , bool value )
@@ -417,7 +441,7 @@ dom_exception dom_attr_set_bool ( dom_attr * a , bool value )
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-**Форма вызова [`dom_attr_set_bool`](../document.lm2#L26397):**
+**Форма вызова [`dom_attr_set_bool`](../document.lm2#L27562):**
 
 ```lm2
 document\dom\libdom\dom_attr_set_bool(input_a input_value)
@@ -435,8 +459,10 @@ document\dom\libdom\dom_attr_set_bool(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | object атрибута |
-| `value` | `c.uint32_t` | Новое значение |
+| `a` | `@dom_attr` | object атрибута |
+| `value` | `uint32_t` | Новое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_attr_set_integer ( dom_attr * a , uint32_t value )
@@ -446,7 +472,7 @@ dom_exception dom_attr_set_integer ( dom_attr * a , uint32_t value )
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-**Форма вызова [`dom_attr_set_integer`](../document.lm2#L26441):**
+**Форма вызова [`dom_attr_set_integer`](../document.lm2#L27619):**
 
 ```lm2
 document\dom\libdom\dom_attr_set_integer(input_a input_value)
@@ -464,8 +490,10 @@ document\dom\libdom\dom_attr_set_integer(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.dom_attr` | object атрибута |
-| `value` | `c.lmx_netsurf_extra_libdom_unsigned_short_e62a3bf7dd` | Новое значение |
+| `a` | `@dom_attr` | object атрибута |
+| `value` | `ushort` | Новое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_attr_set_short ( dom_attr * a , unsigned short value )
@@ -475,7 +503,7 @@ dom_exception dom_attr_set_short ( dom_attr * a , unsigned short value )
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-**Форма вызова [`dom_attr_set_short`](../document.lm2#L26426):**
+**Форма вызова [`dom_attr_set_short`](../document.lm2#L27634):**
 
 ```lm2
 document\dom\libdom\dom_attr_set_short(input_a input_value)
@@ -493,16 +521,18 @@ document\dom\libdom\dom_attr_set_short(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `value` | `@c.dom_string` | — |
+| `attr` | `@struct_dom_attr` | — |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_attr_set_value ( struct dom_attr * attr , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_attr_set_value`](../document.lm2#L24812):**
+**Форма вызова [`dom_attr_set_value`](../document.lm2#L34649):**
 
 ```lm2
 document\dom\libdom\dom_attr_set_value(input_attr input_value)
@@ -522,16 +552,18 @@ document\dom\libdom\dom_attr_set_value(input_attr input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `data` | `@c.dom_string` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `data` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_append_data ( struct dom_characterdata * cdata , dom_string * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_append_data`](../document.lm2#L24914):**
+**Форма вызова [`dom_characterdata_append_data`](../document.lm2#L34722):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
@@ -551,17 +583,19 @@ document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `offset` | `c.uint32_t` | — |
-| `count` | `c.uint32_t` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `offset` | `uint32_t` | — |
+| `count` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_delete_data ( struct dom_characterdata * cdata , uint32_t offset , uint32_t count )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_delete_data`](../document.lm2#L24860):**
+**Форма вызова [`dom_characterdata_delete_data`](../document.lm2#L34780):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
@@ -581,16 +615,18 @@ document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `data` | `@@c.dom_string` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `data` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_get_data ( struct dom_characterdata * cdata , dom_string * * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_get_data`](../document.lm2#L24902):**
+**Форма вызова [`dom_characterdata_get_data`](../document.lm2#L34752):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
@@ -610,16 +646,18 @@ document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `length` | `@c.dom_ulong` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `length` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_get_length ( struct dom_characterdata * cdata , dom_ulong * length )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_get_length`](../document.lm2#L24932):**
+**Форма вызова [`dom_characterdata_get_length`](../document.lm2#L34740):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
@@ -639,17 +677,19 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `offset` | `c.uint32_t` | — |
-| `data` | `@c.dom_string` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `offset` | `uint32_t` | — |
+| `data` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_insert_data ( struct dom_characterdata * cdata , uint32_t offset , dom_string * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_insert_data`](../document.lm2#L24890):**
+**Форма вызова [`dom_characterdata_insert_data`](../document.lm2#L34766):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
@@ -669,18 +709,20 @@ document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `offset` | `c.uint32_t` | — |
-| `count` | `c.uint32_t` | — |
-| `data` | `@c.dom_string` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `offset` | `uint32_t` | — |
+| `count` | `uint32_t` | — |
+| `data` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_replace_data ( struct dom_characterdata * cdata , uint32_t offset , uint32_t count , dom_string * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_replace_data`](../document.lm2#L24876):**
+**Форма вызова [`dom_characterdata_replace_data`](../document.lm2#L34796):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
@@ -700,16 +742,18 @@ document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `data` | `@c.dom_string` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `data` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_set_data ( struct dom_characterdata * cdata , dom_string * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_set_data`](../document.lm2#L24920):**
+**Форма вызова [`dom_characterdata_set_data`](../document.lm2#L34728):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
@@ -729,18 +773,20 @@ document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdata` | `c.lmx_netsurf_extra_libdom_struct_dom_characterdata_2a71ca128e` | — |
-| `offset` | `c.uint32_t` | — |
-| `count` | `c.uint32_t` | — |
-| `data` | `@@c.dom_string` | — |
+| `cdata` | `@struct_dom_characterdata` | — |
+| `offset` | `uint32_t` | — |
+| `count` | `uint32_t` | — |
+| `data` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_characterdata_substring_data ( struct dom_characterdata * cdata , uint32_t offset , uint32_t count , dom_string * * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_characterdata_substring_data`](../document.lm2#L24846):**
+**Форма вызова [`dom_characterdata_substring_data`](../document.lm2#L34812):**
 
 ```lm2
 document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
@@ -760,17 +806,19 @@ document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_adopt_node ( struct dom_document * doc , struct dom_node * node , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_adopt_node`](../document.lm2#L24981):**
+**Форма вызова [`dom_document_adopt_node`](../document.lm2#L35229):**
 
 ```lm2
 document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
@@ -778,9 +826,7 @@ document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L415)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L415) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_ddc4f6b345b30f69"></a>
@@ -790,17 +836,19 @@ document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `name` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `name` | `@dom_string` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_attribute ( struct dom_document * doc , dom_string * name , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_attribute`](../document.lm2#L25125):**
+**Форма вызова [`dom_document_create_attribute`](../document.lm2#L34946):**
 
 ```lm2
 document\dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
@@ -808,9 +856,7 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_a2028d0e47ba53fb"></a>
@@ -820,18 +866,20 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `namespace` | `@c.dom_string` | — |
-| `qname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `namespace` | `@dom_string` | — |
+| `qname` | `@dom_string` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_attribute_ns ( struct dom_document * doc , dom_string * namespace , dom_string * qname , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_attribute_ns`](../document.lm2#L25081):**
+**Форма вызова [`dom_document_create_attribute_ns`](../document.lm2#L34896):**
 
 ```lm2
 document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
@@ -839,9 +887,7 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_8bd5fdfe3b73597a"></a>
@@ -851,17 +897,19 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `data` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_cdata_section_52512fc673` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `data` | `@dom_string` | — |
+| `result` | `@@struct_dom_cdata_section` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_cdata_section ( struct dom_document * doc , dom_string * data , struct dom_cdata_section * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_cdata_section`](../document.lm2#L25211):**
+**Форма вызова [`dom_document_create_cdata_section`](../document.lm2#L34961):**
 
 ```lm2
 document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
@@ -869,9 +917,7 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_98fc7a2ee51d86b5"></a>
@@ -881,17 +927,19 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `data` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_comment_6bb0d46d0a` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `data` | `@dom_string` | — |
+| `result` | `@@struct_dom_comment` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_comment ( struct dom_document * doc , dom_string * data , struct dom_comment * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_comment`](../document.lm2#L25095):**
+**Форма вызова [`dom_document_create_comment`](../document.lm2#L34976):**
 
 ```lm2
 document\dom\libdom\dom_document_create_comment(input_doc input_data input_result)
@@ -899,9 +947,7 @@ document\dom\libdom\dom_document_create_comment(input_doc input_data input_resul
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_9b60990a77d2353f"></a>
@@ -911,16 +957,18 @@ document\dom\libdom\dom_document_create_comment(input_doc input_data input_resul
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_document_fragment_ee628e3283` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@struct_dom_document_fragment` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_document_fragment ( struct dom_document * doc , struct dom_document_fragment * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_document_fragment`](../document.lm2#L25051):**
+**Форма вызова [`dom_document_create_document_fragment`](../document.lm2#L35145):**
 
 ```lm2
 document\dom\libdom\dom_document_create_document_fragment(input_doc input_result)
@@ -928,9 +976,7 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L172)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L172) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_1851bbb85c0840cf"></a>
@@ -940,17 +986,19 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `tag_name` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `tag_name` | `@dom_string` | — |
+| `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_element ( struct dom_document * doc , dom_string * tag_name , struct dom_element * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_element`](../document.lm2#L25238):**
+**Форма вызова [`dom_document_create_element`](../document.lm2#L35007):**
 
 ```lm2
 document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
@@ -958,9 +1006,7 @@ document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_r
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_f247e4be0e7e1059"></a>
@@ -970,18 +1016,20 @@ document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `namespace` | `@c.dom_string` | — |
-| `qname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `namespace` | `@dom_string` | — |
+| `qname` | `@dom_string` | — |
+| `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_element_ns ( struct dom_document * doc , dom_string * namespace , dom_string * qname , struct dom_element * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_element_ns`](../document.lm2#L25171):**
+**Форма вызова [`dom_document_create_element_ns`](../document.lm2#L34914):**
 
 ```lm2
 document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
@@ -989,9 +1037,7 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_4263f8b82ae56667"></a>
@@ -1001,17 +1047,19 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `name` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_entity_reference_d3fcec1caa` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `name` | `@dom_string` | — |
+| `result` | `@@struct_dom_entity_reference` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_entity_reference ( struct dom_document * doc , dom_string * name , struct dom_entity_reference * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_entity_reference`](../document.lm2#L25197):**
+**Форма вызова [`dom_document_create_entity_reference`](../document.lm2#L35022):**
 
 ```lm2
 document\dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
@@ -1019,9 +1067,7 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_2d6e868d2ac76a12"></a>
@@ -1031,18 +1077,20 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `target` | `@c.dom_string` | — |
-| `data` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_processing_instruction_c47f5c2a8d` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `target` | `@dom_string` | — |
+| `data` | `@dom_string` | — |
+| `result` | `@@struct_dom_processing_instruction` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_processing_instruction ( struct dom_document * doc , dom_string * target , dom_string * data , struct dom_processing_instruction * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_processing_instruction`](../document.lm2#L25111):**
+**Форма вызова [`dom_document_create_processing_instruction`](../document.lm2#L34879):**
 
 ```lm2
 document\dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
@@ -1050,9 +1098,7 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_71d1970be4014ea5"></a>
@@ -1062,17 +1108,19 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `data` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_text_d8af993101` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `data` | `@dom_string` | — |
+| `result` | `@@struct_dom_text` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_create_text_node ( struct dom_document * doc , dom_string * data , struct dom_text * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_create_text_node`](../document.lm2#L25139):**
+**Форма вызова [`dom_document_create_text_node`](../document.lm2#L35052):**
 
 ```lm2
 document\dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
@@ -1080,9 +1128,7 @@ document\dom\libdom\dom_document_create_text_node(input_doc input_data input_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_0fada98327dd9abe"></a>
@@ -1092,16 +1138,18 @@ document\dom\libdom\dom_document_create_text_node(input_doc input_data input_res
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cb42973bb2` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@struct_dom_document_type` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_doctype ( struct dom_document * doc , struct dom_document_type * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_doctype`](../document.lm2#L25009):**
+**Форма вызова [`dom_document_get_doctype`](../document.lm2#L35158):**
 
 ```lm2
 document\dom\libdom\dom_document_get_doctype(input_doc input_result)
@@ -1109,9 +1157,7 @@ document\dom\libdom\dom_document_get_doctype(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:133](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L133)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:133](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L133) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_1bf897f0e0832027"></a>
@@ -1121,16 +1167,18 @@ document\dom\libdom\dom_document_get_doctype(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_document_element ( struct dom_document * doc , struct dom_element * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_document_element`](../document.lm2#L24967):**
+**Форма вызова [`dom_document_get_document_element`](../document.lm2#L35172):**
 
 ```lm2
 document\dom\libdom\dom_document_get_document_element(input_doc input_result)
@@ -1138,9 +1186,7 @@ document\dom\libdom\dom_document_get_document_element(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L151)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L151) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_c9ee7995830edae0"></a>
@@ -1150,16 +1196,18 @@ document\dom\libdom\dom_document_get_document_element(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_configuration_a09f514505` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@struct_dom_configuration` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_dom_config ( struct dom_document * doc , struct dom_configuration * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_dom_config`](../document.lm2#L25021):**
+**Форма вызова [`dom_document_get_dom_config`](../document.lm2#L35132):**
 
 ```lm2
 document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
@@ -1167,9 +1215,7 @@ document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L424)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L424) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_c598ba829fec7a78"></a>
@@ -1179,17 +1225,19 @@ document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `id` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_element_1949bcd768` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `id` | `@dom_string` | — |
+| `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_element_by_id ( struct dom_document * doc , dom_string * id , struct dom_element * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_element_by_id`](../document.lm2#L25225):**
+**Форма вызова [`dom_document_get_element_by_id`](../document.lm2#L34992):**
 
 ```lm2
 document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
@@ -1197,9 +1245,7 @@ document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_resu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_3678ac13be0273d7"></a>
@@ -1209,17 +1255,19 @@ document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_resu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `tagname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `tagname` | `@dom_string` | — |
+| `result` | `@@struct_dom_nodelist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_elements_by_tag_name ( struct dom_document * doc , dom_string * tagname , struct dom_nodelist * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_elements_by_tag_name`](../document.lm2#L25065):**
+**Форма вызова [`dom_document_get_elements_by_tag_name`](../document.lm2#L35037):**
 
 ```lm2
 document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
@@ -1227,9 +1275,7 @@ document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagnam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_1b33e7599c79e20e"></a>
@@ -1239,18 +1285,20 @@ document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagnam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+| `result` | `@@struct_dom_nodelist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_elements_by_tag_name_ns ( struct dom_document * doc , dom_string * namespace , dom_string * localname , struct dom_nodelist * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_elements_by_tag_name_ns`](../document.lm2#L25155):**
+**Форма вызова [`dom_document_get_elements_by_tag_name_ns`](../document.lm2#L34931):**
 
 ```lm2
 document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
@@ -1258,9 +1306,7 @@ document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_nam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_cae7e7e37a15303e"></a>
@@ -1270,16 +1316,18 @@ document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_nam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@@c.dom_implementation` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@dom_implementation` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_implementation ( struct dom_document * doc , dom_implementation * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_implementation`](../document.lm2#L25183):**
+**Форма вызова [`dom_document_get_implementation`](../document.lm2#L35085):**
 
 ```lm2
 document\dom\libdom\dom_document_get_implementation(input_doc input_result)
@@ -1287,9 +1335,7 @@ document\dom\libdom\dom_document_get_implementation(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L142)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L142) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_6e4bf9ae39c65aa6"></a>
@@ -1299,16 +1345,18 @@ document\dom\libdom\dom_document_get_implementation(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_input_encoding ( struct dom_document * doc , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_input_encoding`](../document.lm2#L25291):**
+**Форма вызова [`dom_document_get_input_encoding`](../document.lm2#L35098):**
 
 ```lm2
 document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
@@ -1316,9 +1364,7 @@ document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L323)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L323) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_a1ebfcbe4a5ad8a3"></a>
@@ -1328,16 +1374,18 @@ document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_document` | — |
-| `result` | `@c.dom_document_quirks_mode` | — |
+| `doc` | `@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@dom_document_quirks_mode` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_quirks_mode ( dom_document * doc , dom_document_quirks_mode * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_quirks_mode`](../document.lm2#L26493):**
+**Форма вызова [`dom_document_get_quirks_mode`](../document.lm2#L27660):**
 
 ```lm2
 document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
@@ -1345,9 +1393,7 @@ document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L453)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L453) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_6efa0295ddc79b0e"></a>
@@ -1357,16 +1403,18 @@ document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@c.bool` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_strict_error_checking ( struct dom_document * doc , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_strict_error_checking`](../document.lm2#L25250):**
+**Форма вызова [`dom_document_get_strict_error_checking`](../document.lm2#L35065):**
 
 ```lm2
 document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
@@ -1374,9 +1422,7 @@ document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_resul
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L377)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L377) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_255d1a837001c499"></a>
@@ -1386,16 +1432,18 @@ document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_resul
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_uri ( struct dom_document * doc , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_uri`](../document.lm2#L25297):**
+**Форма вызова [`dom_document_get_uri`](../document.lm2#L35105):**
 
 ```lm2
 document\dom\libdom\dom_document_get_uri(input_doc input_result)
@@ -1403,9 +1451,7 @@ document\dom\libdom\dom_document_get_uri(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L397)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L397) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_b67da83fdb406b51"></a>
@@ -1415,16 +1461,18 @@ document\dom\libdom\dom_document_get_uri(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_xml_encoding ( struct dom_document * doc , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_xml_encoding`](../document.lm2#L25303):**
+**Форма вызова [`dom_document_get_xml_encoding`](../document.lm2#L35112):**
 
 ```lm2
 document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
@@ -1432,9 +1480,7 @@ document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L332)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L332) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_b8400e25db2c1d57"></a>
@@ -1444,16 +1490,18 @@ document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@c.bool` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_xml_standalone ( struct dom_document * doc , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_xml_standalone`](../document.lm2#L25256):**
+**Форма вызова [`dom_document_get_xml_standalone`](../document.lm2#L35072):**
 
 ```lm2
 document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
@@ -1461,9 +1509,7 @@ document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L341)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L341) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_67077679e279ca23"></a>
@@ -1473,16 +1519,18 @@ document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_get_xml_version ( struct dom_document * doc , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_get_xml_version`](../document.lm2#L25309):**
+**Форма вызова [`dom_document_get_xml_version`](../document.lm2#L35119):**
 
 ```lm2
 document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
@@ -1490,9 +1538,7 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L359)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L359) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_7204e295937a1fcf"></a>
@@ -1502,18 +1548,20 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `deep` | `c.bool` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `deep` | `native_bool` | — |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_import_node ( struct dom_document * doc , struct dom_node * node , bool deep , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_import_node`](../document.lm2#L24997):**
+**Форма вызова [`dom_document_import_node`](../document.lm2#L35191):**
 
 ```lm2
 document\dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
@@ -1521,9 +1569,7 @@ document\dom\libdom\dom_document_import_node(input_doc input_node input_deep inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L265)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L265) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_ebbf5e7047cfd6d0"></a>
@@ -1533,15 +1579,17 @@ document\dom\libdom\dom_document_import_node(input_doc input_node input_deep inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_normalize ( struct dom_document * doc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_normalize`](../document.lm2#L24502):**
+**Форма вызова [`dom_document_normalize`](../document.lm2#L36771):**
 
 ```lm2
 document\dom\libdom\dom_document_normalize(input_doc)
@@ -1549,9 +1597,7 @@ document\dom\libdom\dom_document_normalize(input_doc)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L433)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L433) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_b157ca2889c79eee"></a>
@@ -1561,19 +1607,21 @@ document\dom\libdom\dom_document_normalize(input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `namespace` | `@c.dom_string` | — |
-| `qname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `namespace` | `@dom_string` | — |
+| `qname` | `@dom_string` | — |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_rename_node ( struct dom_document * doc , struct dom_node * node , dom_string * namespace , dom_string * qname , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_rename_node`](../document.lm2#L25039):**
+**Форма вызова [`dom_document_rename_node`](../document.lm2#L35212):**
 
 ```lm2
 document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
@@ -1581,9 +1629,7 @@ document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespac
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_d9925e1343040494"></a>
@@ -1593,16 +1639,18 @@ document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_document` | — |
-| `quirks` | `c.dom_document_quirks_mode` | — |
+| `doc` | `@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `quirks` | `dom_document_quirks_mode` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_set_quirks_mode ( dom_document * doc , dom_document_quirks_mode quirks )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_set_quirks_mode`](../document.lm2#L26481):**
+**Форма вызова [`dom_document_set_quirks_mode`](../document.lm2#L27647):**
 
 ```lm2
 document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
@@ -1610,9 +1658,7 @@ document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L462)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L462) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_e118e5a4d721a82e"></a>
@@ -1622,16 +1668,18 @@ document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `strict` | `c.bool` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `strict` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_set_strict_error_checking ( struct dom_document * doc , bool strict )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_set_strict_error_checking`](../document.lm2#L24955):**
+**Форма вызова [`dom_document_set_strict_error_checking`](../document.lm2#L34837):**
 
 ```lm2
 document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
@@ -1639,9 +1687,7 @@ document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_stric
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L387)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L387) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_d4ea939e7bf0e3f1"></a>
@@ -1651,16 +1697,18 @@ document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_stric
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `uri` | `@c.dom_string` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `uri` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_set_uri ( struct dom_document * doc , dom_string * uri )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_set_uri`](../document.lm2#L25268):**
+**Форма вызова [`dom_document_set_uri`](../document.lm2#L34850):**
 
 ```lm2
 document\dom\libdom\dom_document_set_uri(input_doc input_uri)
@@ -1668,9 +1716,7 @@ document\dom\libdom\dom_document_set_uri(input_doc input_uri)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L406)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L406) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_a3d47652c366015f"></a>
@@ -1680,16 +1726,18 @@ document\dom\libdom\dom_document_set_uri(input_doc input_uri)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `standalone` | `c.bool` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `standalone` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_set_xml_standalone ( struct dom_document * doc , bool standalone )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_set_xml_standalone`](../document.lm2#L24944):**
+**Форма вызова [`dom_document_set_xml_standalone`](../document.lm2#L34825):**
 
 ```lm2
 document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
@@ -1697,9 +1745,7 @@ document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L350)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L350) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_2a7ceae207b74be8"></a>
@@ -1709,16 +1755,18 @@ document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_5a061f32d7` | — |
-| `version` | `@c.dom_string` | — |
+| `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+| `version` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_set_xml_version ( struct dom_document * doc , dom_string * version )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_set_xml_version`](../document.lm2#L25279):**
+**Форма вызова [`dom_document_set_xml_version`](../document.lm2#L34862):**
 
 ```lm2
 document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
@@ -1726,9 +1774,7 @@ document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L368)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L368) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_2cc7b6e4246aa76e"></a>
@@ -1738,16 +1784,18 @@ document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_91ab7b5c74` | — |
+| `doc_type` | `@struct_dom_document_type` | — |
+| `result` | `@@struct_dom_namednodemap` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_type_get_entities ( struct dom_document_type * doc_type , struct dom_namednodemap * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_type_get_entities`](../document.lm2#L25351):**
+**Форма вызова [`dom_document_type_get_entities`](../document.lm2#L35271):**
 
 ```lm2
 document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
@@ -1767,16 +1815,18 @@ document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc_type` | `@struct_dom_document_type` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_type_get_internal_subset ( struct dom_document_type * doc_type , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_type_get_internal_subset`](../document.lm2#L25321):**
+**Форма вызова [`dom_document_type_get_internal_subset`](../document.lm2#L35241):**
 
 ```lm2
 document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
@@ -1796,16 +1846,18 @@ document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc_type` | `@struct_dom_document_type` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_type_get_name ( struct dom_document_type * doc_type , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_type_get_name`](../document.lm2#L25327):**
+**Форма вызова [`dom_document_type_get_name`](../document.lm2#L35247):**
 
 ```lm2
 document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
@@ -1825,16 +1877,18 @@ document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_91ab7b5c74` | — |
+| `doc_type` | `@struct_dom_document_type` | — |
+| `result` | `@@struct_dom_namednodemap` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_type_get_notations ( struct dom_document_type * doc_type , struct dom_namednodemap * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_type_get_notations`](../document.lm2#L25357):**
+**Форма вызова [`dom_document_type_get_notations`](../document.lm2#L35277):**
 
 ```lm2
 document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
@@ -1854,16 +1908,18 @@ document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc_type` | `@struct_dom_document_type` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_type_get_public_id ( struct dom_document_type * doc_type , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_type_get_public_id`](../document.lm2#L25333):**
+**Форма вызова [`dom_document_type_get_public_id`](../document.lm2#L35253):**
 
 ```lm2
 document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
@@ -1883,16 +1939,18 @@ document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc_type` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | — |
-| `result` | `@@c.dom_string` | — |
+| `doc_type` | `@struct_dom_document_type` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_document_type_get_system_id ( struct dom_document_type * doc_type , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_document_type_get_system_id`](../document.lm2#L25339):**
+**Форма вызова [`dom_document_type_get_system_id`](../document.lm2#L35259):**
 
 ```lm2
 document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
@@ -1912,17 +1970,19 @@ document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
-| `value` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+| `value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_attribute ( struct dom_element * element , dom_string * name , dom_string * * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_attribute`](../document.lm2#L25570):**
+**Форма вызова [`dom_element_get_attribute`](../document.lm2#L35466):**
 
 ```lm2
 document\dom\libdom\dom_element_get_attribute(input_element input_name input_value)
@@ -1930,9 +1990,7 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_506af204a507df65"></a>
@@ -1942,17 +2000,19 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_attribute_node ( struct dom_element * element , dom_string * name , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_attribute_node`](../document.lm2#L25469):**
+**Форма вызова [`dom_element_get_attribute_node`](../document.lm2#L35481):**
 
 ```lm2
 document\dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
@@ -1960,9 +2020,7 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_a779cd9203e83f6d"></a>
@@ -1972,18 +2030,20 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_attribute_node_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_attribute_node_ns`](../document.lm2#L25513):**
+**Форма вызова [`dom_element_get_attribute_node_ns`](../document.lm2#L35419):**
 
 ```lm2
 document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
@@ -1991,9 +2051,7 @@ document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namesp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_bb9371a2e72ae775"></a>
@@ -2003,18 +2061,20 @@ document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namesp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
-| `value` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+| `value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , dom_string * * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_attribute_ns`](../document.lm2#L25455):**
+**Форма вызова [`dom_element_get_attribute_ns`](../document.lm2#L35402):**
 
 ```lm2
 document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
@@ -2022,9 +2082,7 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_97674c07cd1f7721"></a>
@@ -2034,17 +2092,19 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `classes` | `@@@c.lwc_string` | — |
-| `n_classes` | `@c.uint32_t` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `classes` | `@@@lwc_string` | — |
+| `n_classes` | `@uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_classes ( struct dom_element * element , lwc_string * * * classes , uint32_t * n_classes )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_classes`](../document.lm2#L25658):**
+**Форма вызова [`dom_element_get_classes`](../document.lm2#L35539):**
 
 ```lm2
 document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
@@ -2052,9 +2112,7 @@ document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L327)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L327) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_e7d4e7f1bedd051d"></a>
@@ -2064,17 +2122,19 @@ document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+| `result` | `@@struct_dom_nodelist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_elements_by_tag_name ( struct dom_element * element , dom_string * name , struct dom_nodelist * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_elements_by_tag_name`](../document.lm2#L25439):**
+**Форма вызова [`dom_element_get_elements_by_tag_name`](../document.lm2#L35496):**
 
 ```lm2
 document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
@@ -2082,9 +2142,7 @@ document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_nam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_178471c2c100863d"></a>
@@ -2094,18 +2152,20 @@ document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_nam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+| `result` | `@@struct_dom_nodelist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_elements_by_tag_name_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , struct dom_nodelist * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_elements_by_tag_name_ns`](../document.lm2#L25602):**
+**Форма вызова [`dom_element_get_elements_by_tag_name_ns`](../document.lm2#L35436):**
 
 ```lm2
 document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
@@ -2113,9 +2173,7 @@ document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_55fff20364cef41d"></a>
@@ -2125,16 +2183,18 @@ document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_type_info_a27e447c4c` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `result` | `@@struct_dom_type_info` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_schema_type_info ( struct dom_element * element , struct dom_type_info * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_schema_type_info`](../document.lm2#L25425):**
+**Форма вызова [`dom_element_get_schema_type_info`](../document.lm2#L35552):**
 
 ```lm2
 document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
@@ -2142,9 +2202,7 @@ document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L282)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L282) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_f891be09c8fdb3a9"></a>
@@ -2154,16 +2212,18 @@ document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_get_tag_name ( struct dom_element * element , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_get_tag_name`](../document.lm2#L25670):**
+**Форма вызова [`dom_element_get_tag_name`](../document.lm2#L35524):**
 
 ```lm2
 document\dom\libdom\dom_element_get_tag_name(input_element input_name)
@@ -2171,9 +2231,7 @@ document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L101)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L101) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_1e133bc47d52fd59"></a>
@@ -2183,17 +2241,19 @@ document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
-| `result` | `@c.bool` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_has_attribute ( struct dom_element * element , dom_string * name , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_has_attribute`](../document.lm2#L25497):**
+**Форма вызова [`dom_element_has_attribute`](../document.lm2#L35451):**
 
 ```lm2
 document\dom\libdom\dom_element_has_attribute(input_element input_name input_result)
@@ -2201,9 +2261,7 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_2a1592bf093689cb"></a>
@@ -2213,18 +2271,20 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
-| `result` | `@c.bool` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_has_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_has_attribute_ns`](../document.lm2#L25586):**
+**Форма вызова [`dom_element_has_attribute_ns`](../document.lm2#L35385):**
 
 ```lm2
 document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
@@ -2232,9 +2292,7 @@ document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_d6bc549fae862c4b"></a>
@@ -2244,17 +2302,19 @@ document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.lwc_string` | — |
-| `match` | `@c.bool` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@lwc_string` | — |
+| `match` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_has_class ( struct dom_element * element , lwc_string * name , bool * match )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_has_class`](../document.lm2#L25483):**
+**Форма вызова [`dom_element_has_class`](../document.lm2#L35511):**
 
 ```lm2
 document\dom\libdom\dom_element_has_class(input_element input_name input_match)
@@ -2262,9 +2322,7 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L338)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L338) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_fab0ecfb28b3dca3"></a>
@@ -2274,9 +2332,11 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_element` | Элемент, который следует учитывать |
-| `name` | `@c.lwc_string` | Имя узла для поиска |
-| `ancestor` | `@@c.dom_element` | pointer на место получения узла. |
+| `element` | `@dom_element` | Элемент, который следует учитывать |
+| `name` | `@lwc_string` | Имя узла для поиска |
+| `ancestor` | `@@dom_element` | pointer на место получения узла. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_element_named_ancestor_node ( dom_element * element , lwc_string * name , dom_element * * ancestor )
@@ -2290,7 +2350,7 @@ function для реализации некоторых callback выбора li
 
 **Результат:** DOM_NO_ERR.
 
-**Форма вызова [`dom_element_named_ancestor_node`](../document.lm2#L26511):**
+**Форма вызова [`dom_element_named_ancestor_node`](../document.lm2#L27678):**
 
 ```lm2
 document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
@@ -2308,9 +2368,11 @@ document\dom\libdom\dom_element_named_ancestor_node(input_element input_name inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_element` | Элемент, который следует учитывать |
-| `name` | `@c.lwc_string` | Имя узла для поиска |
-| `parent` | `@@c.dom_element` | pointer на местоположение для получения pointer узла |
+| `element` | `@dom_element` | Элемент, который следует учитывать |
+| `name` | `@lwc_string` | Имя узла для поиска |
+| `parent` | `@@dom_element` | pointer на местоположение для получения pointer узла |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string * name , dom_element * * parent )
@@ -2322,7 +2384,7 @@ dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string
 
 **Результат:** DOM_NO_ERR.
 
-**Форма вызова [`dom_element_named_parent_node`](../document.lm2#L26526):**
+**Форма вызова [`dom_element_named_parent_node`](../document.lm2#L27693):**
 
 ```lm2
 document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
@@ -2340,8 +2402,10 @@ document\dom\libdom\dom_element_named_parent_node(input_element input_name input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_element` | Элемент, который следует учитывать |
-| `parent` | `@@c.dom_element` | pointer на местоположение для получения pointer узла |
+| `element` | `@dom_element` | Элемент, который следует учитывать |
+| `parent` | `@@dom_element` | pointer на местоположение для получения pointer узла |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_element_parent_node ( dom_element * element , dom_element * * parent )
@@ -2353,7 +2417,7 @@ dom_exception dom_element_parent_node ( dom_element * element , dom_element * * 
 
 **Результат:** DOM_NO_ERR.
 
-**Форма вызова [`dom_element_parent_node`](../document.lm2#L26540):**
+**Форма вызова [`dom_element_parent_node`](../document.lm2#L27707):**
 
 ```lm2
 document\dom\libdom\dom_element_parent_node(input_element input_parent)
@@ -2371,16 +2435,18 @@ document\dom\libdom\dom_element_parent_node(input_element input_parent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_remove_attribute ( struct dom_element * element , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_remove_attribute`](../document.lm2#L25614):**
+**Форма вызова [`dom_element_remove_attribute`](../document.lm2#L35290):**
 
 ```lm2
 document\dom\libdom\dom_element_remove_attribute(input_element input_name)
@@ -2388,9 +2454,7 @@ document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_77a855e42aa6513a"></a>
@@ -2400,17 +2464,19 @@ document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_remove_attribute_node ( struct dom_element * element , struct dom_attr * attr , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_remove_attribute_node`](../document.lm2#L25399):**
+**Форма вызова [`dom_element_remove_attribute_node`](../document.lm2#L35582):**
 
 ```lm2
 document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
@@ -2418,9 +2484,7 @@ document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L161)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L161) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_4610e6cd31d21006"></a>
@@ -2430,17 +2494,19 @@ document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_remove_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_remove_attribute_ns`](../document.lm2#L25556):**
+**Форма вызова [`dom_element_remove_attribute_ns`](../document.lm2#L35334):**
 
 ```lm2
 document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
@@ -2448,9 +2514,7 @@ document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespac
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_0d065530cba1f768"></a>
@@ -2460,17 +2524,19 @@ document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
-| `value` | `@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_attribute ( struct dom_element * element , dom_string * name , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_attribute`](../document.lm2#L25543):**
+**Форма вызова [`dom_element_set_attribute`](../document.lm2#L35320):**
 
 ```lm2
 document\dom\libdom\dom_element_set_attribute(input_element input_name input_value)
@@ -2478,9 +2544,7 @@ document\dom\libdom\dom_element_set_attribute(input_element input_name input_val
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_b4802ee0d0c1a0a1"></a>
@@ -2490,17 +2554,19 @@ document\dom\libdom\dom_element_set_attribute(input_element input_name input_val
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_attribute_node ( struct dom_element * element , struct dom_attr * attr , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_attribute_node`](../document.lm2#L25406):**
+**Форма вызова [`dom_element_set_attribute_node`](../document.lm2#L35590):**
 
 ```lm2
 document\dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
@@ -2508,9 +2574,7 @@ document\dom\libdom\dom_element_set_attribute_node(input_element input_attr inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L150)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L150) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_d754cc492c3e88c7"></a>
@@ -2520,17 +2584,19 @@ document\dom\libdom\dom_element_set_attribute_node(input_element input_attr inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_905956849f` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `attr` | `@struct_dom_attr` | — |
+| `result` | `@@struct_dom_attr` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_attribute_node_ns ( struct dom_element * element , struct dom_attr * attr , struct dom_attr * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_attribute_node_ns`](../document.lm2#L25413):**
+**Форма вызова [`dom_element_set_attribute_node_ns`](../document.lm2#L35598):**
 
 ```lm2
 document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
@@ -2538,9 +2604,7 @@ document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L237)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L237) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_d1b23f59e8844280"></a>
@@ -2550,18 +2614,20 @@ document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `qname` | `@c.dom_string` | — |
-| `value` | `@c.dom_string` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `qname` | `@dom_string` | — |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * qname , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_attribute_ns`](../document.lm2#L25644):**
+**Форма вызова [`dom_element_set_attribute_ns`](../document.lm2#L35368):**
 
 ```lm2
 document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
@@ -2569,9 +2635,7 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_85765c2336835ef0"></a>
@@ -2581,17 +2645,19 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `name` | `@c.dom_string` | — |
-| `is_id` | `c.bool` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `name` | `@dom_string` | — |
+| `is_id` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_id_attribute ( struct dom_element * element , dom_string * name , bool is_id )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_id_attribute`](../document.lm2#L25628):**
+**Форма вызова [`dom_element_set_id_attribute`](../document.lm2#L35305):**
 
 ```lm2
 document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
@@ -2599,9 +2665,7 @@ document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_be09fde8d9fc661d"></a>
@@ -2611,17 +2675,19 @@ document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `id_attr` | `c.lmx_netsurf_extra_libdom_struct_dom_attr_b707eeccb8` | — |
-| `is_id` | `c.bool` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `id_attr` | `@struct_dom_attr` | — |
+| `is_id` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_id_attribute_node ( struct dom_element * element , struct dom_attr * id_attr , bool is_id )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_id_attribute_node`](../document.lm2#L25385):**
+**Форма вызова [`dom_element_set_id_attribute_node`](../document.lm2#L35567):**
 
 ```lm2
 document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
@@ -2629,9 +2695,7 @@ document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_att
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L315)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L315) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_31ec81eed244b2f3"></a>
@@ -2641,18 +2705,20 @@ document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_att
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `namespace` | `@c.dom_string` | — |
-| `localname` | `@c.dom_string` | — |
-| `is_id` | `c.bool` | — |
+| `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `namespace` | `@dom_string` | — |
+| `localname` | `@dom_string` | — |
+| `is_id` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_element_set_id_attribute_ns ( struct dom_element * element , dom_string * namespace , dom_string * localname , bool is_id )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_element_set_id_attribute_ns`](../document.lm2#L25529):**
+**Форма вызова [`dom_element_set_id_attribute_ns`](../document.lm2#L35351):**
 
 ```lm2
 document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
@@ -2660,9 +2726,7 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_536dc7fd13111ce2"></a>
@@ -2672,9 +2736,11 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `c.handle_event` | function событий |
+| `handler` | `handle_event` | function событий |
 | `pw` | `@` | Частные данные |
-| `listener` | `@@c.dom_event_listener` | Возвращенный EventListener |
+| `listener` | `@@dom_event_listener` | Возвращенный EventListener |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom_event_listener * * listener )
@@ -2684,7 +2750,7 @@ dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory.
 
-**Форма вызова [`dom_event_listener_create`](../document.lm2#L24589):**
+**Форма вызова [`dom_event_listener_create`](../document.lm2#L27498):**
 
 ```lm2
 document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
@@ -2702,7 +2768,7 @@ document\dom\libdom\dom_event_listener_create(input_handler input_pw input_liste
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `listener` | `@c.dom_event_listener` | object EventListener |
+| `listener` | `@dom_event_listener` | object EventListener |
 
 ```c
 void dom_event_listener_ref ( dom_event_listener * listener )
@@ -2710,9 +2776,9 @@ void dom_event_listener_ref ( dom_event_listener * listener )
 
 Заявить новую ссылку на object прослушивателя
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_event_listener_ref`](../document.lm2#L33510):**
+**Форма вызова [`dom_event_listener_ref`](../document.lm2#L36465):**
 
 ```lm2
 document\dom\libdom\dom_event_listener_ref(input_listener)
@@ -2730,7 +2796,7 @@ document\dom\libdom\dom_event_listener_ref(input_listener)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `listener` | `@c.dom_event_listener` | object EventListener |
+| `listener` | `@dom_event_listener` | object EventListener |
 
 ```c
 void dom_event_listener_unref ( dom_event_listener * listener )
@@ -2738,9 +2804,9 @@ void dom_event_listener_unref ( dom_event_listener * listener )
 
 Освободите ссылку на object прослушивателя
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_event_listener_unref`](../document.lm2#L33516):**
+**Форма вызова [`dom_event_listener_unref`](../document.lm2#L36471):**
 
 ```lm2
 document\dom\libdom\dom_event_listener_unref(input_listener)
@@ -2758,18 +2824,20 @@ document\dom\libdom\dom_event_listener_unref(input_listener)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@c.dom_event_target` | — |
-| `type` | `@c.dom_string` | — |
-| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
-| `capture` | `c.bool` | — |
+| `et` | `@dom_event_target` | — |
+| `type` | `@dom_string` | — |
+| `listener` | `@struct_dom_event_listener` | — |
+| `capture` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_event_target_add_event_listener ( dom_event_target * et , dom_string * type , struct dom_event_listener * listener , bool capture )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_event_target_add_event_listener`](../document.lm2#L26570):**
+**Форма вызова [`dom_event_target_add_event_listener`](../document.lm2#L27750):**
 
 ```lm2
 document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
@@ -2789,19 +2857,21 @@ document\dom\libdom\dom_event_target_add_event_listener(input_et input_type inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@c.dom_event_target` | — |
-| `namespace` | `@c.dom_string` | — |
-| `type` | `@c.dom_string` | — |
-| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
-| `capture` | `c.bool` | — |
+| `et` | `@dom_event_target` | — |
+| `namespace` | `@dom_string` | — |
+| `type` | `@dom_string` | — |
+| `listener` | `@struct_dom_event_listener` | — |
+| `capture` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_event_target_add_event_listener_ns ( dom_event_target * et , dom_string * namespace , dom_string * type , struct dom_event_listener * listener , bool capture )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_event_target_add_event_listener_ns`](../document.lm2#L26596):**
+**Форма вызова [`dom_event_target_add_event_listener_ns`](../document.lm2#L27725):**
 
 ```lm2
 document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
@@ -2821,17 +2891,19 @@ document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namesp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@c.dom_event_target` | — |
-| `evt` | `c.lmx_netsurf_extra_libdom_struct_dom_event_bb409e89d5` | — |
-| `success` | `@c.bool` | — |
+| `et` | `@dom_event_target` | — |
+| `evt` | `@struct_dom_event` | — |
+| `success` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_event_target_dispatch_event ( dom_event_target * et , struct dom_event * evt , bool * success )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_event_target_dispatch_event`](../document.lm2#L26554):**
+**Форма вызова [`dom_event_target_dispatch_event`](../document.lm2#L27772):**
 
 ```lm2
 document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
@@ -2851,18 +2923,20 @@ document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_suc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@c.dom_event_target` | — |
-| `type` | `@c.dom_string` | — |
-| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
-| `capture` | `c.bool` | — |
+| `et` | `@dom_event_target` | — |
+| `type` | `@dom_string` | — |
+| `listener` | `@struct_dom_event_listener` | — |
+| `capture` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_event_target_remove_event_listener ( dom_event_target * et , dom_string * type , struct dom_event_listener * listener , bool capture )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_event_target_remove_event_listener`](../document.lm2#L26578):**
+**Форма вызова [`dom_event_target_remove_event_listener`](../document.lm2#L27758):**
 
 ```lm2
 document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
@@ -2882,19 +2956,21 @@ document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `et` | `@c.dom_event_target` | — |
-| `namespace` | `@c.dom_string` | — |
-| `type` | `@c.dom_string` | — |
-| `listener` | `c.lmx_netsurf_extra_libdom_struct_dom_event_listener_0b9464a13d` | — |
-| `capture` | `c.bool` | — |
+| `et` | `@dom_event_target` | — |
+| `namespace` | `@dom_string` | — |
+| `type` | `@dom_string` | — |
+| `listener` | `@struct_dom_event_listener` | — |
+| `capture` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_event_target_remove_event_listener_ns ( dom_event_target * et , dom_string * namespace , dom_string * type , struct dom_event_listener * listener , bool capture )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_event_target_remove_event_listener_ns`](../document.lm2#L26605):**
+**Форма вызова [`dom_event_target_remove_event_listener_ns`](../document.lm2#L27734):**
 
 ```lm2
 document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
@@ -2914,7 +2990,9 @@ document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_nam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_anchor_element` | object формы |
+| `ele` | `@dom_html_anchor_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
@@ -2924,7 +3002,7 @@ dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_anchor_element_blur`](../document.lm2#L33528):**
+**Форма вызова [`dom_html_anchor_element_blur`](../document.lm2#L36483):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_blur(input_ele)
@@ -2942,7 +3020,9 @@ document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_anchor_element` | object формы |
+| `ele` | `@dom_html_anchor_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
@@ -2952,7 +3032,7 @@ dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_anchor_element_focus`](../document.lm2#L33535):**
+**Форма вызова [`dom_html_anchor_element_focus`](../document.lm2#L36490):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_focus(input_ele)
@@ -2970,16 +3050,18 @@ document\dom\libdom\dom_html_anchor_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_access_key ( dom_html_anchor_element * anchor , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_access_key`](../document.lm2#L26763):**
+**Форма вызова [`dom_html_anchor_element_get_access_key`](../document.lm2#L27918):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
@@ -2999,16 +3081,18 @@ document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `charset` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `charset` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_charset ( dom_html_anchor_element * anchor , dom_string * * charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_charset`](../document.lm2#L26774):**
+**Форма вызова [`dom_html_anchor_element_get_charset`](../document.lm2#L27929):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
@@ -3028,16 +3112,18 @@ document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_chars
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `coords` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `coords` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_coords ( dom_html_anchor_element * anchor , dom_string * * coords )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_coords`](../document.lm2#L26785):**
+**Форма вызова [`dom_html_anchor_element_get_coords`](../document.lm2#L27940):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
@@ -3057,16 +3143,18 @@ document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `href` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `href` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_href ( dom_html_anchor_element * anchor , dom_string * * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_href`](../document.lm2#L26796):**
+**Форма вызова [`dom_html_anchor_element_get_href`](../document.lm2#L27951):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
@@ -3086,16 +3174,18 @@ document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `hreflang` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `hreflang` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_hreflang ( dom_html_anchor_element * anchor , dom_string * * hreflang )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_hreflang`](../document.lm2#L26807):**
+**Форма вызова [`dom_html_anchor_element_get_hreflang`](../document.lm2#L27962):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
@@ -3115,16 +3205,18 @@ document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_href
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_name ( dom_html_anchor_element * anchor , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_name`](../document.lm2#L26818):**
+**Форма вызова [`dom_html_anchor_element_get_name`](../document.lm2#L27973):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
@@ -3144,16 +3236,18 @@ document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `rel` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `rel` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_rel ( dom_html_anchor_element * anchor , dom_string * * rel )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_rel`](../document.lm2#L26829):**
+**Форма вызова [`dom_html_anchor_element_get_rel`](../document.lm2#L27984):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
@@ -3173,16 +3267,18 @@ document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `rev` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `rev` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_rev ( dom_html_anchor_element * anchor , dom_string * * rev )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_rev`](../document.lm2#L26840):**
+**Форма вызова [`dom_html_anchor_element_get_rev`](../document.lm2#L27995):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
@@ -3202,16 +3298,18 @@ document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `shape` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `shape` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_shape ( dom_html_anchor_element * anchor , dom_string * * shape )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_shape`](../document.lm2#L26851):**
+**Форма вызова [`dom_html_anchor_element_get_shape`](../document.lm2#L28006):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
@@ -3231,16 +3329,18 @@ document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `tab_index` | `@c.int32_t` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `tab_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_tab_index ( dom_html_anchor_element * anchor , int32_t * tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_tab_index`](../document.lm2#L26751):**
+**Форма вызова [`dom_html_anchor_element_get_tab_index`](../document.lm2#L27906):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
@@ -3260,16 +3360,18 @@ document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `target` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `target` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_target ( dom_html_anchor_element * anchor , dom_string * * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_target`](../document.lm2#L26862):**
+**Форма вызова [`dom_html_anchor_element_get_target`](../document.lm2#L28017):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
@@ -3289,16 +3391,18 @@ document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_get_type ( dom_html_anchor_element * anchor , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_get_type`](../document.lm2#L26873):**
+**Форма вызова [`dom_html_anchor_element_get_type`](../document.lm2#L28028):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
@@ -3318,16 +3422,18 @@ document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_access_key ( dom_html_anchor_element * anchor , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_access_key`](../document.lm2#L26629):**
+**Форма вызова [`dom_html_anchor_element_set_access_key`](../document.lm2#L27784):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
@@ -3347,16 +3453,18 @@ document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `charset` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `charset` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_charset ( dom_html_anchor_element * anchor , dom_string * charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_charset`](../document.lm2#L26640):**
+**Форма вызова [`dom_html_anchor_element_set_charset`](../document.lm2#L27795):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
@@ -3376,16 +3484,18 @@ document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_chars
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `coords` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `coords` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_coords ( dom_html_anchor_element * anchor , dom_string * coords )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_coords`](../document.lm2#L26651):**
+**Форма вызова [`dom_html_anchor_element_set_coords`](../document.lm2#L27806):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
@@ -3405,16 +3515,18 @@ document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `href` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `href` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_href ( dom_html_anchor_element * anchor , dom_string * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_href`](../document.lm2#L26662):**
+**Форма вызова [`dom_html_anchor_element_set_href`](../document.lm2#L27817):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
@@ -3434,16 +3546,18 @@ document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `hreflang` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `hreflang` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_hreflang ( dom_html_anchor_element * anchor , dom_string * hreflang )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_hreflang`](../document.lm2#L26673):**
+**Форма вызова [`dom_html_anchor_element_set_hreflang`](../document.lm2#L27828):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
@@ -3463,16 +3577,18 @@ document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_href
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `name` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_name ( dom_html_anchor_element * anchor , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_name`](../document.lm2#L26684):**
+**Форма вызова [`dom_html_anchor_element_set_name`](../document.lm2#L27839):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
@@ -3492,16 +3608,18 @@ document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `rel` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `rel` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_rel ( dom_html_anchor_element * anchor , dom_string * rel )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_rel`](../document.lm2#L26695):**
+**Форма вызова [`dom_html_anchor_element_set_rel`](../document.lm2#L27850):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
@@ -3521,16 +3639,18 @@ document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `rev` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `rev` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_rev ( dom_html_anchor_element * anchor , dom_string * rev )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_rev`](../document.lm2#L26706):**
+**Форма вызова [`dom_html_anchor_element_set_rev`](../document.lm2#L27861):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
@@ -3550,16 +3670,18 @@ document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `shape` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `shape` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_shape ( dom_html_anchor_element * anchor , dom_string * shape )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_shape`](../document.lm2#L26717):**
+**Форма вызова [`dom_html_anchor_element_set_shape`](../document.lm2#L27872):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
@@ -3579,16 +3701,18 @@ document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `tab_index` | `c.uint32_t` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `tab_index` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_tab_index ( dom_html_anchor_element * anchor , uint32_t tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_tab_index`](../document.lm2#L26617):**
+**Форма вызова [`dom_html_anchor_element_set_tab_index`](../document.lm2#L28040):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
@@ -3608,16 +3732,18 @@ document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `target` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `target` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_target ( dom_html_anchor_element * anchor , dom_string * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_target`](../document.lm2#L26728):**
+**Форма вызова [`dom_html_anchor_element_set_target`](../document.lm2#L27883):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
@@ -3637,16 +3763,18 @@ document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@c.dom_html_anchor_element` | — |
-| `type` | `@c.dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_anchor_element_set_type ( dom_html_anchor_element * anchor , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_anchor_element_set_type`](../document.lm2#L26739):**
+**Форма вызова [`dom_html_anchor_element_set_type`](../document.lm2#L27894):**
 
 ```lm2
 document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
@@ -3666,16 +3794,18 @@ document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_align ( dom_html_applet_element * applet , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_align`](../document.lm2#L27031):**
+**Форма вызова [`dom_html_applet_element_get_align`](../document.lm2#L28175):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
@@ -3695,16 +3825,18 @@ document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `alt` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `alt` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_alt ( dom_html_applet_element * applet , dom_string * * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_alt`](../document.lm2#L27042):**
+**Форма вызова [`dom_html_applet_element_get_alt`](../document.lm2#L28186):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
@@ -3724,16 +3856,18 @@ document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `archive` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `archive` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_archive ( dom_html_applet_element * applet , dom_string * * archive )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_archive`](../document.lm2#L27053):**
+**Форма вызова [`dom_html_applet_element_get_archive`](../document.lm2#L28197):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
@@ -3753,16 +3887,18 @@ document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `code` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `code` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_code ( dom_html_applet_element * applet , dom_string * * code )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_code`](../document.lm2#L27075):**
+**Форма вызова [`dom_html_applet_element_get_code`](../document.lm2#L28219):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
@@ -3782,16 +3918,18 @@ document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `code_base` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `code_base` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_code_base ( dom_html_applet_element * applet , dom_string * * code_base )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_code_base`](../document.lm2#L27064):**
+**Форма вызова [`dom_html_applet_element_get_code_base`](../document.lm2#L28208):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
@@ -3811,16 +3949,18 @@ document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `height` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `height` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_height ( dom_html_applet_element * applet , dom_string * * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_height`](../document.lm2#L27086):**
+**Форма вызова [`dom_html_applet_element_get_height`](../document.lm2#L28230):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
@@ -3840,16 +3980,18 @@ document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `hspace` | `@c.int32_t` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `hspace` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_hspace ( dom_html_applet_element * applet , int32_t * hspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_hspace`](../document.lm2#L27008):**
+**Форма вызова [`dom_html_applet_element_get_hspace`](../document.lm2#L28152):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
@@ -3869,16 +4011,18 @@ document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_name ( dom_html_applet_element * applet , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_name`](../document.lm2#L27097):**
+**Форма вызова [`dom_html_applet_element_get_name`](../document.lm2#L28241):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
@@ -3898,16 +4042,18 @@ document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `object` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `object` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_object ( dom_html_applet_element * applet , dom_string * * object )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_object`](../document.lm2#L27108):**
+**Форма вызова [`dom_html_applet_element_get_object`](../document.lm2#L28252):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
@@ -3927,16 +4073,18 @@ document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `vspace` | `@c.int32_t` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `vspace` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_vspace ( dom_html_applet_element * applet , int32_t * vspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_vspace`](../document.lm2#L27019):**
+**Форма вызова [`dom_html_applet_element_get_vspace`](../document.lm2#L28163):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
@@ -3956,16 +4104,18 @@ document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_get_width ( dom_html_applet_element * applet , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_get_width`](../document.lm2#L27119):**
+**Форма вызова [`dom_html_applet_element_get_width`](../document.lm2#L28263):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
@@ -3985,16 +4135,18 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `align` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_align ( dom_html_applet_element * applet , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_align`](../document.lm2#L26908):**
+**Форма вызова [`dom_html_applet_element_set_align`](../document.lm2#L28052):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
@@ -4014,16 +4166,18 @@ document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `alt` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `alt` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_alt ( dom_html_applet_element * applet , dom_string * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_alt`](../document.lm2#L26919):**
+**Форма вызова [`dom_html_applet_element_set_alt`](../document.lm2#L28063):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
@@ -4043,16 +4197,18 @@ document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `archive` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `archive` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_archive ( dom_html_applet_element * applet , dom_string * archive )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_archive`](../document.lm2#L26930):**
+**Форма вызова [`dom_html_applet_element_set_archive`](../document.lm2#L28074):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
@@ -4072,16 +4228,18 @@ document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `code` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `code` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_code ( dom_html_applet_element * applet , dom_string * code )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_code`](../document.lm2#L26952):**
+**Форма вызова [`dom_html_applet_element_set_code`](../document.lm2#L28096):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
@@ -4101,16 +4259,18 @@ document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `code_base` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `code_base` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_code_base ( dom_html_applet_element * applet , dom_string * code_base )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_code_base`](../document.lm2#L26941):**
+**Форма вызова [`dom_html_applet_element_set_code_base`](../document.lm2#L28085):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
@@ -4130,16 +4290,18 @@ document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `height` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `height` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_height ( dom_html_applet_element * applet , dom_string * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_height`](../document.lm2#L26963):**
+**Форма вызова [`dom_html_applet_element_set_height`](../document.lm2#L28107):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
@@ -4159,16 +4321,18 @@ document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `hspace` | `c.uint32_t` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `hspace` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_hspace ( dom_html_applet_element * applet , uint32_t hspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_hspace`](../document.lm2#L26885):**
+**Форма вызова [`dom_html_applet_element_set_hspace`](../document.lm2#L28275):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
@@ -4188,16 +4352,18 @@ document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `name` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_name ( dom_html_applet_element * applet , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_name`](../document.lm2#L26974):**
+**Форма вызова [`dom_html_applet_element_set_name`](../document.lm2#L28118):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
@@ -4217,16 +4383,18 @@ document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `object` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `object` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_object ( dom_html_applet_element * applet , dom_string * object )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_object`](../document.lm2#L26985):**
+**Форма вызова [`dom_html_applet_element_set_object`](../document.lm2#L28129):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
@@ -4246,16 +4414,18 @@ document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `vspace` | `c.uint32_t` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `vspace` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_vspace ( dom_html_applet_element * applet , uint32_t vspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_vspace`](../document.lm2#L26896):**
+**Форма вызова [`dom_html_applet_element_set_vspace`](../document.lm2#L28286):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
@@ -4275,16 +4445,18 @@ document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@c.dom_html_applet_element` | — |
-| `width` | `@c.dom_string` | — |
+| `applet` | `@dom_html_applet_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_applet_element_set_width ( dom_html_applet_element * applet , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_applet_element_set_width`](../document.lm2#L26996):**
+**Форма вызова [`dom_html_applet_element_set_width`](../document.lm2#L28140):**
 
 ```lm2
 document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
@@ -4304,16 +4476,18 @@ document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_access_key ( dom_html_area_element * area , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_get_access_key`](../document.lm2#L27254):**
+**Форма вызова [`dom_html_area_element_get_access_key`](../document.lm2#L28407):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
@@ -4333,16 +4507,18 @@ document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `alt` | `@@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `alt` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_alt ( dom_html_area_element * area , dom_string * * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_get_alt`](../document.lm2#L27265):**
+**Форма вызова [`dom_html_area_element_get_alt`](../document.lm2#L28418):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
@@ -4362,16 +4538,18 @@ document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `coords` | `@@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `coords` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_coords ( dom_html_area_element * area , dom_string * * coords )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_get_coords`](../document.lm2#L27276):**
+**Форма вызова [`dom_html_area_element_get_coords`](../document.lm2#L28429):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
@@ -4391,16 +4569,18 @@ document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `href` | `@@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `href` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_href ( dom_html_area_element * area , dom_string * * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_get_href`](../document.lm2#L27287):**
+**Форма вызова [`dom_html_area_element_get_href`](../document.lm2#L28440):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
@@ -4420,8 +4600,10 @@ document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_area_element` | object dom_html_area_element |
-| `no_href` | `@c.bool` | Статус |
+| `ele` | `@dom_html_area_element` | object dom_html_area_element |
+| `no_href` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , bool * no_href )
@@ -4431,7 +4613,7 @@ dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_area_element_get_no_href`](../document.lm2#L27161):**
+**Форма вызова [`dom_html_area_element_get_no_href`](../document.lm2#L28395):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
@@ -4449,16 +4631,18 @@ document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `shape` | `@@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `shape` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_shape ( dom_html_area_element * area , dom_string * * shape )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_get_shape`](../document.lm2#L27298):**
+**Форма вызова [`dom_html_area_element_get_shape`](../document.lm2#L28451):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
@@ -4478,8 +4662,10 @@ document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `tab_index` | `@c.int32_t` | — |
+| `area` | `@dom_html_area_element` | — |
+| `tab_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area , int32_t * tab_index )
@@ -4489,7 +4675,7 @@ dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_area_element_get_tab_index`](../document.lm2#L27242):**
+**Форма вызова [`dom_html_area_element_get_tab_index`](../document.lm2#L28381):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
@@ -4507,16 +4693,18 @@ document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `target` | `@@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `target` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_get_target ( dom_html_area_element * area , dom_string * * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_get_target`](../document.lm2#L27309):**
+**Форма вызова [`dom_html_area_element_get_target`](../document.lm2#L28462):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
@@ -4536,16 +4724,18 @@ document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_access_key ( dom_html_area_element * area , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_set_access_key`](../document.lm2#L27173):**
+**Форма вызова [`dom_html_area_element_set_access_key`](../document.lm2#L28312):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
@@ -4565,16 +4755,18 @@ document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `alt` | `@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `alt` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_alt ( dom_html_area_element * area , dom_string * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_set_alt`](../document.lm2#L27184):**
+**Форма вызова [`dom_html_area_element_set_alt`](../document.lm2#L28323):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
@@ -4594,16 +4786,18 @@ document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `coords` | `@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `coords` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_coords ( dom_html_area_element * area , dom_string * coords )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_set_coords`](../document.lm2#L27195):**
+**Форма вызова [`dom_html_area_element_set_coords`](../document.lm2#L28334):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
@@ -4623,16 +4817,18 @@ document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `href` | `@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `href` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_href ( dom_html_area_element * area , dom_string * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_set_href`](../document.lm2#L27206):**
+**Форма вызова [`dom_html_area_element_set_href`](../document.lm2#L28345):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
@@ -4652,8 +4848,10 @@ document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_area_element` | object dom_html_area_element |
-| `no_href` | `c.bool` | Статус |
+| `ele` | `@dom_html_area_element` | object dom_html_area_element |
+| `no_href` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , bool no_href )
@@ -4663,7 +4861,7 @@ dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_area_element_set_no_href`](../document.lm2#L27133):**
+**Форма вызова [`dom_html_area_element_set_no_href`](../document.lm2#L28300):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
@@ -4681,16 +4879,18 @@ document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `shape` | `@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `shape` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_shape ( dom_html_area_element * area , dom_string * shape )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_set_shape`](../document.lm2#L27217):**
+**Форма вызова [`dom_html_area_element_set_shape`](../document.lm2#L28356):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
@@ -4710,8 +4910,10 @@ document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `tab_index` | `c.uint32_t` | — |
+| `area` | `@dom_html_area_element` | — |
+| `tab_index` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area , uint32_t tab_index )
@@ -4721,7 +4923,7 @@ dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_area_element_set_tab_index`](../document.lm2#L27147):**
+**Форма вызова [`dom_html_area_element_set_tab_index`](../document.lm2#L28476):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
@@ -4739,16 +4941,18 @@ document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@c.dom_html_area_element` | — |
-| `target` | `@c.dom_string` | — |
+| `area` | `@dom_html_area_element` | — |
+| `target` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_area_element_set_target ( dom_html_area_element * area , dom_string * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_area_element_set_target`](../document.lm2#L27228):**
+**Форма вызова [`dom_html_area_element_set_target`](../document.lm2#L28367):**
 
 ```lm2
 document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
@@ -4768,16 +4972,18 @@ document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_element` | — |
-| `href` | `@@c.dom_string` | — |
+| `element` | `@dom_html_base_element` | — |
+| `href` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_element_get_href ( dom_html_base_element * element , dom_string * * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_element_get_href`](../document.lm2#L27344):**
+**Форма вызова [`dom_html_base_element_get_href`](../document.lm2#L28511):**
 
 ```lm2
 document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
@@ -4797,16 +5003,18 @@ document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_element` | — |
-| `target` | `@@c.dom_string` | — |
+| `element` | `@dom_html_base_element` | — |
+| `target` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_element_get_target ( dom_html_base_element * element , dom_string * * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_element_get_target`](../document.lm2#L27355):**
+**Форма вызова [`dom_html_base_element_get_target`](../document.lm2#L28522):**
 
 ```lm2
 document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
@@ -4826,16 +5034,18 @@ document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_element` | — |
-| `href` | `@c.dom_string` | — |
+| `element` | `@dom_html_base_element` | — |
+| `href` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_element_set_href ( dom_html_base_element * element , dom_string * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_element_set_href`](../document.lm2#L27321):**
+**Форма вызова [`dom_html_base_element_set_href`](../document.lm2#L28488):**
 
 ```lm2
 document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
@@ -4855,16 +5065,18 @@ document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_element` | — |
-| `target` | `@c.dom_string` | — |
+| `element` | `@dom_html_base_element` | — |
+| `target` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_element_set_target ( dom_html_base_element * element , dom_string * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_element_set_target`](../document.lm2#L27332):**
+**Форма вызова [`dom_html_base_element_set_target`](../document.lm2#L28499):**
 
 ```lm2
 document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
@@ -4884,16 +5096,18 @@ document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_font_element` | — |
-| `color` | `@@c.dom_string` | — |
+| `element` | `@dom_html_base_font_element` | — |
+| `color` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_font_element_get_color ( dom_html_base_font_element * element , dom_string * * color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_font_element_get_color`](../document.lm2#L27416):**
+**Форма вызова [`dom_html_base_font_element_get_color`](../document.lm2#L28570):**
 
 ```lm2
 document\dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
@@ -4913,16 +5127,18 @@ document\dom\libdom\dom_html_base_font_element_get_color(input_element input_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_font_element` | — |
-| `face` | `@@c.dom_string` | — |
+| `element` | `@dom_html_base_font_element` | — |
+| `face` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_font_element_get_face ( dom_html_base_font_element * element , dom_string * * face )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_font_element_get_face`](../document.lm2#L27427):**
+**Форма вызова [`dom_html_base_font_element_get_face`](../document.lm2#L28581):**
 
 ```lm2
 document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
@@ -4942,8 +5158,10 @@ document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_font_element` | object dom_html_base_font_element |
-| `size` | `@c.int32_t` | — |
+| `element` | `@dom_html_base_font_element` | object dom_html_base_font_element |
+| `size` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element * element , int32_t * size )
@@ -4951,9 +5169,9 @@ dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element *
 
 Получить свойство ширины
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_font_element_get_size`](../document.lm2#L27404):**
+**Форма вызова [`dom_html_base_font_element_get_size`](../document.lm2#L28558):**
 
 ```lm2
 document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
@@ -4971,16 +5189,18 @@ document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_font_element` | — |
-| `color` | `@c.dom_string` | — |
+| `element` | `@dom_html_base_font_element` | — |
+| `color` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_font_element_set_color ( dom_html_base_font_element * element , dom_string * color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_font_element_set_color`](../document.lm2#L27380):**
+**Форма вызова [`dom_html_base_font_element_set_color`](../document.lm2#L28534):**
 
 ```lm2
 document\dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
@@ -5000,16 +5220,18 @@ document\dom\libdom\dom_html_base_font_element_set_color(input_element input_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_font_element` | — |
-| `face` | `@c.dom_string` | — |
+| `element` | `@dom_html_base_font_element` | — |
+| `face` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_font_element_set_face ( dom_html_base_font_element * element , dom_string * face )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_font_element_set_face`](../document.lm2#L27391):**
+**Форма вызова [`dom_html_base_font_element_set_face`](../document.lm2#L28545):**
 
 ```lm2
 document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
@@ -5029,8 +5251,10 @@ document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_base_font_element` | object dom_html_base_font_element |
-| `size` | `c.uint32_t` | — |
+| `element` | `@dom_html_base_font_element` | object dom_html_base_font_element |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element * element , uint32_t size )
@@ -5038,9 +5262,9 @@ dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element *
 
 Установите свойство ширины
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_base_font_element_set_size`](../document.lm2#L27368):**
+**Форма вызова [`dom_html_base_font_element_set_size`](../document.lm2#L28594):**
 
 ```lm2
 document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
@@ -5058,16 +5282,18 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `a_link` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `a_link` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_get_a_link ( dom_html_body_element * ele , dom_string * * a_link )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_get_a_link`](../document.lm2#L27506):**
+**Форма вызова [`dom_html_body_element_get_a_link`](../document.lm2#L28673):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
@@ -5087,16 +5313,18 @@ document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `background` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `background` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_get_background ( dom_html_body_element * ele , dom_string * * background )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_get_background`](../document.lm2#L27517):**
+**Форма вызова [`dom_html_body_element_get_background`](../document.lm2#L28684):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_get_background(input_ele input_background)
@@ -5116,16 +5344,18 @@ document\dom\libdom\dom_html_body_element_get_background(input_ele input_backgro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `bg_color` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `bg_color` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_get_bg_color ( dom_html_body_element * ele , dom_string * * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_get_bg_color`](../document.lm2#L27528):**
+**Форма вызова [`dom_html_body_element_get_bg_color`](../document.lm2#L28695):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
@@ -5145,16 +5375,18 @@ document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `link` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `link` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_get_link ( dom_html_body_element * ele , dom_string * * link )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_get_link`](../document.lm2#L27539):**
+**Форма вызова [`dom_html_body_element_get_link`](../document.lm2#L28706):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
@@ -5174,16 +5406,18 @@ document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `text` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `text` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_get_text ( dom_html_body_element * ele , dom_string * * text )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_get_text`](../document.lm2#L27550):**
+**Форма вызова [`dom_html_body_element_get_text`](../document.lm2#L28717):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
@@ -5203,16 +5437,18 @@ document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `v_link` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `v_link` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_get_v_link ( dom_html_body_element * ele , dom_string * * v_link )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_get_v_link`](../document.lm2#L27561):**
+**Форма вызова [`dom_html_body_element_get_v_link`](../document.lm2#L28728):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
@@ -5232,16 +5468,18 @@ document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `a_link` | `@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `a_link` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_set_a_link ( dom_html_body_element * ele , dom_string * a_link )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_set_a_link`](../document.lm2#L27439):**
+**Форма вызова [`dom_html_body_element_set_a_link`](../document.lm2#L28606):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
@@ -5261,16 +5499,18 @@ document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `background` | `@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `background` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_set_background ( dom_html_body_element * ele , dom_string * background )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_set_background`](../document.lm2#L27450):**
+**Форма вызова [`dom_html_body_element_set_background`](../document.lm2#L28617):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_set_background(input_ele input_background)
@@ -5290,16 +5530,18 @@ document\dom\libdom\dom_html_body_element_set_background(input_ele input_backgro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `bg_color` | `@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `bg_color` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_set_bg_color ( dom_html_body_element * ele , dom_string * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_set_bg_color`](../document.lm2#L27461):**
+**Форма вызова [`dom_html_body_element_set_bg_color`](../document.lm2#L28628):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
@@ -5319,16 +5561,18 @@ document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `link` | `@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `link` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_set_link ( dom_html_body_element * ele , dom_string * link )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_set_link`](../document.lm2#L27472):**
+**Форма вызова [`dom_html_body_element_set_link`](../document.lm2#L28639):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
@@ -5348,16 +5592,18 @@ document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `text` | `@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `text` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_set_text ( dom_html_body_element * ele , dom_string * text )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_set_text`](../document.lm2#L27483):**
+**Форма вызова [`dom_html_body_element_set_text`](../document.lm2#L28650):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
@@ -5377,16 +5623,18 @@ document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_body_element` | — |
-| `v_link` | `@c.dom_string` | — |
+| `ele` | `@dom_html_body_element` | — |
+| `v_link` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_body_element_set_v_link ( dom_html_body_element * ele , dom_string * v_link )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_body_element_set_v_link`](../document.lm2#L27494):**
+**Форма вызова [`dom_html_body_element_set_v_link`](../document.lm2#L28661):**
 
 ```lm2
 document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
@@ -5406,16 +5654,18 @@ document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_br_element` | — |
-| `clear` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_br_element` | — |
+| `clear` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_br_element_get_clear ( dom_html_br_element * ele , dom_string * * clear )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_br_element_get_clear`](../document.lm2#L27585):**
+**Форма вызова [`dom_html_br_element_get_clear`](../document.lm2#L28752):**
 
 ```lm2
 document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
@@ -5435,16 +5685,18 @@ document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_br_element` | — |
-| `clear` | `@c.dom_string` | — |
+| `ele` | `@dom_html_br_element` | — |
+| `clear` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_br_element_set_clear ( dom_html_br_element * ele , dom_string * clear )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_br_element_set_clear`](../document.lm2#L27573):**
+**Форма вызова [`dom_html_br_element_set_clear`](../document.lm2#L28740):**
 
 ```lm2
 document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
@@ -5464,16 +5716,18 @@ document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_access_key ( dom_html_button_element * button , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_get_access_key`](../document.lm2#L27695):**
+**Форма вызова [`dom_html_button_element_get_access_key`](../document.lm2#L28850):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
@@ -5493,8 +5747,10 @@ document\dom\libdom\dom_html_button_element_get_access_key(input_button input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | object dom_html_button_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `button` | `@dom_html_button_element` | object dom_html_button_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * button , bool * disabled )
@@ -5504,7 +5760,7 @@ dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * b
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_button_element_get_disabled`](../document.lm2#L27625):**
+**Форма вызова [`dom_html_button_element_get_disabled`](../document.lm2#L28826):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
@@ -5522,16 +5778,18 @@ document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `form` | `@@c.dom_html_form_element` | — |
+| `button` | `@dom_html_button_element` | — |
+| `form` | `@@dom_html_form_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_form ( dom_html_button_element * button , dom_html_form_element * * form )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_get_form`](../document.lm2#L27683):**
+**Форма вызова [`dom_html_button_element_get_form`](../document.lm2#L28838):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
@@ -5551,16 +5809,18 @@ document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_name ( dom_html_button_element * button , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_get_name`](../document.lm2#L27706):**
+**Форма вызова [`dom_html_button_element_get_name`](../document.lm2#L28861):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
@@ -5580,16 +5840,18 @@ document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `tab_index` | `@c.int32_t` | — |
+| `button` | `@dom_html_button_element` | — |
+| `tab_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_tab_index ( dom_html_button_element * button , int32_t * tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_get_tab_index`](../document.lm2#L27671):**
+**Форма вызова [`dom_html_button_element_get_tab_index`](../document.lm2#L28812):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
@@ -5609,16 +5871,18 @@ document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_type ( dom_html_button_element * button , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_get_type`](../document.lm2#L27717):**
+**Форма вызова [`dom_html_button_element_get_type`](../document.lm2#L28872):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
@@ -5638,16 +5902,18 @@ document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `value` | `@@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_get_value ( dom_html_button_element * button , dom_string * * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_get_value`](../document.lm2#L27728):**
+**Форма вызова [`dom_html_button_element_get_value`](../document.lm2#L28883):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
@@ -5667,16 +5933,18 @@ document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_set_access_key ( dom_html_button_element * button , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_set_access_key`](../document.lm2#L27637):**
+**Форма вызова [`dom_html_button_element_set_access_key`](../document.lm2#L28778):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
@@ -5696,8 +5964,10 @@ document\dom\libdom\dom_html_button_element_set_access_key(input_button input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | object dom_html_button_element |
-| `disabled` | `c.bool` | Статус |
+| `button` | `@dom_html_button_element` | object dom_html_button_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * button , bool disabled )
@@ -5707,7 +5977,7 @@ dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * b
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_button_element_set_disabled`](../document.lm2#L27599):**
+**Форма вызова [`dom_html_button_element_set_disabled`](../document.lm2#L28766):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
@@ -5725,16 +5995,18 @@ document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `name` | `@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_set_name ( dom_html_button_element * button , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_set_name`](../document.lm2#L27648):**
+**Форма вызова [`dom_html_button_element_set_name`](../document.lm2#L28789):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
@@ -5754,16 +6026,18 @@ document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `tab_index` | `c.uint32_t` | — |
+| `button` | `@dom_html_button_element` | — |
+| `tab_index` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_set_tab_index ( dom_html_button_element * button , uint32_t tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_set_tab_index`](../document.lm2#L27611):**
+**Форма вызова [`dom_html_button_element_set_tab_index`](../document.lm2#L28895):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
@@ -5783,16 +6057,18 @@ document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@c.dom_html_button_element` | — |
-| `value` | `@c.dom_string` | — |
+| `button` | `@dom_html_button_element` | — |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_button_element_set_value ( dom_html_button_element * button , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_button_element_set_value`](../document.lm2#L27659):**
+**Форма вызова [`dom_html_button_element_set_value`](../document.lm2#L28800):**
 
 ```lm2
 document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
@@ -5812,16 +6088,18 @@ document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_canvas_element` | — |
-| `height` | `@c.dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | — |
+| `height` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_canvas_element_get_height ( dom_html_canvas_element * object , dom_ulong * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_canvas_element_get_height`](../document.lm2#L27763):**
+**Форма вызова [`dom_html_canvas_element_get_height`](../document.lm2#L28930):**
 
 ```lm2
 document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
@@ -5841,8 +6119,10 @@ document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_canvas_element` | — |
-| `width` | `@c.dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | — |
+| `width` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * object , dom_ulong * width )
@@ -5850,9 +6130,9 @@ dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * obje
 
 API function
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_canvas_element_get_width`](../document.lm2#L27775):**
+**Форма вызова [`dom_html_canvas_element_get_width`](../document.lm2#L28942):**
 
 ```lm2
 document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
@@ -5870,16 +6150,18 @@ document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_canvas_element` | — |
-| `height` | `c.dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | — |
+| `height` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_canvas_element_set_height ( dom_html_canvas_element * object , dom_ulong height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_canvas_element_set_height`](../document.lm2#L27740):**
+**Форма вызова [`dom_html_canvas_element_set_height`](../document.lm2#L28907):**
 
 ```lm2
 document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
@@ -5899,16 +6181,18 @@ document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_canvas_element` | — |
-| `width` | `c.dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | — |
+| `width` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_canvas_element_set_width ( dom_html_canvas_element * object , dom_ulong width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_canvas_element_set_width`](../document.lm2#L27751):**
+**Форма вызова [`dom_html_canvas_element_set_width`](../document.lm2#L28918):**
 
 ```lm2
 document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
@@ -5928,8 +6212,10 @@ document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_collection` | object dom_html_collection |
-| `len` | `@c.uint32_t` | Возвращаемая длина этой коллекции |
+| `col` | `@dom_html_collection` | object dom_html_collection |
+| `len` | `@uint32_t` | Возвращаемая длина этой коллекции |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint32_t * len )
@@ -5939,7 +6225,7 @@ dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint3
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_collection_get_length`](../document.lm2#L27821):**
+**Форма вызова [`dom_html_collection_get_length`](../document.lm2#L28972):**
 
 ```lm2
 document\dom\libdom\dom_html_collection_get_length(input_col input_len)
@@ -5957,9 +6243,11 @@ document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_collection` | object dom_html_collection |
-| `index` | `c.uint32_t` | Индексный номер, основанный на нуле |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | Возвращенный object узла |
+| `col` | `@dom_html_collection` | object dom_html_collection |
+| `index` | `uint32_t` | Индексный номер, основанный на нуле |
+| `node` | `@@struct_dom_node` | Возвращенный object узла |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t index , struct dom_node * * node )
@@ -5969,7 +6257,7 @@ dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t in
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_collection_item`](../document.lm2#L27791):**
+**Форма вызова [`dom_html_collection_item`](../document.lm2#L28988):**
 
 ```lm2
 document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
@@ -5987,9 +6275,11 @@ document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_collection` | Коллекция |
-| `name` | `@c.dom_string` | Имя целевого узла |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | Возвращенный object узла |
+| `col` | `@dom_html_collection` | Коллекция |
+| `name` | `@dom_string` | Имя целевого узла |
+| `node` | `@@struct_dom_node` | Возвращенный object узла |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_string * name , struct dom_node * * node )
@@ -5999,7 +6289,7 @@ dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_s
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_collection_named_item`](../document.lm2#L27807):**
+**Форма вызова [`dom_html_collection_named_item`](../document.lm2#L28958):**
 
 ```lm2
 document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
@@ -6017,7 +6307,7 @@ document\dom\libdom\dom_html_collection_named_item(input_col input_name input_no
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_collection` | object коллекции |
+| `col` | `@dom_html_collection` | object коллекции |
 
 ```c
 void dom_html_collection_ref ( dom_html_collection * col )
@@ -6025,9 +6315,9 @@ void dom_html_collection_ref ( dom_html_collection * col )
 
 Запросить ссылку на эту коллекцию
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_html_collection_ref`](../document.lm2#L33545):**
+**Форма вызова [`dom_html_collection_ref`](../document.lm2#L36500):**
 
 ```lm2
 document\dom\libdom\dom_html_collection_ref(input_col)
@@ -6045,7 +6335,7 @@ document\dom\libdom\dom_html_collection_ref(input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_collection` | object коллекции |
+| `col` | `@dom_html_collection` | object коллекции |
 
 ```c
 void dom_html_collection_unref ( dom_html_collection * col )
@@ -6053,9 +6343,9 @@ void dom_html_collection_unref ( dom_html_collection * col )
 
 Выпустите ссылку на эту коллекцию
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_html_collection_unref`](../document.lm2#L33551):**
+**Форма вызова [`dom_html_collection_unref`](../document.lm2#L36506):**
 
 ```lm2
 document\dom\libdom\dom_html_collection_unref(input_col)
@@ -6073,8 +6363,10 @@ document\dom\libdom\dom_html_collection_unref(input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_directory_element` | object dom_html_directory_element |
-| `compact` | `@c.bool` | Статус |
+| `ele` | `@dom_html_directory_element` | object dom_html_directory_element |
+| `compact` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_directory_element_get_compact ( dom_html_directory_element * ele , bool * compact )
@@ -6084,7 +6376,7 @@ dom_exception dom_html_directory_element_get_compact ( dom_html_directory_elemen
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_directory_element_get_compact`](../document.lm2#L27849):**
+**Форма вызова [`dom_html_directory_element_get_compact`](../document.lm2#L29016):**
 
 ```lm2
 document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
@@ -6102,8 +6394,10 @@ document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_directory_element` | object dom_html_directory_element |
-| `compact` | `c.bool` | Статус |
+| `ele` | `@dom_html_directory_element` | object dom_html_directory_element |
+| `compact` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_directory_element_set_compact ( dom_html_directory_element * ele , bool compact )
@@ -6113,7 +6407,7 @@ dom_exception dom_html_directory_element_set_compact ( dom_html_directory_elemen
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_directory_element_set_compact`](../document.lm2#L27835):**
+**Форма вызова [`dom_html_directory_element_set_compact`](../document.lm2#L29002):**
 
 ```lm2
 document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
@@ -6131,16 +6425,18 @@ document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_div_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_div_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_div_element_get_align ( dom_html_div_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_div_element_get_align`](../document.lm2#L27873):**
+**Форма вызова [`dom_html_div_element_get_align`](../document.lm2#L29040):**
 
 ```lm2
 document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
@@ -6160,16 +6456,18 @@ document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_div_element` | — |
-| `align` | `@c.dom_string` | — |
+| `element` | `@dom_html_div_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_div_element_set_align ( dom_html_div_element * element , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_div_element_set_align`](../document.lm2#L27861):**
+**Форма вызова [`dom_html_div_element_set_align`](../document.lm2#L29028):**
 
 ```lm2
 document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
@@ -6189,8 +6487,10 @@ document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_dlist_element` | object dom_html_dlist_element |
-| `compact` | `@c.bool` | Статус |
+| `ele` | `@dom_html_dlist_element` | object dom_html_dlist_element |
+| `compact` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele , bool * compact )
@@ -6200,7 +6500,7 @@ dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_dlist_element_get_compact`](../document.lm2#L27901):**
+**Форма вызова [`dom_html_dlist_element_get_compact`](../document.lm2#L29068):**
 
 ```lm2
 document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
@@ -6218,8 +6518,10 @@ document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_dlist_element` | object dom_html_dlist_element |
-| `compact` | `c.bool` | Статус |
+| `ele` | `@dom_html_dlist_element` | object dom_html_dlist_element |
+| `compact` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele , bool compact )
@@ -6229,7 +6531,7 @@ dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_dlist_element_set_compact`](../document.lm2#L27887):**
+**Форма вызова [`dom_html_dlist_element_set_compact`](../document.lm2#L29054):**
 
 ```lm2
 document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
@@ -6247,15 +6549,17 @@ document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
+| `doc` | `@dom_html_document` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_close ( dom_html_document * doc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_close`](../document.lm2#L33561):**
+**Форма вызова [`dom_html_document_close`](../document.lm2#L36516):**
 
 ```lm2
 document\dom\libdom\dom_html_document_close(input_doc)
@@ -6275,16 +6579,18 @@ document\dom\libdom\dom_html_document_close(input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
+| `doc` | `@dom_html_document` | — |
+| `col` | `@@struct_dom_html_collection` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_anchors ( dom_html_document * doc , struct dom_html_collection * * col )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_anchors`](../document.lm2#L27913):**
+**Форма вызова [`dom_html_document_get_anchors`](../document.lm2#L29190):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
@@ -6304,16 +6610,18 @@ document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
+| `doc` | `@dom_html_document` | — |
+| `col` | `@@struct_dom_html_collection` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_applets ( dom_html_document * doc , struct dom_html_collection * * col )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_applets`](../document.lm2#L27919):**
+**Форма вызова [`dom_html_document_get_applets`](../document.lm2#L29196):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
@@ -6333,16 +6641,18 @@ document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `body` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_4de7c63461` | — |
+| `doc` | `@dom_html_document` | — |
+| `body` | `@@struct_dom_html_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_body ( dom_html_document * doc , struct dom_html_element * * body )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_body`](../document.lm2#L27949):**
+**Форма вызова [`dom_html_document_get_body`](../document.lm2#L29226):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_body(input_doc input_body)
@@ -6362,16 +6672,18 @@ document\dom\libdom\dom_html_document_get_body(input_doc input_body)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `cookie` | `@@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `cookie` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_cookie ( dom_html_document * doc , dom_string * * cookie )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_cookie`](../document.lm2#L28027):**
+**Форма вызова [`dom_html_document_get_cookie`](../document.lm2#L29134):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
@@ -6391,16 +6703,18 @@ document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `domain` | `@@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `domain` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_domain ( dom_html_document * doc , dom_string * * domain )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_domain`](../document.lm2#L28038):**
+**Форма вызова [`dom_html_document_get_domain`](../document.lm2#L29145):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
@@ -6420,17 +6734,19 @@ document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `name` | `@c.dom_string` | — |
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
+| `doc` | `@dom_html_document` | — |
+| `name` | `@dom_string` | — |
+| `list` | `@@struct_dom_nodelist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_elements_by_name ( dom_html_document * doc , dom_string * name , struct dom_nodelist * * list )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_elements_by_name`](../document.lm2#L28015):**
+**Форма вызова [`dom_html_document_get_elements_by_name`](../document.lm2#L29122):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
@@ -6450,16 +6766,18 @@ document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
+| `doc` | `@dom_html_document` | — |
+| `col` | `@@struct_dom_html_collection` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_forms ( dom_html_document * doc , struct dom_html_collection * * col )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_forms`](../document.lm2#L27925):**
+**Форма вызова [`dom_html_document_get_forms`](../document.lm2#L29202):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
@@ -6479,16 +6797,18 @@ document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
+| `doc` | `@dom_html_document` | — |
+| `col` | `@@struct_dom_html_collection` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_images ( dom_html_document * doc , struct dom_html_collection * * col )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_images`](../document.lm2#L27931):**
+**Форма вызова [`dom_html_document_get_images`](../document.lm2#L29208):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_images(input_doc input_col)
@@ -6508,16 +6828,18 @@ document\dom\libdom\dom_html_document_get_images(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | — |
+| `doc` | `@dom_html_document` | — |
+| `col` | `@@struct_dom_html_collection` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_links ( dom_html_document * doc , struct dom_html_collection * * col )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_links`](../document.lm2#L27937):**
+**Форма вызова [`dom_html_document_get_links`](../document.lm2#L29214):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_links(input_doc input_col)
@@ -6537,16 +6859,18 @@ document\dom\libdom\dom_html_document_get_links(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `referrer` | `@@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `referrer` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_referrer ( dom_html_document * doc , dom_string * * referrer )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_referrer`](../document.lm2#L28049):**
+**Форма вызова [`dom_html_document_get_referrer`](../document.lm2#L29156):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
@@ -6566,16 +6890,18 @@ document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `title` | `@@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `title` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_title ( dom_html_document * doc , dom_string * * title )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_title`](../document.lm2#L28060):**
+**Форма вызова [`dom_html_document_get_title`](../document.lm2#L29167):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_title(input_doc input_title)
@@ -6595,16 +6921,18 @@ document\dom\libdom\dom_html_document_get_title(input_doc input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `url` | `@@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `url` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_get_url ( dom_html_document * doc , dom_string * * url )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_get_url`](../document.lm2#L28071):**
+**Форма вызова [`dom_html_document_get_url`](../document.lm2#L29178):**
 
 ```lm2
 document\dom\libdom\dom_html_document_get_url(input_doc input_url)
@@ -6624,15 +6952,17 @@ document\dom\libdom\dom_html_document_get_url(input_doc input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
+| `doc` | `@dom_html_document` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_open ( dom_html_document * doc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_open`](../document.lm2#L33566):**
+**Форма вызова [`dom_html_document_open`](../document.lm2#L36521):**
 
 ```lm2
 document\dom\libdom\dom_html_document_open(input_doc)
@@ -6652,16 +6982,18 @@ document\dom\libdom\dom_html_document_open(input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `body` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
+| `doc` | `@dom_html_document` | — |
+| `body` | `@struct_dom_html_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_set_body ( dom_html_document * doc , struct dom_html_element * body )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_set_body`](../document.lm2#L27961):**
+**Форма вызова [`dom_html_document_set_body`](../document.lm2#L29238):**
 
 ```lm2
 document\dom\libdom\dom_html_document_set_body(input_doc input_body)
@@ -6681,16 +7013,18 @@ document\dom\libdom\dom_html_document_set_body(input_doc input_body)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `cookie` | `@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `cookie` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_set_cookie ( dom_html_document * doc , dom_string * cookie )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_set_cookie`](../document.lm2#L27973):**
+**Форма вызова [`dom_html_document_set_cookie`](../document.lm2#L29080):**
 
 ```lm2
 document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
@@ -6710,16 +7044,18 @@ document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `title` | `@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `title` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_set_title ( dom_html_document * doc , dom_string * title )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_set_title`](../document.lm2#L28001):**
+**Форма вызова [`dom_html_document_set_title`](../document.lm2#L29108):**
 
 ```lm2
 document\dom\libdom\dom_html_document_set_title(input_doc input_title)
@@ -6739,16 +7075,18 @@ document\dom\libdom\dom_html_document_set_title(input_doc input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `text` | `@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `text` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_write ( dom_html_document * doc , dom_string * text )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_write`](../document.lm2#L27984):**
+**Форма вызова [`dom_html_document_write`](../document.lm2#L29091):**
 
 ```lm2
 document\dom\libdom\dom_html_document_write(input_doc input_text)
@@ -6768,16 +7106,18 @@ document\dom\libdom\dom_html_document_write(input_doc input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@c.dom_html_document` | — |
-| `text` | `@c.dom_string` | — |
+| `doc` | `@dom_html_document` | — |
+| `text` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_document_writeln ( dom_html_document * doc , dom_string * text )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_document_writeln`](../document.lm2#L27990):**
+**Форма вызова [`dom_html_document_writeln`](../document.lm2#L29097):**
 
 ```lm2
 document\dom\libdom\dom_html_document_writeln(input_doc input_text)
@@ -6797,16 +7137,18 @@ document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `class_name` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `class_name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_get_class_name ( struct dom_html_element * element , dom_string * * class_name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_get_class_name`](../document.lm2#L25738):**
+**Форма вызова [`dom_html_element_get_class_name`](../document.lm2#L35681):**
 
 ```lm2
 document\dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
@@ -6826,16 +7168,18 @@ document\dom\libdom\dom_html_element_get_class_name(input_element input_class_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `dir` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `dir` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_get_dir ( struct dom_html_element * element , dom_string * * dir )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_get_dir`](../document.lm2#L25749):**
+**Форма вызова [`dom_html_element_get_dir`](../document.lm2#L35692):**
 
 ```lm2
 document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
@@ -6855,16 +7199,18 @@ document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `id` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `id` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_get_id ( struct dom_html_element * element , dom_string * * id )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_get_id`](../document.lm2#L25760):**
+**Форма вызова [`dom_html_element_get_id`](../document.lm2#L35703):**
 
 ```lm2
 document\dom\libdom\dom_html_element_get_id(input_element input_id)
@@ -6884,16 +7230,18 @@ document\dom\libdom\dom_html_element_get_id(input_element input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `lang` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `lang` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_get_lang ( struct dom_html_element * element , dom_string * * lang )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_get_lang`](../document.lm2#L25771):**
+**Форма вызова [`dom_html_element_get_lang`](../document.lm2#L35714):**
 
 ```lm2
 document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
@@ -6913,16 +7261,18 @@ document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_readonly_struct_dom_html_element_68b16fe582` | — |
-| `type` | `@c.dom_html_element_type` | — |
+| `element` | `@const_struct_dom_html_element` | — |
+| `type` | `@dom_html_element_type` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_get_tag_type ( const struct dom_html_element * element , dom_html_element_type * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_get_tag_type`](../document.lm2#L24715):**
+**Форма вызова [`dom_html_element_get_tag_type`](../document.lm2#L27532):**
 
 ```lm2
 document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
@@ -6942,16 +7292,18 @@ document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `title` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `title` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_get_title ( struct dom_html_element * element , dom_string * * title )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_get_title`](../document.lm2#L25782):**
+**Форма вызова [`dom_html_element_get_title`](../document.lm2#L35725):**
 
 ```lm2
 document\dom\libdom\dom_html_element_get_title(input_element input_title)
@@ -6971,16 +7323,18 @@ document\dom\libdom\dom_html_element_get_title(input_element input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `class_name` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `class_name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_set_class_name ( struct dom_html_element * element , dom_string * class_name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_set_class_name`](../document.lm2#L25682):**
+**Форма вызова [`dom_html_element_set_class_name`](../document.lm2#L35625):**
 
 ```lm2
 document\dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
@@ -7000,16 +7354,18 @@ document\dom\libdom\dom_html_element_set_class_name(input_element input_class_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `dir` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `dir` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_set_dir ( struct dom_html_element * element , dom_string * dir )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_set_dir`](../document.lm2#L25693):**
+**Форма вызова [`dom_html_element_set_dir`](../document.lm2#L35636):**
 
 ```lm2
 document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
@@ -7029,16 +7385,18 @@ document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `id` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `id` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_set_id ( struct dom_html_element * element , dom_string * id )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_set_id`](../document.lm2#L25704):**
+**Форма вызова [`dom_html_element_set_id`](../document.lm2#L35647):**
 
 ```lm2
 document\dom\libdom\dom_html_element_set_id(input_element input_id)
@@ -7058,16 +7416,18 @@ document\dom\libdom\dom_html_element_set_id(input_element input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `lang` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `lang` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_set_lang ( struct dom_html_element * element , dom_string * lang )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_set_lang`](../document.lm2#L25715):**
+**Форма вызова [`dom_html_element_set_lang`](../document.lm2#L35658):**
 
 ```lm2
 document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
@@ -7087,16 +7447,18 @@ document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_element_80b4fe4153` | — |
-| `title` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_element` | — |
+| `title` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_html_element_set_title ( struct dom_html_element * element , dom_string * title )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_element_set_title`](../document.lm2#L25726):**
+**Форма вызова [`dom_html_element_set_title`](../document.lm2#L35669):**
 
 ```lm2
 document\dom\libdom\dom_html_element_set_title(input_element input_title)
@@ -7116,8 +7478,10 @@ document\dom\libdom\dom_html_element_set_title(input_element input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_field_set_element` | object dom_html_legend_element |
-| `form` | `@@c.dom_html_form_element` | Возвращенный object dom_html_form_element. |
+| `ele` | `@dom_html_field_set_element` | object dom_html_legend_element |
+| `form` | `@@dom_html_form_element` | Возвращенный object dom_html_form_element. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element * ele , dom_html_form_element * * form )
@@ -7127,7 +7491,7 @@ dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element *
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_field_set_element_get_form`](../document.lm2#L28085):**
+**Форма вызова [`dom_html_field_set_element_get_form`](../document.lm2#L29252):**
 
 ```lm2
 document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
@@ -7145,16 +7509,18 @@ document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_font_element` | — |
-| `color` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_font_element` | — |
+| `color` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_font_element_get_color ( dom_html_font_element * ele , dom_string * * color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_font_element_get_color`](../document.lm2#L28131):**
+**Форма вызова [`dom_html_font_element_get_color`](../document.lm2#L29298):**
 
 ```lm2
 document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
@@ -7174,16 +7540,18 @@ document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_font_element` | — |
-| `face` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_font_element` | — |
+| `face` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_font_element_get_face ( dom_html_font_element * ele , dom_string * * face )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_font_element_get_face`](../document.lm2#L28142):**
+**Форма вызова [`dom_html_font_element_get_face`](../document.lm2#L29309):**
 
 ```lm2
 document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
@@ -7203,16 +7571,18 @@ document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_font_element` | — |
-| `size` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_font_element` | — |
+| `size` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_font_element_get_size ( dom_html_font_element * ele , dom_string * * size )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_font_element_get_size`](../document.lm2#L28153):**
+**Форма вызова [`dom_html_font_element_get_size`](../document.lm2#L29320):**
 
 ```lm2
 document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
@@ -7232,16 +7602,18 @@ document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_font_element` | — |
-| `color` | `@c.dom_string` | — |
+| `ele` | `@dom_html_font_element` | — |
+| `color` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_font_element_set_color ( dom_html_font_element * ele , dom_string * color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_font_element_set_color`](../document.lm2#L28097):**
+**Форма вызова [`dom_html_font_element_set_color`](../document.lm2#L29264):**
 
 ```lm2
 document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
@@ -7261,16 +7633,18 @@ document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_font_element` | — |
-| `face` | `@c.dom_string` | — |
+| `ele` | `@dom_html_font_element` | — |
+| `face` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_font_element_set_face ( dom_html_font_element * ele , dom_string * face )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_font_element_set_face`](../document.lm2#L28108):**
+**Форма вызова [`dom_html_font_element_set_face`](../document.lm2#L29275):**
 
 ```lm2
 document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
@@ -7290,16 +7664,18 @@ document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_font_element` | — |
-| `size` | `@c.dom_string` | — |
+| `ele` | `@dom_html_font_element` | — |
+| `size` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_font_element_set_size ( dom_html_font_element * ele , dom_string * size )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_font_element_set_size`](../document.lm2#L28119):**
+**Форма вызова [`dom_html_font_element_set_size`](../document.lm2#L29286):**
 
 ```lm2
 document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
@@ -7319,16 +7695,18 @@ document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `accept_charset` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `accept_charset` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_accept_charset ( dom_html_form_element * ele , dom_string * * accept_charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_get_accept_charset`](../document.lm2#L28249):**
+**Форма вызова [`dom_html_form_element_get_accept_charset`](../document.lm2#L29388):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
@@ -7348,16 +7726,18 @@ document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_acc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `action` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `action` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_action ( dom_html_form_element * ele , dom_string * * action )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_get_action`](../document.lm2#L28260):**
+**Форма вызова [`dom_html_form_element_get_action`](../document.lm2#L29399):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
@@ -7377,8 +7757,10 @@ document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | object формы |
-| `col` | `c.lmx_netsurf_extra_libdom_struct_dom_html_collection_22d213ec3a` | Коллекция элементов управления формой |
+| `ele` | `@dom_html_form_element` | object формы |
+| `col` | `@@struct_dom_html_collection` | Коллекция элементов управления формой |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele , struct dom_html_collection * * col )
@@ -7388,7 +7770,7 @@ dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_form_element_get_elements`](../document.lm2#L28167):**
+**Форма вызова [`dom_html_form_element_get_elements`](../document.lm2#L29446):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
@@ -7406,16 +7788,18 @@ document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `enctype` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `enctype` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_enctype ( dom_html_form_element * ele , dom_string * * enctype )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_get_enctype`](../document.lm2#L28271):**
+**Форма вызова [`dom_html_form_element_get_enctype`](../document.lm2#L29410):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
@@ -7435,8 +7819,10 @@ document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | object формы |
-| `len` | `@c.uint32_t` | Количество элементов управления |
+| `ele` | `@dom_html_form_element` | object формы |
+| `len` | `@uint32_t` | Количество элементов управления |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , uint32_t * len )
@@ -7446,7 +7832,7 @@ dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , u
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_form_element_get_length`](../document.lm2#L28237):**
+**Форма вызова [`dom_html_form_element_get_length`](../document.lm2#L29460):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
@@ -7464,16 +7850,18 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `method` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `method` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_method ( dom_html_form_element * ele , dom_string * * method )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_get_method`](../document.lm2#L28282):**
+**Форма вызова [`dom_html_form_element_get_method`](../document.lm2#L29421):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
@@ -7493,16 +7881,18 @@ document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `target` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `target` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_get_target ( dom_html_form_element * ele , dom_string * * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_get_target`](../document.lm2#L28293):**
+**Форма вызова [`dom_html_form_element_get_target`](../document.lm2#L29432):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
@@ -7522,7 +7912,9 @@ document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | object формы |
+| `ele` | `@dom_html_form_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
@@ -7532,7 +7924,7 @@ dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_form_element_reset`](../document.lm2#L33578):**
+**Форма вызова [`dom_html_form_element_reset`](../document.lm2#L36533):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_reset(input_ele)
@@ -7550,16 +7942,18 @@ document\dom\libdom\dom_html_form_element_reset(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `accept_charset` | `@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `accept_charset` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_set_accept_charset ( dom_html_form_element * ele , dom_string * accept_charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_set_accept_charset`](../document.lm2#L28179):**
+**Форма вызова [`dom_html_form_element_set_accept_charset`](../document.lm2#L29332):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
@@ -7579,16 +7973,18 @@ document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_acc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `action` | `@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `action` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_set_action ( dom_html_form_element * ele , dom_string * action )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_set_action`](../document.lm2#L28190):**
+**Форма вызова [`dom_html_form_element_set_action`](../document.lm2#L29343):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
@@ -7608,16 +8004,18 @@ document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `enctype` | `@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `enctype` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_set_enctype ( dom_html_form_element * ele , dom_string * enctype )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_set_enctype`](../document.lm2#L28201):**
+**Форма вызова [`dom_html_form_element_set_enctype`](../document.lm2#L29354):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
@@ -7637,16 +8035,18 @@ document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `method` | `@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `method` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_set_method ( dom_html_form_element * ele , dom_string * method )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_set_method`](../document.lm2#L28212):**
+**Форма вызова [`dom_html_form_element_set_method`](../document.lm2#L29365):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
@@ -7666,16 +8066,18 @@ document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | — |
-| `target` | `@c.dom_string` | — |
+| `ele` | `@dom_html_form_element` | — |
+| `target` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_set_target ( dom_html_form_element * ele , dom_string * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_form_element_set_target`](../document.lm2#L28223):**
+**Форма вызова [`dom_html_form_element_set_target`](../document.lm2#L29376):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
@@ -7695,7 +8097,9 @@ document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_form_element` | object формы |
+| `ele` | `@dom_html_form_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
@@ -7705,7 +8109,7 @@ dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_form_element_submit`](../document.lm2#L33585):**
+**Форма вызова [`dom_html_form_element_submit`](../document.lm2#L36540):**
 
 ```lm2
 document\dom\libdom\dom_html_form_element_submit(input_ele)
@@ -7723,16 +8127,18 @@ document\dom\libdom\dom_html_form_element_submit(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_element` | — |
-| `content_document` | `@@c.dom_document` | — |
+| `ele` | `@dom_html_frame_element` | — |
+| `content_document` | `@@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_content_document ( dom_html_frame_element * ele , dom_document * * content_document )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_content_document`](../document.lm2#L28411):**
+**Форма вызова [`dom_html_frame_element_get_content_document`](../document.lm2#L29579):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
@@ -7740,9 +8146,7 @@ document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_frame_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L66)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [html_frame_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L66) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_9531d9e1230ee56f"></a>
@@ -7752,16 +8156,18 @@ document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `frame_border` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `frame_border` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_frame_border ( dom_html_frame_element * element , dom_string * * frame_border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_frame_border`](../document.lm2#L28434):**
+**Форма вызова [`dom_html_frame_element_get_frame_border`](../document.lm2#L29602):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
@@ -7781,16 +8187,18 @@ document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_element` | — |
-| `long_desc` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_frame_element` | — |
+| `long_desc` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_long_desc ( dom_html_frame_element * ele , dom_string * * long_desc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_long_desc`](../document.lm2#L28423):**
+**Форма вызова [`dom_html_frame_element_get_long_desc`](../document.lm2#L29591):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
@@ -7810,16 +8218,18 @@ document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `margin_height` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `margin_height` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_margin_height ( dom_html_frame_element * element , dom_string * * margin_height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_margin_height`](../document.lm2#L28445):**
+**Форма вызова [`dom_html_frame_element_get_margin_height`](../document.lm2#L29613):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
@@ -7839,16 +8249,18 @@ document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `margin_width` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `margin_width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_margin_width ( dom_html_frame_element * element , dom_string * * margin_width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_margin_width`](../document.lm2#L28456):**
+**Форма вызова [`dom_html_frame_element_get_margin_width`](../document.lm2#L29624):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
@@ -7868,16 +8280,18 @@ document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_name ( dom_html_frame_element * element , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_name`](../document.lm2#L28467):**
+**Форма вызова [`dom_html_frame_element_get_name`](../document.lm2#L29635):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
@@ -7897,8 +8311,10 @@ document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_element` | object dom_html_frame_element |
-| `no_resize` | `@c.bool` | Статус |
+| `ele` | `@dom_html_frame_element` | object dom_html_frame_element |
+| `no_resize` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * ele , bool * no_resize )
@@ -7908,7 +8324,7 @@ dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_frame_element_get_no_resize`](../document.lm2#L28321):**
+**Форма вызова [`dom_html_frame_element_get_no_resize`](../document.lm2#L29566):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
@@ -7926,16 +8342,18 @@ document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `scrolling` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `scrolling` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_scrolling ( dom_html_frame_element * element , dom_string * * scrolling )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_scrolling`](../document.lm2#L28478):**
+**Форма вызова [`dom_html_frame_element_get_scrolling`](../document.lm2#L29646):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
@@ -7955,16 +8373,18 @@ document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `src` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `src` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_get_src ( dom_html_frame_element * element , dom_string * * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_get_src`](../document.lm2#L28489):**
+**Форма вызова [`dom_html_frame_element_get_src`](../document.lm2#L29657):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
@@ -7984,16 +8404,18 @@ document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `frame_border` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `frame_border` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_frame_border ( dom_html_frame_element * element , dom_string * frame_border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_frame_border`](../document.lm2#L28344):**
+**Форма вызова [`dom_html_frame_element_set_frame_border`](../document.lm2#L29497):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
@@ -8013,16 +8435,18 @@ document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_element` | — |
-| `long_desc` | `@c.dom_string` | — |
+| `ele` | `@dom_html_frame_element` | — |
+| `long_desc` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_long_desc ( dom_html_frame_element * ele , dom_string * long_desc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_long_desc`](../document.lm2#L28333):**
+**Форма вызова [`dom_html_frame_element_set_long_desc`](../document.lm2#L29486):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
@@ -8042,16 +8466,18 @@ document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `margin_height` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `margin_height` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_margin_height ( dom_html_frame_element * element , dom_string * margin_height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_margin_height`](../document.lm2#L28355):**
+**Форма вызова [`dom_html_frame_element_set_margin_height`](../document.lm2#L29508):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
@@ -8071,16 +8497,18 @@ document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `margin_width` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `margin_width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_margin_width ( dom_html_frame_element * element , dom_string * margin_width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_margin_width`](../document.lm2#L28366):**
+**Форма вызова [`dom_html_frame_element_set_margin_width`](../document.lm2#L29519):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
@@ -8100,16 +8528,18 @@ document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `name` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_name ( dom_html_frame_element * element , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_name`](../document.lm2#L28377):**
+**Форма вызова [`dom_html_frame_element_set_name`](../document.lm2#L29530):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
@@ -8129,8 +8559,10 @@ document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_element` | object dom_html_frame_element |
-| `no_resize` | `c.bool` | Статус |
+| `ele` | `@dom_html_frame_element` | object dom_html_frame_element |
+| `no_resize` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * ele , bool no_resize )
@@ -8140,7 +8572,7 @@ dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_frame_element_set_no_resize`](../document.lm2#L28307):**
+**Форма вызова [`dom_html_frame_element_set_no_resize`](../document.lm2#L29474):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
@@ -8158,16 +8590,18 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `scrolling` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `scrolling` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_scrolling ( dom_html_frame_element * element , dom_string * scrolling )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_scrolling`](../document.lm2#L28388):**
+**Форма вызова [`dom_html_frame_element_set_scrolling`](../document.lm2#L29541):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
@@ -8187,16 +8621,18 @@ document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_element` | — |
-| `src` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_element` | — |
+| `src` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_element_set_src ( dom_html_frame_element * element , dom_string * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_element_set_src`](../document.lm2#L28399):**
+**Форма вызова [`dom_html_frame_element_set_src`](../document.lm2#L29552):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
@@ -8216,16 +8652,18 @@ document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_set_element` | — |
-| `cols` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_frame_set_element` | — |
+| `cols` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_set_element_get_cols ( dom_html_frame_set_element * ele , dom_string * * cols )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_set_element_get_cols`](../document.lm2#L28524):**
+**Форма вызова [`dom_html_frame_set_element_get_cols`](../document.lm2#L29692):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
@@ -8245,16 +8683,18 @@ document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_set_element` | — |
-| `rows` | `@@c.dom_string` | — |
+| `element` | `@dom_html_frame_set_element` | — |
+| `rows` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_set_element_get_rows ( dom_html_frame_set_element * element , dom_string * * rows )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_set_element_get_rows`](../document.lm2#L28535):**
+**Форма вызова [`dom_html_frame_set_element_get_rows`](../document.lm2#L29703):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
@@ -8274,16 +8714,18 @@ document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_frame_set_element` | — |
-| `cols` | `@c.dom_string` | — |
+| `ele` | `@dom_html_frame_set_element` | — |
+| `cols` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_set_element_set_cols ( dom_html_frame_set_element * ele , dom_string * cols )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_set_element_set_cols`](../document.lm2#L28501):**
+**Форма вызова [`dom_html_frame_set_element_set_cols`](../document.lm2#L29669):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
@@ -8303,16 +8745,18 @@ document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_frame_set_element` | — |
-| `rows` | `@c.dom_string` | — |
+| `element` | `@dom_html_frame_set_element` | — |
+| `rows` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_frame_set_element_set_rows ( dom_html_frame_set_element * element , dom_string * rows )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_frame_set_element_set_rows`](../document.lm2#L28512):**
+**Форма вызова [`dom_html_frame_set_element_set_rows`](../document.lm2#L29680):**
 
 ```lm2
 document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
@@ -8332,16 +8776,18 @@ document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_head_element_1e15273356` | — |
-| `profile` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_head_element` | — |
+| `profile` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_head_element_get_profile ( struct dom_html_head_element * element , dom_string * * profile )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_head_element_get_profile`](../document.lm2#L25794):**
+**Форма вызова [`dom_html_head_element_get_profile`](../document.lm2#L35749):**
 
 ```lm2
 document\dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
@@ -8361,16 +8807,18 @@ document\dom\libdom\dom_html_head_element_get_profile(input_element input_profil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_head_element_1e15273356` | — |
-| `profile` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_head_element` | — |
+| `profile` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_head_element_set_profile ( struct dom_html_head_element * element , dom_string * profile )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_head_element_set_profile`](../document.lm2#L25806):**
+**Форма вызова [`dom_html_head_element_set_profile`](../document.lm2#L35737):**
 
 ```lm2
 document\dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
@@ -8390,16 +8838,18 @@ document\dom\libdom\dom_html_head_element_set_profile(input_element input_profil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_heading_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_heading_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_heading_element_get_align ( dom_html_heading_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_heading_element_get_align`](../document.lm2#L28559):**
+**Форма вызова [`dom_html_heading_element_get_align`](../document.lm2#L29727):**
 
 ```lm2
 document\dom\libdom\dom_html_heading_element_get_align(input_element input_align)
@@ -8419,16 +8869,18 @@ document\dom\libdom\dom_html_heading_element_get_align(input_element input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_heading_element` | — |
-| `align` | `@c.dom_string` | — |
+| `element` | `@dom_html_heading_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_heading_element_set_align ( dom_html_heading_element * element , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_heading_element_set_align`](../document.lm2#L28547):**
+**Форма вызова [`dom_html_heading_element_set_align`](../document.lm2#L29715):**
 
 ```lm2
 document\dom\libdom\dom_html_heading_element_set_align(input_element input_align)
@@ -8448,16 +8900,18 @@ document\dom\libdom\dom_html_heading_element_set_align(input_element input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_hr_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_hr_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_get_align ( dom_html_hr_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_hr_element_get_align`](../document.lm2#L28644):**
+**Форма вызова [`dom_html_hr_element_get_align`](../document.lm2#L29812):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
@@ -8477,8 +8931,10 @@ document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_hr_element` | object dom_html_hr_element |
-| `no_shade` | `@c.bool` | Статус |
+| `ele` | `@dom_html_hr_element` | object dom_html_hr_element |
+| `no_shade` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , bool * no_shade )
@@ -8488,7 +8944,7 @@ dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , boo
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_hr_element_get_no_shade`](../document.lm2#L28587):**
+**Форма вызова [`dom_html_hr_element_get_no_shade`](../document.lm2#L29789):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
@@ -8506,16 +8962,18 @@ document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_hr_element` | — |
-| `size` | `@@c.dom_string` | — |
+| `element` | `@dom_html_hr_element` | — |
+| `size` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_get_size ( dom_html_hr_element * element , dom_string * * size )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_hr_element_get_size`](../document.lm2#L28655):**
+**Форма вызова [`dom_html_hr_element_get_size`](../document.lm2#L29823):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
@@ -8535,16 +8993,18 @@ document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_hr_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_hr_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_get_width ( dom_html_hr_element * ele , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_hr_element_get_width`](../document.lm2#L28633):**
+**Форма вызова [`dom_html_hr_element_get_width`](../document.lm2#L29801):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
@@ -8564,16 +9024,18 @@ document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_hr_element` | — |
-| `align` | `@c.dom_string` | — |
+| `element` | `@dom_html_hr_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_set_align ( dom_html_hr_element * element , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_hr_element_set_align`](../document.lm2#L28621):**
+**Форма вызова [`dom_html_hr_element_set_align`](../document.lm2#L29775):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
@@ -8593,8 +9055,10 @@ document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_hr_element` | object dom_html_hr_element |
-| `no_shade` | `c.bool` | Статус |
+| `ele` | `@dom_html_hr_element` | object dom_html_hr_element |
+| `no_shade` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , bool no_shade )
@@ -8604,7 +9068,7 @@ dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , boo
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_hr_element_set_no_shade`](../document.lm2#L28573):**
+**Форма вызова [`dom_html_hr_element_set_no_shade`](../document.lm2#L29741):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
@@ -8622,16 +9086,18 @@ document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_hr_element` | — |
-| `size` | `@c.dom_string` | — |
+| `ele` | `@dom_html_hr_element` | — |
+| `size` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_set_size ( dom_html_hr_element * ele , dom_string * size )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_hr_element_set_size`](../document.lm2#L28599):**
+**Форма вызова [`dom_html_hr_element_set_size`](../document.lm2#L29753):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
@@ -8651,16 +9117,18 @@ document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_hr_element` | — |
-| `width` | `@c.dom_string` | — |
+| `ele` | `@dom_html_hr_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_hr_element_set_width ( dom_html_hr_element * ele , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_hr_element_set_width`](../document.lm2#L28610):**
+**Форма вызова [`dom_html_hr_element_set_width`](../document.lm2#L29764):**
 
 ```lm2
 document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
@@ -8680,16 +9148,18 @@ document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_html_element_6cfea53dd6` | — |
-| `version` | `@@c.dom_string` | — |
+| `element` | `@struct_dom_html_html_element` | — |
+| `version` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_html_element_get_version ( struct dom_html_html_element * element , dom_string * * version )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_html_element_get_version`](../document.lm2#L25818):**
+**Форма вызова [`dom_html_html_element_get_version`](../document.lm2#L35773):**
 
 ```lm2
 document\dom\libdom\dom_html_html_element_get_version(input_element input_version)
@@ -8709,16 +9179,18 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `c.lmx_netsurf_extra_libdom_struct_dom_html_html_element_6cfea53dd6` | — |
-| `version` | `@c.dom_string` | — |
+| `element` | `@struct_dom_html_html_element` | — |
+| `version` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_html_element_set_version ( struct dom_html_html_element * element , dom_string * version )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_html_element_set_version`](../document.lm2#L25830):**
+**Форма вызова [`dom_html_html_element_set_version`](../document.lm2#L35761):**
 
 ```lm2
 document\dom\libdom\dom_html_html_element_set_version(input_element input_version)
@@ -8738,16 +9210,18 @@ document\dom\libdom\dom_html_html_element_set_version(input_element input_versio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_align ( dom_html_iframe_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_align`](../document.lm2#L28803):**
+**Форма вызова [`dom_html_iframe_element_get_align`](../document.lm2#L29971):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
@@ -8767,8 +9241,10 @@ document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_iframe_element` | object dom_html_iframe_element |
-| `content_document` | `@@c.dom_document` | Возвращенный статус |
+| `ele` | `@dom_html_iframe_element` | object dom_html_iframe_element |
+| `content_document` | `@@dom_document` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_element * ele , dom_document * * content_document )
@@ -8778,7 +9254,7 @@ dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_iframe_element_get_content_document`](../document.lm2#L28780):**
+**Форма вызова [`dom_html_iframe_element_get_content_document`](../document.lm2#L29948):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
@@ -8796,16 +9272,18 @@ document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `frame_border` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `frame_border` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_frame_border ( dom_html_iframe_element * element , dom_string * * frame_border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_frame_border`](../document.lm2#L28814):**
+**Форма вызова [`dom_html_iframe_element_get_frame_border`](../document.lm2#L29982):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
@@ -8825,16 +9303,18 @@ document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `height` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `height` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_height ( dom_html_iframe_element * element , dom_string * * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_height`](../document.lm2#L28825):**
+**Форма вызова [`dom_html_iframe_element_get_height`](../document.lm2#L29993):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
@@ -8854,16 +9334,18 @@ document\dom\libdom\dom_html_iframe_element_get_height(input_element input_heigh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_iframe_element` | — |
-| `long_desc` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_iframe_element` | — |
+| `long_desc` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_long_desc ( dom_html_iframe_element * ele , dom_string * * long_desc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_long_desc`](../document.lm2#L28792):**
+**Форма вызова [`dom_html_iframe_element_get_long_desc`](../document.lm2#L29960):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
@@ -8883,16 +9365,18 @@ document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `margin_height` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `margin_height` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_margin_height ( dom_html_iframe_element * element , dom_string * * margin_height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_margin_height`](../document.lm2#L28836):**
+**Форма вызова [`dom_html_iframe_element_get_margin_height`](../document.lm2#L30004):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
@@ -8912,16 +9396,18 @@ document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `margin_width` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `margin_width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_margin_width ( dom_html_iframe_element * element , dom_string * * margin_width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_margin_width`](../document.lm2#L28847):**
+**Форма вызова [`dom_html_iframe_element_get_margin_width`](../document.lm2#L30015):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
@@ -8941,16 +9427,18 @@ document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_name ( dom_html_iframe_element * element , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_name`](../document.lm2#L28858):**
+**Форма вызова [`dom_html_iframe_element_get_name`](../document.lm2#L30026):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
@@ -8970,16 +9458,18 @@ document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `scrolling` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `scrolling` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_scrolling ( dom_html_iframe_element * element , dom_string * * scrolling )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_scrolling`](../document.lm2#L28869):**
+**Форма вызова [`dom_html_iframe_element_get_scrolling`](../document.lm2#L30037):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
@@ -8999,16 +9489,18 @@ document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `src` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `src` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_src ( dom_html_iframe_element * element , dom_string * * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_src`](../document.lm2#L28880):**
+**Форма вызова [`dom_html_iframe_element_get_src`](../document.lm2#L30048):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
@@ -9028,16 +9520,18 @@ document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_get_width ( dom_html_iframe_element * element , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_get_width`](../document.lm2#L28891):**
+**Форма вызова [`dom_html_iframe_element_get_width`](../document.lm2#L30059):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
@@ -9057,16 +9551,18 @@ document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `align` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_align ( dom_html_iframe_element * element , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_align`](../document.lm2#L28678):**
+**Форма вызова [`dom_html_iframe_element_set_align`](../document.lm2#L29846):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
@@ -9086,16 +9582,18 @@ document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `frame_border` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `frame_border` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_frame_border ( dom_html_iframe_element * element , dom_string * frame_border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_frame_border`](../document.lm2#L28689):**
+**Форма вызова [`dom_html_iframe_element_set_frame_border`](../document.lm2#L29857):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
@@ -9115,16 +9613,18 @@ document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `height` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `height` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_height ( dom_html_iframe_element * element , dom_string * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_height`](../document.lm2#L28700):**
+**Форма вызова [`dom_html_iframe_element_set_height`](../document.lm2#L29868):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
@@ -9144,16 +9644,18 @@ document\dom\libdom\dom_html_iframe_element_set_height(input_element input_heigh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_iframe_element` | — |
-| `long_desc` | `@c.dom_string` | — |
+| `ele` | `@dom_html_iframe_element` | — |
+| `long_desc` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_long_desc ( dom_html_iframe_element * ele , dom_string * long_desc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_long_desc`](../document.lm2#L28667):**
+**Форма вызова [`dom_html_iframe_element_set_long_desc`](../document.lm2#L29835):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
@@ -9173,16 +9675,18 @@ document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `margin_height` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `margin_height` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_margin_height ( dom_html_iframe_element * element , dom_string * margin_height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_margin_height`](../document.lm2#L28711):**
+**Форма вызова [`dom_html_iframe_element_set_margin_height`](../document.lm2#L29879):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
@@ -9202,16 +9706,18 @@ document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `margin_width` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `margin_width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_margin_width ( dom_html_iframe_element * element , dom_string * margin_width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_margin_width`](../document.lm2#L28722):**
+**Форма вызова [`dom_html_iframe_element_set_margin_width`](../document.lm2#L29890):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
@@ -9231,16 +9737,18 @@ document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `name` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_name ( dom_html_iframe_element * element , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_name`](../document.lm2#L28733):**
+**Форма вызова [`dom_html_iframe_element_set_name`](../document.lm2#L29901):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
@@ -9260,16 +9768,18 @@ document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `scrolling` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `scrolling` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_scrolling ( dom_html_iframe_element * element , dom_string * scrolling )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_scrolling`](../document.lm2#L28744):**
+**Форма вызова [`dom_html_iframe_element_set_scrolling`](../document.lm2#L29912):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
@@ -9289,16 +9799,18 @@ document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `src` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `src` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_src ( dom_html_iframe_element * element , dom_string * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_src`](../document.lm2#L28755):**
+**Форма вызова [`dom_html_iframe_element_set_src`](../document.lm2#L29923):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
@@ -9318,16 +9830,18 @@ document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_iframe_element` | — |
-| `width` | `@c.dom_string` | — |
+| `element` | `@dom_html_iframe_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_iframe_element_set_width ( dom_html_iframe_element * element , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_iframe_element_set_width`](../document.lm2#L28766):**
+**Форма вызова [`dom_html_iframe_element_set_width`](../document.lm2#L29934):**
 
 ```lm2
 document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
@@ -9347,16 +9861,18 @@ document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_align ( dom_html_image_element * image , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_align`](../document.lm2#L29099):**
+**Форма вызова [`dom_html_image_element_get_align`](../document.lm2#L30267):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
@@ -9376,16 +9892,18 @@ document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `alt` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `alt` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_alt ( dom_html_image_element * image , dom_string * * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_alt`](../document.lm2#L29110):**
+**Форма вызова [`dom_html_image_element_get_alt`](../document.lm2#L30278):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
@@ -9405,16 +9923,18 @@ document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `border` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `border` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_border ( dom_html_image_element * image , dom_string * * border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_border`](../document.lm2#L29121):**
+**Форма вызова [`dom_html_image_element_get_border`](../document.lm2#L30289):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
@@ -9434,16 +9954,18 @@ document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `height` | `@c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `height` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_height ( dom_html_image_element * image , dom_ulong * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_height`](../document.lm2#L29054):**
+**Форма вызова [`dom_html_image_element_get_height`](../document.lm2#L30208):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
@@ -9463,16 +9985,18 @@ document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `hspace` | `@c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `hspace` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_hspace ( dom_html_image_element * image , dom_ulong * hspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_hspace`](../document.lm2#L29065):**
+**Форма вызова [`dom_html_image_element_get_hspace`](../document.lm2#L30219):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
@@ -9492,8 +10016,10 @@ document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_image_element` | object dom_html_image_element |
-| `is_map` | `@c.bool` | Статус |
+| `ele` | `@dom_html_image_element` | object dom_html_image_element |
+| `is_map` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele , bool * is_map )
@@ -9503,7 +10029,7 @@ dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_image_element_get_is_map`](../document.lm2#L28964):**
+**Форма вызова [`dom_html_image_element_get_is_map`](../document.lm2#L30255):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
@@ -9521,16 +10047,18 @@ document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `long_desc` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `long_desc` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_long_desc ( dom_html_image_element * image , dom_string * * long_desc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_long_desc`](../document.lm2#L29132):**
+**Форма вызова [`dom_html_image_element_get_long_desc`](../document.lm2#L30300):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
@@ -9550,16 +10078,18 @@ document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_name ( dom_html_image_element * image , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_name`](../document.lm2#L29143):**
+**Форма вызова [`dom_html_image_element_get_name`](../document.lm2#L30311):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
@@ -9579,16 +10109,18 @@ document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `src` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `src` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_src ( dom_html_image_element * image , dom_string * * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_src`](../document.lm2#L29154):**
+**Форма вызова [`dom_html_image_element_get_src`](../document.lm2#L30322):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
@@ -9608,16 +10140,18 @@ document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `use_map` | `@@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `use_map` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_use_map ( dom_html_image_element * image , dom_string * * use_map )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_use_map`](../document.lm2#L29165):**
+**Форма вызова [`dom_html_image_element_get_use_map`](../document.lm2#L30333):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
@@ -9637,16 +10171,18 @@ document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `vspace` | `@c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `vspace` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_vspace ( dom_html_image_element * image , dom_ulong * vspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_vspace`](../document.lm2#L29076):**
+**Форма вызова [`dom_html_image_element_get_vspace`](../document.lm2#L30230):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
@@ -9666,16 +10202,18 @@ document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `width` | `@c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `width` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_get_width ( dom_html_image_element * image , dom_ulong * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_get_width`](../document.lm2#L29087):**
+**Форма вызова [`dom_html_image_element_get_width`](../document.lm2#L30241):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
@@ -9695,16 +10233,18 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `align` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_align ( dom_html_image_element * image , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_align`](../document.lm2#L28976):**
+**Форма вызова [`dom_html_image_element_set_align`](../document.lm2#L30130):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
@@ -9724,16 +10264,18 @@ document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `alt` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `alt` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_alt ( dom_html_image_element * image , dom_string * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_alt`](../document.lm2#L28987):**
+**Форма вызова [`dom_html_image_element_set_alt`](../document.lm2#L30141):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
@@ -9753,16 +10295,18 @@ document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `border` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `border` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_border ( dom_html_image_element * image , dom_string * border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_border`](../document.lm2#L28998):**
+**Форма вызова [`dom_html_image_element_set_border`](../document.lm2#L30152):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
@@ -9782,16 +10326,18 @@ document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `height` | `c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `height` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_height ( dom_html_image_element * image , dom_ulong height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_height`](../document.lm2#L28917):**
+**Форма вызова [`dom_html_image_element_set_height`](../document.lm2#L30071):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
@@ -9811,16 +10357,18 @@ document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `hspace` | `c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `hspace` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_hspace ( dom_html_image_element * image , dom_ulong hspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_hspace`](../document.lm2#L28928):**
+**Форма вызова [`dom_html_image_element_set_hspace`](../document.lm2#L30082):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
@@ -9840,8 +10388,10 @@ document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_image_element` | object dom_html_image_element |
-| `is_map` | `c.bool` | Статус |
+| `ele` | `@dom_html_image_element` | object dom_html_image_element |
+| `is_map` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele , bool is_map )
@@ -9851,7 +10401,7 @@ dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_image_element_set_is_map`](../document.lm2#L28905):**
+**Форма вызова [`dom_html_image_element_set_is_map`](../document.lm2#L30118):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
@@ -9869,16 +10419,18 @@ document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `long_desc` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `long_desc` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_long_desc ( dom_html_image_element * image , dom_string * long_desc )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_long_desc`](../document.lm2#L29009):**
+**Форма вызова [`dom_html_image_element_set_long_desc`](../document.lm2#L30163):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
@@ -9898,16 +10450,18 @@ document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `name` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_name ( dom_html_image_element * image , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_name`](../document.lm2#L29020):**
+**Форма вызова [`dom_html_image_element_set_name`](../document.lm2#L30174):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
@@ -9927,16 +10481,18 @@ document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `src` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `src` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_src ( dom_html_image_element * image , dom_string * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_src`](../document.lm2#L29031):**
+**Форма вызова [`dom_html_image_element_set_src`](../document.lm2#L30185):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
@@ -9956,16 +10512,18 @@ document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `use_map` | `@c.dom_string` | — |
+| `image` | `@dom_html_image_element` | — |
+| `use_map` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_use_map ( dom_html_image_element * image , dom_string * use_map )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_use_map`](../document.lm2#L29042):**
+**Форма вызова [`dom_html_image_element_set_use_map`](../document.lm2#L30196):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
@@ -9985,16 +10543,18 @@ document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `vspace` | `c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `vspace` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_vspace ( dom_html_image_element * image , dom_ulong vspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_vspace`](../document.lm2#L28939):**
+**Форма вызова [`dom_html_image_element_set_vspace`](../document.lm2#L30093):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
@@ -10014,16 +10574,18 @@ document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@c.dom_html_image_element` | — |
-| `width` | `c.dom_ulong` | — |
+| `image` | `@dom_html_image_element` | — |
+| `width` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_image_element_set_width ( dom_html_image_element * image , dom_ulong width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_image_element_set_width`](../document.lm2#L28950):**
+**Форма вызова [`dom_html_image_element_set_width`](../document.lm2#L30104):**
 
 ```lm2
 document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
@@ -10043,7 +10605,9 @@ document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_input_element` | object формы |
+| `ele` | `@dom_html_input_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
@@ -10053,7 +10617,7 @@ dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_blur`](../document.lm2#L33597):**
+**Форма вызова [`dom_html_input_element_blur`](../document.lm2#L36552):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_blur(input_ele)
@@ -10071,7 +10635,9 @@ document\dom\libdom\dom_html_input_element_blur(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_input_element` | object формы |
+| `ele` | `@dom_html_input_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
@@ -10081,7 +10647,7 @@ dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_click`](../document.lm2#L33604):**
+**Форма вызова [`dom_html_input_element_click`](../document.lm2#L36559):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_click(input_ele)
@@ -10099,7 +10665,9 @@ document\dom\libdom\dom_html_input_element_click(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_input_element` | object формы |
+| `ele` | `@dom_html_input_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
@@ -10109,7 +10677,7 @@ dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_focus`](../document.lm2#L33611):**
+**Форма вызова [`dom_html_input_element_focus`](../document.lm2#L36566):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_focus(input_ele)
@@ -10127,16 +10695,18 @@ document\dom\libdom\dom_html_input_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `accept` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `accept` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_accept ( dom_html_input_element * input , dom_string * * accept )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_accept`](../document.lm2#L29467):**
+**Форма вызова [`dom_html_input_element_get_accept`](../document.lm2#L30612):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
@@ -10156,16 +10726,18 @@ document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_access_key ( dom_html_input_element * input , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_access_key`](../document.lm2#L29478):**
+**Форма вызова [`dom_html_input_element_get_access_key`](../document.lm2#L30623):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
@@ -10185,16 +10757,18 @@ document\dom\libdom\dom_html_input_element_get_access_key(input_input input_acce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_align ( dom_html_input_element * input , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_align`](../document.lm2#L29489):**
+**Форма вызова [`dom_html_input_element_get_align`](../document.lm2#L30634):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
@@ -10214,16 +10788,18 @@ document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `alt` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `alt` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_alt ( dom_html_input_element * input , dom_string * * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_alt`](../document.lm2#L29500):**
+**Форма вызова [`dom_html_input_element_get_alt`](../document.lm2#L30645):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
@@ -10243,8 +10819,10 @@ document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `checked` | `@c.bool` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `checked` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_checked ( dom_html_input_element * input , bool * checked )
@@ -10254,7 +10832,7 @@ dom_exception dom_html_input_element_get_checked ( dom_html_input_element * inpu
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_get_checked`](../document.lm2#L29267):**
+**Форма вызова [`dom_html_input_element_get_checked`](../document.lm2#L30549):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
@@ -10272,8 +10850,10 @@ document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `default_checked` | `@c.bool` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `default_checked` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_default_checked ( dom_html_input_element * input , bool * default_checked )
@@ -10283,7 +10863,7 @@ dom_exception dom_html_input_element_get_default_checked ( dom_html_input_elemen
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_get_default_checked`](../document.lm2#L29280):**
+**Форма вызова [`dom_html_input_element_get_default_checked`](../document.lm2#L30562):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
@@ -10301,8 +10881,10 @@ document\dom\libdom\dom_html_input_element_get_default_checked(input_input input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `default_value` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `default_value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_default_value ( dom_html_input_element * input , dom_string * * default_value )
@@ -10312,7 +10894,7 @@ dom_exception dom_html_input_element_get_default_value ( dom_html_input_element 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_get_default_value`](../document.lm2#L29513):**
+**Форма вызова [`dom_html_input_element_get_default_value`](../document.lm2#L30658):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
@@ -10330,8 +10912,10 @@ document\dom\libdom\dom_html_input_element_get_default_value(input_input input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * input , bool * disabled )
@@ -10341,7 +10925,7 @@ dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * inp
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_get_disabled`](../document.lm2#L29293):**
+**Форма вызова [`dom_html_input_element_get_disabled`](../document.lm2#L30575):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
@@ -10359,16 +10943,18 @@ document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `form` | `@@c.dom_html_form_element` | — |
+| `input` | `@dom_html_input_element` | — |
+| `form` | `@@dom_html_form_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_form ( dom_html_input_element * input , dom_html_form_element * * form )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_form`](../document.lm2#L29455):**
+**Форма вызова [`dom_html_input_element_get_form`](../document.lm2#L30600):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
@@ -10388,16 +10974,18 @@ document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `max_length` | `@c.int32_t` | — |
+| `input` | `@dom_html_input_element` | — |
+| `max_length` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_max_length ( dom_html_input_element * input , int32_t * max_length )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_max_length`](../document.lm2#L29432):**
+**Форма вызова [`dom_html_input_element_get_max_length`](../document.lm2#L30524):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
@@ -10417,16 +11005,18 @@ document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_name ( dom_html_input_element * input , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_name`](../document.lm2#L29524):**
+**Форма вызова [`dom_html_input_element_get_name`](../document.lm2#L30669):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
@@ -10446,8 +11036,10 @@ document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `read_only` | `@c.bool` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `read_only` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * input , bool * read_only )
@@ -10457,7 +11049,7 @@ dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * in
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_get_read_only`](../document.lm2#L29306):**
+**Форма вызова [`dom_html_input_element_get_read_only`](../document.lm2#L30588):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
@@ -10475,16 +11067,18 @@ document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `size` | `@c.dom_ulong` | — |
+| `input` | `@dom_html_input_element` | — |
+| `size` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_size ( dom_html_input_element * input , dom_ulong * size )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_size`](../document.lm2#L29420):**
+**Форма вызова [`dom_html_input_element_get_size`](../document.lm2#L30512):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
@@ -10504,16 +11098,18 @@ document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `src` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `src` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_src ( dom_html_input_element * input , dom_string * * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_src`](../document.lm2#L29535):**
+**Форма вызова [`dom_html_input_element_get_src`](../document.lm2#L30680):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
@@ -10533,16 +11129,18 @@ document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `tab_index` | `@c.int32_t` | — |
+| `input` | `@dom_html_input_element` | — |
+| `tab_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_tab_index ( dom_html_input_element * input , int32_t * tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_tab_index`](../document.lm2#L29443):**
+**Форма вызова [`dom_html_input_element_get_tab_index`](../document.lm2#L30535):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
@@ -10562,16 +11160,18 @@ document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_type ( dom_html_input_element * input , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_type`](../document.lm2#L29546):**
+**Форма вызова [`dom_html_input_element_get_type`](../document.lm2#L30691):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
@@ -10591,16 +11191,18 @@ document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `use_map` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `use_map` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_use_map ( dom_html_input_element * input , dom_string * * use_map )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_use_map`](../document.lm2#L29557):**
+**Форма вызова [`dom_html_input_element_get_use_map`](../document.lm2#L30702):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
@@ -10620,16 +11222,18 @@ document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `value` | `@@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_get_value ( dom_html_input_element * input , dom_string * * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_get_value`](../document.lm2#L29568):**
+**Форма вызова [`dom_html_input_element_get_value`](../document.lm2#L30713):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
@@ -10649,7 +11253,9 @@ document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_input_element` | object формы |
+| `ele` | `@dom_html_input_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
@@ -10659,7 +11265,7 @@ dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_select`](../document.lm2#L33618):**
+**Форма вызова [`dom_html_input_element_select`](../document.lm2#L36573):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_select(input_ele)
@@ -10677,16 +11283,18 @@ document\dom\libdom\dom_html_input_element_select(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `accept` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `accept` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_accept ( dom_html_input_element * input , dom_string * accept )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_accept`](../document.lm2#L29318):**
+**Форма вызова [`dom_html_input_element_set_accept`](../document.lm2#L30410):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
@@ -10706,16 +11314,18 @@ document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_access_key ( dom_html_input_element * input , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_access_key`](../document.lm2#L29329):**
+**Форма вызова [`dom_html_input_element_set_access_key`](../document.lm2#L30421):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
@@ -10735,16 +11345,18 @@ document\dom\libdom\dom_html_input_element_set_access_key(input_input input_acce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `align` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_align ( dom_html_input_element * input , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_align`](../document.lm2#L29340):**
+**Форма вызова [`dom_html_input_element_set_align`](../document.lm2#L30432):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
@@ -10764,16 +11376,18 @@ document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `alt` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `alt` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_alt ( dom_html_input_element * input , dom_string * alt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_alt`](../document.lm2#L29351):**
+**Форма вызова [`dom_html_input_element_set_alt`](../document.lm2#L30443):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
@@ -10793,8 +11407,10 @@ document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `checked` | `c.bool` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `checked` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_checked ( dom_html_input_element * input , bool checked )
@@ -10804,7 +11420,7 @@ dom_exception dom_html_input_element_set_checked ( dom_html_input_element * inpu
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_set_checked`](../document.lm2#L29179):**
+**Форма вызова [`dom_html_input_element_set_checked`](../document.lm2#L30359):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
@@ -10822,8 +11438,10 @@ document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `default_checked` | `c.bool` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `default_checked` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_default_checked ( dom_html_input_element * input , bool default_checked )
@@ -10833,7 +11451,7 @@ dom_exception dom_html_input_element_set_default_checked ( dom_html_input_elemen
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_set_default_checked`](../document.lm2#L29192):**
+**Форма вызова [`dom_html_input_element_set_default_checked`](../document.lm2#L30372):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
@@ -10851,8 +11469,10 @@ document\dom\libdom\dom_html_input_element_set_default_checked(input_input input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `default_value` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `default_value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_default_value ( dom_html_input_element * input , dom_string * default_value )
@@ -10862,7 +11482,7 @@ dom_exception dom_html_input_element_set_default_value ( dom_html_input_element 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_set_default_value`](../document.lm2#L29364):**
+**Форма вызова [`dom_html_input_element_set_default_value`](../document.lm2#L30456):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
@@ -10880,8 +11500,10 @@ document\dom\libdom\dom_html_input_element_set_default_value(input_input input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `disabled` | `c.bool` | Статус |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * input , bool disabled )
@@ -10891,7 +11513,7 @@ dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * inp
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_set_disabled`](../document.lm2#L29205):**
+**Форма вызова [`dom_html_input_element_set_disabled`](../document.lm2#L30385):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
@@ -10909,16 +11531,18 @@ document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `max_length` | `c.uint32_t` | — |
+| `input` | `@dom_html_input_element` | — |
+| `max_length` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_max_length ( dom_html_input_element * input , uint32_t max_length )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_max_length`](../document.lm2#L29242):**
+**Форма вызова [`dom_html_input_element_set_max_length`](../document.lm2#L30725):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
@@ -10938,16 +11562,18 @@ document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `name` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_name ( dom_html_input_element * input , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_name`](../document.lm2#L29375):**
+**Форма вызова [`dom_html_input_element_set_name`](../document.lm2#L30467):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
@@ -10967,8 +11593,10 @@ document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | object dom_html_input_element |
-| `read_only` | `c.bool` | — |
+| `input` | `@dom_html_input_element` | object dom_html_input_element |
+| `read_only` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * input , bool read_only )
@@ -10978,7 +11606,7 @@ dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * in
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_input_element_set_read_only`](../document.lm2#L29218):**
+**Форма вызова [`dom_html_input_element_set_read_only`](../document.lm2#L30398):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
@@ -10996,16 +11624,18 @@ document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `size` | `c.dom_ulong` | — |
+| `input` | `@dom_html_input_element` | — |
+| `size` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_size ( dom_html_input_element * input , dom_ulong size )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_size`](../document.lm2#L29230):**
+**Форма вызова [`dom_html_input_element_set_size`](../document.lm2#L30345):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
@@ -11025,16 +11655,18 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `src` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `src` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_src ( dom_html_input_element * input , dom_string * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_src`](../document.lm2#L29386):**
+**Форма вызова [`dom_html_input_element_set_src`](../document.lm2#L30478):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
@@ -11054,16 +11686,18 @@ document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `tab_index` | `c.uint32_t` | — |
+| `input` | `@dom_html_input_element` | — |
+| `tab_index` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_tab_index ( dom_html_input_element * input , uint32_t tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_tab_index`](../document.lm2#L29253):**
+**Форма вызова [`dom_html_input_element_set_tab_index`](../document.lm2#L30736):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
@@ -11083,16 +11717,18 @@ document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `use_map` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `use_map` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_use_map ( dom_html_input_element * input , dom_string * use_map )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_use_map`](../document.lm2#L29397):**
+**Форма вызова [`dom_html_input_element_set_use_map`](../document.lm2#L30489):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
@@ -11112,16 +11748,18 @@ document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.dom_html_input_element` | — |
-| `value` | `@c.dom_string` | — |
+| `input` | `@dom_html_input_element` | — |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_input_element_set_value ( dom_html_input_element * input , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_input_element_set_value`](../document.lm2#L29408):**
+**Форма вызова [`dom_html_input_element_set_value`](../document.lm2#L30500):**
 
 ```lm2
 document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
@@ -11141,8 +11779,10 @@ document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_isindex_element` | dom_html_isindex_element |
-| `form` | `c.lmx_netsurf_extra_libdom_struct_dom_html_form_element_99205ed1e7` | Элемент формы |
+| `ele` | `@dom_html_isindex_element` | dom_html_isindex_element |
+| `form` | `@@struct_dom_html_form_element` | Элемент формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele , struct dom_html_form_element * * form )
@@ -11152,7 +11792,7 @@ dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_isindex_element_get_form`](../document.lm2#L29582):**
+**Форма вызова [`dom_html_isindex_element_get_form`](../document.lm2#L30774):**
 
 ```lm2
 document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
@@ -11170,16 +11810,18 @@ document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_isindex_element` | — |
-| `prompt` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_isindex_element` | — |
+| `prompt` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_isindex_element_get_prompt ( dom_html_isindex_element * ele , dom_string * * prompt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_isindex_element_get_prompt`](../document.lm2#L29606):**
+**Форма вызова [`dom_html_isindex_element_get_prompt`](../document.lm2#L30760):**
 
 ```lm2
 document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
@@ -11199,16 +11841,18 @@ document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_isindex_element` | — |
-| `prompt` | `@c.dom_string` | — |
+| `ele` | `@dom_html_isindex_element` | — |
+| `prompt` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_isindex_element_set_prompt ( dom_html_isindex_element * ele , dom_string * prompt )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_isindex_element_set_prompt`](../document.lm2#L29594):**
+**Форма вызова [`dom_html_isindex_element_set_prompt`](../document.lm2#L30748):**
 
 ```lm2
 document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
@@ -11228,16 +11872,18 @@ document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_label_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_label_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_label_element_get_access_key ( dom_html_label_element * ele , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_label_element_get_access_key`](../document.lm2#L29655):**
+**Форма вызова [`dom_html_label_element_get_access_key`](../document.lm2#L30823):**
 
 ```lm2
 document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
@@ -11257,8 +11903,10 @@ document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_label_element` | object dom_html_label_element |
-| `form` | `@@c.dom_html_form_element` | Возвращенный object dom_htmlform_element. |
+| `ele` | `@dom_html_label_element` | object dom_html_label_element |
+| `form` | `@@dom_html_form_element` | Возвращенный object dom_htmlform_element. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , dom_html_form_element * * form )
@@ -11268,7 +11916,7 @@ dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , d
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_label_element_get_form`](../document.lm2#L29643):**
+**Форма вызова [`dom_html_label_element_get_form`](../document.lm2#L30811):**
 
 ```lm2
 document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
@@ -11286,16 +11934,18 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_label_element` | — |
-| `html_for` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_label_element` | — |
+| `html_for` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_label_element_get_html_for ( dom_html_label_element * ele , dom_string * * html_for )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_label_element_get_html_for`](../document.lm2#L29666):**
+**Форма вызова [`dom_html_label_element_get_html_for`](../document.lm2#L30834):**
 
 ```lm2
 document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
@@ -11315,16 +11965,18 @@ document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_label_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `ele` | `@dom_html_label_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_label_element_set_access_key ( dom_html_label_element * ele , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_label_element_set_access_key`](../document.lm2#L29618):**
+**Форма вызова [`dom_html_label_element_set_access_key`](../document.lm2#L30786):**
 
 ```lm2
 document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
@@ -11344,16 +11996,18 @@ document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_label_element` | — |
-| `html_for` | `@c.dom_string` | — |
+| `ele` | `@dom_html_label_element` | — |
+| `html_for` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_label_element_set_html_for ( dom_html_label_element * ele , dom_string * html_for )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_label_element_set_html_for`](../document.lm2#L29629):**
+**Форма вызова [`dom_html_label_element_set_html_for`](../document.lm2#L30797):**
 
 ```lm2
 document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
@@ -11373,16 +12027,18 @@ document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_legend_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `element` | `@dom_html_legend_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_legend_element_get_access_key ( dom_html_legend_element * element , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_legend_element_get_access_key`](../document.lm2#L29715):**
+**Форма вызова [`dom_html_legend_element_get_access_key`](../document.lm2#L30883):**
 
 ```lm2
 document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
@@ -11402,16 +12058,18 @@ document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_legend_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_legend_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_legend_element_get_align ( dom_html_legend_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_legend_element_get_align`](../document.lm2#L29726):**
+**Форма вызова [`dom_html_legend_element_get_align`](../document.lm2#L30894):**
 
 ```lm2
 document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
@@ -11431,8 +12089,10 @@ document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_legend_element` | object dom_html_legend_element |
-| `form` | `@@c.dom_html_form_element` | Возвращенный object dom_html_form_element. |
+| `ele` | `@dom_html_legend_element` | object dom_html_legend_element |
+| `form` | `@@dom_html_form_element` | Возвращенный object dom_html_form_element. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele , dom_html_form_element * * form )
@@ -11442,7 +12102,7 @@ dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_legend_element_get_form`](../document.lm2#L29703):**
+**Форма вызова [`dom_html_legend_element_get_form`](../document.lm2#L30871):**
 
 ```lm2
 document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
@@ -11460,16 +12120,18 @@ document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_legend_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `element` | `@dom_html_legend_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_legend_element_set_access_key ( dom_html_legend_element * element , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_legend_element_set_access_key`](../document.lm2#L29689):**
+**Форма вызова [`dom_html_legend_element_set_access_key`](../document.lm2#L30857):**
 
 ```lm2
 document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
@@ -11489,16 +12151,18 @@ document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_legend_element` | — |
-| `align` | `@c.dom_string` | — |
+| `ele` | `@dom_html_legend_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_legend_element_set_align ( dom_html_legend_element * ele , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_legend_element_set_align`](../document.lm2#L29678):**
+**Форма вызова [`dom_html_legend_element_set_align`](../document.lm2#L30846):**
 
 ```lm2
 document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
@@ -11518,16 +12182,18 @@ document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_li_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_li_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_li_element_get_type ( dom_html_li_element * ele , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_li_element_get_type`](../document.lm2#L29776):**
+**Форма вызова [`dom_html_li_element_get_type`](../document.lm2#L30944):**
 
 ```lm2
 document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
@@ -11547,8 +12213,10 @@ document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_li_element` | object dom_html_li_element |
-| `value` | `@c.dom_long` | — |
+| `ele` | `@dom_html_li_element` | object dom_html_li_element |
+| `value` | `@dom_long` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_long * value )
@@ -11556,9 +12224,9 @@ dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_lo
 
 Получить значение свойства
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_li_element_get_value`](../document.lm2#L29752):**
+**Форма вызова [`dom_html_li_element_get_value`](../document.lm2#L30920):**
 
 ```lm2
 document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
@@ -11576,16 +12244,18 @@ document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_li_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_li_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_li_element_set_type ( dom_html_li_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_li_element_set_type`](../document.lm2#L29764):**
+**Форма вызова [`dom_html_li_element_set_type`](../document.lm2#L30932):**
 
 ```lm2
 document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
@@ -11605,8 +12275,10 @@ document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_li_element` | object dom_html_li_element |
-| `value` | `c.dom_long` | — |
+| `ele` | `@dom_html_li_element` | object dom_html_li_element |
+| `value` | `dom_long` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_long value )
@@ -11614,9 +12286,9 @@ dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_lo
 
 Установите значение свойства
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_li_element_set_value`](../document.lm2#L29739):**
+**Форма вызова [`dom_html_li_element_set_value`](../document.lm2#L30907):**
 
 ```lm2
 document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
@@ -11634,16 +12306,18 @@ document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `charset` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `charset` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_charset ( dom_html_link_element * ele , dom_string * * charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_charset`](../document.lm2#L29905):**
+**Форма вызова [`dom_html_link_element_get_charset`](../document.lm2#L31073):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
@@ -11663,8 +12337,10 @@ document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | object dom_html_link_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `ele` | `@dom_html_link_element` | object dom_html_link_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele , bool * disabled )
@@ -11674,7 +12350,7 @@ dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_link_element_get_disabled`](../document.lm2#L29804):**
+**Форма вызова [`dom_html_link_element_get_disabled`](../document.lm2#L31061):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
@@ -11692,16 +12368,18 @@ document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `href` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `href` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_href ( dom_html_link_element * ele , dom_string * * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_href`](../document.lm2#L29916):**
+**Форма вызова [`dom_html_link_element_get_href`](../document.lm2#L31084):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
@@ -11721,16 +12399,18 @@ document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `hreflang` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `hreflang` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_hreflang ( dom_html_link_element * ele , dom_string * * hreflang )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_hreflang`](../document.lm2#L29927):**
+**Форма вызова [`dom_html_link_element_get_hreflang`](../document.lm2#L31095):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
@@ -11750,16 +12430,18 @@ document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `media` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `media` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_media ( dom_html_link_element * ele , dom_string * * media )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_media`](../document.lm2#L29938):**
+**Форма вызова [`dom_html_link_element_get_media`](../document.lm2#L31106):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
@@ -11779,16 +12461,18 @@ document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `rel` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `rel` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_rel ( dom_html_link_element * ele , dom_string * * rel )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_rel`](../document.lm2#L29949):**
+**Форма вызова [`dom_html_link_element_get_rel`](../document.lm2#L31117):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
@@ -11808,16 +12492,18 @@ document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `rev` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `rev` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_rev ( dom_html_link_element * ele , dom_string * * rev )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_rev`](../document.lm2#L29960):**
+**Форма вызова [`dom_html_link_element_get_rev`](../document.lm2#L31128):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
@@ -11837,16 +12523,18 @@ document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `target` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `target` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_target ( dom_html_link_element * ele , dom_string * * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_target`](../document.lm2#L29971):**
+**Форма вызова [`dom_html_link_element_get_target`](../document.lm2#L31139):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
@@ -11866,16 +12554,18 @@ document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_get_type ( dom_html_link_element * ele , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_get_type`](../document.lm2#L29982):**
+**Форма вызова [`dom_html_link_element_get_type`](../document.lm2#L31150):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
@@ -11895,16 +12585,18 @@ document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `charset` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `charset` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_charset ( dom_html_link_element * ele , dom_string * charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_charset`](../document.lm2#L29816):**
+**Форма вызова [`dom_html_link_element_set_charset`](../document.lm2#L30970):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
@@ -11924,8 +12616,10 @@ document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | object dom_html_link_element |
-| `disabled` | `c.bool` | Статус |
+| `ele` | `@dom_html_link_element` | object dom_html_link_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele , bool disabled )
@@ -11935,7 +12629,7 @@ dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_link_element_set_disabled`](../document.lm2#L29790):**
+**Форма вызова [`dom_html_link_element_set_disabled`](../document.lm2#L30958):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
@@ -11953,16 +12647,18 @@ document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `href` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `href` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_href ( dom_html_link_element * ele , dom_string * href )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_href`](../document.lm2#L29827):**
+**Форма вызова [`dom_html_link_element_set_href`](../document.lm2#L30981):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
@@ -11982,16 +12678,18 @@ document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `hreflang` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `hreflang` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_hreflang ( dom_html_link_element * ele , dom_string * hreflang )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_hreflang`](../document.lm2#L29838):**
+**Форма вызова [`dom_html_link_element_set_hreflang`](../document.lm2#L30992):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
@@ -12011,16 +12709,18 @@ document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `media` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `media` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_media ( dom_html_link_element * ele , dom_string * media )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_media`](../document.lm2#L29849):**
+**Форма вызова [`dom_html_link_element_set_media`](../document.lm2#L31003):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
@@ -12040,16 +12740,18 @@ document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `rel` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `rel` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_rel ( dom_html_link_element * ele , dom_string * rel )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_rel`](../document.lm2#L29860):**
+**Форма вызова [`dom_html_link_element_set_rel`](../document.lm2#L31014):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
@@ -12069,16 +12771,18 @@ document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `rev` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `rev` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_rev ( dom_html_link_element * ele , dom_string * rev )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_rev`](../document.lm2#L29871):**
+**Форма вызова [`dom_html_link_element_set_rev`](../document.lm2#L31025):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
@@ -12098,16 +12802,18 @@ document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `target` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `target` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_target ( dom_html_link_element * ele , dom_string * target )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_target`](../document.lm2#L29882):**
+**Форма вызова [`dom_html_link_element_set_target`](../document.lm2#L31036):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
@@ -12127,16 +12833,18 @@ document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_link_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_link_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_link_element_set_type ( dom_html_link_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_link_element_set_type`](../document.lm2#L29893):**
+**Форма вызова [`dom_html_link_element_set_type`](../document.lm2#L31047):**
 
 ```lm2
 document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
@@ -12156,8 +12864,10 @@ document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_map_element` | object dom_html_map_element |
-| `areas` | `@@c.dom_html_collection` | Возвращенный object dom_html_collection. |
+| `ele` | `@dom_html_map_element` | object dom_html_map_element |
+| `areas` | `@@dom_html_collection` | Возвращенный object dom_html_collection. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_html_collection * * areas )
@@ -12167,7 +12877,7 @@ dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_map_element_get_areas`](../document.lm2#L30008):**
+**Форма вызова [`dom_html_map_element_get_areas`](../document.lm2#L31176):**
 
 ```lm2
 document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
@@ -12185,16 +12895,18 @@ document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_map_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_map_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_map_element_get_name ( dom_html_map_element * ele , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_map_element_get_name`](../document.lm2#L30020):**
+**Форма вызова [`dom_html_map_element_get_name`](../document.lm2#L31188):**
 
 ```lm2
 document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
@@ -12214,16 +12926,18 @@ document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_map_element` | — |
-| `name` | `@c.dom_string` | — |
+| `ele` | `@dom_html_map_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_map_element_set_name ( dom_html_map_element * ele , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_map_element_set_name`](../document.lm2#L29994):**
+**Форма вызова [`dom_html_map_element_set_name`](../document.lm2#L31162):**
 
 ```lm2
 document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
@@ -12243,8 +12957,10 @@ document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_menu_element` | object dom_html_menu_element |
-| `compact` | `@c.bool` | Статус |
+| `ele` | `@dom_html_menu_element` | object dom_html_menu_element |
+| `compact` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , bool * compact )
@@ -12254,7 +12970,7 @@ dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_menu_element_get_compact`](../document.lm2#L30048):**
+**Форма вызова [`dom_html_menu_element_get_compact`](../document.lm2#L31216):**
 
 ```lm2
 document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
@@ -12272,8 +12988,10 @@ document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_menu_element` | object dom_html_menu_element |
-| `compact` | `c.bool` | Статус |
+| `ele` | `@dom_html_menu_element` | object dom_html_menu_element |
+| `compact` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , bool compact )
@@ -12283,7 +13001,7 @@ dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_menu_element_set_compact`](../document.lm2#L30034):**
+**Форма вызова [`dom_html_menu_element_set_compact`](../document.lm2#L31202):**
 
 ```lm2
 document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
@@ -12301,16 +13019,18 @@ document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `content` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `content` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_get_content ( dom_html_meta_element * ele , dom_string * * content )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_get_content`](../document.lm2#L30105):**
+**Форма вызова [`dom_html_meta_element_get_content`](../document.lm2#L31273):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
@@ -12330,16 +13050,18 @@ document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `http_equiv` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `http_equiv` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_get_http_equiv ( dom_html_meta_element * ele , dom_string * * http_equiv )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_get_http_equiv`](../document.lm2#L30116):**
+**Форма вызова [`dom_html_meta_element_get_http_equiv`](../document.lm2#L31284):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
@@ -12359,16 +13081,18 @@ document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_eq
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_get_name ( dom_html_meta_element * ele , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_get_name`](../document.lm2#L30127):**
+**Форма вызова [`dom_html_meta_element_get_name`](../document.lm2#L31295):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
@@ -12388,16 +13112,18 @@ document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `scheme` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `scheme` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_get_scheme ( dom_html_meta_element * ele , dom_string * * scheme )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_get_scheme`](../document.lm2#L30138):**
+**Форма вызова [`dom_html_meta_element_get_scheme`](../document.lm2#L31306):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
@@ -12417,16 +13143,18 @@ document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `content` | `@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `content` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_set_content ( dom_html_meta_element * ele , dom_string * content )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_set_content`](../document.lm2#L30060):**
+**Форма вызова [`dom_html_meta_element_set_content`](../document.lm2#L31228):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
@@ -12446,16 +13174,18 @@ document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `http_equiv` | `@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `http_equiv` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_set_http_equiv ( dom_html_meta_element * ele , dom_string * http_equiv )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_set_http_equiv`](../document.lm2#L30071):**
+**Форма вызова [`dom_html_meta_element_set_http_equiv`](../document.lm2#L31239):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
@@ -12475,16 +13205,18 @@ document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_eq
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `name` | `@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_set_name ( dom_html_meta_element * ele , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_set_name`](../document.lm2#L30082):**
+**Форма вызова [`dom_html_meta_element_set_name`](../document.lm2#L31250):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
@@ -12504,16 +13236,18 @@ document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_meta_element` | — |
-| `scheme` | `@c.dom_string` | — |
+| `ele` | `@dom_html_meta_element` | — |
+| `scheme` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_meta_element_set_scheme ( dom_html_meta_element * ele , dom_string * scheme )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_meta_element_set_scheme`](../document.lm2#L30093):**
+**Форма вызова [`dom_html_meta_element_set_scheme`](../document.lm2#L31261):**
 
 ```lm2
 document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
@@ -12533,16 +13267,18 @@ document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_mod_element` | — |
-| `cite` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_mod_element` | — |
+| `cite` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_mod_element_get_cite ( dom_html_mod_element * ele , dom_string * * cite )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_mod_element_get_cite`](../document.lm2#L30173):**
+**Форма вызова [`dom_html_mod_element_get_cite`](../document.lm2#L31341):**
 
 ```lm2
 document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
@@ -12562,16 +13298,18 @@ document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_mod_element` | — |
-| `date_time` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_mod_element` | — |
+| `date_time` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_mod_element_get_date_time ( dom_html_mod_element * ele , dom_string * * date_time )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_mod_element_get_date_time`](../document.lm2#L30184):**
+**Форма вызова [`dom_html_mod_element_get_date_time`](../document.lm2#L31352):**
 
 ```lm2
 document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
@@ -12591,16 +13329,18 @@ document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_mod_element` | — |
-| `cite` | `@c.dom_string` | — |
+| `ele` | `@dom_html_mod_element` | — |
+| `cite` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_mod_element_set_cite ( dom_html_mod_element * ele , dom_string * cite )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_mod_element_set_cite`](../document.lm2#L30150):**
+**Форма вызова [`dom_html_mod_element_set_cite`](../document.lm2#L31318):**
 
 ```lm2
 document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
@@ -12620,16 +13360,18 @@ document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_mod_element` | — |
-| `date_time` | `@c.dom_string` | — |
+| `ele` | `@dom_html_mod_element` | — |
+| `date_time` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_mod_element_set_date_time ( dom_html_mod_element * ele , dom_string * date_time )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_mod_element_set_date_time`](../document.lm2#L30161):**
+**Форма вызова [`dom_html_mod_element_set_date_time`](../document.lm2#L31329):**
 
 ```lm2
 document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
@@ -12649,16 +13391,18 @@ document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_align ( dom_html_object_element * object , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_align`](../document.lm2#L30456):**
+**Форма вызова [`dom_html_object_element_get_align`](../document.lm2#L31591):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
@@ -12678,16 +13422,18 @@ document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `archive` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `archive` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_archive ( dom_html_object_element * object , dom_string * * archive )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_archive`](../document.lm2#L30467):**
+**Форма вызова [`dom_html_object_element_get_archive`](../document.lm2#L31602):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
@@ -12707,16 +13453,18 @@ document\dom\libdom\dom_html_object_element_get_archive(input_object input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `border` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `border` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_border ( dom_html_object_element * object , dom_string * * border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_border`](../document.lm2#L30478):**
+**Форма вызова [`dom_html_object_element_get_border`](../document.lm2#L31613):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_border(input_object input_border)
@@ -12736,16 +13484,18 @@ document\dom\libdom\dom_html_object_element_get_border(input_object input_border
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `code` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `code` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_code ( dom_html_object_element * object , dom_string * * code )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_code`](../document.lm2#L30500):**
+**Форма вызова [`dom_html_object_element_get_code`](../document.lm2#L31635):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
@@ -12765,16 +13515,18 @@ document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `code_base` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `code_base` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_code_base ( dom_html_object_element * object , dom_string * * code_base )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_code_base`](../document.lm2#L30489):**
+**Форма вызова [`dom_html_object_element_get_code_base`](../document.lm2#L31624):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
@@ -12794,16 +13546,18 @@ document\dom\libdom\dom_html_object_element_get_code_base(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `code_type` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `code_type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_code_type ( dom_html_object_element * object , dom_string * * code_type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_code_type`](../document.lm2#L30511):**
+**Форма вызова [`dom_html_object_element_get_code_type`](../document.lm2#L31646):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
@@ -12823,16 +13577,18 @@ document\dom\libdom\dom_html_object_element_get_code_type(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `content_document` | `@@c.dom_document` | — |
+| `object` | `@dom_html_object_element` | — |
+| `content_document` | `@@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_content_document ( dom_html_object_element * object , dom_document * * content_document )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_content_document`](../document.lm2#L30432):**
+**Форма вызова [`dom_html_object_element_get_content_document`](../document.lm2#L31567):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
@@ -12840,9 +13596,7 @@ document\dom\libdom\dom_html_object_element_get_content_document(input_object in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_object_element.h:126](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L126)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [html_object_element.h:126](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L126) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_0407533a87107d31"></a>
@@ -12852,16 +13606,18 @@ document\dom\libdom\dom_html_object_element_get_content_document(input_object in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `data` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `data` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_data ( dom_html_object_element * object , dom_string * * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_data`](../document.lm2#L30522):**
+**Форма вызова [`dom_html_object_element_get_data`](../document.lm2#L31657):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
@@ -12881,16 +13637,18 @@ document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_object_element` | — |
-| `declare` | `@c.bool` | — |
+| `ele` | `@dom_html_object_element` | — |
+| `declare` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_declare ( dom_html_object_element * ele , bool * declare )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_declare`](../document.lm2#L30242):**
+**Форма вызова [`dom_html_object_element_get_declare`](../document.lm2#L31554):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
@@ -12910,16 +13668,18 @@ document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_object_element` | — |
-| `form` | `@@c.dom_html_form_element` | — |
+| `ele` | `@dom_html_object_element` | — |
+| `form` | `@@dom_html_form_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_form ( dom_html_object_element * ele , dom_html_form_element * * form )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_form`](../document.lm2#L30444):**
+**Форма вызова [`dom_html_object_element_get_form`](../document.lm2#L31579):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
@@ -12939,16 +13699,18 @@ document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `height` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `height` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_height ( dom_html_object_element * object , dom_string * * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_height`](../document.lm2#L30533):**
+**Форма вызова [`dom_html_object_element_get_height`](../document.lm2#L31668):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_height(input_object input_height)
@@ -12968,16 +13730,18 @@ document\dom\libdom\dom_html_object_element_get_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `hspace` | `@c.int32_t` | — |
+| `object` | `@dom_html_object_element` | — |
+| `hspace` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_hspace ( dom_html_object_element * object , int32_t * hspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_hspace`](../document.lm2#L30398):**
+**Форма вызова [`dom_html_object_element_get_hspace`](../document.lm2#L31520):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
@@ -12997,16 +13761,18 @@ document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_name ( dom_html_object_element * object , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_name`](../document.lm2#L30544):**
+**Форма вызова [`dom_html_object_element_get_name`](../document.lm2#L31679):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
@@ -13026,16 +13792,18 @@ document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `standby` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `standby` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_standby ( dom_html_object_element * object , dom_string * * standby )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_standby`](../document.lm2#L30555):**
+**Форма вызова [`dom_html_object_element_get_standby`](../document.lm2#L31690):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
@@ -13055,16 +13823,18 @@ document\dom\libdom\dom_html_object_element_get_standby(input_object input_stand
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `tab_index` | `@c.int32_t` | — |
+| `object` | `@dom_html_object_element` | — |
+| `tab_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_tab_index ( dom_html_object_element * object , int32_t * tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_tab_index`](../document.lm2#L30409):**
+**Форма вызова [`dom_html_object_element_get_tab_index`](../document.lm2#L31531):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
@@ -13084,16 +13854,18 @@ document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_type ( dom_html_object_element * object , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_type`](../document.lm2#L30566):**
+**Форма вызова [`dom_html_object_element_get_type`](../document.lm2#L31701):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
@@ -13113,16 +13885,18 @@ document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `use_map` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `use_map` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_use_map ( dom_html_object_element * object , dom_string * * use_map )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_use_map`](../document.lm2#L30577):**
+**Форма вызова [`dom_html_object_element_get_use_map`](../document.lm2#L31712):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
@@ -13142,16 +13916,18 @@ document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `vspace` | `@c.int32_t` | — |
+| `object` | `@dom_html_object_element` | — |
+| `vspace` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_vspace ( dom_html_object_element * object , int32_t * vspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_vspace`](../document.lm2#L30420):**
+**Форма вызова [`dom_html_object_element_get_vspace`](../document.lm2#L31542):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
@@ -13171,16 +13947,18 @@ document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_get_width ( dom_html_object_element * object , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_get_width`](../document.lm2#L30588):**
+**Форма вызова [`dom_html_object_element_get_width`](../document.lm2#L31723):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
@@ -13200,16 +13978,18 @@ document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `align` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_align ( dom_html_object_element * object , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_align`](../document.lm2#L30254):**
+**Форма вызова [`dom_html_object_element_set_align`](../document.lm2#L31376):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
@@ -13229,16 +14009,18 @@ document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `archive` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `archive` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_archive ( dom_html_object_element * object , dom_string * archive )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_archive`](../document.lm2#L30265):**
+**Форма вызова [`dom_html_object_element_set_archive`](../document.lm2#L31387):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
@@ -13258,16 +14040,18 @@ document\dom\libdom\dom_html_object_element_set_archive(input_object input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `border` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `border` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_border ( dom_html_object_element * object , dom_string * border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_border`](../document.lm2#L30276):**
+**Форма вызова [`dom_html_object_element_set_border`](../document.lm2#L31398):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_border(input_object input_border)
@@ -13287,16 +14071,18 @@ document\dom\libdom\dom_html_object_element_set_border(input_object input_border
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `code` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `code` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_code ( dom_html_object_element * object , dom_string * code )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_code`](../document.lm2#L30298):**
+**Форма вызова [`dom_html_object_element_set_code`](../document.lm2#L31420):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
@@ -13316,16 +14102,18 @@ document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `code_base` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `code_base` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_code_base ( dom_html_object_element * object , dom_string * code_base )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_code_base`](../document.lm2#L30287):**
+**Форма вызова [`dom_html_object_element_set_code_base`](../document.lm2#L31409):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
@@ -13345,16 +14133,18 @@ document\dom\libdom\dom_html_object_element_set_code_base(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `code_type` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `code_type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_code_type ( dom_html_object_element * object , dom_string * code_type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_code_type`](../document.lm2#L30309):**
+**Форма вызова [`dom_html_object_element_set_code_type`](../document.lm2#L31431):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
@@ -13374,16 +14164,18 @@ document\dom\libdom\dom_html_object_element_set_code_type(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `data` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `data` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_data ( dom_html_object_element * object , dom_string * data )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_data`](../document.lm2#L30320):**
+**Форма вызова [`dom_html_object_element_set_data`](../document.lm2#L31442):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
@@ -13403,16 +14195,18 @@ document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_object_element` | — |
-| `declare` | `c.bool` | — |
+| `ele` | `@dom_html_object_element` | — |
+| `declare` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_declare ( dom_html_object_element * ele , bool declare )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_declare`](../document.lm2#L30196):**
+**Форма вызова [`dom_html_object_element_set_declare`](../document.lm2#L31364):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
@@ -13432,16 +14226,18 @@ document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `height` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `height` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_height ( dom_html_object_element * object , dom_string * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_height`](../document.lm2#L30331):**
+**Форма вызова [`dom_html_object_element_set_height`](../document.lm2#L31453):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_height(input_object input_height)
@@ -13461,16 +14257,18 @@ document\dom\libdom\dom_html_object_element_set_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `hspace` | `c.uint32_t` | — |
+| `object` | `@dom_html_object_element` | — |
+| `hspace` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_hspace ( dom_html_object_element * object , uint32_t hspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_hspace`](../document.lm2#L30208):**
+**Форма вызова [`dom_html_object_element_set_hspace`](../document.lm2#L31735):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
@@ -13490,16 +14288,18 @@ document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `name` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_name ( dom_html_object_element * object , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_name`](../document.lm2#L30342):**
+**Форма вызова [`dom_html_object_element_set_name`](../document.lm2#L31464):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
@@ -13519,16 +14319,18 @@ document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `standby` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `standby` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_standby ( dom_html_object_element * object , dom_string * standby )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_standby`](../document.lm2#L30353):**
+**Форма вызова [`dom_html_object_element_set_standby`](../document.lm2#L31475):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
@@ -13548,16 +14350,18 @@ document\dom\libdom\dom_html_object_element_set_standby(input_object input_stand
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `tab_index` | `c.uint32_t` | — |
+| `object` | `@dom_html_object_element` | — |
+| `tab_index` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_tab_index ( dom_html_object_element * object , uint32_t tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_tab_index`](../document.lm2#L30219):**
+**Форма вызова [`dom_html_object_element_set_tab_index`](../document.lm2#L31746):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
@@ -13577,16 +14381,18 @@ document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `type` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_type ( dom_html_object_element * object , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_type`](../document.lm2#L30364):**
+**Форма вызова [`dom_html_object_element_set_type`](../document.lm2#L31486):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
@@ -13606,16 +14412,18 @@ document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `use_map` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `use_map` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_use_map ( dom_html_object_element * object , dom_string * use_map )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_use_map`](../document.lm2#L30375):**
+**Форма вызова [`dom_html_object_element_set_use_map`](../document.lm2#L31497):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
@@ -13635,16 +14443,18 @@ document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `vspace` | `c.uint32_t` | — |
+| `object` | `@dom_html_object_element` | — |
+| `vspace` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_vspace ( dom_html_object_element * object , uint32_t vspace )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_vspace`](../document.lm2#L30230):**
+**Форма вызова [`dom_html_object_element_set_vspace`](../document.lm2#L31757):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
@@ -13664,16 +14474,18 @@ document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.dom_html_object_element` | — |
-| `width` | `@c.dom_string` | — |
+| `object` | `@dom_html_object_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_object_element_set_width ( dom_html_object_element * object , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_object_element_set_width`](../document.lm2#L30386):**
+**Форма вызова [`dom_html_object_element_set_width`](../document.lm2#L31508):**
 
 ```lm2
 document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
@@ -13693,8 +14505,10 @@ document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_olist_element` | object dom_html_olist_element |
-| `compact` | `@c.bool` | — |
+| `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
+| `compact` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele , bool * compact )
@@ -13702,9 +14516,9 @@ dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele 
 
 Получите компактное свойство
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_olist_element_get_compact`](../document.lm2#L30627):**
+**Форма вызова [`dom_html_olist_element_get_compact`](../document.lm2#L31821):**
 
 ```lm2
 document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
@@ -13722,8 +14536,10 @@ document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_olist_element` | object dom_html_olist_element |
-| `start` | `@c.dom_long` | — |
+| `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
+| `start` | `@dom_long` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , dom_long * start )
@@ -13731,9 +14547,9 @@ dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , 
 
 Начало Недвижимость
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_olist_element_get_start`](../document.lm2#L30640):**
+**Форма вызова [`dom_html_olist_element_get_start`](../document.lm2#L31796):**
 
 ```lm2
 document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
@@ -13751,16 +14567,18 @@ document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_olist_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_olist_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_olist_element_get_type ( dom_html_olist_element * ele , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_olist_element_get_type`](../document.lm2#L30664):**
+**Форма вызова [`dom_html_olist_element_get_type`](../document.lm2#L31833):**
 
 ```lm2
 document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
@@ -13780,8 +14598,10 @@ document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_olist_element` | object dom_html_olist_element |
-| `compact` | `c.bool` | — |
+| `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
+| `compact` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele , bool compact )
@@ -13789,9 +14609,9 @@ dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele 
 
 Установите компактное свойство
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_olist_element_set_compact`](../document.lm2#L30601):**
+**Форма вызова [`dom_html_olist_element_set_compact`](../document.lm2#L31783):**
 
 ```lm2
 document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
@@ -13809,8 +14629,10 @@ document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_olist_element` | object dom_html_olist_element |
-| `start` | `c.dom_long` | — |
+| `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
+| `start` | `dom_long` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , dom_long start )
@@ -13818,9 +14640,9 @@ dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , 
 
 Установите начальное свойство
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_olist_element_set_start`](../document.lm2#L30614):**
+**Форма вызова [`dom_html_olist_element_set_start`](../document.lm2#L31770):**
 
 ```lm2
 document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
@@ -13838,16 +14660,18 @@ document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_olist_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_olist_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_olist_element_set_type ( dom_html_olist_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_olist_element_set_type`](../document.lm2#L30652):**
+**Форма вызова [`dom_html_olist_element_set_type`](../document.lm2#L31808):**
 
 ```lm2
 document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
@@ -13867,8 +14691,10 @@ document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@c.dom_html_opt_group_element` | object dom_html_opt_group_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `opt_group` | `@dom_html_opt_group_element` | object dom_html_opt_group_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_element * opt_group , bool * disabled )
@@ -13878,7 +14704,7 @@ dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_opt_group_element_get_disabled`](../document.lm2#L30692):**
+**Форма вызова [`dom_html_opt_group_element_get_disabled`](../document.lm2#L31873):**
 
 ```lm2
 document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
@@ -13896,14 +14722,16 @@ document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@c.dom_html_opt_group_element` | — |
-| `form` | `@@c.dom_html_form_element` | — |
+| `opt_group` | `@dom_html_opt_group_element` | — |
+| `form` | `@@dom_html_form_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element * opt_group , dom_html_form_element * * form )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
 **Форма вызова `dom_html_opt_group_element_get_form`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -13919,16 +14747,18 @@ dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element *
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@c.dom_html_opt_group_element` | — |
-| `label` | `@@c.dom_string` | — |
+| `opt_group` | `@dom_html_opt_group_element` | — |
+| `label` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_opt_group_element_get_label ( dom_html_opt_group_element * opt_group , dom_string * * label )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_opt_group_element_get_label`](../document.lm2#L30716):**
+**Форма вызова [`dom_html_opt_group_element_get_label`](../document.lm2#L31885):**
 
 ```lm2
 document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
@@ -13948,8 +14778,10 @@ document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@c.dom_html_opt_group_element` | object dom_html_opt_group_element |
-| `disabled` | `c.bool` | Статус |
+| `opt_group` | `@dom_html_opt_group_element` | object dom_html_opt_group_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_element * opt_group , bool disabled )
@@ -13959,7 +14791,7 @@ dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_opt_group_element_set_disabled`](../document.lm2#L30678):**
+**Форма вызова [`dom_html_opt_group_element_set_disabled`](../document.lm2#L31847):**
 
 ```lm2
 document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
@@ -13977,16 +14809,18 @@ document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@c.dom_html_opt_group_element` | — |
-| `label` | `@c.dom_string` | — |
+| `opt_group` | `@dom_html_opt_group_element` | — |
+| `label` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_opt_group_element_set_label ( dom_html_opt_group_element * opt_group , dom_string * label )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_opt_group_element_set_label`](../document.lm2#L30704):**
+**Форма вызова [`dom_html_opt_group_element_set_label`](../document.lm2#L31859):**
 
 ```lm2
 document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
@@ -14006,8 +14840,10 @@ document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `default_selected` | `@c.bool` | pointer на местоположение для получения значения |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `default_selected` | `@native_bool` | pointer на местоположение для получения значения |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_default_selected ( dom_html_option_element * option , bool * default_selected )
@@ -14017,7 +14853,7 @@ dom_exception dom_html_option_element_get_default_selected ( dom_html_option_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_get_default_selected`](../document.lm2#L30770):**
+**Форма вызова [`dom_html_option_element_get_default_selected`](../document.lm2#L31980):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
@@ -14035,8 +14871,10 @@ document\dom\libdom\dom_html_option_element_get_default_selected(input_option in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * option , bool * disabled )
@@ -14046,7 +14884,7 @@ dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * o
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_option_element_get_disabled`](../document.lm2#L30783):**
+**Форма вызова [`dom_html_option_element_get_disabled`](../document.lm2#L31993):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
@@ -14064,8 +14902,10 @@ document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | — |
-| `form` | `@@c.dom_html_form_element` | — |
+| `option` | `@dom_html_option_element` | — |
+| `form` | `@@dom_html_form_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_form ( dom_html_option_element * option , dom_html_form_element * * form )
@@ -14073,9 +14913,9 @@ dom_exception dom_html_option_element_get_form ( dom_html_option_element * optio
 
 Публичные API
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_option_element_get_form`](../document.lm2#L30850):**
+**Форма вызова [`dom_html_option_element_get_form`](../document.lm2#L32019):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
@@ -14093,8 +14933,10 @@ document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `index` | `@c.int32_t` | pointer для получения index, начинающегося с нуля |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `index` | `@int32_t` | pointer для получения index, начинающегося с нуля |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_index ( dom_html_option_element * option , int32_t * index )
@@ -14104,7 +14946,7 @@ dom_exception dom_html_option_element_get_index ( dom_html_option_element * opti
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_get_index`](../document.lm2#L30837):**
+**Форма вызова [`dom_html_option_element_get_index`](../document.lm2#L31966):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
@@ -14122,8 +14964,10 @@ document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `label` | `@@c.dom_string` | pointer на место для получения метки |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `label` | `@@dom_string` | pointer на место для получения метки |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_label ( dom_html_option_element * option , dom_string * * label )
@@ -14133,7 +14977,7 @@ dom_exception dom_html_option_element_get_label ( dom_html_option_element * opti
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_get_label`](../document.lm2#L30864):**
+**Форма вызова [`dom_html_option_element_get_label`](../document.lm2#L32033):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
@@ -14151,8 +14995,10 @@ document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `selected` | `@c.bool` | Возвращенный статус |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `selected` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_selected ( dom_html_option_element * option , bool * selected )
@@ -14162,7 +15008,7 @@ dom_exception dom_html_option_element_get_selected ( dom_html_option_element * o
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_option_element_get_selected`](../document.lm2#L30796):**
+**Форма вызова [`dom_html_option_element_get_selected`](../document.lm2#L32006):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
@@ -14180,8 +15026,10 @@ document\dom\libdom\dom_html_option_element_get_selected(input_option input_sele
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `text` | `@@c.dom_string` | pointer на место для получения текста |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `text` | `@@dom_string` | pointer на место для получения текста |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_text ( dom_html_option_element * option , dom_string * * text )
@@ -14191,7 +15039,7 @@ dom_exception dom_html_option_element_get_text ( dom_html_option_element * optio
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_get_text`](../document.lm2#L30877):**
+**Форма вызова [`dom_html_option_element_get_text`](../document.lm2#L32046):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
@@ -14209,8 +15057,10 @@ document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `value` | `@@c.dom_string` | pointer на местоположение для получения значения свойства |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `value` | `@@dom_string` | pointer на местоположение для получения значения свойства |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_get_value ( dom_html_option_element * option , dom_string * * value )
@@ -14220,7 +15070,7 @@ dom_exception dom_html_option_element_get_value ( dom_html_option_element * opti
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_get_value`](../document.lm2#L30890):**
+**Форма вызова [`dom_html_option_element_get_value`](../document.lm2#L32059):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
@@ -14238,8 +15088,10 @@ document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `default_selected` | `c.bool` | Новая стоимость недвижимости |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `default_selected` | `native_bool` | Новая стоимость недвижимости |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_set_default_selected ( dom_html_option_element * option , bool default_selected )
@@ -14249,7 +15101,7 @@ dom_exception dom_html_option_element_set_default_selected ( dom_html_option_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_set_default_selected`](../document.lm2#L30730):**
+**Форма вызова [`dom_html_option_element_set_default_selected`](../document.lm2#L31899):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
@@ -14267,8 +15119,10 @@ document\dom\libdom\dom_html_option_element_set_default_selected(input_option in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `disabled` | `c.bool` | Статус |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * option , bool disabled )
@@ -14278,7 +15132,7 @@ dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * o
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_option_element_set_disabled`](../document.lm2#L30743):**
+**Форма вызова [`dom_html_option_element_set_disabled`](../document.lm2#L31912):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
@@ -14296,8 +15150,10 @@ document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `label` | `@c.dom_string` | Значение метки |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `label` | `@dom_string` | Значение метки |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_set_label ( dom_html_option_element * option , dom_string * label )
@@ -14307,7 +15163,7 @@ dom_exception dom_html_option_element_set_label ( dom_html_option_element * opti
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_set_label`](../document.lm2#L30810):**
+**Форма вызова [`dom_html_option_element_set_label`](../document.lm2#L31939):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
@@ -14325,8 +15181,10 @@ document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `selected` | `c.bool` | Статус |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `selected` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_set_selected ( dom_html_option_element * option , bool selected )
@@ -14336,7 +15194,7 @@ dom_exception dom_html_option_element_set_selected ( dom_html_option_element * o
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_option_element_set_selected`](../document.lm2#L30756):**
+**Форма вызова [`dom_html_option_element_set_selected`](../document.lm2#L31925):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
@@ -14354,8 +15212,10 @@ document\dom\libdom\dom_html_option_element_set_selected(input_option input_sele
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@c.dom_html_option_element` | object dom_html_option_element |
-| `value` | `@c.dom_string` | Стоимость недвижимости |
+| `option` | `@dom_html_option_element` | object dom_html_option_element |
+| `value` | `@dom_string` | Стоимость недвижимости |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_option_element_set_value ( dom_html_option_element * option , dom_string * value )
@@ -14365,7 +15225,7 @@ dom_exception dom_html_option_element_set_value ( dom_html_option_element * opti
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_option_element_set_value`](../document.lm2#L30823):**
+**Форма вызова [`dom_html_option_element_set_value`](../document.lm2#L31952):**
 
 ```lm2
 document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
@@ -14383,8 +15243,10 @@ document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_options_collection` | object dom_html_options_collection |
-| `len` | `@c.uint32_t` | Возвращаемая длина этой коллекции |
+| `col` | `@dom_html_options_collection` | object dom_html_options_collection |
+| `len` | `@uint32_t` | Возвращаемая длина этой коллекции |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_options_collection_get_length ( dom_html_options_collection * col , uint32_t * len )
@@ -14394,7 +15256,7 @@ dom_exception dom_html_options_collection_get_length ( dom_html_options_collecti
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_options_collection_get_length`](../document.lm2#L30950):**
+**Форма вызова [`dom_html_options_collection_get_length`](../document.lm2#L32089):**
 
 ```lm2
 document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
@@ -14412,9 +15274,11 @@ document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_options_collection` | object dom_html_options_collection |
-| `index` | `c.uint32_t` | Индексный номер, основанный на нуле |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | Возвращенный object узла |
+| `col` | `@dom_html_options_collection` | object dom_html_options_collection |
+| `index` | `uint32_t` | Индексный номер, основанный на нуле |
+| `node` | `@@struct_dom_node` | Возвращенный object узла |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_options_collection_item ( dom_html_options_collection * col , uint32_t index , struct dom_node * * node )
@@ -14424,7 +15288,7 @@ dom_exception dom_html_options_collection_item ( dom_html_options_collection * c
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_options_collection_item`](../document.lm2#L30920):**
+**Форма вызова [`dom_html_options_collection_item`](../document.lm2#L32119):**
 
 ```lm2
 document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
@@ -14442,9 +15306,11 @@ document\dom\libdom\dom_html_options_collection_item(input_col input_index input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_options_collection` | Коллекция |
-| `name` | `@c.dom_string` | Имя целевого узла |
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | Возвращенный object узла |
+| `col` | `@dom_html_options_collection` | Коллекция |
+| `name` | `@dom_string` | Имя целевого узла |
+| `node` | `@@struct_dom_node` | Возвращенный object узла |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_options_collection_named_item ( dom_html_options_collection * col , dom_string * name , struct dom_node * * node )
@@ -14454,7 +15320,7 @@ dom_exception dom_html_options_collection_named_item ( dom_html_options_collecti
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_options_collection_named_item`](../document.lm2#L30936):**
+**Форма вызова [`dom_html_options_collection_named_item`](../document.lm2#L32075):**
 
 ```lm2
 document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
@@ -14472,7 +15338,7 @@ document\dom\libdom\dom_html_options_collection_named_item(input_col input_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_options_collection` | — |
+| `col` | `@dom_html_options_collection` | — |
 
 ```c
 void dom_html_options_collection_ref ( dom_html_options_collection * col )
@@ -14482,9 +15348,9 @@ void dom_html_options_collection_ref ( dom_html_options_collection * col )
 
 col object коллекции
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_html_options_collection_ref`](../document.lm2#L33628):**
+**Форма вызова [`dom_html_options_collection_ref`](../document.lm2#L36583):**
 
 ```lm2
 document\dom\libdom\dom_html_options_collection_ref(input_col)
@@ -14502,8 +15368,10 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_options_collection` | object dom_html_options_collection |
-| `len` | `c.uint32_t` | Длина этой коллекции, которая будет установлена |
+| `col` | `@dom_html_options_collection` | object dom_html_options_collection |
+| `len` | `uint32_t` | Длина этой коллекции, которая будет установлена |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_options_collection_set_length ( dom_html_options_collection * col , uint32_t len )
@@ -14513,7 +15381,7 @@ dom_exception dom_html_options_collection_set_length ( dom_html_options_collecti
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_options_collection_set_length`](../document.lm2#L30904):**
+**Форма вызова [`dom_html_options_collection_set_length`](../document.lm2#L32103):**
 
 ```lm2
 document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
@@ -14531,7 +15399,7 @@ document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.dom_html_options_collection` | — |
+| `col` | `@dom_html_options_collection` | — |
 
 ```c
 void dom_html_options_collection_unref ( dom_html_options_collection * col )
@@ -14541,9 +15409,9 @@ void dom_html_options_collection_unref ( dom_html_options_collection * col )
 
 col object коллекции
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_html_options_collection_unref`](../document.lm2#L33634):**
+**Форма вызова [`dom_html_options_collection_unref`](../document.lm2#L36589):**
 
 ```lm2
 document\dom\libdom\dom_html_options_collection_unref(input_col)
@@ -14561,16 +15429,18 @@ document\dom\libdom\dom_html_options_collection_unref(input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_paragraph_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_paragraph_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_paragraph_element_get_align ( dom_html_paragraph_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_paragraph_element_get_align`](../document.lm2#L30974):**
+**Форма вызова [`dom_html_paragraph_element_get_align`](../document.lm2#L32143):**
 
 ```lm2
 document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
@@ -14590,16 +15460,18 @@ document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_ali
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_paragraph_element` | — |
-| `align` | `@c.dom_string` | — |
+| `element` | `@dom_html_paragraph_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_paragraph_element_set_align ( dom_html_paragraph_element * element , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_paragraph_element_set_align`](../document.lm2#L30962):**
+**Форма вызова [`dom_html_paragraph_element_set_align`](../document.lm2#L32131):**
 
 ```lm2
 document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
@@ -14619,16 +15491,18 @@ document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_ali
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_param_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `element` | `@dom_html_param_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_get_name ( dom_html_param_element * element , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_get_name`](../document.lm2#L31053):**
+**Форма вызова [`dom_html_param_element_get_name`](../document.lm2#L32222):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
@@ -14648,16 +15522,18 @@ document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_param_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `element` | `@dom_html_param_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_get_type ( dom_html_param_element * element , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_get_type`](../document.lm2#L31064):**
+**Форма вызова [`dom_html_param_element_get_type`](../document.lm2#L32233):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
@@ -14677,16 +15553,18 @@ document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_param_element` | — |
-| `value` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_param_element` | — |
+| `value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_get_value ( dom_html_param_element * ele , dom_string * * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_get_value`](../document.lm2#L31031):**
+**Форма вызова [`dom_html_param_element_get_value`](../document.lm2#L32200):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
@@ -14706,16 +15584,18 @@ document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_param_element` | — |
-| `value_type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_param_element` | — |
+| `value_type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_get_value_type ( dom_html_param_element * ele , dom_string * * value_type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_get_value_type`](../document.lm2#L31042):**
+**Форма вызова [`dom_html_param_element_get_value_type`](../document.lm2#L32211):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
@@ -14735,16 +15615,18 @@ document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_param_element` | — |
-| `name` | `@c.dom_string` | — |
+| `element` | `@dom_html_param_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_set_name ( dom_html_param_element * element , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_set_name`](../document.lm2#L31019):**
+**Форма вызова [`dom_html_param_element_set_name`](../document.lm2#L32188):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
@@ -14764,16 +15646,18 @@ document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_param_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_param_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_set_type ( dom_html_param_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_set_type`](../document.lm2#L30986):**
+**Форма вызова [`dom_html_param_element_set_type`](../document.lm2#L32155):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
@@ -14793,16 +15677,18 @@ document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_param_element` | — |
-| `value` | `@c.dom_string` | — |
+| `ele` | `@dom_html_param_element` | — |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_set_value ( dom_html_param_element * ele , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_set_value`](../document.lm2#L30997):**
+**Форма вызова [`dom_html_param_element_set_value`](../document.lm2#L32166):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
@@ -14822,16 +15708,18 @@ document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_param_element` | — |
-| `value_type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_param_element` | — |
+| `value_type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_param_element_set_value_type ( dom_html_param_element * ele , dom_string * value_type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_param_element_set_value_type`](../document.lm2#L31008):**
+**Форма вызова [`dom_html_param_element_set_value_type`](../document.lm2#L32177):**
 
 ```lm2
 document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
@@ -14851,8 +15739,10 @@ document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_pre_element` | object dom_html_pre_element |
-| `width` | `@c.dom_long` | — |
+| `element` | `@dom_html_pre_element` | object dom_html_pre_element |
+| `width` | `@dom_long` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , dom_long * width )
@@ -14860,9 +15750,9 @@ dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , 
 
 Получить свойство ширины
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_pre_element_get_width`](../document.lm2#L31090):**
+**Форма вызова [`dom_html_pre_element_get_width`](../document.lm2#L32259):**
 
 ```lm2
 document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
@@ -14880,8 +15770,10 @@ document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_pre_element` | object dom_html_pre_element |
-| `width` | `c.dom_long` | — |
+| `element` | `@dom_html_pre_element` | object dom_html_pre_element |
+| `width` | `dom_long` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , dom_long width )
@@ -14889,9 +15781,9 @@ dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , 
 
 Установите свойство ширины
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_pre_element_set_width`](../document.lm2#L31077):**
+**Форма вызова [`dom_html_pre_element_set_width`](../document.lm2#L32246):**
 
 ```lm2
 document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
@@ -14909,16 +15801,18 @@ document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_quote_element` | — |
-| `cite` | `@@c.dom_string` | — |
+| `element` | `@dom_html_quote_element` | — |
+| `cite` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_quote_element_get_cite ( dom_html_quote_element * element , dom_string * * cite )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_quote_element_get_cite`](../document.lm2#L31114):**
+**Форма вызова [`dom_html_quote_element_get_cite`](../document.lm2#L32283):**
 
 ```lm2
 document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
@@ -14938,16 +15832,18 @@ document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_quote_element` | — |
-| `cite` | `@c.dom_string` | — |
+| `element` | `@dom_html_quote_element` | — |
+| `cite` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_quote_element_set_cite ( dom_html_quote_element * element , dom_string * cite )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_quote_element_set_cite`](../document.lm2#L31102):**
+**Форма вызова [`dom_html_quote_element_set_cite`](../document.lm2#L32271):**
 
 ```lm2
 document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
@@ -14967,8 +15863,10 @@ document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `async` | `@c.bool` | Если скрипт асинхронный |
+| `ele` | `@dom_html_script_element` | object dom_html_script_element |
+| `async` | `@native_bool` | Если скрипт асинхронный |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele , bool * async )
@@ -14978,7 +15876,7 @@ dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_script_element_get_async`](../document.lm2#L31169):**
+**Форма вызова [`dom_html_script_element_get_async`](../document.lm2#L32421):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
@@ -14996,16 +15894,18 @@ document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `charset` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `charset` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_charset ( dom_html_script_element * ele , dom_string * * charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_get_charset`](../document.lm2#L31277):**
+**Форма вызова [`dom_html_script_element_get_charset`](../document.lm2#L32446):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
@@ -15025,8 +15925,10 @@ document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `defer` | `@c.bool` | Статус |
+| `ele` | `@dom_html_script_element` | object dom_html_script_element |
+| `defer` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele , bool * defer )
@@ -15036,7 +15938,7 @@ dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_script_element_get_defer`](../document.lm2#L31182):**
+**Форма вызова [`dom_html_script_element_get_defer`](../document.lm2#L32434):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
@@ -15054,16 +15956,18 @@ document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_script_element` | — |
-| `event` | `@@c.dom_string` | — |
+| `element` | `@dom_html_script_element` | — |
+| `event` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_event ( dom_html_script_element * element , dom_string * * event )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_get_event`](../document.lm2#L31310):**
+**Форма вызова [`dom_html_script_element_get_event`](../document.lm2#L32479):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
@@ -15083,8 +15987,10 @@ document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `flags` | `@c.dom_html_script_element_flags` | Где заполнять flag |
+| `ele` | `@dom_html_script_element` | object dom_html_script_element |
+| `flags` | `@dom_html_script_element_flags` | Где заполнять flag |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele , dom_html_script_element_flags * flags )
@@ -15094,7 +16000,7 @@ dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele 
 
 **Результат:** DOM_NO_ERR об успехе
 
-**Форма вызова [`dom_html_script_element_get_flags`](../document.lm2#L31196):**
+**Форма вызова [`dom_html_script_element_get_flags`](../document.lm2#L32338):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
@@ -15112,16 +16018,18 @@ document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_script_element` | — |
-| `html_for` | `@@c.dom_string` | — |
+| `element` | `@dom_html_script_element` | — |
+| `html_for` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_html_for ( dom_html_script_element * element , dom_string * * html_for )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_get_html_for`](../document.lm2#L31321):**
+**Форма вызова [`dom_html_script_element_get_html_for`](../document.lm2#L32490):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
@@ -15141,16 +16049,18 @@ document\dom\libdom\dom_html_script_element_get_html_for(input_element input_htm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `src` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `src` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_src ( dom_html_script_element * ele , dom_string * * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_get_src`](../document.lm2#L31288):**
+**Форма вызова [`dom_html_script_element_get_src`](../document.lm2#L32457):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
@@ -15170,8 +16080,10 @@ document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `text` | `@@c.dom_string` | Возвращенный object dom_string. |
+| `element` | `@dom_html_script_element` | object dom_html_script_element |
+| `text` | `@@dom_string` | Возвращенный object dom_string. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_text ( dom_html_script_element * element , dom_string * * text )
@@ -15181,7 +16093,7 @@ dom_exception dom_html_script_element_get_text ( dom_html_script_element * eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_script_element_get_text`](../document.lm2#L31334):**
+**Форма вызова [`dom_html_script_element_get_text`](../document.lm2#L32503):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
@@ -15199,16 +16111,18 @@ document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_get_type ( dom_html_script_element * ele , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_get_type`](../document.lm2#L31299):**
+**Форма вызова [`dom_html_script_element_get_type`](../document.lm2#L32468):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
@@ -15228,8 +16142,10 @@ document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `async` | `c.bool` | Если скрипт асинхронный |
+| `ele` | `@dom_html_script_element` | object dom_html_script_element |
+| `async` | `native_bool` | Если скрипт асинхронный |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele , bool async )
@@ -15239,7 +16155,7 @@ dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_script_element_set_async`](../document.lm2#L31128):**
+**Форма вызова [`dom_html_script_element_set_async`](../document.lm2#L32311):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
@@ -15257,16 +16173,18 @@ document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `charset` | `@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `charset` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_charset ( dom_html_script_element * ele , dom_string * charset )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_set_charset`](../document.lm2#L31208):**
+**Форма вызова [`dom_html_script_element_set_charset`](../document.lm2#L32350):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
@@ -15286,8 +16204,10 @@ document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `defer` | `c.bool` | Статус |
+| `ele` | `@dom_html_script_element` | object dom_html_script_element |
+| `defer` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele , bool defer )
@@ -15297,7 +16217,7 @@ dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_script_element_set_defer`](../document.lm2#L31141):**
+**Форма вызова [`dom_html_script_element_set_defer`](../document.lm2#L32324):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
@@ -15315,16 +16235,18 @@ document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `event` | `@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `event` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_event ( dom_html_script_element * ele , dom_string * event )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_set_event`](../document.lm2#L31219):**
+**Форма вызова [`dom_html_script_element_set_event`](../document.lm2#L32361):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
@@ -15344,8 +16266,10 @@ document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `flags` | `c.dom_html_script_element_flags` | flag, которые нужно сохранить |
+| `ele` | `@dom_html_script_element` | object dom_html_script_element |
+| `flags` | `dom_html_script_element_flags` | flag, которые нужно сохранить |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele , dom_html_script_element_flags flags )
@@ -15355,7 +16279,7 @@ dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele 
 
 **Результат:** DOM_NO_ERR об успехе
 
-**Форма вызова [`dom_html_script_element_set_flags`](../document.lm2#L31155):**
+**Форма вызова [`dom_html_script_element_set_flags`](../document.lm2#L32297):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
@@ -15373,16 +16297,18 @@ document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_script_element` | — |
-| `html_for` | `@c.dom_string` | — |
+| `element` | `@dom_html_script_element` | — |
+| `html_for` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_html_for ( dom_html_script_element * element , dom_string * html_for )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_set_html_for`](../document.lm2#L31252):**
+**Форма вызова [`dom_html_script_element_set_html_for`](../document.lm2#L32394):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
@@ -15402,16 +16328,18 @@ document\dom\libdom\dom_html_script_element_set_html_for(input_element input_htm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `src` | `@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `src` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_src ( dom_html_script_element * ele , dom_string * src )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_set_src`](../document.lm2#L31230):**
+**Форма вызова [`dom_html_script_element_set_src`](../document.lm2#L32372):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
@@ -15431,8 +16359,10 @@ document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_script_element` | object dom_html_script_element |
-| `text` | `@c.dom_string` | Значение dom_string, которое необходимо установить. |
+| `element` | `@dom_html_script_element` | object dom_html_script_element |
+| `text` | `@dom_string` | Значение dom_string, которое необходимо установить. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_text ( dom_html_script_element * element , dom_string * text )
@@ -15442,7 +16372,7 @@ dom_exception dom_html_script_element_set_text ( dom_html_script_element * eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_script_element_set_text`](../document.lm2#L31265):**
+**Форма вызова [`dom_html_script_element_set_text`](../document.lm2#L32407):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
@@ -15460,16 +16390,18 @@ document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_script_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_script_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_script_element_set_type ( dom_html_script_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_script_element_set_type`](../document.lm2#L31241):**
+**Форма вызова [`dom_html_script_element_set_type`](../document.lm2#L32383):**
 
 ```lm2
 document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
@@ -15489,7 +16421,9 @@ document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_html_select_element_e1ed81e25d` | Элемент для размытия |
+| `ele` | `@struct_dom_html_select_element` | Элемент для размытия |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_blur ( struct dom_html_select_element * ele )
@@ -15499,7 +16433,7 @@ dom_exception dom_html_select_element_blur ( struct dom_html_select_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_select_element_blur`](../document.lm2#L24514):**
+**Форма вызова [`dom_html_select_element_blur`](../document.lm2#L36783):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_blur(input_ele)
@@ -15517,7 +16451,9 @@ document\dom\libdom\dom_html_select_element_blur(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_html_select_element_e1ed81e25d` | Элемент для фокусировки |
+| `ele` | `@struct_dom_html_select_element` | Элемент для фокусировки |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_focus ( struct dom_html_select_element * ele )
@@ -15527,7 +16463,7 @@ dom_exception dom_html_select_element_focus ( struct dom_html_select_element * e
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_select_element_focus`](../document.lm2#L24521):**
+**Форма вызова [`dom_html_select_element_focus`](../document.lm2#L36790):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_focus(input_ele)
@@ -15545,8 +16481,10 @@ document\dom\libdom\dom_html_select_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * ele , bool * disabled )
@@ -15556,7 +16494,7 @@ dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * e
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_get_disabled`](../document.lm2#L31464):**
+**Форма вызова [`dom_html_select_element_get_disabled`](../document.lm2#L32657):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
@@ -15574,8 +16512,10 @@ document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disable
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object dom_html_select_element |
-| `form` | `@@c.dom_html_form_element` | pointer на место для получения формы |
+| `ele` | `@dom_html_select_element` | object dom_html_select_element |
+| `form` | `@@dom_html_form_element` | pointer на место для получения формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele , dom_html_form_element * * form )
@@ -15585,7 +16525,7 @@ dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_get_form`](../document.lm2#L31572):**
+**Форма вызова [`dom_html_select_element_get_form`](../document.lm2#L32684):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
@@ -15603,8 +16543,10 @@ document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `len` | `@c.uint32_t` | Возвращенный Лен |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `len` | `@uint32_t` | Возвращенный Лен |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele , uint32_t * len )
@@ -15614,7 +16556,7 @@ dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_get_length`](../document.lm2#L31558):**
+**Форма вызова [`dom_html_select_element_get_length`](../document.lm2#L32767):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
@@ -15632,8 +16574,10 @@ document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `multiple` | `@c.bool` | Возвращенный статус |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `multiple` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * ele , bool * multiple )
@@ -15643,7 +16587,7 @@ dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * e
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_get_multiple`](../document.lm2#L31477):**
+**Форма вызова [`dom_html_select_element_get_multiple`](../document.lm2#L32670):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
@@ -15661,8 +16605,10 @@ document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multipl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `name` | `@@c.dom_string` | pointer на местоположение для получения имени |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `name` | `@@dom_string` | pointer на местоположение для получения имени |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele , dom_string * * name )
@@ -15672,7 +16618,7 @@ dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_get_name`](../document.lm2#L31586):**
+**Форма вызова [`dom_html_select_element_get_name`](../document.lm2#L32698):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
@@ -15690,8 +16636,10 @@ document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `index` | `@c.int32_t` | Возвращенный index |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `index` | `@int32_t` | Возвращенный index |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_selected_index ( dom_html_select_element * ele , int32_t * index )
@@ -15701,7 +16649,7 @@ dom_exception dom_html_select_element_get_selected_index ( dom_html_select_eleme
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_get_selected_index`](../document.lm2#L31518):**
+**Форма вызова [`dom_html_select_element_get_selected_index`](../document.lm2#L32617):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
@@ -15719,8 +16667,10 @@ document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `size` | `@c.int32_t` | pointer на местоположение для получения размера |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `size` | `@int32_t` | pointer на местоположение для получения размера |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele , int32_t * size )
@@ -15730,7 +16680,7 @@ dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_get_size`](../document.lm2#L31531):**
+**Форма вызова [`dom_html_select_element_get_size`](../document.lm2#L32630):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
@@ -15748,8 +16698,10 @@ document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `tab_index` | `@c.int32_t` | pointer на место для получения index вкладки |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `tab_index` | `@int32_t` | pointer на место для получения index вкладки |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * ele , int32_t * tab_index )
@@ -15759,7 +16711,7 @@ dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * 
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_get_tab_index`](../document.lm2#L31544):**
+**Форма вызова [`dom_html_select_element_get_tab_index`](../document.lm2#L32643):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
@@ -15777,8 +16729,10 @@ document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `type` | `@@c.dom_string` | pointer на местоположение для получения type |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `type` | `@@dom_string` | pointer на местоположение для получения type |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele , dom_string * * type )
@@ -15788,7 +16742,7 @@ dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_get_type`](../document.lm2#L31599):**
+**Форма вызова [`dom_html_select_element_get_type`](../document.lm2#L32711):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
@@ -15806,8 +16760,10 @@ document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `value` | `@@c.dom_string` | pointer на местоположение для получения значения |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `value` | `@@dom_string` | pointer на местоположение для получения значения |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele , dom_string * * value )
@@ -15817,7 +16773,7 @@ dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_get_value`](../document.lm2#L31612):**
+**Форма вызова [`dom_html_select_element_get_value`](../document.lm2#L32724):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
@@ -15835,16 +16791,18 @@ document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | — |
-| `index` | `c.int32_t` | — |
+| `ele` | `@dom_html_select_element` | — |
+| `index` | `int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_remove ( dom_html_select_element * ele , int32_t index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_select_element_remove`](../document.lm2#L31373):**
+**Форма вызова [`dom_html_select_element_remove`](../document.lm2#L32515):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
@@ -15864,8 +16822,10 @@ document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `disabled` | `c.bool` | Статус отключен |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `disabled` | `native_bool` | Статус отключен |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * ele , bool disabled )
@@ -15875,7 +16835,7 @@ dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * e
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_set_disabled`](../document.lm2#L31348):**
+**Форма вызова [`dom_html_select_element_set_disabled`](../document.lm2#L32563):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
@@ -15893,8 +16853,10 @@ document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disable
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `len` | `c.uint32_t` | Новый Лен |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `len` | `uint32_t` | Новый Лен |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_length ( dom_html_select_element * ele , uint32_t len )
@@ -15906,7 +16868,7 @@ dom_exception dom_html_select_element_set_length ( dom_html_select_element * ele
 
 todo: как быть с установкой длины object дочерних опций?
 
-**Форма вызова [`dom_html_select_element_set_length`](../document.lm2#L31450):**
+**Форма вызова [`dom_html_select_element_set_length`](../document.lm2#L32781):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
@@ -15924,8 +16886,10 @@ document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `multiple` | `c.bool` | Статус |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `multiple` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * ele , bool multiple )
@@ -15935,7 +16899,7 @@ dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * e
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_set_multiple`](../document.lm2#L31361):**
+**Форма вызова [`dom_html_select_element_set_multiple`](../document.lm2#L32576):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
@@ -15953,8 +16917,10 @@ document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multipl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `name` | `@c.dom_string` | Новое имя |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `name` | `@dom_string` | Новое имя |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele , dom_string * name )
@@ -15964,7 +16930,7 @@ dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_set_name`](../document.lm2#L31491):**
+**Форма вызова [`dom_html_select_element_set_name`](../document.lm2#L32590):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
@@ -15982,8 +16948,10 @@ document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | object элемента |
-| `index` | `c.int32_t` | Новый index |
+| `ele` | `@dom_html_select_element` | object элемента |
+| `index` | `int32_t` | Новый index |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_selected_index ( dom_html_select_element * ele , int32_t index )
@@ -15993,7 +16961,7 @@ dom_exception dom_html_select_element_set_selected_index ( dom_html_select_eleme
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_html_select_element_set_selected_index`](../document.lm2#L31381):**
+**Форма вызова [`dom_html_select_element_set_selected_index`](../document.lm2#L32523):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
@@ -16011,8 +16979,10 @@ document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `size` | `c.int32_t` | Новый размер |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `size` | `int32_t` | Новый размер |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele , int32_t size )
@@ -16022,7 +16992,7 @@ dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele ,
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_set_size`](../document.lm2#L31394):**
+**Форма вызова [`dom_html_select_element_set_size`](../document.lm2#L32536):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
@@ -16040,8 +17010,10 @@ document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `tab_index` | `c.int32_t` | index новой вкладки |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `tab_index` | `int32_t` | index новой вкладки |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * ele , int32_t tab_index )
@@ -16051,7 +17023,7 @@ dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * 
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_set_tab_index`](../document.lm2#L31407):**
+**Форма вызова [`dom_html_select_element_set_tab_index`](../document.lm2#L32549):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
@@ -16069,8 +17041,10 @@ document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_select_element` | Элемент выбора |
-| `value` | `@c.dom_string` | Новое значение |
+| `ele` | `@dom_html_select_element` | Элемент выбора |
+| `value` | `@dom_string` | Новое значение |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele , dom_string * value )
@@ -16080,7 +17054,7 @@ dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele 
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`dom_html_select_element_set_value`](../document.lm2#L31504):**
+**Форма вызова [`dom_html_select_element_set_value`](../document.lm2#L32603):**
 
 ```lm2
 document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
@@ -16098,8 +17072,10 @@ document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_style_element` | object dom_html_style_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `ele` | `@dom_html_style_element` | object dom_html_style_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele , bool * disabled )
@@ -16109,7 +17085,7 @@ dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_style_element_get_disabled`](../document.lm2#L31640):**
+**Форма вызова [`dom_html_style_element_get_disabled`](../document.lm2#L32832):**
 
 ```lm2
 document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
@@ -16127,16 +17103,18 @@ document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_style_element` | — |
-| `media` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_style_element` | — |
+| `media` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_style_element_get_media ( dom_html_style_element * ele , dom_string * * media )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_style_element_get_media`](../document.lm2#L31675):**
+**Форма вызова [`dom_html_style_element_get_media`](../document.lm2#L32844):**
 
 ```lm2
 document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
@@ -16156,16 +17134,18 @@ document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_style_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_style_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_style_element_get_type ( dom_html_style_element * ele , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_style_element_get_type`](../document.lm2#L31686):**
+**Форма вызова [`dom_html_style_element_get_type`](../document.lm2#L32855):**
 
 ```lm2
 document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
@@ -16185,8 +17165,10 @@ document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_style_element` | object dom_html_style_element |
-| `disabled` | `c.bool` | Статус |
+| `ele` | `@dom_html_style_element` | object dom_html_style_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele , bool disabled )
@@ -16196,7 +17178,7 @@ dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_style_element_set_disabled`](../document.lm2#L31626):**
+**Форма вызова [`dom_html_style_element_set_disabled`](../document.lm2#L32795):**
 
 ```lm2
 document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
@@ -16214,16 +17196,18 @@ document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_style_element` | — |
-| `media` | `@c.dom_string` | — |
+| `ele` | `@dom_html_style_element` | — |
+| `media` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_style_element_set_media ( dom_html_style_element * ele , dom_string * media )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_style_element_set_media`](../document.lm2#L31652):**
+**Форма вызова [`dom_html_style_element_set_media`](../document.lm2#L32807):**
 
 ```lm2
 document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
@@ -16243,16 +17227,18 @@ document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_style_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_style_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_style_element_set_type ( dom_html_style_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_style_element_set_type`](../document.lm2#L31663):**
+**Форма вызова [`dom_html_style_element_set_type`](../document.lm2#L32818):**
 
 ```lm2
 document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
@@ -16272,16 +17258,18 @@ document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_caption_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `element` | `@dom_html_table_caption_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_caption_element_get_align ( dom_html_table_caption_element * element , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_caption_element_get_align`](../document.lm2#L31710):**
+**Форма вызова [`dom_html_table_caption_element_get_align`](../document.lm2#L32879):**
 
 ```lm2
 document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
@@ -16301,16 +17289,18 @@ document\dom\libdom\dom_html_table_caption_element_get_align(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_caption_element` | — |
-| `align` | `@c.dom_string` | — |
+| `element` | `@dom_html_table_caption_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_caption_element_set_align ( dom_html_table_caption_element * element , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_caption_element_set_align`](../document.lm2#L31698):**
+**Форма вызова [`dom_html_table_caption_element_set_align`](../document.lm2#L32867):**
 
 ```lm2
 document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
@@ -16330,16 +17320,18 @@ document\dom\libdom\dom_html_table_caption_element_set_align(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `abbr` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `abbr` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_abbr ( dom_html_table_cell_element * table_cell , dom_string * * abbr )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_abbr`](../document.lm2#L31940):**
+**Форма вызова [`dom_html_table_cell_element_get_abbr`](../document.lm2#L33109):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
@@ -16359,16 +17351,18 @@ document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_align ( dom_html_table_cell_element * table_cell , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_align`](../document.lm2#L31951):**
+**Форма вызова [`dom_html_table_cell_element_get_align`](../document.lm2#L33120):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
@@ -16388,16 +17382,18 @@ document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `axis` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `axis` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_axis ( dom_html_table_cell_element * table_cell , dom_string * * axis )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_axis`](../document.lm2#L31962):**
+**Форма вызова [`dom_html_table_cell_element_get_axis`](../document.lm2#L33131):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
@@ -16417,16 +17413,18 @@ document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `bg_color` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `bg_color` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_bg_color ( dom_html_table_cell_element * table_cell , dom_string * * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_bg_color`](../document.lm2#L31973):**
+**Форма вызова [`dom_html_table_cell_element_get_bg_color`](../document.lm2#L33142):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
@@ -16446,8 +17444,10 @@ document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `cell_index` | `@c.dom_long` | Статус |
+| `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `cell_index` | `@dom_long` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_element * table_cell , dom_long * cell_index )
@@ -16457,7 +17457,7 @@ dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_e
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_get_cell_index`](../document.lm2#L31779):**
+**Форма вызова [`dom_html_table_cell_element_get_cell_index`](../document.lm2#L32934):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
@@ -16475,16 +17475,18 @@ document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `ch` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `ch` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_ch ( dom_html_table_cell_element * table_cell , dom_string * * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_ch`](../document.lm2#L31995):**
+**Форма вызова [`dom_html_table_cell_element_get_ch`](../document.lm2#L33164):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
@@ -16504,16 +17506,18 @@ document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `ch_off` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `ch_off` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_ch_off ( dom_html_table_cell_element * table_cell , dom_string * * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_ch_off`](../document.lm2#L31984):**
+**Форма вызова [`dom_html_table_cell_element_get_ch_off`](../document.lm2#L33153):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
@@ -16533,8 +17537,10 @@ document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `col_span` | `@c.dom_ulong` | — |
+| `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `col_span` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_element * table_cell , dom_ulong * col_span )
@@ -16544,7 +17550,7 @@ dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_get_col_span`](../document.lm2#L31915):**
+**Форма вызова [`dom_html_table_cell_element_get_col_span`](../document.lm2#L33070):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
@@ -16562,16 +17568,18 @@ document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `headers` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `headers` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_headers ( dom_html_table_cell_element * table_cell , dom_string * * headers )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_headers`](../document.lm2#L32006):**
+**Форма вызова [`dom_html_table_cell_element_get_headers`](../document.lm2#L33175):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
@@ -16591,16 +17599,18 @@ document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `height` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `height` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_height ( dom_html_table_cell_element * table_cell , dom_string * * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_height`](../document.lm2#L32017):**
+**Форма вызова [`dom_html_table_cell_element_get_height`](../document.lm2#L33186):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
@@ -16620,8 +17630,10 @@ document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `no_wrap` | `@c.bool` | Статус |
+| `ele` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `no_wrap` | `@native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_element * ele , bool * no_wrap )
@@ -16631,7 +17643,7 @@ dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_elem
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_get_no_wrap`](../document.lm2#L31765):**
+**Форма вызова [`dom_html_table_cell_element_get_no_wrap`](../document.lm2#L33097):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
@@ -16649,8 +17661,10 @@ document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `row_span` | `@c.dom_ulong` | — |
+| `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `row_span` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_element * table_cell , dom_ulong * row_span )
@@ -16660,7 +17674,7 @@ dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_get_row_span`](../document.lm2#L31928):**
+**Форма вызова [`dom_html_table_cell_element_get_row_span`](../document.lm2#L33083):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
@@ -16678,16 +17692,18 @@ document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `scope` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `scope` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_scope ( dom_html_table_cell_element * table_cell , dom_string * * scope )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_scope`](../document.lm2#L32028):**
+**Форма вызова [`dom_html_table_cell_element_get_scope`](../document.lm2#L33197):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
@@ -16707,16 +17723,18 @@ document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `v_align` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `v_align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_v_align ( dom_html_table_cell_element * table_cell , dom_string * * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_v_align`](../document.lm2#L32039):**
+**Форма вызова [`dom_html_table_cell_element_get_v_align`](../document.lm2#L33208):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
@@ -16736,16 +17754,18 @@ document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_get_width ( dom_html_table_cell_element * table_cell , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_get_width`](../document.lm2#L32050):**
+**Форма вызова [`dom_html_table_cell_element_get_width`](../document.lm2#L33219):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
@@ -16765,16 +17785,18 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `abbr` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `abbr` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_abbr ( dom_html_table_cell_element * table_cell , dom_string * abbr )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_abbr`](../document.lm2#L31791):**
+**Форма вызова [`dom_html_table_cell_element_set_abbr`](../document.lm2#L32946):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
@@ -16794,16 +17816,18 @@ document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `align` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_align ( dom_html_table_cell_element * table_cell , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_align`](../document.lm2#L31802):**
+**Форма вызова [`dom_html_table_cell_element_set_align`](../document.lm2#L32957):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
@@ -16823,16 +17847,18 @@ document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `axis` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `axis` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_axis ( dom_html_table_cell_element * table_cell , dom_string * axis )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_axis`](../document.lm2#L31813):**
+**Форма вызова [`dom_html_table_cell_element_set_axis`](../document.lm2#L32968):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
@@ -16852,16 +17878,18 @@ document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `bg_color` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `bg_color` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_bg_color ( dom_html_table_cell_element * table_cell , dom_string * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_bg_color`](../document.lm2#L31824):**
+**Форма вызова [`dom_html_table_cell_element_set_bg_color`](../document.lm2#L32979):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
@@ -16881,16 +17909,18 @@ document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `ch` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `ch` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_ch ( dom_html_table_cell_element * table_cell , dom_string * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_ch`](../document.lm2#L31846):**
+**Форма вызова [`dom_html_table_cell_element_set_ch`](../document.lm2#L33001):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
@@ -16910,16 +17940,18 @@ document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `ch_off` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `ch_off` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_ch_off ( dom_html_table_cell_element * table_cell , dom_string * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_ch_off`](../document.lm2#L31835):**
+**Форма вызова [`dom_html_table_cell_element_set_ch_off`](../document.lm2#L32990):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
@@ -16939,8 +17971,10 @@ document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `col_span` | `c.dom_ulong` | — |
+| `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `col_span` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_element * table_cell , dom_ulong col_span )
@@ -16950,7 +17984,7 @@ dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_set_col_span`](../document.lm2#L31738):**
+**Форма вызова [`dom_html_table_cell_element_set_col_span`](../document.lm2#L32893):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
@@ -16968,16 +18002,18 @@ document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `headers` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `headers` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_headers ( dom_html_table_cell_element * table_cell , dom_string * headers )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_headers`](../document.lm2#L31857):**
+**Форма вызова [`dom_html_table_cell_element_set_headers`](../document.lm2#L33012):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
@@ -16997,16 +18033,18 @@ document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `height` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `height` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_height ( dom_html_table_cell_element * table_cell , dom_string * height )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_height`](../document.lm2#L31868):**
+**Форма вызова [`dom_html_table_cell_element_set_height`](../document.lm2#L33023):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
@@ -17026,8 +18064,10 @@ document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `no_wrap` | `c.bool` | Статус |
+| `ele` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `no_wrap` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_element * ele , bool no_wrap )
@@ -17037,7 +18077,7 @@ dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_elem
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_set_no_wrap`](../document.lm2#L31724):**
+**Форма вызова [`dom_html_table_cell_element_set_no_wrap`](../document.lm2#L32920):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
@@ -17055,8 +18095,10 @@ document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `row_span` | `c.dom_ulong` | — |
+| `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
+| `row_span` | `dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_element * table_cell , dom_ulong row_span )
@@ -17066,7 +18108,7 @@ dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_cell_element_set_row_span`](../document.lm2#L31751):**
+**Форма вызова [`dom_html_table_cell_element_set_row_span`](../document.lm2#L32906):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
@@ -17084,16 +18126,18 @@ document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `scope` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `scope` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_scope ( dom_html_table_cell_element * table_cell , dom_string * scope )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_scope`](../document.lm2#L31879):**
+**Форма вызова [`dom_html_table_cell_element_set_scope`](../document.lm2#L33034):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
@@ -17113,16 +18157,18 @@ document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `v_align` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `v_align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_v_align ( dom_html_table_cell_element * table_cell , dom_string * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_v_align`](../document.lm2#L31890):**
+**Форма вызова [`dom_html_table_cell_element_set_v_align`](../document.lm2#L33045):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
@@ -17142,16 +18188,18 @@ document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@c.dom_html_table_cell_element` | — |
-| `width` | `@c.dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_cell_element_set_width ( dom_html_table_cell_element * table_cell , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_cell_element_set_width`](../document.lm2#L31901):**
+**Форма вызова [`dom_html_table_cell_element_set_width`](../document.lm2#L33056):**
 
 ```lm2
 document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
@@ -17171,16 +18219,18 @@ document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_get_align ( dom_html_table_col_element * table_col , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_get_align`](../document.lm2#L32144):**
+**Форма вызова [`dom_html_table_col_element_get_align`](../document.lm2#L33300):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
@@ -17200,16 +18250,18 @@ document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `ch` | `@@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `ch` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_get_ch ( dom_html_table_col_element * table_col , dom_string * * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_get_ch`](../document.lm2#L32166):**
+**Форма вызова [`dom_html_table_col_element_get_ch`](../document.lm2#L33322):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
@@ -17229,16 +18281,18 @@ document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `ch_off` | `@@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `ch_off` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_get_ch_off ( dom_html_table_col_element * table_col , dom_string * * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_get_ch_off`](../document.lm2#L32155):**
+**Форма вызова [`dom_html_table_col_element_get_ch_off`](../document.lm2#L33311):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
@@ -17258,8 +18312,10 @@ document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | object dom_html_table_col_element |
-| `span` | `@c.int32_t` | — |
+| `table_col` | `@dom_html_table_col_element` | object dom_html_table_col_element |
+| `span` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element * table_col , int32_t * span )
@@ -17267,9 +18323,9 @@ dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element *
 
 Получить свойство ширины
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_get_span`](../document.lm2#L32132):**
+**Форма вызова [`dom_html_table_col_element_get_span`](../document.lm2#L33288):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
@@ -17287,16 +18343,18 @@ document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_sp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `v_align` | `@@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `v_align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_get_v_align ( dom_html_table_col_element * table_col , dom_string * * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_get_v_align`](../document.lm2#L32177):**
+**Форма вызова [`dom_html_table_col_element_get_v_align`](../document.lm2#L33333):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
@@ -17316,16 +18374,18 @@ document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_get_width ( dom_html_table_col_element * table_col , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_get_width`](../document.lm2#L32188):**
+**Форма вызова [`dom_html_table_col_element_get_width`](../document.lm2#L33344):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
@@ -17345,16 +18405,18 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `align` | `@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_set_align ( dom_html_table_col_element * table_col , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_set_align`](../document.lm2#L32075):**
+**Форма вызова [`dom_html_table_col_element_set_align`](../document.lm2#L33231):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
@@ -17374,16 +18436,18 @@ document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `ch` | `@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `ch` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_set_ch ( dom_html_table_col_element * table_col , dom_string * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_set_ch`](../document.lm2#L32097):**
+**Форма вызова [`dom_html_table_col_element_set_ch`](../document.lm2#L33253):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
@@ -17403,16 +18467,18 @@ document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `ch_off` | `@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `ch_off` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_set_ch_off ( dom_html_table_col_element * table_col , dom_string * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_set_ch_off`](../document.lm2#L32086):**
+**Форма вызова [`dom_html_table_col_element_set_ch_off`](../document.lm2#L33242):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
@@ -17432,8 +18498,10 @@ document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | object dom_html_table_col_element |
-| `span` | `c.uint32_t` | — |
+| `table_col` | `@dom_html_table_col_element` | object dom_html_table_col_element |
+| `span` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element * table_col , uint32_t span )
@@ -17441,9 +18509,9 @@ dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element *
 
 Установите свойство ширины
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_set_span`](../document.lm2#L32063):**
+**Форма вызова [`dom_html_table_col_element_set_span`](../document.lm2#L33357):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
@@ -17461,16 +18529,18 @@ document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_sp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `v_align` | `@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `v_align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_set_v_align ( dom_html_table_col_element * table_col , dom_string * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_set_v_align`](../document.lm2#L32108):**
+**Форма вызова [`dom_html_table_col_element_set_v_align`](../document.lm2#L33264):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
@@ -17490,16 +18560,18 @@ document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@c.dom_html_table_col_element` | — |
-| `width` | `@c.dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_col_element_set_width ( dom_html_table_col_element * table_col , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_col_element_set_width`](../document.lm2#L32119):**
+**Форма вызова [`dom_html_table_col_element_set_width`](../document.lm2#L33275):**
 
 ```lm2
 document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
@@ -17519,8 +18591,10 @@ document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `caption` | `@@c.dom_html_element` | Статус |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `caption` | `@@dom_html_element` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_create_caption ( dom_html_table_element * element , dom_html_element * * caption )
@@ -17530,7 +18604,7 @@ dom_exception dom_html_table_element_create_caption ( dom_html_table_element * e
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_create_caption`](../document.lm2#L32397):**
+**Форма вызова [`dom_html_table_element_create_caption`](../document.lm2#L33566):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
@@ -17548,8 +18622,10 @@ document\dom\libdom\dom_html_table_element_create_caption(input_element input_ca
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `t_foot` | `@@c.dom_html_element` | Статус |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `t_foot` | `@@dom_html_element` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * element , dom_html_element * * t_foot )
@@ -17559,7 +18635,7 @@ dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_create_t_foot`](../document.lm2#L32410):**
+**Форма вызова [`dom_html_table_element_create_t_foot`](../document.lm2#L33579):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
@@ -17577,8 +18653,10 @@ document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `t_head` | `@@c.dom_html_element` | Статус |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `t_head` | `@@dom_html_element` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * element , dom_html_element * * t_head )
@@ -17588,7 +18666,7 @@ dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_create_t_head`](../document.lm2#L32423):**
+**Форма вызова [`dom_html_table_element_create_t_head`](../document.lm2#L33592):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
@@ -17606,7 +18684,9 @@ document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * element )
@@ -17616,7 +18696,7 @@ dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * e
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_delete_caption`](../document.lm2#L33646):**
+**Форма вызова [`dom_html_table_element_delete_caption`](../document.lm2#L36601):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_delete_caption(input_element)
@@ -17634,8 +18714,10 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `index` | `c.int32_t` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `index` | `int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_delete_row ( dom_html_table_element * element , int32_t index )
@@ -17645,7 +18727,7 @@ dom_exception dom_html_table_element_delete_row ( dom_html_table_element * eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_delete_row`](../document.lm2#L32202):**
+**Форма вызова [`dom_html_table_element_delete_row`](../document.lm2#L33371):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
@@ -17663,7 +18745,9 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * element )
@@ -17673,7 +18757,7 @@ dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_delete_t_foot`](../document.lm2#L33653):**
+**Форма вызова [`dom_html_table_element_delete_t_foot`](../document.lm2#L36608):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
@@ -17691,7 +18775,9 @@ document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * element )
@@ -17701,7 +18787,7 @@ dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_delete_t_head`](../document.lm2#L33660):**
+**Форма вызова [`dom_html_table_element_delete_t_head`](../document.lm2#L36615):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
@@ -17719,16 +18805,18 @@ document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_align ( dom_html_table_element * table , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_align`](../document.lm2#L32473):**
+**Форма вызова [`dom_html_table_element_get_align`](../document.lm2#L33642):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
@@ -17748,16 +18836,18 @@ document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `bg_color` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `bg_color` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_bg_color ( dom_html_table_element * table , dom_string * * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_bg_color`](../document.lm2#L32484):**
+**Форма вызова [`dom_html_table_element_get_bg_color`](../document.lm2#L33653):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
@@ -17777,16 +18867,18 @@ document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `border` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `border` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_border ( dom_html_table_element * table , dom_string * * border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_border`](../document.lm2#L32495):**
+**Форма вызова [`dom_html_table_element_get_border`](../document.lm2#L33664):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
@@ -17806,8 +18898,10 @@ document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `caption` | `@@c.dom_html_table_caption_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `caption` | `@@dom_html_table_caption_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_caption ( dom_html_table_element * element , dom_html_table_caption_element * * caption )
@@ -17815,9 +18909,9 @@ dom_exception dom_html_table_element_get_caption ( dom_html_table_element * elem
 
 Получить заголовок Атрибут
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_caption`](../document.lm2#L32436):**
+**Форма вызова [`dom_html_table_element_get_caption`](../document.lm2#L33605):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
@@ -17835,16 +18929,18 @@ document\dom\libdom\dom_html_table_element_get_caption(input_element input_capti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `cell_padding` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `cell_padding` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_cell_padding ( dom_html_table_element * table , dom_string * * cell_padding )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_cell_padding`](../document.lm2#L32506):**
+**Форма вызова [`dom_html_table_element_get_cell_padding`](../document.lm2#L33675):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
@@ -17864,16 +18960,18 @@ document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `cell_spacing` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `cell_spacing` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_cell_spacing ( dom_html_table_element * table , dom_string * * cell_spacing )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_cell_spacing`](../document.lm2#L32517):**
+**Форма вызова [`dom_html_table_element_get_cell_spacing`](../document.lm2#L33686):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
@@ -17893,16 +18991,18 @@ document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `frame` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `frame` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_frame ( dom_html_table_element * table , dom_string * * frame )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_frame`](../document.lm2#L32528):**
+**Форма вызова [`dom_html_table_element_get_frame`](../document.lm2#L33697):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
@@ -17922,8 +19022,10 @@ document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `rows` | `@@c.dom_html_collection` | Статус |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `rows` | `@@dom_html_collection` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element , dom_html_collection * * rows )
@@ -17933,7 +19035,7 @@ dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_get_rows`](../document.lm2#L32370):**
+**Форма вызова [`dom_html_table_element_get_rows`](../document.lm2#L33539):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
@@ -17951,16 +19053,18 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `rules` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `rules` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_rules ( dom_html_table_element * table , dom_string * * rules )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_rules`](../document.lm2#L32539):**
+**Форма вызова [`dom_html_table_element_get_rules`](../document.lm2#L33708):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
@@ -17980,16 +19084,18 @@ document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `summary` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `summary` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_summary ( dom_html_table_element * table , dom_string * * summary )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_summary`](../document.lm2#L32550):**
+**Форма вызова [`dom_html_table_element_get_summary`](../document.lm2#L33719):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
@@ -18009,8 +19115,10 @@ document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `t_bodies` | `@@c.dom_html_collection` | Статус |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `t_bodies` | `@@dom_html_collection` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * element , dom_html_collection * * t_bodies )
@@ -18020,7 +19128,7 @@ dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_get_t_bodies`](../document.lm2#L32383):**
+**Форма вызова [`dom_html_table_element_get_t_bodies`](../document.lm2#L33552):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
@@ -18038,8 +19146,10 @@ document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `t_foot` | `@@c.dom_html_table_section_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `t_foot` | `@@dom_html_table_section_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * element , dom_html_table_section_element * * t_foot )
@@ -18047,9 +19157,9 @@ dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * eleme
 
 Получите атрибут t_foot.
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_t_foot`](../document.lm2#L32449):**
+**Форма вызова [`dom_html_table_element_get_t_foot`](../document.lm2#L33618):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
@@ -18067,8 +19177,10 @@ document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `t_head` | `@@c.dom_html_table_section_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `t_head` | `@@dom_html_table_section_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * element , dom_html_table_section_element * * t_head )
@@ -18076,9 +19188,9 @@ dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * eleme
 
 Получите атрибут t_head.
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_t_head`](../document.lm2#L32461):**
+**Форма вызова [`dom_html_table_element_get_t_head`](../document.lm2#L33630):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
@@ -18096,16 +19208,18 @@ document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `width` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `width` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_get_width ( dom_html_table_element * table , dom_string * * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_get_width`](../document.lm2#L32561):**
+**Форма вызова [`dom_html_table_element_get_width`](../document.lm2#L33730):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
@@ -18125,9 +19239,11 @@ document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `index` | `c.int32_t` | index для вставки строки |
-| `row_out` | `@@c.dom_html_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `index` | `int32_t` | index для вставки строки |
+| `row_out` | `@@dom_html_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_insert_row ( dom_html_table_element * element , int32_t index , dom_html_element * * row_out )
@@ -18137,7 +19253,7 @@ dom_exception dom_html_table_element_insert_row ( dom_html_table_element * eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_element_insert_row`](../document.lm2#L32218):**
+**Форма вызова [`dom_html_table_element_insert_row`](../document.lm2#L33387):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
@@ -18155,16 +19271,18 @@ document\dom\libdom\dom_html_table_element_insert_row(input_element input_index 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `align` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_align ( dom_html_table_element * table , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_align`](../document.lm2#L32268):**
+**Форма вызова [`dom_html_table_element_set_align`](../document.lm2#L33437):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
@@ -18184,16 +19302,18 @@ document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `bg_color` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `bg_color` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_bg_color ( dom_html_table_element * table , dom_string * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_bg_color`](../document.lm2#L32279):**
+**Форма вызова [`dom_html_table_element_set_bg_color`](../document.lm2#L33448):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
@@ -18213,16 +19333,18 @@ document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `border` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `border` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_border ( dom_html_table_element * table , dom_string * border )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_border`](../document.lm2#L32290):**
+**Форма вызова [`dom_html_table_element_set_border`](../document.lm2#L33459):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
@@ -18242,8 +19364,10 @@ document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element object dom_html_table_element |
-| `caption` | `@c.dom_html_table_caption_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element object dom_html_table_element |
+| `caption` | `@dom_html_table_caption_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_caption ( dom_html_table_element * element , dom_html_table_caption_element * caption )
@@ -18251,9 +19375,9 @@ dom_exception dom_html_table_element_set_caption ( dom_html_table_element * elem
 
 Установите атрибут заголовка
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_caption`](../document.lm2#L32231):**
+**Форма вызова [`dom_html_table_element_set_caption`](../document.lm2#L33400):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
@@ -18271,16 +19395,18 @@ document\dom\libdom\dom_html_table_element_set_caption(input_element input_capti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `cell_padding` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `cell_padding` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_cell_padding ( dom_html_table_element * table , dom_string * cell_padding )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_cell_padding`](../document.lm2#L32301):**
+**Форма вызова [`dom_html_table_element_set_cell_padding`](../document.lm2#L33470):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
@@ -18300,16 +19426,18 @@ document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `cell_spacing` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `cell_spacing` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_cell_spacing ( dom_html_table_element * table , dom_string * cell_spacing )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_cell_spacing`](../document.lm2#L32312):**
+**Форма вызова [`dom_html_table_element_set_cell_spacing`](../document.lm2#L33481):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
@@ -18329,16 +19457,18 @@ document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `frame` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `frame` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_frame ( dom_html_table_element * table , dom_string * frame )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_frame`](../document.lm2#L32323):**
+**Форма вызова [`dom_html_table_element_set_frame`](../document.lm2#L33492):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
@@ -18358,16 +19488,18 @@ document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `rules` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `rules` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_rules ( dom_html_table_element * table , dom_string * rules )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_rules`](../document.lm2#L32334):**
+**Форма вызова [`dom_html_table_element_set_rules`](../document.lm2#L33503):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
@@ -18387,16 +19519,18 @@ document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `summary` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `summary` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_summary ( dom_html_table_element * table , dom_string * summary )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_summary`](../document.lm2#L32345):**
+**Форма вызова [`dom_html_table_element_set_summary`](../document.lm2#L33514):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
@@ -18416,8 +19550,10 @@ document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element |
-| `t_foot` | `@c.dom_html_table_section_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element |
+| `t_foot` | `@dom_html_table_section_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * element , dom_html_table_section_element * t_foot )
@@ -18425,9 +19561,9 @@ dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * eleme
 
 Установите атрибут t_foot.
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_t_foot`](../document.lm2#L32244):**
+**Форма вызова [`dom_html_table_element_set_t_foot`](../document.lm2#L33413):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
@@ -18445,8 +19581,10 @@ document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_element` | object dom_html_table_element object dom_html_table_element |
-| `t_head` | `@c.dom_html_table_section_element` | — |
+| `element` | `@dom_html_table_element` | object dom_html_table_element object dom_html_table_element |
+| `t_head` | `@dom_html_table_section_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * element , dom_html_table_section_element * t_head )
@@ -18454,9 +19592,9 @@ dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * eleme
 
 Установите атрибут t_head.
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_t_head`](../document.lm2#L32256):**
+**Форма вызова [`dom_html_table_element_set_t_head`](../document.lm2#L33425):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
@@ -18474,16 +19612,18 @@ document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_element` | — |
-| `width` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_element` | — |
+| `width` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_element_set_width ( dom_html_table_element * table , dom_string * width )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_element_set_width`](../document.lm2#L32356):**
+**Форма вызова [`dom_html_table_element_set_width`](../document.lm2#L33525):**
 
 ```lm2
 document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
@@ -18503,8 +19643,10 @@ document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_row_element` | object dom_html_table_row_element |
-| `index` | `c.int32_t` | index узла ячейки, который необходимо удалить. |
+| `element` | `@dom_html_table_row_element` | object dom_html_table_row_element |
+| `index` | `int32_t` | index узла ячейки, который необходимо удалить. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_element * element , int32_t index )
@@ -18514,7 +19656,7 @@ dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_elemen
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_row_element_delete_cell`](../document.lm2#L32575):**
+**Форма вызова [`dom_html_table_row_element_delete_cell`](../document.lm2#L33744):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
@@ -18532,16 +19674,18 @@ document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_align ( dom_html_table_row_element * table , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_get_align`](../document.lm2#L32700):**
+**Форма вызова [`dom_html_table_row_element_get_align`](../document.lm2#L33869):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
@@ -18561,16 +19705,18 @@ document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `bg_color` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `bg_color` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_bg_color ( dom_html_table_row_element * table , dom_string * * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_get_bg_color`](../document.lm2#L32711):**
+**Форма вызова [`dom_html_table_row_element_get_bg_color`](../document.lm2#L33880):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
@@ -18590,8 +19736,10 @@ document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_row_element` | object dom_html_table_element |
-| `cells` | `@@c.dom_html_collection` | — |
+| `element` | `@dom_html_table_row_element` | object dom_html_table_element |
+| `cells` | `@@dom_html_collection` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element * element , dom_html_collection * * cells )
@@ -18601,7 +19749,7 @@ dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_row_element_get_cells`](../document.lm2#L32688):**
+**Форма вызова [`dom_html_table_row_element_get_cells`](../document.lm2#L33857):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
@@ -18619,16 +19767,18 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `ch` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `ch` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_ch ( dom_html_table_row_element * table , dom_string * * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_get_ch`](../document.lm2#L32733):**
+**Форма вызова [`dom_html_table_row_element_get_ch`](../document.lm2#L33902):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
@@ -18648,16 +19798,18 @@ document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `ch_off` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `ch_off` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_ch_off ( dom_html_table_row_element * table , dom_string * * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_get_ch_off`](../document.lm2#L32722):**
+**Форма вызова [`dom_html_table_row_element_get_ch_off`](../document.lm2#L33891):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
@@ -18677,8 +19829,10 @@ document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `index` | `@c.int32_t` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_element * table , int32_t * index )
@@ -18688,7 +19842,7 @@ dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_elem
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_row_element_get_row_index`](../document.lm2#L32661):**
+**Форма вызова [`dom_html_table_row_element_get_row_index`](../document.lm2#L33830):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
@@ -18706,8 +19860,10 @@ document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_row` | `@c.dom_html_table_row_element` | — |
-| `section_row_index` | `@c.int32_t` | — |
+| `table_row` | `@dom_html_table_row_element` | — |
+| `section_row_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_row_element * table_row , int32_t * section_row_index )
@@ -18717,7 +19873,7 @@ dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_row_element_get_section_row_index`](../document.lm2#L32674):**
+**Форма вызова [`dom_html_table_row_element_get_section_row_index`](../document.lm2#L33843):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
@@ -18735,16 +19891,18 @@ document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `v_align` | `@@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `v_align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_get_v_align ( dom_html_table_row_element * table , dom_string * * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_get_v_align`](../document.lm2#L32744):**
+**Форма вызова [`dom_html_table_row_element_get_v_align`](../document.lm2#L33913):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
@@ -18764,9 +19922,11 @@ document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_row_element` | object dom_html_table_row_element |
-| `index` | `c.int32_t` | index узла ячейки, который необходимо вставить. |
-| `cell` | `@@c.dom_html_element` | — |
+| `element` | `@dom_html_table_row_element` | object dom_html_table_row_element |
+| `index` | `int32_t` | index узла ячейки, который необходимо вставить. |
+| `cell` | `@@dom_html_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_element * element , int32_t index , dom_html_element * * cell )
@@ -18776,7 +19936,7 @@ dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_elemen
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_row_element_insert_cell`](../document.lm2#L32591):**
+**Форма вызова [`dom_html_table_row_element_insert_cell`](../document.lm2#L33760):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
@@ -18794,16 +19954,18 @@ document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `align` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_set_align ( dom_html_table_row_element * table , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_set_align`](../document.lm2#L32603):**
+**Форма вызова [`dom_html_table_row_element_set_align`](../document.lm2#L33772):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
@@ -18823,16 +19985,18 @@ document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `bg_color` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `bg_color` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_set_bg_color ( dom_html_table_row_element * table , dom_string * bg_color )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_set_bg_color`](../document.lm2#L32614):**
+**Форма вызова [`dom_html_table_row_element_set_bg_color`](../document.lm2#L33783):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
@@ -18852,16 +20016,18 @@ document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `ch` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `ch` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_set_ch ( dom_html_table_row_element * table , dom_string * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_set_ch`](../document.lm2#L32636):**
+**Форма вызова [`dom_html_table_row_element_set_ch`](../document.lm2#L33805):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
@@ -18881,16 +20047,18 @@ document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `ch_off` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `ch_off` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_set_ch_off ( dom_html_table_row_element * table , dom_string * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_set_ch_off`](../document.lm2#L32625):**
+**Форма вызова [`dom_html_table_row_element_set_ch_off`](../document.lm2#L33794):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
@@ -18910,16 +20078,18 @@ document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@c.dom_html_table_row_element` | — |
-| `v_align` | `@c.dom_string` | — |
+| `table` | `@dom_html_table_row_element` | — |
+| `v_align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_row_element_set_v_align ( dom_html_table_row_element * table , dom_string * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_row_element_set_v_align`](../document.lm2#L32647):**
+**Форма вызова [`dom_html_table_row_element_set_v_align`](../document.lm2#L33816):**
 
 ```lm2
 document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
@@ -18939,8 +20109,10 @@ document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_section_element` | object dom_html_table_section_element |
-| `index` | `c.int32_t` | index узла строки, который необходимо удалить. |
+| `element` | `@dom_html_table_section_element` | object dom_html_table_section_element |
+| `index` | `int32_t` | index узла строки, который необходимо удалить. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section_element * element , int32_t index )
@@ -18950,7 +20122,7 @@ dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_section_element_delete_row`](../document.lm2#L32758):**
+**Форма вызова [`dom_html_table_section_element_delete_row`](../document.lm2#L33927):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
@@ -18968,16 +20140,18 @@ document\dom\libdom\dom_html_table_section_element_delete_row(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `align` | `@@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_get_align ( dom_html_table_section_element * table_section , dom_string * * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_get_align`](../document.lm2#L32845):**
+**Форма вызова [`dom_html_table_section_element_get_align`](../document.lm2#L34014):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
@@ -18997,16 +20171,18 @@ document\dom\libdom\dom_html_table_section_element_get_align(input_table_section
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `ch` | `@@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `ch` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_get_ch ( dom_html_table_section_element * table_section , dom_string * * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_get_ch`](../document.lm2#L32867):**
+**Форма вызова [`dom_html_table_section_element_get_ch`](../document.lm2#L34036):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
@@ -19026,16 +20202,18 @@ document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `ch_off` | `@@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `ch_off` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_get_ch_off ( dom_html_table_section_element * table_section , dom_string * * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_get_ch_off`](../document.lm2#L32856):**
+**Форма вызова [`dom_html_table_section_element_get_ch_off`](../document.lm2#L34025):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
@@ -19055,8 +20233,10 @@ document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_sectio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | object dom_html_table_section_element |
-| `rows` | `@@c.dom_html_collection` | Статус |
+| `table_section` | `@dom_html_table_section_element` | object dom_html_table_section_element |
+| `rows` | `@@dom_html_collection` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_element * table_section , dom_html_collection * * rows )
@@ -19066,7 +20246,7 @@ dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_e
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_section_element_get_rows`](../document.lm2#L32833):**
+**Форма вызова [`dom_html_table_section_element_get_rows`](../document.lm2#L34002):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
@@ -19084,16 +20264,18 @@ document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `v_align` | `@@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `v_align` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_get_v_align ( dom_html_table_section_element * table_section , dom_string * * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_get_v_align`](../document.lm2#L32878):**
+**Форма вызова [`dom_html_table_section_element_get_v_align`](../document.lm2#L34047):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
@@ -19113,9 +20295,11 @@ document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_secti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@c.dom_html_table_section_element` | object dom_html_table_section_element |
-| `index` | `c.int32_t` | index узла строки, который необходимо вставить. |
-| `new_row` | `@@c.dom_html_element` | — |
+| `element` | `@dom_html_table_section_element` | object dom_html_table_section_element |
+| `index` | `int32_t` | index узла строки, который необходимо вставить. |
+| `new_row` | `@@dom_html_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section_element * element , int32_t index , dom_html_element * * new_row )
@@ -19125,7 +20309,7 @@ dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_table_section_element_insert_row`](../document.lm2#L32774):**
+**Форма вызова [`dom_html_table_section_element_insert_row`](../document.lm2#L33943):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
@@ -19143,16 +20327,18 @@ document\dom\libdom\dom_html_table_section_element_insert_row(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `align` | `@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_set_align ( dom_html_table_section_element * table_section , dom_string * align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_set_align`](../document.lm2#L32786):**
+**Форма вызова [`dom_html_table_section_element_set_align`](../document.lm2#L33955):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
@@ -19172,16 +20358,18 @@ document\dom\libdom\dom_html_table_section_element_set_align(input_table_section
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `ch` | `@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `ch` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_set_ch ( dom_html_table_section_element * table_section , dom_string * ch )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_set_ch`](../document.lm2#L32808):**
+**Форма вызова [`dom_html_table_section_element_set_ch`](../document.lm2#L33977):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
@@ -19201,16 +20389,18 @@ document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `ch_off` | `@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `ch_off` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_set_ch_off ( dom_html_table_section_element * table_section , dom_string * ch_off )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_set_ch_off`](../document.lm2#L32797):**
+**Форма вызова [`dom_html_table_section_element_set_ch_off`](../document.lm2#L33966):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
@@ -19230,16 +20420,18 @@ document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_sectio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@c.dom_html_table_section_element` | — |
-| `v_align` | `@c.dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | — |
+| `v_align` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_table_section_element_set_v_align ( dom_html_table_section_element * table_section , dom_string * v_align )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_table_section_element_set_v_align`](../document.lm2#L32819):**
+**Форма вызова [`dom_html_table_section_element_set_v_align`](../document.lm2#L33988):**
 
 ```lm2
 document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
@@ -19259,7 +20451,9 @@ document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_secti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_text_area_element` | object формы |
+| `ele` | `@dom_html_text_area_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele )
@@ -19269,7 +20463,7 @@ dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_blur`](../document.lm2#L33672):**
+**Форма вызова [`dom_html_text_area_element_blur`](../document.lm2#L36627):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_blur(input_ele)
@@ -19287,7 +20481,9 @@ document\dom\libdom\dom_html_text_area_element_blur(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_text_area_element` | object формы |
+| `ele` | `@dom_html_text_area_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * ele )
@@ -19297,7 +20493,7 @@ dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * el
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_focus`](../document.lm2#L33679):**
+**Форма вызова [`dom_html_text_area_element_focus`](../document.lm2#L36634):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_focus(input_ele)
@@ -19315,16 +20511,18 @@ document\dom\libdom\dom_html_text_area_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `access_key` | `@@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `access_key` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_access_key ( dom_html_text_area_element * text_area , dom_string * * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_access_key`](../document.lm2#L33073):**
+**Форма вызова [`dom_html_text_area_element_get_access_key`](../document.lm2#L34208):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
@@ -19344,16 +20542,18 @@ document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `cols` | `@c.int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `cols` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_cols ( dom_html_text_area_element * text_area , int32_t * cols )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_cols`](../document.lm2#L33027):**
+**Форма вызова [`dom_html_text_area_element_get_cols`](../document.lm2#L34135):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
@@ -19373,8 +20573,10 @@ document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `default_value` | `@@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `default_value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_element * text_area , dom_string * * default_value )
@@ -19384,7 +20586,7 @@ dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_get_default_value`](../document.lm2#L33086):**
+**Форма вызова [`dom_html_text_area_element_get_default_value`](../document.lm2#L34221):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
@@ -19402,8 +20604,10 @@ document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `disabled` | `@c.bool` | Возвращенный статус |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `disabled` | `@native_bool` | Возвращенный статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_element * text_area , bool * disabled )
@@ -19413,7 +20617,7 @@ dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_get_disabled`](../document.lm2#L32953):**
+**Форма вызова [`dom_html_text_area_element_get_disabled`](../document.lm2#L34171):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
@@ -19431,16 +20635,18 @@ document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `form` | `@@c.dom_html_form_element` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `form` | `@@dom_html_form_element` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_form ( dom_html_text_area_element * text_area , dom_html_form_element * * form )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_form`](../document.lm2#L33061):**
+**Форма вызова [`dom_html_text_area_element_get_form`](../document.lm2#L34196):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
@@ -19460,16 +20666,18 @@ document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_fo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `name` | `@@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `name` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_name ( dom_html_text_area_element * text_area , dom_string * * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_name`](../document.lm2#L33097):**
+**Форма вызова [`dom_html_text_area_element_get_name`](../document.lm2#L34232):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
@@ -19489,8 +20697,10 @@ document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `read_only` | `@c.bool` | — |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `read_only` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_element * text_area , bool * read_only )
@@ -19500,7 +20710,7 @@ dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_elem
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_get_read_only`](../document.lm2#L32966):**
+**Форма вызова [`dom_html_text_area_element_get_read_only`](../document.lm2#L34184):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
@@ -19518,16 +20728,18 @@ document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `rows` | `@c.int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `rows` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_rows ( dom_html_text_area_element * text_area , int32_t * rows )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_rows`](../document.lm2#L33038):**
+**Форма вызова [`dom_html_text_area_element_get_rows`](../document.lm2#L34146):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
@@ -19547,16 +20759,18 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `tab_index` | `@c.int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `tab_index` | `@int32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_tab_index ( dom_html_text_area_element * text_area , int32_t * tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_tab_index`](../document.lm2#L33049):**
+**Форма вызова [`dom_html_text_area_element_get_tab_index`](../document.lm2#L34157):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
@@ -19576,16 +20790,18 @@ document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_type ( dom_html_text_area_element * text_area , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_get_type`](../document.lm2#L33108):**
+**Форма вызова [`dom_html_text_area_element_get_type`](../document.lm2#L34243):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
@@ -19605,8 +20821,10 @@ document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_ty
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `value` | `@@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `value` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element * text_area , dom_string * * value )
@@ -19616,7 +20834,7 @@ dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_get_value`](../document.lm2#L33121):**
+**Форма вызова [`dom_html_text_area_element_get_value`](../document.lm2#L34256):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
@@ -19634,7 +20852,9 @@ document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_text_area_element` | object формы |
+| `ele` | `@dom_html_text_area_element` | object формы |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * ele )
@@ -19644,7 +20864,7 @@ dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * e
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_select`](../document.lm2#L33686):**
+**Форма вызова [`dom_html_text_area_element_select`](../document.lm2#L36641):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_select(input_ele)
@@ -19662,16 +20882,18 @@ document\dom\libdom\dom_html_text_area_element_select(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `access_key` | `@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `access_key` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_access_key ( dom_html_text_area_element * text_area , dom_string * access_key )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_set_access_key`](../document.lm2#L32978):**
+**Форма вызова [`dom_html_text_area_element_set_access_key`](../document.lm2#L34086):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
@@ -19691,16 +20913,18 @@ document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `cols` | `c.uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `cols` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_cols ( dom_html_text_area_element * text_area , uint32_t cols )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_set_cols`](../document.lm2#L32917):**
+**Форма вызова [`dom_html_text_area_element_set_cols`](../document.lm2#L34268):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
@@ -19720,8 +20944,10 @@ document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `default_value` | `@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `default_value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_element * text_area , dom_string * default_value )
@@ -19731,7 +20957,7 @@ dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_set_default_value`](../document.lm2#L32991):**
+**Форма вызова [`dom_html_text_area_element_set_default_value`](../document.lm2#L34099):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
@@ -19749,8 +20975,10 @@ document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `disabled` | `c.bool` | Статус |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `disabled` | `native_bool` | Статус |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_element * text_area , bool disabled )
@@ -19760,7 +20988,7 @@ dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_eleme
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_set_disabled`](../document.lm2#L32892):**
+**Форма вызова [`dom_html_text_area_element_set_disabled`](../document.lm2#L34061):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
@@ -19778,16 +21006,18 @@ document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `name` | `@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `name` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_name ( dom_html_text_area_element * text_area , dom_string * name )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_set_name`](../document.lm2#L33002):**
+**Форма вызова [`dom_html_text_area_element_set_name`](../document.lm2#L34110):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
@@ -19807,8 +21037,10 @@ document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `read_only` | `c.bool` | — |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `read_only` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_element * text_area , bool read_only )
@@ -19818,7 +21050,7 @@ dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_elem
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_set_read_only`](../document.lm2#L32905):**
+**Форма вызова [`dom_html_text_area_element_set_read_only`](../document.lm2#L34074):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
@@ -19836,16 +21068,18 @@ document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `rows` | `c.uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `rows` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_rows ( dom_html_text_area_element * text_area , uint32_t rows )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_set_rows`](../document.lm2#L32928):**
+**Форма вызова [`dom_html_text_area_element_set_rows`](../document.lm2#L34279):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
@@ -19865,16 +21099,18 @@ document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_ro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | — |
-| `tab_index` | `c.uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | — |
+| `tab_index` | `uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_tab_index ( dom_html_text_area_element * text_area , uint32_t tab_index )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_text_area_element_set_tab_index`](../document.lm2#L32939):**
+**Форма вызова [`dom_html_text_area_element_set_tab_index`](../document.lm2#L34290):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
@@ -19894,8 +21130,10 @@ document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@c.dom_html_text_area_element` | object dom_html_text_area_element |
-| `value` | `@c.dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element * text_area , dom_string * value )
@@ -19905,7 +21143,7 @@ dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_text_area_element_set_value`](../document.lm2#L33015):**
+**Форма вызова [`dom_html_text_area_element_set_value`](../document.lm2#L34123):**
 
 ```lm2
 document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
@@ -19923,8 +21161,10 @@ document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_title_element` | Титульный элемент |
-| `text` | `@@c.dom_string` | Возвращенный текст |
+| `ele` | `@dom_html_title_element` | Титульный элемент |
+| `text` | `@@dom_string` | Возвращенный текст |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , dom_string * * text )
@@ -19934,7 +21174,7 @@ dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , d
 
 **Результат:** DOM_NO_ERR в случае успеха, присваивается dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_title_element_get_text`](../document.lm2#L33149):**
+**Форма вызова [`dom_html_title_element_get_text`](../document.lm2#L34318):**
 
 ```lm2
 document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
@@ -19952,8 +21192,10 @@ document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_title_element` | Титульный элемент |
-| `text` | `@c.dom_string` | Текстовые данные, которые будут установлены |
+| `ele` | `@dom_html_title_element` | Титульный элемент |
+| `text` | `@dom_string` | Текстовые данные, которые будут установлены |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , dom_string * text )
@@ -19963,7 +21205,7 @@ dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , d
 
 **Результат:** DOM_NO_ERR в случае успеха, присваивается dom_exception в случае неудачи.
 
-**Форма вызова [`dom_html_title_element_set_text`](../document.lm2#L33135):**
+**Форма вызова [`dom_html_title_element_set_text`](../document.lm2#L34304):**
 
 ```lm2
 document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
@@ -19981,8 +21223,10 @@ document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_u_list_element` | object dom_html_u_list_element |
-| `compact` | `@c.bool` | — |
+| `ele` | `@dom_html_u_list_element` | object dom_html_u_list_element |
+| `compact` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * ele , bool * compact )
@@ -19990,9 +21234,9 @@ dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * el
 
 Получите компактное свойство
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_u_list_element_get_compact`](../document.lm2#L33175):**
+**Форма вызова [`dom_html_u_list_element_get_compact`](../document.lm2#L34356):**
 
 ```lm2
 document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
@@ -20010,16 +21254,18 @@ document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_u_list_element` | — |
-| `type` | `@@c.dom_string` | — |
+| `ele` | `@dom_html_u_list_element` | — |
+| `type` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_u_list_element_get_type ( dom_html_u_list_element * ele , dom_string * * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_u_list_element_get_type`](../document.lm2#L33199):**
+**Форма вызова [`dom_html_u_list_element_get_type`](../document.lm2#L34368):**
 
 ```lm2
 document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
@@ -20039,8 +21285,10 @@ document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_u_list_element` | object dom_html_u_list_element |
-| `compact` | `c.bool` | — |
+| `ele` | `@dom_html_u_list_element` | object dom_html_u_list_element |
+| `compact` | `native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * ele , bool compact )
@@ -20048,9 +21296,9 @@ dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * el
 
 Установите компактное свойство
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_u_list_element_set_compact`](../document.lm2#L33162):**
+**Форма вызова [`dom_html_u_list_element_set_compact`](../document.lm2#L34331):**
 
 ```lm2
 document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
@@ -20068,16 +21316,18 @@ document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@c.dom_html_u_list_element` | — |
-| `type` | `@c.dom_string` | — |
+| `ele` | `@dom_html_u_list_element` | — |
+| `type` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_html_u_list_element_set_type ( dom_html_u_list_element * ele , dom_string * type )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_html_u_list_element_set_type`](../document.lm2#L33187):**
+**Форма вызова [`dom_html_u_list_element_set_type`](../document.lm2#L34343):**
 
 ```lm2
 document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
@@ -20097,10 +21347,12 @@ document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@c.dom_hubbub_parser_params` | parameter создания binding |
-| `document` | `@c.dom_document` | pointer на место получения документа. |
-| `parser` | `@@c.dom_hubbub_parser` | pointer на местоположение для получения instance. |
-| `fragment` | `@@c.dom_document_fragment` | — |
+| `params` | `@dom_hubbub_parser_params` | parameter создания binding |
+| `document` | `@dom_document` | pointer на место получения документа. |
+| `parser` | `@@dom_hubbub_parser` | pointer на местоположение для получения instance. |
+| `fragment` | `@@dom_document_fragment` | — |
+
+**Тип результата LMX:** `dom_hubbub_error`.
 
 ```c
 dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * params , dom_document * document , dom_hubbub_parser * * parser , dom_document_fragment * * fragment )
@@ -20112,7 +21364,7 @@ dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * 
 
 **Результат:** error code
 
-**Форма вызова [`dom_hubbub_fragment_parser_create`](../document.lm2#L33261):**
+**Форма вызова [`dom_hubbub_fragment_parser_create`](../document.lm2#L34430):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
@@ -20130,7 +21382,9 @@ document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_documen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_hubbub_parser` | object parser |
+| `parser` | `@dom_hubbub_parser` | object parser |
+
+**Тип результата LMX:** `dom_hubbub_error`.
 
 ```c
 dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
@@ -20142,7 +21396,7 @@ dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
 
 **Результат:** DOM_HUBBUB_OK в случае успеха, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on сбой базового parser DOMHUBBUB_UNKNOWN | <lwc_error>        on сбой libwapcaplet
 
-**Форма вызова [`dom_hubbub_parser_completed`](../document.lm2#L33699):**
+**Форма вызова [`dom_hubbub_parser_completed`](../document.lm2#L36654):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_completed(input_parser)
@@ -20160,9 +21414,11 @@ document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@c.dom_hubbub_parser_params` | parameter создания binding |
-| `parser` | `@@c.dom_hubbub_parser` | pointer на местоположение для получения instance. |
-| `document` | `@@c.dom_document` | pointer на место получения документа. |
+| `params` | `@dom_hubbub_parser_params` | parameter создания binding |
+| `parser` | `@@dom_hubbub_parser` | pointer на местоположение для получения instance. |
+| `document` | `@@dom_document` | pointer на место получения документа. |
+
+**Тип результата LMX:** `dom_hubbub_error`.
 
 ```c
 dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , dom_hubbub_parser * * parser , dom_document * * document )
@@ -20172,7 +21428,7 @@ dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , 
 
 **Результат:** error code
 
-**Форма вызова [`dom_hubbub_parser_create`](../document.lm2#L33277):**
+**Форма вызова [`dom_hubbub_parser_create`](../document.lm2#L34446):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
@@ -20190,7 +21446,7 @@ document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_doc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_hubbub_parser` | object parser Hubbub |
+| `parser` | `@dom_hubbub_parser` | object parser Hubbub |
 
 ```c
 void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
@@ -20198,9 +21454,9 @@ void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
 
 Уничтожить instance parser Hubbub
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_hubbub_parser_destroy`](../document.lm2#L33708):**
+**Форма вызова [`dom_hubbub_parser_destroy`](../document.lm2#L36663):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
@@ -20218,8 +21474,10 @@ document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_hubbub_parser` | object parser |
-| `source` | `@c.dom_hubbub_encoding_source` | encoding_source |
+| `parser` | `@dom_hubbub_parser` | object parser |
+| `source` | `@dom_hubbub_encoding_source` | encoding_source |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_hubbub_encoding_source * source )
@@ -20231,7 +21489,7 @@ const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_h
 
 **Результат:** имя кодировки
 
-**Форма вызова [`dom_hubbub_parser_get_encoding`](../document.lm2#L33291):**
+**Форма вызова [`dom_hubbub_parser_get_encoding`](../document.lm2#L34460):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
@@ -20249,9 +21507,11 @@ document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_hubbub_parser` | — |
-| `data` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | — |
+| `parser` | `@dom_hubbub_parser` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `dom_hubbub_error`.
 
 ```c
 dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t length )
@@ -20259,9 +21519,9 @@ dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , c
 
 вставить данные в stream анализа, но не анализировать его
 
-**Native result:** `dom_hubbub_error`.
+**Нативный результат:** `dom_hubbub_error`.
 
-**Форма вызова [`dom_hubbub_parser_insert_chunk`](../document.lm2#L33243):**
+**Форма вызова [`dom_hubbub_parser_insert_chunk`](../document.lm2#L34398):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
@@ -20279,9 +21539,11 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_hubbub_parser` | object parser |
-| `data` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | Данные для анализа |
+| `parser` | `@dom_hubbub_parser` | object parser |
+| `data` | `const_uint8_t_ptr` | Данные для анализа |
 | `len` | `size_t` | Длина данных, подлежащих анализу |
+
+**Тип результата LMX:** `dom_hubbub_error`.
 
 ```c
 dom_hubbub_error dom_hubbub_parser_parse_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t len )
@@ -20293,7 +21555,7 @@ dom_hubbub_error dom_hubbub_parser_parse_chunk ( dom_hubbub_parser * parser , co
 
 **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-**Форма вызова [`dom_hubbub_parser_parse_chunk`](../document.lm2#L33229):**
+**Форма вызова [`dom_hubbub_parser_parse_chunk`](../document.lm2#L34384):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
@@ -20311,8 +21573,10 @@ document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_hubbub_parser` | object parser |
-| `pause` | `c.bool` | Состояние паузы, которое необходимо установить. |
+| `parser` | `@dom_hubbub_parser` | object parser |
+| `pause` | `native_bool` | Состояние паузы, которое необходимо установить. |
+
+**Тип результата LMX:** `dom_hubbub_error`.
 
 ```c
 dom_hubbub_error dom_hubbub_parser_pause ( dom_hubbub_parser * parser , bool pause )
@@ -20322,7 +21586,7 @@ dom_hubbub_error dom_hubbub_parser_pause ( dom_hubbub_parser * parser , bool pau
 
 **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-**Форма вызова [`dom_hubbub_parser_pause`](../document.lm2#L33213):**
+**Форма вызова [`dom_hubbub_parser_pause`](../document.lm2#L34412):**
 
 ```lm2
 document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
@@ -20340,13 +21604,15 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `impl_type` | `c.uint32_t` | type object документа, который необходимо создать |
-| `namespace` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | namespace URI элемента документа. |
-| `qname` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Полное имя элемента документа |
-| `doctype` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cfeb0180db` | type документа, который нужно создать |
-| `daf` | `c.dom_events_default_action_fetcher` | — |
+| `impl_type` | `uint32_t` | type object документа, который необходимо создать |
+| `namespace` | `const_char_ptr` | namespace URI элемента документа. |
+| `qname` | `const_char_ptr` | Полное имя элемента документа |
+| `doctype` | `@struct_dom_document_type` | type документа, который нужно создать |
+| `daf` | `dom_events_default_action_fetcher` | — |
 | `daf_ctx` | `@` | — |
-| `doc` | `c.lmx_netsurf_extra_libdom_struct_dom_document_f5de3cf3e0` | pointer на местоположение для получения результата |
+| `doc` | `@@struct_dom_document` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_implementation_create_document ( uint32_t impl_type , const char * namespace , const char * qname , struct dom_document_type * doctype , dom_events_default_action_fetcher daf , void * daf_ctx , struct dom_document * * doc )
@@ -20359,7 +21625,7 @@ DOM_WRONG_DOCUMENT_ERR    if ::doctype уже используется в док
 
 На документ будет сделана ссылка, поэтому клиенту не нужно делать это явно. Клиент должен отменить ссылку на документ после завершения работы с ним.
 
-**Форма вызова [`dom_implementation_create_document`](../document.lm2#L26382):**
+**Форма вызова [`dom_implementation_create_document`](../document.lm2#L36380):**
 
 ```lm2
 document\dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
@@ -20377,10 +21643,12 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qname` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Полное имя type документа |
-| `public_id` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Открытый идентификатор внешнего подмножества |
-| `system_id` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Идентификатор системы внешнего подмножества |
-| `doctype` | `c.lmx_netsurf_extra_libdom_struct_dom_document_type_cb42973bb2` | pointer на местоположение для получения результата |
+| `qname` | `const_char_ptr` | Полное имя type документа |
+| `public_id` | `const_char_ptr` | Открытый идентификатор внешнего подмножества |
+| `system_id` | `const_char_ptr` | Идентификатор системы внешнего подмножества |
+| `doctype` | `@@struct_dom_document_type` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_implementation_create_document_type ( const char * qname , const char * public_id , const char * system_id , struct dom_document_type * * doctype )
@@ -20392,7 +21660,7 @@ dom_exception dom_implementation_create_document_type ( const char * qname , con
 
 Будет ссылка на тип документа, поэтому клиенту не нужно делать это явно. Клиент должен отменить ссылку на тип документа после завершения работы с ним.
 
-**Форма вызова [`dom_implementation_create_document_type`](../document.lm2#L24628):**
+**Форма вызова [`dom_implementation_create_document_type`](../document.lm2#L27382):**
 
 ```lm2
 document\dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
@@ -20410,9 +21678,11 @@ document\dom\libdom\dom_implementation_create_document_type(input_qname input_pu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `feature` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Запрошенная функция |
-| `version` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Номер версии функции |
+| `feature` | `const_char_ptr` | Запрошенная функция |
+| `version` | `const_char_ptr` | Номер версии функции |
 | `object` | `@@` | pointer местоположения для получения object |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_implementation_get_feature ( const char * feature , const char * version , void * * object )
@@ -20424,7 +21694,7 @@ dom_exception dom_implementation_get_feature ( const char * feature , const char
 
 Любая memory, выделенная этим вызовом, должна быть выделена с использованием предоставленной function (де)распределения memory.
 
-**Форма вызова [`dom_implementation_get_feature`](../document.lm2#L24681):**
+**Форма вызова [`dom_implementation_get_feature`](../document.lm2#L27435):**
 
 ```lm2
 document\dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
@@ -20442,9 +21712,11 @@ document\dom\libdom\dom_implementation_get_feature(input_feature input_version i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `feature` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Функция для проверки |
-| `version` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Номер версии функции, которую необходимо проверить. |
-| `result` | `@c.bool` | pointer на местоположение для получения результата |
+| `feature` | `const_char_ptr` | Функция для проверки |
+| `version` | `const_char_ptr` | Номер версии функции, которую необходимо проверить. |
+| `result` | `@native_bool` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_implementation_has_feature ( const char * feature , const char * version , bool * result )
@@ -20454,7 +21726,7 @@ dom_exception dom_implementation_has_feature ( const char * feature , const char
 
 **Результат:** DOM_NO_ERR.
 
-**Форма вызова [`dom_implementation_has_feature`](../document.lm2#L24664):**
+**Форма вызова [`dom_implementation_has_feature`](../document.lm2#L27418):**
 
 ```lm2
 document\dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
@@ -20472,16 +21744,18 @@ document\dom\libdom\dom_implementation_has_feature(input_feature input_version i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_3b0db4622b` | — |
-| `length` | `@c.dom_ulong` | — |
+| `map` | `@struct_dom_namednodemap` | — |
+| `length` | `@dom_ulong` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_namednodemap_get_length ( struct dom_namednodemap * map , dom_ulong * length )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_namednodemap_get_length`](../document.lm2#L25842):**
+**Форма вызова [`dom_namednodemap_get_length`](../document.lm2#L35785):**
 
 ```lm2
 document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
@@ -20501,15 +21775,15 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_3b0db4622b` | — |
+| `map` | `@struct_dom_namednodemap` | — |
 
 ```c
 void dom_namednodemap_ref ( struct dom_namednodemap * map )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_namednodemap_ref`](../document.lm2#L24530):**
+**Форма вызова [`dom_namednodemap_ref`](../document.lm2#L36799):**
 
 ```lm2
 document\dom\libdom\dom_namednodemap_ref(input_map)
@@ -20529,15 +21803,15 @@ document\dom\libdom\dom_namednodemap_ref(input_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_3b0db4622b` | — |
+| `map` | `@struct_dom_namednodemap` | — |
 
 ```c
 void dom_namednodemap_unref ( struct dom_namednodemap * map )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_namednodemap_unref`](../document.lm2#L24535):**
+**Форма вызова [`dom_namednodemap_unref`](../document.lm2#L36804):**
 
 ```lm2
 document\dom\libdom\dom_namednodemap_unref(input_map)
@@ -20557,6 +21831,8 @@ document\dom\libdom\dom_namednodemap_unref(input_map)
 
 Без аргументов.
 
+**Тип результата LMX:** `dom_exception`.
+
 ```c
 extern dom_exception dom_namespace_finalise ( void )
 ```
@@ -20567,7 +21843,7 @@ extern dom_exception dom_namespace_finalise ( void )
 
 **Результат:** DOM_NO_ERR об успехе.
 
-**Форма вызова [`dom_namespace_finalise`](../document.lm2#L33479):**
+**Форма вызова [`dom_namespace_finalise`](../document.lm2#L36391):**
 
 ```lm2
 document\dom\libdom\dom_namespace_finalise()
@@ -20585,17 +21861,19 @@ document\dom\libdom\dom_namespace_finalise()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `new_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `new_child` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_append_child ( struct dom_node * node , struct dom_node * new_child , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_append_child`](../document.lm2#L25946):**
+**Форма вызова [`dom_node_append_child`](../document.lm2#L36152):**
 
 ```lm2
 document\dom\libdom\dom_node_append_child(input_node input_new_child input_result)
@@ -20603,9 +21881,7 @@ document\dom\libdom\dom_node_append_child(input_node input_new_child input_resul
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_b36efe0bf5e2dcb2"></a>
@@ -20615,17 +21891,19 @@ document\dom\libdom\dom_node_append_child(input_node input_new_child input_resul
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `deep` | `c.bool` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `deep` | `native_bool` | — |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_clone_node ( struct dom_node * node , bool deep , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_clone_node`](../document.lm2#L25856):**
+**Форма вызова [`dom_node_clone_node`](../document.lm2#L35801):**
 
 ```lm2
 document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
@@ -20633,9 +21911,7 @@ document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_56d8e780256e6cb9"></a>
@@ -20645,17 +21921,19 @@ document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `other` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@c.uint16_t` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `other` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@uint16_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_compare_document_position ( struct dom_node * node , struct dom_node * other , uint16_t * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_compare_document_position`](../document.lm2#L25973):**
+**Форма вызова [`dom_node_compare_document_position`](../document.lm2#L36223):**
 
 ```lm2
 document\dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
@@ -20663,9 +21941,7 @@ document\dom\libdom\dom_node_compare_document_position(input_node input_other in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_1d040cdf9138fd55"></a>
@@ -20675,16 +21951,18 @@ document\dom\libdom\dom_node_compare_document_position(input_node input_other in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_namednodemap_91ab7b5c74` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_namednodemap` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_attributes ( struct dom_node * node , struct dom_namednodemap * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_attributes`](../document.lm2#L25868):**
+**Форма вызова [`dom_node_get_attributes`](../document.lm2#L36097):**
 
 ```lm2
 document\dom\libdom\dom_node_get_attributes(input_node input_result)
@@ -20692,9 +21970,7 @@ document\dom\libdom\dom_node_get_attributes(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_57e039b328d099c5"></a>
@@ -20704,16 +21980,18 @@ document\dom\libdom\dom_node_get_attributes(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_base ( struct dom_node * node , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_base`](../document.lm2#L26188):**
+**Форма вызова [`dom_node_get_base`](../document.lm2#L36027):**
 
 ```lm2
 document\dom\libdom\dom_node_get_base(input_node input_result)
@@ -20721,9 +21999,7 @@ document\dom\libdom\dom_node_get_base(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_080387c3722b13e5"></a>
@@ -20733,16 +22009,18 @@ document\dom\libdom\dom_node_get_base(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_320bccfa9d` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_nodelist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_child_nodes ( struct dom_node * node , struct dom_nodelist * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_child_nodes`](../document.lm2#L25985):**
+**Форма вызова [`dom_node_get_child_nodes`](../document.lm2#L36110):**
 
 ```lm2
 document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
@@ -20750,9 +22028,7 @@ document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_fa8f78be67036c4d"></a>
@@ -20762,18 +22038,20 @@ document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `feature` | `@c.dom_string` | — |
-| `version` | `@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `feature` | `@dom_string` | — |
+| `version` | `@dom_string` | — |
 | `result` | `@@` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_feature ( struct dom_node * node , dom_string * feature , dom_string * version , void * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_feature`](../document.lm2#L26035):**
+**Форма вызова [`dom_node_get_feature`](../document.lm2#L35904):**
 
 ```lm2
 document\dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
@@ -20781,9 +22059,7 @@ document\dom\libdom\dom_node_get_feature(input_node input_feature input_version 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_0cb5052cd6af8d82"></a>
@@ -20793,16 +22069,18 @@ document\dom\libdom\dom_node_get_feature(input_node input_feature input_version 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_node` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_first_child ( struct dom_node * node , dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_first_child`](../document.lm2#L26152):**
+**Форма вызова [`dom_node_get_first_child`](../document.lm2#L35982):**
 
 ```lm2
 document\dom\libdom\dom_node_get_first_child(input_node input_result)
@@ -20810,9 +22088,7 @@ document\dom\libdom\dom_node_get_first_child(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:269](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:269](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_ab493a2295c1daad"></a>
@@ -20822,16 +22098,18 @@ document\dom\libdom\dom_node_get_first_child(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_node` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_last_child ( struct dom_node * node , dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_last_child`](../document.lm2#L26158):**
+**Форма вызова [`dom_node_get_last_child`](../document.lm2#L35990):**
 
 ```lm2
 document\dom\libdom\dom_node_get_last_child(input_node input_result)
@@ -20839,9 +22117,7 @@ document\dom\libdom\dom_node_get_last_child(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_1b6d881c26fa5589"></a>
@@ -20851,16 +22127,18 @@ document\dom\libdom\dom_node_get_last_child(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_local_name ( struct dom_node * node , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_local_name`](../document.lm2#L26194):**
+**Форма вызова [`dom_node_get_local_name`](../document.lm2#L36034):**
 
 ```lm2
 document\dom\libdom\dom_node_get_local_name(input_node input_result)
@@ -20868,9 +22146,7 @@ document\dom\libdom\dom_node_get_local_name(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_e71047728b35284c"></a>
@@ -20880,16 +22156,18 @@ document\dom\libdom\dom_node_get_local_name(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_namespace ( struct dom_node * node , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_namespace`](../document.lm2#L26200):**
+**Форма вызова [`dom_node_get_namespace`](../document.lm2#L36041):**
 
 ```lm2
 document\dom\libdom\dom_node_get_namespace(input_node input_result)
@@ -20897,9 +22175,7 @@ document\dom\libdom\dom_node_get_namespace(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:417](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:417](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_093a9868c9a72bb2"></a>
@@ -20909,16 +22185,18 @@ document\dom\libdom\dom_node_get_namespace(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_node` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_next_sibling ( struct dom_node * node , dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_next_sibling`](../document.lm2#L26164):**
+**Форма вызова [`dom_node_get_next_sibling`](../document.lm2#L35998):**
 
 ```lm2
 document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
@@ -20926,9 +22204,7 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_210eafb45f91a1c5"></a>
@@ -20938,8 +22214,10 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_node_name ( struct dom_node * node , dom_string * * result )
@@ -20947,9 +22225,9 @@ static inline dom_exception dom_node_get_node_name ( struct dom_node * node , do
 
 Все остальное виртуально.
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_node_name`](../document.lm2#L26207):**
+**Форма вызова [`dom_node_get_node_name`](../document.lm2#L36049):**
 
 ```lm2
 document\dom\libdom\dom_node_get_node_name(input_node input_result)
@@ -20957,7 +22235,7 @@ document\dom\libdom\dom_node_get_node_name(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:213](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L213) · [node.h:215](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L215)
+Источник: [node.h:213](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L213) · [node.h:215](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L215) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_73715297532b9ccf"></a>
@@ -20967,16 +22245,18 @@ document\dom\libdom\dom_node_get_node_name(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@c.dom_node_type` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@dom_node_type` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_node_type ( struct dom_node * node , dom_node_type * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_node_type`](../document.lm2#L26092):**
+**Форма вызова [`dom_node_get_node_type`](../document.lm2#L35814):**
 
 ```lm2
 document\dom\libdom\dom_node_get_node_type(input_node input_result)
@@ -20984,9 +22264,7 @@ document\dom\libdom\dom_node_get_node_type(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_fa3cabe12f7f5788"></a>
@@ -20996,16 +22274,18 @@ document\dom\libdom\dom_node_get_node_type(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_node_value ( struct dom_node * node , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_node_value`](../document.lm2#L26213):**
+**Форма вызова [`dom_node_get_node_value`](../document.lm2#L36056):**
 
 ```lm2
 document\dom\libdom\dom_node_get_node_value(input_node input_result)
@@ -21013,9 +22293,7 @@ document\dom\libdom\dom_node_get_node_value(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_b110d6b32efc671e"></a>
@@ -21025,16 +22303,18 @@ document\dom\libdom\dom_node_get_node_value(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_document_f5de3cf3e0` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_owner_document ( struct dom_node * node , struct dom_document * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_owner_document`](../document.lm2#L25880):**
+**Форма вызова [`dom_node_get_owner_document`](../document.lm2#L36084):**
 
 ```lm2
 document\dom\libdom\dom_node_get_owner_document(input_node input_result)
@@ -21042,9 +22322,7 @@ document\dom\libdom\dom_node_get_owner_document(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:319](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:319](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
 
 <a id="method-capi_5a25f8615153a5fe"></a>
@@ -21054,16 +22332,18 @@ document\dom\libdom\dom_node_get_owner_document(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_node` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_parent_node ( struct dom_node * node , dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_parent_node`](../document.lm2#L26170):**
+**Форма вызова [`dom_node_get_parent_node`](../document.lm2#L36006):**
 
 ```lm2
 document\dom\libdom\dom_node_get_parent_node(input_node input_result)
@@ -21071,9 +22351,7 @@ document\dom\libdom\dom_node_get_parent_node(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_1ee5cc551640cbcc"></a>
@@ -21083,16 +22361,18 @@ document\dom\libdom\dom_node_get_parent_node(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_prefix ( struct dom_node * node , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_prefix`](../document.lm2#L26219):**
+**Форма вызова [`dom_node_get_prefix`](../document.lm2#L36063):**
 
 ```lm2
 document\dom\libdom\dom_node_get_prefix(input_node input_result)
@@ -21100,9 +22380,7 @@ document\dom\libdom\dom_node_get_prefix(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:425](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:425](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_f8d9980dde4276ee"></a>
@@ -21112,16 +22390,18 @@ document\dom\libdom\dom_node_get_prefix(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_node` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_previous_sibling ( struct dom_node * node , dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_previous_sibling`](../document.lm2#L26176):**
+**Форма вызова [`dom_node_get_previous_sibling`](../document.lm2#L36014):**
 
 ```lm2
 document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
@@ -21129,9 +22409,7 @@ document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_b8c3e80beea1d95b"></a>
@@ -21141,16 +22419,18 @@ document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_text_content ( struct dom_node * node , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_text_content`](../document.lm2#L26225):**
+**Форма вызова [`dom_node_get_text_content`](../document.lm2#L36070):**
 
 ```lm2
 document\dom\libdom\dom_node_get_text_content(input_node input_result)
@@ -21158,9 +22438,7 @@ document\dom\libdom\dom_node_get_text_content(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_0693377e376b43fe"></a>
@@ -21170,17 +22448,19 @@ document\dom\libdom\dom_node_get_text_content(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_readonly_struct_dom_node_fa7e24dc57` | — |
-| `key` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | — |
+| `node` | `@const_struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `key` | `@const_dom_string` | — |
 | `result` | `@@` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_get_user_data ( const struct dom_node * node , const dom_string * key , void * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_get_user_data`](../document.lm2#L24729):**
+**Форма вызова [`dom_node_get_user_data`](../document.lm2#L27547):**
 
 ```lm2
 document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
@@ -21188,9 +22468,7 @@ document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_c606949e6cd29336"></a>
@@ -21200,16 +22478,18 @@ document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@c.bool` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_has_attributes ( struct dom_node * node , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_has_attributes`](../document.lm2#L25997):**
+**Форма вызова [`dom_node_has_attributes`](../document.lm2#L35961):**
 
 ```lm2
 document\dom\libdom\dom_node_has_attributes(input_node input_result)
@@ -21217,9 +22497,7 @@ document\dom\libdom\dom_node_has_attributes(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_08e217eec0ca2921"></a>
@@ -21229,16 +22507,18 @@ document\dom\libdom\dom_node_has_attributes(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@c.bool` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_has_child_nodes ( struct dom_node * node , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_has_child_nodes`](../document.lm2#L26003):**
+**Форма вызова [`dom_node_has_child_nodes`](../document.lm2#L35968):**
 
 ```lm2
 document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
@@ -21246,9 +22526,7 @@ document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:380](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:380](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_38b714e2c2f613c0"></a>
@@ -21258,18 +22536,20 @@ document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `new_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `ref_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `new_child` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `ref_child` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_insert_before ( struct dom_node * node , struct dom_node * new_child , struct dom_node * ref_child , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_insert_before`](../document.lm2#L25932):**
+**Форма вызова [`dom_node_insert_before`](../document.lm2#L36207):**
 
 ```lm2
 document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
@@ -21277,9 +22557,7 @@ document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_6256046e78004e45"></a>
@@ -21289,17 +22567,19 @@ document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `namespace` | `@c.dom_string` | — |
-| `result` | `@c.bool` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `namespace` | `@dom_string` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_is_default_namespace ( struct dom_node * node , dom_string * namespace , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_is_default_namespace`](../document.lm2#L26140):**
+**Форма вызова [`dom_node_is_default_namespace`](../document.lm2#L35919):**
 
 ```lm2
 document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
@@ -21307,9 +22587,7 @@ document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_9d2b6275dd0e2497"></a>
@@ -21319,17 +22597,19 @@ document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `other` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@c.bool` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `other` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_is_equal ( struct dom_node * node , struct dom_node * other , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_is_equal`](../document.lm2#L25894):**
+**Форма вызова [`dom_node_is_equal`](../document.lm2#L36126):**
 
 ```lm2
 document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
@@ -21337,9 +22617,7 @@ document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_b39dfce6d99f001d"></a>
@@ -21349,17 +22627,19 @@ document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `other` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `@c.bool` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `other` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_is_same ( struct dom_node * node , struct dom_node * other , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_is_same`](../document.lm2#L25901):**
+**Форма вызова [`dom_node_is_same`](../document.lm2#L36135):**
 
 ```lm2
 document\dom\libdom\dom_node_is_same(input_node input_other input_result)
@@ -21367,9 +22647,7 @@ document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_2c168c97ae03f719"></a>
@@ -21379,18 +22657,20 @@ document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `feature` | `@c.dom_string` | — |
-| `version` | `@c.dom_string` | — |
-| `result` | `@c.bool` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `feature` | `@dom_string` | — |
+| `version` | `@dom_string` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_is_supported ( struct dom_node * node , dom_string * feature , dom_string * version , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_is_supported`](../document.lm2#L26019):**
+**Форма вызова [`dom_node_is_supported`](../document.lm2#L35887):**
 
 ```lm2
 document\dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
@@ -21398,9 +22678,7 @@ document\dom\libdom\dom_node_is_supported(input_node input_feature input_version
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_a94184cedc083eb4"></a>
@@ -21410,17 +22688,19 @@ document\dom\libdom\dom_node_is_supported(input_node input_feature input_version
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `prefix` | `@c.dom_string` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `prefix` | `@dom_string` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_lookup_namespace ( struct dom_node * node , dom_string * prefix , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_lookup_namespace`](../document.lm2#L26062):**
+**Форма вызова [`dom_node_lookup_namespace`](../document.lm2#L35948):**
 
 ```lm2
 document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
@@ -21428,9 +22708,7 @@ document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_resu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_1b974f96c24c5b2f"></a>
@@ -21440,17 +22718,19 @@ document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_resu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `namespace` | `@c.dom_string` | — |
-| `result` | `@@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `namespace` | `@dom_string` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_lookup_prefix ( struct dom_node * node , dom_string * namespace , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_lookup_prefix`](../document.lm2#L26049):**
+**Форма вызова [`dom_node_lookup_prefix`](../document.lm2#L35934):**
 
 ```lm2
 document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
@@ -21458,9 +22738,7 @@ document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_resu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_2fbd6617412bfa2e"></a>
@@ -21470,15 +22748,17 @@ document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_resu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_normalize ( struct dom_node * node )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_normalize`](../document.lm2#L24545):**
+**Форма вызова [`dom_node_normalize`](../document.lm2#L36815):**
 
 ```lm2
 document\dom\libdom\dom_node_normalize(input_node)
@@ -21486,9 +22766,7 @@ document\dom\libdom\dom_node_normalize(input_node)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_823b3836420dc3d7"></a>
@@ -21498,7 +22776,9 @@ document\dom\libdom\dom_node_normalize(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `@c.dom_node` | — |
+| `node` | `@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `@dom_node`.
 
 ```c
 static inline dom_node * dom_node_ref ( dom_node * node )
@@ -21506,9 +22786,9 @@ static inline dom_node * dom_node_ref ( dom_node * node )
 
 method ref/unref определяют
 
-**Native result:** `dom_node *`.
+**Нативный результат:** `dom_node *`.
 
-**Форма вызова [`dom_node_ref`](../document.lm2#L33719):**
+**Форма вызова [`dom_node_ref`](../document.lm2#L36675):**
 
 ```lm2
 document\dom\libdom\dom_node_ref(input_node)
@@ -21516,7 +22796,7 @@ document\dom\libdom\dom_node_ref(input_node)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:176](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L176) · [node.h:178](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L178)
+Источник: [node.h:176](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L176) · [node.h:178](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L178) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_19e327571e16c6d6"></a>
@@ -21526,17 +22806,19 @@ document\dom\libdom\dom_node_ref(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `old_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `old_child` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_remove_child ( struct dom_node * node , struct dom_node * old_child , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_remove_child`](../document.lm2#L25959):**
+**Форма вызова [`dom_node_remove_child`](../document.lm2#L36168):**
 
 ```lm2
 document\dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
@@ -21544,9 +22826,7 @@ document\dom\libdom\dom_node_remove_child(input_node input_old_child input_resul
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_e02c5e957c94f6c1"></a>
@@ -21556,18 +22836,20 @@ document\dom\libdom\dom_node_remove_child(input_node input_old_child input_resul
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `new_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `old_child` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_node_557062c4bc` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `new_child` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `old_child` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_replace_child ( struct dom_node * node , struct dom_node * new_child , struct dom_node * old_child , struct dom_node * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_replace_child`](../document.lm2#L25917):**
+**Форма вызова [`dom_node_replace_child`](../document.lm2#L36188):**
 
 ```lm2
 document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
@@ -21575,9 +22857,7 @@ document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_88cb3652d4196b50"></a>
@@ -21587,16 +22867,18 @@ document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `value` | `@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `value` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_set_node_value ( struct dom_node * node , dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_set_node_value`](../document.lm2#L26126):**
+**Форма вызова [`dom_node_set_node_value`](../document.lm2#L35851):**
 
 ```lm2
 document\dom\libdom\dom_node_set_node_value(input_node input_value)
@@ -21604,9 +22886,7 @@ document\dom\libdom\dom_node_set_node_value(input_node input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_fdd8d890e9ca551b"></a>
@@ -21616,16 +22896,18 @@ document\dom\libdom\dom_node_set_node_value(input_node input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `prefix` | `@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `prefix` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_set_prefix ( struct dom_node * node , dom_string * prefix )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_set_prefix`](../document.lm2#L26115):**
+**Форма вызова [`dom_node_set_prefix`](../document.lm2#L35839):**
 
 ```lm2
 document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
@@ -21633,9 +22915,7 @@ document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_55e6c234f11bfffb"></a>
@@ -21645,16 +22925,18 @@ document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `content` | `@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `content` | `@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_set_text_content ( struct dom_node * node , dom_string * content )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_set_text_content`](../document.lm2#L26104):**
+**Форма вызова [`dom_node_set_text_content`](../document.lm2#L35827):**
 
 ```lm2
 document\dom\libdom\dom_node_set_text_content(input_node input_content)
@@ -21662,9 +22944,7 @@ document\dom\libdom\dom_node_set_text_content(input_node input_content)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_97fea49bd15a7131"></a>
@@ -21674,19 +22954,21 @@ document\dom\libdom\dom_node_set_text_content(input_node input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_netsurf_extra_libdom_struct_dom_node_0df1b3104f` | — |
-| `key` | `@c.dom_string` | — |
+| `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+| `key` | `@dom_string` | — |
 | `data` | `@` | — |
-| `handler` | `c.dom_user_data_handler` | — |
+| `handler` | `dom_user_data_handler` | — |
 | `result` | `@@` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_set_user_data ( struct dom_node * node , dom_string * key , void * data , dom_user_data_handler handler , void * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_set_user_data`](../document.lm2#L26080):**
+**Форма вызова [`dom_node_set_user_data`](../document.lm2#L35870):**
 
 ```lm2
 document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
@@ -21694,9 +22976,7 @@ document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_ade14346b2c68f1a"></a>
@@ -21706,15 +22986,17 @@ document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `@c.dom_node` | — |
+| `node` | `@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_node_try_destroy ( dom_node * node )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_node_try_destroy`](../document.lm2#L33728):**
+**Форма вызова [`dom_node_try_destroy`](../document.lm2#L36685):**
 
 ```lm2
 document\dom\libdom\dom_node_try_destroy(input_node)
@@ -21722,9 +23004,7 @@ document\dom\libdom\dom_node_try_destroy(input_node)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_38cef618b3afd847"></a>
@@ -21734,15 +23014,15 @@ document\dom\libdom\dom_node_try_destroy(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `@c.dom_node` | — |
+| `node` | `@dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 
 ```c
 static inline void dom_node_unref ( dom_node * node )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_node_unref`](../document.lm2#L33736):**
+**Форма вызова [`dom_node_unref`](../document.lm2#L36694):**
 
 ```lm2
 document\dom\libdom\dom_node_unref(input_node)
@@ -21750,9 +23030,7 @@ document\dom\libdom\dom_node_unref(input_node)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
 
 <a id="method-capi_b5511ea8dacd187f"></a>
@@ -21762,16 +23040,18 @@ document\dom\libdom\dom_node_unref(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_8cab84ddff` | — |
-| `length` | `@c.uint32_t` | — |
+| `list` | `@struct_dom_nodelist` | — |
+| `length` | `@uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_nodelist_get_length ( struct dom_nodelist * list , uint32_t * length )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_nodelist_get_length`](../document.lm2#L26237):**
+**Форма вызова [`dom_nodelist_get_length`](../document.lm2#L36235):**
 
 ```lm2
 document\dom\libdom\dom_nodelist_get_length(input_list input_length)
@@ -21791,15 +23071,15 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_8cab84ddff` | — |
+| `list` | `@struct_dom_nodelist` | — |
 
 ```c
 void dom_nodelist_ref ( struct dom_nodelist * list )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_nodelist_ref`](../document.lm2#L24554):**
+**Форма вызова [`dom_nodelist_ref`](../document.lm2#L36824):**
 
 ```lm2
 document\dom\libdom\dom_nodelist_ref(input_list)
@@ -21819,15 +23099,15 @@ document\dom\libdom\dom_nodelist_ref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_nodelist_8cab84ddff` | — |
+| `list` | `@struct_dom_nodelist` | — |
 
 ```c
 void dom_nodelist_unref ( struct dom_nodelist * list )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_nodelist_unref`](../document.lm2#L24559):**
+**Форма вызова [`dom_nodelist_unref`](../document.lm2#L36829):**
 
 ```lm2
 document\dom\libdom\dom_nodelist_unref(input_list)
@@ -21847,9 +23127,11 @@ document\dom\libdom\dom_nodelist_unref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | — |
-| `index` | `c.uint32_t` | Позиция персонажа |
-| `ch` | `@c.uint32_t` | Символ UCS4 |
+| `str` | `@dom_string` | — |
+| `index` | `uint32_t` | Позиция персонажа |
+| `ch` | `@uint32_t` | Символ UCS4 |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch )
@@ -21861,7 +23143,7 @@ dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch 
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_string_at`](../document.lm2#L33394):**
+**Форма вызова [`dom_string_at`](../document.lm2#L34602):**
 
 ```lm2
 document\dom\libdom\dom_string_at(input_str input_index input_ch)
@@ -21879,7 +23161,9 @@ document\dom\libdom\dom_string_at(input_str input_index input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | object dom_string |
+| `str` | `@const_dom_string` | object dom_string |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t dom_string_byte_length ( const dom_string * str )
@@ -21887,9 +23171,9 @@ size_t dom_string_byte_length ( const dom_string * str )
 
 Получите длину этого dom_string в byte.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`dom_string_byte_length`](../document.lm2#L24492):**
+**Форма вызова [`dom_string_byte_length`](../document.lm2#L36434):**
 
 ```lm2
 document\dom\libdom\dom_string_byte_length(input_str)
@@ -21907,8 +23191,10 @@ document\dom\libdom\dom_string_byte_length(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | Первая string для сравнения |
-| `s2` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | Вторая string для сравнения |
+| `s1` | `@const_dom_string` | Первая string для сравнения |
+| `s2` | `@const_dom_string` | Вторая string для сравнения |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2 )
@@ -21918,7 +23204,7 @@ bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2
 
 **Результат:** true, если string совпадают, в противном случае — false
 
-**Форма вызова [`dom_string_caseless_isequal`](../document.lm2#L24463):**
+**Форма вызова [`dom_string_caseless_isequal`](../document.lm2#L36405):**
 
 ```lm2
 document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
@@ -21936,8 +23222,10 @@ document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | Первая string для сравнения |
-| `s2` | `@c.lwc_string` | Вторая string для сравнения |
+| `s1` | `@const_dom_string` | Первая string для сравнения |
+| `s2` | `@lwc_string` | Вторая string для сравнения |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
@@ -21951,7 +23239,7 @@ bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 
 Возвращает false, если любой из них равен NULL.
 
-**Форма вызова [`dom_string_caseless_lwc_isequal`](../document.lm2#L24695):**
+**Форма вызова [`dom_string_caseless_lwc_isequal`](../document.lm2#L27512):**
 
 ```lm2
 document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
@@ -21969,9 +23257,11 @@ document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `@c.dom_string` | Первая string |
-| `s2` | `@c.dom_string` | Вторая string |
-| `result` | `@@c.dom_string` | pointer на местоположение для получения результата |
+| `s1` | `@dom_string` | Первая string |
+| `s2` | `@dom_string` | Вторая string |
+| `result` | `@@dom_string` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_concat ( dom_string * s1 , dom_string * s2 , dom_string * * result )
@@ -21983,7 +23273,7 @@ dom_exception dom_string_concat ( dom_string * s1 , dom_string * s2 , dom_string
 
 На возвращенную string будет сделана ссылка. Клиент должен разыменовать его, как только закончит с ним.
 
-**Форма вызова [`dom_string_concat`](../document.lm2#L33452):**
+**Форма вызова [`dom_string_concat`](../document.lm2#L34508):**
 
 ```lm2
 document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
@@ -22001,9 +23291,11 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | pointer на string символов |
+| `ptr` | `const_uint8_t_ptr` | pointer на string символов |
 | `len` | `size_t` | Длина string символов в byte |
-| `str` | `@@c.dom_string` | pointer на местоположение для получения результата |
+| `str` | `@@dom_string` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_create ( const uint8_t * ptr , size_t len , dom_string * * str )
@@ -22017,7 +23309,7 @@ dom_exception dom_string_create ( const uint8_t * ptr , size_t len , dom_string 
 
 Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-**Форма вызова [`dom_string_create`](../document.lm2#L24747):**
+**Форма вызова [`dom_string_create`](../document.lm2#L27453):**
 
 ```lm2
 document\dom\libdom\dom_string_create(input_ptr input_len input_str)
@@ -22035,9 +23327,11 @@ document\dom\libdom\dom_string_create(input_ptr input_len input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_netsurf_extra_libdom_readonly_uint8_t_76c178ec57` | pointer на string символов |
+| `ptr` | `const_uint8_t_ptr` | pointer на string символов |
 | `len` | `size_t` | Длина string символов в byte |
-| `str` | `@@c.dom_string` | pointer на местоположение для получения результата |
+| `str` | `@@dom_string` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_create_interned ( const uint8_t * ptr , size_t len , dom_string * * str )
@@ -22051,7 +23345,7 @@ dom_exception dom_string_create_interned ( const uint8_t * ptr , size_t len , do
 
 Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-**Форма вызова [`dom_string_create_interned`](../document.lm2#L24758):**
+**Форма вызова [`dom_string_create_interned`](../document.lm2#L27464):**
 
 ```lm2
 document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
@@ -22069,7 +23363,9 @@ document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | object dom_string |
+| `str` | `@const_dom_string` | object dom_string |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * dom_string_data ( const dom_string * str )
@@ -22079,7 +23375,7 @@ const char * dom_string_data ( const dom_string * str )
 
 **Результат:** pointer string C
 
-**Форма вызова [`dom_string_data`](../document.lm2#L24482):**
+**Форма вызова [`dom_string_data`](../document.lm2#L36424):**
 
 ```lm2
 document\dom\libdom\dom_string_data(input_str)
@@ -22097,7 +23393,7 @@ document\dom\libdom\dom_string_data(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | — |
+| `str` | `@dom_string` | — |
 
 ```c
 void dom_string_destroy ( dom_string * str )
@@ -22105,9 +23401,9 @@ void dom_string_destroy ( dom_string * str )
 
 Уничтожить string DOM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_string_destroy`](../document.lm2#L33774):**
+**Форма вызова [`dom_string_destroy`](../document.lm2#L36732):**
 
 ```lm2
 document\dom\libdom\dom_string_destroy(input_str)
@@ -22125,7 +23421,9 @@ document\dom\libdom\dom_string_destroy(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | string для вычисления хеша |
+| `str` | `@dom_string` | string для вычисления хеша |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t dom_string_hash ( dom_string * str )
@@ -22135,7 +23433,7 @@ uint32_t dom_string_hash ( dom_string * str )
 
 **Результат:** Хэш-значение, связанное со string
 
-**Форма вызова [`dom_string_hash`](../document.lm2#L33758):**
+**Форма вызова [`dom_string_hash`](../document.lm2#L36716):**
 
 ```lm2
 document\dom\libdom\dom_string_hash(input_str)
@@ -22153,8 +23451,10 @@ document\dom\libdom\dom_string_hash(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | string для поиска |
-| `chr` | `c.uint32_t` | Значение UCS4, которое нужно искать |
+| `str` | `@dom_string` | string для поиска |
+| `chr` | `uint32_t` | Значение UCS4, которое нужно искать |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t dom_string_index ( dom_string * str , uint32_t chr )
@@ -22164,7 +23464,7 @@ uint32_t dom_string_index ( dom_string * str , uint32_t chr )
 
 **Результат:** index найденного символа или -1, если он не найден.
 
-**Форма вызова [`dom_string_index`](../document.lm2#L33350):**
+**Форма вызова [`dom_string_index`](../document.lm2#L34577):**
 
 ```lm2
 document\dom\libdom\dom_string_index(input_str input_chr)
@@ -22182,10 +23482,12 @@ document\dom\libdom\dom_string_index(input_str input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@c.dom_string` | pointer на string для вставки |
-| `source` | `@c.dom_string` | pointer на string для вставки |
-| `offset` | `c.uint32_t` | offset символов в месте вставки |
-| `result` | `@@c.dom_string` | pointer на местоположение для получения результата |
+| `target` | `@dom_string` | pointer на string для вставки |
+| `source` | `@dom_string` | pointer на string для вставки |
+| `offset` | `uint32_t` | offset символов в месте вставки |
+| `result` | `@@dom_string` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_insert ( dom_string * target , dom_string * source , uint32_t offset , dom_string * * result )
@@ -22197,7 +23499,7 @@ dom_exception dom_string_insert ( dom_string * target , dom_string * source , ui
 
 У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-**Форма вызова [`dom_string_insert`](../document.lm2#L33435):**
+**Форма вызова [`dom_string_insert`](../document.lm2#L34528):**
 
 ```lm2
 document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
@@ -22215,8 +23517,10 @@ document\dom\libdom\dom_string_insert(input_target input_source input_offset inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | dom_string будет интернирован. |
-| `lwcstr` | `c.lmx_netsurf_extra_libdom_struct_lwc_string_s_7977cbe5a6` | Результат lwc_string |
+| `str` | `@dom_string` | dom_string будет интернирован. |
+| `lwcstr` | `@@struct_lwc_string_s` | Результат lwc_string |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwcstr )
@@ -22228,7 +23532,7 @@ dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwc
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-**Форма вызова [`dom_string_intern`](../document.lm2#L33336):**
+**Форма вызова [`dom_string_intern`](../document.lm2#L34563):**
 
 ```lm2
 document\dom\libdom\dom_string_intern(input_str input_lwcstr)
@@ -22246,8 +23550,10 @@ document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | Первая string для сравнения |
-| `s2` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | Вторая string для сравнения |
+| `s1` | `@const_dom_string` | Первая string для сравнения |
+| `s2` | `@const_dom_string` | Вторая string для сравнения |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
@@ -22257,7 +23563,7 @@ bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
 
 **Результат:** true, если string совпадают, в противном случае — false
 
-**Форма вызова [`dom_string_isequal`](../document.lm2#L24471):**
+**Форма вызова [`dom_string_isequal`](../document.lm2#L36413):**
 
 ```lm2
 document\dom\libdom\dom_string_isequal(input_s1 input_s2)
@@ -22275,7 +23581,9 @@ document\dom\libdom\dom_string_isequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | string для измерения длины |
+| `str` | `@dom_string` | string для измерения длины |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t dom_string_length ( dom_string * str )
@@ -22285,7 +23593,7 @@ uint32_t dom_string_length ( dom_string * str )
 
 **Результат:** Длина string, в символах
 
-**Форма вызова [`dom_string_length`](../document.lm2#L33765):**
+**Форма вызова [`dom_string_length`](../document.lm2#L36723):**
 
 ```lm2
 document\dom\libdom\dom_string_length(input_str)
@@ -22303,8 +23611,10 @@ document\dom\libdom\dom_string_length(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607` | Первая string для сравнения |
-| `s2` | `@c.lwc_string` | Вторая string для сравнения |
+| `s1` | `@const_dom_string` | Первая string для сравнения |
+| `s2` | `@lwc_string` | Вторая string для сравнения |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
@@ -22318,7 +23628,7 @@ bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 
 Возвращает false, если любой из них равен NULL.
 
-**Форма вызова [`dom_string_lwc_isequal`](../document.lm2#L24703):**
+**Форма вызова [`dom_string_lwc_isequal`](../document.lm2#L27520):**
 
 ```lm2
 document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
@@ -22336,7 +23646,9 @@ document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | — |
+| `str` | `@dom_string` | — |
+
+**Тип результата LMX:** `@dom_string`.
 
 ```c
 static inline dom_string * dom_string_ref ( dom_string * str )
@@ -22344,9 +23656,9 @@ static inline dom_string * dom_string_ref ( dom_string * str )
 
 Заявить ссылку на string DOM
 
-**Native result:** `dom_string *`.
+**Нативный результат:** `dom_string *`.
 
-**Форма вызова [`dom_string_ref`](../document.lm2#L33747):**
+**Форма вызова [`dom_string_ref`](../document.lm2#L36705):**
 
 ```lm2
 document\dom\libdom\dom_string_ref(input_str)
@@ -22364,11 +23676,13 @@ document\dom\libdom\dom_string_ref(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@c.dom_string` | pointer на string, в которой необходимо заменить раздел |
-| `source` | `@c.dom_string` | pointer на string замены |
-| `i1` | `c.uint32_t` | index символа начала заменяемого региона |
-| `i2` | `c.uint32_t` | index символа конца региона для замены |
-| `result` | `@@c.dom_string` | pointer на местоположение для получения результата |
+| `target` | `@dom_string` | pointer на string, в которой необходимо заменить раздел |
+| `source` | `@dom_string` | pointer на string замены |
+| `i1` | `uint32_t` | index символа начала заменяемого региона |
+| `i2` | `uint32_t` | index символа конца региона для замены |
+| `result` | `@@dom_string` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_replace ( dom_string * target , dom_string * source , uint32_t i1 , uint32_t i2 , dom_string * * result )
@@ -22380,7 +23694,7 @@ dom_exception dom_string_replace ( dom_string * target , dom_string * source , u
 
 У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-**Форма вызова [`dom_string_replace`](../document.lm2#L33415):**
+**Форма вызова [`dom_string_replace`](../document.lm2#L34549):**
 
 ```lm2
 document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
@@ -22398,8 +23712,10 @@ document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | string для поиска |
-| `chr` | `c.uint32_t` | Значение UCS4, которое нужно искать |
+| `str` | `@dom_string` | string для поиска |
+| `chr` | `uint32_t` | Значение UCS4, которое нужно искать |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
@@ -22409,7 +23725,7 @@ uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
 
 **Результат:** index найденного символа или -1, если он не найден.
 
-**Форма вызова [`dom_string_rindex`](../document.lm2#L33358):**
+**Форма вызова [`dom_string_rindex`](../document.lm2#L34585):**
 
 ```lm2
 document\dom\libdom\dom_string_rindex(input_str input_chr)
@@ -22427,10 +23743,12 @@ document\dom\libdom\dom_string_rindex(input_str input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | string, из которой нужно извлечь |
-| `i1` | `c.uint32_t` | index символа начала подстроки |
-| `i2` | `c.uint32_t` | index символа конца подстроки |
-| `result` | `@@c.dom_string` | pointer на местоположение для получения результата |
+| `str` | `@dom_string` | string, из которой нужно извлечь |
+| `i1` | `uint32_t` | index символа начала подстроки |
+| `i2` | `uint32_t` | index символа конца подстроки |
+| `result` | `@@dom_string` | pointer на местоположение для получения результата |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_substr ( dom_string * str , uint32_t i1 , uint32_t i2 , dom_string * * result )
@@ -22442,7 +23760,7 @@ dom_exception dom_string_substr ( dom_string * str , uint32_t i1 , uint32_t i2 ,
 
 У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-**Форма вызова [`dom_string_substr`](../document.lm2#L33377):**
+**Форма вызова [`dom_string_substr`](../document.lm2#L34621):**
 
 ```lm2
 document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
@@ -22460,9 +23778,11 @@ document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@c.dom_string` | — |
-| `ascii_only` | `c.bool` | Преобразовывать ли только [a-z] в [A-Z] |
-| `lower` | `@@c.dom_string` | pointer результата для string в нижнем регистре.  Звонящий владеет реф. |
+| `source` | `@dom_string` | — |
+| `ascii_only` | `native_bool` | Преобразовывать ли только [a-z] в [A-Z] |
+| `lower` | `@@dom_string` | pointer результата для string в нижнем регистре.  Звонящий владеет реф. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_string * * lower )
@@ -22476,7 +23796,7 @@ dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_s
 
 примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
 
-**Форма вызова [`dom_string_tolower`](../document.lm2#L33307):**
+**Форма вызова [`dom_string_tolower`](../document.lm2#L34476):**
 
 ```lm2
 document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
@@ -22494,9 +23814,11 @@ document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@c.dom_string` | — |
-| `ascii_only` | `c.bool` | Преобразовывать ли только [a-z] в [A-Z] |
-| `upper` | `@@c.dom_string` | pointer результата для string в верхнем регистре.  Звонящий владеет реф. |
+| `source` | `@dom_string` | — |
+| `ascii_only` | `native_bool` | Преобразовывать ли только [a-z] в [A-Z] |
+| `upper` | `@@dom_string` | pointer результата для string в верхнем регистре.  Звонящий владеет реф. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_string * * upper )
@@ -22510,7 +23832,7 @@ dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_s
 
 примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
 
-**Форма вызова [`dom_string_toupper`](../document.lm2#L33322):**
+**Форма вызова [`dom_string_toupper`](../document.lm2#L34491):**
 
 ```lm2
 document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
@@ -22528,7 +23850,7 @@ document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.dom_string` | — |
+| `str` | `@dom_string` | — |
 
 ```c
 static inline void dom_string_unref ( dom_string * str )
@@ -22536,9 +23858,9 @@ static inline void dom_string_unref ( dom_string * str )
 
 Освободите ссылку на string DOM.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_string_unref`](../document.lm2#L33780):**
+**Форма вызова [`dom_string_unref`](../document.lm2#L36738):**
 
 ```lm2
 document\dom\libdom\dom_string_unref(input_str)
@@ -22556,16 +23878,18 @@ document\dom\libdom\dom_string_unref(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
-| `result` | `@c.bool` | — |
+| `text` | `@struct_dom_text` | — |
+| `result` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_text_get_is_element_content_whitespace ( struct dom_text * text , bool * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_text_get_is_element_content_whitespace`](../document.lm2#L26263):**
+**Форма вызова [`dom_text_get_is_element_content_whitespace`](../document.lm2#L36261):**
 
 ```lm2
 document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
@@ -22585,16 +23909,18 @@ document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
-| `result` | `@@c.dom_string` | — |
+| `text` | `@struct_dom_text` | — |
+| `result` | `@@dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_text_get_whole_text ( struct dom_text * text , dom_string * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_text_get_whole_text`](../document.lm2#L26289):**
+**Форма вызова [`dom_text_get_whole_text`](../document.lm2#L36273):**
 
 ```lm2
 document\dom\libdom\dom_text_get_whole_text(input_text input_result)
@@ -22614,17 +23940,19 @@ document\dom\libdom\dom_text_get_whole_text(input_text input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
-| `content` | `@c.dom_string` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_text_d8af993101` | — |
+| `text` | `@struct_dom_text` | — |
+| `content` | `@dom_string` | — |
+| `result` | `@@struct_dom_text` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_text_replace_whole_text ( struct dom_text * text , dom_string * content , struct dom_text * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_text_replace_whole_text`](../document.lm2#L26277):**
+**Форма вызова [`dom_text_replace_whole_text`](../document.lm2#L36249):**
 
 ```lm2
 document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
@@ -22644,17 +23972,19 @@ document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_netsurf_extra_libdom_struct_dom_text_737116638d` | — |
-| `offset` | `c.uint32_t` | — |
-| `result` | `c.lmx_netsurf_extra_libdom_struct_dom_text_d8af993101` | — |
+| `text` | `@struct_dom_text` | — |
+| `offset` | `uint32_t` | — |
+| `result` | `@@struct_dom_text` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 static inline dom_exception dom_text_split_text ( struct dom_text * text , uint32_t offset , struct dom_text * * result )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_text_split_text`](../document.lm2#L26251):**
+**Форма вызова [`dom_text_split_text`](../document.lm2#L36287):**
 
 ```lm2
 document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
@@ -22674,16 +24004,18 @@ document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
-| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
+| `list` | `@struct_dom_tokenlist` | — |
+| `value` | `@struct_dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_add ( struct dom_tokenlist * list , struct dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_add`](../document.lm2#L26327):**
+**Форма вызова [`dom_tokenlist_add`](../document.lm2#L36311):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_add(input_list input_value)
@@ -22703,17 +24035,19 @@ document\dom\libdom\dom_tokenlist_add(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
-| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
-| `contains` | `@c.bool` | — |
+| `list` | `@struct_dom_tokenlist` | — |
+| `value` | `@struct_dom_string` | — |
+| `contains` | `@native_bool` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_contains ( struct dom_tokenlist * list , struct dom_string * value , bool * contains )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_contains`](../document.lm2#L26315):**
+**Форма вызова [`dom_tokenlist_contains`](../document.lm2#L36337):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
@@ -22733,17 +24067,19 @@ document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `c.lmx_netsurf_extra_libdom_struct_dom_element_92fe09251b` | — |
-| `attr` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
-| `list` | `@@c.dom_tokenlist` | — |
+| `ele` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
+| `attr` | `@struct_dom_string` | — |
+| `list` | `@@dom_tokenlist` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_create ( struct dom_element * ele , struct dom_string * attr , dom_tokenlist * * list )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_create`](../document.lm2#L25371):**
+**Форма вызова [`dom_tokenlist_create`](../document.lm2#L35613):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
@@ -22751,9 +24087,7 @@ document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
 
 <a id="method-capi_83bfb8584b05765b"></a>
@@ -22763,16 +24097,18 @@ document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
-| `length` | `@c.uint32_t` | — |
+| `list` | `@struct_dom_tokenlist` | — |
+| `length` | `@uint32_t` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_get_length ( struct dom_tokenlist * list , uint32_t * length )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_get_length`](../document.lm2#L26351):**
+**Форма вызова [`dom_tokenlist_get_length`](../document.lm2#L36349):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
@@ -22792,16 +24128,18 @@ document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
-| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_da10e8ba39` | — |
+| `list` | `@struct_dom_tokenlist` | — |
+| `value` | `@@struct_dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_get_value ( struct dom_tokenlist * list , struct dom_string * * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_get_value`](../document.lm2#L26301):**
+**Форма вызова [`dom_tokenlist_get_value`](../document.lm2#L36299):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
@@ -22821,15 +24159,15 @@ document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `list` | `@struct_dom_tokenlist` | — |
 
 ```c
 void dom_tokenlist_ref ( struct dom_tokenlist * list )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_tokenlist_ref`](../document.lm2#L24568):**
+**Форма вызова [`dom_tokenlist_ref`](../document.lm2#L36838):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_ref(input_list)
@@ -22849,16 +24187,18 @@ document\dom\libdom\dom_tokenlist_ref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
-| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
+| `list` | `@struct_dom_tokenlist` | — |
+| `value` | `@struct_dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_remove ( struct dom_tokenlist * list , struct dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_remove`](../document.lm2#L26333):**
+**Форма вызова [`dom_tokenlist_remove`](../document.lm2#L36317):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_remove(input_list input_value)
@@ -22878,16 +24218,18 @@ document\dom\libdom\dom_tokenlist_remove(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
-| `value` | `c.lmx_netsurf_extra_libdom_struct_dom_string_11d542d602` | — |
+| `list` | `@struct_dom_tokenlist` | — |
+| `value` | `@struct_dom_string` | — |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception dom_tokenlist_set_value ( struct dom_tokenlist * list , struct dom_string * value )
 ```
 
-**Native result:** `dom_exception`.
+**Нативный результат:** `dom_exception`.
 
-**Форма вызова [`dom_tokenlist_set_value`](../document.lm2#L26339):**
+**Форма вызова [`dom_tokenlist_set_value`](../document.lm2#L36323):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
@@ -22907,15 +24249,15 @@ document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `c.lmx_netsurf_extra_libdom_struct_dom_tokenlist_646a56dca4` | — |
+| `list` | `@struct_dom_tokenlist` | — |
 
 ```c
 void dom_tokenlist_unref ( struct dom_tokenlist * list )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_tokenlist_unref`](../document.lm2#L24573):**
+**Форма вызова [`dom_tokenlist_unref`](../document.lm2#L36843):**
 
 ```lm2
 document\dom\libdom\dom_tokenlist_unref(input_list)
@@ -22935,7 +24277,9 @@ document\dom\libdom\dom_tokenlist_unref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_xml_parser` | instance анализатора XML для уведомления |
+| `parser` | `@dom_xml_parser` | instance анализатора XML для уведомления |
+
+**Тип результата LMX:** `dom_xml_error`.
 
 ```c
 dom_xml_error dom_xml_parser_completed ( dom_xml_parser * parser )
@@ -22947,7 +24291,7 @@ dom_xml_error dom_xml_parser_completed ( dom_xml_parser * parser )
 
 Это заставит все оставшиеся данные пройти через parser.
 
-**Форма вызова [`dom_xml_parser_completed`](../document.lm2#L33793):**
+**Форма вызова [`dom_xml_parser_completed`](../document.lm2#L36751):**
 
 ```lm2
 document\dom\libdom\dom_xml_parser_completed(input_parser)
@@ -22965,11 +24309,13 @@ document\dom\libdom\dom_xml_parser_completed(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Исходная кодировка или NULL |
-| `int_enc` | `c.lmx_netsurf_extra_libdom_readonly_char_fa9e3152ad` | Желаемая кодировка buffer документа (UTF-8  или UTF-16) |
-| `msg` | `c.dom_msg` | function информационного сообщения |
+| `enc` | `const_char_ptr` | Исходная кодировка или NULL |
+| `int_enc` | `const_char_ptr` | Желаемая кодировка buffer документа (UTF-8  или UTF-16) |
+| `msg` | `dom_msg` | function информационного сообщения |
 | `mctx` | `@` | pointer на личные данные клиента |
-| `document` | `@@c.dom_document` | Документ DOM |
+| `document` | `@@dom_document` | Документ DOM |
+
+**Тип результата LMX:** `@dom_xml_parser`.
 
 ```c
 dom_xml_parser * dom_xml_parser_create ( const char * enc , const char * int_enc , dom_msg msg , void * mctx , dom_document * * document )
@@ -22981,7 +24327,7 @@ dom_xml_parser * dom_xml_parser_create ( const char * enc , const char * int_enc
 
 int_enc игнорируется, поскольку он сделан из пчел.
 
-**Форма вызова [`dom_xml_parser_create`](../document.lm2#L24648):**
+**Форма вызова [`dom_xml_parser_create`](../document.lm2#L27402):**
 
 ```lm2
 document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
@@ -22999,7 +24345,7 @@ document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_xml_parser` | instance parser, который нужно уничтожить |
+| `parser` | `@dom_xml_parser` | instance parser, который нужно уничтожить |
 
 ```c
 void dom_xml_parser_destroy ( dom_xml_parser * parser )
@@ -23007,9 +24353,9 @@ void dom_xml_parser_destroy ( dom_xml_parser * parser )
 
 Уничтожить instance parser XML.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dom_xml_parser_destroy`](../document.lm2#L33802):**
+**Форма вызова [`dom_xml_parser_destroy`](../document.lm2#L36760):**
 
 ```lm2
 document\dom\libdom\dom_xml_parser_destroy(input_parser)
@@ -23027,9 +24373,11 @@ document\dom\libdom\dom_xml_parser_destroy(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@c.dom_xml_parser` | instance анализатора XML, используемый для анализа. |
-| `data` | `@c.uint8_t` | pointer на фрагмент данных |
+| `parser` | `@dom_xml_parser` | instance анализатора XML, используемый для анализа. |
+| `data` | `@uint8_t` | pointer на фрагмент данных |
 | `len` | `size_t` | Длина фрагмента данных в byte |
+
+**Тип результата LMX:** `dom_xml_error`.
 
 ```c
 dom_xml_error dom_xml_parser_parse_chunk ( dom_xml_parser * parser , uint8_t * data , size_t len )
@@ -23039,7 +24387,7 @@ dom_xml_error dom_xml_parser_parse_chunk ( dom_xml_parser * parser , uint8_t * d
 
 **Результат:** DOM_XML_OK об успехе, DOM_XML_EXTERNAL_ERR | ошибка экспата при сбое
 
-**Форма вызова [`dom_xml_parser_parse_chunk`](../document.lm2#L33468):**
+**Форма вызова [`dom_xml_parser_parse_chunk`](../document.lm2#L34637):**
 
 ```lm2
 document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
@@ -23057,10 +24405,12 @@ document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mask` | `c.lmx_netsurf_extra_libdom_enum_dom_walk_enable_a1b8896733` | [in] mask стадий, для которых необходимо включить callback. |
-| `cb` | `c.dom_walk_cb` | [in] callback клиента. |
-| `root` | `@c.dom_node` | [in] Узел, с которого нужно начать прогулку. |
+| `mask` | `enum_dom_walk_enable` | [in] mask стадий, для которых необходимо включить callback. |
+| `cb` | `dom_walk_cb` | [in] callback клиента. |
+| `root` | `@dom_node` | [in] Узел, с которого нужно начать прогулку. |
 | `pw` | `@` | [in] Личные данные клиента. |
+
+**Тип результата LMX:** `dom_exception`.
 
 ```c
 dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom_node * root , void * pw )
@@ -23072,7 +24422,7 @@ dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom
 
 **Результат:** false для досрочного прекращения ходьбы, в противном случае — true.
 
-**Форма вызова [`libdom_treewalk`](../document.lm2#L24607):**
+**Форма вызова [`libdom_treewalk`](../document.lm2#L27482):**
 
 ```lm2
 document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)

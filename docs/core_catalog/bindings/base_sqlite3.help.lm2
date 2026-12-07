@@ -4,6 +4,7 @@ C99Help_base_sqlite3:
     []char: component "base:sqlite3"
     []char: revision "2026-12-06"
     []char: adapterFile "db.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_sqlite3.lmx"
     []char: methodGuide "help/base_sqlite3.md#method-capi_606884d65faa1050"
     Brief:

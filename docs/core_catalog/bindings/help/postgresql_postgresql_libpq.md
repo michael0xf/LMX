@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQbackendPID ( const PGconn * conn )
@@ -21,7 +23,7 @@ extern int PQbackendPID ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQbackendPID`](../db.lm2#L18211):**
+**Call shape [`PQbackendPID`](../db.lm2#L24189):**
 
 ```lm2
 db\sql\postgresql_libpq\PQbackendPID(input_conn)
@@ -41,7 +43,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQbinaryTuples ( const PGresult * res )
@@ -49,7 +53,7 @@ extern int PQbinaryTuples ( const PGresult * res )
 
 **Native result:** `int`.
 
-**Call shape [`PQbinaryTuples`](../db.lm2#L18341):**
+**Call shape [`PQbinaryTuples`](../db.lm2#L24319):**
 
 ```lm2
 db\sql\postgresql_libpq\PQbinaryTuples(input_res)
@@ -69,9 +73,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancel` | `@c.PGcancel` | — |
+| `cancel` | `@PGcancel` | — |
 | `errbuf` | `@char` | — |
 | `errbufsize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )
@@ -100,7 +106,7 @@ We also save/restore errno in case the signal handler support doesn't.
 
 **Native result:** `int`.
 
-**Call shape [`PQcancel`](../db.lm2#L18901):**
+**Call shape [`PQcancel`](../db.lm2#L22533):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
@@ -118,7 +124,9 @@ Source: [fe-cancel.c:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQcancelBlocking ( PGcancelConn * cancelConn )
@@ -133,7 +141,7 @@ Returns 1 if successful 0 if not.
 
 **Native result:** `int`.
 
-**Call shape [`PQcancelBlocking`](../db.lm2#L19962):**
+**Call shape [`PQcancelBlocking`](../db.lm2#L23858):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
@@ -151,7 +159,9 @@ Source: [fe-cancel.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@PGcancelConn`.
 
 ```c
 extern PGcancelConn * PQcancelCreate ( PGconn * conn )
@@ -169,7 +179,7 @@ PQcancelStart() and PQcancelPoll(), or the blocking PQcancelBlocking().
 
 **Native result:** `PGcancelConn *`.
 
-**Call shape [`PQcancelCreate`](../db.lm2#L20137):**
+**Call shape [`PQcancelCreate`](../db.lm2#L24033):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelCreate(input_conn)
@@ -187,7 +197,9 @@ Source: [fe-cancel.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
+| `cancelConn` | `@const_PGcancelConn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )
@@ -200,7 +212,7 @@ cancel connection.
 
 **Native result:** `char *`.
 
-**Call shape [`PQcancelErrorMessage`](../db.lm2#L18174):**
+**Call shape [`PQcancelErrorMessage`](../db.lm2#L24152):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
@@ -218,7 +230,7 @@ Source: [fe-cancel.c:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
 
 ```c
 extern void PQcancelFinish ( PGcancelConn * cancelConn )
@@ -230,7 +242,7 @@ Closes and frees the cancel connection.
 
 **Native result:** `void`.
 
-**Call shape [`PQcancelFinish`](../db.lm2#L19977):**
+**Call shape [`PQcancelFinish`](../db.lm2#L23873):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
@@ -248,7 +260,9 @@ Source: [fe-cancel.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
+
+**LMX result type:** `PostgresPollingStatusType`.
 
 ```c
 extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )
@@ -262,7 +276,7 @@ Poll a cancel connection. For usage details see PQconnectPoll.
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Call shape [`PQcancelPoll`](../db.lm2#L19952):**
+**Call shape [`PQcancelPoll`](../db.lm2#L23848):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
@@ -280,7 +294,7 @@ Source: [fe-cancel.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
 
 ```c
 extern void PQcancelReset ( PGcancelConn * cancelConn )
@@ -293,7 +307,7 @@ request.
 
 **Native result:** `void`.
 
-**Call shape [`PQcancelReset`](../db.lm2#L19983):**
+**Call shape [`PQcancelReset`](../db.lm2#L23879):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
@@ -311,7 +325,9 @@ Source: [fe-cancel.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
+| `cancelConn` | `@const_PGcancelConn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQcancelSocket ( const PGcancelConn * cancelConn )
@@ -323,7 +339,7 @@ Get the socket of the cancel connection.
 
 **Native result:** `int`.
 
-**Call shape [`PQcancelSocket`](../db.lm2#L18164):**
+**Call shape [`PQcancelSocket`](../db.lm2#L24142):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
@@ -341,7 +357,9 @@ Source: [fe-cancel.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQcancelStart ( PGcancelConn * cancelConn )
@@ -356,7 +374,7 @@ Starts sending a cancellation request in a non-blocking fashion. Returns
 
 **Native result:** `int`.
 
-**Call shape [`PQcancelStart`](../db.lm2#L19968):**
+**Call shape [`PQcancelStart`](../db.lm2#L23864):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
@@ -374,7 +392,9 @@ Source: [fe-cancel.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
+| `cancelConn` | `@const_PGcancelConn` | — |
+
+**LMX result type:** `ConnStatusType`.
 
 ```c
 extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )
@@ -386,7 +406,7 @@ Get the status of a cancel connection.
 
 **Native result:** `ConnStatusType`.
 
-**Call shape [`PQcancelStatus`](../db.lm2#L18154):**
+**Call shape [`PQcancelStatus`](../db.lm2#L24132):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
@@ -404,9 +424,11 @@ Source: [fe-cancel.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `user` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const char * passwd )
@@ -438,7 +460,7 @@ and PQerrorMessage() used to get more information about such errors.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQchangePassword`](../db.lm2#L19118):**
+**Call shape [`PQchangePassword`](../db.lm2#L22894):**
 
 ```lm2
 db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
@@ -456,7 +478,7 @@ Source: [fe-auth.c:1507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 
 ```c
 extern void PQclear ( PGresult * res )
@@ -489,7 +511,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQclear`](../db.lm2#L20215):**
+**Call shape [`PQclear`](../db.lm2#L24111):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclear(input_res)
@@ -507,7 +529,9 @@ Source: [fe-exec.c:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQclientEncoding ( const PGconn * conn )
@@ -515,7 +539,7 @@ extern int PQclientEncoding ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQclientEncoding`](../db.lm2#L18216):**
+**Call shape [`PQclientEncoding`](../db.lm2#L24194):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclientEncoding(input_conn)
@@ -535,8 +559,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )
@@ -550,7 +576,7 @@ used with a portal created by a SQL DECLARE CURSOR command.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQclosePortal`](../db.lm2#L19302):**
+**Call shape [`PQclosePortal`](../db.lm2#L22768):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
@@ -568,8 +594,10 @@ Source: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )
@@ -589,7 +617,7 @@ PQclear() when done with it.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQclosePrepared`](../db.lm2#L19368):**
+**Call shape [`PQclosePrepared`](../db.lm2#L22834):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
@@ -607,7 +635,9 @@ Source: [fe-exec.c:2526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQcmdStatus ( PGresult * res )
@@ -615,7 +645,7 @@ extern char * PQcmdStatus ( PGresult * res )
 
 **Native result:** `char *`.
 
-**Call shape [`PQcmdStatus`](../db.lm2#L20199):**
+**Call shape [`PQcmdStatus`](../db.lm2#L24095):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcmdStatus(input_res)
@@ -635,7 +665,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQcmdTuples ( PGresult * res )
@@ -647,7 +679,7 @@ XXX: this should probably return an int
 
 **Native result:** `char *`.
 
-**Call shape [`PQcmdTuples`](../db.lm2#L20206):**
+**Call shape [`PQcmdTuples`](../db.lm2#L24102):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcmdTuples(input_res)
@@ -664,6 +696,8 @@ Source: [fe-exec.c:3844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@PQconninfoOption`.
 
 ```c
 extern PQconninfoOption * PQconndefaults ( void )
@@ -688,7 +722,7 @@ until they are updated to call PQconninfoFree.
 
 **Native result:** `PQconninfoOption *`.
 
-**Call shape [`PQconndefaults`](../db.lm2#L19921):**
+**Call shape [`PQconndefaults`](../db.lm2#L23787):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconndefaults()
@@ -706,7 +740,9 @@ Source: [fe-connect.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `PostgresPollingStatusType`.
 
 ```c
 extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )
@@ -740,7 +776,7 @@ may block on gethostname.
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Call shape [`PQconnectPoll`](../db.lm2#L19994):**
+**Call shape [`PQconnectPoll`](../db.lm2#L23890):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectPoll(input_conn)
@@ -758,7 +794,9 @@ Source: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectStart ( const char * conninfo )
@@ -786,7 +824,7 @@ See PQconnectPoll for more info.
 
 **Native result:** `PGconn *`.
 
-**Call shape [`PQconnectStart`](../db.lm2#L18403):**
+**Call shape [`PQconnectStart`](../db.lm2#L22278):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
@@ -804,9 +842,11 @@ Source: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `keywords` | `const_char_ptr_const_ptr` | — |
+| `values` | `const_char_ptr_const_ptr` | — |
 | `expand_dbname` | `int` | — |
+
+**LMX result type:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectStartParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -832,7 +872,7 @@ See PQconnectPoll for more info.
 
 **Native result:** `PGconn *`.
 
-**Call shape [`PQconnectStartParams`](../db.lm2#L18818):**
+**Call shape [`PQconnectStartParams`](../db.lm2#L22410):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
@@ -850,7 +890,9 @@ Source: [fe-connect.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectdb ( const char * conninfo )
@@ -902,7 +944,7 @@ if (PQstatus(conn) != CONNECTION_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQconnectdb`](../db.lm2#L18409):**
+**Call shape [`PQconnectdb`](../db.lm2#L22284):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
@@ -920,9 +962,11 @@ Source: [fe-connect.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `keywords` | `const_char_ptr_const_ptr` | — |
+| `values` | `const_char_ptr_const_ptr` | — |
 | `expand_dbname` | `int` | — |
+
+**LMX result type:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectdbParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -951,7 +995,7 @@ call succeeded.
 
 **Native result:** `PGconn *`.
 
-**Call shape [`PQconnectdbParams`](../db.lm2#L18826):**
+**Call shape [`PQconnectdbParams`](../db.lm2#L22418):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
@@ -969,7 +1013,9 @@ Source: [fe-connect.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQconnectionNeedsPassword ( const PGconn * conn )
@@ -977,7 +1023,7 @@ extern int PQconnectionNeedsPassword ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQconnectionNeedsPassword`](../db.lm2#L18221):**
+**Call shape [`PQconnectionNeedsPassword`](../db.lm2#L24199):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
@@ -997,7 +1043,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
@@ -1005,7 +1053,7 @@ extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQconnectionUsedGSSAPI`](../db.lm2#L18226):**
+**Call shape [`PQconnectionUsedGSSAPI`](../db.lm2#L24204):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
@@ -1025,7 +1073,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQconnectionUsedPassword ( const PGconn * conn )
@@ -1033,7 +1083,7 @@ extern int PQconnectionUsedPassword ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQconnectionUsedPassword`](../db.lm2#L18231):**
+**Call shape [`PQconnectionUsedPassword`](../db.lm2#L24209):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
@@ -1053,7 +1103,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@PQconninfoOption`.
 
 ```c
 extern PQconninfoOption * PQconninfo ( PGconn * conn )
@@ -1065,7 +1117,7 @@ Return the connection options used for the connection
 
 **Native result:** `PQconninfoOption *`.
 
-**Call shape [`PQconninfo`](../db.lm2#L20168):**
+**Call shape [`PQconninfo`](../db.lm2#L24064):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconninfo(input_conn)
@@ -1083,7 +1135,7 @@ Source: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `connOptions` | `@c.PQconninfoOption` | — |
+| `connOptions` | `@PQconninfoOption` | — |
 
 ```c
 extern void PQconninfoFree ( PQconninfoOption * connOptions )
@@ -1093,7 +1145,7 @@ free the data structure returned by PQconndefaults() or PQconninfoParse()
 
 **Native result:** `void`.
 
-**Call shape [`PQconninfoFree`](../db.lm2#L20225):**
+**Call shape [`PQconninfoFree`](../db.lm2#L24121):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
@@ -1111,8 +1163,10 @@ Source: [libpq-fe.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
 | `errmsg` | `@@char` | — |
+
+**LMX result type:** `@PQconninfoOption`.
 
 ```c
 extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * errmsg )
@@ -1136,7 +1190,7 @@ be freed when no longer needed via PQconninfoFree().
 
 **Native result:** `PQconninfoOption *`.
 
-**Call shape [`PQconninfoParse`](../db.lm2#L18789):**
+**Call shape [`PQconninfoParse`](../db.lm2#L22458):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
@@ -1154,7 +1208,9 @@ Source: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQconsumeInput ( PGconn * conn )
@@ -1184,7 +1240,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape [`PQconsumeInput`](../db.lm2#L20019):**
+**Call shape [`PQconsumeInput`](../db.lm2#L23915):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconsumeInput(input_conn)
@@ -1202,8 +1258,10 @@ Source: [fe-exec.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `src` | `@const_PGresult` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQcopyResult ( const PGresult * src , int flags )
@@ -1234,7 +1292,7 @@ PG_COPYRES_NOTICEHOOKS - Copy the source result's notice hooks.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQcopyResult`](../db.lm2#L18712):**
+**Call shape [`PQcopyResult`](../db.lm2#L23656):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
@@ -1252,7 +1310,9 @@ Source: [fe-exec.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQdb ( const PGconn * conn )
@@ -1264,7 +1324,7 @@ Accessor functions for PGconn objects
 
 **Native result:** `char *`.
 
-**Call shape [`PQdb`](../db.lm2#L18270):**
+**Call shape [`PQdb`](../db.lm2#L24248):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdb(input_conn)
@@ -1282,9 +1342,11 @@ Source: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.PGauthData` | — |
-| `conn` | `@c.PGconn` | — |
+| `type` | `PGauthData` | — |
+| `conn` | `@PGconn` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data )
@@ -1292,7 +1354,7 @@ extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data
 
 **Native result:** `int`.
 
-**Call shape [`PQdefaultAuthDataHook`](../db.lm2#L18516):**
+**Call shape [`PQdefaultAuthDataHook`](../db.lm2#L22381):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
@@ -1314,7 +1376,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buf` | `@char` | — |
 | `size` | `int` | — |
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * conn )
@@ -1324,7 +1388,7 @@ This is the default handler to return a client cert password from conn->sslpassw
 
 **Native result:** `int`.
 
-**Call shape [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L19864):**
+**Call shape [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L23497):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
@@ -1342,8 +1406,10 @@ Source: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )
@@ -1358,7 +1424,7 @@ DECLARE CURSOR command.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQdescribePortal`](../db.lm2#L19309):**
+**Call shape [`PQdescribePortal`](../db.lm2#L22775):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
@@ -1376,8 +1442,10 @@ Source: [fe-exec.c:2481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )
@@ -1399,7 +1467,7 @@ when done with it.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQdescribePrepared`](../db.lm2#L19375):**
+**Call shape [`PQdescribePrepared`](../db.lm2#L22841):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
@@ -1417,10 +1485,10 @@ Source: [fe-exec.c:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `fp` | `@c.FILE` | where to send the output |
+| `res` | `@const_PGresult` | — |
+| `fp` | `@FILE` | where to send the output |
 | `fillAlign` | `int` | pad the fields with spaces |
-| `fieldSep` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | field separator |
+| `fieldSep` | `const_char_ptr` | field separator |
 | `printHeader` | `int` | display headers? |
 | `quiet` | `int` | — |
 
@@ -1432,7 +1500,7 @@ really old printing routines
 
 **Native result:** `void`.
 
-**Call shape [`PQdisplayTuples`](../db.lm2#L18591):**
+**Call shape [`PQdisplayTuples`](../db.lm2#L23713):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
@@ -1450,8 +1518,10 @@ Source: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `s` | `const_char_ptr` | — |
 | `encoding` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQdsplen ( const char * s , int encoding )
@@ -1464,7 +1534,7 @@ specified encoding.
 
 **Native result:** `int`.
 
-**Call shape [`PQdsplen`](../db.lm2#L18762):**
+**Call shape [`PQdsplen`](../db.lm2#L22431):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
@@ -1482,8 +1552,10 @@ Source: [fe-misc.c:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `passwd` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQencryptPassword ( const char * passwd , const char * user )
@@ -1498,7 +1570,7 @@ PQencryptPasswordConn instead.
 
 **Native result:** `char *`.
 
-**Call shape [`PQencryptPassword`](../db.lm2#L18431):**
+**Call shape [`PQencryptPassword`](../db.lm2#L22306):**
 
 ```lm2
 db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
@@ -1516,10 +1588,12 @@ Source: [fe-auth.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `algorithm` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `passwd` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | — |
+| `algorithm` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , const char * user , const char * algorithm )
@@ -1550,7 +1624,7 @@ returns NULL.
 
 **Native result:** `char *`.
 
-**Call shape [`PQencryptPasswordConn`](../db.lm2#L19222):**
+**Call shape [`PQencryptPasswordConn`](../db.lm2#L22911):**
 
 ```lm2
 db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
@@ -1568,7 +1642,9 @@ Source: [fe-auth.c:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQendcopy ( PGconn * conn )
@@ -1582,7 +1658,7 @@ status.
 **Result:** 0 on success
 1 on failure
 
-**Call shape [`PQendcopy`](../db.lm2#L20027):**
+**Call shape [`PQendcopy`](../db.lm2#L23923):**
 
 ```lm2
 db\sql\postgresql_libpq\PQendcopy(input_conn)
@@ -1600,7 +1676,9 @@ Source: [fe-exec.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQenterPipelineMode ( PGconn * conn )
@@ -1628,7 +1706,7 @@ into a state where it can pipeline work.
 
 **Native result:** `int`.
 
-**Call shape [`PQenterPipelineMode`](../db.lm2#L20033):**
+**Call shape [`PQenterPipelineMode`](../db.lm2#L23929):**
 
 ```lm2
 db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
@@ -1646,6 +1724,8 @@ Source: [fe-exec.c:3053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 extern int PQenv2encoding ( void )
 ```
@@ -1656,7 +1736,7 @@ Get encoding id from environment variable PGCLIENTENCODING.
 
 **Native result:** `int`.
 
-**Call shape [`PQenv2encoding`](../db.lm2#L19900):**
+**Call shape [`PQenv2encoding`](../db.lm2#L23757):**
 
 ```lm2
 db\sql\postgresql_libpq\PQenv2encoding()
@@ -1674,7 +1754,9 @@ Source: [fe-misc.c:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQerrorMessage ( const PGconn * conn )
@@ -1702,7 +1784,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQerrorMessage`](../db.lm2#L18275):**
+**Call shape [`PQerrorMessage`](../db.lm2#L24253):**
 
 ```lm2
 db\sql\postgresql_libpq\PQerrorMessage(input_conn)
@@ -1722,9 +1804,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `from` | `const_uchar_ptr` | — |
 | `from_length` | `size_t` | — |
 | `to_length` | `@size_t` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_length , size_t * to_length )
@@ -1732,7 +1816,7 @@ extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`PQescapeBytea`](../db.lm2#L18840):**
+**Call shape [`PQescapeBytea`](../db.lm2#L22487):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
@@ -1752,10 +1836,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `conn` | `@PGconn` | — |
+| `from` | `const_uchar_ptr` | — |
 | `from_length` | `size_t` | — |
 | `to_length` | `@size_t` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char * from , size_t from_length , size_t * to_length )
@@ -1763,7 +1849,7 @@ extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char *
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`PQescapeByteaConn`](../db.lm2#L19473):**
+**Call shape [`PQescapeByteaConn`](../db.lm2#L23105):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
@@ -1783,9 +1869,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len )
@@ -1793,7 +1881,7 @@ extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len
 
 **Native result:** `char *`.
 
-**Call shape [`PQescapeIdentifier`](../db.lm2#L19450):**
+**Call shape [`PQescapeIdentifier`](../db.lm2#L23082):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
@@ -1813,9 +1901,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
@@ -1823,7 +1913,7 @@ extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
 
 **Native result:** `char *`.
 
-**Call shape [`PQescapeLiteral`](../db.lm2#L19457):**
+**Call shape [`PQescapeLiteral`](../db.lm2#L23089):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
@@ -1844,8 +1934,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `to` | `@char` | — |
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `from` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t PQescapeString ( char * to , const char * from , size_t length )
@@ -1855,7 +1947,7 @@ These forms are deprecated!
 
 **Native result:** `size_t`.
 
-**Call shape [`PQescapeString`](../db.lm2#L19848):**
+**Call shape [`PQescapeString`](../db.lm2#L23481):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
@@ -1873,11 +1965,13 @@ Source: [libpq-fe.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `to` | `@char` | — |
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `from` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 | `error` | `@int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from , size_t length , int * error )
@@ -1887,7 +1981,7 @@ Quoting strings before inclusion in queries.
 
 **Native result:** `size_t`.
 
-**Call shape [`PQescapeStringConn`](../db.lm2#L19717):**
+**Call shape [`PQescapeStringConn`](../db.lm2#L23350):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
@@ -1905,8 +1999,10 @@ Source: [libpq-fe.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `query` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQexec ( PGconn * conn , const char * query )
@@ -1946,7 +2042,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQexec`](../db.lm2#L19335):**
+**Call shape [`PQexec`](../db.lm2#L22801):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexec(input_conn input_query)
@@ -1964,14 +2060,16 @@ Source: [fe-exec.c:2267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `command` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramTypes` | `@const_Oid` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQexecParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -2001,7 +2099,7 @@ res = PQexecParams(conn,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Call shape [`PQexecParams`](../db.lm2#L19181):**
+**Call shape [`PQexecParams`](../db.lm2#L23068):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -2019,13 +2117,15 @@ Source: [fe-exec.c:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -2035,7 +2135,7 @@ PQexecPrepared Like PQexec, but execute a previously prepared statement, using e
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQexecPrepared`](../db.lm2#L19080):**
+**Call shape [`PQexecPrepared`](../db.lm2#L23019):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -2053,7 +2153,9 @@ Source: [fe-exec.c:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQexitPipelineMode ( PGconn * conn )
@@ -2069,7 +2171,7 @@ be set.
 
 **Native result:** `int`.
 
-**Call shape [`PQexitPipelineMode`](../db.lm2#L20039):**
+**Call shape [`PQexitPipelineMode`](../db.lm2#L23935):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
@@ -2087,8 +2189,10 @@ Source: [fe-exec.c:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQfformat ( const PGresult * res , int field_num )
@@ -2096,7 +2200,7 @@ extern int PQfformat ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape [`PQfformat`](../db.lm2#L18647):**
+**Call shape [`PQfformat`](../db.lm2#L23591):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
@@ -2116,7 +2220,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 
 ```c
 extern void PQfinish ( PGconn * conn )
@@ -2149,7 +2253,7 @@ main(int argc, char **argv)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQfinish`](../db.lm2#L20177):**
+**Call shape [`PQfinish`](../db.lm2#L24073):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfinish(input_conn)
@@ -2167,8 +2271,10 @@ Source: [fe-connect.c:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `res` | `@c.PGresult` | — |
+| `conn` | `@PGconn` | — |
+| `res` | `@PGresult` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
@@ -2182,7 +2288,7 @@ The conn argument can be NULL if event procedures won't use it.
 
 **Native result:** `int`.
 
-**Call shape [`PQfireResultCreateEvents`](../db.lm2#L19698):**
+**Call shape [`PQfireResultCreateEvents`](../db.lm2#L23331):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
@@ -2200,7 +2306,9 @@ Source: [libpq-events.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQflush ( PGconn * conn )
@@ -2212,7 +2320,7 @@ try to force data out, really only useful for non-blocking users
 
 **Native result:** `int`.
 
-**Call shape [`PQflush`](../db.lm2#L20045):**
+**Call shape [`PQflush`](../db.lm2#L23941):**
 
 ```lm2
 db\sql\postgresql_libpq\PQflush(input_conn)
@@ -2230,8 +2338,10 @@ Source: [fe-exec.c:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQfmod ( const PGresult * res , int field_num )
@@ -2239,7 +2349,7 @@ extern int PQfmod ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape [`PQfmod`](../db.lm2#L18653):**
+**Call shape [`PQfmod`](../db.lm2#L23597):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
@@ -2259,13 +2369,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | backend connection |
+| `conn` | `@PGconn` | backend connection |
 | `fnid` | `int` | OID of function to be called |
 | `result_buf` | `@int` | pointer to result buffer |
 | `result_len` | `@int` | actual length of result is returned here |
 | `result_is_int` | `int` | If the result is an integer, this must be 1, otherwise this should be 0 |
-| `args` | `c.lmx_postgresql_postgresql_libpq_readonly_PQArgBlock_d1db5c040a` | pointer to an array of function arguments (each has length, if integer, and value/pointer) |
+| `args` | `@const_PQArgBlock` | pointer to an array of function arguments (each has length, if integer, and value/pointer) |
 | `nargs` | `int` | # of arguments in args array. |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * result_len , int result_is_int , const PQArgBlock * args , int nargs )
@@ -2288,7 +2400,7 @@ NULL on communications failure.  conn->errorMessage will be set.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQfn`](../db.lm2#L19658):**
+**Call shape [`PQfn`](../db.lm2#L23291):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
@@ -2306,8 +2418,10 @@ Source: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQfname ( const PGresult * res , int field_num )
@@ -2337,7 +2451,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQfname`](../db.lm2#L18677):**
+**Call shape [`PQfname`](../db.lm2#L23621):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfname(input_res input_field_num)
@@ -2355,8 +2469,10 @@ Source: [fe-exec.c:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `field_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `res` | `@const_PGresult` | — |
+| `field_name` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQfnumber ( const PGresult * res , const char * field_name )
@@ -2394,7 +2510,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Call shape [`PQfnumber`](../db.lm2#L18571):**
+**Call shape [`PQfnumber`](../db.lm2#L23562):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
@@ -2412,7 +2528,7 @@ Source: [fe-exec.c:3608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cancel` | `@c.PGcancel` | — |
+| `cancel` | `@PGcancel` | — |
 
 ```c
 extern void PQfreeCancel ( PGcancel * cancel )
@@ -2424,7 +2540,7 @@ PQfreeCancel: free a cancel structure
 
 **Native result:** `void`.
 
-**Call shape [`PQfreeCancel`](../db.lm2#L19941):**
+**Call shape [`PQfreeCancel`](../db.lm2#L23837):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
@@ -2477,7 +2593,7 @@ fprintf(stderr, "Done.\n");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape [`PQfreemem`](../db.lm2#L19931):**
+**Call shape [`PQfreemem`](../db.lm2#L23827):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfreemem(input_ptr)
@@ -2495,8 +2611,10 @@ Source: [fe-exec.c:4056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQfsize ( const PGresult * res , int field_num )
@@ -2504,7 +2622,7 @@ extern int PQfsize ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape [`PQfsize`](../db.lm2#L18659):**
+**Call shape [`PQfsize`](../db.lm2#L23603):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
@@ -2524,8 +2642,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid PQftable ( const PGresult * res , int field_num )
@@ -2533,7 +2653,7 @@ extern Oid PQftable ( const PGresult * res , int field_num )
 
 **Native result:** `Oid`.
 
-**Call shape [`PQftable`](../db.lm2#L18630):**
+**Call shape [`PQftable`](../db.lm2#L23574):**
 
 ```lm2
 db\sql\postgresql_libpq\PQftable(input_res input_field_num)
@@ -2553,8 +2673,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQftablecol ( const PGresult * res , int field_num )
@@ -2562,7 +2684,7 @@ extern int PQftablecol ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape [`PQftablecol`](../db.lm2#L18665):**
+**Call shape [`PQftablecol`](../db.lm2#L23609):**
 
 ```lm2
 db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
@@ -2582,8 +2704,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid PQftype ( const PGresult * res , int field_num )
@@ -2591,7 +2715,7 @@ extern Oid PQftype ( const PGresult * res , int field_num )
 
 **Native result:** `Oid`.
 
-**Call shape [`PQftype`](../db.lm2#L18636):**
+**Call shape [`PQftype`](../db.lm2#L23580):**
 
 ```lm2
 db\sql\postgresql_libpq\PQftype(input_res input_field_num)
@@ -2611,7 +2735,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQfullProtocolVersion ( const PGconn * conn )
@@ -2619,7 +2745,7 @@ extern int PQfullProtocolVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQfullProtocolVersion`](../db.lm2#L18236):**
+**Call shape [`PQfullProtocolVersion`](../db.lm2#L24214):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
@@ -2639,13 +2765,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `PQauthDataHook_type`.
+
 ```c
 extern PQauthDataHook_type PQgetAuthDataHook ( void )
 ```
 
 **Native result:** `PQauthDataHook_type`.
 
-**Call shape [`PQgetAuthDataHook`](../db.lm2#L19873):**
+**Call shape [`PQgetAuthDataHook`](../db.lm2#L23739):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetAuthDataHook()
@@ -2665,7 +2793,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@PGcancel`.
 
 ```c
 extern PGcancel * PQgetCancel ( PGconn * conn )
@@ -2683,7 +2813,7 @@ have to stay locked for the duration of the query).
 
 **Native result:** `PGcancel *`.
 
-**Call shape [`PQgetCancel`](../db.lm2#L20127):**
+**Call shape [`PQgetCancel`](../db.lm2#L24023):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCancel(input_conn)
@@ -2701,9 +2831,11 @@ Source: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `buffer` | `@@char` | — |
 | `async` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )
@@ -2719,7 +2851,7 @@ PQerrorMessage).
 
 **Native result:** `int`.
 
-**Call shape [`PQgetCopyData`](../db.lm2#L19769):**
+**Call shape [`PQgetCopyData`](../db.lm2#L23402):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
@@ -2737,6 +2869,8 @@ Source: [fe-exec.c:2822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `pg_usec_time_t`.
+
 ```c
 extern pg_usec_time_t PQgetCurrentTimeUSec ( void )
 ```
@@ -2750,7 +2884,7 @@ value for PQsocketPoll's timeout parameter.
 
 **Native result:** `pg_usec_time_t`.
 
-**Call shape [`PQgetCurrentTimeUSec`](../db.lm2#L19891):**
+**Call shape [`PQgetCurrentTimeUSec`](../db.lm2#L23778):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -2768,7 +2902,9 @@ Source: [fe-misc.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQgetResult ( PGconn * conn )
@@ -2783,7 +2919,7 @@ result with PQresultStatus(result) == PGRES_PIPELINE_SYNC.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQgetResult`](../db.lm2#L20158):**
+**Call shape [`PQgetResult`](../db.lm2#L24054):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetResult(input_conn)
@@ -2801,6 +2937,8 @@ Source: [fe-exec.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `PQsslKeyPassHook_OpenSSL_type`.
+
 ```c
 extern PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL ( void )
 ```
@@ -2809,7 +2947,7 @@ Dummy versions of OpenSSL key password hook functions, when built without OpenSS
 
 **Native result:** `PQsslKeyPassHook_OpenSSL_type`.
 
-**Call shape [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L19882):**
+**Call shape [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L23748):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -2827,7 +2965,9 @@ Source: [fe-secure.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * PQgetgssctx ( PGconn * conn )
@@ -2837,7 +2977,7 @@ Returns GSSAPI context if GSSAPI is in use
 
 **Native result:** `void *`.
 
-**Call shape [`PQgetgssctx`](../db.lm2#L20110):**
+**Call shape [`PQgetgssctx`](../db.lm2#L24006):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetgssctx(input_conn)
@@ -2855,9 +2995,11 @@ Source: [libpq-fe.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
@@ -2867,7 +3009,7 @@ PQgetisnull: returns the null status of a field value.
 
 **Native result:** `int`.
 
-**Call shape [`PQgetisnull`](../db.lm2#L18727):**
+**Call shape [`PQgetisnull`](../db.lm2#L23671):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
@@ -2885,9 +3027,11 @@ Source: [fe-exec.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQgetlength ( const PGresult * res , int tup_num , int field_num )
@@ -2917,7 +3061,7 @@ printf(" b = (%d bytes) ", blen);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Call shape [`PQgetlength`](../db.lm2#L18735):**
+**Call shape [`PQgetlength`](../db.lm2#L23679):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
@@ -2935,9 +3079,11 @@ Source: [fe-exec.c:3914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `buffer` | `@char` | — |
 | `length` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQgetline ( PGconn * conn , char * buffer , int length )
@@ -2966,7 +3112,7 @@ routine used to always return EOF or 0, assuming that
 the line ended within `length` bytes.)
 1 in other cases (i.e., the buffer was filled before \n is reached)
 
-**Call shape [`PQgetline`](../db.lm2#L19754):**
+**Call shape [`PQgetline`](../db.lm2#L23387):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
@@ -2984,9 +3130,11 @@ Source: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `buffer` | `@char` | — |
 | `bufsize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )
@@ -3020,7 +3168,7 @@ whether the last returned byte is '\n' or not.
 
 The returned data is *not* null-terminated.
 
-**Call shape [`PQgetlineAsync`](../db.lm2#L19737):**
+**Call shape [`PQgetlineAsync`](../db.lm2#L23370):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
@@ -3038,7 +3186,9 @@ Source: [fe-exec.c:2886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * PQgetssl ( PGconn * conn )
@@ -3048,7 +3198,7 @@ Get the OpenSSL structure associated with a connection. Returns NULL for unencry
 
 **Native result:** `void *`.
 
-**Call shape [`PQgetssl`](../db.lm2#L20117):**
+**Call shape [`PQgetssl`](../db.lm2#L24013):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetssl(input_conn)
@@ -3066,9 +3216,11 @@ Source: [libpq-fe.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQgetvalue ( const PGresult * res , int tup_num , int field_num )
@@ -3098,7 +3250,7 @@ res = PQexec(conn, "CLOSE myportal");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQgetvalue`](../db.lm2#L18749):**
+**Call shape [`PQgetvalue`](../db.lm2#L23693):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
@@ -3116,7 +3268,9 @@ Source: [fe-exec.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQgssEncInUse ( PGconn * conn )
@@ -3128,7 +3282,7 @@ Return true if GSSAPI encryption is in use.
 
 **Native result:** `int`.
 
-**Call shape [`PQgssEncInUse`](../db.lm2#L20051):**
+**Call shape [`PQgssEncInUse`](../db.lm2#L23947):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
@@ -3146,7 +3300,9 @@ Source: [fe-secure-gssapi.c:774](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQhost ( const PGconn * conn )
@@ -3154,7 +3310,7 @@ extern char * PQhost ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape [`PQhost`](../db.lm2#L18280):**
+**Call shape [`PQhost`](../db.lm2#L24258):**
 
 ```lm2
 db\sql\postgresql_libpq\PQhost(input_conn)
@@ -3174,7 +3330,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQhostaddr ( const PGconn * conn )
@@ -3182,7 +3340,7 @@ extern char * PQhostaddr ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape [`PQhostaddr`](../db.lm2#L18285):**
+**Call shape [`PQhostaddr`](../db.lm2#L24263):**
 
 ```lm2
 db\sql\postgresql_libpq\PQhostaddr(input_conn)
@@ -3218,7 +3376,7 @@ for backwards API compatibility.
 
 **Native result:** `void`.
 
-**Call shape [`PQinitOpenSSL`](../db.lm2#L18484):**
+**Call shape [`PQinitOpenSSL`](../db.lm2#L22349):**
 
 ```lm2
 db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
@@ -3251,7 +3409,7 @@ for backwards API compatibility.
 
 **Native result:** `void`.
 
-**Call shape [`PQinitSSL`](../db.lm2#L18473):**
+**Call shape [`PQinitSSL`](../db.lm2#L22338):**
 
 ```lm2
 db\sql\postgresql_libpq\PQinitSSL(input_do_init)
@@ -3269,8 +3427,10 @@ Source: [fe-secure.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
-| `proc` | `c.PGEventProc` | — |
+| `conn` | `@const_PGconn` | — |
+| `proc` | `PGEventProc` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
@@ -3282,7 +3442,7 @@ Obtain the "instance data", if any, for the event.
 
 **Native result:** `void *`.
 
-**Call shape [`PQinstanceData`](../db.lm2#L18529):**
+**Call shape [`PQinstanceData`](../db.lm2#L23510):**
 
 ```lm2
 db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
@@ -3300,7 +3460,9 @@ Source: [libpq-events.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQisBusy ( PGconn * conn )
@@ -3313,7 +3475,7 @@ Return true if PQgetResult would block waiting for input.
 
 **Native result:** `int`.
 
-**Call shape [`PQisBusy`](../db.lm2#L20057):**
+**Call shape [`PQisBusy`](../db.lm2#L23953):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisBusy(input_conn)
@@ -3331,7 +3493,9 @@ Source: [fe-exec.c:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQisnonblocking ( const PGconn * conn )
@@ -3341,7 +3505,7 @@ return the blocking status of the database connection true == nonblocking, false
 
 **Native result:** `int`.
 
-**Call shape [`PQisnonblocking`](../db.lm2#L18242):**
+**Call shape [`PQisnonblocking`](../db.lm2#L24220):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisnonblocking(input_conn)
@@ -3359,6 +3523,8 @@ Source: [fe-exec.c:4009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 extern int PQisthreadsafe ( void )
 ```
@@ -3367,7 +3533,7 @@ libpq is thread-safe?
 
 **Native result:** `int`.
 
-**Call shape [`PQisthreadsafe`](../db.lm2#L19906):**
+**Call shape [`PQisthreadsafe`](../db.lm2#L23763):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisthreadsafe()
@@ -3385,6 +3551,8 @@ Source: [fe-exec.c:4021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 extern int PQlibVersion ( void )
 ```
@@ -3395,7 +3563,7 @@ PQlibVersion: return the libpq version number
 
 **Native result:** `int`.
 
-**Call shape [`PQlibVersion`](../db.lm2#L19912):**
+**Call shape [`PQlibVersion`](../db.lm2#L23769):**
 
 ```lm2
 db\sql\postgresql_libpq\PQlibVersion()
@@ -3413,8 +3581,10 @@ Source: [fe-misc.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `status` | `c.ExecStatusType` | — |
+| `conn` | `@PGconn` | — |
+| `status` | `ExecStatusType` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )
@@ -3433,7 +3603,7 @@ outside callers, so we'd better keep it.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQmakeEmptyPGresult`](../db.lm2#L18914):**
+**Call shape [`PQmakeEmptyPGresult`](../db.lm2#L22546):**
 
 ```lm2
 db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
@@ -3451,8 +3621,10 @@ Source: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `s` | `const_char_ptr` | — |
 | `encoding` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQmblen ( const char * s , int encoding )
@@ -3466,7 +3638,7 @@ different behavior in different startups of the executable.
 
 **Native result:** `int`.
 
-**Call shape [`PQmblen`](../db.lm2#L18769):**
+**Call shape [`PQmblen`](../db.lm2#L22438):**
 
 ```lm2
 db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
@@ -3484,8 +3656,10 @@ Source: [fe-misc.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `s` | `const_char_ptr` | — |
 | `encoding` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQmblenBounded ( const char * s , int encoding )
@@ -3499,7 +3673,7 @@ different behavior in different startups of the executable.
 
 **Native result:** `int`.
 
-**Call shape [`PQmblenBounded`](../db.lm2#L18776):**
+**Call shape [`PQmblenBounded`](../db.lm2#L22445):**
 
 ```lm2
 db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
@@ -3517,7 +3691,9 @@ Source: [fe-misc.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQnfields ( const PGresult * res )
@@ -3545,7 +3721,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQnfields`](../db.lm2#L18346):**
+**Call shape [`PQnfields`](../db.lm2#L24324):**
 
 ```lm2
 db\sql\postgresql_libpq\PQnfields(input_res)
@@ -3565,7 +3741,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `@PGnotify`.
 
 ```c
 extern PGnotify * PQnotifies ( PGconn * conn )
@@ -3607,7 +3785,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape [`PQnotifies`](../db.lm2#L20147):**
+**Call shape [`PQnotifies`](../db.lm2#L24043):**
 
 ```lm2
 db\sql\postgresql_libpq\PQnotifies(input_conn)
@@ -3625,7 +3803,9 @@ Source: [fe-exec.c:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQnparams ( const PGresult * res )
@@ -3635,7 +3815,7 @@ PQnparams: returns the number of input parameters of a prepared statement.
 
 **Native result:** `int`.
 
-**Call shape [`PQnparams`](../db.lm2#L18352):**
+**Call shape [`PQnparams`](../db.lm2#L24330):**
 
 ```lm2
 db\sql\postgresql_libpq\PQnparams(input_res)
@@ -3653,7 +3833,9 @@ Source: [fe-exec.c:3942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQntuples ( const PGresult * res )
@@ -3681,7 +3863,7 @@ PQclear(res);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQntuples`](../db.lm2#L18357):**
+**Call shape [`PQntuples`](../db.lm2#L24335):**
 
 ```lm2
 db\sql\postgresql_libpq\PQntuples(input_res)
@@ -3701,7 +3883,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQoidStatus ( const PGresult * res )
@@ -3715,7 +3899,7 @@ if not, return ""
 
 **Native result:** `char *`.
 
-**Call shape [`PQoidStatus`](../db.lm2#L18367):**
+**Call shape [`PQoidStatus`](../db.lm2#L24345):**
 
 ```lm2
 db\sql\postgresql_libpq\PQoidStatus(input_res)
@@ -3733,7 +3917,9 @@ Source: [fe-exec.c:3790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid PQoidValue ( const PGresult * res )
@@ -3747,7 +3933,7 @@ an Oid type
 
 **Native result:** `Oid`.
 
-**Call shape [`PQoidValue`](../db.lm2#L18332):**
+**Call shape [`PQoidValue`](../db.lm2#L24310):**
 
 ```lm2
 db\sql\postgresql_libpq\PQoidValue(input_res)
@@ -3765,7 +3951,9 @@ Source: [fe-exec.c:3818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQoptions ( const PGconn * conn )
@@ -3773,7 +3961,7 @@ extern char * PQoptions ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape [`PQoptions`](../db.lm2#L18290):**
+**Call shape [`PQoptions`](../db.lm2#L24268):**
 
 ```lm2
 db\sql\postgresql_libpq\PQoptions(input_conn)
@@ -3793,8 +3981,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
-| `paramName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@const_PGconn` | — |
+| `paramName` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * PQparameterStatus ( const PGconn * conn , const char * paramName )
@@ -3802,7 +3992,7 @@ extern const char * PQparameterStatus ( const PGconn * conn , const char * param
 
 **Native result:** `const char *`.
 
-**Call shape [`PQparameterStatus`](../db.lm2#L18541):**
+**Call shape [`PQparameterStatus`](../db.lm2#L23522):**
 
 ```lm2
 db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
@@ -3822,8 +4012,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `param_num` | `int` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid PQparamtype ( const PGresult * res , int param_num )
@@ -3833,7 +4025,7 @@ PQparamtype: returns type Oid of the specified statement parameter.
 
 **Native result:** `Oid`.
 
-**Call shape [`PQparamtype`](../db.lm2#L18700):**
+**Call shape [`PQparamtype`](../db.lm2#L23644):**
 
 ```lm2
 db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
@@ -3851,7 +4043,9 @@ Source: [fe-exec.c:3953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQpass ( const PGconn * conn )
@@ -3859,7 +4053,7 @@ extern char * PQpass ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape [`PQpass`](../db.lm2#L18295):**
+**Call shape [`PQpass`](../db.lm2#L24273):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpass(input_conn)
@@ -3879,7 +4073,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
+
+**LMX result type:** `PGPing`.
 
 ```c
 extern PGPing PQping ( const char * conninfo )
@@ -3891,7 +4087,7 @@ check server status, accepting parameters identical to PQconnectdb
 
 **Native result:** `PGPing`.
 
-**Call shape [`PQping`](../db.lm2#L18393):**
+**Call shape [`PQping`](../db.lm2#L22268):**
 
 ```lm2
 db\sql\postgresql_libpq\PQping(input_conninfo)
@@ -3909,9 +4105,11 @@ Source: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `keywords` | `const_char_ptr_const_ptr` | — |
+| `values` | `const_char_ptr_const_ptr` | — |
 | `expand_dbname` | `int` | — |
+
+**LMX result type:** `PGPing`.
 
 ```c
 extern PGPing PQpingParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -3923,7 +4121,7 @@ check server status, accepting parameters identical to PQconnectdbParams
 
 **Native result:** `PGPing`.
 
-**Call shape [`PQpingParams`](../db.lm2#L18804):**
+**Call shape [`PQpingParams`](../db.lm2#L22396):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
@@ -3941,7 +4139,9 @@ Source: [fe-connect.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `PGpipelineStatus`.
 
 ```c
 extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
@@ -3949,7 +4149,7 @@ extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
 
 **Native result:** `PGpipelineStatus`.
 
-**Call shape [`PQpipelineStatus`](../db.lm2#L18202):**
+**Call shape [`PQpipelineStatus`](../db.lm2#L24180):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
@@ -3969,7 +4169,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQpipelineSync ( PGconn * conn )
@@ -3979,7 +4181,7 @@ PQpipelineSync Send a Sync message as part of a pipeline, and flush to server
 
 **Native result:** `int`.
 
-**Call shape [`PQpipelineSync`](../db.lm2#L20063):**
+**Call shape [`PQpipelineSync`](../db.lm2#L23959):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpipelineSync(input_conn)
@@ -3997,7 +4199,9 @@ Source: [fe-exec.c:3298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQport ( const PGconn * conn )
@@ -4005,7 +4209,7 @@ extern char * PQport ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape [`PQport`](../db.lm2#L18300):**
+**Call shape [`PQport`](../db.lm2#L24278):**
 
 ```lm2
 db\sql\postgresql_libpq\PQport(input_conn)
@@ -4025,11 +4229,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramTypes` | `@const_Oid` | — |
+
+**LMX result type:** `@PGresult`.
 
 ```c
 extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -4046,7 +4252,7 @@ when done with it.
 
 **Native result:** `PGresult *`.
 
-**Call shape [`PQprepare`](../db.lm2#L19156):**
+**Call shape [`PQprepare`](../db.lm2#L22949):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -4064,9 +4270,9 @@ Source: [fe-exec.c:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fout` | `@c.FILE` | output stream |
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `po` | `c.lmx_postgresql_postgresql_libpq_readonly_PQprintOpt_4beae41861` | — |
+| `fout` | `@FILE` | output stream |
+| `res` | `@const_PGresult` | — |
+| `po` | `@const_PQprintOpt` | — |
 
 ```c
 extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )
@@ -4088,7 +4294,7 @@ by external clients, however.
 
 **Native result:** `void`.
 
-**Call shape [`PQprint`](../db.lm2#L18886):**
+**Call shape [`PQprint`](../db.lm2#L22518):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
@@ -4106,8 +4312,8 @@ Source: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `fout` | `@c.FILE` | output stream |
+| `res` | `@const_PGresult` | — |
+| `fout` | `@FILE` | output stream |
 | `PrintAttNames` | `int` | print attribute names or not |
 | `TerseOutput` | `int` | delimiter bars or not? |
 | `colWidth` | `int` | width of column, if 0, use variable width |
@@ -4118,7 +4324,7 @@ extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNam
 
 **Native result:** `void`.
 
-**Call shape [`PQprintTuples`](../db.lm2#L18558):**
+**Call shape [`PQprintTuples`](../db.lm2#L23730):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
@@ -4136,7 +4342,9 @@ Source: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQprotocolVersion ( const PGconn * conn )
@@ -4144,7 +4352,7 @@ extern int PQprotocolVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQprotocolVersion`](../db.lm2#L18247):**
+**Call shape [`PQprotocolVersion`](../db.lm2#L24225):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
@@ -4164,9 +4372,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `buffer` | `const_char_ptr` | — |
 | `nbytes` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )
@@ -4181,7 +4391,7 @@ in nonblock mode), or -1 if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape [`PQputCopyData`](../db.lm2#L19428):**
+**Call shape [`PQputCopyData`](../db.lm2#L22964):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
@@ -4199,8 +4409,10 @@ Source: [fe-exec.c:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `errormsg` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `errormsg` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )
@@ -4214,7 +4426,7 @@ Returns 1 if successful, or -1 if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape [`PQputCopyEnd`](../db.lm2#L19257):**
+**Call shape [`PQputCopyEnd`](../db.lm2#L22723):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
@@ -4232,8 +4444,10 @@ Source: [fe-exec.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `string` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQputline ( PGconn * conn , const char * string )
@@ -4247,7 +4461,7 @@ send failure.
 
 **Native result:** `int`.
 
-**Call shape [`PQputline`](../db.lm2#L19387):**
+**Call shape [`PQputline`](../db.lm2#L22853):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputline(input_conn input_string)
@@ -4265,9 +4479,11 @@ Source: [fe-exec.c:2926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `buffer` | `const_char_ptr` | — |
 | `nbytes` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
@@ -4277,7 +4493,7 @@ PQputnbytes -- like PQputline, but buffer need not be null-terminated. Returns 0
 
 **Native result:** `int`.
 
-**Call shape [`PQputnbytes`](../db.lm2#L19436):**
+**Call shape [`PQputnbytes`](../db.lm2#L22972):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
@@ -4295,10 +4511,12 @@ Source: [fe-exec.c:2940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PGEventProc` | — |
-| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PGEventProc` | — |
+| `name` | `const_char_ptr` | — |
 | `passThrough` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char * name , void * passThrough )
@@ -4325,7 +4543,7 @@ zero is returned.
 
 **Native result:** `int`.
 
-**Call shape [`PQregisterEventProc`](../db.lm2#L18999):**
+**Call shape [`PQregisterEventProc`](../db.lm2#L22631):**
 
 ```lm2
 db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
@@ -4343,7 +4561,9 @@ Source: [libpq-events.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newhandler` | `c.pgthreadlock_t` | — |
+| `newhandler` | `pgthreadlock_t` | — |
+
+**LMX result type:** `pgthreadlock_t`.
 
 ```c
 extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
@@ -4351,7 +4571,7 @@ extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
 
 **Native result:** `pgthreadlock_t`.
 
-**Call shape [`PQregisterThreadLock`](../db.lm2#L18463):**
+**Call shape [`PQregisterThreadLock`](../db.lm2#L23817):**
 
 ```lm2
 db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
@@ -4371,7 +4591,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQrequestCancel ( PGconn * conn )
@@ -4392,7 +4614,7 @@ error message buffer, since we dare not try to expand conn->errorMessage!
 
 **Native result:** `int`.
 
-**Call shape [`PQrequestCancel`](../db.lm2#L20069):**
+**Call shape [`PQrequestCancel`](../db.lm2#L23965):**
 
 ```lm2
 db\sql\postgresql_libpq\PQrequestCancel(input_conn)
@@ -4410,7 +4632,9 @@ Source: [fe-cancel.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `c.ExecStatusType` | — |
+| `status` | `ExecStatusType` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQresStatus ( ExecStatusType status )
@@ -4418,7 +4642,7 @@ extern char * PQresStatus ( ExecStatusType status )
 
 **Native result:** `char *`.
 
-**Call shape [`PQresStatus`](../db.lm2#L18125):**
+**Call shape [`PQresStatus`](../db.lm2#L21979):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresStatus(input_status)
@@ -4438,7 +4662,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 
 ```c
 extern void PQreset ( PGconn * conn )
@@ -4451,7 +4675,7 @@ existing connection and creating a new one.
 
 **Native result:** `void`.
 
-**Call shape [`PQreset`](../db.lm2#L20183):**
+**Call shape [`PQreset`](../db.lm2#L24079):**
 
 ```lm2
 db\sql\postgresql_libpq\PQreset(input_conn)
@@ -4469,7 +4693,9 @@ Source: [fe-connect.c:5316](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `PostgresPollingStatusType`.
 
 ```c
 extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
@@ -4479,7 +4705,7 @@ PQresetPoll: resets the connection to the backend closes the existing connection
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Call shape [`PQresetPoll`](../db.lm2#L20000):**
+**Call shape [`PQresetPoll`](../db.lm2#L23896):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresetPoll(input_conn)
@@ -4497,7 +4723,9 @@ Source: [fe-connect.c:5367](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQresetStart ( PGconn * conn )
@@ -4512,7 +4740,7 @@ Returns 1 on success, 0 on failure.
 
 **Native result:** `int`.
 
-**Call shape [`PQresetStart`](../db.lm2#L20075):**
+**Call shape [`PQresetStart`](../db.lm2#L23971):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresetStart(input_conn)
@@ -4530,8 +4758,10 @@ Source: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 | `nBytes` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * PQresultAlloc ( PGresult * res , size_t nBytes )
@@ -4544,7 +4774,7 @@ whether the value might be binary.
 
 **Native result:** `void *`.
 
-**Call shape [`PQresultAlloc`](../db.lm2#L19833):**
+**Call shape [`PQresultAlloc`](../db.lm2#L23466):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
@@ -4562,8 +4792,10 @@ Source: [fe-exec.c:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `fieldcode` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
@@ -4571,7 +4803,7 @@ extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
 
 **Native result:** `char *`.
 
-**Call shape [`PQresultErrorField`](../db.lm2#L18688):**
+**Call shape [`PQresultErrorField`](../db.lm2#L23632):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
@@ -4591,7 +4823,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQresultErrorMessage ( const PGresult * res )
@@ -4599,7 +4833,7 @@ extern char * PQresultErrorMessage ( const PGresult * res )
 
 **Native result:** `char *`.
 
-**Call shape [`PQresultErrorMessage`](../db.lm2#L18372):**
+**Call shape [`PQresultErrorMessage`](../db.lm2#L24350):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
@@ -4619,8 +4853,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `proc` | `c.PGEventProc` | — |
+| `result` | `@const_PGresult` | — |
+| `proc` | `PGEventProc` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc )
@@ -4632,7 +4868,7 @@ Obtain the "instance data", if any, for the event.
 
 **Native result:** `void *`.
 
-**Call shape [`PQresultInstanceData`](../db.lm2#L18604):**
+**Call shape [`PQresultInstanceData`](../db.lm2#L23535):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
@@ -4650,7 +4886,9 @@ Source: [libpq-events.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t PQresultMemorySize ( const PGresult * res )
@@ -4660,7 +4898,7 @@ PQresultMemorySize - Returns total space allocated for the PGresult.
 
 **Native result:** `size_t`.
 
-**Call shape [`PQresultMemorySize`](../db.lm2#L18382):**
+**Call shape [`PQresultMemorySize`](../db.lm2#L24360):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultMemorySize(input_res)
@@ -4678,9 +4916,11 @@ Source: [fe-exec.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.PGresult` | — |
-| `proc` | `c.PGEventProc` | — |
+| `result` | `@PGresult` | — |
+| `proc` | `PGEventProc` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void * data )
@@ -4693,7 +4933,7 @@ Returns nonzero on success, zero on failure.
 
 **Native result:** `int`.
 
-**Call shape [`PQresultSetInstanceData`](../db.lm2#L19784):**
+**Call shape [`PQresultSetInstanceData`](../db.lm2#L23417):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
@@ -4711,7 +4951,9 @@ Source: [libpq-events.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**LMX result type:** `ExecStatusType`.
 
 ```c
 extern ExecStatusType PQresultStatus ( const PGresult * res )
@@ -4743,7 +4985,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQresultStatus`](../db.lm2#L18322):**
+**Call shape [`PQresultStatus`](../db.lm2#L24300):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultStatus(input_res)
@@ -4761,9 +5003,11 @@ Source: [fe-exec.c:3439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `verbosity` | `c.PGVerbosity` | — |
-| `show_context` | `c.PGContextVisibility` | — |
+| `res` | `@const_PGresult` | — |
+| `verbosity` | `PGVerbosity` | — |
+| `show_context` | `PGContextVisibility` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity verbosity , PGContextVisibility show_context )
@@ -4771,7 +5015,7 @@ extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity v
 
 **Native result:** `char *`.
 
-**Call shape [`PQresultVerboseErrorMessage`](../db.lm2#L18618):**
+**Call shape [`PQresultVerboseErrorMessage`](../db.lm2#L23549):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
@@ -4791,8 +5035,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendClosePortal ( PGconn * conn , const char * portal )
@@ -4803,7 +5049,7 @@ PQsendClosePortal Submit a Close Portal command, but don't wait for it to finish
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape [`PQsendClosePortal`](../db.lm2#L19282):**
+**Call shape [`PQsendClosePortal`](../db.lm2#L22748):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
@@ -4821,8 +5067,10 @@ Source: [fe-exec.c:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )
@@ -4833,7 +5081,7 @@ PQsendClosePrepared Submit a Close Statement command, but don't wait for it to f
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape [`PQsendClosePrepared`](../db.lm2#L19348):**
+**Call shape [`PQsendClosePrepared`](../db.lm2#L22814):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
@@ -4851,8 +5099,10 @@ Source: [fe-exec.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendDescribePortal ( PGconn * conn , const char * portal )
@@ -4863,7 +5113,7 @@ PQsendDescribePortal Submit a Describe Portal command, but don't wait for it to 
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape [`PQsendDescribePortal`](../db.lm2#L19290):**
+**Call shape [`PQsendDescribePortal`](../db.lm2#L22756):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
@@ -4881,8 +5131,10 @@ Source: [fe-exec.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )
@@ -4893,7 +5145,7 @@ PQsendDescribePrepared Submit a Describe Statement command, but don't wait for i
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape [`PQsendDescribePrepared`](../db.lm2#L19356):**
+**Call shape [`PQsendDescribePrepared`](../db.lm2#L22822):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
@@ -4911,7 +5163,9 @@ Source: [fe-exec.c:2500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendFlushRequest ( PGconn * conn )
@@ -4921,7 +5175,7 @@ PQsendFlushRequest Send request for server to flush its buffer. Useful in pipeli
 
 **Native result:** `int`.
 
-**Call shape [`PQsendFlushRequest`](../db.lm2#L20082):**
+**Call shape [`PQsendFlushRequest`](../db.lm2#L23978):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
@@ -4939,7 +5193,9 @@ Source: [fe-exec.c:3396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendPipelineSync ( PGconn * conn )
@@ -4949,7 +5205,7 @@ PQsendPipelineSync Send a Sync message as part of a pipeline, without flushing t
 
 **Native result:** `int`.
 
-**Call shape [`PQsendPipelineSync`](../db.lm2#L20088):**
+**Call shape [`PQsendPipelineSync`](../db.lm2#L23984):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
@@ -4967,11 +5223,13 @@ Source: [fe-exec.c:3308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramTypes` | `@const_Oid` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -4982,7 +5240,7 @@ PQsendPrepare Submit a Parse message, but don't wait for it to finish
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape [`PQsendPrepare`](../db.lm2#L19138):**
+**Call shape [`PQsendPrepare`](../db.lm2#L22931):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -5000,8 +5258,10 @@ Source: [fe-exec.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `query` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendQuery ( PGconn * conn , const char * query )
@@ -5018,7 +5278,7 @@ Submit a query, but don't wait for it to finish
 PQsendQueryContinue is a non-exported version that behaves identically
 except that it doesn't reset conn->errorMessage.
 
-**Call shape [`PQsendQuery`](../db.lm2#L19323):**
+**Call shape [`PQsendQuery`](../db.lm2#L22789):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
@@ -5036,14 +5296,16 @@ Source: [fe-exec.c:1422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `command` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramTypes` | `@const_Oid` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -5053,7 +5315,7 @@ PQsendQueryParams Like PQsendQuery, but use extended query protocol so we can pa
 
 **Native result:** `int`.
 
-**Call shape [`PQsendQueryParams`](../db.lm2#L19205):**
+**Call shape [`PQsendQueryParams`](../db.lm2#L23044):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -5071,13 +5333,15 @@ Source: [fe-exec.c:1504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -5087,7 +5351,7 @@ PQsendQueryPrepared Like PQsendQuery, but execute a previously prepared statemen
 
 **Native result:** `int`.
 
-**Call shape [`PQsendQueryPrepared`](../db.lm2#L19103):**
+**Call shape [`PQsendQueryPrepared`](../db.lm2#L22996):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -5105,7 +5369,9 @@ Source: [fe-exec.c:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQserverVersion ( const PGconn * conn )
@@ -5113,7 +5379,7 @@ extern int PQserverVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape [`PQserverVersion`](../db.lm2#L18252):**
+**Call shape [`PQserverVersion`](../db.lm2#L24230):**
 
 ```lm2
 db\sql\postgresql_libpq\PQserverVersion(input_conn)
@@ -5133,7 +5399,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `c.PQauthDataHook_type` | — |
+| `hook` | `PQauthDataHook_type` | — |
 
 ```c
 extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
@@ -5141,7 +5407,7 @@ extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
 
 **Native result:** `void`.
 
-**Call shape [`PQsetAuthDataHook`](../db.lm2#L18134):**
+**Call shape [`PQsetAuthDataHook`](../db.lm2#L22138):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
@@ -5161,8 +5427,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `chunkSize` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
@@ -5172,7 +5440,7 @@ Select chunked results processing mode
 
 **Native result:** `int`.
 
-**Call shape [`PQsetChunkedRowsMode`](../db.lm2#L19498):**
+**Call shape [`PQsetChunkedRowsMode`](../db.lm2#L23130):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
@@ -5190,8 +5458,10 @@ Source: [fe-exec.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `encoding` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `encoding` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
@@ -5199,7 +5469,7 @@ extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
 
 **Native result:** `int`.
 
-**Call shape [`PQsetClientEncoding`](../db.lm2#L19245):**
+**Call shape [`PQsetClientEncoding`](../db.lm2#L22711):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
@@ -5219,8 +5489,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `show_context` | `c.PGContextVisibility` | — |
+| `conn` | `@PGconn` | — |
+| `show_context` | `PGContextVisibility` | — |
+
+**LMX result type:** `PGContextVisibility`.
 
 ```c
 extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGContextVisibility show_context )
@@ -5230,7 +5502,7 @@ Set CONTEXT visibility for PQerrorMessage and PQresultErrorMessage
 
 **Native result:** `PGContextVisibility`.
 
-**Call shape [`PQsetErrorContextVisibility`](../db.lm2#L18982):**
+**Call shape [`PQsetErrorContextVisibility`](../db.lm2#L22614):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
@@ -5248,8 +5520,10 @@ Source: [libpq-fe.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `verbosity` | `c.PGVerbosity` | — |
+| `conn` | `@PGconn` | — |
+| `verbosity` | `PGVerbosity` | — |
+
+**LMX result type:** `PGVerbosity`.
 
 ```c
 extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
@@ -5259,7 +5533,7 @@ Set verbosity for PQerrorMessage and PQresultErrorMessage
 
 **Native result:** `PGVerbosity`.
 
-**Call shape [`PQsetErrorVerbosity`](../db.lm2#L19027):**
+**Call shape [`PQsetErrorVerbosity`](../db.lm2#L22659):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
@@ -5277,9 +5551,11 @@ Source: [libpq-fe.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PGEventProc` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PGEventProc` | — |
 | `data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
@@ -5292,7 +5568,7 @@ Returns nonzero on success, zero on failure.
 
 **Native result:** `int`.
 
-**Call shape [`PQsetInstanceData`](../db.lm2#L19014):**
+**Call shape [`PQsetInstanceData`](../db.lm2#L22646):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
@@ -5310,9 +5586,11 @@ Source: [libpq-events.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PQnoticeProcessor` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PQnoticeProcessor` | — |
 | `arg` | `@` | — |
+
+**LMX result type:** `PQnoticeProcessor`.
 
 ```c
 extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcessor proc , void * arg )
@@ -5320,7 +5598,7 @@ extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcesso
 
 **Native result:** `PQnoticeProcessor`.
 
-**Call shape [`PQsetNoticeProcessor`](../db.lm2#L19041):**
+**Call shape [`PQsetNoticeProcessor`](../db.lm2#L22673):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
@@ -5340,9 +5618,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PQnoticeReceiver` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PQnoticeReceiver` | — |
 | `arg` | `@` | — |
+
+**LMX result type:** `PQnoticeReceiver`.
 
 ```c
 extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver proc , void * arg )
@@ -5352,7 +5632,7 @@ Override default notice handling routines
 
 **Native result:** `PQnoticeReceiver`.
 
-**Call shape [`PQsetNoticeReceiver`](../db.lm2#L19056):**
+**Call shape [`PQsetNoticeReceiver`](../db.lm2#L22688):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
@@ -5370,9 +5650,11 @@ Source: [libpq-fe.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 | `numAttributes` | `int` | — |
-| `attDescs` | `@c.PGresAttDesc` | — |
+| `attDescs` | `@PGresAttDesc` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc * attDescs )
@@ -5388,7 +5670,7 @@ returns a non-zero value.
 
 **Native result:** `int`.
 
-**Call shape [`PQsetResultAttrs`](../db.lm2#L19820):**
+**Call shape [`PQsetResultAttrs`](../db.lm2#L23453):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
@@ -5406,7 +5688,7 @@ Source: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `c.PQsslKeyPassHook_OpenSSL_type` | — |
+| `hook` | `PQsslKeyPassHook_OpenSSL_type` | — |
 
 ```c
 extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
@@ -5414,7 +5696,7 @@ extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
 
 **Native result:** `void`.
 
-**Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L18143):**
+**Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L22187):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
@@ -5434,7 +5716,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetSingleRowMode ( PGconn * conn )
@@ -5444,7 +5728,7 @@ Select row-by-row processing mode
 
 **Native result:** `int`.
 
-**Call shape [`PQsetSingleRowMode`](../db.lm2#L20094):**
+**Call shape [`PQsetSingleRowMode`](../db.lm2#L23990):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
@@ -5462,7 +5746,7 @@ Source: [fe-exec.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `flags` | `int` | — |
 
 ```c
@@ -5475,7 +5759,7 @@ Set flags for current tracing session
 
 **Native result:** `void`.
 
-**Call shape [`PQsetTraceFlags`](../db.lm2#L19540):**
+**Call shape [`PQsetTraceFlags`](../db.lm2#L23172):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
@@ -5493,13 +5777,15 @@ Source: [fe-trace.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pghost` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pgport` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pgoptions` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pgtty` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `dbName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `login` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pghost` | `const_char_ptr` | — |
+| `pgport` | `const_char_ptr` | — |
+| `pgoptions` | `const_char_ptr` | — |
+| `pgtty` | `const_char_ptr` | — |
+| `dbName` | `const_char_ptr` | — |
+| `login` | `const_char_ptr` | — |
+| `pwd` | `const_char_ptr` | — |
+
+**LMX result type:** `@PGconn`.
 
 ```c
 extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const char * pgoptions , const char * pgtty , const char * dbName , const char * login , const char * pwd )
@@ -5518,7 +5804,7 @@ then only the errorMessage is likely to be useful.
 
 **Native result:** `PGconn *`.
 
-**Call shape [`PQsetdbLogin`](../db.lm2#L18453):**
+**Call shape [`PQsetdbLogin`](../db.lm2#L22328):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
@@ -5536,8 +5822,10 @@ Source: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `arg` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetnonblocking ( PGconn * conn , int arg )
@@ -5553,7 +5841,7 @@ Needs to be called only on a connected database connection.
 
 **Native result:** `int`.
 
-**Call shape [`PQsetnonblocking`](../db.lm2#L19486):**
+**Call shape [`PQsetnonblocking`](../db.lm2#L23118):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
@@ -5571,11 +5859,13 @@ Source: [fe-exec.c:3968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
 | `value` | `@char` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * value , int len )
@@ -5585,7 +5875,7 @@ Sets the value for a tuple field. The tup_num must be less than or equal to PQnt
 
 **Native result:** `int`.
 
-**Call shape [`PQsetvalue`](../db.lm2#L19805):**
+**Call shape [`PQsetvalue`](../db.lm2#L23438):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
@@ -5603,7 +5893,9 @@ Source: [fe-exec.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsocket ( const PGconn * conn )
@@ -5633,7 +5925,7 @@ FD_SET(sock, &input_mask);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape [`PQsocket`](../db.lm2#L18260):**
+**Call shape [`PQsocket`](../db.lm2#L24238):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsocket(input_conn)
@@ -5654,7 +5946,9 @@ Source: [fe-connect.c:7660](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `sock` | `int` | — |
 | `forRead` | `int` | — |
 | `forWrite` | `int` | — |
-| `end_time` | `c.pg_usec_time_t` | — |
+| `end_time` | `pg_usec_time_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t end_time )
@@ -5674,7 +5968,7 @@ if end_time is 0 (or indeed, any time before now).
 
 **Native result:** `int`.
 
-**Call shape [`PQsocketPoll`](../db.lm2#L18872):**
+**Call shape [`PQsocketPoll`](../db.lm2#L22504):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
@@ -5692,8 +5986,10 @@ Source: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `attribute_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `attribute_name` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name )
@@ -5701,7 +5997,7 @@ extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name
 
 **Native result:** `const char *`.
 
-**Call shape [`PQsslAttribute`](../db.lm2#L19234):**
+**Call shape [`PQsslAttribute`](../db.lm2#L22700):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
@@ -5721,7 +6017,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `const_char_ptr_const_ptr`.
 
 ```c
 extern const char * const * PQsslAttributeNames ( PGconn * conn )
@@ -5729,7 +6027,7 @@ extern const char * const * PQsslAttributeNames ( PGconn * conn )
 
 **Native result:** `const char * const *`.
 
-**Call shape [`PQsslAttributeNames`](../db.lm2#L20009):**
+**Call shape [`PQsslAttributeNames`](../db.lm2#L23905):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
@@ -5749,7 +6047,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int PQsslInUse ( PGconn * conn )
@@ -5759,7 +6059,7 @@ SSL information functions
 
 **Native result:** `int`.
 
-**Call shape [`PQsslInUse`](../db.lm2#L20100):**
+**Call shape [`PQsslInUse`](../db.lm2#L23996):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslInUse(input_conn)
@@ -5777,8 +6077,10 @@ Source: [libpq-fe.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `struct_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `struct_name` | `const_char_ptr` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
@@ -5786,7 +6088,7 @@ extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
 
 **Native result:** `void *`.
 
-**Call shape [`PQsslStruct`](../db.lm2#L19398):**
+**Call shape [`PQsslStruct`](../db.lm2#L22864):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
@@ -5806,7 +6108,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `ConnStatusType`.
 
 ```c
 extern ConnStatusType PQstatus ( const PGconn * conn )
@@ -5834,7 +6138,7 @@ res = PQexec(conn,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape [`PQstatus`](../db.lm2#L18184):**
+**Call shape [`PQstatus`](../db.lm2#L24162):**
 
 ```lm2
 db\sql\postgresql_libpq\PQstatus(input_conn)
@@ -5854,8 +6158,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `debug_port` | `@c.FILE` | — |
+| `conn` | `@PGconn` | — |
+| `debug_port` | `@FILE` | — |
 
 ```c
 extern void PQtrace ( PGconn * conn , FILE * debug_port )
@@ -5867,7 +6171,7 @@ Enable tracing
 
 **Native result:** `void`.
 
-**Call shape [`PQtrace`](../db.lm2#L19685):**
+**Call shape [`PQtrace`](../db.lm2#L23318):**
 
 ```lm2
 db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
@@ -5885,7 +6189,9 @@ Source: [fe-trace.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `PGTransactionStatusType`.
 
 ```c
 extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
@@ -5893,7 +6199,7 @@ extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
 
 **Native result:** `PGTransactionStatusType`.
 
-**Call shape [`PQtransactionStatus`](../db.lm2#L18193):**
+**Call shape [`PQtransactionStatus`](../db.lm2#L24171):**
 
 ```lm2
 db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
@@ -5913,7 +6219,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQtty ( const PGconn * conn )
@@ -5923,7 +6231,7 @@ No longer does anything, but the function remains for API backwards compatibilit
 
 **Native result:** `char *`.
 
-**Call shape [`PQtty`](../db.lm2#L18306):**
+**Call shape [`PQtty`](../db.lm2#L24284):**
 
 ```lm2
 db\sql\postgresql_libpq\PQtty(input_conn)
@@ -5941,8 +6249,10 @@ Source: [fe-connect.c:7560](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strtext` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `strtext` | `const_uchar_ptr` | — |
 | `retbuflen` | `@size_t` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t * retbuflen )
@@ -5957,7 +6267,7 @@ The following transformations are made:
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`PQunescapeBytea`](../db.lm2#L18855):**
+**Call shape [`PQunescapeBytea`](../db.lm2#L22473):**
 
 ```lm2
 db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
@@ -5975,7 +6285,7 @@ Source: [fe-exec.c:4618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 
 ```c
 extern void PQuntrace ( PGconn * conn )
@@ -5985,7 +6295,7 @@ Disable tracing
 
 **Native result:** `void`.
 
-**Call shape [`PQuntrace`](../db.lm2#L20189):**
+**Call shape [`PQuntrace`](../db.lm2#L24085):**
 
 ```lm2
 db\sql\postgresql_libpq\PQuntrace(input_conn)
@@ -6003,7 +6313,9 @@ Source: [fe-trace.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * PQuser ( const PGconn * conn )
@@ -6011,7 +6323,7 @@ extern char * PQuser ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape [`PQuser`](../db.lm2#L18311):**
+**Call shape [`PQuser`](../db.lm2#L24289):**
 
 ```lm2
 db\sql\postgresql_libpq\PQuser(input_conn)
@@ -6031,8 +6343,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_close ( PGconn * conn , int fd )
@@ -6045,7 +6359,7 @@ returns -1 upon failure.
 
 **Native result:** `int`.
 
-**Call shape [`lo_close`](../db.lm2#L19522):**
+**Call shape [`lo_close`](../db.lm2#L23142):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_close(input_conn input_fd)
@@ -6063,8 +6377,10 @@ Source: [fe-lobj.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid lo_creat ( PGconn * conn , int mode )
@@ -6077,7 +6393,7 @@ InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape [`lo_creat`](../db.lm2#L19552):**
+**Call shape [`lo_creat`](../db.lm2#L23184):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
@@ -6095,8 +6411,10 @@ Source: [fe-lobj.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid lo_create ( PGconn * conn , Oid lobjId )
@@ -6109,7 +6427,7 @@ InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape [`lo_create`](../db.lm2#L18927):**
+**Call shape [`lo_create`](../db.lm2#L22559):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
@@ -6127,9 +6445,11 @@ Source: [fe-lobj.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
-| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
@@ -6139,7 +6459,7 @@ lo_export - exports an (inversion) large object. returns -1 upon failure, 1 if O
 
 **Native result:** `int`.
 
-**Call shape [`lo_export`](../db.lm2#L18954):**
+**Call shape [`lo_export`](../db.lm2#L22586):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
@@ -6157,8 +6477,10 @@ Source: [fe-lobj.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid lo_import ( PGconn * conn , const char * filename )
@@ -6171,7 +6493,7 @@ returns InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape [`lo_import`](../db.lm2#L19269):**
+**Call shape [`lo_import`](../db.lm2#L22735):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_import(input_conn input_filename)
@@ -6189,9 +6511,11 @@ Source: [fe-lobj.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `filename` | `const_char_ptr` | — |
+| `lobjId` | `Oid` | — |
+
+**LMX result type:** `Oid`.
 
 ```c
 extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobjId )
@@ -6204,7 +6528,7 @@ returns InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape [`lo_import_with_oid`](../db.lm2#L19413):**
+**Call shape [`lo_import_with_oid`](../db.lm2#L22879):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
@@ -6222,10 +6546,12 @@ Source: [fe-lobj.c:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
 | `offset` | `int` | — |
 | `whence` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
@@ -6235,7 +6561,7 @@ lo_lseek change the current read or write location on a large object
 
 **Native result:** `int`.
 
-**Call shape [`lo_lseek`](../db.lm2#L19618):**
+**Call shape [`lo_lseek`](../db.lm2#L23250):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
@@ -6253,10 +6579,12 @@ Source: [fe-lobj.c:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
-| `offset` | `c.int64_t` | — |
+| `offset` | `int64_t` | — |
 | `whence` | `int` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence )
@@ -6266,7 +6594,7 @@ lo_lseek64 change the current read or write location on a large object
 
 **Native result:** `int64_t`.
 
-**Call shape [`lo_lseek64`](../db.lm2#L19584):**
+**Call shape [`lo_lseek64`](../db.lm2#L23233):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
@@ -6284,9 +6612,11 @@ Source: [fe-lobj.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_open ( PGconn * conn , Oid lobjId , int mode )
@@ -6302,7 +6632,7 @@ return -1 upon failure.
 
 **Native result:** `int`.
 
-**Call shape [`lo_open`](../db.lm2#L18969):**
+**Call shape [`lo_open`](../db.lm2#L22601):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
@@ -6320,10 +6650,12 @@ Source: [fe-lobj.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
 | `buf` | `@char` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )
@@ -6336,7 +6668,7 @@ the CALLER must have allocated enough space to hold the result returned
 
 **Native result:** `int`.
 
-**Call shape [`lo_read`](../db.lm2#L19635):**
+**Call shape [`lo_read`](../db.lm2#L23267):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
@@ -6354,8 +6686,10 @@ Source: [fe-lobj.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_tell ( PGconn * conn , int fd )
@@ -6365,7 +6699,7 @@ lo_tell returns the current seek location of the large object
 
 **Native result:** `int`.
 
-**Call shape [`lo_tell`](../db.lm2#L19529):**
+**Call shape [`lo_tell`](../db.lm2#L23149):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
@@ -6383,8 +6717,10 @@ Source: [fe-lobj.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 extern int64_t lo_tell64 ( PGconn * conn , int fd )
@@ -6394,7 +6730,7 @@ lo_tell64 returns the current seek location of the large object
 
 **Native result:** `int64_t`.
 
-**Call shape [`lo_tell64`](../db.lm2#L19510):**
+**Call shape [`lo_tell64`](../db.lm2#L23161):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
@@ -6412,9 +6748,11 @@ Source: [fe-lobj.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_truncate ( PGconn * conn , int fd , size_t len )
@@ -6427,7 +6765,7 @@ returns -1 upon failure
 
 **Native result:** `int`.
 
-**Call shape [`lo_truncate`](../db.lm2#L19673):**
+**Call shape [`lo_truncate`](../db.lm2#L23306):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
@@ -6445,9 +6783,11 @@ Source: [fe-lobj.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
-| `len` | `c.int64_t` | — |
+| `len` | `int64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )
@@ -6460,7 +6800,7 @@ returns -1 upon failure
 
 **Native result:** `int`.
 
-**Call shape [`lo_truncate64`](../db.lm2#L19567):**
+**Call shape [`lo_truncate64`](../db.lm2#L23216):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
@@ -6478,8 +6818,10 @@ Source: [fe-lobj.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_unlink ( PGconn * conn , Oid lobjId )
@@ -6489,7 +6831,7 @@ lo_unlink delete a file
 
 **Native result:** `int`.
 
-**Call shape [`lo_unlink`](../db.lm2#L18939):**
+**Call shape [`lo_unlink`](../db.lm2#L22571):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
@@ -6507,10 +6849,12 @@ Source: [fe-lobj.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
-| `buf` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `buf` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )
@@ -6522,7 +6866,7 @@ returns the number of bytes written, or -1 on failure.
 
 **Native result:** `int`.
 
-**Call shape [`lo_write`](../db.lm2#L19601):**
+**Call shape [`lo_write`](../db.lm2#L23201):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
@@ -6540,7 +6884,9 @@ Source: [fe-lobj.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int pg_char_to_encoding ( const char * name )
@@ -6554,7 +6900,7 @@ Returns encoding ID, or -1 if not recognized
 
 **Native result:** `int`.
 
-**Call shape [`pg_char_to_encoding`](../db.lm2#L18419):**
+**Call shape [`pg_char_to_encoding`](../db.lm2#L22294):**
 
 ```lm2
 db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
@@ -6574,13 +6920,15 @@ Source: [encnames.c:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `encoding` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 extern const char * pg_encoding_to_char ( int encoding )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`pg_encoding_to_char`](../db.lm2#L18502):**
+**Call shape [`pg_encoding_to_char`](../db.lm2#L22367):**
 
 ```lm2
 db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
@@ -6602,13 +6950,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `encoding` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int pg_valid_server_encoding_id ( int encoding )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`pg_valid_server_encoding_id`](../db.lm2#L18493):**
+**Call shape [`pg_valid_server_encoding_id`](../db.lm2#L22358):**
 
 ```lm2
 db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)

@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rawData` | `c.lmx_graphics_tpng_readonly_uint8_t_6b56843431` | — |
-| `rawSize` | `c.uint32_t` | — |
-| `w` | `@c.uint32_t` | — |
-| `h` | `@c.uint32_t` | — |
+| `rawData` | `const_uint8_t_ptr` | — |
+| `rawSize` | `uint32_t` | — |
+| `w` | `@uint32_t` | — |
+| `h` | `@uint32_t` | — |
+
+**LMX result type:** `@uint8_t`.
 
 ```c
 uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t * w , uint32_t * h )
@@ -26,7 +28,7 @@ Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`tpng_get_rgba`](../image.lm2#L73416):**
+**Call shape [`tpng_get_rgba`](../image.lm2#L83306):**
 
 ```lm2
 image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)

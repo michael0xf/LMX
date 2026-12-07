@@ -10,13 +10,13 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67935) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1977) | Работа с PNG и распаковка DEFLATE. |
-| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L60178) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63513) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64743) | Декодирование baseline JPEG в буферы библиотеки. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L61013) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| LibNSBMP | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L59821) | Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L77065) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2337) | Работа с PNG и распаковка DEFLATE. |
+| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67588) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71783) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73183) | Декодирование baseline JPEG в буферы библиотеки. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L68633) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| LibNSBMP | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67081) | Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений. |
 
 <a id="purpose-utilities"></a>
 ## Контексты, память и диагностика
@@ -35,11 +35,11 @@
 | `reflect`, `peak_time`, `half_height`, `zero_wait` | Форма волны: отражение, положение пика, значение в конце полупериода и пауза на нуле. |
 | `width`, `oversample`, `user_buffer` | Настройки рабочего фильтра и предоставленная приложением рабочая память. |
 
-- [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L68980)
+- [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L77919)
 
   описание см. в документации выше
 
-  **Форма вызова [`hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L68980):**
+  **Форма вызова [`hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L77919):**
 
   ```lm2
   image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
@@ -51,11 +51,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9ffe55bb7492a493).
 
-- [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L68990)
+- [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L77929)
 
   user_buffer: передать тот же parameter, что и в hexwave_init.
 
-  **Форма вызова [`hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L68990):**
+  **Форма вызова [`hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L77929):**
 
   ```lm2
   image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
@@ -67,11 +67,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_612c5e95808b5b36).
 
-- [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L68877)
+- [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L77832)
 
   buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
 
-  **Форма вызова [`hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L68877):**
+  **Форма вызова [`hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L77832):**
 
   ```lm2
   image\stb\hexwave_init(input_width input_oversample input_user_buffer)
@@ -83,11 +83,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_bb1dbabe2b2e2978).
 
-- [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L70471)
+- [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L79616)
 
   ширина: размер BLEP, из 4..64, больше работает медленнее и больше memory, но меньше псевдонимов. Передискретизация: 2+, количество позиций подвыборки, больший размер использует больше memory, но меньше шума 16*width*(oversample+1) byte, должен оставаться выделенным, пока библиотека технически, для этого требуется только: 8*( ширина * (передискретизация + 1)) + 8*((ширина * передискретизация) + 1) byte
 
-  **Форма вызова [`hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L70471):**
+  **Форма вызова [`hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L79616):**
 
   ```lm2
   image\stb\hexwave_shutdown(input_user_buffer)
@@ -99,11 +99,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_91d4e43789850ccd).
 
-- [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L70191)
+- [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L78314)
 
   см. документы
 
-  **Форма вызова [`hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L70191):**
+  **Форма вызова [`hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L78314):**
 
   ```lm2
   image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
@@ -124,9 +124,9 @@
 | --- | --- |
 | `value_to_be_divided`, `value_to_divide_by` | Делимое и делитель. Суффиксы floor/ceil/trunc выбирают направление округления частного и согласованный с ним остаток. |
 
-- [`image\stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L68090)
+- [`image\stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L77340)
 
-  **Форма вызова [`stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L68090):**
+  **Форма вызова [`stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L77340):**
 
   ```lm2
   image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
@@ -138,9 +138,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6da1feb467611d74).
 
-- [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L68096)
+- [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L77346)
 
-  **Форма вызова [`stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L68096):**
+  **Форма вызова [`stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L77346):**
 
   ```lm2
   image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
@@ -152,9 +152,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_39ab95dbb7d5c659).
 
-- [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L68102)
+- [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L77352)
 
-  **Форма вызова [`stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L68102):**
+  **Форма вызова [`stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L77352):**
 
   ```lm2
   image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
@@ -166,9 +166,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_39e65f8f6d8fb969).
 
-- [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L68108)
+- [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L77358)
 
-  **Форма вызова [`stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L68108):**
+  **Форма вызова [`stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L77358):**
 
   ```lm2
   image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
@@ -180,9 +180,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fb06337e95c622d7).
 
-- [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L68114)
+- [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L77364)
 
-  **Форма вызова [`stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L68114):**
+  **Форма вызова [`stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L77364):**
 
   ```lm2
   image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
@@ -194,9 +194,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cf6cf2931639ebc3).
 
-- [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L68120)
+- [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L77370)
 
-  **Форма вызова [`stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L68120):**
+  **Форма вызова [`stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L77370):**
 
   ```lm2
   image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
@@ -234,7 +234,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_stb.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/base_stb.help.lm2#L69)
+[Пример LMX](../../docs/core_catalog/bindings/base_stb.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/base_stb.help.lm2#L70)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -247,7 +247,7 @@ Examples:
 | --- | --- |
 | `err` | Код ошибки для spng_strerror. stbi_failure_reason не принимает аргументов и возвращает описание последнего отказа декодера. |
 
-- [`image\spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L60186)
+- [`image\spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L67606)
 
   **Фрагмент исходного примера:**
 
@@ -269,7 +269,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L60186):**
+  **Форма вызова [`spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L67606):**
 
   ```lm2
   image\libspng\spng_strerror(input_err)
@@ -281,9 +281,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_62a2bb3ea6e3219e).
 
-- [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L70259)
+- [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L79486)
 
-  **Форма вызова [`stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L70259):**
+  **Форма вызова [`stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L79486):**
 
   ```lm2
   image\stb\stbi_failure_reason()
@@ -307,7 +307,7 @@ Examples:
 | `size`, `sz`, `nelem` | Размер выделяемого блока или число элементов. |
 | `file`, `line` | Место вызова для учёта выделений памяти. |
 
-- [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L62918)
+- [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L71102)
 
   Освобождает memory, возвращаемую function WebPDecode*() (из decode.h).
 
@@ -331,7 +331,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`WebPFree`](../../docs/core_catalog/bindings/image.lm2#L62918):**
+  **Форма вызова [`WebPFree`](../../docs/core_catalog/bindings/image.lm2#L71102):**
 
   ```lm2
   image\libwebp\WebPFree(input_ptr)
@@ -343,7 +343,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3cb9e938104f69fa).
 
-- [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L63239)
+- [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L71499)
 
   Выделяет 'size' byte memory. Возвращает NULL в случае ошибки. memory необходимо освободить, вызвав WebPFree(). Эта function доступна в базовой библиотеке 'libwebp'.
 
@@ -367,7 +367,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L63239):**
+  **Форма вызова [`WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L71499):**
 
   ```lm2
   image\libwebp\WebPMalloc(input_size)
@@ -379,11 +379,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_07bd0548b060a900).
 
-- [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L59929)
+- [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L67229)
 
   Завершите BMP перед уничтожением.
 
-  **Форма вызова [`bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L59929):**
+  **Форма вызова [`bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L67229):**
 
   ```lm2
   image\libnsbmp\bmp_finalise(input_bmp)
@@ -395,9 +395,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_ddb85dd0680666f7).
 
-- [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2174)
+- [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2594)
 
-  **Форма вызова [`cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2174):**
+  **Форма вызова [`cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2594):**
 
   ```lm2
   image\cute_png\cp_free_indexed_png(input_img)
@@ -409,9 +409,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_abf6533300e25000).
 
-- [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2148)
+- [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2568)
 
-  **Форма вызова [`cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2148):**
+  **Форма вызова [`cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2568):**
 
   ```lm2
   image\cute_png\cp_free_png(input_img)
@@ -423,11 +423,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_4f6ded70ef9f9e9e).
 
-- [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L59939)
+- [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L67239)
 
   Завершите ICO перед уничтожением.
 
-  **Форма вызова [`ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L59939):**
+  **Форма вызова [`ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L67239):**
 
   ```lm2
   image\libnsbmp\ico_finalise(input_ico)
@@ -439,11 +439,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_84657458d9a27d69).
 
-- [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64460)
+- [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72783)
 
   разрушает LodePNGInfo и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
-  **Форма вызова [`lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64460):**
+  **Форма вызова [`lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72783):**
 
   ```lm2
   image\lodepng\lodepng_info_cleanup(input_info)
@@ -455,7 +455,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ca76d96009c1d12e).
 
-- [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64476)
+- [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72799)
 
   разрушает LodePNGState и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
@@ -479,7 +479,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64476):**
+  **Форма вызова [`lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72799):**
 
   ```lm2
   image\lodepng\lodepng_state_cleanup(input_state)
@@ -491,11 +491,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_6d79e94d0697cc07).
 
-- [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L64809)
+- [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L73259)
 
   njDone: Деинициализировать NanoJPEG. Сбрасывает внутреннее состояние NanoJPEG и освобождает всю memory, выделенную NanoJPEG во время выполнения. После вызова njDone() все еще возможно декодировать другое изображение.
 
-  **Форма вызова [`njDone`](../../docs/core_catalog/bindings/image.lm2#L64809):**
+  **Форма вызова [`njDone`](../../docs/core_catalog/bindings/image.lm2#L73259):**
 
   ```lm2
   image\nanojpeg\njDone()
@@ -507,7 +507,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_7ebc52cc054eafed).
 
-- [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L60897)
+- [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L68317)
 
   **Фрагмент исходного примера:**
 
@@ -529,7 +529,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L60897):**
+  **Форма вызова [`spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L68317):**
 
   ```lm2
   image\libspng\spng_ctx_free(input_ctx)
@@ -541,11 +541,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_c6d7dccb26ef706d).
 
-- [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L70457)
+- [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L79602)
 
   Бесплатные возвратные значения stb_include_xxx
 
-  **Форма вызова [`stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L70457):**
+  **Форма вызова [`stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L79602):**
 
   ```lm2
   image\stb\stb_include_free(input_p)
@@ -557,9 +557,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2fc037672ca2e91b).
 
-- [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L70221)
+- [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L79471)
 
-  **Форма вызова [`stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L70221):**
+  **Форма вызова [`stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L79471):**
 
   ```lm2
   image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
@@ -571,9 +571,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a84a54298b712ddd).
 
-- [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L70275)
+- [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L79525)
 
-  **Форма вызова [`stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L70275):**
+  **Форма вызова [`stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L79525):**
 
   ```lm2
   image\stb\stb_leakcheck_dumpmem()
@@ -585,9 +585,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3cbc31fd45903c4e).
 
-- [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L70284)
+- [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L79534)
 
-  **Форма вызова [`stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L70284):**
+  **Форма вызова [`stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L79534):**
 
   ```lm2
   image\stb\stb_leakcheck_free(input_ptr)
@@ -599,9 +599,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c2ebc08b984b8042).
 
-- [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L70205)
+- [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L79455)
 
-  **Форма вызова [`stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L70205):**
+  **Форма вызова [`stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L79455):**
 
   ```lm2
   image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
@@ -613,9 +613,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_07a8956af23d230e).
 
-- [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L68893)
+- [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L78235)
 
-  **Форма вызова [`stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L68893):**
+  **Форма вызова [`stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L78235):**
 
   ```lm2
   image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
@@ -627,11 +627,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fe7effb7d0d8e951).
 
-- [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L70293)
+- [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L79543)
 
   освободите загруженное изображение -- это всего лишь free()
 
-  **Форма вызова [`stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L70293):**
+  **Форма вызова [`stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L79543):**
 
   ```lm2
   image\stb\stbi_image_free(input_retval_from_stbi_load)
@@ -657,13 +657,13 @@ Examples:
 | `w`, `h`, `width`, `height`, `ihdr`, `plte`, `profile`, `profile_size`, `row_info`, `info` | Размеры и описания изображения, палитры, профиля и текущей строки. |
 | `name`, `loc`, `offs`, `size`, `where` | Имя, позиция и границы запрашиваемого или устанавливаемого элемента. |
 
-- [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L59847)
+- [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L67133)
 
   Инициализирует растровое изображение, готовое к его анализу.
 
   **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
-  **Форма вызова [`bmp_create`](../../docs/core_catalog/bindings/image.lm2#L59847):**
+  **Форма вызова [`bmp_create`](../../docs/core_catalog/bindings/image.lm2#L67133):**
 
   ```lm2
   image\libnsbmp\bmp_create(input_bmp input_callbacks)
@@ -675,13 +675,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_34ba4595c35d5d30).
 
-- [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L59892)
+- [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L67177)
 
   Инициализирует значок, готовый к анализу значка
 
   **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
-  **Форма вызова [`ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L59892):**
+  **Форма вызова [`ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L67177):**
 
   ```lm2
   image\libnsbmp\ico_collection_create(input_ico input_callbacks)
@@ -693,11 +693,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_f46fc262fa2a4665).
 
-- [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L64442)
+- [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L72765)
 
   используйте это, чтобы снова очистить профиль после его заполнения
 
-  **Форма вызова [`lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L64442):**
+  **Форма вызова [`lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L72765):**
 
   ```lm2
   image\lodepng\lodepng_clear_icc(input_info)
@@ -709,11 +709,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_d39ce62e93cd2cf2).
 
-- [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L63788)
+- [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L72094)
 
   Вычислить CRC32 buffer
 
-  **Форма вызова [`lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L63788):**
+  **Форма вызова [`lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L72094):**
 
   ```lm2
   image\lodepng\lodepng_crc32(input_buf input_len)
@@ -725,11 +725,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_4cc25f757019495a).
 
-- [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L64466)
+- [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L72789)
 
   function инициализации, очистки и копирования для использования с этой структурой
 
-  **Форма вызова [`lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L64466):**
+  **Форма вызова [`lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L72789):**
 
   ```lm2
   image\lodepng\lodepng_info_init(input_info)
@@ -741,11 +741,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ba40e23a73f71ee1).
 
-- [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L64346)
+- [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L72669)
 
   Прочтите заголовок PNG, но не сами данные. Это возвращает только ту информацию, которая находится в фрагменте IHDR PNG, например ширину, высоту и type цвета. Информация помещается в field info_png LodePNGState.
 
-  **Форма вызова [`lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L64346):**
+  **Форма вызова [`lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L72669):**
 
   ```lm2
   image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
@@ -757,11 +757,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_3b6e607ec23b22e4).
 
-- [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L64261)
+- [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L72214)
 
   заменяет, если существует
 
-  **Форма вызова [`lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L64261):**
+  **Форма вызова [`lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L72214):**
 
   ```lm2
   image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
@@ -773,7 +773,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_a2bd5d6cc416f4a3).
 
-- [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L64482)
+- [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L72805)
 
   function инициализации, очистки и копирования для использования с этой структурой
 
@@ -797,7 +797,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L64482):**
+  **Форма вызова [`lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L72805):**
 
   ```lm2
   image\lodepng\lodepng_state_init(input_state)
@@ -809,11 +809,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_30e20f4112017807).
 
-- [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L64779)
+- [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L73217)
 
   njGetHeight: Возвращает высоту (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetHeight() не определен.
 
-  **Форма вызова [`njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L64779):**
+  **Форма вызова [`njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L73217):**
 
   ```lm2
   image\nanojpeg\njGetHeight()
@@ -825,11 +825,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_37f50cffca86a3bb).
 
-- [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L64769)
+- [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L73250)
 
   njGetImage: возвращает декодированные данные изображения. Возвращает pointer на последнее изображение. Расположение memory побайтовое, сверху вниз, без каких-либо дополнений между строками. Пиксели цветных изображений будут храниться в виде трех последовательных byte для красного, зеленого и синего каналов. Таким образом, этот format данных совместим с format файлов PGM или PPM и texture format OpenGL GL_LUMINANCE8 или GL_RGB8. Если njDecode() завершился неудачно, результат njGetImage() не определен.
 
-  **Форма вызова [`njGetImage`](../../docs/core_catalog/bindings/image.lm2#L64769):**
+  **Форма вызова [`njGetImage`](../../docs/core_catalog/bindings/image.lm2#L73250):**
 
   ```lm2
   image\nanojpeg\njGetImage()
@@ -841,11 +841,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_837502caa5cd4d3b).
 
-- [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L64793)
+- [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L73231)
 
   njGetWidth: Возвращает ширину (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
-  **Форма вызова [`njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L64793):**
+  **Форма вызова [`njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L73231):**
 
   ```lm2
   image\nanojpeg\njGetWidth()
@@ -857,11 +857,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_ce856e10ad48ded1).
 
-- [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L64816)
+- [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L73266)
 
   njInit: инициализировать NanoJPEG. По соображениям безопасности ее следует вызывать хотя бы один раз перед использованием любой другой function NanoJPEG.
 
-  **Форма вызова [`njInit`](../../docs/core_catalog/bindings/image.lm2#L64816):**
+  **Форма вызова [`njInit`](../../docs/core_catalog/bindings/image.lm2#L73266):**
 
   ```lm2
   image\nanojpeg\njInit()
@@ -873,7 +873,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_c0e83c8c0708b7a8).
 
-- [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L60195)
+- [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L67615)
 
   **Фрагмент исходного примера:**
 
@@ -895,7 +895,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L60195):**
+  **Форма вызова [`spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L67615):**
 
   ```lm2
   image\libspng\spng_ctx_new(input_flags)
@@ -907,9 +907,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_392bf2aedb4d1f23).
 
-- [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L60207)
+- [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L68285)
 
-  **Форма вызова [`spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L60207):**
+  **Форма вызова [`spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L68285):**
 
   ```lm2
   image\libspng\spng_ctx_new2(input_alloc input_flags)
@@ -921,7 +921,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_88061e21f91406c0).
 
-- [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L60415)
+- [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L67970)
 
   **Фрагмент исходного примера:**
 
@@ -943,7 +943,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L60415):**
+  **Форма вызова [`spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L67970):**
 
   ```lm2
   image\libspng\spng_get_ihdr(input_ctx input_ihdr)
@@ -955,9 +955,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_4a54a57ee691bae0).
 
-- [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L60799)
+- [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L68209)
 
-  **Форма вызова [`spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L60799):**
+  **Форма вызова [`spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L68209):**
 
   ```lm2
   image\libspng\spng_get_image_limits(input_ctx input_width input_height)
@@ -969,11 +969,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_cec89e3e64ed8afe).
 
-- [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L60434)
+- [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L67989)
 
   Официальные расширения
 
-  **Форма вызова [`spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L60434):**
+  **Форма вызова [`spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L67989):**
 
   ```lm2
   image\libspng\spng_get_offs(input_ctx input_offs)
@@ -985,9 +985,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_4215e13185174e81).
 
-- [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L60235)
+- [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L67715)
 
-  **Форма вызова [`spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L60235):**
+  **Форма вызова [`spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L67715):**
 
   ```lm2
   image\libspng\spng_get_option(input_ctx input_option input_value)
@@ -999,7 +999,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_628c2043a9864fdc).
 
-- [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L60471)
+- [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L68026)
 
   **Фрагмент исходного примера:**
 
@@ -1021,7 +1021,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L60471):**
+  **Форма вызова [`spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L68026):**
 
   ```lm2
   image\libspng\spng_get_plte(input_ctx input_plte)
@@ -1033,7 +1033,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_ea9cdf54a47dfa65).
 
-- [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L60837)
+- [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L67822)
 
   **Фрагмент исходного примера:**
 
@@ -1055,7 +1055,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L60837):**
+  **Форма вызова [`spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L67822):**
 
   ```lm2
   image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
@@ -1067,7 +1067,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_c452e85c0ac33785).
 
-- [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L60490)
+- [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L68045)
 
   Кодировать/декодировать
 
@@ -1091,7 +1091,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L60490):**
+  **Форма вызова [`spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L68045):**
 
   ```lm2
   image\libspng\spng_get_row_info(input_ctx input_row_info)
@@ -1103,7 +1103,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_e04feba715e4063b).
 
-- [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L60692)
+- [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L67729)
 
   **Фрагмент исходного примера:**
 
@@ -1125,7 +1125,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L60692):**
+  **Форма вызова [`spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L67729):**
 
   ```lm2
   image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
@@ -1137,7 +1137,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_3dbde7db46bafc02).
 
-- [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L60421)
+- [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L67976)
 
   **Фрагмент исходного примера:**
 
@@ -1159,7 +1159,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L60421):**
+  **Форма вызова [`spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L67976):**
 
   ```lm2
   image\libspng\spng_set_ihdr(input_ctx input_ihdr)
@@ -1171,9 +1171,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_f0c3d40e83d63d10).
 
-- [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L60654)
+- [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L68261)
 
-  **Форма вызова [`spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L60654):**
+  **Форма вызова [`spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L68261):**
 
   ```lm2
   image\libspng\spng_set_image_limits(input_ctx input_width input_height)
@@ -1185,11 +1185,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_cce390d3e476e845).
 
-- [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L60441)
+- [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L67996)
 
   Официальные расширения
 
-  **Форма вызова [`spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L60441):**
+  **Форма вызова [`spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L67996):**
 
   ```lm2
   image\libspng\spng_set_offs(input_ctx input_offs)
@@ -1201,7 +1201,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_1faf385647f51d00).
 
-- [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L60221)
+- [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L67701)
 
   **Фрагмент исходного примера:**
 
@@ -1223,7 +1223,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L60221):**
+  **Форма вызова [`spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L67701):**
 
   ```lm2
   image\libspng\spng_set_option(input_ctx input_option input_value)
@@ -1235,9 +1235,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_9f4f202d67e4017f).
 
-- [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L60477)
+- [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L68032)
 
-  **Форма вызова [`spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L60477):**
+  **Форма вызова [`spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L68032):**
 
   ```lm2
   image\libspng\spng_set_plte(input_ctx input_plte)
@@ -1249,9 +1249,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_67e9e850aeea4636).
 
-- [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L60249)
+- [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L67629)
 
-  **Форма вызова [`spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L60249):**
+  **Форма вызова [`spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L67629):**
 
   ```lm2
   image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
@@ -1263,7 +1263,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_552c6bea3d2b8eb0).
 
-- [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L60759)
+- [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L67755)
 
   **Фрагмент исходного примера:**
 
@@ -1285,7 +1285,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L60759):**
+  **Форма вызова [`spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L67755):**
 
   ```lm2
   image\libspng\spng_set_png_file(input_ctx input_file)
@@ -1297,9 +1297,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_134d31867d5e71c0).
 
-- [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L60773)
+- [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L67850)
 
-  **Форма вызова [`spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L60773):**
+  **Форма вызова [`spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L67850):**
 
   ```lm2
   image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
@@ -1311,9 +1311,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_e907cbd398cc104f).
 
-- [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L60874)
+- [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L68294)
 
-  **Форма вызова [`spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L60874):**
+  **Форма вызова [`spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L68294):**
 
   ```lm2
   image\libspng\spng_version_string()
@@ -1325,11 +1325,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_d9df1417cdd8fcdb).
 
-- [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L68511)
+- [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L78297)
 
   эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
 
-  **Форма вызова [`stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L68511):**
+  **Форма вызова [`stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L78297):**
 
   ```lm2
   image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
@@ -1341,11 +1341,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4b76c15cc15e2fe9).
 
-- [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L70355)
+- [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L79629)
 
   эта function инициализирует structure 'lexer'. Входные данные: - input_stream указывает на файл для анализа, загруженный в memory - input_stream_end указывает на конец файла или NULL, если вы используете 0-for-EOF - string_store  - storage, которое лексер может использовать для хранения проанализированных string. и идентификаторы — store_length — длина этого storage
 
-  **Форма вызова [`stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L70355):**
+  **Форма вызова [`stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L79629):**
 
   ```lm2
   image\stb\stb_c_lexer_get_token(input_lexer)
@@ -1357,11 +1357,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1afa0594bb19df85).
 
-- [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L69298)
+- [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L78332)
 
   function API
 
-  **Форма вызова [`stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L69298):**
+  **Форма вызова [`stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L78332):**
 
   ```lm2
   image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
@@ -1399,7 +1399,7 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
 Проверка ожидает нативный результат: `16`.
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L54)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L43) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L55)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1414,11 +1414,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 | `inject`, `path_to_includes`, `filename_for_line_directive` | Вставляемый текст, каталог включаемых файлов и имя исходника для директив строк. |
 | `error` | Буфер сообщения об ошибке. |
 
-- [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L68390)
+- [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L77406)
 
   Загрузите файл 'filename' и выполните обработку включения string в нем. обратите внимание, что 'filename' открывается напрямую; 'path_to_includes' не используется. Чтобы освободить return value, передайте его в stb_include_free().
 
-  **Форма вызова [`stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L68390):**
+  **Форма вызова [`stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L77406):**
 
   ```lm2
   image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
@@ -1430,11 +1430,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_10bb9e9335d8c255).
 
-- [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L68372)
+- [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L77425)
 
   Выполните обработку включения string 'str'. Чтобы освободить return value, передайте его в stb_include_free().
 
-  **Форма вызова [`stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L68372):**
+  **Форма вызова [`stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L77425):**
 
   ```lm2
   image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
@@ -1446,11 +1446,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c5643ba4d958ca38).
 
-- [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L68468)
+- [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L77650)
 
   Объедините string 'strs' и выполните обработку включения результата. Чтобы освободить return value, передайте его в stb_include_free().
 
-  **Форма вызова [`stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L68468):**
+  **Форма вызова [`stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L77650):**
 
   ```lm2
   image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
@@ -1473,11 +1473,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 | `x`, `y`, `comp` | Выходные ширина, высота и число каналов при чтении сведений об изображении. |
 | `ico`, `width`, `height` | Контейнер значков и требуемый размер для выбора подходящего изображения. |
 
-- [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L59878)
+- [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L67208)
 
   Находит ближайший BMP в коллекции ICO.
 
-  **Форма вызова [`ico_find`](../../docs/core_catalog/bindings/image.lm2#L59878):**
+  **Форма вызова [`ico_find`](../../docs/core_catalog/bindings/image.lm2#L67208):**
 
   ```lm2
   image\libnsbmp\ico_find(input_ico input_width input_height)
@@ -1489,9 +1489,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_f7586062245cbde5).
 
-- [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L68301)
+- [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L77666)
 
-  **Форма вызова [`stbi_info`](../../docs/core_catalog/bindings/image.lm2#L68301):**
+  **Форма вызова [`stbi_info`](../../docs/core_catalog/bindings/image.lm2#L77666):**
 
   ```lm2
   image\stb\stbi_info(input_filename input_x input_y input_comp)
@@ -1503,9 +1503,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_924ba7fe92dcc409).
 
-- [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L67943)
+- [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L77187)
 
-  **Форма вызова [`stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L67943):**
+  **Форма вызова [`stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L77187):**
 
   ```lm2
   image\stb\stbi_info2(input_filename)
@@ -1517,9 +1517,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8ffb8d0cef572122).
 
-- [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68596)
+- [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78519)
 
-  **Форма вызова [`stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68596):**
+  **Форма вызова [`stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78519):**
 
   ```lm2
   image\stb\stbi_info2_from_callbacks(input_clbk input_user)
@@ -1531,9 +1531,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ed6f87da2f145640).
 
-- [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L70303)
+- [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L79567)
 
-  **Форма вызова [`stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L70303):**
+  **Форма вызова [`stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L79567):**
 
   ```lm2
   image\stb\stbi_info2_from_file(input_f)
@@ -1545,9 +1545,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0965de590fb48fb2).
 
-- [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68701)
+- [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78624)
 
-  **Форма вызова [`stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68701):**
+  **Форма вызова [`stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78624):**
 
   ```lm2
   image\stb\stbi_info2_from_memory(input_buffer input_len)
@@ -1559,9 +1559,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_208e4a6c1cac3d19).
 
-- [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68631)
+- [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78537)
 
-  **Форма вызова [`stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68631):**
+  **Форма вызова [`stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78537):**
 
   ```lm2
   image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
@@ -1573,9 +1573,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9c7079c3f82437d7).
 
-- [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L68909)
+- [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L77848)
 
-  **Форма вызова [`stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L68909):**
+  **Форма вызова [`stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L77848):**
 
   ```lm2
   image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
@@ -1587,11 +1587,11 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_70315afc7cd80d80).
 
-- [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68737)
+- [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78643)
 
   получить размеры и компоненты изображения без полного декодирования (старый API)
 
-  **Форма вызова [`stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68737):**
+  **Форма вызова [`stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78643):**
 
   ```lm2
   image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
@@ -1603,9 +1603,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_12797a4bed6a8c3c).
 
-- [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L67952)
+- [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L77173)
 
-  **Форма вызова [`stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L67952):**
+  **Форма вызова [`stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L77173):**
 
   ```lm2
   image\stb\stbi_is_16_bit(input_filename)
@@ -1617,9 +1617,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3889ece2565c1dea).
 
-- [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68607)
+- [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78502)
 
-  **Форма вызова [`stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68607):**
+  **Форма вызова [`stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78502):**
 
   ```lm2
   image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
@@ -1631,9 +1631,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d373e22fe50229ee).
 
-- [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L70312)
+- [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L79553)
 
-  **Форма вызова [`stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L70312):**
+  **Форма вызова [`stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L79553):**
 
   ```lm2
   image\stb\stbi_is_16_bit_from_file(input_f)
@@ -1645,9 +1645,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6360e5466c592f45).
 
-- [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68712)
+- [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78607)
 
-  **Форма вызова [`stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68712):**
+  **Форма вызова [`stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78607):**
 
   ```lm2
   image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
@@ -1659,9 +1659,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8bff1819179428f3).
 
-- [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L67957)
+- [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L77178)
 
-  **Форма вызова [`stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L67957):**
+  **Форма вызова [`stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L77178):**
 
   ```lm2
   image\stb\stbi_is_hdr(input_filename)
@@ -1673,9 +1673,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5957a98128561320).
 
-- [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68613)
+- [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78508)
 
-  **Форма вызова [`stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L68613):**
+  **Форма вызова [`stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78508):**
 
   ```lm2
   image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
@@ -1687,9 +1687,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8b9b91bed27dff0c).
 
-- [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L70317)
+- [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L79558)
 
-  **Форма вызова [`stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L70317):**
+  **Форма вызова [`stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L79558):**
 
   ```lm2
   image\stb\stbi_is_hdr_from_file(input_f)
@@ -1701,9 +1701,9 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_aab5484293591037).
 
-- [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68718)
+- [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78613)
 
-  **Форма вызова [`stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L68718):**
+  **Форма вызова [`stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78613):**
 
   ```lm2
   image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
@@ -1725,10 +1725,10 @@ C99Help_graphics_nanojpeg\Examples\usage\run()
 ```lm2
 Examples:
     usage:
-        @c.ico_collection: ico
-        c.uint16_t: width
-        c.uint16_t: height
-        return: @c.bmp_image
+        @image\libnsbmp\ico_collection: ico
+        uint16_t: width
+        uint16_t: height
+        return: @image\libnsbmp\bmp_image
         run:
             return: image\ico_find(ico width height)
 ```
@@ -1754,7 +1754,7 @@ Examples:
 | Project the selected bmp_image.width through its admitted layout. | `32` |
 | Project the selected bmp_image.height through its admitted layout. | `32` |
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L62) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L89)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L63) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L90)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1767,9 +1767,9 @@ Examples:
 | --- | --- |
 | `n` | Число, из которого строится строка test_<n>. Результат лежит в общей памяти функции и заменяется следующим вызовом. |
 
-- [`image\strkey`](../../docs/core_catalog/bindings/image.lm2#L68079)
+- [`image\strkey`](../../docs/core_catalog/bindings/image.lm2#L77329)
 
-  **Форма вызова [`strkey`](../../docs/core_catalog/bindings/image.lm2#L68079):**
+  **Форма вызова [`strkey`](../../docs/core_catalog/bindings/image.lm2#L77329):**
 
   ```lm2
   image\stb\strkey(input_n)

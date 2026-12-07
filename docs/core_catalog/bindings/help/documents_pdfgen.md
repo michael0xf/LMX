@@ -13,15 +13,17 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add barcode to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add barcode to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add barcode to |
+| `page` | `@struct_pdf_object` | Page to add barcode to (NULL => most recently added page) |
 | `code` | `int` | Type of barcode to add (PDF_BARCODE_xxx) |
 | `x` | `float` | X offset to put barcode at |
 | `y` | `float` | Y offset to put barcode at |
 | `width` | `float` | Width of barcode |
 | `height` | `float` | Height of barcode |
-| `string` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Barcode contents |
-| `colour` | `c.uint32_t` | Colour to draw barcode |
+| `string` | `const_char_ptr` | Barcode contents |
+| `colour` | `uint32_t` | Colour to draw barcode |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code , float x , float y , float width , float height , const char * string , uint32_t colour )
@@ -31,7 +33,7 @@ Add a barcode to the document
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_barcode`](../document.lm2#L89747):**
+**Call shape [`pdf_add_barcode`](../document.lm2#L99928):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
@@ -49,10 +51,12 @@ Source: [pdfgen.h:507](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add bookmark to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to jump to for bookmark (or NULL for the most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add bookmark to |
+| `page` | `@struct_pdf_object` | Page to jump to for bookmark (or NULL for the most recently added page) |
 | `parent` | `int` | ID of a previously created bookmark that is the parent of this one. -1 if this should be a top-level bookmark. |
-| `name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | String to associate with the bookmark |
+| `name` | `const_char_ptr` | String to associate with the bookmark |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int parent , const char * name )
@@ -62,7 +66,7 @@ Add a bookmark to the document
 
 **Result:** < 0 on failure, new bookmark id on success
 
-**Call shape [`pdf_add_bookmark`](../document.lm2#L89654):**
+**Call shape [`pdf_add_bookmark`](../document.lm2#L99900):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
@@ -80,14 +84,16 @@ Source: [pdfgen.h:486](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset of the center of the circle |
 | `y` | `float` | Y offset of the center of the circle |
 | `radius` | `float` | Radius of the circle |
 | `width` | `float` | Width of the circle outline stroke |
-| `colour` | `c.uint32_t` | Colour to draw the circle outline stroke |
-| `fill_colour` | `c.uint32_t` | Colour to fill the circle |
+| `colour` | `uint32_t` | Colour to draw the circle outline stroke |
+| `fill_colour` | `uint32_t` | Colour to fill the circle |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float radius , float width , uint32_t colour , uint32_t fill_colour )
@@ -97,7 +103,7 @@ Add a circle to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_circle`](../document.lm2#L89895):**
+**Call shape [`pdf_add_circle`](../document.lm2#L99881):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
@@ -115,8 +121,8 @@ Source: [pdfgen.h:408](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x1` | `float` | X offset of the initial point of the curve |
 | `y1` | `float` | Y offset of the initial point of the curve |
 | `x2` | `float` | X offset of the final point of the curve |
@@ -126,7 +132,9 @@ Source: [pdfgen.h:408](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 | `xq2` | `float` | X offset of the second control of the curve |
 | `yq2` | `float` | Y offset of the second control of the curve |
 | `width` | `float` | Width of the curve |
-| `colour` | `c.uint32_t` | Colour to draw the curve |
+| `colour` | `uint32_t` | Colour to draw the curve |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float xq2 , float yq2 , float width , uint32_t colour )
@@ -136,7 +144,7 @@ Add a cubic bezier curve to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L89583):**
+**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L99654):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
@@ -154,13 +162,15 @@ Source: [pdfgen.h:335](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
-| `operations` | `c.lmx_documents_pdfgen_struct_pdf_path_operation_944d11464a` | Array of drawing operations |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
+| `operations` | `@struct_pdf_path_operation` | Array of drawing operations |
 | `operation_count` | `int` | The number of operations |
 | `stroke_width` | `float` | Width of the stroke |
-| `stroke_colour` | `c.uint32_t` | Colour to stroke the curve |
-| `fill_colour` | `c.uint32_t` | Colour to fill the path |
+| `stroke_colour` | `uint32_t` | Colour to stroke the curve |
+| `fill_colour` | `uint32_t` | Colour to fill the path |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , struct pdf_path_operation * operations , int operation_count , float stroke_width , uint32_t stroke_colour , uint32_t fill_colour )
@@ -170,7 +180,7 @@ Add a custom path to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_custom_path`](../document.lm2#L89821):**
+**Call shape [`pdf_add_custom_path`](../document.lm2#L99952):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
@@ -188,15 +198,17 @@ Source: [pdfgen.h:375](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset of the center of the ellipse |
 | `y` | `float` | Y offset of the center of the ellipse |
 | `xradius` | `float` | Radius of the ellipse in the X axis |
 | `yradius` | `float` | Radius of the ellipse in the Y axis |
 | `width` | `float` | Width of the ellipse outline stroke |
-| `colour` | `c.uint32_t` | Colour to draw the ellipse outline stroke |
-| `fill_colour` | `c.uint32_t` | Colour to fill the ellipse |
+| `colour` | `uint32_t` | Colour to draw the ellipse outline stroke |
+| `fill_colour` | `uint32_t` | Colour to fill the ellipse |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float xradius , float yradius , float width , uint32_t colour , uint32_t fill_colour )
@@ -206,7 +218,7 @@ Add an ellipse to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_ellipse`](../document.lm2#L89635):**
+**Call shape [`pdf_add_ellipse`](../document.lm2#L99708):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
@@ -224,13 +236,15 @@ Source: [pdfgen.h:391](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
-| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of X offsets of points comprising the polygon |
-| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of Y offsets of points comprising the polygon |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
+| `x` | `float_array_parameter` | array of X offsets of points comprising the polygon |
+| `y` | `float_array_parameter` | array of Y offsets of points comprising the polygon |
 | `count` | `int` | Number of points comprising the polygon |
 | `border_width` | `float` | Width of polygon border |
-| `colour` | `c.uint32_t` | Colour to draw the polygon |
+| `colour` | `uint32_t` | Colour to draw the polygon |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -240,7 +254,7 @@ Add a filled polygon to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_filled_polygon`](../document.lm2#L89919):**
+**Call shape [`pdf_add_filled_polygon`](../document.lm2#L99589):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -258,14 +272,16 @@ Source: [pdfgen.h:471](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset to start rectangle at |
 | `y` | `float` | Y offset to start rectangle at |
 | `width` | `float` | Width of rectangle |
 | `height` | `float` | Height of rectangle |
 | `border_width` | `float` | Width of rectangle border |
-| `colour` | `c.uint32_t` | Colour to draw the rectangle |
+| `colour` | `uint32_t` | Colour to draw the rectangle |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -275,7 +291,7 @@ Add a filled rectangle to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L89705):**
+**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L99841):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -293,14 +309,16 @@ Source: [pdfgen.h:440](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add image to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add image to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add image to |
+| `page` | `@struct_pdf_object` | Page to add image to (NULL => most recently added page) |
 | `x` | `float` | X offset to put image at |
 | `y` | `float` | Y offset to put image at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | Image data bytes |
+| `data` | `const_uint8_t_ptr` | Image data bytes |
 | `len` | `size_t` | Length of data |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const uint8_t * data , size_t len )
@@ -310,7 +328,7 @@ Add image data as an image to the document. Image data must be one of: JPEG, PNG
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_image_data`](../document.lm2#L90018):**
+**Call shape [`pdf_add_image_data`](../document.lm2#L99680):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
@@ -328,13 +346,15 @@ Source: [pdfgen.h:524](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add bookmark to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add BMP to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add bookmark to |
+| `page` | `@struct_pdf_object` | Page to add BMP to (NULL => most recently added page) |
 | `x` | `float` | X offset to put BMP at |
 | `y` | `float` | Y offset to put BMP at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `image_filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Filename of image file to display |
+| `image_filename` | `const_char_ptr` | Filename of image file to display |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const char * image_filename )
@@ -344,7 +364,7 @@ Add an image file as an image to the document. Support image formats: JPEG, PNG,
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_image_file`](../document.lm2#L90042):**
+**Call shape [`pdf_add_image_file`](../document.lm2#L99790):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
@@ -362,14 +382,16 @@ Source: [pdfgen.h:558](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x1` | `float` | X offset of start of line |
 | `y1` | `float` | Y offset of start of line |
 | `x2` | `float` | X offset of end of line |
 | `y2` | `float` | Y offset of end of line |
 | `width` | `float` | Width of the line |
-| `colour` | `c.uint32_t` | Colour to draw the line |
+| `colour` | `uint32_t` | Colour to draw the line |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float width , uint32_t colour )
@@ -379,7 +401,7 @@ Add a line to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_line`](../document.lm2#L89680):**
+**Call shape [`pdf_add_line`](../document.lm2#L99816):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
@@ -397,13 +419,15 @@ Source: [pdfgen.h:320](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
-| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of X offsets for points comprising the polygon |
-| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array of Y offsets for points comprising the polygon |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
+| `x` | `float_array_parameter` | array of X offsets for points comprising the polygon |
+| `y` | `float_array_parameter` | array of Y offsets for points comprising the polygon |
 | `count` | `int` | Number of points comprising the polygon |
 | `border_width` | `float` | Width of polygon border |
-| `colour` | `c.uint32_t` | Colour to draw the polygon |
+| `colour` | `uint32_t` | Colour to draw the polygon |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -413,7 +437,7 @@ Add an outline polygon to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_polygon`](../document.lm2#L89932):**
+**Call shape [`pdf_add_polygon`](../document.lm2#L99602):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -431,8 +455,8 @@ Source: [pdfgen.h:456](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x1` | `float` | X offset of the initial point of the curve |
 | `y1` | `float` | Y offset of the initial point of the curve |
 | `x2` | `float` | X offset of the final point of the curve |
@@ -440,7 +464,9 @@ Source: [pdfgen.h:456](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 | `xq1` | `float` | X offset of the control point of the curve |
 | `yq1` | `float` | Y offset of the control point of the curve |
 | `width` | `float` | Width of the curve |
-| `colour` | `c.uint32_t` | Colour to draw the curve |
+| `colour` | `uint32_t` | Colour to draw the curve |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float width , uint32_t colour )
@@ -450,7 +476,7 @@ Add a quadratic bezier curve to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L89869):**
+**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L99738):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
@@ -468,14 +494,16 @@ Source: [pdfgen.h:356](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
 | `x` | `float` | X offset to start rectangle at |
 | `y` | `float` | Y offset to start rectangle at |
 | `width` | `float` | Width of rectangle |
 | `height` | `float` | Height of rectangle |
 | `border_width` | `float` | Width of rectangle border |
-| `colour` | `c.uint32_t` | Colour to draw the rectangle |
+| `colour` | `uint32_t` | Colour to draw the rectangle |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -485,7 +513,7 @@ Add an outline rectangle to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_rectangle`](../document.lm2#L89719):**
+**Call shape [`pdf_add_rectangle`](../document.lm2#L99855):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -503,15 +531,17 @@ Source: [pdfgen.h:424](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add image to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add image to (NULL => most recently added page) |
+| `pdf` | `@struct_pdf_doc` | PDF document to add image to |
+| `page` | `@struct_pdf_object` | Page to add image to (NULL => most recently added page) |
 | `x` | `float` | X offset to put image at |
 | `y` | `float` | Y offset to put image at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | RGB data to add |
-| `width` | `unsigned` | width of image in pixels |
-| `height` | `unsigned` | height of image in pixels |
+| `data` | `const_uint8_t_ptr` | RGB data to add |
+| `width` | `uint` | width of image in pixels |
+| `height` | `uint` | height of image in pixels |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const uint8_t * data , unsigned width , unsigned height )
@@ -521,7 +551,7 @@ Add a raw 24 bit per pixel RGB buffer as an image to the document
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_rgb24`](../document.lm2#L89797):**
+**Call shape [`pdf_add_rgb24`](../document.lm2#L99766):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
@@ -539,13 +569,15 @@ Source: [pdfgen.h:541](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
-| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | String to display |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
+| `text` | `const_char_ptr` | String to display |
 | `size` | `float` | Point size of the font |
 | `xoff` | `float` | X location to put it in |
 | `yoff` | `float` | Y location to put it in |
-| `colour` | `c.uint32_t` | Colour to draw the text |
+| `colour` | `uint32_t` | Colour to draw the text |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour )
@@ -555,7 +587,7 @@ Add a text string to the document
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_text`](../document.lm2#L89607):**
+**Call shape [`pdf_add_text`](../document.lm2#L99565):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
@@ -573,16 +605,18 @@ Source: [pdfgen.h:285](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to add to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Page to add object to (NULL => most recently added page) |
-| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | String to display |
+| `pdf` | `@struct_pdf_doc` | PDF document to add to |
+| `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
+| `text` | `const_char_ptr` | String to display |
 | `size` | `float` | Point size of the font |
 | `xoff` | `float` | X location to put it in |
 | `yoff` | `float` | Y location to put it in |
-| `colour` | `c.uint32_t` | Colour to draw the text |
+| `colour` | `uint32_t` | Colour to draw the text |
 | `wrap_width` | `float` | Width at which to wrap the text |
 | `align` | `int` | Text alignment (see PDF_ALIGN_xxx) |
 | `height` | `@float` | Store the final height of the wrapped text here (optional) |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour , float wrap_width , int align , float * height )
@@ -592,7 +626,7 @@ Add a text string to the document, making it wrap if it is too long
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_text_wrap`](../document.lm2#L89992):**
+**Call shape [`pdf_add_text_wrap`](../document.lm2#L99541):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
@@ -610,7 +644,9 @@ Source: [pdfgen.h:300](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to append page to |
+| `pdf` | `@struct_pdf_doc` | PDF document to append page to |
+
+**LMX result type:** `@struct_pdf_object`.
 
 ```c
 struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
@@ -620,7 +656,7 @@ Add a new page to the given pdf
 
 **Result:** new page object
 
-**Call shape [`pdf_append_page`](../document.lm2#L89520):**
+**Call shape [`pdf_append_page`](../document.lm2#L99983):**
 
 ```lm2
 document\pdf\pdfgen\pdf_append_page(input_pdf)
@@ -638,7 +674,7 @@ Source: [pdfgen.h:251](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | pdf document to clear the error message from |
+| `pdf` | `@struct_pdf_doc` | pdf document to clear the error message from |
 
 ```c
 void pdf_clear_err ( struct pdf_doc * pdf )
@@ -648,7 +684,7 @@ Acknowledge an outstanding pdf error
 
 **Native result:** `void`.
 
-**Call shape [`pdf_clear_err`](../document.lm2#L89529):**
+**Call shape [`pdf_clear_err`](../document.lm2#L99992):**
 
 ```lm2
 document\pdf\pdfgen\pdf_clear_err(input_pdf)
@@ -668,7 +704,9 @@ Source: [pdfgen.h:199](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 |---|---|---|
 | `width` | `float` | Width of the page |
 | `height` | `float` | Height of the page |
-| `info` | `c.lmx_documents_pdfgen_readonly_struct_pdf_info_567d5b681f` | Optional information to be put into the PDF header |
+| `info` | `@const_struct_pdf_info` | Optional information to be put into the PDF header |
+
+**LMX result type:** `@struct_pdf_doc`.
 
 ```c
 struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info * info )
@@ -678,7 +716,7 @@ Create a new PDF object, with the given page width/height
 
 **Result:** PDF document object, or NULL on failure
 
-**Call shape [`pdf_create`](../document.lm2#L90072):**
+**Call shape [`pdf_create`](../document.lm2#L99431):**
 
 ```lm2
 document\pdf\pdfgen\pdf_create(input_width input_height input_info)
@@ -696,7 +734,7 @@ Source: [pdfgen.h:174](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to clean up |
+| `pdf` | `@struct_pdf_doc` | PDF document to clean up |
 
 ```c
 void pdf_destroy ( struct pdf_doc * pdf )
@@ -706,7 +744,7 @@ Destroy the pdf object, and all of its associated memory
 
 **Native result:** `void`.
 
-**Call shape [`pdf_destroy`](../document.lm2#L89535):**
+**Call shape [`pdf_destroy`](../document.lm2#L99998):**
 
 ```lm2
 document\pdf\pdfgen\pdf_destroy(input_pdf)
@@ -724,8 +762,10 @@ Source: [pdfgen.h:185](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | pdf document to retrieve error message from |
+| `pdf` | `@const_struct_pdf_doc` | pdf document to retrieve error message from |
 | `errval` | `@int` | optional pointer to an integer to be set to the error code |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
@@ -735,7 +775,7 @@ Retrieve the error message if any operation fails
 
 **Result:** NULL if no error message, string description of error otherwise
 
-**Call shape [`pdf_get_err`](../document.lm2#L89549):**
+**Call shape [`pdf_get_err`](../document.lm2#L99445):**
 
 ```lm2
 document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
@@ -753,11 +793,13 @@ Source: [pdfgen.h:191](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document |
-| `font_name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Name of the font to get the width of. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
-| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Text to determine width of |
+| `pdf` | `@struct_pdf_doc` | PDF document |
+| `font_name` | `const_char_ptr` | Name of the font to get the width of. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+| `text` | `const_char_ptr` | Text to determine width of |
 | `size` | `float` | Size of the text, in points |
 | `text_width` | `@float` | area to store calculated width in |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , const char * text , float size , float * text_width )
@@ -767,7 +809,7 @@ Calculate the width of a given string in the current font
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_get_font_text_width`](../document.lm2#L89769):**
+**Call shape [`pdf_get_font_text_width`](../document.lm2#L99497):**
 
 ```lm2
 document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
@@ -785,7 +827,9 @@ Source: [pdfgen.h:220](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF document to get height of |
+| `pdf` | `@const_struct_pdf_doc` | PDF document to get height of |
+
+**LMX result type:** `float`.
 
 ```c
 float pdf_height ( const struct pdf_doc * pdf )
@@ -795,7 +839,7 @@ Retrieves a PDF document height
 
 **Result:** height of PDF document (in points)
 
-**Call shape [`pdf_height`](../document.lm2#L89501):**
+**Call shape [`pdf_height`](../document.lm2#L99964):**
 
 ```lm2
 document\pdf\pdfgen\pdf_height(input_pdf)
@@ -813,10 +857,12 @@ Source: [pdfgen.h:237](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document that the page belongs to |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | object returned from `pdf_append_page` |
+| `pdf` | `@struct_pdf_doc` | PDF document that the page belongs to |
+| `page` | `@struct_pdf_object` | object returned from `pdf_append_page` |
 | `width` | `float` | Width of the page in points |
 | `height` | `float` | Height of the page in points |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float width , float height )
@@ -826,7 +872,7 @@ Adjust the width/height of a specific page
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_page_set_size`](../document.lm2#L89839):**
+**Call shape [`pdf_page_set_size`](../document.lm2#L99620):**
 
 ```lm2
 document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
@@ -844,8 +890,10 @@ Source: [pdfgen.h:258](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to save |
-| `filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Name of the file to store the PDF into (NULL for stdout) |
+| `pdf` | `@struct_pdf_doc` | PDF document to save |
+| `filename` | `const_char_ptr` | Name of the file to store the PDF into (NULL for stdout) |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_save ( struct pdf_doc * pdf , const char * filename )
@@ -855,7 +903,7 @@ Save the given pdf document to the supplied filename.
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_save`](../document.lm2#L89946):**
+**Call shape [`pdf_save`](../document.lm2#L99459):**
 
 ```lm2
 document\pdf\pdfgen\pdf_save(input_pdf input_filename)
@@ -873,8 +921,10 @@ Source: [pdfgen.h:269](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to save |
-| `fp` | `@c.FILE` | FILE pointer to store the data into (must be writable) |
+| `pdf` | `@struct_pdf_doc` | PDF document to save |
+| `fp` | `@FILE` | FILE pointer to store the data into (must be writable) |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
@@ -884,7 +934,7 @@ Save the given pdf document to the given FILE output
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_save_file`](../document.lm2#L90056):**
+**Call shape [`pdf_save_file`](../document.lm2#L99511):**
 
 ```lm2
 document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
@@ -902,8 +952,10 @@ Source: [pdfgen.h:277](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF document to update font on |
-| `font` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | New font to use. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+| `pdf` | `@struct_pdf_doc` | PDF document to update font on |
+| `font` | `const_char_ptr` | New font to use. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+
+**LMX result type:** `int`.
 
 ```c
 int pdf_set_font ( struct pdf_doc * pdf , const char * font )
@@ -913,7 +965,7 @@ Sets the font to use for text objects. Default value is Times-Roman if this func
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_set_font`](../document.lm2#L89962):**
+**Call shape [`pdf_set_font`](../document.lm2#L99475):**
 
 ```lm2
 document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
@@ -931,7 +983,9 @@ Source: [pdfgen.h:205](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF document to get width of |
+| `pdf` | `@const_struct_pdf_doc` | PDF document to get width of |
+
+**LMX result type:** `float`.
 
 ```c
 float pdf_width ( const struct pdf_doc * pdf )
@@ -941,7 +995,7 @@ Retrieves a PDF document width
 
 **Result:** width of PDF document (in points)
 
-**Call shape [`pdf_width`](../document.lm2#L89508):**
+**Call shape [`pdf_width`](../document.lm2#L99971):**
 
 ```lm2
 document\pdf\pdfgen\pdf_width(input_pdf)

@@ -10,7 +10,7 @@ Group: `image\svg`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L70800) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L80350) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
 
 <a id="purpose-operations"></a>
 ## Parsing SVG into vector shapes
@@ -26,11 +26,11 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 | `buffer`, `size` | SVG source bytes and length. |
 | `url` | Document base URL. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L80379)
 
   Create a new svgtiny_diagram structure.
 
-  **Call shape [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839):**
+  **Call shape [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L80379):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_create()
@@ -42,11 +42,11 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_6cf4d2e35be6982c).
 
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L80389)
 
   Free all memory used by a diagram.
 
-  **Call shape [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808):**
+  **Call shape [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L80389):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_free(input_svg)
@@ -58,11 +58,11 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_352a1c0fb5fe6ac7).
 
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L80369)
 
   Parse a block of memory into a svgtiny_diagram.
 
-  **Call shape [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829):**
+  **Call shape [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L80369):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
@@ -84,13 +84,13 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: diagram
-        c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: buffer
+        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+        const_char_ptr: buffer
         size_t: size
-        c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: url
+        const_char_ptr: url
         int: width
         int: height
-        return: c.svgtiny_code
+        return: image\svg\libsvgtiny\svgtiny_code
         run:
             return: image\svg\svgtiny_parse(diagram buffer size url width height)
 ```
@@ -120,6 +120,6 @@ The check observes the result and output data:
 | Observe diagram.width. | `16` |
 | Observe diagram.height. | `8` |
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L76) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L112)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)
 
 Test execution status: `NOT_RUN`.

@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_c2:
     []char: component "bundles_extra:cute_c2"
     []char: revision "2026-12-06"
     []char: adapterFile "geo.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_c2.lmx"
     []char: methodGuide "help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60"
     Brief:
@@ -43,8 +44,8 @@ C99Help_bundles_extra_cute_c2:
     ---
     Examples:
         usage:
-            c.c2Circle: A
-            c.c2Circle: B
+            geo\collision\cute_c2\c2Circle: A
+            geo\collision\cute_c2\c2Circle: B
             return: int
             run:
                 return: geo\collision\c2CircletoCircle(A B)
@@ -57,12 +58,12 @@ C99Help_bundles_extra_cute_c2:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Test overlap of two unit circles whose centers are one unit apart."
         behavior:
-            c.c2Circle: A
-            c.c2Circle: B
+            geo\collision\cute_c2\c2Circle: A
+            geo\collision\cute_c2\c2Circle: B
             return: int
             check:
-                c.c2Circle: input00_00 A
-                c.c2Circle: input00_01 B
+                geo\collision\cute_c2\c2Circle: input00_00 A
+                geo\collision\cute_c2\c2Circle: input00_01 B
                 int: actual00 C99Help_bundles_extra_cute_c2\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0

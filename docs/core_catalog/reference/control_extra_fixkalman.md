@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_fixkalman.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\filter](../bindings/math.lm2#L1422).
+Адаптеры: [math\filter](../bindings/math.lm2#L1442).
 
 Версия: `snapshot fda184f12e42`.
 Записей: **31**; кандидатов вызова: **31**; scalar prototypes: **0**.

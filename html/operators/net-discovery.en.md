@@ -12,7 +12,7 @@ Service discovery uses DNS records in local communication. An application builds
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| mdns | [Help](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3339) | Local-network service discovery and Multicast DNS packet processing. |
+| mdns | [Help](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L4299) | Local-network service discovery and Multicast DNS packet processing. |
 
 ## Contents
 
@@ -37,9 +37,9 @@ The following methods operate on the selected family’s state and data.
 | `answer`, `authority`, `authority_count`, `additional`, `additional_count`, `query`, `count` | Answer is the main response record; authority/additional are separate arrays with element counts. Multiquery takes the query array and count questions. |
 | `callback`, `user_data`, `string_table` | Callback receives parsed records and user_data. String_table holds positions of previously written DNS names for reference compression. |
 
-- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4055)
+- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L5060)
 
-  **Call shape [`mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4055):**
+  **Call shape [`mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L5060):**
 
   ```lm2
   net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
@@ -51,9 +51,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_ec2f65bceca4d6f8).
 
-- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4024)
+- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L5029)
 
-  **Call shape [`mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4024):**
+  **Call shape [`mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L5029):**
 
   ```lm2
   net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
@@ -65,9 +65,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_efea4498a780a29f).
 
-- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4033)
+- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L5038)
 
-  **Call shape [`mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4033):**
+  **Call shape [`mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L5038):**
 
   ```lm2
   net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
@@ -79,9 +79,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_b05b0d71f487e44f).
 
-- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L4006)
+- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5084)
 
-  **Call shape [`mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L4006):**
+  **Call shape [`mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5084):**
 
   ```lm2
   net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
@@ -93,9 +93,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_d7ade5cc4a9564e6).
 
-- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L3938)
+- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4848)
 
-  **Call shape [`mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L3938):**
+  **Call shape [`mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4848):**
 
   ```lm2
   net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
@@ -107,11 +107,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_0ab316597d6a7642).
 
-- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L3636)
+- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4929)
 
   Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. Each additional service name query consists of a triplet - a record type (mdns_record_type_t), a name string pointer (const char*) and a name length (size_t). The list of variable arguments should be terminated with a record type of 0. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
 
-  **Call shape [`mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L3636):**
+  **Call shape [`mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4929):**
 
   ```lm2
   net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
@@ -123,11 +123,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_5571ffa97b189815).
 
-- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L3910)
+- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L4905)
 
   Send a variable multicast mDNS query answer to any question with variable number of records. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error.
 
-  **Call shape [`mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L3910):**
+  **Call shape [`mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L4905):**
 
   ```lm2
   net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -139,11 +139,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_981c2be807c5abac).
 
-- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L3770)
+- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L4737)
 
   Send a variable unicast mDNS query answer to any question with variable number of records to the given address. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. The record type and name should match the data from the query recieved. Returns 0 if success, or <0 if error.
 
-  **Call shape [`mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L3770):**
+  **Call shape [`mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L4737):**
 
   ```lm2
   net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -155,11 +155,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_2cc0bd03e586fe76).
 
-- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L3853)
+- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L4820)
 
   Receive unicast responses to a mDNS query sent with mdns_[multi]query_send, optionally filtering out any responses not matching the given query ID. Set the query ID to 0 to parse all responses, even if it is not matching the query ID set in a specific query. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
 
-  **Call shape [`mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L3853):**
+  **Call shape [`mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L4820):**
 
   ```lm2
   net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
@@ -171,11 +171,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_72f6900ad2547067).
 
-- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L3796)
+- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L4763)
 
   Send a multicast mDNS query on the given socket for the given service name. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
 
-  **Call shape [`mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L3796):**
+  **Call shape [`mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L4763):**
 
   ```lm2
   net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
@@ -187,11 +187,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_780cb7c04ca944dc).
 
-- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L3538)
+- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L4646)
 
   Parse an A record, returns the IPv4 address in the record
 
-  **Call shape [`mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L3538):**
+  **Call shape [`mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L4646):**
 
   ```lm2
   net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
@@ -203,11 +203,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_a74f2a5478d19ca2).
 
-- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L3598)
+- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L4665)
 
   Parse an AAAA record, returns the IPv6 address in the record
 
-  **Call shape [`mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L3598):**
+  **Call shape [`mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L4665):**
 
   ```lm2
   net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
@@ -219,11 +219,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_200d23e2526dfe95).
 
-- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L3579)
+- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L4605)
 
   Parse records functions
 
-  **Call shape [`mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L3579):**
+  **Call shape [`mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L4605):**
 
   ```lm2
   net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
@@ -235,11 +235,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_f136557c653d82f0).
 
-- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L3559)
+- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L4585)
 
   Parse a SRV record, returns the priority, weight, port and name in the record
 
-  **Call shape [`mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L3559):**
+  **Call shape [`mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L4585):**
 
   ```lm2
   net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
@@ -251,11 +251,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_3863965362d81c3a).
 
-- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L3519)
+- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L4627)
 
   Parse a TXT record, returns the number of key=value records parsed and stores the key-value pairs in the supplied buffer
 
-  **Call shape [`mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L3519):**
+  **Call shape [`mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L4627):**
 
   ```lm2
   net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
@@ -267,9 +267,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_d68661b4cf425fb7).
 
-- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4082)
+- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5147)
 
-  **Call shape [`mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4082):**
+  **Call shape [`mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5147):**
 
   ```lm2
   net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
@@ -281,9 +281,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bc34ebced1b41a21).
 
-- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L3666)
+- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L4991)
 
-  **Call shape [`mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L3666):**
+  **Call shape [`mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L4991):**
 
   ```lm2
   net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
@@ -301,9 +301,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `records` is an answer-record array and `record_count` its element count; the result reports the number of DNS records produced by the collection.
 
-- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L3441)
+- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L5134)
 
-  **Call shape [`mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L3441):**
+  **Call shape [`mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L5134):**
 
   ```lm2
   net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
@@ -333,11 +333,11 @@ The following methods operate on the selected family’s state and data.
 | `string_table`, `ref_offset`, `first_length`, `total_length` | String_table holds DNS-name positions; ref_offset supplies a packet reference. First_length and total_length describe the first label and remaining name in bytes. |
 | `val` | Htons/htonl writes val to data in network byte order; ntohs/ntohl reads a number from data. |
 
-- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L3880)
+- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L4875)
 
   Send a variable multicast mDNS announcement (as an unsolicited answer) with variable number of records.Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error. Use this on service startup to announce your instance to the local network.
 
-  **Call shape [`mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L3880):**
+  **Call shape [`mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L4875):**
 
   ```lm2
   net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -349,11 +349,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_a84d9e26160c5561).
 
-- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L3817)
+- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L4784)
 
   Recieve unicast responses to a DNS-SD sent with mdns_discovery_send. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
 
-  **Call shape [`mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L3817):**
+  **Call shape [`mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L4784):**
 
   ```lm2
   net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
@@ -365,11 +365,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_da7693767397058a).
 
-- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L3404)
+- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L4379)
 
   Send a multicast DNS-SD reqeuest on the given socket to discover available services. Returns 0 on success, or <0 if error.
 
-  **Call shape [`mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L3404):**
+  **Call shape [`mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L4379):**
 
   ```lm2
   net\discovery\mdns\mdns_discovery_send(input_sock)
@@ -381,11 +381,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_1a17c528ee5ca7a0).
 
-- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L3894)
+- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L4889)
 
   Send a variable multicast mDNS announcement. Use this on service end for removing the resource from the local network. The records must be identical to the according announcement.
 
-  **Call shape [`mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L3894):**
+  **Call shape [`mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L4889):**
 
   ```lm2
   net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -397,9 +397,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_7d9b2d5a0eda1c06).
 
-- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L3962)
+- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5122)
 
-  **Call shape [`mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L3962):**
+  **Call shape [`mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5122):**
 
   ```lm2
   net\discovery\mdns\mdns_htonl(input_data input_val)
@@ -411,9 +411,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bc9e0d8a3104f2cc).
 
-- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L3950)
+- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5110)
 
-  **Call shape [`mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L3950):**
+  **Call shape [`mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5110):**
 
   ```lm2
   net\discovery\mdns\mdns_htons(input_data input_val)
@@ -425,9 +425,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_d424090b5ccc1ee0).
 
-- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L3712)
+- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L4679)
 
-  **Call shape [`mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L3712):**
+  **Call shape [`mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L4679):**
 
   ```lm2
   net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
@@ -439,9 +439,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_ea92f8e9c5dd89c4).
 
-- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L3382)
+- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L4367)
 
-  **Call shape [`mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L3382):**
+  **Call shape [`mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L4367):**
 
   ```lm2
   net\discovery\mdns\mdns_ntohl(input_data)
@@ -453,11 +453,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_378426872175fead).
 
-- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L3373)
+- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L4358)
 
   Implementations
 
-  **Call shape [`mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L3373):**
+  **Call shape [`mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L4358):**
 
   ```lm2
   net\discovery\mdns\mdns_ntohs(input_data)
@@ -469,11 +469,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_37a84d2fbf02d1ca).
 
-- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L3829)
+- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L4796)
 
   Listen for incoming multicast DNS-SD and mDNS query requests. The socket should have been opened on port MDNS_PORT using one of the mdns open or setup socket functions. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of queries parsed.
 
-  **Call shape [`mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L3829):**
+  **Call shape [`mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L4796):**
 
   ```lm2
   net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
@@ -485,11 +485,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_46072de6decf85ed).
 
-- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3362)
+- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5189)
 
   mDNS/DNS-SD public API
 
-  **Call shape [`mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3362):**
+  **Call shape [`mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5189):**
 
   ```lm2
   net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
@@ -501,11 +501,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_1f6234831ce23796).
 
-- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3351)
+- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5203)
 
   Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
-  **Call shape [`mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3351):**
+  **Call shape [`mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5203):**
 
   ```lm2
   net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
@@ -517,11 +517,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_8717cb23910b640f).
 
-- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L3464)
+- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L4531)
 
   Compare if two strings are equal. If the strings are equal it returns >0 and the offset variables are updated to the end of the corresponding strings. If the strings are not equal it returns 0 and the offset variables are NOT updated.
 
-  **Call shape [`mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L3464):**
+  **Call shape [`mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L4531):**
 
   ```lm2
   net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
@@ -533,11 +533,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_8e59e636acd9c41b).
 
-- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L3483)
+- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L4550)
 
   Internal functions
 
-  **Call shape [`mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L3483):**
+  **Call shape [`mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L4550):**
 
   ```lm2
   net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
@@ -549,9 +549,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_642a96e44e5c447d).
 
-- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L3429)
+- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L4494)
 
-  **Call shape [`mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L3429):**
+  **Call shape [`mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L4494):**
 
   ```lm2
   net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
@@ -563,9 +563,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_884a7667dd951244).
 
-- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L3982)
+- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L5011)
 
-  **Call shape [`mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L3982):**
+  **Call shape [`mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L5011):**
 
   ```lm2
   net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
@@ -577,9 +577,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_b09883d699f0366e).
 
-- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L4069)
+- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L5098)
 
-  **Call shape [`mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L4069):**
+  **Call shape [`mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L5098):**
 
   ```lm2
   net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
@@ -591,9 +591,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_bed42eb848210876).
 
-- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L3497)
+- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L4508)
 
-  **Call shape [`mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L3497):**
+  **Call shape [`mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L4508):**
 
   ```lm2
   net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
@@ -605,9 +605,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_32f779f0e904eadb).
 
-- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L4113)
+- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5178)
 
-  **Call shape [`mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L4113):**
+  **Call shape [`mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5178):**
 
   ```lm2
   net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
@@ -619,9 +619,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_402df844843cc741).
 
-- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L4102)
+- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5167)
 
-  **Call shape [`mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L4102):**
+  **Call shape [`mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5167):**
 
   ```lm2
   net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
@@ -633,9 +633,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_86c71b9670a73bb6).
 
-- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L3730)
+- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L4697)
 
-  **Call shape [`mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L3730):**
+  **Call shape [`mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L4697):**
 
   ```lm2
   net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
@@ -657,8 +657,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_network_extra_mdns_readonly_void_1a744a92d1: data
-        return: c.uint16_t
+        const_void_ptr: data
+        return: uint16_t
         run:
             return: net\discovery\mdns_ntohs(data)
 ```
@@ -675,7 +675,7 @@ Conditions of this example:
 
 The check expects the native result: `4660`.
 
-[LMX example](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/network_extra_mdns.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -688,9 +688,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `rawdata`, `size`, `offset` | The source DNS packet, its byte size and the next name-label offset. |
 | `val` | A label length/type byte; is_string_ref tests whether it denotes a compressed reference. |
 
-- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L3612)
+- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L4564)
 
-  **Call shape [`mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L3612):**
+  **Call shape [`mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L4564):**
 
   ```lm2
   net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
@@ -702,9 +702,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_2c56395c37e49ceb).
 
-- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L3392)
+- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5233)
 
-  **Call shape [`mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L3392):**
+  **Call shape [`mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5233):**
 
   ```lm2
   net\discovery\mdns\mdns_is_string_ref(input_val)
@@ -722,11 +722,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `sock` is the mDNS socket to close.
 
-- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L3413)
+- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L4388)
 
   Close a socket opened with mdns_socket_open_ipv4 and mdns_socket_open_ipv6.
 
-  **Call shape [`mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L3413):**
+  **Call shape [`mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L4388):**
 
   ```lm2
   net\discovery\mdns\mdns_socket_close(input_sock)
@@ -744,11 +744,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 `sock` is an open socket; `saddr` supplies the local IPv4/IPv6 address for mDNS multicast configuration.
 
-- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3698)
+- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L4945)
 
   Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
-  **Call shape [`mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L3698):**
+  **Call shape [`mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L4945):**
 
   ```lm2
   net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
@@ -760,11 +760,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_mdns.md#method-capi_f95f9e332768de1b).
 
-- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3682)
+- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L4961)
 
   Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
-  **Call shape [`mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L3682):**
+  **Call shape [`mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L4961):**
 
   ```lm2
   net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)

@@ -4,6 +4,7 @@ C99Help_geospatial_minmea:
     []char: component "geospatial:minmea"
     []char: revision "2026-12-06"
     []char: adapterFile "geo.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/geospatial_minmea.lmx"
     []char: methodGuide "help/geospatial_minmea.md#method-capi_5c12e8e371fabc52"
     Brief:
@@ -40,7 +41,7 @@ C99Help_geospatial_minmea:
     ---
     Examples:
         usage:
-            c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
+            @geo\minmea\const_struct_minmea_float: f
             return: float
             run:
                 return: geo\minmea_tofloat(f)
@@ -53,10 +54,10 @@ C99Help_geospatial_minmea:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Convert value 25 with scale 10 to 2.5."
         behavior:
-            c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
+            @geo\minmea\const_struct_minmea_float: f
             return: int
             check:
-                c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: input00_00 f
+                @geo\minmea\const_struct_minmea_float: input00_00 f
                 float: actual00 C99Help_geospatial_minmea\Examples\usage\run(input00_00)
                 if: actual00 != (2.5)
                     return: 0

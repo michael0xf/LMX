@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| GeographicLib C | [Справка](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L1734) | Прямая и обратная геодезические задачи на инициализированном эллипсоиде. |
-| H3 | [Справка](../../docs/core_catalog/bindings/geospatial_h3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L2296) | H3 индексирует положения на иерархической шестиугольной сетке. |
-| minmea | [Справка](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3300) | Разбор навигационных сообщений NMEA и преобразование полученных значений с фиксированной точкой в числа с плавающей точкой. |
-| rtree.c | [Справка](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3580) | Индексирование прямоугольников вдоль координатных осей и поиск их пересечений. |
-| Shapelib | [Справка](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3789) | Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы. |
+| GeographicLib C | [Справка](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L1994) | Прямая и обратная геодезические задачи на инициализированном эллипсоиде. |
+| H3 | [Справка](../../docs/core_catalog/bindings/geospatial_h3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L2646) | H3 индексирует положения на иерархической шестиугольной сетке. |
+| minmea | [Справка](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L3750) | Разбор навигационных сообщений NMEA и преобразование полученных значений с фиксированной точкой в числа с плавающей точкой. |
+| rtree.c | [Справка](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L4160) | Индексирование прямоугольников вдоль координатных осей и поиск их пересечений. |
+| Shapelib | [Справка](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/geo.lm2#L4449) | Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы. |
 
 ## Связанные группы
 
@@ -45,7 +45,7 @@
 | `plat2`, `plon2`, `pazi2`, `ps12`, `pm12`, `pM12`, `pM21`, `pS12` | Выходные координаты/азимут, расстояние и приведённая длина в метрах, масштабы и площадь в m². |
 | `pA`, `pP` | Выходные площадь в m² и периметр в метрах. |
 
-- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2400)
+- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2826)
 
   **Фрагмент исходного примера:**
 
@@ -67,7 +67,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2400):**
+  **Форма вызова [`radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2826):**
 
   ```lm2
   geo\h3\radsToDegs(input_radians)
@@ -79,7 +79,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_18a4a69943cea89d).
 
-- [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2391)
+- [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2817)
 
   **Фрагмент исходного примера:**
 
@@ -101,7 +101,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2391):**
+  **Форма вызова [`degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2817):**
 
   ```lm2
   geo\h3\degsToRads(input_degrees)
@@ -113,7 +113,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_3932e2695b69a859).
 
-- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2766)
+- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3176)
 
   **Фрагмент исходного примера:**
 
@@ -134,7 +134,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2766):**
+  **Форма вызова [`cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3176):**
 
   ```lm2
   geo\h3\cellToLatLng(input_h3 input_g)
@@ -146,7 +146,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_a55975fb79c71cfe).
 
-- [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L1831)
+- [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2078)
 
   Решите прямую геодезическую задачу.
 
@@ -162,7 +162,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L1831):**
+  **Форма вызова [`geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2078):**
 
   ```lm2
   geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
@@ -174,11 +174,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_0c21c2a7b33f129b).
 
-- [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2117)
+- [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2420)
 
   Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи.
 
-  **Форма вызова [`geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2117):**
+  **Форма вызова [`geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2420):**
 
   ```lm2
   geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
@@ -190,13 +190,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_56093e955659ac4e).
 
-- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L1991)
+- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2176)
 
   Общая прямая геодезическая задача.
 
   **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
-  **Форма вызова [`geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L1991):**
+  **Форма вызова [`geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2176):**
 
   ```lm2
   geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -208,11 +208,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_ff5d23aa23cd4fa2).
 
-- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2197)
+- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2477)
 
   Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи, заданной либо расстоянием, либо длиной дуги.
 
-  **Форма вызова [`geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2197):**
+  **Форма вызова [`geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2477):**
 
   ```lm2
   geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
@@ -224,13 +224,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_a095513452939bb2).
 
-- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L1951)
+- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2136)
 
   Общий обратный геодезический расчет.
 
   **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
-  **Форма вызова [`geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L1951):**
+  **Форма вызова [`geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2136):**
 
   ```lm2
   geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -242,7 +242,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_526003efb9fc7595).
 
-- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2054)
+- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2363)
 
   function общего положения.
 
@@ -267,7 +267,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2054):**
+  **Форма вызова [`geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2363):**
 
   ```lm2
   geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -279,11 +279,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_d523970b980f6516).
 
-- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2231)
+- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2519)
 
   Укажите положение точки 3 либо по расстоянию, либо по длине дуги.
 
-  **Форма вызова [`geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2231):**
+  **Форма вызова [`geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2519):**
 
   ```lm2
   geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
@@ -295,7 +295,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_6d51b443b7581cfe).
 
-- [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2090)
+- [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2378)
 
   Инициализируйте object geod_geodesic.
 
@@ -318,7 +318,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-  **Форма вызова [`geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2090):**
+  **Форма вызова [`geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2378):**
 
   ```lm2
   geo\geodesic\geod_init(input_g input_a input_f)
@@ -330,7 +330,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_aa25a8704ef3bb24).
 
-- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L1855)
+- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2102)
 
   Решите обратную геодезическую задачу.
 
@@ -346,7 +346,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L1855):**
+  **Форма вызова [`geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2102):**
 
   ```lm2
   geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
@@ -358,11 +358,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_1ddf2392ac9cac68).
 
-- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2143)
+- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446)
 
   Инициализируйте object geod_geodesicline с точки зрения обратной геодезической задачи.
 
-  **Форма вызова [`geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2143):**
+  **Форма вызова [`geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446):**
 
   ```lm2
   geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
@@ -374,11 +374,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_ca37107106eb5591).
 
-- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2166)
+- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2500)
 
   Инициализируйте object geod_geodesicline.
 
-  **Форма вызова [`geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2166):**
+  **Форма вызова [`geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2500):**
 
   ```lm2
   geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
@@ -390,11 +390,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_7596259e58406e18).
 
-- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L1872)
+- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2284)
 
   Добавьте ребро к многоугольнику или полилинии.
 
-  **Форма вызова [`geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L1872):**
+  **Форма вызова [`geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2284):**
 
   ```lm2
   geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
@@ -406,7 +406,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_27244952222eeab7).
 
-- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L1888)
+- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2300)
 
   Добавьте точку к многоугольнику или полилинии.
 
@@ -427,7 +427,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-  **Форма вызова [`geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L1888):**
+  **Форма вызова [`geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2300):**
 
   ```lm2
   geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
@@ -439,11 +439,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_80429e3911b491b0).
 
-- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L1744)
+- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2551)
 
   Очистите многоугольник, позволяя начать новый многоугольник.
 
-  **Форма вызова [`geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L1744):**
+  **Форма вызова [`geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2551):**
 
   ```lm2
   geo\geodesic\geod_polygon_clear(input_p)
@@ -455,7 +455,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_d7459d3e8916986e).
 
-- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L1917)
+- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2267)
 
   Возвращает результаты для многоугольника.
 
@@ -483,7 +483,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L1917):**
+  **Форма вызова [`geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2267):**
 
   ```lm2
   geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
@@ -495,7 +495,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_3b3aaeb3065dffda).
 
-- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2251)
+- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539)
 
   Инициализируйте object geod_polygon.
 
@@ -519,7 +519,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Числовые строки в stdin; форматы аргументов описаны в комментарии исходника.
 
-  **Форма вызова [`geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2251):**
+  **Форма вызова [`geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539):**
 
   ```lm2
   geo\geodesic\geod_polygon_init(input_p input_polylinep)
@@ -531,14 +531,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_8080e962e56ab2a9).
 
-- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L1775)
+- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2207)
 
   Возвращает результаты, предполагая, что предварительная конечная контрольная точка добавлена через азимут и расстояние; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addedge() и geod_polygon_compute().
 
   **Результат:** количество очков.
   ********************************************************************
 
-  **Форма вызова [`geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L1775):**
+  **Форма вызова [`geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2207):**
 
   ```lm2
   geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
@@ -550,13 +550,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_9f42006a5ac78ac8).
 
-- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L1806)
+- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2238)
 
   Возвращает результаты, предполагая, что добавлена предварительная финальная контрольная точка; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addpoint() и geod_polygon_compute().
 
   **Результат:** количество очков.
 
-  **Форма вызова [`geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L1806):**
+  **Форма вызова [`geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2238):**
 
   ```lm2
   geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
@@ -568,7 +568,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_b1ad9400e99ac427).
 
-- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2012)
+- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2053)
 
   Простой интерфейс для вычисления площади геодезического многоугольника.
 
@@ -589,7 +589,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2012):**
+  **Форма вызова [`geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2053):**
 
   ```lm2
   geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
@@ -601,7 +601,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_5d48fa951877e053).
 
-- [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2075)
+- [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2321)
 
   Вычислите положение по geod_geodesicline.
 
@@ -621,7 +621,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2075):**
+  **Форма вызова [`geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2321):**
 
   ```lm2
   geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
@@ -633,11 +633,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_d166686d72f355ea).
 
-- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2212)
+- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2393)
 
   Укажите положение точки 3 с точки зрения расстояния.
 
-  **Форма вызова [`geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2212):**
+  **Форма вызова [`geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2393):**
 
   ```lm2
   geo\geodesic\geod_setdistance(input_l input_s13)
@@ -649,7 +649,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_9ede2e257a1b2a28).
 
-- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3013)
+- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3554)
 
   **Фрагмент исходного примера:**
 
@@ -671,7 +671,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3013):**
+  **Форма вызова [`latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3554):**
 
   ```lm2
   geo\h3\latLngToCell(input_g input_res input_out)
@@ -683,7 +683,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_d81ed50642d3e02d).
 
-- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3331)
+- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L4022)
 
   Преобразуйте необработанную координату в значение DD.DDD...  с плавающей запятой. Возвращает NaN для значений "unknown".
 
@@ -707,7 +707,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3331):**
+  **Форма вызова [`minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L4022):**
 
   ```lm2
   geo\minmea\minmea_tocoord(input_f)
@@ -719,9 +719,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_d7ad54cddeb8a504).
 
-- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2777)
+- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3187)
 
-  **Форма вызова [`vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L2777):**
+  **Форма вызова [`vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3187):**
 
   ```lm2
   geo\h3\vertexToLatLng(input_vertex input_point)
@@ -757,7 +757,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -771,7 +771,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
+        @geo\geodesic\const_struct_geod_geodesic: g
         double: lat1
         double: lon1
         double: lat2
@@ -783,7 +783,7 @@ Examples:
         @double: pM12
         @double: pM21
         @double: pS12
-        return: c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3
+        return: geo\geodesic\double_GEOD_DLL
         run:
             return: geo\geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
 ```
@@ -813,7 +813,7 @@ Examples:
 | --- | --- |
 | Read the native double written through ps12. | `0.0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L98) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L128)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L99) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L129)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -869,11 +869,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_f530265a350a0308).
 
-- [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L3633)
+- [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4199)
 
   rtree_search выполняет поиск в дереве и перебирает каждый элемент, пересекающий предоставленный прямоугольник.
 
-  **Форма вызова [`rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L3633):**
+  **Форма вызова [`rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4199):**
 
   ```lm2
   geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -885,9 +885,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_56aedb6d5e9b2e25).
 
-- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L4436)
+- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5266)
 
-  **Форма вызова [`SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L4436):**
+  **Форма вызова [`SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5266):**
 
   ```lm2
   geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -911,7 +911,7 @@ R-tree отбирает объекты по пересечению их прям
 | `out`, `gb`, `originDestination`, `edges`, `size` | Места для результата: границы, пары ячеек, рёбра или число необходимых элементов. |
 | `h3Set`, `numHexes` | Массив ячеек и число элементов при восстановлении границы набора. |
 
-- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2683)
+- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3093)
 
   **Фрагмент исходного примера:**
 
@@ -933,7 +933,7 @@ R-tree отбирает объекты по пересечению их прям
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2683):**
+  **Форма вызова [`cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3093):**
 
   ```lm2
   geo\h3\cellToBoundary(input_h3 input_gp)
@@ -945,7 +945,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_8a2a8688257b6f2e).
 
-- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2430)
+- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2840)
 
   **Фрагмент исходного примера:**
 
@@ -967,7 +967,7 @@ R-tree отбирает объекты по пересечению их прям
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2430):**
+  **Форма вызова [`cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2840):**
 
   ```lm2
   geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
@@ -979,9 +979,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_bba38623cb312db4).
 
-- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L2967)
+- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3526)
 
-  **Форма вызова [`cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L2967):**
+  **Форма вызова [`cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3526):**
 
   ```lm2
   geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
@@ -993,9 +993,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_753a9c285912854e).
 
-- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3161)
+- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3587)
 
-  **Форма вызова [`destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3161):**
+  **Форма вызова [`destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3587):**
 
   ```lm2
   geo\h3\destroyLinkedMultiPolygon(input_polygon)
@@ -1007,7 +1007,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_9ee9eb243831f7d9).
 
-- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2672)
+- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3082)
 
   **Фрагмент исходного примера:**
 
@@ -1029,7 +1029,7 @@ R-tree отбирает объекты по пересечению их прям
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2672):**
+  **Форма вызова [`directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3082):**
 
   ```lm2
   geo\h3\directedEdgeToBoundary(input_edge input_gb)
@@ -1041,9 +1041,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_39b7c8592f8646ad).
 
-- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2695)
+- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L3105)
 
-  **Форма вызова [`directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2695):**
+  **Форма вызова [`directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L3105):**
 
   ```lm2
   geo\h3\directedEdgeToCells(input_edge input_originDestination)
@@ -1055,9 +1055,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_221d20f1c61f282c).
 
-- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L2706)
+- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3116)
 
-  **Форма вызова [`getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L2706):**
+  **Форма вызова [`getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3116):**
 
   ```lm2
   geo\h3\getDirectedEdgeDestination(input_edge input_out)
@@ -1069,9 +1069,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_50729cf5a7c770b4).
 
-- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L2712)
+- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3122)
 
-  **Форма вызова [`getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L2712):**
+  **Форма вызова [`getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3122):**
 
   ```lm2
   geo\h3\getDirectedEdgeOrigin(input_edge input_out)
@@ -1083,9 +1083,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_b0cec00ece02e716).
 
-- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L2369)
+- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3599)
 
-  **Форма вызова [`greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L2369):**
+  **Форма вызова [`greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3599):**
 
   ```lm2
   geo\h3\greatCircleDistanceKm(input_a input_b)
@@ -1097,9 +1097,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_76877a60f679d8ff).
 
-- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L2375)
+- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3605)
 
-  **Форма вызова [`greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L2375):**
+  **Форма вызова [`greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3605):**
 
   ```lm2
   geo\h3\greatCircleDistanceM(input_a input_b)
@@ -1111,9 +1111,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_23d24954330c976f).
 
-- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L2381)
+- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3611)
 
-  **Форма вызова [`greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L2381):**
+  **Форма вызова [`greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3611):**
 
   ```lm2
   geo\h3\greatCircleDistanceRads(input_a input_b)
@@ -1125,9 +1125,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_bee0d31ea285f2ba).
 
-- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2314)
+- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2704)
 
-  **Форма вызова [`isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2314):**
+  **Форма вызова [`isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2704):**
 
   ```lm2
   geo\h3\isValidDirectedEdge(input_edge)
@@ -1139,9 +1139,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_ca90ebd573a554e3).
 
-- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2904)
+- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3463)
 
-  **Форма вызова [`maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2904):**
+  **Форма вызова [`maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3463):**
 
   ```lm2
   geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
@@ -1153,9 +1153,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_184917989a2e6a8e).
 
-- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2919)
+- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3478)
 
-  **Форма вызова [`maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2919):**
+  **Форма вызова [`maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3478):**
 
   ```lm2
   geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
@@ -1167,9 +1167,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_c219833ef68684a4).
 
-- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L2729)
+- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3139)
 
-  **Форма вызова [`originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L2729):**
+  **Форма вызова [`originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3139):**
 
   ```lm2
   geo\h3\originToDirectedEdges(input_origin input_edges)
@@ -1181,9 +1181,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_e0a76693bbd8bf53).
 
-- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L2888)
+- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3447)
 
-  **Форма вызова [`polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L2888):**
+  **Форма вызова [`polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3447):**
 
   ```lm2
   geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
@@ -1195,9 +1195,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_e050cc2764f77753).
 
-- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2937)
+- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3431)
 
-  **Форма вызова [`polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L2937):**
+  **Форма вызова [`polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3431):**
 
   ```lm2
   geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
@@ -1209,9 +1209,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_1db77bd830cba99e).
 
-- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2718)
+- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3128)
 
-  **Форма вызова [`reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2718):**
+  **Форма вызова [`reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3128):**
 
   ```lm2
   geo\h3\reverseDirectedEdge(input_edge input_out)
@@ -1223,11 +1223,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_fc3faceedced63bf).
 
-- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L3737)
+- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4288)
 
   rtree_rect возвращает MBR.
 
-  **Форма вызова [`rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L3737):**
+  **Форма вызова [`rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4288):**
 
   ```lm2
   geo\rtree\rtree_rect(input_tr input_min input_max)
@@ -1248,9 +1248,9 @@ R-tree отбирает объекты по пересечению их прям
 | `vertex`, `edge`, `v1`, `v2` | Индекс вершины/ребра или номера вершин при переходе между представлениями. |
 | `out`, `vertexes` | Место для индекса вершины или массива вершин ячейки. |
 
-- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2587)
+- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2997)
 
-  **Форма вызова [`cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2587):**
+  **Форма вызова [`cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2997):**
 
   ```lm2
   geo\h3\cellToVertex(input_origin input_vertexNum input_out)
@@ -1262,9 +1262,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_3afc2e979db3e655).
 
-- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2740)
+- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3150)
 
-  **Форма вызова [`cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2740):**
+  **Форма вызова [`cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3150):**
 
   ```lm2
   geo\h3\cellToVertexes(input_origin input_vertexes)
@@ -1276,9 +1276,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_64e6a615579121e0).
 
-- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2754)
+- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3164)
 
-  **Форма вызова [`edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L2754):**
+  **Форма вызова [`edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3164):**
 
   ```lm2
   geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
@@ -1290,9 +1290,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_72b0185b62bb82c8).
 
-- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2357)
+- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2747)
 
-  **Форма вызова [`isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2357):**
+  **Форма вызова [`isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2747):**
 
   ```lm2
   geo\h3\isValidVertex(input_vertex)
@@ -1316,9 +1316,9 @@ R-tree отбирает объекты по пересечению их прям
 | `k` | Радиус окрестности в числе шагов по сетке, а не физических единицах. |
 | `out`, `length`, `distance`, `distances` | Места для результата; суффикс Km/M/Rads определяет единицы, площади используют их квадрат, grid-distance — число шагов. |
 
-- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3112)
+- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3368)
 
-  **Форма вызова [`getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3112):**
+  **Форма вызова [`getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3368):**
 
   ```lm2
   geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
@@ -1330,9 +1330,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_aea13d36c02cf902).
 
-- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3106)
+- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3362)
 
-  **Форма вызова [`getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3106):**
+  **Форма вызова [`getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3362):**
 
   ```lm2
   geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
@@ -1344,9 +1344,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_0ef3b135ec9247be).
 
-- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L2815)
+- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3241)
 
-  **Форма вызова [`edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L2815):**
+  **Форма вызова [`edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3241):**
 
   ```lm2
   geo\h3\edgeLengthRads(input_edge input_length)
@@ -1358,9 +1358,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_7a345aaa22f0f387).
 
-- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L2809)
+- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3235)
 
-  **Форма вызова [`edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L2809):**
+  **Форма вызова [`edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3235):**
 
   ```lm2
   geo\h3\edgeLengthM(input_edge input_length)
@@ -1372,9 +1372,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_54ac056232976556).
 
-- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L2803)
+- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3229)
 
-  **Форма вызова [`edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L2803):**
+  **Форма вызова [`edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3229):**
 
   ```lm2
   geo\h3\edgeLengthKm(input_edge input_length)
@@ -1386,9 +1386,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_125de1f9af5be43f).
 
-- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L2826)
+- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3252)
 
-  **Форма вызова [`cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L2826):**
+  **Форма вызова [`cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3252):**
 
   ```lm2
   geo\h3\cellAreaKm2(input_h input_out)
@@ -1400,9 +1400,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_3e51d32ced145ca7).
 
-- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L2832)
+- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3258)
 
-  **Форма вызова [`cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L2832):**
+  **Форма вызова [`cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3258):**
 
   ```lm2
   geo\h3\cellAreaM2(input_h input_out)
@@ -1414,9 +1414,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_333076c0a581afb8).
 
-- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L2838)
+- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3264)
 
-  **Форма вызова [`cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L2838):**
+  **Форма вызова [`cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3264):**
 
   ```lm2
   geo\h3\cellAreaRads2(input_h input_out)
@@ -1428,9 +1428,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_2103ceac69c8bbee).
 
-- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3094)
+- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3350)
 
-  **Форма вызова [`getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3094):**
+  **Форма вызова [`getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3350):**
 
   ```lm2
   geo\h3\getHexagonAreaAvgKm2(input_res input_out)
@@ -1442,9 +1442,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_8ab747714572200e).
 
-- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3100)
+- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3356)
 
-  **Форма вызова [`getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3100):**
+  **Форма вызова [`getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3356):**
 
   ```lm2
   geo\h3\getHexagonAreaAvgM2(input_res input_out)
@@ -1456,9 +1456,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_89ee8c7c1488fff2).
 
-- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2603)
+- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L3013)
 
-  **Форма вызова [`gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2603):**
+  **Форма вызова [`gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L3013):**
 
   ```lm2
   geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
@@ -1470,9 +1470,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_df231f6cd707e666).
 
-- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2611)
+- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L3021)
 
-  **Форма вызова [`gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2611):**
+  **Форма вызова [`gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L3021):**
 
   ```lm2
   geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
@@ -1484,9 +1484,9 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_b1ac80c3058d483a).
 
-- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2619)
+- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3029)
 
-  **Форма вызова [`gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2619):**
+  **Форма вызова [`gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3029):**
 
   ```lm2
   geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
@@ -1498,7 +1498,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_2f19d7530c33aa03).
 
-- [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2457)
+- [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2881)
 
   **Фрагмент исходного примера:**
 
@@ -1520,7 +1520,7 @@ R-tree отбирает объекты по пересечению их прям
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2457):**
+  **Форма вызова [`gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2881):**
 
   ```lm2
   geo\h3\gridDistance(input_origin input_h3 input_distance)
@@ -1546,11 +1546,11 @@ R-tree отбирает объекты по пересечению их прям
 | `data` | Пользовательские данные элемента, связываемые с его границами. |
 | `iter`, `compare`, `clone`, `free`, `udata` | Callback обхода, сравнения, копирования и освобождения элементов с пользовательскими данными. |
 
-- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L3600)
+- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4335)
 
   rtree_clone мгновенно копирует btree.
 
-  **Форма вызова [`rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L3600):**
+  **Форма вызова [`rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4335):**
 
   ```lm2
   geo\rtree\rtree_clone(input_tr)
@@ -1562,11 +1562,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_e17f29fd21dfb122).
 
-- [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L3589)
+- [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4324)
 
   rtree_count возвращает количество элементов в дереве.
 
-  **Форма вызова [`rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L3589):**
+  **Форма вызова [`rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4324):**
 
   ```lm2
   geo\rtree\rtree_count(input_tr)
@@ -1578,11 +1578,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_d9aef1298360f406).
 
-- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L3679)
+- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4253)
 
   rtree_delete удаляет элемент из дерева.
 
-  **Форма вызова [`rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L3679):**
+  **Форма вызова [`rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4253):**
 
   ```lm2
   geo\rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -1594,11 +1594,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_7a3095ca44af00de).
 
-- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L3711)
+- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4236)
 
   rtree_delete_with_comparator удаляет элемент из дерева. При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется сравнение его данных с предоставленными данными с помощью function сравнения. Первый найденный элемент удаляется.
 
-  **Форма вызова [`rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L3711):**
+  **Форма вызова [`rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4236):**
 
   ```lm2
   geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -1610,11 +1610,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_884a07bfa7f092bb).
 
-- [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L3609)
+- [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4344)
 
   rtree_free освобождает rtree
 
-  **Форма вызова [`rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L3609):**
+  **Форма вызова [`rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4344):**
 
   ```lm2
   geo\rtree\rtree_free(input_tr)
@@ -1626,11 +1626,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_249f3d97d609fe05).
 
-- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L3688)
+- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4262)
 
   rtree_insert вставляет элемент в дерево.
 
-  **Форма вызова [`rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L3688):**
+  **Форма вызова [`rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4262):**
 
   ```lm2
   geo\rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -1642,11 +1642,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_4d096ee227d83779).
 
-- [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L3760)
+- [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4313)
 
   rtree_new возвращает новое дерево.
 
-  **Форма вызова [`rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L3760):**
+  **Форма вызова [`rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4313):**
 
   ```lm2
   geo\rtree\rtree_new()
@@ -1658,11 +1658,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_ccc9036738a89c4a).
 
-- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L3750)
+- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4181)
 
   rtree_new возвращает новое дерево с использованием специального allocator.
 
-  **Форма вызова [`rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L3750):**
+  **Форма вызова [`rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4181):**
 
   ```lm2
   geo\rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -1674,11 +1674,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_5fe0027fb179e342).
 
-- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L3615)
+- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4350)
 
   устарел
 
-  **Форма вызова [`rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L3615):**
+  **Форма вызова [`rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4350):**
 
   ```lm2
   geo\rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -1690,11 +1690,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_2a90151301899328).
 
-- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L3647)
+- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4213)
 
   rtree_scan перебирает каждый элемент в дереве.
 
-  **Форма вызова [`rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L3647):**
+  **Форма вызова [`rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4213):**
 
   ```lm2
   geo\rtree\rtree_scan(input_tr input_iter input_udata)
@@ -1706,11 +1706,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_06279c98eef81c4c).
 
-- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L3662)
+- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4303)
 
   rtree_set_item_callbacks устанавливает клон элемента и бесплатные callback, которые будут вызываться внутри rtree при вставке и удалении элементов.
 
-  **Форма вызова [`rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L3662):**
+  **Форма вызова [`rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4303):**
 
   ```lm2
   geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -1722,11 +1722,11 @@ R-tree отбирает объекты по пересечению их прям
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_28d05c0f42570c11).
 
-- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L3723)
+- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4274)
 
   rtree_set_udata устанавливает пользовательские данные.
 
-  **Форма вызова [`rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L3723):**
+  **Форма вызова [`rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4274):**
 
   ```lm2
   geo\rtree\rtree_set_udata(input_tr input_udata)
@@ -1748,7 +1748,7 @@ R-tree отбирает объекты по пересечению их прям
 ```lm2
 Examples:
     usage:
-        c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6: tr
+        @geo\rtree\const_struct_rtree: tr
         return: size_t
         run:
             return: geo\rtree_count(tr)
@@ -1767,7 +1767,7 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1782,9 +1782,9 @@ Examples:
 | `pValue`, `bIsDeleted`, `panMap` | Значение поля, признак удалённой записи и перестановка полей. |
 | `pszDBFFile`, `pszFilename`, `pszAccess`, `pszCodePage`, `psHooks` | Файл, режим доступа, кодовая страница и callback файлового ввода-вывода. |
 
-- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4121)
+- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4935)
 
-  **Форма вызова [`DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4121):**
+  **Форма вызова [`DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4935):**
 
   ```lm2
   geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
@@ -1796,9 +1796,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_5972e37d939055b3).
 
-- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4216)
+- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L5046)
 
-  **Форма вызова [`DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4216):**
+  **Форма вызова [`DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L5046):**
 
   ```lm2
   geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
@@ -1810,7 +1810,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_118b2ecd01496d0c).
 
-- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L3911)
+- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4741)
 
   **Фрагмент исходного примера:**
 
@@ -1832,7 +1832,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L3911):**
+  **Форма вызова [`DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4741):**
 
   ```lm2
   geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
@@ -1844,9 +1844,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_e62ed04d199d72a8).
 
-- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L3929)
+- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4759)
 
-  **Форма вызова [`DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L3929):**
+  **Форма вызова [`DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4759):**
 
   ```lm2
   geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -1858,9 +1858,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_6311a53e49a54560).
 
-- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L3983)
+- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4813)
 
-  **Форма вызова [`DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L3983):**
+  **Форма вызова [`DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4813):**
 
   ```lm2
   geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -1872,7 +1872,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_f2143ce33fd2ba06).
 
-- [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L3796)
+- [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4476)
 
   **Фрагмент исходного примера:**
 
@@ -1894,7 +1894,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L3796):**
+  **Форма вызова [`DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4476):**
 
   ```lm2
   geo\shapelib\DBFClose(input_hDBF)
@@ -1906,7 +1906,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_69b74a21db160888).
 
-- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L3881)
+- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4711)
 
   **Фрагмент исходного примера:**
 
@@ -1928,7 +1928,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L3881):**
+  **Форма вызова [`DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4711):**
 
   ```lm2
   geo\shapelib\DBFCreate(input_pszDBFFile)
@@ -1940,9 +1940,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_43432f4ea6b843f3).
 
-- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L3872)
+- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4702)
 
-  **Форма вызова [`DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L3872):**
+  **Форма вызова [`DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4702):**
 
   ```lm2
   geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
@@ -1954,9 +1954,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_1f800c34a0e6a274).
 
-- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4366)
+- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5157)
 
-  **Форма вызова [`DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4366):**
+  **Форма вызова [`DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5157):**
 
   ```lm2
   geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
@@ -1968,9 +1968,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_bbbc9d39eeb277e8).
 
-- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L3953)
+- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4783)
 
-  **Форма вызова [`DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L3953):**
+  **Форма вызова [`DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4783):**
 
   ```lm2
   geo\shapelib\DBFDeleteField(input_hDBF input_iField)
@@ -1990,7 +1990,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_9ad92e988e9cfd97).
 
-- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L3843)
+- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4603)
 
   **Фрагмент исходного примера:**
 
@@ -2012,7 +2012,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L3843):**
+  **Форма вызова [`DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4603):**
 
   ```lm2
   geo\shapelib\DBFGetFieldCount(input_psDBF)
@@ -2024,9 +2024,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_cf7b23ed3f7790a9).
 
-- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4205)
+- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L5035)
 
-  **Форма вызова [`DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4205):**
+  **Форма вызова [`DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L5035):**
 
   ```lm2
   geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
@@ -2038,7 +2038,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_d524bfcb5be7ea8c).
 
-- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4271)
+- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L5101)
 
   **Фрагмент исходного примера:**
 
@@ -2060,7 +2060,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4271):**
+  **Форма вызова [`DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L5101):**
 
   ```lm2
   geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
@@ -2072,7 +2072,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_dd4e9e59dd08320b).
 
-- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4228)
+- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L5058)
 
   **Фрагмент исходного примера:**
 
@@ -2094,7 +2094,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4228):**
+  **Форма вызова [`DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L5058):**
 
   ```lm2
   geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
@@ -2106,7 +2106,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_7dd94e292b6d6e8d).
 
-- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L3848)
+- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4608)
 
   **Фрагмент исходного примера:**
 
@@ -2128,7 +2128,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L3848):**
+  **Форма вызова [`DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4608):**
 
   ```lm2
   geo\shapelib\DBFGetRecordCount(input_psDBF)
@@ -2140,7 +2140,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_f8c7fffdff3fb2f1).
 
-- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4253)
+- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L5083)
 
   **Фрагмент исходного примера:**
 
@@ -2162,7 +2162,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4253):**
+  **Форма вызова [`DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L5083):**
 
   ```lm2
   geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
@@ -2174,7 +2174,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_1cd9ebcaca83029b).
 
-- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4239)
+- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L5069)
 
   **Фрагмент исходного примера:**
 
@@ -2196,7 +2196,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4239):**
+  **Форма вызова [`DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L5069):**
 
   ```lm2
   geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
@@ -2208,9 +2208,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_19f0b0ac9cd76dc8).
 
-- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4057)
+- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4887)
 
-  **Форма вызова [`DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4057):**
+  **Форма вызова [`DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4887):**
 
   ```lm2
   geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
@@ -2222,7 +2222,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_2ed6d5cb1774045e).
 
-- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L3861)
+- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4691)
 
   Обычно следует использовать только символы 254. Мы терпим 255 исторически.
 
@@ -2246,7 +2246,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L3861):**
+  **Форма вызова [`DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4691):**
 
   ```lm2
   geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
@@ -2258,9 +2258,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_5bac70c4629dca64).
 
-- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4353)
+- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5144)
 
-  **Форма вызова [`DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4353):**
+  **Форма вызова [`DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5144):**
 
   ```lm2
   geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
@@ -2272,9 +2272,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_ed7a8a5e03b1f371).
 
-- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4011)
+- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4841)
 
-  **Форма вызова [`DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4011):**
+  **Форма вызова [`DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4841):**
 
   ```lm2
   geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
@@ -2286,7 +2286,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_bfa5338d8e437c00).
 
-- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4024)
+- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4854)
 
   **Фрагмент исходного примера:**
 
@@ -2308,7 +2308,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4024):**
+  **Форма вызова [`DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4854):**
 
   ```lm2
   geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
@@ -2320,7 +2320,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_3510e59544563123).
 
-- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4037)
+- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4867)
 
   **Фрагмент исходного примера:**
 
@@ -2342,7 +2342,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4037):**
+  **Форма вызова [`DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4867):**
 
   ```lm2
   geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
@@ -2418,9 +2418,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_a6f5a02774453f3e).
 
-- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L3941)
+- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4771)
 
-  **Форма вызова [`DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L3941):**
+  **Форма вызова [`DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4771):**
 
   ```lm2
   geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
@@ -2432,9 +2432,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_0abc0284029bac60).
 
-- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4167)
+- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4981)
 
-  **Форма вызова [`DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4167):**
+  **Форма вызова [`DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4981):**
 
   ```lm2
   geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
@@ -2446,9 +2446,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_1f93d707183c4eb5).
 
-- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L3963)
+- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4793)
 
-  **Форма вызова [`DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L3963):**
+  **Форма вызова [`DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4793):**
 
   ```lm2
   geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
@@ -2460,9 +2460,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_623f678b414e0653).
 
-- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L3801)
+- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4481)
 
-  **Форма вызова [`DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L3801):**
+  **Форма вызова [`DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4481):**
 
   ```lm2
   geo\shapelib\DBFUpdateHeader(input_hDBF)
@@ -2474,7 +2474,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_3c5a2d8e9b7ed53a).
 
-- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4073)
+- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4997)
 
   **Фрагмент исходного примера:**
 
@@ -2496,7 +2496,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4073):**
+  **Форма вызова [`DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4997):**
 
   ```lm2
   geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
@@ -2508,7 +2508,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_b580c8c6eb4a9194).
 
-- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4137)
+- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4951)
 
   **Фрагмент исходного примера:**
 
@@ -2529,7 +2529,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4137):**
+  **Форма вызова [`DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4951):**
 
   ```lm2
   geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
@@ -2541,9 +2541,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_e5c0acacfee7701e).
 
-- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4153)
+- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
-  **Форма вызова [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4153):**
+  **Форма вызова [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967):**
 
   ```lm2
   geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
@@ -2555,7 +2555,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_9293fdbbd018212a).
 
-- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4089)
+- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4903)
 
   **Фрагмент исходного примера:**
 
@@ -2577,7 +2577,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4089):**
+  **Форма вызова [`DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4903):**
 
   ```lm2
   geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
@@ -2589,7 +2589,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_a1fb3a21a8baaaf0).
 
-- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4044)
+- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4874)
 
   **Фрагмент исходного примера:**
 
@@ -2611,7 +2611,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4044):**
+  **Форма вызова [`DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4874):**
 
   ```lm2
   geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
@@ -2623,7 +2623,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_e04316de78b858f3).
 
-- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4105)
+- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4919)
 
   **Фрагмент исходного примера:**
 
@@ -2645,7 +2645,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4105):**
+  **Форма вызова [`DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4919):**
 
   ```lm2
   geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
@@ -2657,9 +2657,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_3a6e4069fc0c46fe).
 
-- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L3997)
+- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4827)
 
-  **Форма вызова [`DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L3997):**
+  **Форма вызова [`DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4827):**
 
   ```lm2
   geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
@@ -2681,7 +2681,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
+        geo\shapelib\const_DBFHandle: psDBF
         return: int
         run:
             return: geo\DBFGetFieldCount(psDBF)
@@ -2699,7 +2699,7 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2714,9 +2714,9 @@ Examples:
 | `nShapeType`, `nSHPType`, `iShape`, `nShapeId`, `panShapeId` | Тип геометрии и индексы читаемых/записываемых объектов. |
 | `pszShapeFile`, `pszFilename`, `pszSBNFilename`, `pszAccess`, `psHooks` | Путь, режим доступа и callback файлового ввода-вывода. |
 
-- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L4483)
+- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5313)
 
-  **Форма вызова [`SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L4483):**
+  **Форма вызова [`SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5313):**
 
   ```lm2
   geo\shapelib\SASetupDefaultHooks(input_psHooks)
@@ -2728,9 +2728,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_47bba231084448d8).
 
-- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L4488)
+- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5318)
 
-  **Форма вызова [`SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L4488):**
+  **Форма вызова [`SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5318):**
 
   ```lm2
   geo\shapelib\SASetupUtf8Hooks(input_psHooks)
@@ -2742,9 +2742,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_f8a996e87e68f258).
 
-- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3810)
+- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4510)
 
-  **Форма вызова [`SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3810):**
+  **Форма вызова [`SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4510):**
 
   ```lm2
   geo\shapelib\SBNCloseDiskTree(input_hSBN)
@@ -2756,9 +2756,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_4c3a95578d51f3cf).
 
-- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4339)
+- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5248)
 
-  **Форма вызова [`SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4339):**
+  **Форма вызова [`SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5248):**
 
   ```lm2
   geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
@@ -2770,9 +2770,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_04ea363aa761df7f).
 
-- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L4525)
+- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5355)
 
-  **Форма вызова [`SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L4525):**
+  **Форма вызова [`SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5355):**
 
   ```lm2
   geo\shapelib\SBNSearchFreeIds(input_panShapeId)
@@ -2784,7 +2784,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_fbd910666f5636af).
 
-- [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L3819)
+- [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4539)
 
   **Фрагмент исходного примера:**
 
@@ -2806,7 +2806,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L3819):**
+  **Форма вызова [`SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4539):**
 
   ```lm2
   geo\shapelib\SHPClose(input_hSHP)
@@ -2818,9 +2818,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_68ee366bec06b40a).
 
-- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3833)
+- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4583)
 
-  **Форма вызова [`SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L3833):**
+  **Форма вызова [`SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4583):**
 
   ```lm2
   geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
@@ -2832,9 +2832,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_8f4de9ef3c1ecd4a).
 
-- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L4497)
+- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5327)
 
-  **Форма вызова [`SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L4497):**
+  **Форма вызова [`SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5327):**
 
   ```lm2
   geo\shapelib\SHPComputeExtents(input_psObject)
@@ -2846,7 +2846,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_b2ed158928c6df30).
 
-- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L4404)
+- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5211)
 
   **Фрагмент исходного примера:**
 
@@ -2868,7 +2868,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L4404):**
+  **Форма вызова [`SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5211):**
 
   ```lm2
   geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
@@ -2880,9 +2880,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_11a4e0339e3e6710).
 
-- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4418)
+- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5225)
 
-  **Форма вызова [`SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4418):**
+  **Форма вызова [`SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5225):**
 
   ```lm2
   geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
@@ -2938,7 +2938,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_31ecc794d54302bf).
 
-- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L4502)
+- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5332)
 
   **Фрагмент исходного примера:**
 
@@ -2960,7 +2960,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L4502):**
+  **Форма вызова [`SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5332):**
 
   ```lm2
   geo\shapelib\SHPDestroyObject(input_psObject)
@@ -2972,9 +2972,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_7a08f69b99bbac8d).
 
-- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L4511)
+- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5341)
 
-  **Форма вызова [`SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L4511):**
+  **Форма вызова [`SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5341):**
 
   ```lm2
   geo\shapelib\SHPDestroyTree(input_hTree)
@@ -2986,7 +2986,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_5b182e810949179a).
 
-- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4300)
+- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L5130)
 
   **Фрагмент исходного примера:**
 
@@ -3008,7 +3008,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4300):**
+  **Форма вызова [`SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L5130):**
 
   ```lm2
   geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
@@ -3020,7 +3020,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_9b7c26a8f172ed1b).
 
-- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L3893)
+- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4723)
 
   будет NULL, так как нет необходимости держать файл SHX открытым.
 
@@ -3044,7 +3044,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L3893):**
+  **Форма вызова [`SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4723):**
 
   ```lm2
   geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
@@ -3056,9 +3056,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_b18d30bf83dba872).
 
-- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4328)
+- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5237)
 
-  **Форма вызова [`SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4328):**
+  **Форма вызова [`SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5237):**
 
   ```lm2
   geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
@@ -3070,9 +3070,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_8a06921562df298b).
 
-- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4379)
+- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5170)
 
-  **Форма вызова [`SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4379):**
+  **Форма вызова [`SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5170):**
 
   ```lm2
   geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
@@ -3084,9 +3084,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_8937de5c81c6209b).
 
-- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L4316)
+- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5199)
 
-  **Форма вызова [`SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L4316):**
+  **Форма вызова [`SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5199):**
 
   ```lm2
   geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
@@ -3154,9 +3154,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_2fe98898c5771bee).
 
-- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4392)
+- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L5183)
 
-  **Форма вызова [`SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4392):**
+  **Форма вызова [`SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L5183):**
 
   ```lm2
   geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
@@ -3168,7 +3168,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_55725f896c611139).
 
-- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4283)
+- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L5113)
 
   **Фрагмент исходного примера:**
 
@@ -3190,7 +3190,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4283):**
+  **Форма вызова [`SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L5113):**
 
   ```lm2
   geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
@@ -3202,11 +3202,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_25914c3275f012fe).
 
-- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4179)
+- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L5009)
 
   type. Запрещено освобождать под рукой любой из member-pointer structure SHPObject.
 
-  **Форма вызова [`SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4179):**
+  **Форма вызова [`SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L5009):**
 
   ```lm2
   geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
@@ -3218,9 +3218,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_a0282fee59cb9890).
 
-- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L4474)
+- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5304)
 
-  **Форма вызова [`SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L4474):**
+  **Форма вызова [`SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5304):**
 
   ```lm2
   geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
@@ -3232,9 +3232,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_5f7510919ab37825).
 
-- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L4516)
+- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5346)
 
-  **Форма вызова [`SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L4516):**
+  **Форма вызова [`SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5346):**
 
   ```lm2
   geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
@@ -3274,9 +3274,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_613f2e10d654faa4).
 
-- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L3824)
+- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4544)
 
-  **Форма вызова [`SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L3824):**
+  **Форма вызова [`SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4544):**
 
   ```lm2
   geo\shapelib\SHPWriteHeader(input_hSHP)
@@ -3288,7 +3288,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_6f7d8482a9651d68).
 
-- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4193)
+- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L5023)
 
   **Фрагмент исходного примера:**
 
@@ -3310,7 +3310,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
 
-  **Форма вызова [`SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4193):**
+  **Форма вызова [`SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L5023):**
 
   ```lm2
   geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
@@ -3322,9 +3322,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_230f57fb958e9660).
 
-- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L4448)
+- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5278)
 
-  **Форма вызова [`SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L4448):**
+  **Форма вызова [`SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5278):**
 
   ```lm2
   geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
@@ -3336,9 +3336,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_4f9b22497cf685ed).
 
-- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L4462)
+- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5292)
 
-  **Форма вызова [`SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L4462):**
+  **Форма вызова [`SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5292):**
 
   ```lm2
   geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
@@ -3361,9 +3361,9 @@ Examples:
 | `h3Set`, `numHexes`, `compactedSet`, `numCompacted`, `children`, `out` | Входные/выходные наборы ячеек и их размеры; размер массива результата сначала получают соответствующим size-запросом. |
 | `str`, `childPos` | Текстовый H3-индекс или порядковая позиция потомка в иерархии. |
 
-- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2484)
+- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2867)
 
-  **Форма вызова [`areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2484):**
+  **Форма вызова [`areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2867):**
 
   ```lm2
   geo\h3\areNeighborCells(input_origin input_destination input_out)
@@ -3375,9 +3375,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_f066040a58337ee6).
 
-- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2514)
+- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2924)
 
-  **Форма вызова [`cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2514):**
+  **Форма вызова [`cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2924):**
 
   ```lm2
   geo\h3\cellToCenterChild(input_h input_childRes input_child)
@@ -3389,9 +3389,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_24d3ff62be974c3b).
 
-- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2633)
+- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L3057)
 
-  **Форма вызова [`cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2633):**
+  **Форма вызова [`cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L3057):**
 
   ```lm2
   geo\h3\cellToChildPos(input_child input_parentRes input_out)
@@ -3403,9 +3403,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_af917a3d95a1071f).
 
-- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2527)
+- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2937)
 
-  **Форма вызова [`cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2527):**
+  **Форма вызова [`cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2937):**
 
   ```lm2
   geo\h3\cellToChildren(input_h input_childRes input_children)
@@ -3417,9 +3417,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_ce305b84260d8c92).
 
-- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2646)
+- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L3070)
 
-  **Форма вызова [`cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2646):**
+  **Форма вызова [`cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L3070):**
 
   ```lm2
   geo\h3\cellToChildrenSize(input_h input_childRes input_out)
@@ -3431,9 +3431,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_35d29cbc456ab3eb).
 
-- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2416)
+- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2910)
 
-  **Форма вызова [`cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2416):**
+  **Форма вызова [`cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2910):**
 
   ```lm2
   geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
@@ -3445,9 +3445,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_44dcf5cef7bc75fa).
 
-- [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2540)
+- [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2950)
 
-  **Форма вызова [`cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2540):**
+  **Форма вызова [`cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2950):**
 
   ```lm2
   geo\h3\cellToParent(input_h input_parentRes input_parent)
@@ -3459,9 +3459,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_bd4a8e78ad46336b).
 
-- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L2872)
+- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3310)
 
-  **Форма вызова [`childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L2872):**
+  **Форма вызова [`childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3310):**
 
   ```lm2
   geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
@@ -3473,7 +3473,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_dfe68878f3b85f2b).
 
-- [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L2999)
+- [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3540)
 
   **Фрагмент исходного примера:**
 
@@ -3495,7 +3495,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`compactCells`](../../docs/core_catalog/bindings/geo.lm2#L2999):**
+  **Форма вызова [`compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3540):**
 
   ```lm2
   geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
@@ -3507,9 +3507,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_f6eeb618b6eec915).
 
-- [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3041)
+- [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3326)
 
-  **Форма вызова [`constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3041):**
+  **Форма вызова [`constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3326):**
 
   ```lm2
   geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
@@ -3521,9 +3521,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_266e7c3c6efa36af).
 
-- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2304)
+- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2684)
 
-  **Форма вызова [`describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2304):**
+  **Форма вызова [`describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2684):**
 
   ```lm2
   geo\h3\describeH3Error(input_err)
@@ -3535,9 +3535,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_0a6b17b8e1d27366).
 
-- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2323)
+- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2713)
 
-  **Форма вызова [`getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2323):**
+  **Форма вызова [`getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2713):**
 
   ```lm2
   geo\h3\getBaseCellNumber(input_h)
@@ -3549,9 +3549,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_31873a8f9b583c71).
 
-- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L2850)
+- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3276)
 
-  **Форма вызова [`getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L2850):**
+  **Форма вызова [`getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3276):**
 
   ```lm2
   geo\h3\getIcosahedronFaces(input_h3 input_out)
@@ -3563,9 +3563,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_60cd446ca5aea357).
 
-- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2660)
+- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L3043)
 
-  **Форма вызова [`getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2660):**
+  **Форма вызова [`getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L3043):**
 
   ```lm2
   geo\h3\getIndexDigit(input_h input_res input_out)
@@ -3577,9 +3577,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_51284a83e2fcf941).
 
-- [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3082)
+- [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3397)
 
-  **Форма вызова [`getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3082):**
+  **Форма вызова [`getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3397):**
 
   ```lm2
   geo\h3\getNumCells(input_res input_out)
@@ -3591,9 +3591,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_956c9057ed34f8f3).
 
-- [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3053)
+- [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3338)
 
-  **Форма вызова [`getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3053):**
+  **Форма вызова [`getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3338):**
 
   ```lm2
   geo\h3\getPentagons(input_res input_out)
@@ -3605,9 +3605,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_4c8b23956a5abace).
 
-- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3152)
+- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3578)
 
-  **Форма вызова [`getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3152):**
+  **Форма вызова [`getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3578):**
 
   ```lm2
   geo\h3\getRes0Cells(input_out)
@@ -3619,9 +3619,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_4f07fc1f9ab79720).
 
-- [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2328)
+- [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2718)
 
-  **Форма вызова [`getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2328):**
+  **Форма вызова [`getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2718):**
 
   ```lm2
   geo\h3\getResolution(input_h)
@@ -3633,7 +3633,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_8e6b9f63e55b313d).
 
-- [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2553)
+- [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2963)
 
   **Фрагмент исходного примера:**
 
@@ -3655,7 +3655,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2553):**
+  **Форма вызова [`gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2963):**
 
   ```lm2
   geo\h3\gridDisk(input_origin input_k input_out)
@@ -3667,9 +3667,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_fc3c954075692378).
 
-- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2560)
+- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2970)
 
-  **Форма вызова [`gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2560):**
+  **Форма вызова [`gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2970):**
 
   ```lm2
   geo\h3\gridDiskUnsafe(input_origin input_k input_out)
@@ -3681,9 +3681,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_f739fc4c8ebe7ee0).
 
-- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3128)
+- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3413)
 
-  **Форма вызова [`gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3128):**
+  **Форма вызова [`gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3413):**
 
   ```lm2
   geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
@@ -3695,9 +3695,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_575e3033f7fd3a21).
 
-- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2443)
+- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2853)
 
-  **Форма вызова [`gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2443):**
+  **Форма вызова [`gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2853):**
 
   ```lm2
   geo\h3\gridPathCells(input_start input_end input_out)
@@ -3709,9 +3709,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_dd0aafced9f18e7d).
 
-- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2470)
+- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2894)
 
-  **Форма вызова [`gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2470):**
+  **Форма вызова [`gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2894):**
 
   ```lm2
   geo\h3\gridPathCellsSize(input_start input_end input_size)
@@ -3723,9 +3723,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_2c4d276507f722f1).
 
-- [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2567)
+- [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2977)
 
-  **Форма вызова [`gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2567):**
+  **Форма вызова [`gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2977):**
 
   ```lm2
   geo\h3\gridRing(input_origin input_k input_out)
@@ -3737,9 +3737,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_432ac1b89b76b0b2).
 
-- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2574)
+- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2984)
 
-  **Форма вызова [`gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2574):**
+  **Форма вызова [`gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2984):**
 
   ```lm2
   geo\h3\gridRingUnsafe(input_origin input_k input_out)
@@ -3751,9 +3751,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_68e10bdd4d951359).
 
-- [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L2791)
+- [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3201)
 
-  **Форма вызова [`h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L2791):**
+  **Форма вызова [`h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3201):**
 
   ```lm2
   geo\h3\h3ToString(input_h input_str input_sz)
@@ -3765,9 +3765,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_40e67fe347553716).
 
-- [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2333)
+- [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2723)
 
-  **Форма вызова [`isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2333):**
+  **Форма вызова [`isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2723):**
 
   ```lm2
   geo\h3\isPentagon(input_h)
@@ -3779,9 +3779,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_b10655bafa20744c).
 
-- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2338)
+- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2728)
 
-  **Форма вызова [`isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2338):**
+  **Форма вызова [`isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2728):**
 
   ```lm2
   geo\h3\isResClassIII(input_h)
@@ -3793,9 +3793,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_610d238030215e20).
 
-- [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2343)
+- [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2733)
 
-  **Форма вызова [`isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2343):**
+  **Форма вызова [`isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2733):**
 
   ```lm2
   geo\h3\isValidCell(input_h)
@@ -3807,9 +3807,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_0aeaebae5977e899).
 
-- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2348)
+- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2738)
 
-  **Форма вызова [`isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2348):**
+  **Форма вызова [`isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2738):**
 
   ```lm2
   geo\h3\isValidIndex(input_h)
@@ -3821,9 +3821,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_db4208d0f2ad0004).
 
-- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L2500)
+- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3217)
 
-  **Форма вызова [`localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L2500):**
+  **Форма вызова [`localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3217):**
 
   ```lm2
   geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
@@ -3835,9 +3835,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_cf491c4731dbb942).
 
-- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L2856)
+- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3282)
 
-  **Форма вызова [`maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L2856):**
+  **Форма вызова [`maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3282):**
 
   ```lm2
   geo\h3\maxFaceCount(input_h3 input_out)
@@ -3849,7 +3849,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_7856ce16ab390a59).
 
-- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3065)
+- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3380)
 
   **Фрагмент исходного примера:**
 
@@ -3871,7 +3871,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3065):**
+  **Форма вызова [`maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3380):**
 
   ```lm2
   geo\h3\maxGridDiskSize(input_k input_out)
@@ -3883,9 +3883,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_cd976581dc68084a).
 
-- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3071)
+- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3386)
 
-  **Форма вызова [`maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3071):**
+  **Форма вызова [`maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3386):**
 
   ```lm2
   geo\h3\maxGridRingSize(input_k input_out)
@@ -3897,9 +3897,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_2e3d0bbfc419643b).
 
-- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3137)
+- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3563)
 
-  **Форма вызова [`pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3137):**
+  **Форма вызова [`pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3563):**
 
   ```lm2
   geo\h3\pentagonCount()
@@ -3911,9 +3911,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_b5117897b2caca08).
 
-- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3142)
+- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3568)
 
-  **Форма вызова [`res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3142):**
+  **Форма вызова [`res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3568):**
 
   ```lm2
   geo\h3\res0CellCount()
@@ -3925,7 +3925,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_cb5557d3d9934e9a).
 
-- [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3025)
+- [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3294)
 
   **Фрагмент исходного примера:**
 
@@ -3947,7 +3947,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3025):**
+  **Форма вызова [`stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3294):**
 
   ```lm2
   geo\h3\stringToH3(input_str input_out)
@@ -3959,7 +3959,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_1e0c6888c45e6c9a).
 
-- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L2985)
+- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3512)
 
   **Фрагмент исходного примера:**
 
@@ -3981,7 +3981,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L2985):**
+  **Форма вызова [`uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3512):**
 
   ```lm2
   geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
@@ -3993,7 +3993,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_2dc53834cea3e3c3).
 
-- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2953)
+- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3494)
 
   **Фрагмент исходного примера:**
 
@@ -4015,7 +4015,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2953):**
+  **Форма вызова [`uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3494):**
 
   ```lm2
   geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
@@ -4038,11 +4038,11 @@ Examples:
 | `f`, `new_scale` | Число minmea в виде value/scale и новый масштаб для пересчёта. |
 | `format`, `varargs`, `talker`, `id` | Шаблон разбора с выходными аргументами либо идентификаторы отправителя/вида сообщения. |
 
-- [`geo\minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3374)
+- [`geo\minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3859)
 
   Проверьте валидность предложения и контрольную сумму. Возвращает true для допустимых предложений.
 
-  **Форма вызова [`minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3374):**
+  **Форма вызова [`minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3859):**
 
   ```lm2
   geo\minmea\minmea_check(input_sentence input_strict)
@@ -4054,11 +4054,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_ffe28c23608dfadc).
 
-- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3320)
+- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3770)
 
   Вычислить контрольную сумму необработанного предложения. Не проверяет целостность предложения.
 
-  **Форма вызова [`minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3320):**
+  **Форма вызова [`minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3770):**
 
   ```lm2
   geo\minmea\minmea_checksum(input_sentence)
@@ -4070,11 +4070,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_72612dea011e4473).
 
-- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3538)
+- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L4011)
 
   Преобразуйте представление даты/времени GPS UTC  в календарное время UNIX.
 
-  **Форма вызова [`minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3538):**
+  **Форма вызова [`minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L4011):**
 
   ```lm2
   geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
@@ -4086,11 +4086,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_c1d1e5a55f0feeb5).
 
-- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3523)
+- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3996)
 
   Преобразуйте представление даты/времени GPS UTC  в метку времени UNIX.
 
-  **Форма вызова [`minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3523):**
+  **Форма вызова [`minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3996):**
 
   ```lm2
   geo\minmea\minmea_gettime(input_ts input_date input_time_)
@@ -4102,11 +4102,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_d2bd8ac8ffe0feae).
 
-- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3348)
+- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3759)
 
   Проверьте, принадлежит ли символ к набору символов, разрешенному в field данных предложения.
 
-  **Форма вызова [`minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3348):**
+  **Форма вызова [`minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3759):**
 
   ```lm2
   geo\minmea\minmea_isfield(input_c)
@@ -4118,11 +4118,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_a204273c8c74d68f).
 
-- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3412)
+- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3885)
 
   Разберите определенный type предложения. Возвращает true в случае успеха.
 
-  **Форма вызова [`minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3412):**
+  **Форма вызова [`minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3885):**
 
   ```lm2
   geo\minmea\minmea_parse_gbs(input_frame input_sentence)
@@ -4134,7 +4134,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_b16e16f90adabc8f).
 
-- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3424)
+- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3897)
 
   **Фрагмент исходного примера:**
 
@@ -4156,7 +4156,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3424):**
+  **Форма вызова [`minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3897):**
 
   ```lm2
   geo\minmea\minmea_parse_gga(input_frame input_sentence)
@@ -4168,9 +4168,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_c3d5f3b2f957ecaa).
 
-- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3436)
+- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3909)
 
-  **Форма вызова [`minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3436):**
+  **Форма вызова [`minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3909):**
 
   ```lm2
   geo\minmea\minmea_parse_gll(input_frame input_sentence)
@@ -4182,9 +4182,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_c0a964df13f1aeac).
 
-- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3448)
+- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3921)
 
-  **Форма вызова [`minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3448):**
+  **Форма вызова [`minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3921):**
 
   ```lm2
   geo\minmea\minmea_parse_gsa(input_frame input_sentence)
@@ -4196,7 +4196,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_7bfd3430e1f19f99).
 
-- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3460)
+- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3933)
 
   **Фрагмент исходного примера:**
 
@@ -4218,7 +4218,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3460):**
+  **Форма вызова [`minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3933):**
 
   ```lm2
   geo\minmea\minmea_parse_gst(input_frame input_sentence)
@@ -4230,7 +4230,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_7adef0d696e6d37a).
 
-- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3472)
+- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3945)
 
   **Фрагмент исходного примера:**
 
@@ -4252,7 +4252,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3472):**
+  **Форма вызова [`minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3945):**
 
   ```lm2
   geo\minmea\minmea_parse_gsv(input_frame input_sentence)
@@ -4264,7 +4264,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_57b96ee0349422e6).
 
-- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3484)
+- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3957)
 
   **Фрагмент исходного примера:**
 
@@ -4286,7 +4286,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3484):**
+  **Форма вызова [`minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3957):**
 
   ```lm2
   geo\minmea\minmea_parse_rmc(input_frame input_sentence)
@@ -4298,7 +4298,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_22ea8328bbc6c294).
 
-- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3496)
+- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3969)
 
   **Фрагмент исходного примера:**
 
@@ -4320,7 +4320,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3496):**
+  **Форма вызова [`minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3969):**
 
   ```lm2
   geo\minmea\minmea_parse_vtg(input_frame input_sentence)
@@ -4332,7 +4332,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_802f6638a71ed755).
 
-- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3508)
+- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3981)
 
   **Фрагмент исходного примера:**
 
@@ -4354,7 +4354,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3508):**
+  **Форма вызова [`minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3981):**
 
   ```lm2
   geo\minmea\minmea_parse_zda(input_frame input_sentence)
@@ -4366,7 +4366,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_18931d033ad88495).
 
-- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3399)
+- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3872)
 
   Измените масштаб значения с фиксированной точкой на другой масштаб. Округляет в сторону нуля.
 
@@ -4390,7 +4390,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3399):**
+  **Форма вызова [`minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3872):**
 
   ```lm2
   geo\minmea\minmea_rescale(input_f input_new_scale)
@@ -4412,11 +4412,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_22cb006ea8444816).
 
-- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3309)
+- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3821)
 
   Получите идентификатор предложения в виде string.
 
-  **Форма вызова [`minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3309):**
+  **Форма вызова [`minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3821):**
 
   ```lm2
   geo\minmea\minmea_sentence(input_id)
@@ -4428,7 +4428,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_268fe564b358c56c).
 
-- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3386)
+- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3847)
 
   Определите идентификатор предложения.
 
@@ -4452,7 +4452,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3386):**
+  **Форма вызова [`minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3847):**
 
   ```lm2
   geo\minmea\minmea_sentence_id(input_sentence input_strict)
@@ -4464,11 +4464,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_a933f08abb88d77f).
 
-- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3361)
+- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3834)
 
   Определить идентификатор говорящего.
 
-  **Форма вызова [`minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3361):**
+  **Форма вызова [`minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3834):**
 
   ```lm2
   geo\minmea\minmea_talker_id(input_talker input_sentence)
@@ -4480,7 +4480,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_567659d9bef60a12).
 
-- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3337)
+- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L4028)
 
   Преобразуйте значение с фиксированной точкой в значение с плавающей запятой. Возвращает NaN для значений "unknown".
 
@@ -4504,7 +4504,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-  **Форма вызова [`minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3337):**
+  **Форма вызова [`minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L4028):**
 
   ```lm2
   geo\minmea\minmea_tofloat(input_f)
@@ -4526,7 +4526,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a: f
+        @geo\minmea\const_struct_minmea_float: f
         return: float
         run:
             return: geo\minmea_tofloat(f)
@@ -4540,6 +4540,6 @@ Examples:
 
 Проверка ожидает нативный результат: `2.5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.

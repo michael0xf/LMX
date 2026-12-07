@@ -12,10 +12,10 @@ A hash provides a compact key for lookup and data comparison. A one-shot operati
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L413) | Memory, strings, containers, files and system services. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L533) | Memory, strings, containers, files and system services. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L524) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
-| xxHash | [Help](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L579) | Fast noncryptographic checksums provide reproducible hashes of explicit byte spans. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L674) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| xxHash | [Help](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2) | [Adapters](../../docs/core_catalog/bindings/hash.lm2#L749) | Fast noncryptographic checksums provide reproducible hashes of explicit byte spans. |
 
 ## Contents
 
@@ -38,11 +38,11 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 | `input`, `length` | Next input-byte chunk and its length. |
 | `seed`, `acc` | 32-bit seed and working accumulators initialized by `initAccs`. |
 
-- [`hash\XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L2182)
+- [`hash\XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1768)
 
   Copies one `XXH32_state_t` to another.
 
-  **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L2182):**
+  **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1768):**
 
   ```lm2
   hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
@@ -54,14 +54,14 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_f0ff099a1bef78b9).
 
-- [`hash\XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2240)
+- [`hash\XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2712)
 
   Allocates an `XXH32_state_t`.
 
   **Result:** An allocated pointer of `XXH32_state_t` on success.
   `NULL` on failure.
 
-  **Call shape [`XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2240):**
+  **Call shape [`XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2712):**
 
   ```lm2
   hash\xxhash_modern\XXH32_createState()
@@ -73,13 +73,13 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_5f5baa759e6ce78c).
 
-- [`hash\XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2270)
+- [`hash\XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2742)
 
   Frees an `XXH32_state_t`.
 
   **Result:** `XXH_OK`.
 
-  **Call shape [`XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2270):**
+  **Call shape [`XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2742):**
 
   ```lm2
   hash\xxhash_modern\XXH32_freeState(input_statePtr)
@@ -91,11 +91,11 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_07a17da11114e842).
 
-- [`hash\XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207)
+- [`hash\XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2338)
 
   Sets up the initial accumulator state for XXH32().
 
-  **Call shape [`XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207):**
+  **Call shape [`XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2338):**
 
   ```lm2
   hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
@@ -107,14 +107,14 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_2ee85297ab4566e6).
 
-- [`hash\XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L2154)
+- [`hash\XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L1740)
 
   Resets an `XXH32_state_t` to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L2154):**
+  **Call shape [`XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L1740):**
 
   ```lm2
   hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
@@ -126,14 +126,14 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7ed9c99e4054dc25).
 
-- [`hash\XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L2170)
+- [`hash\XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L1756)
 
   Consumes a block of `input` to an `XXH32_state_t`.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L2170):**
+  **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L1756):**
 
   ```lm2
   hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
@@ -156,14 +156,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 | `seed`, `seed64`, `secret`, `secretSize` | 64-bit seed or input secret of at least `XXH3_SECRET_SIZE_MIN` bytes. After reset-with-secret, keep its storage alive throughout state use. |
 | `f_acc`, `f_scramble` | XXH3 accumulation/scrambling functions selecting the update implementation. |
 
-- [`hash\XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L603)
+- [`hash\XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2776)
 
   Resets an `XXH3_state_t` to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L603):**
+  **Call shape [`XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2776):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
@@ -175,7 +175,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_c295a4eb7bfa9f71).
 
-- [`hash\XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L998)
+- [`hash\XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1871)
 
   Resets an `XXH3_state_t` with secret data to begin a new hash.
 
@@ -189,7 +189,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
   When in doubt about the randomness of a candidate `secret`,
   consider employing `XXH3_generateSecret()` instead (see below).
 
-  **Call shape [`XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L998):**
+  **Call shape [`XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1871):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
@@ -201,14 +201,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_32669b2540cba4e5).
 
-- [`hash\XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L922)
+- [`hash\XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1912)
 
   Resets an `XXH3_state_t` with secret data to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L922):**
+  **Call shape [`XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1912):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
@@ -220,14 +220,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_beda811d0ec6b580).
 
-- [`hash\XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L946)
+- [`hash\XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1807)
 
   Resets an `XXH3_state_t` with 64-bit seed to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L946):**
+  **Call shape [`XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1807):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
@@ -239,14 +239,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_c950430659a45a49).
 
-- [`hash\XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L970)
+- [`hash\XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1843)
 
   Consumes a block of `input` to an `XXH3_state_t`.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L970):**
+  **Call shape [`XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1843):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
@@ -258,14 +258,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_4eda636f720c2859).
 
-- [`hash\XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L610)
+- [`hash\XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2783)
 
   Resets an `XXH3_state_t` to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L610):**
+  **Call shape [`XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2783):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
@@ -277,14 +277,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e1a146a1d437ea73).
 
-- [`hash\XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1007)
+- [`hash\XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1880)
 
   Resets an `XXH3_state_t` with secret data to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1007):**
+  **Call shape [`XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1880):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
@@ -296,14 +296,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_9d193616e3617606).
 
-- [`hash\XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L932)
+- [`hash\XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1922)
 
   Resets an `XXH3_state_t` with secret data to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L932):**
+  **Call shape [`XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1922):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
@@ -315,14 +315,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_9ee0059ba486dbb0).
 
-- [`hash\XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L954)
+- [`hash\XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1815)
 
   Resets an `XXH3_state_t` with 64-bit seed to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L954):**
+  **Call shape [`XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1815):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
@@ -334,14 +334,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7275c9571c507885).
 
-- [`hash\XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L979)
+- [`hash\XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1852)
 
   Consumes a block of `input` to an `XXH3_state_t`.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L979):**
+  **Call shape [`XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1852):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
@@ -353,11 +353,11 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_9e4f9a416fc81057).
 
-- [`hash\XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L904)
+- [`hash\XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1827)
 
   Copies one `XXH3_state_t` to another.
 
-  **Call shape [`XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L904):**
+  **Call shape [`XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1827):**
 
   ```lm2
   hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
@@ -369,9 +369,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_4653973ef0bd52e4).
 
-- [`hash\XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2248)
+- [`hash\XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2720)
 
-  **Call shape [`XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2248):**
+  **Call shape [`XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2720):**
 
   ```lm2
   hash\xxhash_modern\XXH3_createState()
@@ -383,9 +383,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1a9533d99101ec50).
 
-- [`hash\XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2280)
+- [`hash\XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2752)
 
-  **Call shape [`XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2280):**
+  **Call shape [`XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2752):**
 
   ```lm2
   hash\xxhash_modern\XXH3_freeState(input_statePtr)
@@ -397,11 +397,11 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_06463f115aee73fc).
 
-- [`hash\XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L880)
+- [`hash\XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L1352)
 
   This function accepts f_acc and f_scramble as function pointers, making it possible to implement multiple variants with different acc & scramble stages. This is notably useful to implement multiple vector variants with different intrinsics.
 
-  **Call shape [`XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L880):**
+  **Call shape [`XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L1352):**
 
   ```lm2
   hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
@@ -413,11 +413,11 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7e40c7143c800e01).
 
-- [`hash\XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1021)
+- [`hash\XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1894)
 
   Both XXH3_64bits_update and XXH3_128bits_update use this routine.
 
-  **Call shape [`XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1021):**
+  **Call shape [`XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1894):**
 
   ```lm2
   hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
@@ -440,11 +440,11 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 | `seed`, `acc` | 64-bit seed and working accumulators initialized by `initAccs`. |
 | `hash`, `ptr`, `len`, `align` | For `finalize`: partial hash, input tail, byte length and memory-alignment mode. |
 
-- [`hash\XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1075)
+- [`hash\XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1976)
 
   Copies one `XXH64_state_t` to another.
 
-  **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1075):**
+  **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1976):**
 
   ```lm2
   hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
@@ -456,14 +456,14 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_f50f353f7d790d74).
 
-- [`hash\XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2258)
+- [`hash\XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2730)
 
   Allocates an `XXH64_state_t`.
 
   **Result:** An allocated pointer of `XXH64_state_t` on success.
   `NULL` on failure.
 
-  **Call shape [`XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2258):**
+  **Call shape [`XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2730):**
 
   ```lm2
   hash\xxhash_modern\XXH64_createState()
@@ -475,13 +475,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_ad37dd8a3a733aff).
 
-- [`hash\XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2093)
+- [`hash\XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2691)
 
   Processes the last 0-31 bytes of `ptr.`
 
   **Result:** The finalized hash
 
-  **Call shape [`XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2093):**
+  **Call shape [`XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2691):**
 
   ```lm2
   hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
@@ -493,13 +493,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6466829dba2afc95).
 
-- [`hash\XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2292)
+- [`hash\XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2764)
 
   Frees an `XXH64_state_t`.
 
   **Result:** `XXH_OK`.
 
-  **Call shape [`XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2292):**
+  **Call shape [`XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2764):**
 
   ```lm2
   hash\xxhash_modern\XXH64_freeState(input_statePtr)
@@ -511,11 +511,11 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_c6cd13b317a9dea6).
 
-- [`hash\XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219)
+- [`hash\XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2350)
 
   Sets up the initial accumulator state for XXH64().
 
-  **Call shape [`XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219):**
+  **Call shape [`XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2350):**
 
   ```lm2
   hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
@@ -527,14 +527,14 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7ed2d2c8ea97a947).
 
-- [`hash\XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1047)
+- [`hash\XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1948)
 
   Resets an `XXH64_state_t` to begin a new hash.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1047):**
+  **Call shape [`XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1948):**
 
   ```lm2
   hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
@@ -546,14 +546,14 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e70bc7022925e138).
 
-- [`hash\XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1063)
+- [`hash\XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1964)
 
   Consumes a block of `input` to an `XXH64_state_t`.
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1063):**
+  **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1964):**
 
   ```lm2
   hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
@@ -576,11 +576,11 @@ Supporting operations compute a check value or convert an existing result to the
 | `digest` | Hash output: 16 bytes for MD4/MD5 or 20 bytes for SHA-1. |
 | `xlate` | Prepared character-set conversion attached to the MD4 context. |
 
-- [`hash\md4_final`](../../docs/core_catalog/bindings/hash.lm2#L135)
+- [`hash\md4_final`](../../docs/core_catalog/bindings/hash.lm2#L318)
 
   MD4 finalization. Ends an MD4 message-digest operation, writing the message digest and zeroing the context
 
-  **Call shape [`apr_md4_final`](../../docs/core_catalog/bindings/hash.lm2#L135):**
+  **Call shape [`apr_md4_final`](../../docs/core_catalog/bindings/hash.lm2#L318):**
 
   ```lm2
   hash\apr_util\md4_final(input_digest input_context)
@@ -592,11 +592,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_14fdb0e8c57c6028).
 
-- [`hash\md4_init`](../../docs/core_catalog/bindings/hash.lm2#L343)
+- [`hash\md4_init`](../../docs/core_catalog/bindings/hash.lm2#L423)
 
   MD4 Initialize. Begins an MD4 operation, writing a new context.
 
-  **Call shape [`apr_md4_init`](../../docs/core_catalog/bindings/hash.lm2#L343):**
+  **Call shape [`apr_md4_init`](../../docs/core_catalog/bindings/hash.lm2#L423):**
 
   ```lm2
   hash\apr_util\md4_init(input_context)
@@ -608,11 +608,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c98dc22cfc652bad).
 
-- [`hash\md4_update`](../../docs/core_catalog/bindings/hash.lm2#L260)
+- [`hash\md4_update`](../../docs/core_catalog/bindings/hash.lm2#L218)
 
   MD4 block update operation. Continue an MD4 message-digest operation, processing another message block, and updating the context.
 
-  **Call shape [`apr_md4_update`](../../docs/core_catalog/bindings/hash.lm2#L260):**
+  **Call shape [`apr_md4_update`](../../docs/core_catalog/bindings/hash.lm2#L218):**
 
   ```lm2
   hash\apr_util\md4_update(input_context input_input input_inputLen)
@@ -624,11 +624,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_55407dfe1f9da87b).
 
-- [`hash\md5_final`](../../docs/core_catalog/bindings/hash.lm2#L163)
+- [`hash\md5_final`](../../docs/core_catalog/bindings/hash.lm2#L346)
 
   MD5 finalization. Ends an MD5 message-digest operation, writing the message digest and zeroing the context
 
-  **Call shape [`apr_md5_final`](../../docs/core_catalog/bindings/hash.lm2#L163):**
+  **Call shape [`apr_md5_final`](../../docs/core_catalog/bindings/hash.lm2#L346):**
 
   ```lm2
   hash\apr_util\md5_final(input_digest input_context)
@@ -640,11 +640,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a44d7ef737ab2cb6).
 
-- [`hash\md5_init`](../../docs/core_catalog/bindings/hash.lm2#L354)
+- [`hash\md5_init`](../../docs/core_catalog/bindings/hash.lm2#L434)
 
   MD5 Initialize. Begins an MD5 operation, writing a new context.
 
-  **Call shape [`apr_md5_init`](../../docs/core_catalog/bindings/hash.lm2#L354):**
+  **Call shape [`apr_md5_init`](../../docs/core_catalog/bindings/hash.lm2#L434):**
 
   ```lm2
   hash\apr_util\md5_init(input_context)
@@ -656,11 +656,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_cb9b413e34888401).
 
-- [`hash\md5_update`](../../docs/core_catalog/bindings/hash.lm2#L290)
+- [`hash\md5_update`](../../docs/core_catalog/bindings/hash.lm2#L248)
 
   MD5 block update operation. Continue an MD5 message-digest operation, processing another message block, and updating the context.
 
-  **Call shape [`apr_md5_update`](../../docs/core_catalog/bindings/hash.lm2#L290):**
+  **Call shape [`apr_md5_update`](../../docs/core_catalog/bindings/hash.lm2#L248):**
 
   ```lm2
   hash\apr_util\md5_update(input_context input_input input_inputLen)
@@ -672,11 +672,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f3ad172afc5d1165).
 
-- [`hash\sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L190)
+- [`hash\sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L358)
 
   Finish computing the SHA digest
 
-  **Call shape [`apr_sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L190):**
+  **Call shape [`apr_sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L358):**
 
   ```lm2
   hash\apr_util\sha1_final(input_digest input_context)
@@ -688,11 +688,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b728ed9a844c0ca4).
 
-- [`hash\sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L364)
+- [`hash\sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L444)
 
   Initialize the SHA digest
 
-  **Call shape [`apr_sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L364):**
+  **Call shape [`apr_sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L444):**
 
   ```lm2
   hash\apr_util\sha1_init(input_context)
@@ -704,11 +704,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9c1da02650e06b80).
 
-- [`hash\sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L318)
+- [`hash\sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L276)
 
   Update the SHA digest
 
-  **Call shape [`apr_sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L318):**
+  **Call shape [`apr_sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L276):**
 
   ```lm2
   hash\apr_util\sha1_update(input_context input_input input_inputLen)
@@ -720,11 +720,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2de77e29514fb87).
 
-- [`hash\sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L332)
+- [`hash\sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L290)
 
   Update the SHA digest with binary data
 
-  **Call shape [`apr_sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L332):**
+  **Call shape [`apr_sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L290):**
 
   ```lm2
   hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
@@ -736,11 +736,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f73327a5e4540cbf).
 
-- [`hash\md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L274)
+- [`hash\md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L232)
 
   MDr4 translation setup. Provides the APR translation handle to be used for translating the content before calculating the digest.
 
-  **Call shape [`apr_md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L274):**
+  **Call shape [`apr_md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L232):**
 
   ```lm2
   hash\apr_util\md4_set_xlate(input_context input_xlate)
@@ -771,13 +771,13 @@ Supporting operations compute a check value or convert an existing result to the
 | `ptr`, `a`, `b`, `lhs`, `rhs`, `acc`, `val` | Source address and vector values for xxHash helper instructions; multiply-accumulate adds products to the `acc` value, and `revb` reorders the bytes of vector `val`. |
 | `v64`, `shift` | 64-bit value and bit count: `xorshift64` returns `v64 XOR (v64 >> shift)`. |
 
-- [`hash\crc16`](../../docs/core_catalog/bindings/hash.lm2#L538)
+- [`hash\crc16`](../../docs/core_catalog/bindings/hash.lm2#L708)
 
   Calculate a CRC-16 value.
 
   **Result:** a CRC-16 checksum value of all blocks in the data set.
 
-  **Call shape [`SDL_crc16`](../../docs/core_catalog/bindings/hash.lm2#L538):**
+  **Call shape [`SDL_crc16`](../../docs/core_catalog/bindings/hash.lm2#L708):**
 
   ```lm2
   hash\sdl\crc16(input_crc input_data input_len)
@@ -789,13 +789,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e67165b01fdd7123).
 
-- [`hash\sdl\crc32`](../../docs/core_catalog/bindings/hash.lm2#L554)
+- [`hash\sdl\crc32`](../../docs/core_catalog/bindings/hash.lm2#L724)
 
   Calculate a CRC-32 value.
 
   **Result:** a CRC-32 checksum value of all blocks in the data set.
 
-  **Call shape [`SDL_crc32`](../../docs/core_catalog/bindings/hash.lm2#L554):**
+  **Call shape [`SDL_crc32`](../../docs/core_catalog/bindings/hash.lm2#L724):**
 
   ```lm2
   hash\sdl\crc32(input_crc input_data input_len)
@@ -807,13 +807,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c67f571e9728a59).
 
-- [`hash\murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L570)
+- [`hash\murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L740)
 
   Calculate a 32-bit MurmurHash3 value for a block of data.
 
   **Result:** a Murmur3 32-bit hash value.
 
-  **Call shape [`SDL_murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L570):**
+  **Call shape [`SDL_murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L740):**
 
   ```lm2
   hash\sdl\murmur3_32(input_data input_len input_seed)
@@ -825,11 +825,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43cd7e28c7b3963c).
 
-- [`hash\XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L748)
+- [`hash\XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L1252)
 
   Performs an unaligned vector load and byte swaps it on big endian.
 
-  **Call shape [`XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L748):**
+  **Call shape [`XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L1252):**
 
   ```lm2
   hash\xxhash_modern\XXH_vec_loadu(input_ptr)
@@ -841,9 +841,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_15cbd2784a41bcd1).
 
-- [`hash\XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L793)
+- [`hash\XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L2994)
 
-  **Call shape [`XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L793):**
+  **Call shape [`XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L2994):**
 
   ```lm2
   hash\xxhash_modern\XXH_vec_mule(input_a input_b)
@@ -855,11 +855,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_cc39d506f9a17030).
 
-- [`hash\XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L800)
+- [`hash\XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L3001)
 
   Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
 
-  **Call shape [`XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L800):**
+  **Call shape [`XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L3001):**
 
   ```lm2
   hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
@@ -871,11 +871,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_dd9e7909556c6d06).
 
-- [`hash\XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L840)
+- [`hash\XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L3071)
 
   A polyfill for POWER9's vec_revb().
 
-  **Call shape [`XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L840):**
+  **Call shape [`XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L3071):**
 
   ```lm2
   hash\xxhash_modern\XXH_vec_revb(input_val)
@@ -887,13 +887,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_707a0b2461c70f17).
 
-- [`hash\XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2230)
+- [`hash\XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2702)
 
   Obtains the xxHash version.
 
   **Result:** `XXH_VERSION_NUMBER` of the invoked library.
 
-  **Call shape [`XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2230):**
+  **Call shape [`XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2702):**
 
   ```lm2
   hash\xxhash_modern\XXH_versionNumber()
@@ -905,11 +905,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_040781edb2982009).
 
-- [`hash\XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L781)
+- [`hash\XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L1242)
 
   `vld1q_u64` but faster and alignment-safe.
 
-  **Call shape [`XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L781):**
+  **Call shape [`XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L1242):**
 
   ```lm2
   hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
@@ -921,11 +921,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6dd2b3652beba0d0).
 
-- [`hash\XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2067)
+- [`hash\XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2365)
 
   XXH_vmlal_low_u32 Assume the compiler converts this to vmlal_high_u32 on aarch64
 
-  **Call shape [`XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2067):**
+  **Call shape [`XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2365):**
 
   ```lm2
   hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
@@ -937,11 +937,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_0c78c5dff01fe1c6).
 
-- [`hash\XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2075)
+- [`hash\XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2373)
 
   `vmlal_u32` on low and high halves of a vector.
 
-  **Call shape [`XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2075):**
+  **Call shape [`XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2373):**
 
   ```lm2
   hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
@@ -953,11 +953,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_d326d9fed76989a1).
 
-- [`hash\XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2106)
+- [`hash\XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2591)
 
   Seems to produce slightly better code on GCC for some reason.
 
-  **Call shape [`XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2106):**
+  **Call shape [`XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2591):**
 
   ```lm2
   hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
@@ -969,11 +969,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_158afc6641faedb2).
 
-- [`hash\bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L74)
+- [`hash\bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L154)
 
   Encode a password using the bcrypt algorithm
 
-  **Call shape [`apr_bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L74):**
+  **Call shape [`apr_bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L154):**
 
   ```lm2
   hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
@@ -985,11 +985,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5046a88d088390b0).
 
-- [`hash\md5`](../../docs/core_catalog/bindings/hash.lm2#L178)
+- [`hash\md5`](../../docs/core_catalog/bindings/hash.lm2#L333)
 
   MD5 in one step
 
-  **Call shape [`apr_md5`](../../docs/core_catalog/bindings/hash.lm2#L178):**
+  **Call shape [`apr_md5`](../../docs/core_catalog/bindings/hash.lm2#L333):**
 
   ```lm2
   hash\apr_util\md5(input_digest input_input input_inputLen)
@@ -1001,11 +1001,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1ab1e4ac11333a53).
 
-- [`hash\md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L38)
+- [`hash\md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L118)
 
   Encode a password using an MD5 algorithm
 
-  **Call shape [`apr_md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L38):**
+  **Call shape [`apr_md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L118):**
 
   ```lm2
   hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
@@ -1017,11 +1017,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1675876de42f295f).
 
-- [`hash\md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L304)
+- [`hash\md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L262)
 
   MD5 translation setup. Provides the APR translation handle to be used for translating the content before calculating the digest.
 
-  **Call shape [`apr_md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L304):**
+  **Call shape [`apr_md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L262):**
 
   ```lm2
   hash\apr_util\md5_set_xlate(input_context input_xlate)
@@ -1033,11 +1033,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_234d00a809100534).
 
-- [`hash\password_validate`](../../docs/core_catalog/bindings/hash.lm2#L21)
+- [`hash\password_validate`](../../docs/core_catalog/bindings/hash.lm2#L91)
 
   Validate hashes created by APR-supported algorithms: md5, bcrypt, and sha1. hashes created by crypt are supported only on platforms that provide crypt(3), so don't rely on that function unless you know that your application will be run only on platforms that support it. On platforms that don't support crypt(3), this falls back to a clear text string comparison.
 
-  **Call shape [`apr_password_validate`](../../docs/core_catalog/bindings/hash.lm2#L21):**
+  **Call shape [`apr_password_validate`](../../docs/core_catalog/bindings/hash.lm2#L91):**
 
   ```lm2
   hash\apr_util\password_validate(input_passwd input_hash)
@@ -1049,11 +1049,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6a8a5d9888e0f0ac).
 
-- [`hash\sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L53)
+- [`hash\sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L133)
 
   Provide a means to SHA1 crypt/encode a plaintext password in a way which makes password file compatible with those commonly use in netscape web and ldap installations.
 
-  **Call shape [`apr_sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L53):**
+  **Call shape [`apr_sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L133):**
 
   ```lm2
   hash\apr_util\sha1_base64(input_clear input_len input_out)
@@ -1065,13 +1065,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2aaf8354e842b63b).
 
-- [`hash\siphash`](../../docs/core_catalog/bindings/hash.lm2#L122)
+- [`hash\siphash`](../../docs/core_catalog/bindings/hash.lm2#L202)
 
   Computes SipHash-c-d, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message and a 128bit (APR_SIPHASH_KSIZE) secret key.
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape [`apr_siphash`](../../docs/core_catalog/bindings/hash.lm2#L122):**
+  **Call shape [`apr_siphash`](../../docs/core_catalog/bindings/hash.lm2#L202):**
 
   ```lm2
   hash\apr_util\siphash(input_src input_len input_key input_c input_d)
@@ -1083,13 +1083,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f68c5b92d62ea62e).
 
-- [`hash\siphash24`](../../docs/core_catalog/bindings/hash.lm2#L91)
+- [`hash\siphash24`](../../docs/core_catalog/bindings/hash.lm2#L171)
 
   Computes SipHash-2-4, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message and a 128bit (APR_SIPHASH_KSIZE) secret key.
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape [`apr_siphash24`](../../docs/core_catalog/bindings/hash.lm2#L91):**
+  **Call shape [`apr_siphash24`](../../docs/core_catalog/bindings/hash.lm2#L171):**
 
   ```lm2
   hash\apr_util\siphash24(input_src input_len input_key)
@@ -1101,13 +1101,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_8188a964af2c756b).
 
-- [`hash\siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L232)
+- [`hash\siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L377)
 
   Computes SipHash-2-4, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message and a 128bit (APR_SIPHASH_KSIZE) secret key, into a possibly unaligned buffer (using the little endian representation as defined by the authors for interoperabilty) usable as a MAC.
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape [`apr_siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L232):**
+  **Call shape [`apr_siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L377):**
 
   ```lm2
   hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
@@ -1119,13 +1119,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f7bcfdebf05b8cca).
 
-- [`hash\siphash48`](../../docs/core_catalog/bindings/hash.lm2#L101)
+- [`hash\siphash48`](../../docs/core_catalog/bindings/hash.lm2#L181)
 
   Computes SipHash-4-8, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message and a 128bit (APR_SIPHASH_KSIZE) secret key.
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape [`apr_siphash48`](../../docs/core_catalog/bindings/hash.lm2#L101):**
+  **Call shape [`apr_siphash48`](../../docs/core_catalog/bindings/hash.lm2#L181):**
 
   ```lm2
   hash\apr_util\siphash48(input_src input_len input_key)
@@ -1137,13 +1137,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5a5eeb223edae854).
 
-- [`hash\siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L244)
+- [`hash\siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L389)
 
   Computes SipHash-4-8, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message and a 128bit (APR_SIPHASH_KSIZE) secret key, into a possibly unaligned buffer (using the little endian representation as defined by the authors for interoperabilty) usable as a MAC.
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape [`apr_siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L244):**
+  **Call shape [`apr_siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L389):**
 
   ```lm2
   hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
@@ -1155,13 +1155,13 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_806be4195b2a6f08).
 
-- [`hash\siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L213)
+- [`hash\siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L412)
 
   Computes SipHash-c-d, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message and a 128bit (APR_SIPHASH_KSIZE) secret key, into a possibly unaligned buffer (using the little endian representation as defined by the authors for interoperabilty) usable as a MAC.
 
   **Result:** The hash value as a 64bit unsigned integer
 
-  **Call shape [`apr_siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L213):**
+  **Call shape [`apr_siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L412):**
 
   ```lm2
   hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
@@ -1173,11 +1173,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e9ac09439bcd11b0).
 
-- [`hash\adler32`](../../docs/core_catalog/bindings/hash.lm2#L424)
+- [`hash\adler32`](../../docs/core_catalog/bindings/hash.lm2#L554)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_adler32`](../../docs/core_catalog/bindings/hash.lm2#L424):**
+  **Call shape [`gb_adler32`](../../docs/core_catalog/bindings/hash.lm2#L554):**
 
   ```lm2
   hash\gb\adler32(input_data input_len)
@@ -1189,9 +1189,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dc9af2074fe5918f).
 
-- [`hash\crc32`](../../docs/core_catalog/bindings/hash.lm2#L430)
+- [`hash\crc32`](../../docs/core_catalog/bindings/hash.lm2#L560)
 
-  **Call shape [`gb_crc32`](../../docs/core_catalog/bindings/hash.lm2#L430):**
+  **Call shape [`gb_crc32`](../../docs/core_catalog/bindings/hash.lm2#L560):**
 
   ```lm2
   hash\gb\crc32(input_data input_len)
@@ -1203,9 +1203,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_291ed1376352032b).
 
-- [`hash\crc64`](../../docs/core_catalog/bindings/hash.lm2#L460)
+- [`hash\crc64`](../../docs/core_catalog/bindings/hash.lm2#L590)
 
-  **Call shape [`gb_crc64`](../../docs/core_catalog/bindings/hash.lm2#L460):**
+  **Call shape [`gb_crc64`](../../docs/core_catalog/bindings/hash.lm2#L590):**
 
   ```lm2
   hash\gb\crc64(input_data input_len)
@@ -1217,9 +1217,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b4cb6090b5de4c12).
 
-- [`hash\fnv32`](../../docs/core_catalog/bindings/hash.lm2#L436)
+- [`hash\fnv32`](../../docs/core_catalog/bindings/hash.lm2#L566)
 
-  **Call shape [`gb_fnv32`](../../docs/core_catalog/bindings/hash.lm2#L436):**
+  **Call shape [`gb_fnv32`](../../docs/core_catalog/bindings/hash.lm2#L566):**
 
   ```lm2
   hash\gb\fnv32(input_data input_len)
@@ -1231,9 +1231,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cd6818a6f3f6d087).
 
-- [`hash\fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L442)
+- [`hash\fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L572)
 
-  **Call shape [`gb_fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L442):**
+  **Call shape [`gb_fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L572):**
 
   ```lm2
   hash\gb\fnv32a(input_data input_len)
@@ -1245,9 +1245,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_93e8ba0de736fdd8).
 
-- [`hash\fnv64`](../../docs/core_catalog/bindings/hash.lm2#L466)
+- [`hash\fnv64`](../../docs/core_catalog/bindings/hash.lm2#L596)
 
-  **Call shape [`gb_fnv64`](../../docs/core_catalog/bindings/hash.lm2#L466):**
+  **Call shape [`gb_fnv64`](../../docs/core_catalog/bindings/hash.lm2#L596):**
 
   ```lm2
   hash\gb\fnv64(input_data input_len)
@@ -1259,9 +1259,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe81db9404371a7f).
 
-- [`hash\fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L472)
+- [`hash\fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L602)
 
-  **Call shape [`gb_fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L472):**
+  **Call shape [`gb_fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L602):**
 
   ```lm2
   hash\gb\fnv64a(input_data input_len)
@@ -1273,11 +1273,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d219db477de9dadc).
 
-- [`hash\murmur32`](../../docs/core_catalog/bindings/hash.lm2#L449)
+- [`hash\murmur32`](../../docs/core_catalog/bindings/hash.lm2#L579)
 
   Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
 
-  **Call shape [`gb_murmur32`](../../docs/core_catalog/bindings/hash.lm2#L449):**
+  **Call shape [`gb_murmur32`](../../docs/core_catalog/bindings/hash.lm2#L579):**
 
   ```lm2
   hash\gb\murmur32(input_data input_len)
@@ -1289,9 +1289,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ea445baed02fcc86).
 
-- [`hash\murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L492)
+- [`hash\murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L622)
 
-  **Call shape [`gb_murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L492):**
+  **Call shape [`gb_murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L622):**
 
   ```lm2
   hash\gb\murmur32_seed(input_data input_len input_seed)
@@ -1303,9 +1303,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ffec062d3029a113).
 
-- [`hash\murmur64`](../../docs/core_catalog/bindings/hash.lm2#L478)
+- [`hash\murmur64`](../../docs/core_catalog/bindings/hash.lm2#L608)
 
-  **Call shape [`gb_murmur64`](../../docs/core_catalog/bindings/hash.lm2#L478):**
+  **Call shape [`gb_murmur64`](../../docs/core_catalog/bindings/hash.lm2#L608):**
 
   ```lm2
   hash\gb\murmur64(input_data input_len)
@@ -1317,9 +1317,9 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_64d25dae16efa046).
 
-- [`hash\murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L506)
+- [`hash\murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L636)
 
-  **Call shape [`gb_murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L506):**
+  **Call shape [`gb_murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L636):**
 
   ```lm2
   hash\gb\murmur64_seed(input_data input_len input_seed)
@@ -1331,11 +1331,11 @@ Supporting operations compute a check value or convert an existing result to the
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_02a24b418363c8e0).
 
-- [`hash\md4`](../../docs/core_catalog/bindings/hash.lm2#L150)
+- [`hash\md4`](../../docs/core_catalog/bindings/hash.lm2#L305)
 
   MD4 digest computation
 
-  **Call shape [`apr_md4`](../../docs/core_catalog/bindings/hash.lm2#L150):**
+  **Call shape [`apr_md4`](../../docs/core_catalog/bindings/hash.lm2#L305):**
 
   ```lm2
   hash\apr_util\md4(input_digest input_input input_inputLen)
@@ -1360,13 +1360,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 | `dst`, `h128` | `combine16` updates 16 bytes of `dst` by XOR with the two 64-bit halves of `h128` in little-endian representation. |
 | `lane` | Index of the 64-bit accumulator updated by scalar-round/scramble; accumulators and input block have 8 lanes. |
 
-- [`hash\XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1186)
+- [`hash\XXH128`](../../docs/core_catalog/bindings/hash.lm2#L2021)
 
   Calculates the 128-bit hash of `data` using XXH3.
 
   **Result:** The calculated 128-bit XXH3 value.
 
-  **Call shape [`XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1186):**
+  **Call shape [`XXH128`](../../docs/core_catalog/bindings/hash.lm2#L2021):**
 
   ```lm2
   hash\xxhash_modern\XXH128(input_data input_len input_seed)
@@ -1378,7 +1378,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7da40c924800d3bd).
 
-- [`hash\XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1235)
+- [`hash\XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1992)
 
   Calculates 128-bit unseeded variant of XXH3 of `data.`
 
@@ -1391,7 +1391,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
   it may have slightly better performance due to constant propagation of the
   defaults.
 
-  **Call shape [`XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1235):**
+  **Call shape [`XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1992):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits(input_data input_len)
@@ -1403,13 +1403,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_43c05cb1f434a727).
 
-- [`hash\XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L634)
+- [`hash\XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2807)
 
   Returns the calculated XXH3 128-bit hash value from an `XXH3_state_t`.
 
   **Result:** The calculated XXH3 128-bit hash value from that state.
 
-  **Call shape [`XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L634):**
+  **Call shape [`XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2807):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
@@ -1421,7 +1421,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_9cd0c73b7a01d08f).
 
-- [`hash\XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1170)
+- [`hash\XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L2081)
 
   Calculates 128-bit variant of XXH3 with a custom "secret".
 
@@ -1442,7 +1442,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
   This is not necessarily the case when using the blob of bytes directly
   because, when hashing _small_ inputs, only a portion of the secret is employed.
 
-  **Call shape [`XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1170):**
+  **Call shape [`XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L2081):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
@@ -1454,14 +1454,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_4795460fc2bc5511).
 
-- [`hash\XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1126)
+- [`hash\XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2149)
 
   Calculates 128-bit seeded variant of XXH3 hash of `data.`
 
   **Result:** `XXH_OK` on success.
   `XXH_ERROR` on failure.
 
-  **Call shape [`XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1126):**
+  **Call shape [`XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2149):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
@@ -1473,13 +1473,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_25f409cf9aed049c).
 
-- [`hash\XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1195)
+- [`hash\XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L2030)
 
   Calculates 128-bit seeded variant of XXH3 hash of `data.`
 
   **Result:** The calculated 128-bit variant of XXH3 value.
 
-  **Call shape [`XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1195):**
+  **Call shape [`XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L2030):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
@@ -1491,13 +1491,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_c6ef21c21ae38a99).
 
-- [`hash\XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1248)
+- [`hash\XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L2005)
 
   Calculates 64-bit unseeded variant of XXH3 hash of `input.`
 
   **Result:** The calculated 64-bit XXH3 hash value.
 
-  **Call shape [`XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1248):**
+  **Call shape [`XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L2005):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits(input_input input_length)
@@ -1509,13 +1509,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_ef396c0b182c0973).
 
-- [`hash\XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L645)
+- [`hash\XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2818)
 
   Returns the calculated XXH3 64-bit hash value from an `XXH3_state_t`.
 
   **Result:** The calculated XXH3 64-bit hash value from that state.
 
-  **Call shape [`XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L645):**
+  **Call shape [`XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2818):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
@@ -1527,13 +1527,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_51e31110af40536b).
 
-- [`hash\XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1144)
+- [`hash\XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L2098)
 
   Calculates 64-bit variant of XXH3 with a custom "secret".
 
   **Result:** The calculated 64-bit XXH3 hash value.
 
-  **Call shape [`XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1144):**
+  **Call shape [`XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L2098):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
@@ -1545,11 +1545,11 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_31b006cbd328e87a).
 
-- [`hash\XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1107)
+- [`hash\XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2130)
 
   Calculates 64/128-bit seeded variant of XXH3 hash of `data.`
 
-  **Call shape [`XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1107):**
+  **Call shape [`XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2130):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
@@ -1561,13 +1561,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_310372fd73f87f1f).
 
-- [`hash\XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1210)
+- [`hash\XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L2045)
 
   Calculates 64-bit seeded variant of XXH3 hash of `input.`
 
   **Result:** The calculated 64-bit XXH3 hash value.
 
-  **Call shape [`XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1210):**
+  **Call shape [`XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L2045):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
@@ -1579,9 +1579,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_01157d8d3937b2a3).
 
-- [`hash\XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2117)
+- [`hash\XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2197)
 
-  **Call shape [`XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2117):**
+  **Call shape [`XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2197):**
 
   ```lm2
   hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
@@ -1593,9 +1593,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_27070425e19cfa8f).
 
-- [`hash\XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L2195)
+- [`hash\XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L1781)
 
-  **Call shape [`XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L2195):**
+  **Call shape [`XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L1781):**
 
   ```lm2
   hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
@@ -1607,7 +1607,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_3a591be4f0b84629).
 
-- [`hash\XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L1272)
+- [`hash\XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L2186)
 
   Derive a high-entropy secret from any user-defined content, named customSeed.
 
@@ -1650,7 +1650,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L1272):**
+  **Call shape [`XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L2186):**
 
   ```lm2
   hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
@@ -1662,7 +1662,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_8cc758caf46133f6).
 
-- [`hash\XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L1285)
+- [`hash\XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L2162)
 
   Generate the same secret as the _withSeed() variants.
 
@@ -1698,7 +1698,7 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L1285):**
+  **Call shape [`XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L2162):**
 
   ```lm2
   hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
@@ -1710,11 +1710,11 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_5022c866a9fdd82d).
 
-- [`hash\XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L1844)
+- [`hash\XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L2510)
 
   Scalar round for `XXH3_accumulate_512_scalar`().
 
-  **Call shape [`XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L1844):**
+  **Call shape [`XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L2510):**
 
   ```lm2
   hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
@@ -1726,9 +1726,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6448734258aaab42).
 
-- [`hash\XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L1828)
+- [`hash\XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L2494)
 
-  **Call shape [`XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L1828):**
+  **Call shape [`XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L2494):**
 
   ```lm2
   hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
@@ -1740,9 +1740,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_98ac6c434c155476).
 
-- [`hash\XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1809)
+- [`hash\XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2554)
 
-  **Call shape [`XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1809):**
+  **Call shape [`XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2554):**
 
   ```lm2
   hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
@@ -1754,9 +1754,9 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_77b97ff98d564099).
 
-- [`hash\XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1815)
+- [`hash\XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2560)
 
-  **Call shape [`XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1815):**
+  **Call shape [`XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2560):**
 
   ```lm2
   hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
@@ -1782,11 +1782,11 @@ This family contains algorithm steps for different input lengths and instruction
 | `memPtr`, `ptr`, `align`, `dst`, `v64` | 32/64-bit word address and alignment mode; `writeLE64` stores `v64` into 8 bytes at `dst` in little-endian order. |
 | `x`, `y`, `lhs`, `rhs` | Numeric operands for a 64-bit product of 32-bit values. |
 
-- [`hash\XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L859)
+- [`hash\XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L1331)
 
   A bit slower than XXH3_mix16B, but handles multiply by zero better.
 
-  **Call shape [`XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L859):**
+  **Call shape [`XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L1331):**
 
   ```lm2
   hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
@@ -1798,9 +1798,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_53d980204113a47b).
 
-- [`hash\XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1547)
+- [`hash\XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1611)
 
-  **Call shape [`XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1547):**
+  **Call shape [`XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1611):**
 
   ```lm2
   hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
@@ -1812,9 +1812,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_20769341237e24ab).
 
-- [`hash\XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1305)
+- [`hash\XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1430)
 
-  **Call shape [`XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1305):**
+  **Call shape [`XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1430):**
 
   ```lm2
   hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
@@ -1826,9 +1826,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e9ee42fa35beceed).
 
-- [`hash\XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1858)
+- [`hash\XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2399)
 
-  **Call shape [`XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1858):**
+  **Call shape [`XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2399):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
@@ -1840,9 +1840,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_009908897a03fa16).
 
-- [`hash\XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1871)
+- [`hash\XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2412)
 
-  **Call shape [`XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1871):**
+  **Call shape [`XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2412):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
@@ -1854,9 +1854,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_ff23e62f65cba257).
 
-- [`hash\XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L1896)
+- [`hash\XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L2437)
 
-  **Call shape [`XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L1896):**
+  **Call shape [`XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L2437):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
@@ -1868,9 +1868,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_84074c1a3f10fcbd).
 
-- [`hash\XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L1903)
+- [`hash\XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L2444)
 
-  **Call shape [`XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L1903):**
+  **Call shape [`XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L2444):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
@@ -1882,11 +1882,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b3990102f9dfc80d).
 
-- [`hash\XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L1911)
+- [`hash\XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L2452)
 
   The bulk processing loop for NEON and WASM SIMD128.
 
-  **Call shape [`XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L1911):**
+  **Call shape [`XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L2452):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
@@ -1898,9 +1898,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b90b02e689959003).
 
-- [`hash\XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1918)
+- [`hash\XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2459)
 
-  **Call shape [`XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L1918):**
+  **Call shape [`XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2459):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
@@ -1912,11 +1912,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_16f86657219c14ca).
 
-- [`hash\XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1926)
+- [`hash\XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2467)
 
   Processes a 64 byte block of data using the scalar path.
 
-  **Call shape [`XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1926):**
+  **Call shape [`XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2467):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
@@ -1928,9 +1928,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_69c5d7cbfa131357).
 
-- [`hash\XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1884)
+- [`hash\XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2425)
 
-  **Call shape [`XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1884):**
+  **Call shape [`XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2425):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
@@ -1942,9 +1942,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_ee446b46233021e8).
 
-- [`hash\XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L1933)
+- [`hash\XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L2474)
 
-  **Call shape [`XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L1933):**
+  **Call shape [`XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L2474):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
@@ -1956,9 +1956,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_486603fd17bff0c3).
 
-- [`hash\XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L1940)
+- [`hash\XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L2481)
 
-  **Call shape [`XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L1940):**
+  **Call shape [`XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L2481):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
@@ -1970,9 +1970,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_3316b566f7ea1fc2).
 
-- [`hash\XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2031)
+- [`hash\XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2606)
 
-  **Call shape [`XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2031):**
+  **Call shape [`XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2606):**
 
   ```lm2
   hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
@@ -1984,13 +1984,13 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_fdb288837f209c2b).
 
-- [`hash\XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2016)
+- [`hash\XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2655)
 
   Processes a large input for XXH3_update() and XXH3_digest_long().
 
   **Result:** Pointer past the end of `input` after processing
 
-  **Call shape [`XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2016):**
+  **Call shape [`XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2655):**
 
   ```lm2
   hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
@@ -2002,11 +2002,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e7984b148d43d0c5).
 
-- [`hash\XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1343)
+- [`hash\XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1410)
 
   It's important for performance that XXH3_hashLong() is not inlined.
 
-  **Call shape [`XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1343):**
+  **Call shape [`XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1410):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2018,9 +2018,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_02d8281e49532d2b).
 
-- [`hash\XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1443)
+- [`hash\XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1530)
 
-  **Call shape [`XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1443):**
+  **Call shape [`XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1530):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2032,11 +2032,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_fcd11e7c70ed856a).
 
-- [`hash\XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1325)
+- [`hash\XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1392)
 
   It's important for performance to pass `secretLen` (when it's static) to the compiler, so that it can properly optimize the vectorized loop.
 
-  **Call shape [`XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1325):**
+  **Call shape [`XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1392):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2048,11 +2048,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7f263453e6c959d1).
 
-- [`hash\XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1505)
+- [`hash\XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1630)
 
   It's important for performance that XXH3_hashLong is not inlined.
 
-  **Call shape [`XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1505):**
+  **Call shape [`XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1630):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2064,9 +2064,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_3fb5303517e81f0f).
 
-- [`hash\XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1463)
+- [`hash\XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1372)
 
-  **Call shape [`XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1463):**
+  **Call shape [`XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1372):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
@@ -2078,11 +2078,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_4ea75fb72662fd0d).
 
-- [`hash\XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1385)
+- [`hash\XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1472)
 
   It's preferable for performance that XXH3_hashLong is not inlined, as it results in a smaller function for small data, easier to the instruction cache. Note that inside this no_inline function, we do inline the internal loop, and provide a statically defined secret size to allow optimization of vector loop.
 
-  **Call shape [`XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1385):**
+  **Call shape [`XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1472):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2094,9 +2094,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_0846ae7fdf1b4dcf).
 
-- [`hash\XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1423)
+- [`hash\XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1510)
 
-  **Call shape [`XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1423):**
+  **Call shape [`XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1510):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2108,11 +2108,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_19518f19c39acde7).
 
-- [`hash\XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1365)
+- [`hash\XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1452)
 
   It's important for performance to transmit secret's size (when it's static) so that the compiler can properly optimize the vectorized loop. This makes a big performance difference for "medium" keys (<1 KB) when using AVX instruction set. When the secret size is unknown, or on GCC 12 where the mix of NO_INLINE and FORCE_INLINE breaks -Og, this is XXH_NO_INLINE.
 
-  **Call shape [`XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1365):**
+  **Call shape [`XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1452):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
@@ -2124,11 +2124,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_76e4fd68840a20c2).
 
-- [`hash\XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1403)
+- [`hash\XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1490)
 
   It's important for performance that XXH3_hashLong is not inlined.
 
-  **Call shape [`XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1403):**
+  **Call shape [`XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1490):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
@@ -2140,11 +2140,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_4dde472568b38433).
 
-- [`hash\XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1527)
+- [`hash\XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1591)
 
   Generate a custom key based on alteration of default XXH3_kSecret with the seed, and then use this key for long mode hashing.
 
-  **Call shape [`XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1527):**
+  **Call shape [`XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1591):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
@@ -2156,9 +2156,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7f1d4dd4cfe24ed5).
 
-- [`hash\XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2052)
+- [`hash\XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2627)
 
-  **Call shape [`XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2052):**
+  **Call shape [`XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2627):**
 
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
@@ -2170,11 +2170,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_524586ba69016a24).
 
-- [`hash\XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1698)
+- [`hash\XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2225)
 
   Assumption: `secret` size is >= XXH3_SECRET_SIZE_MIN
 
-  **Call shape [`XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1698):**
+  **Call shape [`XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2225):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
@@ -2186,9 +2186,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_7dd0123d5a75a41e).
 
-- [`hash\XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1740)
+- [`hash\XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2267)
 
-  **Call shape [`XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1740):**
+  **Call shape [`XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2267):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
@@ -2200,9 +2200,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1bb641face33291c).
 
-- [`hash\XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1638)
+- [`hash\XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1678)
 
-  **Call shape [`XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1638):**
+  **Call shape [`XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1678):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
@@ -2214,9 +2214,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_ee8fec7c4c35458e).
 
-- [`hash\XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1611)
+- [`hash\XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1704)
 
-  **Call shape [`XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1611):**
+  **Call shape [`XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1704):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
@@ -2228,9 +2228,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_83f58f6ceabf9915).
 
-- [`hash\XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1647)
+- [`hash\XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1687)
 
-  **Call shape [`XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1647):**
+  **Call shape [`XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1687):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
@@ -2242,11 +2242,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_14073a38494508fb).
 
-- [`hash\XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1621)
+- [`hash\XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1714)
 
   For mid range keys, XXH3 uses a Mum-hash variant.
 
-  **Call shape [`XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1621):**
+  **Call shape [`XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1714):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
@@ -2258,11 +2258,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_678646b6106d5e10).
 
-- [`hash\XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L1709)
+- [`hash\XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L2236)
 
   ========================================== XXH3 128 bits (a.k.a XXH128) ========================================== XXH3's 128-bit variant has better mixing and strength than the 64-bit variant, even without counting the significantly larger output size.
 
-  **Call shape [`XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L1709):**
+  **Call shape [`XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L2236):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
@@ -2274,11 +2274,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_88193e53ee1f0912).
 
-- [`hash\XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L1749)
+- [`hash\XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L2276)
 
   At very short lengths, there isn't enough input to fully hide secrets, or use the entire secret.
 
-  **Call shape [`XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L1749):**
+  **Call shape [`XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L2276):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
@@ -2290,9 +2290,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_cde1f4dee991ba72).
 
-- [`hash\XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L1717)
+- [`hash\XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L2244)
 
-  **Call shape [`XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L1717):**
+  **Call shape [`XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L2244):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
@@ -2304,9 +2304,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_437281d0da59dca0).
 
-- [`hash\XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L1757)
+- [`hash\XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L2284)
 
-  **Call shape [`XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L1757):**
+  **Call shape [`XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L2284):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
@@ -2318,9 +2318,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_561892d5a185d67b).
 
-- [`hash\XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1725)
+- [`hash\XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2252)
 
-  **Call shape [`XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L1725):**
+  **Call shape [`XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2252):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
@@ -2332,9 +2332,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_70ecacebdba8189f).
 
-- [`hash\XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1765)
+- [`hash\XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2292)
 
-  **Call shape [`XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L1765):**
+  **Call shape [`XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2292):**
 
   ```lm2
   hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
@@ -2346,11 +2346,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_5c48a76a328d1805).
 
-- [`hash\XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1593)
+- [`hash\XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1660)
 
   DISCLAIMER: the mid-size code path built on XXH3_mix16B() (lengths 17 to 240) has known collision weaknesses. XXH3 is a non-cryptographic hash: collision resistance is not one of its guarantees, and the seed (or custom secret) only makes intentional collisions *harder*, it is not a security boundary. These weaknesses are nonetheless documented here, so that users relying on a seed for a low per-pair collision probability know what to expect.
 
-  **Call shape [`XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1593):**
+  **Call shape [`XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1660):**
 
   ```lm2
   hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
@@ -2362,9 +2362,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_0c5cf4aec90544bc).
 
-- [`hash\XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1575)
+- [`hash\XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1642)
 
-  **Call shape [`XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1575):**
+  **Call shape [`XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1642):**
 
   ```lm2
   hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
@@ -2426,11 +2426,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_97f4f147cc069c63).
 
-- [`hash\XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1952)
+- [`hash\XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2385)
 
   Scrambles the accumulators after a large chunk has been read
 
-  **Call shape [`XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L1952):**
+  **Call shape [`XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2385):**
 
   ```lm2
   hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
@@ -2458,13 +2458,13 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6cebb4ceafdbe727).
 
-- [`hash\XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L829)
+- [`hash\XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L3040)
 
   Calculates a 32-bit to 64-bit long multiply.
 
   **Result:** 64-bit product of the low 32 bits of `x` and `y.`
 
-  **Call shape [`XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L829):**
+  **Call shape [`XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L3040):**
 
   ```lm2
   hash\xxhash_modern\XXH_mult32to64(input_x input_y)
@@ -2476,11 +2476,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_fc3a42549028395c).
 
-- [`hash\XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L816)
+- [`hash\XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L3027)
 
   In XXH3_scalarRound(), GCC and Clang have a similar codegen issue, where they emit an excess mask and a full 64-bit multiply-add (MADD X-form).
 
-  **Call shape [`XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L816):**
+  **Call shape [`XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L3027):**
 
   ```lm2
   hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
@@ -2492,9 +2492,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_afa73e02fa14ab14).
 
-- [`hash\XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L717)
+- [`hash\XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L1211)
 
-  **Call shape [`XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L717):**
+  **Call shape [`XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L1211):**
 
   ```lm2
   hash\xxhash_modern\XXH_readBE32(input_memPtr)
@@ -2506,9 +2506,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_07fa92b2f3cf2af4).
 
-- [`hash\XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L732)
+- [`hash\XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L1226)
 
-  **Call shape [`XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L732):**
+  **Call shape [`XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L1226):**
 
   ```lm2
   hash\xxhash_modern\XXH_readBE64(input_memPtr)
@@ -2520,11 +2520,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_2f5aee7c7a1cd1de).
 
-- [`hash\XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L723)
+- [`hash\XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L1217)
 
   XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
 
-  **Call shape [`XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L723):**
+  **Call shape [`XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L1217):**
 
   ```lm2
   hash\xxhash_modern\XXH_readLE32(input_memPtr)
@@ -2536,9 +2536,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_5e1ac1ea1e2590ef).
 
-- [`hash\XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1475)
+- [`hash\XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1542)
 
-  **Call shape [`XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1475):**
+  **Call shape [`XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1542):**
 
   ```lm2
   hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
@@ -2550,11 +2550,11 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_804afe076de25b07).
 
-- [`hash\XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L738)
+- [`hash\XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L1232)
 
   XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
 
-  **Call shape [`XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L738):**
+  **Call shape [`XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L1232):**
 
   ```lm2
   hash\xxhash_modern\XXH_readLE64(input_memPtr)
@@ -2566,9 +2566,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_fe72815877933aa8).
 
-- [`hash\XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1486)
+- [`hash\XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1553)
 
-  **Call shape [`XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1486):**
+  **Call shape [`XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1553):**
 
   ```lm2
   hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
@@ -2580,9 +2580,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_2f93d7b29162ead5).
 
-- [`hash\XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2128)
+- [`hash\XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2208)
 
-  **Call shape [`XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2128):**
+  **Call shape [`XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2208):**
 
   ```lm2
   hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
@@ -2594,9 +2594,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_ae623d17919ef79c).
 
-- [`hash\XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1788)
+- [`hash\XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2522)
 
-  **Call shape [`XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L1788):**
+  **Call shape [`XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2522):**
 
   ```lm2
   hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
@@ -2608,9 +2608,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_2c812dbc84f99651).
 
-- [`hash\XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1799)
+- [`hash\XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2533)
 
-  **Call shape [`XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L1799):**
+  **Call shape [`XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2533):**
 
   ```lm2
   hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
@@ -2622,9 +2622,9 @@ This family contains algorithm steps for different input lengths and instruction
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1033cd4bc5d1d922).
 
-- [`hash\XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1777)
+- [`hash\XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2544)
 
-  **Call shape [`XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L1777):**
+  **Call shape [`XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2544):**
 
   ```lm2
   hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
@@ -2647,13 +2647,13 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 | `statePtr` | Prepared streaming state from which digest obtains the hash. |
 | `acc`, `align` | Four 32-bit accumulators and input-alignment mode. `consumeLong` updates the accumulators; `mergeAccs` combines them. |
 
-- [`hash\XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1563)
+- [`hash\XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1569)
 
   Calculates the 32-bit hash of `input` using xxHash32.
 
   **Result:** The calculated 32-bit xxHash32 value.
 
-  **Call shape [`XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1563):**
+  **Call shape [`XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1569):**
 
   ```lm2
   hash\xxhash_modern\XXH32(input_input input_length input_seed)
@@ -2665,13 +2665,13 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_327485432ae5d732).
 
-- [`hash\XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1970)
+- [`hash\XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2578)
 
   Consumes a block of data for XXH32().
 
   **Result:** the end input pointer.
 
-  **Call shape [`XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1970):**
+  **Call shape [`XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2578):**
 
   ```lm2
   hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
@@ -2683,13 +2683,13 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_5218d1d4ff9231ce).
 
-- [`hash\XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L707)
+- [`hash\XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L2880)
 
   Returns the calculated hash value from an `XXH32_state_t`.
 
   **Result:** The calculated 32-bit xxHash32 value from that state.
 
-  **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L707):**
+  **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L2880):**
 
   ```lm2
   hash\xxhash_modern\XXH32_digest(input_statePtr)
@@ -2701,9 +2701,9 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b75898e006e14d91).
 
-- [`hash\XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1681)
+- [`hash\XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2308)
 
-  **Call shape [`XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1681):**
+  **Call shape [`XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2308):**
 
   ```lm2
   hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
@@ -2715,11 +2715,11 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_4857118e968f6b43).
 
-- [`hash\XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L759)
+- [`hash\XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2891)
 
   Merges the accumulator lanes together for XXH32()
 
-  **Call shape [`XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L759):**
+  **Call shape [`XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2891):**
 
   ```lm2
   hash\xxhash_modern\XXH32_mergeAccs(input_acc)
@@ -2741,10 +2741,10 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input
+        const_void_ptr: input
         size_t: length
-        c.XXH32_hash_t: seed
-        return: c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766
+        hash\xxhash_modern\XXH32_hash_t: seed
+        return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
         run:
             return: hash\XXH32(input length seed)
 ```
@@ -2763,7 +2763,7 @@ Conditions of this example:
 
 The check expects the native result: `852579327`.
 
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2#L71)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2#L72)
 
 Test execution status: `NOT_RUN`.
 
@@ -2778,13 +2778,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 | `statePtr` | Prepared streaming state from which digest obtains the hash. |
 | `acc`, `align` | Four 64-bit accumulators and input-alignment mode. `consumeLong` updates the accumulators; `mergeAccs` combines them. |
 
-- [`hash\XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1219)
+- [`hash\XXH64`](../../docs/core_catalog/bindings/hash.lm2#L2054)
 
   Calculates the 64-bit hash of `input` using xxHash64.
 
   **Result:** The calculated 64-bit xxHash64 value.
 
-  **Call shape [`XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1219):**
+  **Call shape [`XXH64`](../../docs/core_catalog/bindings/hash.lm2#L2054):**
 
   ```lm2
   hash\xxhash_modern\XXH64(input_input input_length input_seed)
@@ -2796,13 +2796,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_9414e22b0fb42608).
 
-- [`hash\XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1988)
+- [`hash\XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2673)
 
   Consumes a block of data for XXH64().
 
   **Result:** the end input pointer.
 
-  **Call shape [`XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L1988):**
+  **Call shape [`XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2673):**
 
   ```lm2
   hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
@@ -2814,13 +2814,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6eb37a2d22285302).
 
-- [`hash\XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L669)
+- [`hash\XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L2842)
 
   Returns the calculated hash value from an `XXH64_state_t`.
 
   **Result:** The calculated 64-bit xxHash64 value from that state.
 
-  **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L669):**
+  **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L2842):**
 
   ```lm2
   hash\xxhash_modern\XXH64_digest(input_statePtr)
@@ -2832,13 +2832,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_0dc543cb77af2d6b).
 
-- [`hash\XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1665)
+- [`hash\XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2326)
 
   The implementation for `XXH64`().
 
   **Result:** The calculated hash.
 
-  **Call shape [`XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L1665):**
+  **Call shape [`XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2326):**
 
   ```lm2
   hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
@@ -2850,11 +2850,11 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_d215c06bd00a4190).
 
-- [`hash\XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L770)
+- [`hash\XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2902)
 
   Merges the accumulator lanes together for XXH64()
 
-  **Call shape [`XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L770):**
+  **Call shape [`XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2902):**
 
   ```lm2
   hash\xxhash_modern\XXH64_mergeAccs(input_acc)
@@ -2876,11 +2876,11 @@ An existing hash is converted to a stable byte representation or compared with a
 | `hash`, `dst`, `src` | Numeric hash and canonical big-endian representation of 4/8/16 bytes for XXH32/64/128. `canonicalFromHash` writes `dst`; `hashFromCanonical` reads `src`. |
 | `h128_1`, `h128_2`, `h1`, `h2` | Two 128-bit hashes: `cmp` takes addresses and returns their ordering; `isEqual` takes values and tests equality. |
 
-- [`hash\XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L892)
+- [`hash\XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1793)
 
   Converts an `XXH128_hash_t` to a big endian `XXH128_canonical_t`.
 
-  **Call shape [`XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L892):**
+  **Call shape [`XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1793):**
 
   ```lm2
   hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
@@ -2892,7 +2892,7 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_a977de4c77947022).
 
-- [`hash\XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L683)
+- [`hash\XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2856)
 
   Compares two `XXH128_hash_t`
 
@@ -2900,7 +2900,7 @@ An existing hash is converted to a stable byte representation or compared with a
   =0 if `h128_1` == `h128_2`
   <0 if `h128_1`  < `h128_2`
 
-  **Call shape [`XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L683):**
+  **Call shape [`XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2856):**
 
   ```lm2
   hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
@@ -2912,13 +2912,13 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_82050e4386a73973).
 
-- [`hash\XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L622)
+- [`hash\XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2795)
 
   Converts an `XXH128_canonical_t` to a native `XXH128_hash_t`.
 
   **Result:** The converted hash.
 
-  **Call shape [`XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L622):**
+  **Call shape [`XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2795):**
 
   ```lm2
   hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
@@ -2930,14 +2930,14 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_f83924b708b24616).
 
-- [`hash\XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L591)
+- [`hash\XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L771)
 
   Check equality of two XXH128_hash_t values
 
   **Result:** `1` if `h1` and `h2` are equal.
   `0` if they are not.
 
-  **Call shape [`XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L591):**
+  **Call shape [`XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L771):**
 
   ```lm2
   hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
@@ -2949,11 +2949,11 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b00a50d9054b3b6e).
 
-- [`hash\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L2140)
+- [`hash\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1726)
 
   Converts an `XXH32_hash_t` to a big endian `XXH32_canonical_t`.
 
-  **Call shape [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L2140):**
+  **Call shape [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1726):**
 
   ```lm2
   hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
@@ -2965,13 +2965,13 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_f930caf481ee0e13).
 
-- [`hash\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L695)
+- [`hash\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2868)
 
   Converts an `XXH32_canonical_t` to a native `XXH32_hash_t`.
 
   **Result:** The converted hash.
 
-  **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L695):**
+  **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2868):**
 
   ```lm2
   hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
@@ -2983,11 +2983,11 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1a816a8a97e669ae).
 
-- [`hash\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1033)
+- [`hash\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1934)
 
   Converts an `XXH64_hash_t` to a big endian `XXH64_canonical_t`.
 
-  **Call shape [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1033):**
+  **Call shape [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1934):**
 
   ```lm2
   hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
@@ -2999,13 +2999,13 @@ An existing hash is converted to a stable byte representation or compared with a
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_500862020779b3c2).
 
-- [`hash\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L657)
+- [`hash\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2830)
 
   Converts an `XXH64_canonical_t` to a native `XXH64_hash_t`.
 
   **Result:** The converted hash.
 
-  **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L657):**
+  **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2830):**
 
   ```lm2
   hash\xxhash_modern\XXH64_hashFromCanonical(input_src)

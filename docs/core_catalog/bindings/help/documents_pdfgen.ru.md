@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ для добавления штрих-кода |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления штрих-кода (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF Документ для добавления штрих-кода |
+| `page` | `@struct_pdf_object` | Страница для добавления штрих-кода (NULL => последняя добавленная страница) |
 | `code` | `int` | type добавляемого штрих-кода (PDF_BARCODE_xxx) |
 | `x` | `float` | offset X для размещения штрих-кода |
 | `y` | `float` | offset по оси Y для размещения штрих-кода |
 | `width` | `float` | Ширина штрих-кода |
 | `height` | `float` | Высота штрих-кода |
-| `string` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Содержимое штрих-кода |
-| `colour` | `c.uint32_t` | Цвет для рисования штрих-кода |
+| `string` | `const_char_ptr` | Содержимое штрих-кода |
+| `colour` | `uint32_t` | Цвет для рисования штрих-кода |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code , float x , float y , float width , float height , const char * string , uint32_t colour )
@@ -31,7 +33,7 @@ int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_barcode`](../document.lm2#L89747):**
+**Форма вызова [`pdf_add_barcode`](../document.lm2#L99928):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
@@ -49,10 +51,12 @@ document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ, к которому нужно добавить закладку |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для перехода к закладке (или NULL для последней добавленной страницы) |
+| `pdf` | `@struct_pdf_doc` | PDF Документ, к которому нужно добавить закладку |
+| `page` | `@struct_pdf_object` | Страница для перехода к закладке (или NULL для последней добавленной страницы) |
 | `parent` | `int` | ID ранее созданной закладки, которая является родительской для этой. -1, если это должна быть закладка верхнего уровня. |
-| `name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | string для связи с закладкой |
+| `name` | `const_char_ptr` | string для связи с закладкой |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int parent , const char * name )
@@ -62,7 +66,7 @@ int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int par
 
 **Результат:** < 0 в случае неудачи, новый идентификатор закладки в случае успеха
 
-**Форма вызова [`pdf_add_bookmark`](../document.lm2#L89654):**
+**Форма вызова [`pdf_add_bookmark`](../document.lm2#L99900):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
@@ -80,14 +84,16 @@ document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_nam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset X центра круга |
 | `y` | `float` | offset Y от центра круга |
 | `radius` | `float` | Радиус круга |
 | `width` | `float` | Ширина обводки контура круга |
-| `colour` | `c.uint32_t` | Цвет для рисования контура круга |
-| `fill_colour` | `c.uint32_t` | Цвет, чтобы заполнить круг |
+| `colour` | `uint32_t` | Цвет для рисования контура круга |
+| `fill_colour` | `uint32_t` | Цвет, чтобы заполнить круг |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float radius , float width , uint32_t colour , uint32_t fill_colour )
@@ -97,7 +103,7 @@ int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_circle`](../document.lm2#L89895):**
+**Форма вызова [`pdf_add_circle`](../document.lm2#L99881):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
@@ -115,8 +121,8 @@ document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_ra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x1` | `float` | offset X начальной точки кривой |
 | `y1` | `float` | offset по оси Y начальной точки кривой |
 | `x2` | `float` | offset X конечной точки кривой |
@@ -126,7 +132,9 @@ document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_ra
 | `xq2` | `float` | offset X второго элемента управления кривой |
 | `yq2` | `float` | offset Y второго элемента управления кривой |
 | `width` | `float` | Ширина кривой |
-| `colour` | `c.uint32_t` | Цвет для рисования кривой |
+| `colour` | `uint32_t` | Цвет для рисования кривой |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float xq2 , float yq2 , float width , uint32_t colour )
@@ -136,7 +144,7 @@ int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , flo
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_cubic_bezier`](../document.lm2#L89583):**
+**Форма вызова [`pdf_add_cubic_bezier`](../document.lm2#L99654):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
@@ -154,13 +162,15 @@ document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `operations` | `c.lmx_documents_pdfgen_struct_pdf_path_operation_944d11464a` | array операций рисования |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `operations` | `@struct_pdf_path_operation` | array операций рисования |
 | `operation_count` | `int` | Количество операций |
 | `stroke_width` | `float` | Ширина хода |
-| `stroke_colour` | `c.uint32_t` | Цвет обводки кривой |
-| `fill_colour` | `c.uint32_t` | Цвет для заполнения пути |
+| `stroke_colour` | `uint32_t` | Цвет обводки кривой |
+| `fill_colour` | `uint32_t` | Цвет для заполнения пути |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , struct pdf_path_operation * operations , int operation_count , float stroke_width , uint32_t stroke_colour , uint32_t fill_colour )
@@ -170,7 +180,7 @@ int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , stru
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_custom_path`](../document.lm2#L89821):**
+**Форма вызова [`pdf_add_custom_path`](../document.lm2#L99952):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
@@ -188,15 +198,17 @@ document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset X центра эллипса |
 | `y` | `float` | offset Y центра эллипса |
 | `xradius` | `float` | Радиус эллипса по оси X |
 | `yradius` | `float` | Радиус эллипса по оси Y |
 | `width` | `float` | Ширина контура эллипса |
-| `colour` | `c.uint32_t` | Цвет для рисования контура эллипса |
-| `fill_colour` | `c.uint32_t` | Цвет для заполнения эллипса |
+| `colour` | `uint32_t` | Цвет для рисования контура эллипса |
+| `fill_colour` | `uint32_t` | Цвет для заполнения эллипса |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float xradius , float yradius , float width , uint32_t colour , uint32_t fill_colour )
@@ -206,7 +218,7 @@ int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_ellipse`](../document.lm2#L89635):**
+**Форма вызова [`pdf_add_ellipse`](../document.lm2#L99708):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
@@ -224,13 +236,15 @@ document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_x
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset X точек, составляющих многоугольник |
-| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset Y точек, составляющих многоугольник |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `x` | `float_array_parameter` | array offset X точек, составляющих многоугольник |
+| `y` | `float_array_parameter` | array offset Y точек, составляющих многоугольник |
 | `count` | `int` | Количество точек, составляющих многоугольник |
 | `border_width` | `float` | Ширина границы полигона |
-| `colour` | `c.uint32_t` | Цвет для рисования многоугольника |
+| `colour` | `uint32_t` | Цвет для рисования многоугольника |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -240,7 +254,7 @@ int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , f
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_filled_polygon`](../document.lm2#L89919):**
+**Форма вызова [`pdf_add_filled_polygon`](../document.lm2#L99589):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -258,14 +272,16 @@ document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для начала прямоугольника |
 | `y` | `float` | offset по оси Y для начала прямоугольника |
 | `width` | `float` | Ширина прямоугольника |
 | `height` | `float` | Высота прямоугольника |
 | `border_width` | `float` | Ширина границы прямоугольника |
-| `colour` | `c.uint32_t` | Цвет для рисования прямоугольника |
+| `colour` | `uint32_t` | Цвет для рисования прямоугольника |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -275,7 +291,7 @@ int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_filled_rectangle`](../document.lm2#L89705):**
+**Форма вызова [`pdf_add_filled_rectangle`](../document.lm2#L99841):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -293,14 +309,16 @@ document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ, в который нужно добавить изображение. |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления изображения (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ, в который нужно добавить изображение. |
+| `page` | `@struct_pdf_object` | Страница для добавления изображения (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для размещения изображения |
 | `y` | `float` | offset по оси Y для размещения изображения |
 | `display_width` | `float` | Отображаемая ширина изображения |
 | `display_height` | `float` | Отображаемая высота изображения |
-| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | byte данных изображения |
+| `data` | `const_uint8_t_ptr` | byte данных изображения |
 | `len` | `size_t` | Длина данных |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const uint8_t * data , size_t len )
@@ -310,7 +328,7 @@ int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_image_data`](../document.lm2#L90018):**
+**Форма вызова [`pdf_add_image_data`](../document.lm2#L99680):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
@@ -328,13 +346,15 @@ document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ, к которому нужно добавить закладку |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления BMP (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF Документ, к которому нужно добавить закладку |
+| `page` | `@struct_pdf_object` | Страница для добавления BMP (NULL => последняя добавленная страница) |
 | `x` | `float` | offset X для размещения BMP. |
 | `y` | `float` | offset по оси Y для размещения BMP. |
 | `display_width` | `float` | Отображаемая ширина изображения |
 | `display_height` | `float` | Отображаемая высота изображения |
-| `image_filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Имя файла изображения для отображения |
+| `image_filename` | `const_char_ptr` | Имя файла изображения для отображения |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const char * image_filename )
@@ -344,7 +364,7 @@ int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_image_file`](../document.lm2#L90042):**
+**Форма вызова [`pdf_add_image_file`](../document.lm2#L99790):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
@@ -362,14 +382,16 @@ document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x1` | `float` | offset X начала строки |
 | `y1` | `float` | offset Y начала строки |
 | `x2` | `float` | offset X конца строки |
 | `y2` | `float` | offset Y конца строки |
 | `width` | `float` | Ширина линии |
-| `colour` | `c.uint32_t` | Цвет для рисования линии |
+| `colour` | `uint32_t` | Цвет для рисования линии |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float width , uint32_t colour )
@@ -379,7 +401,7 @@ int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_line`](../document.lm2#L89680):**
+**Форма вызова [`pdf_add_line`](../document.lm2#L99816):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
@@ -397,13 +419,15 @@ document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `x` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset X для точек, составляющих многоугольник |
-| `y` | `c.lmx_documents_pdfgen_float_1b787d57d0` | array offset Y для точек, составляющих многоугольник |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `x` | `float_array_parameter` | array offset X для точек, составляющих многоугольник |
+| `y` | `float_array_parameter` | array offset Y для точек, составляющих многоугольник |
 | `count` | `int` | Количество точек, составляющих многоугольник |
 | `border_width` | `float` | Ширина границы полигона |
-| `colour` | `c.uint32_t` | Цвет для рисования многоугольника |
+| `colour` | `uint32_t` | Цвет для рисования многоугольника |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x [ ] , float y [ ] , int count , float border_width , uint32_t colour )
@@ -413,7 +437,7 @@ int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_polygon`](../document.lm2#L89932):**
+**Форма вызова [`pdf_add_polygon`](../document.lm2#L99602):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -431,8 +455,8 @@ document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x1` | `float` | offset X начальной точки кривой |
 | `y1` | `float` | offset по оси Y начальной точки кривой |
 | `x2` | `float` | offset X конечной точки кривой |
@@ -440,7 +464,9 @@ document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_c
 | `xq1` | `float` | offset X контрольной точки кривой |
 | `yq1` | `float` | offset по оси Y контрольной точки кривой |
 | `width` | `float` | Ширина кривой |
-| `colour` | `c.uint32_t` | Цвет для рисования кривой |
+| `colour` | `uint32_t` | Цвет для рисования кривой |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , float y1 , float x2 , float y2 , float xq1 , float yq1 , float width , uint32_t colour )
@@ -450,7 +476,7 @@ int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_quadratic_bezier`](../document.lm2#L89869):**
+**Форма вызова [`pdf_add_quadratic_bezier`](../document.lm2#L99738):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
@@ -468,14 +494,16 @@ document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для начала прямоугольника |
 | `y` | `float` | offset по оси Y для начала прямоугольника |
 | `width` | `float` | Ширина прямоугольника |
 | `height` | `float` | Высота прямоугольника |
 | `border_width` | `float` | Ширина границы прямоугольника |
-| `colour` | `c.uint32_t` | Цвет для рисования прямоугольника |
+| `colour` | `uint32_t` | Цвет для рисования прямоугольника |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float width , float height , float border_width , uint32_t colour )
@@ -485,7 +513,7 @@ int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_rectangle`](../document.lm2#L89719):**
+**Форма вызова [`pdf_add_rectangle`](../document.lm2#L99855):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -503,15 +531,17 @@ document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ, в который нужно добавить изображение. |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления изображения (NULL => последняя добавленная страница) |
+| `pdf` | `@struct_pdf_doc` | PDF документ, в который нужно добавить изображение. |
+| `page` | `@struct_pdf_object` | Страница для добавления изображения (NULL => последняя добавленная страница) |
 | `x` | `float` | offset по X для размещения изображения |
 | `y` | `float` | offset по оси Y для размещения изображения |
 | `display_width` | `float` | Отображаемая ширина изображения |
 | `display_height` | `float` | Отображаемая высота изображения |
-| `data` | `c.lmx_documents_pdfgen_readonly_uint8_t_1c04943b29` | RGB данные для добавления |
-| `width` | `unsigned` | ширина изображения в пикселях |
-| `height` | `unsigned` | высота изображения в пикселях |
+| `data` | `const_uint8_t_ptr` | RGB данные для добавления |
+| `width` | `uint` | ширина изображения в пикселях |
+| `height` | `uint` | высота изображения в пикселях |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , float y , float display_width , float display_height , const uint8_t * data , unsigned width , unsigned height )
@@ -521,7 +551,7 @@ int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , 
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_rgb24`](../document.lm2#L89797):**
+**Форма вызова [`pdf_add_rgb24`](../document.lm2#L99766):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
@@ -539,13 +569,15 @@ document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_dis
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | string для отображения |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `text` | `const_char_ptr` | string для отображения |
 | `size` | `float` | Размер шрифта |
 | `xoff` | `float` | X место, куда его положить |
 | `yoff` | `float` | Y место, куда его положить |
-| `colour` | `c.uint32_t` | Цвет для рисования текста |
+| `colour` | `uint32_t` | Цвет для рисования текста |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour )
@@ -555,7 +587,7 @@ int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_text`](../document.lm2#L89607):**
+**Форма вызова [`pdf_add_text`](../document.lm2#L99565):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
@@ -573,16 +605,18 @@ document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для добавления |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | Страница для добавления object (NULL => последняя добавленная страница) |
-| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | string для отображения |
+| `pdf` | `@struct_pdf_doc` | PDF документ для добавления |
+| `page` | `@struct_pdf_object` | Страница для добавления object (NULL => последняя добавленная страница) |
+| `text` | `const_char_ptr` | string для отображения |
 | `size` | `float` | Размер шрифта |
 | `xoff` | `float` | X место, куда его положить |
 | `yoff` | `float` | Y место, куда его положить |
-| `colour` | `c.uint32_t` | Цвет для рисования текста |
+| `colour` | `uint32_t` | Цвет для рисования текста |
 | `wrap_width` | `float` | Ширина, на которую следует переносить текст |
 | `align` | `int` | alignment текста (см. PDF_ALIGN_xxx) |
 | `height` | `@float` | Сохраните окончательную высоту завернутого текста здесь (optional). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const char * text , float size , float xoff , float yoff , uint32_t colour , float wrap_width , int align , float * height )
@@ -592,7 +626,7 @@ int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const 
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_text_wrap`](../document.lm2#L89992):**
+**Форма вызова [`pdf_add_text_wrap`](../document.lm2#L99541):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
@@ -610,7 +644,9 @@ document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF Документ, к которому нужно добавить страницу. |
+| `pdf` | `@struct_pdf_doc` | PDF Документ, к которому нужно добавить страницу. |
+
+**Тип результата LMX:** `@struct_pdf_object`.
 
 ```c
 struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
@@ -620,7 +656,7 @@ struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
 
 **Результат:** новый object страницы
 
-**Форма вызова [`pdf_append_page`](../document.lm2#L89520):**
+**Форма вызова [`pdf_append_page`](../document.lm2#L99983):**
 
 ```lm2
 document\pdf\pdfgen\pdf_append_page(input_pdf)
@@ -638,7 +674,7 @@ document\pdf\pdfgen\pdf_append_page(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | pdf-документ, чтобы удалить сообщение об ошибке |
+| `pdf` | `@struct_pdf_doc` | pdf-документ, чтобы удалить сообщение об ошибке |
 
 ```c
 void pdf_clear_err ( struct pdf_doc * pdf )
@@ -646,9 +682,9 @@ void pdf_clear_err ( struct pdf_doc * pdf )
 
 Подтвердите выдающуюся ошибку PDF
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdf_clear_err`](../document.lm2#L89529):**
+**Форма вызова [`pdf_clear_err`](../document.lm2#L99992):**
 
 ```lm2
 document\pdf\pdfgen\pdf_clear_err(input_pdf)
@@ -668,7 +704,9 @@ document\pdf\pdfgen\pdf_clear_err(input_pdf)
 |---|---|---|
 | `width` | `float` | Ширина страницы |
 | `height` | `float` | Высота страницы |
-| `info` | `c.lmx_documents_pdfgen_readonly_struct_pdf_info_567d5b681f` | Дополнительная информация, которая должна быть помещена в заголовок PDF. |
+| `info` | `@const_struct_pdf_info` | Дополнительная информация, которая должна быть помещена в заголовок PDF. |
+
+**Тип результата LMX:** `@struct_pdf_doc`.
 
 ```c
 struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info * info )
@@ -678,7 +716,7 @@ struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info
 
 **Результат:** object документа PDF или NULL в случае сбоя.
 
-**Форма вызова [`pdf_create`](../document.lm2#L90072):**
+**Форма вызова [`pdf_create`](../document.lm2#L99431):**
 
 ```lm2
 document\pdf\pdfgen\pdf_create(input_width input_height input_info)
@@ -696,7 +734,7 @@ document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | Документ PDF для очистки. |
+| `pdf` | `@struct_pdf_doc` | Документ PDF для очистки. |
 
 ```c
 void pdf_destroy ( struct pdf_doc * pdf )
@@ -704,9 +742,9 @@ void pdf_destroy ( struct pdf_doc * pdf )
 
 Уничтожить object PDF и всю связанную с ним memory.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pdf_destroy`](../document.lm2#L89535):**
+**Форма вызова [`pdf_destroy`](../document.lm2#L99998):**
 
 ```lm2
 document\pdf\pdfgen\pdf_destroy(input_pdf)
@@ -724,8 +762,10 @@ document\pdf\pdfgen\pdf_destroy(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | pdf-документ для получения сообщения об ошибке |
+| `pdf` | `@const_struct_pdf_doc` | pdf-документ для получения сообщения об ошибке |
 | `errval` | `@int` | необязательный pointer на integer, которое будет установлено в error code |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
@@ -735,7 +775,7 @@ const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
 
 **Результат:** NULL, если нет сообщения об ошибке, в противном случае строковое описание ошибки.
 
-**Форма вызова [`pdf_get_err`](../document.lm2#L89549):**
+**Форма вызова [`pdf_get_err`](../document.lm2#L99445):**
 
 ```lm2
 document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
@@ -753,11 +793,13 @@ document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | Документ PDF |
-| `font_name` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Имя шрифта, ширину которого нужно получить. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
-| `text` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Текст для определения ширины |
+| `pdf` | `@struct_pdf_doc` | Документ PDF |
+| `font_name` | `const_char_ptr` | Имя шрифта, ширину которого нужно получить. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
+| `text` | `const_char_ptr` | Текст для определения ширины |
 | `size` | `float` | Размер текста, в пунктах |
 | `text_width` | `@float` | область для хранения рассчитанной ширины |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , const char * text , float size , float * text_width )
@@ -767,7 +809,7 @@ int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , co
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова [`pdf_get_font_text_width`](../document.lm2#L89769):**
+**Форма вызова [`pdf_get_font_text_width`](../document.lm2#L99497):**
 
 ```lm2
 document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
@@ -785,7 +827,9 @@ document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF документ, чтобы получить высоту |
+| `pdf` | `@const_struct_pdf_doc` | PDF документ, чтобы получить высоту |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float pdf_height ( const struct pdf_doc * pdf )
@@ -795,7 +839,7 @@ float pdf_height ( const struct pdf_doc * pdf )
 
 **Результат:** высота документа PDF (в пунктах)
 
-**Форма вызова [`pdf_height`](../document.lm2#L89501):**
+**Форма вызова [`pdf_height`](../document.lm2#L99964):**
 
 ```lm2
 document\pdf\pdfgen\pdf_height(input_pdf)
@@ -813,10 +857,12 @@ document\pdf\pdfgen\pdf_height(input_pdf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ, которому принадлежит страница. |
-| `page` | `c.lmx_documents_pdfgen_struct_pdf_object_6c974d6a3e` | object возвращен из `pdf_append_page` |
+| `pdf` | `@struct_pdf_doc` | PDF документ, которому принадлежит страница. |
+| `page` | `@struct_pdf_object` | object возвращен из `pdf_append_page` |
 | `width` | `float` | Ширина страницы в пунктах |
 | `height` | `float` | Высота страницы в пунктах |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float width , float height )
@@ -826,7 +872,7 @@ int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова [`pdf_page_set_size`](../document.lm2#L89839):**
+**Форма вызова [`pdf_page_set_size`](../document.lm2#L99620):**
 
 ```lm2
 document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
@@ -844,8 +890,10 @@ document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_hei
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для сохранения. |
-| `filename` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Имя файла для хранения PDF (NULL для стандартного вывода) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для сохранения. |
+| `filename` | `const_char_ptr` | Имя файла для хранения PDF (NULL для стандартного вывода) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_save ( struct pdf_doc * pdf , const char * filename )
@@ -855,7 +903,7 @@ int pdf_save ( struct pdf_doc * pdf , const char * filename )
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_save`](../document.lm2#L89946):**
+**Форма вызова [`pdf_save`](../document.lm2#L99459):**
 
 ```lm2
 document\pdf\pdfgen\pdf_save(input_pdf input_filename)
@@ -873,8 +921,10 @@ document\pdf\pdfgen\pdf_save(input_pdf input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | PDF документ для сохранения. |
-| `fp` | `@c.FILE` | FILE pointer для хранения данных (должен быть доступен для записи) |
+| `pdf` | `@struct_pdf_doc` | PDF документ для сохранения. |
+| `fp` | `@FILE` | FILE pointer для хранения данных (должен быть доступен для записи) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
@@ -884,7 +934,7 @@ int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_save_file`](../document.lm2#L90056):**
+**Форма вызова [`pdf_save_file`](../document.lm2#L99511):**
 
 ```lm2
 document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
@@ -902,8 +952,10 @@ document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_struct_pdf_doc_8166b11105` | Документ PDF для обновления шрифта |
-| `font` | `c.lmx_documents_pdfgen_readonly_char_c880666b6f` | Новый шрифт для использования. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
+| `pdf` | `@struct_pdf_doc` | Документ PDF для обновления шрифта |
+| `font` | `const_char_ptr` | Новый шрифт для использования. Это должен быть один из стандартных шрифтов PDF: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Символ или ZapfDingbats |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int pdf_set_font ( struct pdf_doc * pdf , const char * font )
@@ -913,7 +965,7 @@ int pdf_set_font ( struct pdf_doc * pdf , const char * font )
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова [`pdf_set_font`](../document.lm2#L89962):**
+**Форма вызова [`pdf_set_font`](../document.lm2#L99475):**
 
 ```lm2
 document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
@@ -931,7 +983,9 @@ document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pdf` | `c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a` | PDF, чтобы получить ширину |
+| `pdf` | `@const_struct_pdf_doc` | PDF, чтобы получить ширину |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float pdf_width ( const struct pdf_doc * pdf )
@@ -941,7 +995,7 @@ float pdf_width ( const struct pdf_doc * pdf )
 
 **Результат:** ширина документа PDF (в пунктах)
 
-**Форма вызова [`pdf_width`](../document.lm2#L89508):**
+**Форма вызова [`pdf_width`](../document.lm2#L99971):**
 
 ```lm2
 document\pdf\pdfgen\pdf_width(input_pdf)

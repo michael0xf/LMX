@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_qrcodegen.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\code](../bindings/image.lm2#L1558).
+Адаптеры: [image\code](../bindings/image.lm2#L1808).
 
 Версия: `v1.8.0`.
 Записей: **14**; кандидатов вызова: **13**; scalar prototypes: **0**.

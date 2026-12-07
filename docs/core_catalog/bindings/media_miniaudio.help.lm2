@@ -4,6 +4,7 @@ C99Help_media_miniaudio:
     []char: component "media:miniaudio"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_miniaudio.lmx"
     []char: methodGuide "help/media_miniaudio.md#method-capi_9a2f8cee60c4d8f0"
     Brief:

@@ -12,10 +12,10 @@ A password-based derivation uses a salt and explicit memory and time costs. Veri
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Encryption, hashing, key exchange and digital signatures. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-passwords"></a>
 ## Passwords and key derivation
@@ -53,11 +53,11 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_67da53c606587b9c).
 
-- [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L4667)
+- [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L6541)
 
   With this function, do not forget to store all parameters, including the algorithm identifier in order to produce deterministic output. The crypto_pwhash_* definitions, including crypto_pwhash_ALG_DEFAULT, may change.
 
-  **Call shape [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L4667):**
+  **Call shape [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L6541):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -69,9 +69,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3e0d22a24ca60e8b).
 
-- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
+- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L7107)
 
-  **Call shape [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6211):**
+  **Call shape [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L7107):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_default()
@@ -83,9 +83,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_462ebf0d292edb79).
 
-- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
+- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8181)
 
-  **Call shape [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7285):**
+  **Call shape [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8181):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_max()
@@ -97,9 +97,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_641ab7449bbc48b6).
 
-- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
+- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8186)
 
-  **Call shape [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7290):**
+  **Call shape [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8186):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_bytes_min()
@@ -111,9 +111,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e47bc0e0fd235559).
 
-- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
+- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8191)
 
-  **Call shape [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7295):**
+  **Call shape [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8191):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_interactive()
@@ -125,9 +125,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b47549ead5916342).
 
-- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
+- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8196)
 
-  **Call shape [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7300):**
+  **Call shape [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8196):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_max()
@@ -139,9 +139,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3edc9818b711d4cb).
 
-- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
+- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8201)
 
-  **Call shape [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7305):**
+  **Call shape [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8201):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_min()
@@ -153,9 +153,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b3683bb6ef66d78).
 
-- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
+- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8206)
 
-  **Call shape [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7310):**
+  **Call shape [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8206):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_moderate()
@@ -167,9 +167,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_01ab61afd90aaba5).
 
-- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
+- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8211)
 
-  **Call shape [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7315):**
+  **Call shape [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8211):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_memlimit_sensitive()
@@ -181,9 +181,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b8aa12e6db681b50).
 
-- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
+- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8216)
 
-  **Call shape [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7320):**
+  **Call shape [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8216):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_interactive()
@@ -195,9 +195,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_488a42e56b223b3c).
 
-- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
+- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8221)
 
-  **Call shape [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7325):**
+  **Call shape [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8221):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_max()
@@ -209,9 +209,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7fdbd2235227aa1c).
 
-- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
+- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8226)
 
-  **Call shape [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7330):**
+  **Call shape [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8226):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_min()
@@ -223,9 +223,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_54aad7121a08a62f).
 
-- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
+- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8231)
 
-  **Call shape [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7335):**
+  **Call shape [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8231):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_moderate()
@@ -237,9 +237,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_48238ae2fec5fc08).
 
-- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
+- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8236)
 
-  **Call shape [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7340):**
+  **Call shape [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8236):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_opslimit_sensitive()
@@ -251,9 +251,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a71ed2656325badf).
 
-- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
+- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8241)
 
-  **Call shape [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345):**
+  **Call shape [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8241):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_max()
@@ -265,9 +265,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b7f91844ec94b70).
 
-- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
+- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8246)
 
-  **Call shape [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350):**
+  **Call shape [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8246):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_passwd_min()
@@ -279,9 +279,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ed350b5cba3a1a2a).
 
-- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110)
+- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7049)
 
-  **Call shape [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6110):**
+  **Call shape [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7049):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_primitive()
@@ -293,9 +293,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71608ed385645ed9).
 
-- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
+- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8251)
 
-  **Call shape [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7355):**
+  **Call shape [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8251):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_saltbytes()
@@ -307,11 +307,11 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3b0f4f2b473dc68f).
 
-- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2258)
+- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2899)
 
   The output string already includes all the required parameters, including the algorithm identifier. The string is all that has to be stored in order to verify a password.
 
-  **Call shape [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2258):**
+  **Call shape [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2899):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -323,9 +323,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa4a2d7eb34af807).
 
-- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238)
+- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2879)
 
-  **Call shape [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2238):**
+  **Call shape [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2879):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
@@ -337,9 +337,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c3d97821a6b58b39).
 
-- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347)
+- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3058)
 
-  **Call shape [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2347):**
+  **Call shape [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3058):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -351,9 +351,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5450c06c674d3172).
 
-- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382)
+- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3023)
 
-  **Call shape [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2382):**
+  **Call shape [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3023):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
@@ -365,9 +365,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6ecd6e766b26d4b4).
 
-- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
+- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8326)
 
-  **Call shape [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7430):**
+  **Call shape [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8326):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strbytes()
@@ -379,9 +379,9 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_efefb980a5ccbc1a).
 
-- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120)
+- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7059)
 
-  **Call shape [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6120):**
+  **Call shape [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7059):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_strprefix()
@@ -404,9 +404,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 | Libsodium: `passwd`, `passwdlen`, `salt`, `opslimit`, `memlimit`, `alg` | The password has a byte length; opslimit and memlimit set computational cost and memory bytes. Alg selects the Argon2 variant. |
 | `hash`, `hash_size`, `out`, `outlen`, `str` | Hash/out receives a binary result of the specified length; str is used for an encoded password hash and verification. |
 
-- [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146)
+- [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L27627)
 
-  **Call shape [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L24146):**
+  **Call shape [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L27627):**
 
   ```lm2
   crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
@@ -418,9 +418,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_008a874a61beec3d).
 
-- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201)
+- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7097)
 
-  **Call shape [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6201):**
+  **Call shape [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7097):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2i13()
@@ -432,9 +432,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dcc24781dac94f5d).
 
-- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
+- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7102)
 
-  **Call shape [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6206):**
+  **Call shape [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7102):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_alg_argon2id13()
@@ -446,9 +446,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c60a76e3863a31bc).
 
-- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679)
+- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L6553)
 
-  **Call shape [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L4679):**
+  **Call shape [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L6553):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -460,9 +460,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1b3b04342955c580).
 
-- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216)
+- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7112)
 
-  **Call shape [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6216):**
+  **Call shape [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7112):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
@@ -474,9 +474,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_395acf7fa0fb036a).
 
-- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
+- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8021)
 
-  **Call shape [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125):**
+  **Call shape [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8021):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
@@ -488,9 +488,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8598a375b1ee9722).
 
-- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
+- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8026)
 
-  **Call shape [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130):**
+  **Call shape [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8026):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
@@ -502,9 +502,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7227bc505a5cf7ad).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
+- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8031)
 
-  **Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7135):**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8031):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
@@ -516,9 +516,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_583a4c9aae5d55e5).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
+- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8036)
 
-  **Call shape [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7140):**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8036):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
@@ -530,9 +530,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_07be4f3a23c0f9c4).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
+- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8041)
 
-  **Call shape [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7145):**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8041):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
@@ -544,9 +544,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4a746d5b651c5a43).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
+- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8046)
 
-  **Call shape [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7150):**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8046):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
@@ -558,9 +558,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f155883aac27aa83).
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
+- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8051)
 
-  **Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7155):**
+  **Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8051):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
@@ -572,9 +572,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_911838eb5a2a225c).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
+- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8056)
 
-  **Call shape [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7160):**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8056):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
@@ -586,9 +586,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3ad31b8bd742c2dd).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
+- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8061)
 
-  **Call shape [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7165):**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8061):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
@@ -600,9 +600,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_697526603beb562f).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
+- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8066)
 
-  **Call shape [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7170):**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8066):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
@@ -614,9 +614,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3150234ac34f0b9e).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
+- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8071)
 
-  **Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7175):**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8071):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
@@ -628,9 +628,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8745c2ce5ff3be4c).
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
+- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8076)
 
-  **Call shape [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7180):**
+  **Call shape [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8076):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
@@ -642,9 +642,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_da3e16fdd06cc600).
 
-- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
+- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8081)
 
-  **Call shape [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7185):**
+  **Call shape [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8081):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
@@ -656,9 +656,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3253e273c3409d40).
 
-- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
+- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8086)
 
-  **Call shape [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7190):**
+  **Call shape [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8086):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
@@ -670,9 +670,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9defaa42f57fe75b).
 
-- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
+- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8091)
 
-  **Call shape [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195):**
+  **Call shape [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8091):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
@@ -684,9 +684,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_21ea4b56c1dff81d).
 
-- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276)
+- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2917)
 
-  **Call shape [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2276):**
+  **Call shape [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2917):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -698,9 +698,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e45c94511910ca69).
 
-- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326)
+- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3037)
 
-  **Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2326):**
+  **Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3037):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -712,9 +712,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_554bb3b02d59ee3e).
 
-- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361)
+- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3002)
 
-  **Call shape [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2361):**
+  **Call shape [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3002):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
@@ -726,9 +726,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_da1133c3298e42ef).
 
-- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
+- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8096)
 
-  **Call shape [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200):**
+  **Call shape [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8096):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strbytes()
@@ -740,9 +740,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_df799ca12c52ef72).
 
-- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100)
+- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7039)
 
-  **Call shape [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6100):**
+  **Call shape [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7039):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2i_strprefix()
@@ -754,9 +754,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9767667f50beb2e5).
 
-- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691)
+- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L6565)
 
-  **Call shape [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L4691):**
+  **Call shape [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L6565):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -768,9 +768,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5fee9e0711941ec0).
 
-- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221)
+- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7117)
 
-  **Call shape [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6221):**
+  **Call shape [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7117):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
@@ -782,9 +782,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0c22c1891d171433).
 
-- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
+- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
 
-  **Call shape [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7205):**
+  **Call shape [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8101):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
@@ -796,9 +796,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_13bb9553631dec1c).
 
-- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
+- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8106)
 
-  **Call shape [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7210):**
+  **Call shape [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8106):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
@@ -810,9 +810,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_16c40e0591b4c8f0).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
+- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
 
-  **Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7215):**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8111):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
@@ -824,9 +824,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8fead4cac59e58d0).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
+- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
 
-  **Call shape [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7220):**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8116):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
@@ -838,9 +838,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4704c7f96beb590).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
+- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
 
-  **Call shape [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7225):**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8121):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
@@ -852,9 +852,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d973cb2baad79e98).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
+- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8126)
 
-  **Call shape [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7230):**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8126):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
@@ -866,9 +866,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ae8031a172111465).
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
+- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8131)
 
-  **Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7235):**
+  **Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8131):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
@@ -880,9 +880,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8de48d923bf20e18).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
+- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8136)
 
-  **Call shape [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7240):**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8136):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
@@ -894,9 +894,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2f87dd5bab364025).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
+- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8141)
 
-  **Call shape [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7245):**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8141):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
@@ -908,9 +908,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e338a175c96c300).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
+- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8146)
 
-  **Call shape [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7250):**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8146):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
@@ -922,9 +922,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d57359cd2e9417ec).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
+- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8151)
 
-  **Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7255):**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8151):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
@@ -936,9 +936,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_803061d855ed43a2).
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
+- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8156)
 
-  **Call shape [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7260):**
+  **Call shape [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8156):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
@@ -950,9 +950,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5152039162c9f07d).
 
-- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
+- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8161)
 
-  **Call shape [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7265):**
+  **Call shape [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8161):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
@@ -964,9 +964,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dce9e92f2fa3e92a).
 
-- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
+- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8166)
 
-  **Call shape [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7270):**
+  **Call shape [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8166):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
@@ -978,9 +978,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dc958171ca833fb1).
 
-- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
+- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8171)
 
-  **Call shape [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275):**
+  **Call shape [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8171):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
@@ -992,9 +992,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_01e7a85deb6823f6).
 
-- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294)
+- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2935)
 
-  **Call shape [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2294):**
+  **Call shape [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2935):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -1006,9 +1006,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_092e8b9e2219a0a2).
 
-- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333)
+- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3044)
 
-  **Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2333):**
+  **Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3044):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -1020,9 +1020,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_823c81712694244a).
 
-- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368)
+- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
 
-  **Call shape [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2368):**
+  **Call shape [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3009):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
@@ -1034,9 +1034,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e429f4ff4397af81).
 
-- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
+- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8176)
 
-  **Call shape [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280):**
+  **Call shape [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8176):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strbytes()
@@ -1048,9 +1048,9 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38876971f833cb8a).
 
-- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105)
+- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7044)
 
-  **Call shape [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6105):**
+  **Call shape [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7044):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_argon2id_strprefix()
@@ -1074,9 +1074,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 | `output`, `output_length`, `attributes`, `expected`, `expected_length` | Output receives derived bytes; output_key creates a key using attributes. Verify compares derivation with expected bytes of the supplied length. |
 | `custom`, `custom_data`, `custom_data_length`, `params`, `params_data_length` | Additional production parameters for the derived key. The custom form reads `custom` and separate `custom_data` bytes; the ext form reads `params`, with `params_data_length` giving the byte length of `params->data`. |
 
-- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
+- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7816)
 
-  **Call shape [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6920):**
+  **Call shape [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7816):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_max()
@@ -1088,9 +1088,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1619d7b83e6d8931).
 
-- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
+- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7821)
 
-  **Call shape [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6925):**
+  **Call shape [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7821):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_bytes_min()
@@ -1102,9 +1102,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d3fd4687f2599436).
 
-- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
+- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826)
 
-  **Call shape [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930):**
+  **Call shape [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_contextbytes()
@@ -1116,9 +1116,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c071fd297575f50).
 
-- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619)
+- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6344)
 
-  **Call shape [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4619):**
+  **Call shape [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6344):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -1130,9 +1130,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7718089b83fb59d).
 
-- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
+- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831)
 
-  **Call shape [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935):**
+  **Call shape [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_blake2b_keybytes()
@@ -1144,9 +1144,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c029dd1a84038832).
 
-- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940)
+- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7836)
 
-  **Call shape [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6940):**
+  **Call shape [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7836):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_max()
@@ -1158,9 +1158,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c9e7d3cc37df892f).
 
-- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945)
+- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7841)
 
-  **Call shape [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6945):**
+  **Call shape [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7841):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_bytes_min()
@@ -1172,9 +1172,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b1025be23f553c8a).
 
-- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950)
+- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846)
 
-  **Call shape [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6950):**
+  **Call shape [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_contextbytes()
@@ -1186,9 +1186,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_85567a7eda122d4e).
 
-- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
+- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6326)
 
-  **Call shape [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L4601):**
+  **Call shape [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6326):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -1200,9 +1200,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c1263ef774ba3c78).
 
-- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995)
+- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7891)
 
-  **Call shape [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6995):**
+  **Call shape [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7891):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_keybytes()
@@ -1214,9 +1214,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b66efed617127f94).
 
-- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028)
+- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9459)
 
-  **Call shape [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2028):**
+  **Call shape [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9459):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_keygen(input_k)
@@ -1228,9 +1228,9 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d93ab2862c3b5409).
 
-- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080)
+- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7019)
 
-  **Call shape [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6080):**
+  **Call shape [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7019):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_primitive()
@@ -1242,7 +1242,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bedff9519fb84c08).
 
-- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21788)
+- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25333)
 
   Abort a key derivation operation.
 
@@ -1255,7 +1255,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21788):**
+  **Call shape [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25333):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_abort(input_operation)
@@ -1267,7 +1267,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dbb04053485ce555).
 
-- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L11918)
+- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L15899)
 
   Retrieve the current capacity of a key derivation operation.
 
@@ -1281,7 +1281,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L11918):**
+  **Call shape [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L15899):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
@@ -1293,7 +1293,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bac40cc3f1cab66d).
 
-- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19893)
+- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21784)
 
   Provide an input for key derivation or key agreement.
 
@@ -1311,7 +1311,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19893):**
+  **Call shape [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21784):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
@@ -1323,7 +1323,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9d7d109f6208d89).
 
-- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19940)
+- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L21864)
 
   Provide a numeric input for key derivation or key agreement.
 
@@ -1341,7 +1341,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19940):**
+  **Call shape [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L21864):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
@@ -1353,7 +1353,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_272ab15948d727d7).
 
-- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19918)
+- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L21842)
 
   Provide an input for key derivation in the form of a key.
 
@@ -1376,7 +1376,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19918):**
+  **Call shape [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L21842):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
@@ -1388,7 +1388,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_88d03291682cb896).
 
-- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19869)
+- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L21817)
 
   Perform a key agreement and use the shared secret as input to a key derivation.
 
@@ -1409,7 +1409,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19869):**
+  **Call shape [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L21817):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
@@ -1421,11 +1421,11 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bc63c1a5421d6f8d).
 
-- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20719)
+- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23258)
 
   Return an initial value for a key derivation operation object.
 
-  **Call shape [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20719):**
+  **Call shape [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23258):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_operation_init()
@@ -1437,7 +1437,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_df5f005509b37845).
 
-- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19990)
+- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21914)
 
   Read some data from a key derivation operation.
 
@@ -1459,7 +1459,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19990):**
+  **Call shape [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21914):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
@@ -1471,7 +1471,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74efe395d72e9c0b).
 
-- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L11842)
+- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
 
   Derive a key from an ongoing key derivation operation.
 
@@ -1512,7 +1512,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L11842):**
+  **Call shape [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L15847):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
@@ -1524,7 +1524,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_550ea21bd2f54098).
 
-- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11769)
+- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15774)
 
   Derive a key from an ongoing key derivation operation with custom production parameters.
 
@@ -1565,7 +1565,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L11769):**
+  **Call shape [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15774):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
@@ -1577,7 +1577,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4218d945646c7309).
 
-- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11809)
+- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15814)
 
   Derive a key from an ongoing key derivation operation with custom production parameters.
 
@@ -1618,7 +1618,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11809):**
+  **Call shape [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15814):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
@@ -1630,7 +1630,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b75b215a962195f7).
 
-- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L20009)
+- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
 
   Set the maximum capacity of a key derivation operation.
 
@@ -1645,7 +1645,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L20009):**
+  **Call shape [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L21933):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
@@ -1657,7 +1657,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_218d14f95f1fd715).
 
-- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19836)
+- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21760)
 
   Set up a key derivation operation.
 
@@ -1676,7 +1676,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19836):**
+  **Call shape [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21760):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
@@ -1688,7 +1688,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91404c1c50875221).
 
-- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19815)
+- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21739)
 
   Compare output data from a key derivation operation to an expected value.
 
@@ -1723,7 +1723,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19815):**
+  **Call shape [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21739):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
@@ -1735,7 +1735,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5dc65b22fecd9d95).
 
-- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19968)
+- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L21892)
 
   Compare output data from a key derivation operation to an expected value stored in a key object.
 
@@ -1769,7 +1769,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19968):**
+  **Call shape [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L21892):**
 
   ```lm2
   crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
@@ -1793,9 +1793,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 | `okm`, `okm_len`, `okm_size`, `out`, `out_len` | Output key material and requested length. Mbed TLS HKDF output does not exceed 255 × the hash size. |
 | `md`, `state` | Md selects the Mbed TLS hash; state holds incremental extract state. |
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955)
+- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7851)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6955):**
+  **Call shape [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7851):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
@@ -1807,9 +1807,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38d75f164add473a).
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960)
+- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7856)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6960):**
+  **Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7856):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
@@ -1821,9 +1821,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b8397e7828a74e6b).
 
-- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522)
+- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6193)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4522):**
+  **Call shape [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6193):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -1835,9 +1835,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_56e834be3ed0327a).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851)
+- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6679)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4851):**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6679):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -1849,9 +1849,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5b94c12038119255).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498)
+- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3671)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5498):**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3671):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
@@ -1863,9 +1863,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f65557ae95be84a).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486)
+- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3659)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5486):**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3659):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
@@ -1877,9 +1877,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7b0a63c22483cabc).
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473)
+- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3646)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5473):**
+  **Call shape [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3646):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
@@ -1891,9 +1891,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eafab61bc37c5fac).
 
-- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965)
+- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7861)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6965):**
+  **Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7861):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
@@ -1905,9 +1905,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a9c67a15c857a86).
 
-- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037)
+- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9478)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2037):**
+  **Call shape [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9478):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
@@ -1919,9 +1919,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_431bfc436726991f).
 
-- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970)
+- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7866)
 
-  **Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970):**
+  **Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7866):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
@@ -1933,9 +1933,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f1ff2d5696381dc2).
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975)
+- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7871)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6975):**
+  **Call shape [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7871):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
@@ -1947,9 +1947,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_060e4e9b4ef52ee0).
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980)
+- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7876)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6980):**
+  **Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7876):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
@@ -1961,9 +1961,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5f1675d3b5b6b682).
 
-- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583)
+- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L4583):**
+  **Call shape [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6211):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -1975,9 +1975,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81291d6bfcce8a79).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869)
+- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6697)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L4869):**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6697):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -1989,9 +1989,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f291b5b86eade9f6).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537)
+- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3710)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L5537):**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3710):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
@@ -2003,9 +2003,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a1a650d1b46a55c).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525)
+- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3698)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L5525):**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3698):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
@@ -2017,9 +2017,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_47fa46365d384b3f).
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512)
+- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3685)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L5512):**
+  **Call shape [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3685):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
@@ -2031,9 +2031,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1c17e54670902303).
 
-- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985)
+- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985):**
+  **Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7881):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
@@ -2045,9 +2045,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e177a372776592ca).
 
-- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046)
+- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9497)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2046):**
+  **Call shape [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9497):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
@@ -2059,9 +2059,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d44998fee53d5486).
 
-- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990)
+- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7886)
 
-  **Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6990):**
+  **Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7886):**
 
   ```lm2
   crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
@@ -2073,9 +2073,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_06e37249b61f094d).
 
-- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169)
+- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L27571)
 
-  **Call shape [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L24169):**
+  **Call shape [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L27571):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
@@ -2087,9 +2087,9 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_878bb623edff5862).
 
-- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221)
+- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L27608)
 
-  **Call shape [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L24221):**
+  **Call shape [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L27608):**
 
   ```lm2
   crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
@@ -2101,7 +2101,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_69de428f899daf0e).
 
-- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L11038)
+- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L15007)
 
   This is the HMAC-based Extract-and-Expand Key Derivation Function (HKDF).
 
@@ -2110,7 +2110,7 @@ Extract obtains an intermediate key; expand produces the requested output length
   An MBEDTLS_ERR_MD_* error for errors returned from the underlying
   MD layer.
 
-  **Call shape [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L11038):**
+  **Call shape [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L15007):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
@@ -2122,7 +2122,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9a4c3be5bc28245e).
 
-- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L11005)
+- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L15082)
 
   Expand the supplied `prk` into several additional pseudorandom keys, which is the output of the HKDF.
 
@@ -2131,7 +2131,7 @@ Extract obtains an intermediate key; expand produces the requested output length
   An MBEDTLS_ERR_MD_* error for errors returned from the underlying
   MD layer.
 
-  **Call shape [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L11005):**
+  **Call shape [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L15082):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
@@ -2143,7 +2143,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_77ca5e4580fcf940).
 
-- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L11084)
+- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L15053)
 
   Take the input keying material `ikm` and extract from it a fixed-length pseudorandom key `prk.`
 
@@ -2152,7 +2152,7 @@ Extract obtains an intermediate key; expand produces the requested output length
   An MBEDTLS_ERR_MD_* error for errors returned from the underlying
   MD layer.
 
-  **Call shape [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L11084):**
+  **Call shape [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L15053):**
 
   ```lm2
   crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
@@ -2174,9 +2174,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 | `N`, `r`, `p`, `opslimit`, `memlimit` | Low-level scrypt takes cost N, block size r and parallelization p; the high-level API takes opslimit and a byte memlimit. |
 | `out`, `outlen`, `buf`, `buflen`, `str` | Out/buf receives derived bytes; str holds an encoded password hash for verify/needs_rehash. |
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L6515)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4713):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L6515):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
@@ -2188,9 +2188,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_09add31a8de09e8d).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8256)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7360):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8256):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
@@ -2202,9 +2202,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7139a1267eef2e0c).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8261)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7365):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8261):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
@@ -2216,9 +2216,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f350bb8da6bfa8c4).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L3215)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2435):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L3215):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
@@ -2230,9 +2230,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63fb6d1ef35a9559).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8266)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7370):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8266):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
@@ -2244,9 +2244,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ac61a7386161c6df).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8271)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7375):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8271):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
@@ -2258,9 +2258,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c99ca2a6d79b330d).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8276)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7380):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8276):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
@@ -2272,9 +2272,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a4343603bd190822).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8281)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8281):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
@@ -2286,9 +2286,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_860812f33189d01b).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8286)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7390):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8286):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
@@ -2300,9 +2300,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4c554f10bc4b504).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8291)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7395):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8291):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
@@ -2314,9 +2314,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63275bc51d8461e6).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8296)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7400):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8296):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
@@ -2328,9 +2328,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7aaf81cc09a39f20).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8301)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7405):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8301):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
@@ -2342,9 +2342,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_84fa5403bda99924).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8306)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8306):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
@@ -2356,9 +2356,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4faf2549121cccfa).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8311)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8311):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
@@ -2370,9 +2370,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d3c090d0eafce45a).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8316)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7420):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8316):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
@@ -2384,9 +2384,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f8cdd2e63dbd01d8).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2953)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2312):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2953):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -2398,9 +2398,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_59713471c680310c).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3051)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2340):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3051):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -2412,9 +2412,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cf0c4b208d0812ef).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3016)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2375):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3016):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
@@ -2426,9 +2426,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5563b58084b3cc2a).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8321)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7425):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8321):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
@@ -2440,9 +2440,9 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d24a59b115457b86).
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115)
+- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7054)
 
-  **Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6115):**
+  **Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7054):**
 
   ```lm2
   crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
@@ -2467,14 +2467,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 | `password`, `peer_id_length`, `peer_len`, `user_len`, `input_length`, `output_size`, `output_length` | `set_password_key` uses `password` as a password-key ID. `peer_len`/`user_len` and `peer_id_length` receive identity lengths. `input_length` is step input size, `output_size` its output-buffer capacity, and `output_length` the bytes written. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L9319)
+- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L23965)
 
   Check if an ECJPAKE context is ready for use.
 
   **Result:** `0` if the context is ready for use.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA otherwise.
 
-  **Call shape [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L9319):**
+  **Call shape [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L23965):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
@@ -2486,14 +2486,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cce65f7b5042fa27).
 
-- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L16166)
+- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L18130)
 
   Derive the shared secret (TLS: Pre-Master Secret).
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L16166):**
+  **Call shape [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L18130):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2505,11 +2505,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad51ba928285282e).
 
-- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L21198)
+- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L24743)
 
   This clears an ECJPAKE context and frees any embedded data structure.
 
-  **Call shape [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L21198):**
+  **Call shape [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L24743):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
@@ -2521,11 +2521,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1315a0a4fe99f3b5).
 
-- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L21204)
+- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L24749)
 
   Initialize an ECJPAKE context.
 
-  **Call shape [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L21204):**
+  **Call shape [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L24749):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
@@ -2537,14 +2537,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_40be432d910d6286).
 
-- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16129)
+- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18053)
 
   Read and process the first round message (TLS: contents of the Client/ServerHello extension, excluding extension type and length bytes).
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16129):**
+  **Call shape [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18053):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
@@ -2556,14 +2556,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_60f7bcf8a97a18cc).
 
-- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16140)
+- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18064)
 
   Read and process the second round message (TLS: contents of the Client/ServerKeyExchange).
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16140):**
+  **Call shape [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18064):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
@@ -2575,13 +2575,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d5c1fe616842e7a).
 
-- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175)
+- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11569)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if a test failed
 
-  **Call shape [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10175):**
+  **Call shape [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11569):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
@@ -2593,7 +2593,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2402bc260724de9b).
 
-- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L16254)
+- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L18079)
 
   Set the point format for future reads and writes.
 
@@ -2601,7 +2601,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if `point_format`
   is invalid.
 
-  **Call shape [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L16254):**
+  **Call shape [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L18079):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
@@ -2613,14 +2613,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d94633d6a1e7ae8).
 
-- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16239)
+- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18104)
 
   Set up an ECJPAKE context for use.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16239):**
+  **Call shape [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18104):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
@@ -2632,14 +2632,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_321a9859a2ea9f37).
 
-- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16182)
+- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18146)
 
   Generate and write the first round message (TLS: contents of the Client/ServerHello extension, excluding extension type and length bytes).
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L16182):**
+  **Call shape [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18146):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2651,14 +2651,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56be17fd6a70e102).
 
-- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16198)
+- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18162)
 
   Generate and write the second round message (TLS: contents of the Client/ServerKeyExchange).
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L16198):**
+  **Call shape [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18162):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2670,14 +2670,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e2122ea8d9dcd5b).
 
-- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L16214)
+- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L18178)
 
   Write the shared key material to be passed to a Key Derivation Function as described in RFC8236.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L16214):**
+  **Call shape [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L18178):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
@@ -2689,7 +2689,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cdbea3bce1c7cafb).
 
-- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L11611)
+- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L15498)
 
   Get the cipher suite from given inputs.
 
@@ -2698,7 +2698,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Cipher_suite hasn't been set yet.
 
-  **Call shape [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L11611):**
+  **Call shape [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L15498):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
@@ -2710,7 +2710,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_250e4a16cb3a61cd).
 
-- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L11561)
+- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L15556)
 
   Get the password from given inputs.
 
@@ -2719,7 +2719,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Password hasn't been set yet.
 
-  **Call shape [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L11561):**
+  **Call shape [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L15556):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
@@ -2731,7 +2731,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6c5bccd53e95bf1e).
 
-- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L11517)
+- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L15512)
 
   Get the length of the password in bytes from given inputs.
 
@@ -2740,7 +2740,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Password hasn't been set yet.
 
-  **Call shape [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L11517):**
+  **Call shape [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L15512):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
@@ -2752,7 +2752,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b02202dc32d0e513).
 
-- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L11579)
+- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L15574)
 
   Get the peer id from given inputs.
 
@@ -2763,7 +2763,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BUFFER_TOO_SMALL
   The size of the `peer_id` is too small.
 
-  **Call shape [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L11579):**
+  **Call shape [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L15574):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
@@ -2775,7 +2775,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2ce6bf81a75b545a).
 
-- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L11530)
+- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L15525)
 
   Get the length of the peer id in bytes from given inputs.
 
@@ -2784,7 +2784,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   Peer id hasn't been set yet.
 
-  **Call shape [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L11530):**
+  **Call shape [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L15525):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
@@ -2796,7 +2796,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a1d0cfd383b2367).
 
-- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L11597)
+- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L15592)
 
   Get the user id from given inputs.
 
@@ -2807,7 +2807,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BUFFER_TOO_SMALL
   The size of the `user_id` is too small.
 
-  **Call shape [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L11597):**
+  **Call shape [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L15592):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
@@ -2819,7 +2819,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8a6c1e5f38f601b).
 
-- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L11543)
+- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L15538)
 
   Get the length of the user id in bytes from given inputs.
 
@@ -2828,7 +2828,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   #PSA_ERROR_BAD_STATE
   User id hasn't been set yet.
 
-  **Call shape [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L11543):**
+  **Call shape [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L15538):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
@@ -2840,7 +2840,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_913a88eb8a229daf).
 
-- [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21826)
+- [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25371)
 
   Abort a PAKE operation.
 
@@ -2853,7 +2853,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21826):**
+  **Call shape [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25371):**
 
   ```lm2
   crypto\mbedtls\psa_pake_abort(input_operation)
@@ -2865,11 +2865,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5e4129c2824ff0fd).
 
-- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20737)
+- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L23276)
 
   Return an initial value for a PAKE cipher suite object.
 
-  **Call shape [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20737):**
+  **Call shape [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L23276):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cipher_suite_init()
@@ -2881,13 +2881,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_970423fe5d685bb7).
 
-- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9715)
+- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24338)
 
   Retrieve the PAKE algorithm from a PAKE cipher suite.
 
   **Result:** The PAKE algorithm stored in the cipher suite structure.
 
-  **Call shape [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L9715):**
+  **Call shape [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24338):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
@@ -2899,13 +2899,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e5e8537444b41d8a).
 
-- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9756)
+- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24379)
 
   Retrieve the PAKE primitive bit-size from a PAKE cipher suite.
 
   **Result:** The PAKE primitive bit-size stored in the cipher suite structure.
 
-  **Call shape [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L9756):**
+  **Call shape [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24379):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
@@ -2917,13 +2917,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46dffea4aaef01ae).
 
-- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L9734)
+- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L24357)
 
   Retrieve the PAKE family from a PAKE cipher suite.
 
   **Result:** The PAKE family stored in the cipher suite structure.
 
-  **Call shape [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L9734):**
+  **Call shape [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L24357):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
@@ -2935,7 +2935,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5364548c3e6cf9b2).
 
-- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9723)
+- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L24346)
 
   Retrieve the hash algorithm from a PAKE cipher suite.
 
@@ -2943,7 +2943,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   value is 0 if the PAKE is not parametrised by a hash algorithm or if
   the hash algorithm is not set.
 
-  **Call shape [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9723):**
+  **Call shape [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L24346):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
@@ -2955,13 +2955,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a81fdd8ed59c55ff).
 
-- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L9745)
+- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L24368)
 
   Retrieve the primitive from a PAKE cipher suite.
 
   **Result:** The primitive stored in the cipher suite structure.
 
-  **Call shape [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L9745):**
+  **Call shape [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L24368):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
@@ -2973,11 +2973,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_79f6013f45111d2a).
 
-- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20132)
+- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L22056)
 
   Declare the PAKE algorithm for the cipher suite.
 
-  **Call shape [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20132):**
+  **Call shape [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L22056):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
@@ -2989,11 +2989,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e1f00fb039c7264).
 
-- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20144)
+- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L22068)
 
   Declare the hash algorithm for a PAKE cipher suite.
 
-  **Call shape [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20144):**
+  **Call shape [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L22068):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
@@ -3005,11 +3005,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_53064cbcb9371cc3).
 
-- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L20157)
+- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L22081)
 
   Declare the primitive for a PAKE cipher suite.
 
-  **Call shape [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L20157):**
+  **Call shape [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L22081):**
 
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
@@ -3021,7 +3021,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d0a2fe01464bafbb).
 
-- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L20354)
+- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L22278)
 
   Get implicitly confirmed shared secret from a PAKE.
 
@@ -3050,7 +3050,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L20354):**
+  **Call shape [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L22278):**
 
   ```lm2
   crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
@@ -3062,7 +3062,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_159d563db859670a).
 
-- [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L20301)
+- [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L22202)
 
   Provide input for a step of a password-authenticated key exchange.
 
@@ -3086,7 +3086,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L20301):**
+  **Call shape [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L22202):**
 
   ```lm2
   crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
@@ -3098,11 +3098,11 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55489862d4d2ab4b).
 
-- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20746)
+- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23285)
 
   Return an initial value for a PAKE operation object.
 
-  **Call shape [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20746):**
+  **Call shape [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23285):**
 
   ```lm2
   crypto\mbedtls\psa_pake_operation_init()
@@ -3114,7 +3114,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e09e97178e52f6a).
 
-- [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L20330)
+- [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L22231)
 
   Get output for a step of a password-authenticated key exchange.
 
@@ -3139,7 +3139,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L20330):**
+  **Call shape [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L22231):**
 
   ```lm2
   crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
@@ -3151,7 +3151,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02507c020488d140).
 
-- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L20253)
+- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L22154)
 
   Set the password for a password-authenticated key exchange from key ID.
 
@@ -3178,7 +3178,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L20253):**
+  **Call shape [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L22154):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
@@ -3190,7 +3190,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b3f07897239a1ac).
 
-- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L20204)
+- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L22105)
 
   Set the peer ID for a password-authenticated key exchange.
 
@@ -3209,7 +3209,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L20204):**
+  **Call shape [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L22105):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
@@ -3221,7 +3221,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12daeb2ce6ccc148).
 
-- [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L20275)
+- [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L22176)
 
   Set the application role for a password-authenticated key exchange.
 
@@ -3239,7 +3239,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L20275):**
+  **Call shape [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L22176):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_role(input_operation input_role)
@@ -3251,7 +3251,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c2e0d0a12fa5c4b3).
 
-- [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L20226)
+- [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
 
   Set the user ID for a password-authenticated key exchange.
 
@@ -3269,7 +3269,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L20226):**
+  **Call shape [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L22127):**
 
   ```lm2
   crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
@@ -3281,7 +3281,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07474e6eaa736fb0).
 
-- [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20180)
+- [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22254)
 
   Set the session information for a password-authenticated key exchange.
 
@@ -3304,7 +3304,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20180):**
+  **Call shape [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22254):**
 
   ```lm2
   crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
@@ -3328,13 +3328,13 @@ These families derive key material according to the parameters of their format a
 | `oid`, `pbe_params`, `data`, `datalen`, `len`, `output`, `output_size`, `output_len` | PBE takes algorithm parameters and input bytes; output has an explicit capacity, and output_len receives the written length. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10499)
+- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14562)
 
   Translate PKCS#12 PBE algorithm OID into md_type and cipher_type
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10499):**
+  **Call shape [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14562):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
@@ -3346,13 +3346,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ae643aac34f909e).
 
-- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L12210)
+- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L23034)
 
   The PKCS#12 derivation function uses a password and a salt to produce pseudo-random bits for a particular "purpose".
 
   **Result:** 0 if successful, or a MD, BIGNUM type error.
 
-  **Call shape [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L12210):**
+  **Call shape [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L23034):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
@@ -3364,13 +3364,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac5eef8187b9d5a4).
 
-- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L14409)
+- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L16368)
 
   PKCS12 Password Based function (encryption / decryption) for cipher-based and mbedtls_md-based PBE's
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_XXX code
 
-  **Call shape [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L14409):**
+  **Call shape [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L16368):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
@@ -3382,13 +3382,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_056a5db5b155f26b).
 
-- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14444)
+- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16338)
 
   PKCS12 Password Based function (encryption / decryption) for cipher-based and mbedtls_md-based PBE's
 
   **Result:** 0 if successful, or a MBEDTLS_ERR_XXX code
 
-  **Call shape [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14444):**
+  **Call shape [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16338):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
@@ -3400,13 +3400,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97cea0fe14aa1a62).
 
-- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L10469)
+- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L14437)
 
   PKCS#5 PBES2 function
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if verification fails.
 
-  **Call shape [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L10469):**
+  **Call shape [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L14437):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
@@ -3418,13 +3418,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd2377128106d3ce).
 
-- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10443)
+- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14468)
 
   PKCS#5 PBES2 function
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if parsing or decryption fails.
 
-  **Call shape [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10443):**
+  **Call shape [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14468):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
@@ -3436,13 +3436,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cfa6c3900830c5d0).
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L17351)
+- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L19241)
 
   PKCS#5 PBKDF2 using HMAC
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if verification fails.
 
-  **Call shape [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L17351):**
+  **Call shape [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L19241):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
@@ -3454,13 +3454,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_836d1228004f2c9f).
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12981)
+- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13315)
 
   PKCS#5 PBKDF2 using HMAC without using the HMAC context
 
   **Result:** 0 on success, or a MBEDTLS_ERR_XXX code if verification fails.
 
-  **Call shape [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12981):**
+  **Call shape [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13315):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
@@ -3472,13 +3472,13 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec42a76d411adce3).
 
-- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10231)
+- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11625)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10231):**
+  **Call shape [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11625):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)

@@ -4,6 +4,7 @@ C99Help_documents_cgltf:
     []char: component "documents:cgltf"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_cgltf.lmx"
     []char: methodGuide "help/documents_cgltf.md#method-capi_0e4d6da9bdb099c2"
     Brief:
@@ -13,8 +14,8 @@ C99Help_documents_cgltf:
         []char: nativeSymbol "cgltf_num_components"
         []char: cDeclaration "cgltf_size cgltf_num_components ( cgltf_type type )"
         []char: nativeResult "cgltf_size"
-        []char: resultModel "c.cgltf_size"
-        []char: adapterResult "c.cgltf_size"
+        []char: resultModel "cgltf_size"
+        []char: adapterResult "cgltf_size"
         []char: version "v1.15"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -40,8 +41,8 @@ C99Help_documents_cgltf:
     ---
     Examples:
         usage:
-            c.cgltf_type: type
-            return: c.cgltf_size
+            image\scene\cgltf\cgltf_type: type
+            return: image\scene\cgltf\cgltf_size
             run:
                 return: image\scene\cgltf_num_components(type)
     ---
@@ -53,11 +54,11 @@ C99Help_documents_cgltf:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the number of scalar components in a vec3 accessor type."
         behavior:
-            c.cgltf_type: type
+            image\scene\cgltf\cgltf_type: type
             return: int
             check:
-                c.cgltf_type: input00_00 type
-                c.cgltf_size: actual00 C99Help_documents_cgltf\Examples\usage\run(input00_00)
+                image\scene\cgltf\cgltf_type: input00_00 type
+                image\scene\cgltf\cgltf_size: actual00 C99Help_documents_cgltf\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

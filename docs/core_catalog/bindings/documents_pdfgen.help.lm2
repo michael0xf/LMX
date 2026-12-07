@@ -4,6 +4,7 @@ C99Help_documents_pdfgen:
     []char: component "documents:pdfgen"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_pdfgen.lmx"
     []char: methodGuide "help/documents_pdfgen.md#method-capi_69504dbf1022ce9e"
     Brief:
@@ -41,7 +42,7 @@ C99Help_documents_pdfgen:
     ---
     Examples:
         usage:
-            c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: pdf
+            @document\pdf\pdfgen\const_struct_pdf_doc: pdf
             return: float
             run:
                 return: document\pdf\pdf_width(pdf)
@@ -54,10 +55,10 @@ C99Help_documents_pdfgen:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the configured width of an unsaved 300-by-200-point document."
         behavior:
-            c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: pdf
+            @document\pdf\pdfgen\const_struct_pdf_doc: pdf
             return: int
             check:
-                c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: input00_00 pdf
+                @document\pdf\pdfgen\const_struct_pdf_doc: input00_00 pdf
                 float: actual00 C99Help_documents_pdfgen\Examples\usage\run(input00_00)
                 if: actual00 != (300.0)
                     return: 0

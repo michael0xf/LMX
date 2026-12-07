@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L2325) | Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
+| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L2886) | Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L40077) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-files"></a>
 ## Файлы, контейнеры и позиционирование
@@ -30,11 +30,11 @@
 | `onRead`, `onSeek`, `onTell`, `pUserData`, `onChunk`, `pChunkUserData` | Callback чтения/позиционирования и обработки chunk с соответствующими пользовательскими данными. |
 | `flags`, `pAllocationCallbacks` | Режим открытия и функции управления выделяемой памятью. |
 
-- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3592)
+- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4298)
 
   function низкого уровня для преобразования выборок по закону A в выборки с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова [`drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3592):**
+  **Форма вызова [`drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4298):**
 
   ```lm2
   audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
@@ -46,11 +46,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_50ba181697b2e286).
 
-- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3303)
+- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3939)
 
   function низкого уровня для преобразования выборок A-law в подписанные 16-битные выборки PCM.
 
-  **Форма вызова [`drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3303):**
+  **Форма вызова [`drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3939):**
 
   ```lm2
   audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
@@ -62,11 +62,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ab16f5d45c205097).
 
-- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3384)
+- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4020)
 
   function низкого уровня для преобразования выборок A-law в подписанные 32-битные выборки PCM.
 
-  **Форма вызова [`drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3384):**
+  **Форма вызова [`drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4020):**
 
   ```lm2
   audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
@@ -78,9 +78,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_f88f3b8907790d75).
 
-- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411)
+- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4407)
 
-  **Форма вызова [`drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411):**
+  **Форма вызова [`drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4407):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_f32(input_data)
@@ -92,9 +92,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_a879fc2356f232b2).
 
-- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356)
+- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4352)
 
-  **Форма вызова [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356):**
+  **Форма вызова [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4352):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_s16(input_data)
@@ -106,9 +106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_019ad58396e9b129).
 
-- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365)
+- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4361)
 
-  **Форма вызова [`drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365):**
+  **Форма вызова [`drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4361):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_s32(input_data)
@@ -120,9 +120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_d3ac8e0380cf3b81).
 
-- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374)
+- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4370)
 
-  **Форма вызова [`drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374):**
+  **Форма вызова [`drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4370):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_s64(input_data)
@@ -134,11 +134,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_282be5d5b487e620).
 
-- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L2384)
+- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4380)
 
   Преобразует byte из stream WAV в размерный type с собственным порядком byte.
 
-  **Форма вызова [`drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L2384):**
+  **Форма вызова [`drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4380):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_u16(input_data)
@@ -150,9 +150,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_2a94760335a88863).
 
-- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393)
+- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4389)
 
-  **Форма вызова [`drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393):**
+  **Форма вызова [`drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4389):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_u32(input_data)
@@ -164,9 +164,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_b21078314434359a).
 
-- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402)
+- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4398)
 
-  **Форма вызова [`drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402):**
+  **Форма вызова [`drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4398):**
 
   ```lm2
   audio\dr_wav\drwav_bytes_to_u64(input_data)
@@ -178,11 +178,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_a30e011ce2be5874).
 
-- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3342)
+- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3911)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 16-bit PCM со знаком.
 
-  **Форма вызова [`drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3342):**
+  **Форма вызова [`drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3911):**
 
   ```lm2
   audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
@@ -194,11 +194,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_5cb3d4533bf79bda).
 
-- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3423)
+- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3992)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 32-bit PCM со знаком.
 
-  **Форма вызова [`drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3423):**
+  **Форма вызова [`drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3992):**
 
   ```lm2
   audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
@@ -210,11 +210,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_57774f7e9170ec67).
 
-- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3550)
+- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4256)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова [`drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3550):**
+  **Форма вызова [`drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4256):**
 
   ```lm2
   audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
@@ -226,11 +226,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_489b6061adc0fe7f).
 
-- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3275)
+- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3897)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 16-bit PCM со знаком.
 
-  **Форма вызова [`drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3275):**
+  **Форма вызова [`drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3897):**
 
   ```lm2
   audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
@@ -242,11 +242,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_68c40252bc7395a7).
 
-- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3356)
+- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3978)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 32-bit PCM со знаком.
 
-  **Форма вызова [`drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3356):**
+  **Форма вызова [`drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3978):**
 
   ```lm2
   audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
@@ -258,9 +258,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_d1769036ef2fabe2).
 
-- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333)
+- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4342)
 
-  **Форма вызова [`drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333):**
+  **Форма вызова [`drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4342):**
 
   ```lm2
   audio\dr_wav\drwav_fmt_get_format(input_pFMT)
@@ -272,11 +272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_889c7ea4839bccac).
 
-- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L2566)
+- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3395)
 
   Сравнивает четырехсимвольный код с целью проверки type фрагмента RIFF.
 
-  **Форма вызова [`drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L2566):**
+  **Форма вызова [`drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3395):**
 
   ```lm2
   audio\dr_wav\drwav_fourcc_equal(input_a input_b)
@@ -288,11 +288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_001fdb51ec9c13d9).
 
-- [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L2689)
+- [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3364)
 
   Освобождает данные, которые были выделены внутри dr_wav.
 
-  **Форма вызова [`drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L2689):**
+  **Форма вызова [`drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3364):**
 
   ```lm2
   audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
@@ -304,11 +304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_4a4b1f85831acf7e).
 
-- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3436)
+- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4142)
 
   Получает текущую позицию чтения в frame PCM.
 
-  **Форма вызова [`drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3436):**
+  **Форма вызова [`drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4142):**
 
   ```lm2
   audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
@@ -320,11 +320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_68d4c98938a7aa04).
 
-- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3448)
+- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4154)
 
   Получает длину файла.
 
-  **Форма вызова [`drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3448):**
+  **Форма вызова [`drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4154):**
 
   ```lm2
   audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
@@ -336,11 +336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_f215a85078f5a346).
 
-- [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2346)
+- [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2967)
 
   Сравнивает GUID с целью проверки type чанка Wave64.
 
-  **Форма вызова [`drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2346):**
+  **Форма вызова [`drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2967):**
 
   ```lm2
   audio\dr_wav\drwav_guid_equal(input_a input_b)
@@ -352,11 +352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_38e735d69d31ee59).
 
-- [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L2736)
+- [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3725)
 
   Инициализирует предварительно выделенный object drwav для чтения.
 
-  **Форма вызова [`drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L2736):**
+  **Форма вызова [`drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3725):**
 
   ```lm2
   audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
@@ -368,9 +368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_bf92eed806b5b001).
 
-- [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715)
+- [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3682)
 
-  **Форма вызова [`drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715):**
+  **Форма вызова [`drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3682):**
 
   ```lm2
   audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -382,11 +382,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_664a01799b441110).
 
-- [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2967)
+- [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3446)
 
   Помощник для инициализации волнового файла для чтения с помощью stdio.
 
-  **Форма вызова [`drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2967):**
+  **Форма вызова [`drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3446):**
 
   ```lm2
   audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
@@ -398,9 +398,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_1d78958808f43284).
 
-- [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952)
+- [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3415)
 
-  **Форма вызова [`drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952):**
+  **Форма вызова [`drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3415):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -412,9 +412,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_bdb4ba251bae1f39).
 
-- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180)
+- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3575)
 
-  **Форма вызова [`drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180):**
+  **Форма вызова [`drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3575):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -426,9 +426,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_0dbcb2b914e434eb).
 
-- [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210)
+- [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3605)
 
-  **Форма вызова [`drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210):**
+  **Форма вызова [`drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3605):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
@@ -440,9 +440,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ae6952e90e5b4c19).
 
-- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932)
+- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3431)
 
-  **Форма вызова [`drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932):**
+  **Форма вызова [`drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3431):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
@@ -454,9 +454,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_2f4312725931e61f).
 
-- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196)
+- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3591)
 
-  **Форма вызова [`drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196):**
+  **Форма вызова [`drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3591):**
 
   ```lm2
   audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
@@ -468,11 +468,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_bc9efb2203fd2538).
 
-- [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3120)
+- [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3555)
 
   Помощник для инициализации loader из заранее выделенного buffer memory.
 
-  **Форма вызова [`drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3120):**
+  **Форма вызова [`drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3555):**
 
   ```lm2
   audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
@@ -484,9 +484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_6ed06742887fccb8).
 
-- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160)
+- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3520)
 
-  **Форма вызова [`drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160):**
+  **Форма вызова [`drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3520):**
 
   ```lm2
   audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -498,9 +498,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_9bb5d557a237e455).
 
-- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138)
+- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3538)
 
-  **Форма вызова [`drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138):**
+  **Форма вызова [`drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3538):**
 
   ```lm2
   audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
@@ -512,9 +512,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_f3e6635e89d45395).
 
-- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758)
+- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3704)
 
-  **Форма вызова [`drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758):**
+  **Форма вызова [`drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3704):**
 
   ```lm2
   audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
@@ -526,11 +526,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_a4d5473131f1a8f2).
 
-- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3600)
+- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4306)
 
   function низкого уровня для преобразования выборок U-law в выборки IEEE 32-bit с плавающей запятой.
 
-  **Форма вызова [`drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3600):**
+  **Форма вызова [`drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4306):**
 
   ```lm2
   audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
@@ -542,11 +542,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_d109876f7a7ed32f).
 
-- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3311)
+- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3947)
 
   function низкого уровня для преобразования выборок U-law в подписанные 16-битные выборки PCM.
 
-  **Форма вызова [`drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3311):**
+  **Форма вызова [`drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3947):**
 
   ```lm2
   audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
@@ -558,11 +558,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_76893a747d24d299).
 
-- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3392)
+- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4028)
 
   function низкого уровня для преобразования выборок U-law в подписанные 32-битные выборки PCM.
 
-  **Форма вызова [`drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3392):**
+  **Форма вызова [`drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4028):**
 
   ```lm2
   audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
@@ -574,11 +574,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_aa01665184b3d8e7).
 
-- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3564)
+- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4270)
 
   function низкого уровня для преобразования signed 16-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
-  **Форма вызова [`drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3564):**
+  **Форма вызова [`drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4270):**
 
   ```lm2
   audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
@@ -590,11 +590,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ce6ed1c6f5da1a71).
 
-- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3370)
+- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4006)
 
   function низкого уровня для преобразования signed 16-битных выборок PCM в подписанные 32-битовые выборки PCM.
 
-  **Форма вызова [`drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3370):**
+  **Форма вызова [`drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4006):**
 
   ```lm2
   audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
@@ -606,11 +606,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ff26cbd7a1b69c77).
 
-- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3609)
+- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4315)
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы IEEE 32-bit с плавающей запятой.
 
-  **Форма вызова [`drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3609):**
+  **Форма вызова [`drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4315):**
 
   ```lm2
   audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
@@ -622,11 +622,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_d58252c9ef3ae40e).
 
-- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3320)
+- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3956)
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 16-bit PCM со знаком.
 
-  **Форма вызова [`drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3320):**
+  **Форма вызова [`drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3956):**
 
   ```lm2
   audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
@@ -638,11 +638,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_9ad4e033e44ef42a).
 
-- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3401)
+- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4037)
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 32-bit PCM со знаком.
 
-  **Форма вызова [`drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3401):**
+  **Форма вызова [`drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4037):**
 
   ```lm2
   audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
@@ -654,11 +654,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_bd1512e94bf85461).
 
-- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3578)
+- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4284)
 
   function низкого уровня для преобразования signed 32-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
-  **Форма вызова [`drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3578):**
+  **Форма вызова [`drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4284):**
 
   ```lm2
   audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
@@ -670,11 +670,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_5455c8aeab8280ee).
 
-- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3289)
+- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3925)
 
   function низкого уровня для преобразования signed 32-битных выборок PCM в подписанные 16-битовые выборки PCM.
 
-  **Форма вызова [`drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3289):**
+  **Форма вызова [`drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3925):**
 
   ```lm2
   audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
@@ -686,11 +686,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_10f3c5c600bbb7b1).
 
-- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2771)
+- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3738)
 
   Ищет заданный frame PCM.
 
-  **Форма вызова [`drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2771):**
+  **Форма вызова [`drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3738):**
 
   ```lm2
   audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
@@ -702,11 +702,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_820ca0f0465b43c5).
 
-- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3648)
+- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4429)
 
   Возьмите на себя ответственность за object метаданных, которые были выделены с помощью одного из вызовов function init_with_metadata(). function init_with_metdata выполняют выделение одной heap для этих метаданных.
 
-  **Форма вызова [`drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3648):**
+  **Форма вызова [`drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4429):**
 
   ```lm2
   audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
@@ -718,11 +718,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_4871cdaee08a9380).
 
-- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3617)
+- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
 
   function низкого уровня для преобразования unsigned выборок 8-bit PCM в выборки с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова [`drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3617):**
+  **Форма вызова [`drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323):**
 
   ```lm2
   audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
@@ -734,11 +734,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_f698380d4dca2a05).
 
-- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3328)
+- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3964)
 
   function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 16-битовые выборки PCM.
 
-  **Форма вызова [`drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
+  **Форма вызова [`drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3964):**
 
   ```lm2
   audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
@@ -750,11 +750,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_409274b761970e24).
 
-- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3409)
+- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4045)
 
   function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 32-битовые выборки PCM.
 
-  **Форма вызова [`drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3409):**
+  **Форма вызова [`drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4045):**
 
   ```lm2
   audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
@@ -766,11 +766,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_678a7efe1fc214b3).
 
-- [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L3637)
+- [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4418)
 
   Деинициализирует данный object drwav.
 
-  **Форма вызова [`drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L3637):**
+  **Форма вызова [`drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4418):**
 
   ```lm2
   audio\dr_wav\drwav_uninit(input_pWav)
@@ -782,11 +782,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ca3865903a08d756).
 
-- [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L3662)
+- [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4443)
 
   flag для передачи в drwav_init_ex() и т. д.
 
-  **Форма вызова [`drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L3662):**
+  **Форма вызова [`drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4443):**
 
   ```lm2
   audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
@@ -798,9 +798,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_4fc665aa28ce59d9).
 
-- [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626)
+- [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4332)
 
-  **Форма вызова [`drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626):**
+  **Форма вызова [`drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4332):**
 
   ```lm2
   audio\dr_wav\drwav_version_string()
@@ -822,8 +822,8 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
-        return: c.drwav_int16
+        @audio\dr_wav\const_drwav_uint8: data
+        return: audio\dr_wav\drwav_int16
         run:
             return: audio\drwav_bytes_to_s16(data)
 ```
@@ -836,7 +836,7 @@ Examples:
 
 Проверка ожидает нативный результат: `4660`.
 
-[Пример LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -850,9 +850,9 @@ Examples:
 | `offset`, `origin`, `pCursor` | Смещение в байтах, точка отсчёта для seek и место для текущей позиции. |
 | `ppData`, `pSize`, `pInfo` | Результат чтения всего файла, его размер либо сведения о файле. |
 
-- [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677)
+- [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L47780)
 
-  **Форма вызова [`ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677):**
+  **Форма вызова [`ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L47780):**
 
   ```lm2
   audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
@@ -860,13 +860,13 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:9927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9927)
+  Источник: [miniaudio.h:9927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9927) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_78b66bd9d107d0c0).
 
-- [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773)
+- [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L52228)
 
-  **Форма вызова [`ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773):**
+  **Форма вызова [`ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L52228):**
 
   ```lm2
   audio\miniaudio\ma_vfs_close(input_pVFS input_file)
@@ -878,9 +878,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_deea74e2c4b8925c).
 
-- [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839)
+- [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L52294)
 
-  **Форма вызова [`ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839):**
+  **Форма вызова [`ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L52294):**
 
   ```lm2
   audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
@@ -892,9 +892,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f05222c598e35c8f).
 
-- [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675)
+- [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L52087)
 
-  **Форма вызова [`ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675):**
+  **Форма вызова [`ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L52087):**
 
   ```lm2
   audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
@@ -906,9 +906,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0bd70dd418dcc516).
 
-- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693)
+- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L52164)
 
-  **Форма вызова [`ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693):**
+  **Форма вызова [`ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L52164):**
 
   ```lm2
   audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
@@ -916,13 +916,13 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:9919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9919)
+  Источник: [miniaudio.h:9919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9919) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_77ce59f72ce1ad2b).
 
-- [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729)
+- [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L52180)
 
-  **Форма вызова [`ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729):**
+  **Форма вызова [`ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L52180):**
 
   ```lm2
   audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
@@ -934,9 +934,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9abf3cec4a6c7ab9).
 
-- [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825)
+- [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L52280)
 
-  **Форма вызова [`ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825):**
+  **Форма вызова [`ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L52280):**
 
   ```lm2
   audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
@@ -948,9 +948,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c3bc5073b5bff6e5).
 
-- [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807)
+- [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L52262)
 
-  **Форма вызова [`ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807):**
+  **Форма вызова [`ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L52262):**
 
   ```lm2
   audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
@@ -962,9 +962,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_e35fceaaf42b58c0).
 
-- [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853)
+- [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L52308)
 
-  **Форма вызова [`ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853):**
+  **Форма вызова [`ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L52308):**
 
   ```lm2
   audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
@@ -976,9 +976,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_98263fe2cefc4ba3).
 
-- [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791)
+- [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L52246)
 
-  **Форма вызова [`ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791):**
+  **Форма вызова [`ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L52246):**
 
   ```lm2
   audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)

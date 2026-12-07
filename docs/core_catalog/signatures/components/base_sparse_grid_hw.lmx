@@ -196,19 +196,19 @@ C99SignatureData_base_sparse_grid_hw:
 
 C99Signatures_base_sparse_grid_hw:
     Facades:
-        lmx_sparse_cc :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_cc :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_cce_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_ccl_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_ccs_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_fn_integral :: math\integrate\sparse_grid_hw\int\d_to_double
-        lmx_sparse_fn_value :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596\dnx_to_ref_double
+        lmx_sparse_fn_value :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter\dnx_to_ref_double
         lmx_sparse_fu_integral :: math\integrate\sparse_grid_hw\int\d_to_double
-        lmx_sparse_fu_value :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596\dnx_to_ref_double
+        lmx_sparse_fu_value :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter\dnx_to_ref_double
         lmx_sparse_get_seq :: math\integrate\sparse_grid_hw\int\d_norm_seq_num_to_ref_int
-        lmx_sparse_gqn :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_gqn :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_gqn2_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_gqn_order :: math\integrate\sparse_grid_hw\int\l
-        lmx_sparse_gqu :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_gqu :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_gqu_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_i4_choose :: math\integrate\sparse_grid_hw\int\nk
         lmx_sparse_i4_factorial2 :: math\integrate\sparse_grid_hw\int\n
@@ -216,45 +216,45 @@ C99Signatures_base_sparse_grid_hw:
         lmx_sparse_i4_min :: math\integrate\sparse_grid_hw\int\i1_i2
         lmx_sparse_i4_mop :: math\integrate\sparse_grid_hw\int\i
         lmx_sparse_i4_power :: math\integrate\sparse_grid_hw\int\ij
-        lmx_sparse_i4mat_print :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_int_710491617a_ref_char\m_n_a_title_to_void
-        lmx_sparse_i4mat_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_int_710491617a_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
-        lmx_sparse_i4vec_cum0_new :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\na_to_ref_int
-        lmx_sparse_i4vec_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a_ref_char\n_a_title_to_void
-        lmx_sparse_i4vec_product :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\na
-        lmx_sparse_i4vec_sum :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\na
-        lmx_sparse_i4vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a_ref_char\n_a_title_to_void
-        lmx_sparse_kpn :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_i4mat_print :: math\integrate\sparse_grid_hw\mixed_int_int_int_array_parameter_ref_char\m_n_a_title_to_void
+        lmx_sparse_i4mat_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_int_array_parameter_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
+        lmx_sparse_i4vec_cum0_new :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\na_to_ref_int
+        lmx_sparse_i4vec_print :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter_ref_char\n_a_title_to_void
+        lmx_sparse_i4vec_product :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\na
+        lmx_sparse_i4vec_sum :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\na
+        lmx_sparse_i4vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter_ref_char\n_a_title_to_void
+        lmx_sparse_kpn :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_kpn_order :: math\integrate\sparse_grid_hw\int\l
-        lmx_sparse_kpu :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_kpu :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_kpu_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_num_seq :: math\integrate\sparse_grid_hw\int\nk
-        lmx_sparse_nwspgr :: math\integrate\sparse_grid_hw\mixed_c_lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e524_4f25e2f300e1\rule_rule_order_dim_k_r_size_s_size_nodes_weights_to_void
-        lmx_sparse_nwspgr_size :: math\integrate\sparse_grid_hw\mixed_c_lmx_base_sparse_grid_hw_int_int_l_1a09cc9781_int_int\rule_order_dim_k_to_int
-        lmx_sparse_quad_rule_print :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_615825d203b2\m_n_x_w_title_to_void
+        lmx_sparse_nwspgr :: math\integrate\sparse_grid_hw\mixed_void_to_int_n_and_double_x_array_and_double_w_array_lmx_sparse_13b5b8f347c3\rule_rule_order_dim_k_r_size_s_size_nodes_weights_to_void
+        lmx_sparse_nwspgr_size :: math\integrate\sparse_grid_hw\mixed_lmx_sparse_nwspgr_size_rule_order_callback_int_int\rule_order_dim_k_to_int
+        lmx_sparse_quad_rule_print :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_double_array_parameter_ref_char\m_n_x_w_title_to_void
         lmx_sparse_r8_uniform_01 :: math\integrate\sparse_grid_hw\ref_int\seed_to_double
-        lmx_sparse_r8cvv_offset :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\m_nr_to_ref_int
-        lmx_sparse_r8cvv_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_c_lmx_base_d7170345acb6\mn_a_m_roff_title_to_void
-        lmx_sparse_r8cvv_rget_new :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_c_lmx_base_8c5b50f01c07\mn_a_m_roff_i_to_ref_double
-        lmx_sparse_r8cvv_rset :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_c_lmx_base_337ce8b49f65\mn_a_m_roff_i_ai_to_void
+        lmx_sparse_r8cvv_offset :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\m_nr_to_ref_int
+        lmx_sparse_r8cvv_print :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_int_int_array_parameter_ref_char\mn_a_m_roff_title_to_void
+        lmx_sparse_r8cvv_rget_new :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_int_int_array_parameter_int\mn_a_m_roff_i_to_ref_double
+        lmx_sparse_r8cvv_rset :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_int_int_array_parameter_int_double_array_parameter\mn_a_m_roff_i_ai_to_void
         lmx_sparse_r8mat_normal_01_new :: math\integrate\sparse_grid_hw\mixed_int_int_ref_int\m_n_seed_to_ref_double
-        lmx_sparse_r8mat_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_ref_char\m_n_a_title_to_void
-        lmx_sparse_r8mat_transpose_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
+        lmx_sparse_r8mat_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_ref_char\m_n_a_title_to_void
+        lmx_sparse_r8mat_transpose_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
         lmx_sparse_r8mat_uniform_01_new :: math\integrate\sparse_grid_hw\mixed_int_int_ref_int\m_n_seed_to_ref_double
-        lmx_sparse_r8vec_copy :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\n_a1_a2_to_void
-        lmx_sparse_r8vec_direct_product :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_int_c_3c1be6d0dfc3\factor_index_factor_order_factor_value_factor_num_point_num_x_to_void
-        lmx_sparse_r8vec_direct_product2 :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_int_c_3c1be6d0dfc3\factor_index_factor_order_factor_value_factor_num_point_num_w_to_void
-        lmx_sparse_r8vec_dot_product :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\n_a1_a2_to_double
+        lmx_sparse_r8vec_copy :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\n_a1_a2_to_void
+        lmx_sparse_r8vec_direct_product :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_int_int_double_array_parameter\factor_index_factor_order_factor_value_factor_num_point_num_x_to_void
+        lmx_sparse_r8vec_direct_product2 :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_int_int_double_array_parameter\factor_index_factor_order_factor_value_factor_num_point_num_w_to_void
+        lmx_sparse_r8vec_dot_product :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\n_a1_a2_to_double
         lmx_sparse_r8vec_normal_01_new :: math\integrate\sparse_grid_hw\mixed_int_ref_int\n_seed_to_ref_double
-        lmx_sparse_r8vec_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_ref_char\n_a_title_to_void
-        lmx_sparse_r8vec_sum :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596\na_to_double
-        lmx_sparse_r8vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_ref_char\n_a_title_to_void
+        lmx_sparse_r8vec_print :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_ref_char\n_a_title_to_void
+        lmx_sparse_r8vec_sum :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter\na_to_double
+        lmx_sparse_r8vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_ref_char\n_a_title_to_void
         lmx_sparse_r8vec_uniform_01_new :: math\integrate\sparse_grid_hw\mixed_int_ref_int\n_seed_to_ref_double
-        lmx_sparse_rule_adjust :: math\integrate\sparse_grid_hw\mixed_double_double_double_double_int_c_lmx_base_sparse_grid_hw_doub_0784b85be397\abcdnxw_to_void
-        lmx_sparse_rule_sort :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_185918de2381\mnxw_to_void
+        lmx_sparse_rule_adjust :: math\integrate\sparse_grid_hw\mixed_double_double_double_double_int_double_array_parameter_double_array_parameter\abcdnxw_to_void
+        lmx_sparse_rule_sort :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_double_array_parameter\mnxw_to_void
         lmx_sparse_sort_heap_external :: math\integrate\sparse_grid_hw\mixed_int_ref_int_ref_int_ref_int_int\n_indx_i_j_isgn_to_void
-        lmx_sparse_symmetric_sparse_size :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_double\nr_dim_nodes_x0
-        lmx_sparse_tensor_product :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a_int_c_lmx_base_sp_252fed04facd\d_order1d_n1d_x1d_w1d_n_xnd_wnd_to_void
-        lmx_sparse_tensor_product_cell :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_4054f9efef78\nc_xc_wc_dim_nr_roff_np_xp_wp_to_void
+        lmx_sparse_symmetric_sparse_size :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_double\nr_dim_nodes_x0
+        lmx_sparse_tensor_product :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter_int_double_array_parameter_double_arra_f0d74a31f988\d_order1d_n1d_x1d_w1d_n_xnd_wnd_to_void
+        lmx_sparse_tensor_product_cell :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter_int_int_arra_b197034afbb9\nc_xc_wc_dim_nr_roff_np_xp_wp_to_void
     Native:
         cc :: C99SignatureData_base_sparse_grid_hw\d_1ad77b4ae7d3b1292650
         cce_order :: C99SignatureData_base_sparse_grid_hw\d_0d5e6c198cb35bc72770
@@ -287,19 +287,19 @@ C99Signatures_base_sparse_grid_hw:
         kpn_order :: C99SignatureData_base_sparse_grid_hw\d_0d5e6c198cb35bc72770
         kpu :: C99SignatureData_base_sparse_grid_hw\d_1ad77b4ae7d3b1292650
         kpu_order :: C99SignatureData_base_sparse_grid_hw\d_0d5e6c198cb35bc72770
-        lmx_sparse_cc :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_cc :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_cce_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_ccl_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_ccs_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_fn_integral :: math\integrate\sparse_grid_hw\int\d_to_double
-        lmx_sparse_fn_value :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596\dnx_to_ref_double
+        lmx_sparse_fn_value :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter\dnx_to_ref_double
         lmx_sparse_fu_integral :: math\integrate\sparse_grid_hw\int\d_to_double
-        lmx_sparse_fu_value :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596\dnx_to_ref_double
+        lmx_sparse_fu_value :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter\dnx_to_ref_double
         lmx_sparse_get_seq :: math\integrate\sparse_grid_hw\int\d_norm_seq_num_to_ref_int
-        lmx_sparse_gqn :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_gqn :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_gqn2_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_gqn_order :: math\integrate\sparse_grid_hw\int\l
-        lmx_sparse_gqu :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_gqu :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_gqu_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_i4_choose :: math\integrate\sparse_grid_hw\int\nk
         lmx_sparse_i4_factorial2 :: math\integrate\sparse_grid_hw\int\n
@@ -307,45 +307,45 @@ C99Signatures_base_sparse_grid_hw:
         lmx_sparse_i4_min :: math\integrate\sparse_grid_hw\int\i1_i2
         lmx_sparse_i4_mop :: math\integrate\sparse_grid_hw\int\i
         lmx_sparse_i4_power :: math\integrate\sparse_grid_hw\int\ij
-        lmx_sparse_i4mat_print :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_int_710491617a_ref_char\m_n_a_title_to_void
-        lmx_sparse_i4mat_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_int_710491617a_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
-        lmx_sparse_i4vec_cum0_new :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\na_to_ref_int
-        lmx_sparse_i4vec_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a_ref_char\n_a_title_to_void
-        lmx_sparse_i4vec_product :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\na
-        lmx_sparse_i4vec_sum :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\na
-        lmx_sparse_i4vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a_ref_char\n_a_title_to_void
-        lmx_sparse_kpn :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_i4mat_print :: math\integrate\sparse_grid_hw\mixed_int_int_int_array_parameter_ref_char\m_n_a_title_to_void
+        lmx_sparse_i4mat_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_int_array_parameter_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
+        lmx_sparse_i4vec_cum0_new :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\na_to_ref_int
+        lmx_sparse_i4vec_print :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter_ref_char\n_a_title_to_void
+        lmx_sparse_i4vec_product :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\na
+        lmx_sparse_i4vec_sum :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\na
+        lmx_sparse_i4vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter_ref_char\n_a_title_to_void
+        lmx_sparse_kpn :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_kpn_order :: math\integrate\sparse_grid_hw\int\l
-        lmx_sparse_kpu :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\nxw_to_void
+        lmx_sparse_kpu :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\nxw_to_void
         lmx_sparse_kpu_order :: math\integrate\sparse_grid_hw\int\l
         lmx_sparse_num_seq :: math\integrate\sparse_grid_hw\int\nk
-        lmx_sparse_nwspgr :: math\integrate\sparse_grid_hw\mixed_c_lmx_base_sparse_grid_hw_void_int_n_double_x_double_w_883e524_4f25e2f300e1\rule_rule_order_dim_k_r_size_s_size_nodes_weights_to_void
-        lmx_sparse_nwspgr_size :: math\integrate\sparse_grid_hw\mixed_c_lmx_base_sparse_grid_hw_int_int_l_1a09cc9781_int_int\rule_order_dim_k_to_int
-        lmx_sparse_quad_rule_print :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_615825d203b2\m_n_x_w_title_to_void
+        lmx_sparse_nwspgr :: math\integrate\sparse_grid_hw\mixed_void_to_int_n_and_double_x_array_and_double_w_array_lmx_sparse_13b5b8f347c3\rule_rule_order_dim_k_r_size_s_size_nodes_weights_to_void
+        lmx_sparse_nwspgr_size :: math\integrate\sparse_grid_hw\mixed_lmx_sparse_nwspgr_size_rule_order_callback_int_int\rule_order_dim_k_to_int
+        lmx_sparse_quad_rule_print :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_double_array_parameter_ref_char\m_n_x_w_title_to_void
         lmx_sparse_r8_uniform_01 :: math\integrate\sparse_grid_hw\ref_int\seed_to_double
-        lmx_sparse_r8cvv_offset :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a\m_nr_to_ref_int
-        lmx_sparse_r8cvv_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_c_lmx_base_d7170345acb6\mn_a_m_roff_title_to_void
-        lmx_sparse_r8cvv_rget_new :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_c_lmx_base_8c5b50f01c07\mn_a_m_roff_i_to_ref_double
-        lmx_sparse_r8cvv_rset :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_c_lmx_base_337ce8b49f65\mn_a_m_roff_i_ai_to_void
+        lmx_sparse_r8cvv_offset :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter\m_nr_to_ref_int
+        lmx_sparse_r8cvv_print :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_int_int_array_parameter_ref_char\mn_a_m_roff_title_to_void
+        lmx_sparse_r8cvv_rget_new :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_int_int_array_parameter_int\mn_a_m_roff_i_to_ref_double
+        lmx_sparse_r8cvv_rset :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_int_int_array_parameter_int_double_array_parameter\mn_a_m_roff_i_ai_to_void
         lmx_sparse_r8mat_normal_01_new :: math\integrate\sparse_grid_hw\mixed_int_int_ref_int\m_n_seed_to_ref_double
-        lmx_sparse_r8mat_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_ref_char\m_n_a_title_to_void
-        lmx_sparse_r8mat_transpose_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
+        lmx_sparse_r8mat_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_ref_char\m_n_a_title_to_void
+        lmx_sparse_r8mat_transpose_print_some :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_int_int_int_int_ref_char\m_n_a_ilo_jlo_ihi_jhi_title_to_void
         lmx_sparse_r8mat_uniform_01_new :: math\integrate\sparse_grid_hw\mixed_int_int_ref_int\m_n_seed_to_ref_double
-        lmx_sparse_r8vec_copy :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\n_a1_a2_to_void
-        lmx_sparse_r8vec_direct_product :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_int_c_3c1be6d0dfc3\factor_index_factor_order_factor_value_factor_num_point_num_x_to_void
-        lmx_sparse_r8vec_direct_product2 :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_int_int_c_3c1be6d0dfc3\factor_index_factor_order_factor_value_factor_num_point_num_w_to_void
-        lmx_sparse_r8vec_dot_product :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_8a92cabbe5ad\n_a1_a2_to_double
+        lmx_sparse_r8vec_copy :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\n_a1_a2_to_void
+        lmx_sparse_r8vec_direct_product :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_int_int_double_array_parameter\factor_index_factor_order_factor_value_factor_num_point_num_x_to_void
+        lmx_sparse_r8vec_direct_product2 :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_int_int_double_array_parameter\factor_index_factor_order_factor_value_factor_num_point_num_w_to_void
+        lmx_sparse_r8vec_dot_product :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter\n_a1_a2_to_double
         lmx_sparse_r8vec_normal_01_new :: math\integrate\sparse_grid_hw\mixed_int_ref_int\n_seed_to_ref_double
-        lmx_sparse_r8vec_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_ref_char\n_a_title_to_void
-        lmx_sparse_r8vec_sum :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596\na_to_double
-        lmx_sparse_r8vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_ref_char\n_a_title_to_void
+        lmx_sparse_r8vec_print :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_ref_char\n_a_title_to_void
+        lmx_sparse_r8vec_sum :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter\na_to_double
+        lmx_sparse_r8vec_transpose_print :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_ref_char\n_a_title_to_void
         lmx_sparse_r8vec_uniform_01_new :: math\integrate\sparse_grid_hw\mixed_int_ref_int\n_seed_to_ref_double
-        lmx_sparse_rule_adjust :: math\integrate\sparse_grid_hw\mixed_double_double_double_double_int_c_lmx_base_sparse_grid_hw_doub_0784b85be397\abcdnxw_to_void
-        lmx_sparse_rule_sort :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_185918de2381\mnxw_to_void
+        lmx_sparse_rule_adjust :: math\integrate\sparse_grid_hw\mixed_double_double_double_double_int_double_array_parameter_double_array_parameter\abcdnxw_to_void
+        lmx_sparse_rule_sort :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_double_array_parameter\mnxw_to_void
         lmx_sparse_sort_heap_external :: math\integrate\sparse_grid_hw\mixed_int_ref_int_ref_int_ref_int_int\n_indx_i_j_isgn_to_void
-        lmx_sparse_symmetric_sparse_size :: math\integrate\sparse_grid_hw\mixed_int_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_double\nr_dim_nodes_x0
-        lmx_sparse_tensor_product :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_int_710491617a_int_c_lmx_base_sp_252fed04facd\d_order1d_n1d_x1d_w1d_n_xnd_wnd_to_void
-        lmx_sparse_tensor_product_cell :: math\integrate\sparse_grid_hw\mixed_int_c_lmx_base_sparse_grid_hw_double_6ba9e5f596_c_lmx_base_spa_4054f9efef78\nc_xc_wc_dim_nr_roff_np_xp_wp_to_void
+        lmx_sparse_symmetric_sparse_size :: math\integrate\sparse_grid_hw\mixed_int_int_double_array_parameter_double\nr_dim_nodes_x0
+        lmx_sparse_tensor_product :: math\integrate\sparse_grid_hw\mixed_int_int_array_parameter_int_double_array_parameter_double_arra_f0d74a31f988\d_order1d_n1d_x1d_w1d_n_xnd_wnd_to_void
+        lmx_sparse_tensor_product_cell :: math\integrate\sparse_grid_hw\mixed_int_double_array_parameter_double_array_parameter_int_int_arra_b197034afbb9\nc_xc_wc_dim_nr_roff_np_xp_wp_to_void
         num_seq :: C99SignatureData_base_sparse_grid_hw\d_326d50e1310b9a15159f
         nwspgr :: C99SignatureData_base_sparse_grid_hw\d_64bb99e2ab3f3ffa6424
         nwspgr_size :: C99SignatureData_base_sparse_grid_hw\d_8e0bc83457b88b433539

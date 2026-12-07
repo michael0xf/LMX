@@ -3,39 +3,39 @@
 
 C99Signatures_text_hash_extra_libdivsufsort:
     Facades:
-        bw_transform :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_e2c80f245436\T_U_SA_n_idx_to_c_saint_t
-        bw_transform64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_e8b4a7fa79d7\T_U_SA_n_idx_to_c_saint_t
-        divbwt :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_5f5c7fc30f62\TUAn_to_c_saidx_t
-        divbwt64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_0e163ad10b06\TUAn_to_c_saidx64_t
-        divsufsort :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_3e4369138269\T_SA_n_to_c_saint_t
-        divsufsort64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_b349f34972f6\T_SA_n_to_c_saint_t
-        divsufsort64_version :: text\search\libdivsufsort\none\empty_to_c_lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c
-        divsufsort_version :: text\search\libdivsufsort\none\empty_to_c_lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c
-        inverse_bw_transform :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_09d52340f116\T_U_A_n_idx_to_c_saint_t
-        inverse_bw_transform64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_c119362dbf53\T_U_A_n_idx_to_c_saint_t
-        sa_search :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_39a42f4b196e\T_Tsize_P_Psize_SA_SAsize_left_to_c_saidx_t
-        sa_search64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_adf992922997\T_Tsize_P_Psize_SA_SAsize_left_to_c_saidx64_t
-        sa_simplesearch :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_1bfad48b0019\T_Tsize_SA_SAsize_c_left_to_c_saidx_t
-        sa_simplesearch64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_122c6b6b2d42\T_Tsize_SA_SAsize_c_left_to_c_saidx64_t
-        sufcheck :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_22921927a1cb\T_SA_n_verbose_to_c_saint_t
-        sufcheck64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_9dd237cdd99a\T_SA_n_verbose_to_c_saint_t
+        bw_transform :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx_t_saidx_t_ref_saidx_t\T_U_SA_n_idx_to_saint_t
+        bw_transform64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx64_t_saidx64_t_ref_saidx64_t\T_U_SA_n_idx_to_saint_t
+        divbwt :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx_t_saidx_t\TUAn_to_saidx_t
+        divbwt64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx64_t_saidx64_t\TUAn_to_saidx64_t
+        divsufsort :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_saidx_t_saidx_t\T_SA_n_to_saint_t
+        divsufsort64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_saidx64_t_saidx64_t\T_SA_n_to_saint_t
+        divsufsort64_version :: text\search\libdivsufsort\none\empty_to_const_char_ptr
+        divsufsort_version :: text\search\libdivsufsort\none\empty_to_const_char_ptr
+        inverse_bw_transform :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx_t_saidx_t_saidx_t\T_U_A_n_idx_to_saint_t
+        inverse_bw_transform64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx64_t_saidx64_t_saidx64_t\T_U_A_n_idx_to_saint_t
+        sa_search :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx_t_ref_const_sauchar_t_saidx_t_ref_co_d69bb185cc82\T_Tsize_P_Psize_SA_SAsize_left_to_saidx_t
+        sa_search64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx64_t_ref_const_sauchar_t_saidx64_t_re_05939ef5a981\T_Tsize_P_Psize_SA_SAsize_left_to_saidx64_t
+        sa_simplesearch :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx_t_ref_const_saidx_t_saidx_t_saint_t_ref_saidx_t\T_Tsize_SA_SAsize_c_left_to_saidx_t
+        sa_simplesearch64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx64_t_ref_const_saidx64_t_saidx64_t_saint_t_ref_saidx64_t\T_Tsize_SA_SAsize_c_left_to_saidx64_t
+        sufcheck :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_const_saidx_t_saidx_t_saint_t\T_SA_n_verbose_to_saint_t
+        sufcheck64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_const_saidx64_t_saidx64_t_saint_t\T_SA_n_verbose_to_saint_t
     Native:
-        bw_transform :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_e2c80f245436\T_U_SA_n_idx_to_c_saint_t
-        bw_transform64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_e8b4a7fa79d7\T_U_SA_n_idx_to_c_saint_t
-        divbwt :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_5f5c7fc30f62\TUAn_to_c_saidx_t
-        divbwt64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_0e163ad10b06\TUAn_to_c_saidx64_t
-        divsufsort :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_3e4369138269\T_SA_n_to_c_saint_t
-        divsufsort64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_b349f34972f6\T_SA_n_to_c_saint_t
-        divsufsort64_version :: text\search\libdivsufsort\none\empty_to_c_lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c
-        divsufsort_version :: text\search\libdivsufsort\none\empty_to_c_lmx_text_hash_extra_libdivsufsort_readonly_char_e383ff922c
-        inverse_bw_transform :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_09d52340f116\T_U_A_n_idx_to_c_saint_t
-        inverse_bw_transform64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_c119362dbf53\T_U_A_n_idx_to_c_saint_t
-        sa_search :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_39a42f4b196e\T_Tsize_P_Psize_SA_SAsize_left_to_c_saidx_t
-        sa_search64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_adf992922997\T_Tsize_P_Psize_SA_SAsize_left_to_c_saidx64_t
-        sa_simplesearch :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_1bfad48b0019\T_Tsize_SA_SAsize_c_left_to_c_saidx_t
-        sa_simplesearch64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_122c6b6b2d42\T_Tsize_SA_SAsize_c_left_to_c_saidx64_t
-        sufcheck :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_22921927a1cb\T_SA_n_verbose_to_c_saint_t
-        sufcheck64 :: text\search\libdivsufsort\mixed_c_lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d366_9dd237cdd99a\T_SA_n_verbose_to_c_saint_t
+        bw_transform :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx_t_saidx_t_ref_saidx_t\T_U_SA_n_idx_to_saint_t
+        bw_transform64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx64_t_saidx64_t_ref_saidx64_t\T_U_SA_n_idx_to_saint_t
+        divbwt :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx_t_saidx_t\TUAn_to_saidx_t
+        divbwt64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx64_t_saidx64_t\TUAn_to_saidx64_t
+        divsufsort :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_saidx_t_saidx_t\T_SA_n_to_saint_t
+        divsufsort64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_saidx64_t_saidx64_t\T_SA_n_to_saint_t
+        divsufsort64_version :: text\search\libdivsufsort\none\empty_to_const_char_ptr
+        divsufsort_version :: text\search\libdivsufsort\none\empty_to_const_char_ptr
+        inverse_bw_transform :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx_t_saidx_t_saidx_t\T_U_A_n_idx_to_saint_t
+        inverse_bw_transform64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_sauchar_t_ref_saidx64_t_saidx64_t_saidx64_t\T_U_A_n_idx_to_saint_t
+        sa_search :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx_t_ref_const_sauchar_t_saidx_t_ref_co_d69bb185cc82\T_Tsize_P_Psize_SA_SAsize_left_to_saidx_t
+        sa_search64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx64_t_ref_const_sauchar_t_saidx64_t_re_05939ef5a981\T_Tsize_P_Psize_SA_SAsize_left_to_saidx64_t
+        sa_simplesearch :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx_t_ref_const_saidx_t_saidx_t_saint_t_ref_saidx_t\T_Tsize_SA_SAsize_c_left_to_saidx_t
+        sa_simplesearch64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_saidx64_t_ref_const_saidx64_t_saidx64_t_saint_t_ref_saidx64_t\T_Tsize_SA_SAsize_c_left_to_saidx64_t
+        sufcheck :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_const_saidx_t_saidx_t_saint_t\T_SA_n_verbose_to_saint_t
+        sufcheck64 :: text\search\libdivsufsort\mixed_ref_const_sauchar_t_ref_const_saidx64_t_saidx64_t_saint_t\T_SA_n_verbose_to_saint_t
 
 C99SignatureIndex_text_hash_extra_libdivsufsort:
     []char: format "lmx.named-c-contracts.v1"

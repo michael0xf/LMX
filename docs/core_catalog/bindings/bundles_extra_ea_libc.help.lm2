@@ -4,6 +4,7 @@ C99Help_bundles_extra_ea_libc:
     []char: component "bundles_extra:ea_libc"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_ea_libc.lmx"
     []char: methodGuide "help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84"
     Brief:

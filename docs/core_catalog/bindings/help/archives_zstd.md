@@ -16,9 +16,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `dictBuffer` | `@` | — |
 | `dictContentSize` | `size_t` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
 
 ```c
 ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_API size_t ZDICT_addEntropyTablesFromBuffer ( void * dictBuffer , size_t dictContentSize , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -42,12 +42,14 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dstDictBuffer` | `@` | — |
 | `maxDictSize` | `size_t` | — |
-| `dictContent` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictContent` | `const_void_ptr` | — |
 | `dictContentSize` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_params_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t maxDictSize , const void * dictContent , size_t dictContentSize , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_params_t parameters )
@@ -78,7 +80,7 @@ since that is the cheapest to reference.
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L12110):**
+**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L15706):**
 
 ```lm2
 archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -96,8 +98,10 @@ Source: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t dictSize )
@@ -107,7 +111,7 @@ returns dict header size; returns a ZSTD error code on failure
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_getDictHeaderSize`](../archive.lm2#L11634):**
+**Call shape [`ZDICT_getDictHeaderSize`](../archive.lm2#L14214):**
 
 ```lm2
 archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -125,8 +129,10 @@ Source: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSize )
@@ -136,7 +142,7 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZDICT_getDictID`](../archive.lm2#L11646):**
+**Call shape [`ZDICT_getDictID`](../archive.lm2#L14226):**
 
 ```lm2
 archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -156,13 +162,15 @@ Source: [zdict.h:269](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `errorCode` | `size_t` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`ZDICT_getErrorName`](../archive.lm2#L13502):**
+**Call shape [`ZDICT_getErrorName`](../archive.lm2#L16232):**
 
 ```lm2
 archive\zstd\ZDICT_getErrorName(input_errorCode)
@@ -184,13 +192,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `errorCode` | `size_t` | — |
 
+**LMX result type:** `uint`.
+
 ```c
 ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 ```
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZDICT_isError`](../archive.lm2#L13511):**
+**Call shape [`ZDICT_isError`](../archive.lm2#L16241):**
 
 ```lm2
 archive\zstd\ZDICT_isError(input_errorCode)
@@ -212,10 +222,12 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `@c.ZDICT_cover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `@ZDICT_cover_params_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t * parameters )
@@ -230,7 +242,7 @@ If k is non-zero then we don't check multiple values of k, otherwise we check st
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L12038):**
+**Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15590):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -250,10 +262,12 @@ Source: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `@c.ZDICT_fastCover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `@ZDICT_fastCover_params_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t * parameters )
@@ -263,7 +277,7 @@ The same requirements as above hold for all the parameters except `parameters`. 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L12084):**
+**Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15614):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -283,9 +297,11 @@ Source: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -295,7 +311,7 @@ Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrai
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer`](../archive.lm2#L12060):**
+**Call shape [`ZDICT_trainFromBuffer`](../archive.lm2#L15497):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -315,10 +331,12 @@ Source: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_cover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_cover_params_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t parameters )
@@ -328,7 +346,7 @@ Train a dictionary from an array of samples using the COVER algorithm. Samples m
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L12015):**
+**Call shape [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15520):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -348,10 +366,12 @@ Source: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_fastCover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_fastCover_params_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t parameters )
@@ -361,7 +381,7 @@ Train a dictionary from an array of samples using a modified version of COVER al
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L11968):**
+**Call shape [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15543):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -381,10 +401,12 @@ Source: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_legacy_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_legacy_params_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_legacy_params_t parameters )
@@ -394,7 +416,7 @@ Train a dictionary from an array of samples. Samples must be stored concatenated
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L11992):**
+**Call shape [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15567):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -412,9 +434,11 @@ Source: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `@int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params * params , ZSTD_cParameter param , int * value )
@@ -424,7 +448,7 @@ Similar to ZSTD_CCtx_getParameter. Get the requested value of one compression pa
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L11578):**
+**Call shape [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15804):**
 
 ```lm2
 archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -442,8 +466,10 @@ Source: [zstd.h:2484](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctxParams` | `@c.ZSTD_CCtx_params` | — |
+| `cctxParams` | `@ZSTD_CCtx_params` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams , int compressionLevel )
@@ -453,7 +479,7 @@ Initializes the compression parameters of cctxParams according to compression le
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtxParams_init`](../archive.lm2#L12519):**
+**Call shape [`ZSTD_CCtxParams_init`](../archive.lm2#L14692):**
 
 ```lm2
 archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -471,8 +497,10 @@ Source: [zstd.h:2462](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctxParams` | `@c.ZSTD_CCtx_params` | An existing parameter object, for example one returned by ZSTD_createCCtxParams. This call updates it; release it with ZSTD_freeCCtxParams when no longer needed. |
-| `params` | `c.ZSTD_parameters` | A ZSTD_parameters value carrying the selected compression and frame settings, passed by value. ZSTD_getParams can produce a starting value. |
+| `cctxParams` | `@ZSTD_CCtx_params` | An existing parameter object, for example one returned by ZSTD_createCCtxParams. This call updates it; release it with ZSTD_freeCCtxParams when no longer needed. |
+| `params` | `ZSTD_parameters` | A ZSTD_parameters value carrying the selected compression and frame settings, passed by value. ZSTD_getParams can produce a starting value. |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cctxParams , ZSTD_parameters params )
@@ -490,10 +518,10 @@ This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONL
 Example:
     return: int
     run:
-        @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+        @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
         if: options = 0
             return: 0
-        c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+        archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
         size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
         c.ZSTD_freeCCtxParams(options)
         return: c.ZSTD_isError(status) = 0
@@ -501,7 +529,7 @@ Example:
 
 Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN.
 
-**Call shape [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L12505):**
+**Call shape [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14678):**
 
 ```lm2
 archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -519,9 +547,9 @@ Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
 | `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -536,7 +564,7 @@ See tests/zstreamtest.c for example usage.
 
 **Native result:** `void`.
 
-**Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L12535):**
+**Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14708):**
 
 ```lm2
 archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -554,7 +582,9 @@ Source: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
@@ -564,7 +594,7 @@ Reset params to default values.
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtxParams_reset`](../archive.lm2#L13391):**
+**Call shape [`ZSTD_CCtxParams_reset`](../archive.lm2#L16008):**
 
 ```lm2
 archive\zstd\CCtxParams_reset(input_params)
@@ -582,9 +612,11 @@ Source: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * params , ZSTD_cParameter param , int value )
@@ -595,7 +627,7 @@ Requires v1.4.0+ Similar to ZSTD_CCtx_setParameter. Set one compression paramete
 **Result:** : a code representing success or failure (which can be tested with
 ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L12486):**
+**Call shape [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14659):**
 
 ```lm2
 archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -613,9 +645,11 @@ Source: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `@int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD_cParameter param , int * value )
@@ -625,7 +659,7 @@ Get the requested compression parameter value, selected by enum ZSTD_cParameter,
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtx_getParameter`](../archive.lm2#L11561):**
+**Call shape [`ZSTD_CCtx_getParameter`](../archive.lm2#L15787):**
 
 ```lm2
 archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -643,9 +677,11 @@ Source: [zstd.h:2429](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -672,7 +708,7 @@ Note 5 : This method does not benefit from LDM (long distance mode).
 If you want to employ LDM on some large dictionary content,
 prefer employing ZSTD_CCtx_refPrefix() described below.
 
-**Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L12414):**
+**Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14570):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -690,11 +726,13 @@ Source: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -704,7 +742,7 @@ Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control ove
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L12370):**
+**Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14642):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -722,9 +760,11 @@ Source: [zstd.h:1166](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -734,7 +774,7 @@ Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instea
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L12423):**
+**Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14579):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -752,8 +792,10 @@ Source: [zstd.h:2086](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -767,7 +809,7 @@ Note 1 : Currently, only one dictionary can be managed.
 Referencing a new dictionary effectively "discards" any previous one.
 Note 2 : CDict is just referenced, its lifetime must outlive its usage within CCtx.
 
-**Call shape [`ZSTD_CCtx_refCDict`](../archive.lm2#L12350):**
+**Call shape [`ZSTD_CCtx_refCDict`](../archive.lm2#L14970):**
 
 ```lm2
 archive\zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -785,9 +827,11 @@ Source: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize )
@@ -808,7 +852,7 @@ If there is a need to use the same prefix multiple times, consider loadDictionar
 Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
 Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
-**Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L12448):**
+**Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14604):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -826,10 +870,12 @@ Source: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -839,7 +885,7 @@ Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret pre
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L12388):**
+**Call shape [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14622):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -857,8 +903,10 @@ Source: [zstd.h:2091](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `pool` | `@c.ZSTD_threadPool` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `pool` | `@ZSTD_threadPool` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_threadPool * pool )
@@ -866,7 +914,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L12762):**
+**Call shape [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14740):**
 
 ```lm2
 archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -886,8 +934,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `reset` | `c.ZSTD_ResetDirective` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `reset` | `ZSTD_ResetDirective` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective reset )
@@ -897,7 +947,7 @@ There are 2 different things that can be reset, independently or jointly : - The
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L12253):**
+**Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L14482):**
 
 ```lm2
 archive\zstd\CCtx_reset(input_cctx input_reset)
@@ -915,8 +965,10 @@ Source: [zstd.h:620](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `cparams` | `c.ZSTD_compressionParameters` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `cparams` | `ZSTD_compressionParameters` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compressionParameters cparams )
@@ -927,7 +979,7 @@ Set all parameters provided within `cparams` into the working `cctx.` Note : if 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 On failure, no parameters are updated.
 
-**Call shape [`ZSTD_CCtx_setCParams`](../archive.lm2#L12287):**
+**Call shape [`ZSTD_CCtx_setCParams`](../archive.lm2#L14516):**
 
 ```lm2
 archive\zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -945,8 +997,10 @@ Source: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `fparams` | `c.ZSTD_frameParameters` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `fparams` | `ZSTD_frameParameters` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_frameParameters fparams )
@@ -956,7 +1010,7 @@ Set all parameters provided within `fparams` into the working `cctx.`
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtx_setFParams`](../archive.lm2#L12301):**
+**Call shape [`ZSTD_CCtx_setFParams`](../archive.lm2#L14530):**
 
 ```lm2
 archive\zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -974,9 +1028,11 @@ Source: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setParameter ( ZSTD_CCtx * cctx , ZSTD_cParameter param , int value )
@@ -1006,7 +1062,7 @@ if (nbThreads > 1) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_CCtx_setParameter`](../archive.lm2#L12271):**
+**Call shape [`ZSTD_CCtx_setParameter`](../archive.lm2#L14500):**
 
 ```lm2
 archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1024,8 +1080,10 @@ Source: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * cctx , const ZSTD_CCtx_params * params )
@@ -1035,7 +1093,7 @@ Apply a set of ZSTD_CCtx_params to the compression context. This can be done eve
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L12330):**
+**Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14950):**
 
 ```lm2
 archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1053,8 +1111,10 @@ Source: [zstd.h:2491](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `params` | `c.ZSTD_parameters` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `params` | `ZSTD_parameters` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_parameters params )
@@ -1064,7 +1124,7 @@ Set all parameters provided within `params` into the working `cctx.`
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtx_setParams`](../archive.lm2#L12315):**
+**Call shape [`ZSTD_CCtx_setParams`](../archive.lm2#L14544):**
 
 ```lm2
 archive\zstd\CCtx_setParams(input_cctx input_params)
@@ -1082,8 +1142,10 @@ Source: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setPledgedSrcSize ( ZSTD_CCtx * cctx , unsigned long long pledgedSrcSize )
@@ -1102,7 +1164,7 @@ for example with ZSTD_compress2(),
 or invoking immediately ZSTD_compressStream2(,,,ZSTD_e_end),
 this value is automatically overridden by srcSize instead.
 
-**Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L12469):**
+**Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14991):**
 
 ```lm2
 archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1119,6 +1181,8 @@ Source: [zstd.h:597](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CStreamInSize ( void )
@@ -1156,7 +1220,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_CStreamInSize`](../archive.lm2#L13325):**
+**Call shape [`ZSTD_CStreamInSize`](../archive.lm2#L15942):**
 
 ```lm2
 archive\zstd\CStreamInSize()
@@ -1173,6 +1237,8 @@ Source: [zstd.h:859](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CStreamOutSize ( void )
@@ -1202,7 +1268,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_CStreamOutSize`](../archive.lm2#L13331):**
+**Call shape [`ZSTD_CStreamOutSize`](../archive.lm2#L15948):**
 
 ```lm2
 archive\zstd\CStreamOutSize()
@@ -1220,9 +1286,11 @@ Source: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `param` | `c.ZSTD_dParameter` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `param` | `ZSTD_dParameter` | — |
 | `value` | `@int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int * value )
@@ -1232,7 +1300,7 @@ Get the requested decompression parameter value, selected by enum ZSTD_dParamete
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape [`ZSTD_DCtx_getParameter`](../archive.lm2#L12863):**
+**Call shape [`ZSTD_DCtx_getParameter`](../archive.lm2#L15092):**
 
 ```lm2
 archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1250,9 +1318,11 @@ Source: [zstd.h:2548](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1273,7 +1343,7 @@ Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content inste
 Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
 how dictionary content is loaded and interpreted.
 
-**Call shape [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L12949):**
+**Call shape [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L15116):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -1291,11 +1361,13 @@ Source: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -1305,7 +1377,7 @@ Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control ov
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L12925):**
+**Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L15197):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -1323,9 +1395,11 @@ Source: [zstd.h:1227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1335,7 +1409,7 @@ Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of cop
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L12959):**
+**Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L15126):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -1353,8 +1427,10 @@ Source: [zstd.h:2525](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -1381,7 +1457,7 @@ will be managed, and referencing a dictionary effectively "discards" any previou
 Special: referencing a NULL DDict means "return to no-dictionary mode".
 Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
 
-**Call shape [`ZSTD_DCtx_refDDict`](../archive.lm2#L12880):**
+**Call shape [`ZSTD_DCtx_refDDict`](../archive.lm2#L15319):**
 
 ```lm2
 archive\zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -1399,9 +1475,11 @@ Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize )
@@ -1433,7 +1511,7 @@ Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
 Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
 A full dictionary is more costly, as it requires building tables.
 
-**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L12991):**
+**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15158):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1451,10 +1529,12 @@ Source: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -1464,7 +1544,7 @@ Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret pre
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L12905):**
+**Call shape [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L15177):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1482,8 +1562,10 @@ Source: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `reset` | `c.ZSTD_ResetDirective` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `reset` | `ZSTD_ResetDirective` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective reset )
@@ -1493,7 +1575,7 @@ Return a DCtx to clean state. Session and parameters can be reset jointly or sep
 
 **Result:** : 0, or an error code, which can be tested with ZSTD_isError()
 
-**Call shape [`ZSTD_DCtx_reset`](../archive.lm2#L12829):**
+**Call shape [`ZSTD_DCtx_reset`](../archive.lm2#L15058):**
 
 ```lm2
 archive\zstd\DCtx_reset(input_dctx input_reset)
@@ -1511,8 +1593,8 @@ Source: [zstd.h:714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `format` | `c.ZSTD_format_e` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `format` | `ZSTD_format_e` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )
@@ -1534,8 +1616,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `maxWindowSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t maxWindowSize )
@@ -1545,7 +1629,7 @@ Refuses allocating internal buffers for frames requiring a window size larger th
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-**Call shape [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L13112):**
+**Call shape [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15341):**
 
 ```lm2
 archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1563,9 +1647,11 @@ Source: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `param` | `c.ZSTD_dParameter` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `param` | `ZSTD_dParameter` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int value )
@@ -1575,7 +1661,7 @@ Set one compression parameter, selected by enum ZSTD_dParameter. All parameters 
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-**Call shape [`ZSTD_DCtx_setParameter`](../archive.lm2#L12847):**
+**Call shape [`ZSTD_DCtx_setParameter`](../archive.lm2#L15076):**
 
 ```lm2
 archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1592,6 +1678,8 @@ Source: [zstd.h:705](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DStreamInSize ( void )
@@ -1621,7 +1709,7 @@ static void decompressFile_orDie(const char* fname)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_DStreamInSize`](../archive.lm2#L13337):**
+**Call shape [`ZSTD_DStreamInSize`](../archive.lm2#L15954):**
 
 ```lm2
 archive\zstd\DStreamInSize()
@@ -1638,6 +1726,8 @@ Source: [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
@@ -1667,7 +1757,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_DStreamOutSize`](../archive.lm2#L13344):**
+**Call shape [`ZSTD_DStreamOutSize`](../archive.lm2#L15961):**
 
 ```lm2
 archive\zstd\DStreamOutSize()
@@ -1685,9 +1775,11 @@ Source: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cPar` | `c.ZSTD_compressionParameters` | — |
-| `srcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `cPar` | `ZSTD_compressionParameters` | — |
+| `srcSize` | `ulonglong` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `ZSTD_compressionParameters`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compressionParameters cPar , unsigned long long srcSize , size_t dictSize )
@@ -1697,7 +1789,7 @@ optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, 
 
 **Native result:** `ZSTD_compressionParameters`.
 
-**Call shape [`ZSTD_adjustCParams`](../archive.lm2#L11545):**
+**Call shape [`ZSTD_adjustCParams`](../archive.lm2#L14158):**
 
 ```lm2
 archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1715,7 +1807,9 @@ Source: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cParam` | `c.ZSTD_cParameter` | — |
+| `cParam` | `ZSTD_cParameter` | — |
+
+**LMX result type:** `ZSTD_bounds`.
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
@@ -1727,7 +1821,7 @@ All parameters must belong to an interval with lower and upper bounds, otherwise
 - an error status field, which must be tested using ZSTD_isError()
 - lower and upper bounds, both inclusive
 
-**Call shape [`ZSTD_cParam_getBounds`](../archive.lm2#L11303):**
+**Call shape [`ZSTD_cParam_getBounds`](../archive.lm2#L13802):**
 
 ```lm2
 archive\zstd\cParam_getBounds(input_cParam)
@@ -1745,7 +1839,9 @@ Source: [zstd.h:575](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `c.ZSTD_compressionParameters` | — |
+| `params` | `ZSTD_compressionParameters` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params )
@@ -1755,7 +1851,7 @@ Ensure param values remain within authorized range.
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError())
 
-**Call shape [`ZSTD_checkCParams`](../archive.lm2#L11329):**
+**Call shape [`ZSTD_checkCParams`](../archive.lm2#L13838):**
 
 ```lm2
 archive\zstd\checkCParams(input_params)
@@ -1775,9 +1871,11 @@ Source: [zstd.h:2027](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -1808,7 +1906,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_compress`](../archive.lm2#L12197):**
+**Call shape [`ZSTD_compress`](../archive.lm2#L15729):**
 
 ```lm2
 archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -1826,11 +1924,13 @@ Source: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -1841,7 +1941,7 @@ Behave the same as ZSTD_compressCCtx(), but compression parameters are set using
 **Result:** : compressed size written into `dst` (<= `dstCapacity),
 or an error code if it fails (which can be tested using ZSTD_isError()).
 
-**Call shape [`ZSTD_compress2`](../archive.lm2#L12704):**
+**Call shape [`ZSTD_compress2`](../archive.lm2#L14777):**
 
 ```lm2
 archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -1859,7 +1959,7 @@ Source: [zstd.h:637](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
@@ -1882,11 +1982,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `params` | `c.ZSTD_parameters` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `params` | `ZSTD_parameters` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -1908,8 +2008,8 @@ Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -1931,10 +2031,10 @@ Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_ZSTD_CCtx_const_0561fc1a9c` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_const_1e298ba293` | — |
-| `fParams` | `c.lmx_archives_zstd_ZSTD_frameParameters_const_88d9896050` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_const_06b6ef316a` | — |
+| `cctx` | `ZSTD_CCtx_ptr_const` | — |
+| `cdict` | `const_ZSTD_CDict_ptr_const` | — |
+| `fParams` | `ZSTD_frameParameters_const` | — |
+| `pledgedSrcSize` | `const_ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -1956,8 +2056,8 @@ Source: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
 
@@ -1981,10 +2081,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
@@ -2008,6 +2108,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressBound ( size_t srcSize )
@@ -2037,7 +2139,7 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_compressBound`](../archive.lm2#L13570):**
+**Call shape [`ZSTD_compressBound`](../archive.lm2#L16300):**
 
 ```lm2
 archive\zstd\compressBound(input_srcSize)
@@ -2055,12 +2157,14 @@ Source: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -2070,7 +2174,7 @@ Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mi
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compressCCtx`](../archive.lm2#L12630):**
+**Call shape [`ZSTD_compressCCtx`](../archive.lm2#L14828):**
 
 ```lm2
 archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2088,10 +2192,10 @@ Source: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
@@ -2114,10 +2218,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
@@ -2140,13 +2244,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | — |
 | `inSeqsSize` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t inSeqsSize , const void * src , size_t srcSize )
@@ -2184,7 +2290,7 @@ and cannot emit an RLE block that disagrees with the repcode history.
 
 **Result:** : final compressed size, or a ZSTD error code.
 
-**Call shape [`ZSTD_compressSequences`](../archive.lm2#L12576):**
+**Call shape [`ZSTD_compressSequences`](../archive.lm2#L14909):**
 
 ```lm2
 archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -2202,15 +2308,17 @@ Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | — |
 | `nbSequences` | `size_t` | — |
-| `literals` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `literals` | `const_void_ptr` | — |
 | `litSize` | `size_t` | — |
 | `litBufCapacity` | `size_t` | — |
 | `decompressedSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t nbSequences , const void * literals , size_t litSize , size_t litBufCapacity , size_t decompressedSize )
@@ -2220,7 +2328,7 @@ This is a variant of ZSTD_compressSequences() which, instead of receiving (src,s
 
 **Result:** : final compressed size, or a ZSTD error code.
 
-**Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L12607):**
+**Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14882):**
 
 ```lm2
 archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -2238,9 +2346,11 @@ Source: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
-| `input` | `@c.ZSTD_inBuffer` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+| `input` | `@ZSTD_inBuffer` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -2250,7 +2360,7 @@ Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE:
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compressStream`](../archive.lm2#L12812):**
+**Call shape [`ZSTD_compressStream`](../archive.lm2#L15041):**
 
 ```lm2
 archive\zstd\compressStream(input_zcs input_output input_input)
@@ -2268,10 +2378,12 @@ Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
-| `input` | `@c.ZSTD_inBuffer` | — |
-| `endOp` | `c.ZSTD_EndDirective` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+| `input` | `@ZSTD_inBuffer` | — |
+| `endOp` | `ZSTD_EndDirective` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * output , ZSTD_inBuffer * input , ZSTD_EndDirective endOp )
@@ -2301,7 +2413,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_compressStream2`](../archive.lm2#L12750):**
+**Call shape [`ZSTD_compressStream2`](../archive.lm2#L14728):**
 
 ```lm2
 archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2319,14 +2431,16 @@ Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
 | `dstPos` | `@size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `srcPos` | `@size_t` | — |
-| `endOp` | `c.ZSTD_EndDirective` | — |
+| `endOp` | `ZSTD_EndDirective` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos , ZSTD_EndDirective endOp )
@@ -2336,7 +2450,7 @@ Same as ZSTD_compressStream2(), but using only integral types as arguments. This
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L12730):**
+**Call shape [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14935):**
 
 ```lm2
 archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2354,14 +2468,14 @@ Source: [zstd.h:2501](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `params` | `c.ZSTD_parameters` | — |
+| `params` | `ZSTD_parameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , ZSTD_parameters params )
@@ -2383,12 +2497,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict )
@@ -2418,7 +2534,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_compress_usingCDict`](../archive.lm2#L12681):**
+**Call shape [`ZSTD_compress_usingCDict`](../archive.lm2#L14851):**
 
 ```lm2
 archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -2436,13 +2552,13 @@ Source: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
-| `fParams` | `c.ZSTD_frameParameters` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+| `fParams` | `ZSTD_frameParameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )
@@ -2464,14 +2580,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.ZSTD_CCtx` | — |
+| `ctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , int compressionLevel )
@@ -2481,7 +2599,7 @@ Compression at an explicit compression level using a Dictionary. A dictionary ca
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compress_usingDict`](../archive.lm2#L12658):**
+**Call shape [`ZSTD_compress_usingDict`](../archive.lm2#L14805):**
 
 ```lm2
 archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -2498,6 +2616,8 @@ Source: [zstd.h:990](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@ZSTD_CCtx`.
 
 ```c
 ZSTDLIB_API ZSTD_CCtx * ZSTD_createCCtx ( void )
@@ -2525,7 +2645,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_createCCtx`](../archive.lm2#L13277):**
+**Call shape [`ZSTD_createCCtx`](../archive.lm2#L15894):**
 
 ```lm2
 archive\zstd\createCCtx()
@@ -2545,6 +2665,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@ZSTD_CCtx_params`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 ```
@@ -2556,7 +2678,7 @@ for static allocation of CCtx for single-threaded compression.
 
 **Native result:** `ZSTD_CCtx_params *`.
 
-**Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L13289):**
+**Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L15906):**
 
 ```lm2
 archive\zstd\createCCtxParams()
@@ -2574,7 +2696,9 @@ Source: [zstd.h:2437](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_CCtx`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customMem )
@@ -2582,7 +2706,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_CCtx *`.
 
-**Call shape [`ZSTD_createCCtx_advanced`](../archive.lm2#L11339):**
+**Call shape [`ZSTD_createCCtx_advanced`](../archive.lm2#L13858):**
 
 ```lm2
 archive\zstd\createCCtx_advanced(input_customMem)
@@ -2602,9 +2726,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2634,7 +2760,7 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_createCDict`](../archive.lm2#L11844):**
+**Call shape [`ZSTD_createCDict`](../archive.lm2#L14424):**
 
 ```lm2
 archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -2652,12 +2778,14 @@ Source: [zstd.h:1022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `cParams` | `c.ZSTD_compressionParameters` | — |
-| `customMem` | `c.ZSTD_customMem` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams , ZSTD_customMem customMem )
@@ -2665,7 +2793,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape [`ZSTD_createCDict_advanced`](../archive.lm2#L11805):**
+**Call shape [`ZSTD_createCDict_advanced`](../archive.lm2#L14388):**
 
 ```lm2
 archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -2685,12 +2813,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `cctxParams` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
-| `customMem` | `c.ZSTD_customMem` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `cctxParams` | `@const_ZSTD_CCtx_params` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , const ZSTD_CCtx_params * cctxParams , ZSTD_customMem customMem )
@@ -2700,7 +2830,7 @@ This API is temporary and is expected to change or disappear in the future!
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape [`ZSTD_createCDict_advanced2`](../archive.lm2#L11826):**
+**Call shape [`ZSTD_createCDict_advanced2`](../archive.lm2#L14368):**
 
 ```lm2
 archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -2718,9 +2848,11 @@ Source: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2730,7 +2862,7 @@ Create a digested dictionary for compression Dictionary content is just referenc
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape [`ZSTD_createCDict_byReference`](../archive.lm2#L11854):**
+**Call shape [`ZSTD_createCDict_byReference`](../archive.lm2#L14434):**
 
 ```lm2
 archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -2748,13 +2880,15 @@ Source: [zstd.h:2009](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `@ZSTD_CStream`.
+
 ```c
 ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 ```
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape [`ZSTD_createCStream`](../archive.lm2#L13297):**
+**Call shape [`ZSTD_createCStream`](../archive.lm2#L15914):**
 
 ```lm2
 archive\zstd\createCStream()
@@ -2774,7 +2908,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_CStream`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem customMem )
@@ -2782,7 +2918,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape [`ZSTD_createCStream_advanced`](../archive.lm2#L11348):**
+**Call shape [`ZSTD_createCStream_advanced`](../archive.lm2#L13867):**
 
 ```lm2
 archive\zstd\createCStream_advanced(input_customMem)
@@ -2801,6 +2937,8 @@ The retained source has no individual prose comment for this declaration. The si
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@ZSTD_DCtx`.
 
 ```c
 ZSTDLIB_API ZSTD_DCtx * ZSTD_createDCtx ( void )
@@ -2828,7 +2966,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_createDCtx`](../archive.lm2#L13305):**
+**Call shape [`ZSTD_createDCtx`](../archive.lm2#L15922):**
 
 ```lm2
 archive\zstd\createDCtx()
@@ -2848,7 +2986,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_DCtx`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customMem )
@@ -2856,7 +2996,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Call shape [`ZSTD_createDCtx_advanced`](../archive.lm2#L11357):**
+**Call shape [`ZSTD_createDCtx_advanced`](../archive.lm2#L13876):**
 
 ```lm2
 archive\zstd\createDCtx_advanced(input_customMem)
@@ -2876,8 +3016,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `@ZSTD_DDict`.
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dictSize )
@@ -2907,7 +3049,7 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_createDDict`](../archive.lm2#L11613):**
+**Call shape [`ZSTD_createDDict`](../archive.lm2#L14193):**
 
 ```lm2
 archive\zstd\createDDict(input_dictBuffer input_dictSize)
@@ -2925,11 +3067,13 @@ Source: [zstd.h:1055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `customMem` | `c.ZSTD_customMem` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_DDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_customMem customMem )
@@ -2937,7 +3081,7 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_DDict *`.
 
-**Call shape [`ZSTD_createDDict_advanced`](../archive.lm2#L11785):**
+**Call shape [`ZSTD_createDDict_advanced`](../archive.lm2#L14406):**
 
 ```lm2
 archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -2957,8 +3101,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `@ZSTD_DDict`.
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer , size_t dictSize )
@@ -2968,7 +3114,7 @@ Requires v1.6.0+ Create a digested dictionary, ready to start decompression oper
 
 **Native result:** `ZSTD_DDict *`.
 
-**Call shape [`ZSTD_createDDict_byReference`](../archive.lm2#L11622):**
+**Call shape [`ZSTD_createDDict_byReference`](../archive.lm2#L14202):**
 
 ```lm2
 archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -2986,13 +3132,15 @@ Source: [zstd.h:1060](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `@ZSTD_DStream`.
+
 ```c
 ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 ```
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape [`ZSTD_createDStream`](../archive.lm2#L13313):**
+**Call shape [`ZSTD_createDStream`](../archive.lm2#L15930):**
 
 ```lm2
 archive\zstd\createDStream()
@@ -3012,7 +3160,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**LMX result type:** `@ZSTD_DStream`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem customMem )
@@ -3020,7 +3170,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape [`ZSTD_createDStream_advanced`](../archive.lm2#L11366):**
+**Call shape [`ZSTD_createDStream_advanced`](../archive.lm2#L13885):**
 
 ```lm2
 archive\zstd\createDStream_advanced(input_customMem)
@@ -3042,13 +3192,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `numThreads` | `size_t` | — |
 
+**LMX result type:** `@ZSTD_threadPool`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 ```
 
 **Native result:** `ZSTD_threadPool *`.
 
-**Call shape [`ZSTD_createThreadPool`](../archive.lm2#L13539):**
+**Call shape [`ZSTD_createThreadPool`](../archive.lm2#L16269):**
 
 ```lm2
 archive\zstd\createThreadPool(input_numThreads)
@@ -3068,7 +3220,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dParam` | `c.ZSTD_dParameter` | — |
+| `dParam` | `ZSTD_dParameter` | — |
+
+**LMX result type:** `ZSTD_bounds`.
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
@@ -3080,7 +3234,7 @@ All parameters must belong to an interval with lower and upper bounds, otherwise
 - an error status field, which must be tested using ZSTD_isError()
 - both lower and upper bounds, inclusive
 
-**Call shape [`ZSTD_dParam_getBounds`](../archive.lm2#L11380):**
+**Call shape [`ZSTD_dParam_getBounds`](../archive.lm2#L13909):**
 
 ```lm2
 archive\zstd\dParam_getBounds(input_dParam)
@@ -3098,8 +3252,10 @@ Source: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `windowSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
-| `frameContentSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `windowSize` | `ulonglong` | — |
+| `frameContentSize` | `ulonglong` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windowSize , unsigned long long frameContentSize )
@@ -3109,7 +3265,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decodingBufferSize_min`](../archive.lm2#L11506):**
+**Call shape [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16321):**
 
 ```lm2
 archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -3129,8 +3285,10 @@ Source: [zstd.h:3197](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `compressedSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress ( void * dst , size_t dstCapacity , const void * src , size_t compressedSize )
@@ -3161,7 +3319,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_decompress`](../archive.lm2#L12174):**
+**Call shape [`ZSTD_decompress`](../archive.lm2#L15636):**
 
 ```lm2
 archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -3179,7 +3337,9 @@ Source: [zstd.h:164](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
@@ -3189,7 +3349,7 @@ Initialize the bufferless decoder to start a new frame without a dictionary. Dec
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressBegin`](../archive.lm2#L13442):**
+**Call shape [`ZSTD_decompressBegin`](../archive.lm2#L16059):**
 
 ```lm2
 archive\zstd\decompressBegin(input_dctx)
@@ -3207,8 +3367,10 @@ Source: [zstd.h:3199](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -3216,7 +3378,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L12886):**
+**Call shape [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15325):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -3236,9 +3398,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -3246,7 +3410,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L12966):**
+**Call shape [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L15133):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -3266,10 +3430,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
@@ -3292,8 +3456,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_decompressBound ( const void * src , size_t srcSize )
@@ -3311,7 +3477,7 @@ When this exact size is representable, `ZSTD_findDecompressedSize` and `ZSTD_dec
 note 3  : when the decompressed size field isn't available, the upper-bound for that frame is calculated by:
 upper-bound = # blocks * min(128 KB, Window_Size)
 
-**Call shape [`ZSTD_decompressBound`](../archive.lm2#L11679):**
+**Call shape [`ZSTD_decompressBound`](../archive.lm2#L14316):**
 
 ```lm2
 archive\zstd\decompressBound(input_src input_srcSize)
@@ -3329,11 +3495,13 @@ Source: [zstd.h:1578](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | must be the exact nb of bytes expected (see ZSTD_nextSrcSizeToDecompress()) |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3343,7 +3511,7 @@ Decode the next part of a frame initialized with ZSTD_decompressBegin() or one o
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressContinue`](../archive.lm2#L13037):**
+**Call shape [`ZSTD_decompressContinue`](../archive.lm2#L15218):**
 
 ```lm2
 archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3361,11 +3529,13 @@ Source: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3375,7 +3545,7 @@ Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with stic
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressDCtx`](../archive.lm2#L13049):**
+**Call shape [`ZSTD_decompressDCtx`](../archive.lm2#L15230):**
 
 ```lm2
 archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3393,9 +3563,11 @@ Source: [zstd.h:329](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
-| `input` | `@c.ZSTD_inBuffer` | — |
+| `zds` | `@ZSTD_DStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+| `input` | `@ZSTD_inBuffer` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressStream ( ZSTD_DStream * zds , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -3436,7 +3608,7 @@ if (isEmpty) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_decompressStream`](../archive.lm2#L13138):**
+**Call shape [`ZSTD_decompressStream`](../archive.lm2#L15367):**
 
 ```lm2
 archive\zstd\decompressStream(input_zds input_output input_input)
@@ -3454,13 +3626,15 @@ Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
 | `dstPos` | `@size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `srcPos` | `@size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos )
@@ -3470,7 +3644,7 @@ Same as ZSTD_decompressStream(), but using only integral types as arguments. Thi
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L13096):**
+**Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15302):**
 
 ```lm2
 archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -3488,12 +3662,14 @@ Source: [zstd.h:2679](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_DDict * ddict )
@@ -3523,7 +3699,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_decompress_usingDDict`](../archive.lm2#L13072):**
+**Call shape [`ZSTD_decompress_usingDDict`](../archive.lm2#L15278):**
 
 ```lm2
 archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -3541,13 +3717,15 @@ Source: [zstd.h:1072](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize )
@@ -3557,7 +3735,7 @@ Decompression using a known Dictionary. Dictionary must be identical to the one 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompress_usingDict`](../archive.lm2#L13016):**
+**Call shape [`ZSTD_decompress_usingDict`](../archive.lm2#L15255):**
 
 ```lm2
 archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -3575,8 +3753,10 @@ Source: [zstd.h:1003](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | The compressed frame(s) |
+| `src` | `const_void_ptr` | The compressed frame(s) |
 | `srcSize` | `size_t` | The size of the compressed frame(s) |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t srcSize )
@@ -3600,7 +3780,7 @@ NOTE: This function supports multi-frame input.
 
 **Result:** The decompression margin or an error that can be checked with ZSTD_isError().
 
-**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L11725):**
+**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L14254):**
 
 ```lm2
 archive\zstd\decompressionMargin(input_src input_srcSize)
@@ -3618,6 +3798,8 @@ Source: [zstd.h:1605](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 ```
@@ -3626,7 +3808,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_defaultCLevel`](../archive.lm2#L13248):**
+**Call shape [`ZSTD_defaultCLevel`](../archive.lm2#L15865):**
 
 ```lm2
 archive\zstd\defaultCLevel()
@@ -3644,8 +3826,10 @@ Source: [zstd.h:286](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -3655,7 +3839,7 @@ Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_endStream`](../archive.lm2#L12788):**
+**Call shape [`ZSTD_endStream`](../archive.lm2#L15017):**
 
 ```lm2
 archive\zstd\endStream(input_zcs input_output)
@@ -3674,6 +3858,8 @@ Source: [zstd.h:902](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 | Name | LMX type | Meaning |
 |---|---|---|
 | `maxCompressionLevel` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
@@ -3704,7 +3890,7 @@ ZSTD_estimateCCtxSize_usingCCtxParams() will return an error code if ZSTD_c_nbWo
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L11519):**
+**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L14132):**
 
 ```lm2
 archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -3722,7 +3908,9 @@ Source: [zstd.h:1826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
@@ -3730,7 +3918,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L11414):**
+**Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L16143):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -3750,7 +3938,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionParameters cParams )
@@ -3758,7 +3948,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L11313):**
+**Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13822):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -3781,6 +3971,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compressionLevel )
 ```
@@ -3789,7 +3981,7 @@ ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is re
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCDictSize`](../archive.lm2#L13229):**
+**Call shape [`ZSTD_estimateCDictSize`](../archive.lm2#L15846):**
 
 ```lm2
 archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -3808,8 +4000,10 @@ Source: [zstd.h:1884](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictSize` | `size_t` | — |
-| `cParams` | `c.ZSTD_compressionParameters` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZSTD_compressionParameters cParams , ZSTD_dictLoadMethod_e dictLoadMethod )
@@ -3817,7 +4011,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L13201):**
+**Call shape [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15818):**
 
 ```lm2
 archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -3839,6 +4033,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `maxCompressionLevel` | `int` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 ```
@@ -3855,7 +4051,7 @@ In this case, get total size by adding ZSTD_estimate?DictSize
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L11528):**
+**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L14141):**
 
 ```lm2
 archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -3873,7 +4069,9 @@ Source: [zstd.h:1858](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
@@ -3881,7 +4079,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L11419):**
+**Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L16148):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -3901,7 +4099,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressionParameters cParams )
@@ -3909,7 +4109,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L11318):**
+**Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13827):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -3929,13 +4129,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDCtxSize`](../archive.lm2#L13349):**
+**Call shape [`ZSTD_estimateDCtxSize`](../archive.lm2#L15966):**
 
 ```lm2
 archive\zstd\estimateDCtxSize()
@@ -3956,7 +4158,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod )
@@ -3964,7 +4168,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDDictSize`](../archive.lm2#L13213):**
+**Call shape [`ZSTD_estimateDDictSize`](../archive.lm2#L15830):**
 
 ```lm2
 archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -3986,13 +4190,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `maxWindowSize` | `size_t` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDStreamSize`](../archive.lm2#L13530):**
+**Call shape [`ZSTD_estimateDStreamSize`](../archive.lm2#L16260):**
 
 ```lm2
 archive\zstd\estimateDStreamSize(input_maxWindowSize)
@@ -4012,8 +4218,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src , size_t srcSize )
@@ -4021,7 +4229,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L11731):**
+**Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14260):**
 
 ```lm2
 archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -4041,8 +4249,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_findDecompressedSize ( const void * src , size_t srcSize )
@@ -4068,7 +4278,7 @@ note 5 : ZSTD_findDecompressedSize handles multiple frames, and so it must trave
 read each contained frame header.  This is fast as most of the data is skipped,
 however it does mean that all frame data must be present and valid.
 
-**Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L11699):**
+**Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L14336):**
 
 ```lm2
 archive\zstd\findDecompressedSize(input_src input_srcSize)
@@ -4086,8 +4296,10 @@ Source: [zstd.h:1555](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcSize )
@@ -4104,7 +4316,7 @@ Note 2: this method also works with Skippable Frames. In which case,
 it returns the size of the complete skippable frame,
 which is always equal to its content size + 8 bytes for headers.
 
-**Call shape [`ZSTD_findFrameCompressedSize`](../archive.lm2#L11744):**
+**Call shape [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14273):**
 
 ```lm2
 archive\zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -4122,8 +4334,10 @@ Source: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -4133,7 +4347,7 @@ Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_flushStream`](../archive.lm2#L12795):**
+**Call shape [`ZSTD_flushStream`](../archive.lm2#L15024):**
 
 ```lm2
 archive\zstd\flushStream(input_zcs input_output)
@@ -4151,8 +4365,10 @@ Source: [zstd.h:900](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSize )
@@ -4163,7 +4379,7 @@ srcSize must be large enough, aka >= ZSTD_FRAMEHEADERSIZE_PREFIX.
 **Result:** : size of the Frame Header,
 or an error code (if srcSize is too small)
 
-**Call shape [`ZSTD_frameHeaderSize`](../archive.lm2#L11752):**
+**Call shape [`ZSTD_frameHeaderSize`](../archive.lm2#L14281):**
 
 ```lm2
 archive\zstd\frameHeaderSize(input_src input_srcSize)
@@ -4181,7 +4397,9 @@ Source: [zstd.h:1594](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )
@@ -4211,7 +4429,7 @@ static char* createOutFilename_orDie(const char* filename)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_freeCCtx`](../archive.lm2#L13369):**
+**Call shape [`ZSTD_freeCCtx`](../archive.lm2#L15986):**
 
 ```lm2
 archive\zstd\freeCCtx(input_cctx)
@@ -4229,7 +4447,9 @@ Source: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
@@ -4239,7 +4459,7 @@ accept NULL pointer
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_freeCCtxParams`](../archive.lm2#L13397):**
+**Call shape [`ZSTD_freeCCtxParams`](../archive.lm2#L16014):**
 
 ```lm2
 archive\zstd\freeCCtxParams(input_params)
@@ -4257,7 +4477,9 @@ Source: [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `CDict` | `@c.ZSTD_CDict` | — |
+| `CDict` | `@ZSTD_CDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
@@ -4283,7 +4505,7 @@ Function frees memory allocated by ZSTD_createCDict(). If a NULL pointer is pass
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_freeCDict`](../archive.lm2#L13408):**
+**Call shape [`ZSTD_freeCDict`](../archive.lm2#L16025):**
 
 ```lm2
 archive\zstd\freeCDict(input_CDict)
@@ -4301,7 +4523,9 @@ Source: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
@@ -4311,7 +4535,7 @@ accept NULL pointer
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_freeCStream`](../archive.lm2#L13419):**
+**Call shape [`ZSTD_freeCStream`](../archive.lm2#L16036):**
 
 ```lm2
 archive\zstd\freeCStream(input_zcs)
@@ -4329,7 +4553,9 @@ Source: [zstd.h:810](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )
@@ -4359,7 +4585,7 @@ int main(int argc, const char** argv)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_freeDCtx`](../archive.lm2#L13448):**
+**Call shape [`ZSTD_freeDCtx`](../archive.lm2#L16065):**
 
 ```lm2
 archive\zstd\freeDCtx(input_dctx)
@@ -4377,7 +4603,9 @@ Source: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ddict` | `@c.ZSTD_DDict` | — |
+| `ddict` | `@ZSTD_DDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
@@ -4403,7 +4631,7 @@ Function frees memory allocated with ZSTD_createDDict() If a NULL pointer is pas
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_freeDDict`](../archive.lm2#L13464):**
+**Call shape [`ZSTD_freeDDict`](../archive.lm2#L16081):**
 
 ```lm2
 archive\zstd\freeDDict(input_ddict)
@@ -4421,7 +4649,9 @@ Source: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
+| `zds` | `@ZSTD_DStream` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
@@ -4431,7 +4661,7 @@ accept NULL pointer
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_freeDStream`](../archive.lm2#L13475):**
+**Call shape [`ZSTD_freeDStream`](../archive.lm2#L16092):**
 
 ```lm2
 archive\zstd\freeDStream(input_zds)
@@ -4449,7 +4679,7 @@ Source: [zstd.h:942](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.ZSTD_threadPool` | — |
+| `pool` | `@ZSTD_threadPool` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
@@ -4459,7 +4689,7 @@ accept NULL pointer
 
 **Native result:** `void`.
 
-**Call shape [`ZSTD_freeThreadPool`](../archive.lm2#L13492):**
+**Call shape [`ZSTD_freeThreadPool`](../archive.lm2#L16109):**
 
 ```lm2
 archive\zstd\freeThreadPool(input_pool)
@@ -4477,10 +4707,10 @@ Source: [zstd.h:1984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zc` | `@c.ZSTD_CCtx` | The compression context to be used for ZSTD_compress2(). Set any compression parameters you need on this context. |
-| `outSeqs` | `@c.ZSTD_Sequence` | The output sequences buffer of size `outSeqsSize` |
+| `zc` | `@ZSTD_CCtx` | The compression context to be used for ZSTD_compress2(). Set any compression parameters you need on this context. |
+| `outSeqs` | `@ZSTD_Sequence` | The output sequences buffer of size `outSeqsSize` |
 | `outSeqsCapacity` | `size_t` | The size of the output sequences buffer. ZSTD_sequenceBound(srcSize) is an upper bound on the number of sequences that can be generated. |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | The source buffer to generate sequences from of size `srcSize.` |
+| `src` | `const_void_ptr` | The source buffer to generate sequences from of size `srcSize.` |
 | `srcSize` | `size_t` | The size of the source buffer. |
 
 ```c
@@ -4501,7 +4731,7 @@ Source: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_getBlockSize ( const ZSTD_CCtx * cctx )
@@ -4524,8 +4754,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compressionLevel` | `int` | — |
-| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `estimatedSrcSize` | `ulonglong` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `ZSTD_compressionParameters`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4534,7 +4766,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Result:** ZSTD_compressionParameters structure for a selected compression level and estimated srcSize.
 `estimatedSrcSize` value is optional, select 0 if not known
 
-**Call shape [`ZSTD_getCParams`](../archive.lm2#L11870):**
+**Call shape [`ZSTD_getCParams`](../archive.lm2#L14450):**
 
 ```lm2
 archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -4552,7 +4784,7 @@ Source: [zstd.h:2017](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
@@ -4575,7 +4807,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
@@ -4585,7 +4819,7 @@ Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_getDictID_fromCDict`](../archive.lm2#L11441):**
+**Call shape [`ZSTD_getDictID_fromCDict`](../archive.lm2#L16170):**
 
 ```lm2
 archive\zstd\getDictID_fromCDict(input_cdict)
@@ -4603,7 +4837,9 @@ Source: [zstd.h:1094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )
@@ -4633,7 +4869,7 @@ CHECK(actualDictID == expectedDictID,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_getDictID_fromDDict`](../archive.lm2#L11483):**
+**Call shape [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16212):**
 
 ```lm2
 archive\zstd\getDictID_fromDDict(input_ddict)
@@ -4651,8 +4887,10 @@ Source: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSize )
@@ -4662,7 +4900,7 @@ Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, 
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_getDictID_fromDict`](../archive.lm2#L11659):**
+**Call shape [`ZSTD_getDictID_fromDict`](../archive.lm2#L14239):**
 
 ```lm2
 archive\zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -4680,8 +4918,10 @@ Source: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSize )
@@ -4711,7 +4951,7 @@ CHECK(actualDictID == expectedDictID,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_getDictID_fromFrame`](../archive.lm2#L11767):**
+**Call shape [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14296):**
 
 ```lm2
 archive\zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -4731,6 +4971,8 @@ Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `functionResult` | `size_t` | — |
 
+**LMX result type:** `ZSTD_ErrorCode`.
+
 ```c
 ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 ```
@@ -4739,7 +4981,7 @@ convert a result into an error code, which can be compared to error enum list
 
 **Native result:** `ZSTD_ErrorCode`.
 
-**Call shape [`ZSTD_getErrorCode`](../archive.lm2#L13521):**
+**Call shape [`ZSTD_getErrorCode`](../archive.lm2#L16251):**
 
 ```lm2
 archive\zstd\getErrorCode(input_functionResult)
@@ -4759,6 +5001,8 @@ Source: [zstd.h:282](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 |---|---|---|
 | `result` | `size_t` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 ```
@@ -4767,7 +5011,7 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 
 **Native result:** `const char *`.
 
-**Call shape [`ZSTD_getErrorName`](../archive.lm2#L13549):**
+**Call shape [`ZSTD_getErrorName`](../archive.lm2#L16279):**
 
 ```lm2
 archive\zstd\getErrorName(input_result)
@@ -4785,7 +5029,9 @@ Source: [zstd.h:283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.ZSTD_ErrorCode` | — |
+| `code` | `ZSTD_ErrorCode` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
@@ -4795,7 +5041,7 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 **Native result:** `const char *`.
 
-**Call shape [`ZSTD_getErrorString`](../archive.lm2#L11289):**
+**Call shape [`ZSTD_getErrorString`](../archive.lm2#L13738):**
 
 ```lm2
 archive\zstd\getErrorString(input_code)
@@ -4813,8 +5059,10 @@ Source: [zstd_errors.h:100](https://github.com/facebook/zstd/blob/916e8e70b33317
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | Pointer to the beginning of a ZSTD encoded frame. |
+| `src` | `const_void_ptr` | Pointer to the beginning of a ZSTD encoded frame. |
 | `srcSize` | `size_t` | Size of the buffer pointed to by `src.` It must be at least as large as the frame header. Any value greater than or equal to `ZSTD_frameHeaderSize_max` is sufficient. |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 ZSTDLIB_API unsigned long long ZSTD_getFrameContentSize ( const void * src , size_t srcSize )
@@ -4861,7 +5109,7 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_getFrameContentSize`](../archive.lm2#L11710):**
+**Call shape [`ZSTD_getFrameContentSize`](../archive.lm2#L14347):**
 
 ```lm2
 archive\zstd\getFrameContentSize(input_src input_srcSize)
@@ -4879,9 +5127,11 @@ Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize )
@@ -4893,7 +5143,7 @@ Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`
 >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
 or an error code, which can be tested using ZSTD_isError()
 
-**Call shape [`ZSTD_getFrameHeader`](../archive.lm2#L13155):**
+**Call shape [`ZSTD_getFrameHeader`](../archive.lm2#L15384):**
 
 ```lm2
 archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -4911,10 +5161,12 @@ Source: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `format` | `c.ZSTD_format_e` | — |
+| `format` | `ZSTD_format_e` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize , ZSTD_format_e format )
@@ -4924,7 +5176,7 @@ same as ZSTD_getFrameHeader(), with added capability to select a format (like ZS
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L13172):**
+**Call shape [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15401):**
 
 ```lm2
 archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -4942,7 +5194,9 @@ Source: [zstd.h:1600](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
+
+**LMX result type:** `ZSTD_frameProgression`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_CCtx * cctx )
@@ -4952,7 +5206,7 @@ tells how much data has been ingested (read from input) consumed (input actually
 
 **Native result:** `ZSTD_frameProgression`.
 
-**Call shape [`ZSTD_getFrameProgression`](../archive.lm2#L11393):**
+**Call shape [`ZSTD_getFrameProgression`](../archive.lm2#L16122):**
 
 ```lm2
 archive\zstd\getFrameProgression(input_cctx)
@@ -4971,8 +5225,10 @@ Source: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `compressionLevel` | `int` | — |
-| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `estimatedSrcSize` | `ulonglong` | — |
 | `dictSize` | `size_t` | — |
+
+**LMX result type:** `ZSTD_parameters`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4982,7 +5238,7 @@ same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead o
 
 **Native result:** `ZSTD_parameters`.
 
-**Call shape [`ZSTD_getParams`](../archive.lm2#L11886):**
+**Call shape [`ZSTD_getParams`](../archive.lm2#L14466):**
 
 ```lm2
 archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5000,8 +5256,10 @@ Source: [zstd.h:2022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
+| `zcs` | `@ZSTD_CStream` | — |
 | `compressionLevel` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel )
@@ -5018,7 +5276,7 @@ to compress with a dictionary.
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_initCStream`](../archive.lm2#L12775):**
+**Call shape [`ZSTD_initCStream`](../archive.lm2#L15004):**
 
 ```lm2
 archive\zstd\initCStream(input_zcs input_compressionLevel)
@@ -5036,11 +5294,11 @@ Source: [zstd.h:882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `params` | `c.ZSTD_parameters` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `params` | `ZSTD_parameters` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -5062,9 +5320,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
+| `zcs` | `@ZSTD_CStream` | — |
 | `compressionLevel` | `int` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )
@@ -5086,8 +5344,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict )
@@ -5109,10 +5367,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
-| `fParams` | `c.ZSTD_frameParameters` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+| `fParams` | `ZSTD_frameParameters` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )
@@ -5134,8 +5392,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
 
@@ -5159,7 +5417,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
+| `zds` | `@ZSTD_DStream` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
@@ -5173,7 +5433,7 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_initDStream`](../archive.lm2#L13482):**
+**Call shape [`ZSTD_initDStream`](../archive.lm2#L16099):**
 
 ```lm2
 archive\zstd\initDStream(input_zds)
@@ -5191,8 +5451,8 @@ Source: [zstd.h:946](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `zds` | `@ZSTD_DStream` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDDict ( ZSTD_DStream * zds , const ZSTD_DDict * ddict )
@@ -5214,8 +5474,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zds` | `@ZSTD_DStream` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 
 ```c
@@ -5241,6 +5501,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `workspace` | `@` | The memory area to emplace the object into. |
 | `workspaceSize` | `size_t` | Use ZSTD_estimate*Size() to determine |
 
+**LMX result type:** `@ZSTD_CCtx`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_initStaticCCtx ( void * workspace , size_t workspaceSize )
 ```
@@ -5264,7 +5526,7 @@ Otherwise, use ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict().
 Limitation 2 : static cctx currently not compatible with multi-threading.
 Limitation 3 : static dctx is incompatible with legacy support.
 
-**Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L11910):**
+**Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L15440):**
 
 ```lm2
 archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -5284,11 +5546,13 @@ Source: [zstd.h:1895](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 |---|---|---|
 | `workspace` | `@` | The memory area to emplace the dictionary into. Provided pointer must 8-bytes aligned. It must outlive dictionary usage. |
 | `workspaceSize` | `size_t` | Use ZSTD_estimateCDictSize() to determine how large workspace must be. |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `cParams` | `c.ZSTD_compressionParameters` | use ZSTD_getCParams() to transform a compression level into its relevant cParams. |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `cParams` | `ZSTD_compressionParameters` | use ZSTD_getCParams() to transform a compression level into its relevant cParams. |
+
+**LMX result type:** `@const_ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams )
@@ -5296,7 +5560,7 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 
 **Native result:** `const ZSTD_CDict *`.
 
-**Call shape [`ZSTD_initStaticCDict`](../archive.lm2#L12132):**
+**Call shape [`ZSTD_initStaticCDict`](../archive.lm2#L15660):**
 
 ```lm2
 archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -5317,6 +5581,8 @@ Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `workspace` | `@` | The memory area to emplace the object into. |
 | `workspaceSize` | `size_t` | Use ZSTD_estimate*Size() to determine |
 
+**LMX result type:** `@ZSTD_CStream`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , size_t workspaceSize )
 ```
@@ -5325,7 +5591,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape [`ZSTD_initStaticCStream`](../archive.lm2#L11922):**
+**Call shape [`ZSTD_initStaticCStream`](../archive.lm2#L15452):**
 
 ```lm2
 archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -5346,13 +5612,15 @@ Source: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | `workspace` | `@` | — |
 | `workspaceSize` | `size_t` | — |
 
+**LMX result type:** `@ZSTD_DCtx`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t workspaceSize )
 ```
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Call shape [`ZSTD_initStaticDCtx`](../archive.lm2#L11933):**
+**Call shape [`ZSTD_initStaticDCtx`](../archive.lm2#L15463):**
 
 ```lm2
 archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -5374,10 +5642,12 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `workspace` | `@` | — |
 | `workspaceSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**LMX result type:** `@const_ZSTD_DDict`.
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -5385,7 +5655,7 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 
 **Native result:** `const ZSTD_DDict *`.
 
-**Call shape [`ZSTD_initStaticDDict`](../archive.lm2#L12152):**
+**Call shape [`ZSTD_initStaticDDict`](../archive.lm2#L15680):**
 
 ```lm2
 archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -5408,6 +5678,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `workspace` | `@` | — |
 | `workspaceSize` | `size_t` | — |
 
+**LMX result type:** `@ZSTD_DStream`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , size_t workspaceSize )
 ```
@@ -5416,7 +5688,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape [`ZSTD_initStaticDStream`](../archive.lm2#L11945):**
+**Call shape [`ZSTD_initStaticDStream`](../archive.lm2#L15475):**
 
 ```lm2
 archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -5434,8 +5706,8 @@ Source: [zstd.h:1923](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `blockStart` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `blockStart` | `const_void_ptr` | — |
 | `blockSize` | `size_t` | — |
 
 ```c
@@ -5458,6 +5730,8 @@ Source: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 ```
@@ -5466,7 +5740,7 @@ Returns 1 if the library is built using standard compilation flags, and particip
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_isDeterministicBuild`](../archive.lm2#L13257):**
+**Call shape [`ZSTD_isDeterministicBuild`](../archive.lm2#L15874):**
 
 ```lm2
 archive\zstd\isDeterministicBuild()
@@ -5485,6 +5759,8 @@ Source: [zstd.h:3226](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `result` | `size_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_isError ( size_t result )
@@ -5514,7 +5790,7 @@ if (nbThreads > 1) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-**Call shape [`ZSTD_isError`](../archive.lm2#L13560):**
+**Call shape [`ZSTD_isError`](../archive.lm2#L16290):**
 
 ```lm2
 archive\zstd\isError(input_result)
@@ -5532,8 +5808,10 @@ Source: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
@@ -5543,7 +5821,7 @@ Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Fr
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_isFrame`](../archive.lm2#L11593):**
+**Call shape [`ZSTD_isFrame`](../archive.lm2#L14173):**
 
 ```lm2
 archive\zstd\isFrame(input_buffer input_size)
@@ -5561,8 +5839,10 @@ Source: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t size )
@@ -5572,7 +5852,7 @@ Tells if the content of `buffer` starts with a valid Frame Identifier for a skip
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_isSkippableFrame`](../archive.lm2#L11600):**
+**Call shape [`ZSTD_isSkippableFrame`](../archive.lm2#L14180):**
 
 ```lm2
 archive\zstd\isSkippableFrame(input_buffer input_size)
@@ -5590,6 +5870,8 @@ Source: [zstd.h:1815](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_maxCLevel ( void )
 ```
@@ -5598,7 +5880,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_maxCLevel`](../archive.lm2#L13263):**
+**Call shape [`ZSTD_maxCLevel`](../archive.lm2#L15880):**
 
 ```lm2
 archive\zstd\maxCLevel()
@@ -5616,8 +5898,10 @@ Source: [zstd.h:285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sequences` | `@c.ZSTD_Sequence` | — |
+| `sequences` | `@ZSTD_Sequence` | — |
 | `seqsSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences , size_t seqsSize )
@@ -5633,7 +5917,7 @@ setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
 
 **Result:** : number of sequences left after merging
 
-**Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L13187):**
+**Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15416):**
 
 ```lm2
 archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -5651,6 +5935,8 @@ Source: [zstd.h:1699](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_minCLevel ( void )
 ```
@@ -5659,7 +5945,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_minCLevel`](../archive.lm2#L13269):**
+**Call shape [`ZSTD_minCLevel`](../archive.lm2#L15886):**
 
 ```lm2
 archive\zstd\minCLevel()
@@ -5677,7 +5963,9 @@ Source: [zstd.h:284](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**LMX result type:** `ZSTD_nextInputType_e`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
@@ -5685,7 +5973,7 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 
 **Native result:** `ZSTD_nextInputType_e`.
 
-**Call shape [`ZSTD_nextInputType`](../archive.lm2#L13429):**
+**Call shape [`ZSTD_nextInputType`](../archive.lm2#L16046):**
 
 ```lm2
 archive\zstd\nextInputType(input_dctx)
@@ -5705,7 +5993,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
@@ -5713,7 +6003,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L13453):**
+**Call shape [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L16070):**
 
 ```lm2
 archive\zstd\nextSrcSizeToDecompress(input_dctx)
@@ -5735,9 +6025,11 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `magicVariant` | `@unsigned` | will receive the magicVariant that was supplied when the frame was written, i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START. This can be NULL if the caller is not interested in the magicVariant. |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `magicVariant` | `@uint` | will receive the magicVariant that was supplied when the frame was written, i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START. This can be NULL if the caller is not interested in the magicVariant. |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapacity , unsigned * magicVariant , const void * src , size_t srcSize )
@@ -5753,7 +6045,7 @@ Returns an error if destination buffer is not large enough, or if the frame is n
 
 **Result:** : number of bytes written or a ZSTD error.
 
-**Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L12237):**
+**Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L15771):**
 
 ```lm2
 archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -5771,9 +6063,9 @@ Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -5800,7 +6092,7 @@ calling this function.
 
 **Native result:** `void`.
 
-**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L12549):**
+**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L14754):**
 
 ```lm2
 archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -5818,8 +6110,8 @@ Source: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )
@@ -5841,7 +6133,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
+| `zds` | `@ZSTD_DStream` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetDStream ( ZSTD_DStream * zds )
@@ -5865,6 +6157,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `srcSize` | `size_t` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 ```
@@ -5876,7 +6170,7 @@ from a buffer of srcSize bytes
 
 note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
 
-**Call shape [`ZSTD_sequenceBound`](../archive.lm2#L13578):**
+**Call shape [`ZSTD_sequenceBound`](../archive.lm2#L16308):**
 
 ```lm2
 archive\zstd\sequenceBound(input_srcSize)
@@ -5894,7 +6188,9 @@ Source: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
@@ -5904,7 +6200,7 @@ ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usa
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_CCtx`](../archive.lm2#L11404):**
+**Call shape [`ZSTD_sizeof_CCtx`](../archive.lm2#L16133):**
 
 ```lm2
 archive\zstd\sizeof_CCtx(input_cctx)
@@ -5922,7 +6218,9 @@ Source: [zstd.h:1303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
@@ -5930,7 +6228,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_CDict`](../archive.lm2#L11429):**
+**Call shape [`ZSTD_sizeof_CDict`](../archive.lm2#L16158):**
 
 ```lm2
 archive\zstd\sizeof_CDict(input_cdict)
@@ -5950,7 +6248,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zcs` | `c.lmx_archives_zstd_readonly_ZSTD_CStream_f2e7b957a3` | — |
+| `zcs` | `@const_ZSTD_CStream` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
@@ -5958,7 +6258,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_CStream`](../archive.lm2#L11451):**
+**Call shape [`ZSTD_sizeof_CStream`](../archive.lm2#L16180):**
 
 ```lm2
 archive\zstd\sizeof_CStream(input_zcs)
@@ -5978,7 +6278,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `c.lmx_archives_zstd_readonly_ZSTD_DCtx_e9fe7ee755` | — |
+| `dctx` | `@const_ZSTD_DCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
@@ -5986,7 +6288,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_DCtx`](../archive.lm2#L11461):**
+**Call shape [`ZSTD_sizeof_DCtx`](../archive.lm2#L16190):**
 
 ```lm2
 archive\zstd\sizeof_DCtx(input_dctx)
@@ -6006,7 +6308,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
@@ -6014,7 +6318,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_DDict`](../archive.lm2#L11471):**
+**Call shape [`ZSTD_sizeof_DDict`](../archive.lm2#L16200):**
 
 ```lm2
 archive\zstd\sizeof_DDict(input_ddict)
@@ -6034,7 +6338,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zds` | `c.lmx_archives_zstd_readonly_ZSTD_DStream_9517e6b9ee` | — |
+| `zds` | `@const_ZSTD_DStream` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
@@ -6042,7 +6348,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_DStream`](../archive.lm2#L11493):**
+**Call shape [`ZSTD_sizeof_DStream`](../archive.lm2#L16222):**
 
 ```lm2
 archive\zstd\sizeof_DStream(input_zds)
@@ -6062,7 +6368,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
@@ -6078,7 +6386,7 @@ but everything it has produced has also been flushed so far,
 therefore flush speed is limited by production speed of oldest job
 irrespective of the speed of concurrent (and newer) jobs.
 
-**Call shape [`ZSTD_toFlushNow`](../archive.lm2#L13380):**
+**Call shape [`ZSTD_toFlushNow`](../archive.lm2#L15997):**
 
 ```lm2
 archive\zstd\toFlushNow(input_cctx)
@@ -6096,6 +6404,8 @@ Source: [zstd.h:2826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 No arguments.
 
+**LMX result type:** `uint`.
+
 ```c
 ZSTDLIB_API unsigned ZSTD_versionNumber ( void )
 ```
@@ -6112,7 +6422,7 @@ archive\zstd\versionNumber()
 
 Source-grounded example from the component help. Expected result: 10600. Execution: NOT_RUN.
 
-**Call shape [`ZSTD_versionNumber`](../archive.lm2#L13358):**
+**Call shape [`ZSTD_versionNumber`](../archive.lm2#L15975):**
 
 ```lm2
 archive\zstd\versionNumber()
@@ -6130,6 +6440,8 @@ Source: [zstd.h:117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 ZSTDLIB_API const char * ZSTD_versionString ( void )
 ```
@@ -6138,7 +6450,7 @@ Return runtime library version, like "1.4.5". Requires v1.3.0+.
 
 **Native result:** `const char *`.
 
-**Call shape [`ZSTD_versionString`](../archive.lm2#L13239):**
+**Call shape [`ZSTD_versionString`](../archive.lm2#L15856):**
 
 ```lm2
 archive\zstd\versionString()
@@ -6158,9 +6470,11 @@ Source: [zstd.h:126](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `magicVariant` | `unsigned` | — |
+| `magicVariant` | `uint` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , unsigned magicVariant )
@@ -6178,7 +6492,7 @@ with a 4-byte unsigned int, or if the parameter magicVariant is greater than 15 
 
 **Result:** : number of bytes written or a ZSTD error.
 
-**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L12217):**
+**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L15749):**
 
 ```lm2
 archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)

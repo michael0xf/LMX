@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_audio_t`.
 
 ```c
 plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -24,9 +26,9 @@ plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy
 
 Создайте аудиодекодер с plm_buffer в качестве источника.
 
-**Native result:** `plm_audio_t *`.
+**Нативный результат:** `plm_audio_t *`.
 
-**Форма вызова [`plm_audio_create_with_buffer`](../video.lm2#L2839):**
+**Форма вызова [`plm_audio_create_with_buffer`](../video.lm2#L3245):**
 
 ```lm2
 video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
@@ -44,7 +46,9 @@ video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**Тип результата LMX:** `@plm_samples_t`.
 
 ```c
 plm_samples_t * plm_audio_decode ( plm_audio_t * self )
@@ -52,9 +56,9 @@ plm_samples_t * plm_audio_decode ( plm_audio_t * self )
 
 Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
 
-**Native result:** `plm_samples_t *`.
+**Нативный результат:** `plm_samples_t *`.
 
-**Форма вызова [`plm_audio_decode`](../video.lm2#L3243):**
+**Форма вызова [`plm_audio_decode`](../video.lm2#L3793):**
 
 ```lm2
 video\pl_mpeg\plm_audio_decode(input_self)
@@ -72,7 +76,7 @@ video\pl_mpeg\plm_audio_decode(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
 
 ```c
 void plm_audio_destroy ( plm_audio_t * self )
@@ -80,9 +84,9 @@ void plm_audio_destroy ( plm_audio_t * self )
 
 Уничтожьте аудиодекодер и освободите все данные.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_audio_destroy`](../video.lm2#L3252):**
+**Форма вызова [`plm_audio_destroy`](../video.lm2#L3802):**
 
 ```lm2
 video\pl_mpeg\plm_audio_destroy(input_self)
@@ -100,7 +104,9 @@ video\pl_mpeg\plm_audio_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_audio_get_samplerate ( plm_audio_t * self )
@@ -108,9 +114,9 @@ int plm_audio_get_samplerate ( plm_audio_t * self )
 
 Получите частоту дискретизации в выборках в секунду.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_audio_get_samplerate`](../video.lm2#L3219):**
+**Форма вызова [`plm_audio_get_samplerate`](../video.lm2#L3769):**
 
 ```lm2
 video\pl_mpeg\plm_audio_get_samplerate(input_self)
@@ -128,7 +134,9 @@ video\pl_mpeg\plm_audio_get_samplerate(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_audio_get_time ( plm_audio_t * self )
@@ -136,9 +144,9 @@ double plm_audio_get_time ( plm_audio_t * self )
 
 Получите текущее внутреннее время в секундах.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_audio_get_time`](../video.lm2#L3209):**
+**Форма вызова [`plm_audio_get_time`](../video.lm2#L3759):**
 
 ```lm2
 video\pl_mpeg\plm_audio_get_time(input_self)
@@ -156,7 +164,9 @@ video\pl_mpeg\plm_audio_get_time(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_audio_has_ended ( plm_audio_t * self )
@@ -164,9 +174,9 @@ int plm_audio_has_ended ( plm_audio_t * self )
 
 Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_audio_has_ended`](../video.lm2#L3225):**
+**Форма вызова [`plm_audio_has_ended`](../video.lm2#L3775):**
 
 ```lm2
 video\pl_mpeg\plm_audio_has_ended(input_self)
@@ -184,7 +194,9 @@ video\pl_mpeg\plm_audio_has_ended(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_audio_has_header ( plm_audio_t * self )
@@ -192,9 +204,9 @@ int plm_audio_has_header ( plm_audio_t * self )
 
 Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_audio_has_header`](../video.lm2#L3231):**
+**Форма вызова [`plm_audio_has_header`](../video.lm2#L3781):**
 
 ```lm2
 video\pl_mpeg\plm_audio_has_header(input_self)
@@ -212,7 +224,7 @@ video\pl_mpeg\plm_audio_has_header(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
 
 ```c
 void plm_audio_rewind ( plm_audio_t * self )
@@ -220,9 +232,9 @@ void plm_audio_rewind ( plm_audio_t * self )
 
 Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_audio_rewind`](../video.lm2#L3258):**
+**Форма вызова [`plm_audio_rewind`](../video.lm2#L3808):**
 
 ```lm2
 video\pl_mpeg\plm_audio_rewind(input_self)
@@ -240,7 +252,7 @@ video\pl_mpeg\plm_audio_rewind(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_audio_t` | — |
+| `self` | `@plm_audio_t` | — |
 | `time` | `double` | — |
 
 ```c
@@ -249,9 +261,9 @@ void plm_audio_set_time ( plm_audio_t * self , double time )
 
 Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_audio_set_time`](../video.lm2#L2811):**
+**Форма вызова [`plm_audio_set_time`](../video.lm2#L3231):**
 
 ```lm2
 video\pl_mpeg\plm_audio_set_time(input_self input_time)
@@ -271,15 +283,17 @@ video\pl_mpeg\plm_audio_set_time(input_self input_time)
 |---|---|---|
 | `initial_capacity` | `size_t` | — |
 
+**Тип результата LMX:** `@plm_buffer_t`.
+
 ```c
 plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
 ```
 
 Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
 
-**Native result:** `plm_buffer_t *`.
+**Нативный результат:** `plm_buffer_t *`.
 
-**Форма вызова [`plm_buffer_create_for_appending`](../video.lm2#L3607):**
+**Форма вызова [`plm_buffer_create_for_appending`](../video.lm2#L4157):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
@@ -297,19 +311,21 @@ video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `load_callback` | `c.plm_buffer_load_callback` | — |
-| `seek_callback` | `c.plm_buffer_seek_callback` | — |
-| `tell_callback` | `c.plm_buffer_tell_callback` | — |
+| `load_callback` | `plm_buffer_load_callback` | — |
+| `seek_callback` | `plm_buffer_seek_callback` | — |
+| `tell_callback` | `plm_buffer_tell_callback` | — |
 | `length` | `size_t` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_callback , plm_buffer_seek_callback seek_callback , plm_buffer_tell_callback tell_callback , size_t length , void * user )
 ```
 
-**Native result:** `plm_buffer_t *`.
+**Нативный результат:** `plm_buffer_t *`.
 
-**Форма вызова [`plm_buffer_create_with_callbacks`](../video.lm2#L2771):**
+**Форма вызова [`plm_buffer_create_with_callbacks`](../video.lm2#L3191):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
@@ -331,15 +347,17 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_ca
 |---|---|---|
 | `capacity` | `size_t` | — |
 
+**Тип результата LMX:** `@plm_buffer_t`.
+
 ```c
 plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
 ```
 
 Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
 
-**Native result:** `plm_buffer_t *`.
+**Нативный результат:** `plm_buffer_t *`.
 
-**Форма вызова [`plm_buffer_create_with_capacity`](../video.lm2#L3595):**
+**Форма вызова [`plm_buffer_create_with_capacity`](../video.lm2#L4145):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
@@ -357,8 +375,10 @@ video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fh` | `@c.FILE` | — |
+| `fh` | `@FILE` | — |
 | `close_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
@@ -366,9 +386,9 @@ plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
 
 Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
-**Native result:** `plm_buffer_t *`.
+**Нативный результат:** `plm_buffer_t *`.
 
-**Форма вызова [`plm_buffer_create_with_file`](../video.lm2#L2785):**
+**Форма вызова [`plm_buffer_create_with_file`](../video.lm2#L3205):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
@@ -386,7 +406,9 @@ video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
@@ -394,9 +416,9 @@ plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
 
 Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
 
-**Native result:** `plm_buffer_t *`.
+**Нативный результат:** `plm_buffer_t *`.
 
-**Форма вызова [`plm_buffer_create_with_filename`](../video.lm2#L2743):**
+**Форма вызова [`plm_buffer_create_with_filename`](../video.lm2#L3163):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
@@ -414,9 +436,11 @@ video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bytes` | `@c.uint8_t` | — |
+| `bytes` | `@uint8_t` | — |
 | `length` | `size_t` | — |
 | `free_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_buffer_t`.
 
 ```c
 plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
@@ -424,9 +448,9 @@ plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length ,
 
 Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
 
-**Native result:** `plm_buffer_t *`.
+**Нативный результат:** `plm_buffer_t *`.
 
-**Форма вызова [`plm_buffer_create_with_memory`](../video.lm2#L3185):**
+**Форма вызова [`plm_buffer_create_with_memory`](../video.lm2#L3605):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
@@ -444,7 +468,7 @@ video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
 
 ```c
 void plm_buffer_destroy ( plm_buffer_t * self )
@@ -452,9 +476,9 @@ void plm_buffer_destroy ( plm_buffer_t * self )
 
 Уничтожить instance buffer и освободить все данные
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_buffer_destroy`](../video.lm2#L3295):**
+**Форма вызова [`plm_buffer_destroy`](../video.lm2#L3845):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_destroy(input_self)
@@ -472,7 +496,9 @@ video\pl_mpeg\plm_buffer_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t plm_buffer_get_remaining ( plm_buffer_t * self )
@@ -480,9 +506,9 @@ size_t plm_buffer_get_remaining ( plm_buffer_t * self )
 
 Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`plm_buffer_get_remaining`](../video.lm2#L3279):**
+**Форма вызова [`plm_buffer_get_remaining`](../video.lm2#L3829):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_get_remaining(input_self)
@@ -500,7 +526,9 @@ video\pl_mpeg\plm_buffer_get_remaining(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t plm_buffer_get_size ( plm_buffer_t * self )
@@ -508,9 +536,9 @@ size_t plm_buffer_get_size ( plm_buffer_t * self )
 
 Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`plm_buffer_get_size`](../video.lm2#L3286):**
+**Форма вызова [`plm_buffer_get_size`](../video.lm2#L3836):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_get_size(input_self)
@@ -528,7 +556,9 @@ video\pl_mpeg\plm_buffer_get_size(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_buffer_has_ended ( plm_buffer_t * self )
@@ -536,9 +566,9 @@ int plm_buffer_has_ended ( plm_buffer_t * self )
 
 Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_buffer_has_ended`](../video.lm2#L3269):**
+**Форма вызова [`plm_buffer_has_ended`](../video.lm2#L3819):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_has_ended(input_self)
@@ -556,7 +586,7 @@ video\pl_mpeg\plm_buffer_has_ended(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
 
 ```c
 void plm_buffer_rewind ( plm_buffer_t * self )
@@ -564,9 +594,9 @@ void plm_buffer_rewind ( plm_buffer_t * self )
 
 Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_buffer_rewind`](../video.lm2#L3302):**
+**Форма вызова [`plm_buffer_rewind`](../video.lm2#L3852):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_rewind(input_self)
@@ -584,8 +614,8 @@ video\pl_mpeg\plm_buffer_rewind(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
-| `fp` | `c.plm_buffer_load_callback` | — |
+| `self` | `@plm_buffer_t` | — |
+| `fp` | `plm_buffer_load_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -594,9 +624,9 @@ void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callba
 
 Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_buffer_set_load_callback`](../video.lm2#L2825):**
+**Форма вызова [`plm_buffer_set_load_callback`](../video.lm2#L3298):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
@@ -614,7 +644,7 @@ video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
+| `self` | `@plm_buffer_t` | — |
 
 ```c
 void plm_buffer_signal_end ( plm_buffer_t * self )
@@ -622,9 +652,9 @@ void plm_buffer_signal_end ( plm_buffer_t * self )
 
 Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_buffer_signal_end`](../video.lm2#L3310):**
+**Форма вызова [`plm_buffer_signal_end`](../video.lm2#L3860):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_signal_end(input_self)
@@ -642,9 +672,11 @@ video\pl_mpeg\plm_buffer_signal_end(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_buffer_t` | — |
-| `bytes` | `@c.uint8_t` | — |
+| `self` | `@plm_buffer_t` | — |
+| `bytes` | `@uint8_t` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )
@@ -652,9 +684,9 @@ size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length 
 
 Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`plm_buffer_write`](../video.lm2#L2895):**
+**Форма вызова [`plm_buffer_write`](../video.lm2#L3315):**
 
 ```lm2
 video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
@@ -672,8 +704,10 @@ video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -681,9 +715,9 @@ plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
 
 Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
 
-**Native result:** `plm_t *`.
+**Нативный результат:** `plm_t *`.
 
-**Форма вызова [`plm_create_with_buffer`](../video.lm2#L2865):**
+**Форма вызова [`plm_create_with_buffer`](../video.lm2#L3271):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
@@ -701,8 +735,10 @@ video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fh` | `@c.FILE` | — |
+| `fh` | `@FILE` | — |
 | `close_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
@@ -710,9 +746,9 @@ plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
 
 Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
-**Native result:** `plm_t *`.
+**Нативный результат:** `plm_t *`.
 
-**Форма вызова [`plm_create_with_file`](../video.lm2#L2798):**
+**Форма вызова [`plm_create_with_file`](../video.lm2#L3218):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
@@ -730,7 +766,9 @@ video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_pl_mpeg_readonly_char_d5993fb4ba` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_filename ( const char * filename )
@@ -738,9 +776,9 @@ plm_t * plm_create_with_filename ( const char * filename )
 
 Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
 
-**Native result:** `plm_t *`.
+**Нативный результат:** `plm_t *`.
 
-**Форма вызова [`plm_create_with_filename`](../video.lm2#L2753):**
+**Форма вызова [`plm_create_with_filename`](../video.lm2#L3173):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_filename(input_filename)
@@ -758,17 +796,19 @@ video\pl_mpeg\plm_create_with_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bytes` | `@c.uint8_t` | — |
+| `bytes` | `@uint8_t` | — |
 | `length` | `size_t` | — |
 | `free_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_t`.
 
 ```c
 plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
 ```
 
-**Native result:** `plm_t *`.
+**Нативный результат:** `plm_t *`.
 
-**Форма вызова [`plm_create_with_memory`](../video.lm2#L3198):**
+**Форма вызова [`plm_create_with_memory`](../video.lm2#L3618):**
 
 ```lm2
 video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
@@ -788,7 +828,7 @@ video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_do
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `seconds` | `double` | — |
 
 ```c
@@ -797,9 +837,9 @@ void plm_decode ( plm_t * self , double seconds )
 
 Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_decode`](../video.lm2#L3056):**
+**Форма вызова [`plm_decode`](../video.lm2#L3446):**
 
 ```lm2
 video\pl_mpeg\plm_decode(input_self input_seconds)
@@ -817,7 +857,9 @@ video\pl_mpeg\plm_decode(input_self input_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `@plm_samples_t`.
 
 ```c
 plm_samples_t * plm_decode_audio ( plm_t * self )
@@ -825,9 +867,9 @@ plm_samples_t * plm_decode_audio ( plm_t * self )
 
 Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
 
-**Native result:** `plm_samples_t *`.
+**Нативный результат:** `plm_samples_t *`.
 
-**Форма вызова [`plm_decode_audio`](../video.lm2#L3493):**
+**Форма вызова [`plm_decode_audio`](../video.lm2#L4043):**
 
 ```lm2
 video\pl_mpeg\plm_decode_audio(input_self)
@@ -845,7 +887,9 @@ video\pl_mpeg\plm_decode_audio(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `@plm_frame_t`.
 
 ```c
 plm_frame_t * plm_decode_video ( plm_t * self )
@@ -853,9 +897,9 @@ plm_frame_t * plm_decode_video ( plm_t * self )
 
 Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
 
-**Native result:** `plm_frame_t *`.
+**Нативный результат:** `plm_frame_t *`.
 
-**Форма вызова [`plm_decode_video`](../video.lm2#L3481):**
+**Форма вызова [`plm_decode_video`](../video.lm2#L4031):**
 
 ```lm2
 video\pl_mpeg\plm_decode_video(input_self)
@@ -873,8 +917,10 @@ video\pl_mpeg\plm_decode_video(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_demux_t`.
 
 ```c
 plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
@@ -882,9 +928,9 @@ plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
 
 Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
 
-**Native result:** `plm_demux_t *`.
+**Нативный результат:** `plm_demux_t *`.
 
-**Форма вызова [`plm_demux_create`](../video.lm2#L2852):**
+**Форма вызова [`plm_demux_create`](../video.lm2#L3258):**
 
 ```lm2
 video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
@@ -902,7 +948,9 @@ video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**Тип результата LMX:** `@plm_packet_t`.
 
 ```c
 plm_packet_t * plm_demux_decode ( plm_demux_t * self )
@@ -910,9 +958,9 @@ plm_packet_t * plm_demux_decode ( plm_demux_t * self )
 
 Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
 
-**Native result:** `plm_packet_t *`.
+**Нативный результат:** `plm_packet_t *`.
 
-**Форма вызова [`plm_demux_decode`](../video.lm2#L3353):**
+**Форма вызова [`plm_demux_decode`](../video.lm2#L3903):**
 
 ```lm2
 video\pl_mpeg\plm_demux_decode(input_self)
@@ -930,7 +978,7 @@ video\pl_mpeg\plm_demux_decode(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
@@ -938,9 +986,9 @@ void plm_demux_destroy ( plm_demux_t * self )
 
 Уничтожьте демультиплексор и освободите все данные.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_demux_destroy`](../video.lm2#L3362):**
+**Форма вызова [`plm_demux_destroy`](../video.lm2#L3912):**
 
 ```lm2
 video\pl_mpeg\plm_demux_destroy(input_self)
@@ -958,8 +1006,10 @@ video\pl_mpeg\plm_demux_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `type` | `int` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_demux_get_duration ( plm_demux_t * self , int type )
@@ -967,9 +1017,9 @@ double plm_demux_get_duration ( plm_demux_t * self , int type )
 
 Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_demux_get_duration`](../video.lm2#L2929):**
+**Форма вызова [`plm_demux_get_duration`](../video.lm2#L3349):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_duration(input_self input_type)
@@ -987,7 +1037,9 @@ video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_demux_get_num_audio_streams ( plm_demux_t * self )
@@ -995,9 +1047,9 @@ int plm_demux_get_num_audio_streams ( plm_demux_t * self )
 
 Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_demux_get_num_audio_streams`](../video.lm2#L3322):**
+**Форма вызова [`plm_demux_get_num_audio_streams`](../video.lm2#L3872):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
@@ -1015,7 +1067,9 @@ video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_demux_get_num_video_streams ( plm_demux_t * self )
@@ -1023,9 +1077,9 @@ int plm_demux_get_num_video_streams ( plm_demux_t * self )
 
 Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_demux_get_num_video_streams`](../video.lm2#L3329):**
+**Форма вызова [`plm_demux_get_num_video_streams`](../video.lm2#L3879):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
@@ -1043,8 +1097,10 @@ video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `type` | `int` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_demux_get_start_time ( plm_demux_t * self , int type )
@@ -1052,9 +1108,9 @@ double plm_demux_get_start_time ( plm_demux_t * self , int type )
 
 Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_demux_get_start_time`](../video.lm2#L2937):**
+**Форма вызова [`plm_demux_get_start_time`](../video.lm2#L3357):**
 
 ```lm2
 video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
@@ -1072,7 +1128,9 @@ video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_demux_has_ended ( plm_demux_t * self )
@@ -1080,9 +1138,9 @@ int plm_demux_has_ended ( plm_demux_t * self )
 
 Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_demux_has_ended`](../video.lm2#L3335):**
+**Форма вызова [`plm_demux_has_ended`](../video.lm2#L3885):**
 
 ```lm2
 video\pl_mpeg\plm_demux_has_ended(input_self)
@@ -1100,7 +1158,9 @@ video\pl_mpeg\plm_demux_has_ended(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_demux_has_headers ( plm_demux_t * self )
@@ -1108,9 +1168,9 @@ int plm_demux_has_headers ( plm_demux_t * self )
 
 Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_demux_has_headers`](../video.lm2#L3342):**
+**Форма вызова [`plm_demux_has_headers`](../video.lm2#L3892):**
 
 ```lm2
 video\pl_mpeg\plm_demux_has_headers(input_self)
@@ -1128,8 +1188,10 @@ video\pl_mpeg\plm_demux_has_headers(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `probesize` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_demux_probe ( plm_demux_t * self , size_t probesize )
@@ -1137,9 +1199,9 @@ int plm_demux_probe ( plm_demux_t * self , size_t probesize )
 
 Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_demux_probe`](../video.lm2#L2950):**
+**Форма вызова [`plm_demux_probe`](../video.lm2#L3370):**
 
 ```lm2
 video\pl_mpeg\plm_demux_probe(input_self input_probesize)
@@ -1157,7 +1219,7 @@ video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
@@ -1165,9 +1227,9 @@ void plm_demux_rewind ( plm_demux_t * self )
 
 Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_demux_rewind`](../video.lm2#L3368):**
+**Форма вызова [`plm_demux_rewind`](../video.lm2#L3918):**
 
 ```lm2
 video\pl_mpeg\plm_demux_rewind(input_self)
@@ -1185,10 +1247,12 @@ video\pl_mpeg\plm_demux_rewind(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_demux_t` | — |
+| `self` | `@plm_demux_t` | — |
 | `time` | `double` | — |
 | `type` | `int` | — |
 | `force_intra` | `int` | — |
+
+**Тип результата LMX:** `@plm_packet_t`.
 
 ```c
 plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )
@@ -1196,9 +1260,9 @@ plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , in
 
 Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
 
-**Native result:** `plm_packet_t *`.
+**Нативный результат:** `plm_packet_t *`.
 
-**Форма вызова [`plm_demux_seek`](../video.lm2#L2915):**
+**Форма вызова [`plm_demux_seek`](../video.lm2#L3335):**
 
 ```lm2
 video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
@@ -1216,7 +1280,7 @@ video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 
 ```c
 void plm_destroy ( plm_t * self )
@@ -1224,9 +1288,9 @@ void plm_destroy ( plm_t * self )
 
 Уничтожьте instance plmpeg и освободите все данные.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_destroy`](../video.lm2#L3502):**
+**Форма вызова [`plm_destroy`](../video.lm2#L4052):**
 
 ```lm2
 video\pl_mpeg\plm_destroy(input_self)
@@ -1244,17 +1308,17 @@ video\pl_mpeg\plm_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
 void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_frame_to_abgr`](../video.lm2#L2963):**
+**Форма вызова [`plm_frame_to_abgr`](../video.lm2#L3383):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
@@ -1274,17 +1338,17 @@ video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
 void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_frame_to_argb`](../video.lm2#L2970):**
+**Форма вызова [`plm_frame_to_argb`](../video.lm2#L3390):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
@@ -1304,17 +1368,17 @@ video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
 void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_frame_to_bgr`](../video.lm2#L2977):**
+**Форма вызова [`plm_frame_to_bgr`](../video.lm2#L3397):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
@@ -1334,17 +1398,17 @@ video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
 void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_frame_to_bgra`](../video.lm2#L2984):**
+**Форма вызова [`plm_frame_to_bgra`](../video.lm2#L3404):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
@@ -1364,8 +1428,8 @@ video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
@@ -1374,9 +1438,9 @@ void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
 
 Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_frame_to_rgb`](../video.lm2#L2995):**
+**Форма вызова [`plm_frame_to_rgb`](../video.lm2#L3415):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
@@ -1394,17 +1458,17 @@ video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `@c.plm_frame_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `frame` | `@plm_frame_t` | — |
+| `dest` | `@uint8_t` | — |
 | `stride` | `int` | — |
 
 ```c
 void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_frame_to_rgba`](../video.lm2#L3002):**
+**Форма вызова [`plm_frame_to_rgba`](../video.lm2#L3422):**
 
 ```lm2
 video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
@@ -1424,7 +1488,9 @@ video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_audio_enabled ( plm_t * self )
@@ -1432,9 +1498,9 @@ int plm_get_audio_enabled ( plm_t * self )
 
 Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_audio_enabled`](../video.lm2#L3414):**
+**Форма вызова [`plm_get_audio_enabled`](../video.lm2#L3964):**
 
 ```lm2
 video\pl_mpeg\plm_get_audio_enabled(input_self)
@@ -1452,7 +1518,9 @@ video\pl_mpeg\plm_get_audio_enabled(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_get_audio_lead_time ( plm_t * self )
@@ -1460,9 +1528,9 @@ double plm_get_audio_lead_time ( plm_t * self )
 
 Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_get_audio_lead_time`](../video.lm2#L3381):**
+**Форма вызова [`plm_get_audio_lead_time`](../video.lm2#L3931):**
 
 ```lm2
 video\pl_mpeg\plm_get_audio_lead_time(input_self)
@@ -1480,7 +1548,9 @@ video\pl_mpeg\plm_get_audio_lead_time(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_get_duration ( plm_t * self )
@@ -1488,9 +1558,9 @@ double plm_get_duration ( plm_t * self )
 
 Получите продолжительность видео основного источника в секундах.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_get_duration`](../video.lm2#L3387):**
+**Форма вызова [`plm_get_duration`](../video.lm2#L3937):**
 
 ```lm2
 video\pl_mpeg\plm_get_duration(input_self)
@@ -1508,7 +1578,9 @@ video\pl_mpeg\plm_get_duration(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_get_framerate ( plm_t * self )
@@ -1516,9 +1588,9 @@ double plm_get_framerate ( plm_t * self )
 
 Получите частоту frame видеопотока в frame в секунду.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_get_framerate`](../video.lm2#L3393):**
+**Форма вызова [`plm_get_framerate`](../video.lm2#L3943):**
 
 ```lm2
 video\pl_mpeg\plm_get_framerate(input_self)
@@ -1536,15 +1608,17 @@ video\pl_mpeg\plm_get_framerate(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_height ( plm_t * self )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_height`](../video.lm2#L3419):**
+**Форма вызова [`plm_get_height`](../video.lm2#L3969):**
 
 ```lm2
 video\pl_mpeg\plm_get_height(input_self)
@@ -1564,7 +1638,9 @@ video\pl_mpeg\plm_get_height(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_loop ( plm_t * self )
@@ -1572,9 +1648,9 @@ int plm_get_loop ( plm_t * self )
 
 Получить или установить цикл. По умолчанию FALSE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_loop`](../video.lm2#L3425):**
+**Форма вызова [`plm_get_loop`](../video.lm2#L3975):**
 
 ```lm2
 video\pl_mpeg\plm_get_loop(input_self)
@@ -1592,7 +1668,9 @@ video\pl_mpeg\plm_get_loop(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_num_audio_streams ( plm_t * self )
@@ -1600,9 +1678,9 @@ int plm_get_num_audio_streams ( plm_t * self )
 
 Получите количество audio stream (0--4)  указано в шапке системы.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_num_audio_streams`](../video.lm2#L3431):**
+**Форма вызова [`plm_get_num_audio_streams`](../video.lm2#L3981):**
 
 ```lm2
 video\pl_mpeg\plm_get_num_audio_streams(input_self)
@@ -1620,7 +1698,9 @@ video\pl_mpeg\plm_get_num_audio_streams(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_num_video_streams ( plm_t * self )
@@ -1628,9 +1708,9 @@ int plm_get_num_video_streams ( plm_t * self )
 
 Получите количество видеопотоков (0--1)  указано в шапке системы.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_num_video_streams`](../video.lm2#L3437):**
+**Форма вызова [`plm_get_num_video_streams`](../video.lm2#L3987):**
 
 ```lm2
 video\pl_mpeg\plm_get_num_video_streams(input_self)
@@ -1648,15 +1728,17 @@ video\pl_mpeg\plm_get_num_video_streams(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_get_pixel_aspect_ratio ( plm_t * self )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_get_pixel_aspect_ratio`](../video.lm2#L3398):**
+**Форма вызова [`plm_get_pixel_aspect_ratio`](../video.lm2#L3948):**
 
 ```lm2
 video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
@@ -1676,7 +1758,9 @@ video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_samplerate ( plm_t * self )
@@ -1684,9 +1768,9 @@ int plm_get_samplerate ( plm_t * self )
 
 Получите частоту дискретизации audio stream в сэмплах в секунду.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_samplerate`](../video.lm2#L3443):**
+**Форма вызова [`plm_get_samplerate`](../video.lm2#L3993):**
 
 ```lm2
 video\pl_mpeg\plm_get_samplerate(input_self)
@@ -1704,7 +1788,9 @@ video\pl_mpeg\plm_get_samplerate(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_get_time ( plm_t * self )
@@ -1712,9 +1798,9 @@ double plm_get_time ( plm_t * self )
 
 Получите текущее внутреннее время в секундах.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_get_time`](../video.lm2#L3404):**
+**Форма вызова [`plm_get_time`](../video.lm2#L3954):**
 
 ```lm2
 video\pl_mpeg\plm_get_time(input_self)
@@ -1732,7 +1818,9 @@ video\pl_mpeg\plm_get_time(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_video_enabled ( plm_t * self )
@@ -1740,9 +1828,9 @@ int plm_get_video_enabled ( plm_t * self )
 
 Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_video_enabled`](../video.lm2#L3449):**
+**Форма вызова [`plm_get_video_enabled`](../video.lm2#L3999):**
 
 ```lm2
 video\pl_mpeg\plm_get_video_enabled(input_self)
@@ -1760,7 +1848,9 @@ video\pl_mpeg\plm_get_video_enabled(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_get_width ( plm_t * self )
@@ -1768,9 +1858,9 @@ int plm_get_width ( plm_t * self )
 
 Получите ширину/высоту отображения видеопотока.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_get_width`](../video.lm2#L3455):**
+**Форма вызова [`plm_get_width`](../video.lm2#L4005):**
 
 ```lm2
 video\pl_mpeg\plm_get_width(input_self)
@@ -1788,7 +1878,9 @@ video\pl_mpeg\plm_get_width(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_has_ended ( plm_t * self )
@@ -1796,9 +1888,9 @@ int plm_has_ended ( plm_t * self )
 
 Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_has_ended`](../video.lm2#L3461):**
+**Форма вызова [`plm_has_ended`](../video.lm2#L4011):**
 
 ```lm2
 video\pl_mpeg\plm_has_ended(input_self)
@@ -1816,7 +1908,9 @@ video\pl_mpeg\plm_has_ended(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_has_headers ( plm_t * self )
@@ -1824,9 +1918,9 @@ int plm_has_headers ( plm_t * self )
 
 Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_has_headers`](../video.lm2#L3469):**
+**Форма вызова [`plm_has_headers`](../video.lm2#L4019):**
 
 ```lm2
 video\pl_mpeg\plm_has_headers(input_self)
@@ -1844,8 +1938,10 @@ video\pl_mpeg\plm_has_headers(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `probesize` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_probe ( plm_t * self , size_t probesize )
@@ -1853,9 +1949,9 @@ int plm_probe ( plm_t * self , size_t probesize )
 
 Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream. После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_probe`](../video.lm2#L3143):**
+**Форма вызова [`plm_probe`](../video.lm2#L3563):**
 
 ```lm2
 video\pl_mpeg\plm_probe(input_self input_probesize)
@@ -1873,7 +1969,7 @@ video\pl_mpeg\plm_probe(input_self input_probesize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 
 ```c
 void plm_rewind ( plm_t * self )
@@ -1881,9 +1977,9 @@ void plm_rewind ( plm_t * self )
 
 Перемотать все buffer обратно в начало.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_rewind`](../video.lm2#L3508):**
+**Форма вызова [`plm_rewind`](../video.lm2#L4058):**
 
 ```lm2
 video\pl_mpeg\plm_rewind(input_self)
@@ -1901,9 +1997,11 @@ video\pl_mpeg\plm_rewind(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `time` | `double` | — |
 | `seek_exact` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_seek ( plm_t * self , double time , int seek_exact )
@@ -1911,9 +2009,9 @@ int plm_seek ( plm_t * self , double time , int seek_exact )
 
 Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_seek`](../video.lm2#L3074):**
+**Форма вызова [`plm_seek`](../video.lm2#L3464):**
 
 ```lm2
 video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
@@ -1931,9 +2029,11 @@ video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `time` | `double` | — |
 | `seek_exact` | `int` | — |
+
+**Тип результата LMX:** `@plm_frame_t`.
 
 ```c
 plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
@@ -1941,9 +2041,9 @@ plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
 
 Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
 
-**Native result:** `plm_frame_t *`.
+**Нативный результат:** `plm_frame_t *`.
 
-**Форма вызова [`plm_seek_frame`](../video.lm2#L3089):**
+**Форма вызова [`plm_seek_frame`](../video.lm2#L3479):**
 
 ```lm2
 video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
@@ -1961,8 +2061,8 @@ video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
-| `fp` | `c.plm_audio_decode_callback` | — |
+| `self` | `@plm_t` | — |
+| `fp` | `plm_audio_decode_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -1971,9 +2071,9 @@ void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp
 
 Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_audio_decode_callback`](../video.lm2#L3017):**
+**Форма вызова [`plm_set_audio_decode_callback`](../video.lm2#L3532):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
@@ -1991,16 +2091,16 @@ video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `enabled` | `int` | — |
 
 ```c
 void plm_set_audio_enabled ( plm_t * self , int enabled )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_audio_enabled`](../video.lm2#L3100):**
+**Форма вызова [`plm_set_audio_enabled`](../video.lm2#L3490):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
@@ -2020,16 +2120,16 @@ video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `lead_time` | `double` | — |
 
 ```c
 void plm_set_audio_lead_time ( plm_t * self , double lead_time )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_audio_lead_time`](../video.lm2#L3043):**
+**Форма вызова [`plm_set_audio_lead_time`](../video.lm2#L3433):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
@@ -2049,7 +2149,7 @@ video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `stream_index` | `int` | — |
 
 ```c
@@ -2058,9 +2158,9 @@ void plm_set_audio_stream ( plm_t * self , int stream_index )
 
 Установите желаемый audio stream (0--3). Default 0.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_audio_stream`](../video.lm2#L3127):**
+**Форма вызова [`plm_set_audio_stream`](../video.lm2#L3517):**
 
 ```lm2
 video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
@@ -2078,16 +2178,16 @@ video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `loop` | `int` | — |
 
 ```c
 void plm_set_loop ( plm_t * self , int loop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_loop`](../video.lm2#L3116):**
+**Форма вызова [`plm_set_loop`](../video.lm2#L3506):**
 
 ```lm2
 video\pl_mpeg\plm_set_loop(input_self input_loop)
@@ -2107,8 +2207,8 @@ video\pl_mpeg\plm_set_loop(input_self input_loop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
-| `fp` | `c.plm_video_decode_callback` | — |
+| `self` | `@plm_t` | — |
+| `fp` | `plm_video_decode_callback` | — |
 | `user` | `@` | — |
 
 ```c
@@ -2117,9 +2217,9 @@ void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp
 
 Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_video_decode_callback`](../video.lm2#L3032):**
+**Форма вызова [`plm_set_video_decode_callback`](../video.lm2#L3547):**
 
 ```lm2
 video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
@@ -2137,16 +2237,16 @@ video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_t` | — |
+| `self` | `@plm_t` | — |
 | `enabled` | `int` | — |
 
 ```c
 void plm_set_video_enabled ( plm_t * self , int enabled )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_set_video_enabled`](../video.lm2#L3106):**
+**Форма вызова [`plm_set_video_enabled`](../video.lm2#L3496):**
 
 ```lm2
 video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
@@ -2166,8 +2266,10 @@ video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.plm_buffer_t` | — |
+| `buffer` | `@plm_buffer_t` | — |
 | `destroy_when_done` | `int` | — |
+
+**Тип результата LMX:** `@plm_video_t`.
 
 ```c
 plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
@@ -2177,9 +2279,9 @@ plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy
 
 Создайте видеодекодер с plm_buffer в качестве источника.
 
-**Native result:** `plm_video_t *`.
+**Нативный результат:** `plm_video_t *`.
 
-**Форма вызова [`plm_video_create_with_buffer`](../video.lm2#L2878):**
+**Форма вызова [`plm_video_create_with_buffer`](../video.lm2#L3284):**
 
 ```lm2
 video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2197,7 +2299,9 @@ video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `@plm_frame_t`.
 
 ```c
 plm_frame_t * plm_video_decode ( plm_video_t * self )
@@ -2205,9 +2309,9 @@ plm_frame_t * plm_video_decode ( plm_video_t * self )
 
 Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
 
-**Native result:** `plm_frame_t *`.
+**Нативный результат:** `plm_frame_t *`.
 
-**Форма вызова [`plm_video_decode`](../video.lm2#L3568):**
+**Форма вызова [`plm_video_decode`](../video.lm2#L4118):**
 
 ```lm2
 video\pl_mpeg\plm_video_decode(input_self)
@@ -2225,7 +2329,7 @@ video\pl_mpeg\plm_video_decode(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 
 ```c
 void plm_video_destroy ( plm_video_t * self )
@@ -2233,9 +2337,9 @@ void plm_video_destroy ( plm_video_t * self )
 
 Уничтожьте видеодекодер и освободите все данные.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_video_destroy`](../video.lm2#L3577):**
+**Форма вызова [`plm_video_destroy`](../video.lm2#L4127):**
 
 ```lm2
 video\pl_mpeg\plm_video_destroy(input_self)
@@ -2253,7 +2357,9 @@ video\pl_mpeg\plm_video_destroy(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_video_get_framerate ( plm_video_t * self )
@@ -2261,9 +2367,9 @@ double plm_video_get_framerate ( plm_video_t * self )
 
 Получите частоту frame в frame в секунду.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_video_get_framerate`](../video.lm2#L3519):**
+**Форма вызова [`plm_video_get_framerate`](../video.lm2#L4069):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_framerate(input_self)
@@ -2281,15 +2387,17 @@ video\pl_mpeg\plm_video_get_framerate(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_video_get_height ( plm_video_t * self )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_video_get_height`](../video.lm2#L3539):**
+**Форма вызова [`plm_video_get_height`](../video.lm2#L4089):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_height(input_self)
@@ -2309,15 +2417,17 @@ video\pl_mpeg\plm_video_get_height(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L3524):**
+**Форма вызова [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L4074):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
@@ -2337,7 +2447,9 @@ video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double plm_video_get_time ( plm_video_t * self )
@@ -2345,9 +2457,9 @@ double plm_video_get_time ( plm_video_t * self )
 
 Получите текущее внутреннее время в секундах.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`plm_video_get_time`](../video.lm2#L3530):**
+**Форма вызова [`plm_video_get_time`](../video.lm2#L4080):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_time(input_self)
@@ -2365,7 +2477,9 @@ video\pl_mpeg\plm_video_get_time(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_video_get_width ( plm_video_t * self )
@@ -2373,9 +2487,9 @@ int plm_video_get_width ( plm_video_t * self )
 
 Получите ширину/высоту дисплея.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_video_get_width`](../video.lm2#L3545):**
+**Форма вызова [`plm_video_get_width`](../video.lm2#L4095):**
 
 ```lm2
 video\pl_mpeg\plm_video_get_width(input_self)
@@ -2393,7 +2507,9 @@ video\pl_mpeg\plm_video_get_width(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_video_has_ended ( plm_video_t * self )
@@ -2401,9 +2517,9 @@ int plm_video_has_ended ( plm_video_t * self )
 
 Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_video_has_ended`](../video.lm2#L3551):**
+**Форма вызова [`plm_video_has_ended`](../video.lm2#L4101):**
 
 ```lm2
 video\pl_mpeg\plm_video_has_ended(input_self)
@@ -2421,7 +2537,9 @@ video\pl_mpeg\plm_video_has_ended(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int plm_video_has_header ( plm_video_t * self )
@@ -2429,9 +2547,9 @@ int plm_video_has_header ( plm_video_t * self )
 
 Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`plm_video_has_header`](../video.lm2#L3557):**
+**Форма вызова [`plm_video_has_header`](../video.lm2#L4107):**
 
 ```lm2
 video\pl_mpeg\plm_video_has_header(input_self)
@@ -2449,7 +2567,7 @@ video\pl_mpeg\plm_video_has_header(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 
 ```c
 void plm_video_rewind ( plm_video_t * self )
@@ -2457,9 +2575,9 @@ void plm_video_rewind ( plm_video_t * self )
 
 Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_video_rewind`](../video.lm2#L3583):**
+**Форма вызова [`plm_video_rewind`](../video.lm2#L4133):**
 
 ```lm2
 video\pl_mpeg\plm_video_rewind(input_self)
@@ -2477,7 +2595,7 @@ video\pl_mpeg\plm_video_rewind(input_self)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 | `no_delay` | `int` | — |
 
 ```c
@@ -2486,9 +2604,9 @@ void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
 
 Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_video_set_no_delay`](../video.lm2#L3169):**
+**Форма вызова [`plm_video_set_no_delay`](../video.lm2#L3589):**
 
 ```lm2
 video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
@@ -2506,7 +2624,7 @@ video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `self` | `@c.plm_video_t` | — |
+| `self` | `@plm_video_t` | — |
 | `time` | `double` | — |
 
 ```c
@@ -2515,9 +2633,9 @@ void plm_video_set_time ( plm_video_t * self , double time )
 
 Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`plm_video_set_time`](../video.lm2#L3156):**
+**Форма вызова [`plm_video_set_time`](../video.lm2#L3576):**
 
 ```lm2
 video\pl_mpeg\plm_video_set_time(input_self input_time)

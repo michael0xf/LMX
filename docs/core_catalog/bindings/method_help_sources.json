@@ -79,7 +79,7 @@
         {
           "kind": "written_lmx",
           "language": "lm2",
-          "code": "Example:\n    return: int\n    run:\n        @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()\n        if: options = 0\n            return: 0\n        c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)\n        size_t: status archive\\zstd\\CCtxParams_init_advanced(options parameters)\n        c.ZSTD_freeCCtxParams(options)\n        return: c.ZSTD_isError(status) = 0",
+          "code": "Example:\n    return: int\n    run:\n        @archive\\zstd\\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()\n        if: options = 0\n            return: 0\n        archive\\zstd\\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)\n        size_t: status archive\\zstd\\CCtxParams_init_advanced(options parameters)\n        c.ZSTD_freeCCtxParams(options)\n        return: c.ZSTD_isError(status) = 0",
           "note": "Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN."
         }
       ]

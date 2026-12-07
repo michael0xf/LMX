@@ -12,12 +12,12 @@ A thread runs work concurrently; a mutex protects shared data, a condition varia
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8621) | Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L9024) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6698) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8336) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L9602) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
-| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L10482) | System threads, mutexes, condition variables and thread-local storage. |
+| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L10660) | Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11163) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8257) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L10295) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L11911) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13001) | System threads, mutexes, condition variables and thread-local storage. |
 
 ## Contents
 
@@ -43,11 +43,11 @@ A value belongs to the current thread and a thread-local storage key.
 | `value`, `val`, `data`, `priv`, `new_mem` | A setter stores the supplied user pointer; a getter returns it or writes it through an output pointer. |
 | `destructor`, `dtor`, `cleanup`, `dest`, `cont` | A destructor/cleanup releases slot data; APR cont selects the pool owning the key. |
 
-- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10018)
+- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12537)
 
   Cleanup all TLS data for this thread.
 
-  **Call shape [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10018):**
+  **Call shape [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12537):**
 
   ```lm2
   os\thread\sdl\CleanupTLS()
@@ -59,14 +59,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f533ee7e0d057c80).
 
-- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10303)
+- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12822)
 
   Get the current thread's value associated with a thread local storage ID.
 
   **Result:** the value associated with the ID for the current thread or NULL if
   no value has been set; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10303):**
+  **Call shape [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12822):**
 
   ```lm2
   os\thread\sdl\GetTLS(input_id)
@@ -78,14 +78,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ca4ec998132bc55).
 
-- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9919)
+- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12438)
 
   Set the current thread's value associated with a thread local storage ID.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9919):**
+  **Call shape [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12438):**
 
   ```lm2
   os\thread\sdl\SetTLS(input_id input_value input_destructor)
@@ -97,11 +97,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d510bf263fdd4f1).
 
-- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7592)
+- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9259)
 
   Return the pool associated with the current threadkey.
 
-  **Call shape [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7592):**
+  **Call shape [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9259):**
 
   ```lm2
   os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
@@ -113,11 +113,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_59f79af9b9425f6b).
 
-- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7043)
+- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8727)
 
   Return the pool associated with the current threadkey.
 
-  **Call shape [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7043):**
+  **Call shape [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8727):**
 
   ```lm2
   os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
@@ -129,11 +129,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f85de2d81b2fafaf).
 
-- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7799)
+- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9466)
 
   Create and initialize a new thread private address space
 
-  **Call shape [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7799):**
+  **Call shape [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9466):**
 
   ```lm2
   os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
@@ -145,11 +145,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7b179646dba6cb5d).
 
-- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8130)
+- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9991)
 
   Free the thread private memory
 
-  **Call shape [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8130):**
+  **Call shape [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9991):**
 
   ```lm2
   os\thread\apr\threadkey_private_delete(input_key)
@@ -161,11 +161,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7d1f8af118e375d1).
 
-- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7605)
+- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9272)
 
   Get a pointer to the thread private memory
 
-  **Call shape [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7605):**
+  **Call shape [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9272):**
 
   ```lm2
   os\thread\apr\threadkey_private_get(input_new_mem input_key)
@@ -177,11 +177,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_970c41216e7f1c24).
 
-- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7073)
+- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8740)
 
   Set the data to be stored in thread private memory
 
-  **Call shape [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7073):**
+  **Call shape [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8740):**
 
   ```lm2
   os\thread\apr\threadkey_private_set(input_priv input_key)
@@ -193,14 +193,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1c58d2c71405ed84).
 
-- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L10676)
+- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L13140)
 
   Create a thread-specific storage.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L10676):**
+  **Call shape [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L13140):**
 
   ```lm2
   os\thread\tinycthread\tss_create(input_key input_dtor)
@@ -212,11 +212,11 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f5f067a9a75ec3c2).
 
-- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10525)
+- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362)
 
   Delete a thread-specific storage. The function releases any resources used by the given thread-specific storage.
 
-  **Call shape [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10525):**
+  **Call shape [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362):**
 
   ```lm2
   os\thread\tinycthread\tss_delete(input_key)
@@ -228,14 +228,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_3dc0631076aa5509).
 
-- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L10516)
+- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L13353)
 
   Get the value for a thread-specific storage.
 
   **Result:** The value for the current thread held in the given thread-specific
   storage.
 
-  **Call shape [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L10516):**
+  **Call shape [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L13353):**
 
   ```lm2
   os\thread\tinycthread\tss_get(input_key)
@@ -247,14 +247,14 @@ A value belongs to the current thread and a thread-local storage key.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_93e89d85a219885b).
 
-- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L10581)
+- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L13170)
 
   Set the value for a thread-specific storage.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L10581):**
+  **Call shape [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L13170):**
 
   ```lm2
   os\thread\tinycthread\tss_set(input_key input_val)
@@ -281,7 +281,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 | `pfnBeginThread`, `pfnEndThread` | Thread start/end functions from the selected Windows runtime for SDL Runtime variants. |
 | `thr0`, `thr1` | Two input handles to test whether they identify the same thread. |
 
-- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9682)
+- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12201)
 
   Create a new thread with a default stack size.
 
@@ -289,7 +289,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9682):**
+  **Call shape [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12201):**
 
   ```lm2
   os\thread\sdl\CreateThread(input_fn input_name input_data)
@@ -301,7 +301,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d0d9a6c826722703).
 
-- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9703)
+- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12222)
 
   The actual entry point for SDL_CreateThread.
 
@@ -309,7 +309,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9703):**
+  **Call shape [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12222):**
 
   ```lm2
   os\thread\sdl\CreateThreadRuntime(input_fn input_name input_data input_pfnBeginThread input_pfnEndThread)
@@ -321,7 +321,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5674eb5b53a84fb7).
 
-- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9624)
+- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12023)
 
   Create a new thread with with the specified properties.
 
@@ -329,7 +329,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9624):**
+  **Call shape [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12023):**
 
   ```lm2
   os\thread\sdl\CreateThreadWithProperties(input_props)
@@ -341,7 +341,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_584b9a7e923f5630).
 
-- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9665)
+- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12184)
 
   The actual entry point for SDL_CreateThreadWithProperties.
 
@@ -349,7 +349,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   new thread could not be created; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9665):**
+  **Call shape [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12184):**
 
   ```lm2
   os\thread\sdl\CreateThreadWithPropertiesRuntime(input_props input_pfnBeginThread input_pfnEndThread)
@@ -361,11 +361,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc9386a2505a8c52).
 
-- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10347)
+- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12866)
 
   Let a thread clean up on exit without intervention.
 
-  **Call shape [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10347):**
+  **Call shape [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12866):**
 
   ```lm2
   os\thread\sdl\DetachThread(input_thread)
@@ -377,13 +377,13 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a5651f0de1b898d).
 
-- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9974)
+- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12493)
 
   Get the thread identifier for the current thread.
 
   **Result:** the ID of the current thread.
 
-  **Call shape [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9974):**
+  **Call shape [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12493):**
 
   ```lm2
   os\thread\sdl\GetCurrentThreadID()
@@ -395,14 +395,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5610a5532ff0f9a7).
 
-- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10315)
+- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12834)
 
   Get the thread identifier for the specified thread.
 
   **Result:** the ID of the specified thread, or the ID of the current thread if
   `thread` is NULL.
 
-  **Call shape [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10315):**
+  **Call shape [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12834):**
 
   ```lm2
   os\thread\sdl\GetThreadID(input_thread)
@@ -414,14 +414,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7da802f46de56536).
 
-- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10337)
+- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12856)
 
   Get the thread name as it was specified in SDL_CreateThread().
 
   **Result:** a pointer to a UTF-8 string that names the specified thread, or
   NULL if it doesn't have a name.
 
-  **Call shape [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10337):**
+  **Call shape [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12856):**
 
   ```lm2
   os\thread\sdl\GetThreadName(input_thread)
@@ -433,14 +433,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a39918e85130b1a).
 
-- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10326)
+- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12845)
 
   Get the current state of a thread.
 
   **Result:** the current state of a thread, or SDL_THREAD_UNKNOWN if the thread
   isn't valid.
 
-  **Call shape [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10326):**
+  **Call shape [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12845):**
 
   ```lm2
   os\thread\sdl\GetThreadState(input_thread)
@@ -452,14 +452,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c87920c246930bb).
 
-- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9636)
+- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12125)
 
   Set the priority for the current thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9636):**
+  **Call shape [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12125):**
 
   ```lm2
   os\thread\sdl\SetCurrentThreadPriority(input_priority)
@@ -471,11 +471,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2d2b66f39be5f7a).
 
-- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9933)
+- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12452)
 
   Wait for a thread to finish.
 
-  **Call shape [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9933):**
+  **Call shape [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12452):**
 
   ```lm2
   os\thread\sdl\WaitThread(input_thread input_status)
@@ -487,11 +487,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e59bc1e1d5f7f384).
 
-- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L7771)
+- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L9438)
 
   Create a new thread of execution
 
-  **Call shape [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L7771):**
+  **Call shape [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L9438):**
 
   ```lm2
   os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
@@ -503,11 +503,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6b17f758e8e883ed).
 
-- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7577)
+- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9244)
 
   Return user data associated with the current thread.
 
-  **Call shape [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7577):**
+  **Call shape [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9244):**
 
   ```lm2
   os\thread\apr\thread_data_get(input_data input_key input_thread)
@@ -519,11 +519,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5a67951d8b140ad3).
 
-- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7060)
+- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8710)
 
   Set user data associated with the current thread.
 
-  **Call shape [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7060):**
+  **Call shape [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8710):**
 
   ```lm2
   os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
@@ -535,11 +535,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c70efbbafb566f7).
 
-- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8107)
+- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9968)
 
   detach a thread
 
-  **Call shape [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8107):**
+  **Call shape [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9968):**
 
   ```lm2
   os\thread\apr\thread_detach(input_thd)
@@ -551,11 +551,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_203b7ce3ab50e361).
 
-- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7524)
+- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9191)
 
   stop the current thread
 
-  **Call shape [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7524):**
+  **Call shape [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9191):**
 
   ```lm2
   os\thread\apr\thread_exit(input_thd input_retval)
@@ -567,11 +567,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_24d080d7da64b67d).
 
-- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L7445)
+- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9112)
 
   block until the desired thread stops executing.
 
-  **Call shape [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L7445):**
+  **Call shape [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9112):**
 
   ```lm2
   os\thread\apr\thread_join(input_retval input_thd)
@@ -583,11 +583,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d7b205692d049219).
 
-- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7826)
+- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9687)
 
   force the current thread to yield the processor
 
-  **Call shape [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7826):**
+  **Call shape [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9687):**
 
   ```lm2
   os\thread\apr\thread_yield()
@@ -599,11 +599,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_762411f74a110ec3).
 
-- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7784)
+- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9451)
 
   Create and initialize a new threadattr variable
 
-  **Call shape [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7784):**
+  **Call shape [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9451):**
 
   ```lm2
   os\thread\apr\threadattr_create(input_new_attr input_cont)
@@ -615,14 +615,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0360965bfc86e0de).
 
-- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8119)
+- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9980)
 
   Get the detach state for this threadattr.
 
   **Result:** APR_DETACH if threads are to be detached, or APR_NOTDETACH
   if threads are to be joinable.
 
-  **Call shape [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8119):**
+  **Call shape [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9980):**
 
   ```lm2
   os\thread\apr\threadattr_detach_get(input_attr)
@@ -634,11 +634,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4f581a6bcc874e5f).
 
-- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7537)
+- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9204)
 
   Set if newly created threads should be created in detached state.
 
-  **Call shape [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7537):**
+  **Call shape [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9204):**
 
   ```lm2
   os\thread\apr\threadattr_detach_set(input_attr input_on)
@@ -650,9 +650,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_920e659408179403).
 
-- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8644)
+- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10783)
 
-  **Call shape [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8644):**
+  **Call shape [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10783):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
@@ -664,11 +664,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_b69fbdd447c214db).
 
-- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8929)
+- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11068)
 
   An optimization, meaning the thread will never have `cute_thread_wait` called on it. Useful for certain long-lived threads. It is invalid to call `cute_thread_wait` on a detached thread. It is invalid to call `cute_thread_wait` on a thread more than once. Please see this link for a longer description: https://wiki.libsdl.org/SDL3/SDL_DetachThread
 
-  **Call shape [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8929):**
+  **Call shape [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11068):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_detach(input_thread)
@@ -680,9 +680,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_d6b36eff8e33b8ad).
 
-- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8906)
+- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11045)
 
-  **Call shape [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8906):**
+  **Call shape [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11045):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_get_id(input_thread)
@@ -702,11 +702,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9c76f3f12ee1686d).
 
-- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8918)
+- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11057)
 
   Waits until the thread exits (unless it has already exited), and returns the thread's return code. Unless the thread was detached, this function must be used, otherwise it is considered a leak to leave an thread hanging around (even if it finished execution and returned).
 
-  **Call shape [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8918):**
+  **Call shape [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11057):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_wait(input_thread)
@@ -718,9 +718,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_def9e8b0c15c1ce1).
 
-- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9399)
+- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11604)
 
-  **Call shape [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9399):**
+  **Call shape [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11604):**
 
   ```lm2
   os\thread\gb\thread_current_id()
@@ -732,9 +732,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c4106ad4f180cac5).
 
-- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9498)
+- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11787)
 
-  **Call shape [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9498):**
+  **Call shape [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11787):**
 
   ```lm2
   os\thread\gb\thread_destroy(input_t)
@@ -746,9 +746,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c451c028a1dffd84).
 
-- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L9503)
+- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L11792)
 
-  **Call shape [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L9503):**
+  **Call shape [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L11792):**
 
   ```lm2
   os\thread\gb\thread_init(input_t)
@@ -760,9 +760,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e129f5d1501a8684).
 
-- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9116)
+- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11807)
 
-  **Call shape [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9116):**
+  **Call shape [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11807):**
 
   ```lm2
   os\thread\gb\thread_is_running(input_t)
@@ -774,9 +774,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_56245a4511cc5950).
 
-- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9508)
+- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L11797)
 
-  **Call shape [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9508):**
+  **Call shape [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L11797):**
 
   ```lm2
   os\thread\gb\thread_join(input_t)
@@ -788,9 +788,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9d3e630736e28ebd).
 
-- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9362)
+- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11567)
 
-  **Call shape [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9362):**
+  **Call shape [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11567):**
 
   ```lm2
   os\thread\gb\thread_set_name(input_t input_name)
@@ -802,9 +802,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3382350793807fd4).
 
-- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L9375)
+- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L11580)
 
-  **Call shape [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L9375):**
+  **Call shape [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L11580):**
 
   ```lm2
   os\thread\gb\thread_start(input_t input_proc input_data)
@@ -816,9 +816,9 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_00f653f7179684a1).
 
-- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9390)
+- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11595)
 
-  **Call shape [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9390):**
+  **Call shape [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11595):**
 
   ```lm2
   os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
@@ -830,7 +830,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f0d66d3c25dc4cd0).
 
-- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10662)
+- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13126)
 
   Create a new thread.
 
@@ -858,7 +858,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
-  **Call shape [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10662):**
+  **Call shape [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13126):**
 
   ```lm2
   os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
@@ -870,13 +870,13 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_2c3107e411f68857).
 
-- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10687)
+- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13191)
 
   Identify the calling thread.
 
   **Result:** The identifier of the calling thread.
 
-  **Call shape [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10687):**
+  **Call shape [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13191):**
 
   ```lm2
   os\thread\tinycthread\thrd_current()
@@ -888,11 +888,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_0fb1f069aa7ff255).
 
-- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10504)
+- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13321)
 
   NOT YET IMPLEMENTED.
 
-  **Call shape [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10504):**
+  **Call shape [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13321):**
 
   ```lm2
   os\thread\tinycthread\thrd_detach(input_thr)
@@ -904,14 +904,14 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_55d276627c6d821b).
 
-- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10494)
+- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13311)
 
   Compare two thread identifiers. The function determines if two thread identifiers refer to the same thread.
 
   **Result:** Zero if the two thread identifiers refer to different threads.
   Otherwise a nonzero value is returned.
 
-  **Call shape [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10494):**
+  **Call shape [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13311):**
 
   ```lm2
   os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
@@ -923,11 +923,11 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27).
 
-- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10535)
+- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L13029)
 
   Terminate execution of the calling thread.
 
-  **Call shape [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10535):**
+  **Call shape [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L13029):**
 
   ```lm2
   os\thread\tinycthread\thrd_exit(input_res)
@@ -939,7 +939,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_04aa9365a56af247).
 
-- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10567)
+- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13156)
 
   Wait for a thread to terminate. The function joins the given thread with the current thread by blocking until the other thread has terminated.
 
@@ -963,7 +963,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN.
 
-  **Call shape [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10567):**
+  **Call shape [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13156):**
 
   ```lm2
   os\thread\tinycthread\thrd_join(input_thr input_res)
@@ -985,8 +985,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.thrd_t: thr0
-        c.thrd_t: thr1
+        os\thread\tinycthread\thrd_t: thr0
+        os\thread\tinycthread\thrd_t: thr1
         return: int
         run:
             return: os\thread\thrd_equal(thr0 thr1)
@@ -1007,7 +1007,7 @@ Conditions of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L66)
+[LMX example](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L53) · [LMX test](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L67)
 
 Test execution status: `NOT_RUN`.
 
@@ -1017,11 +1017,11 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
 `signal_handler` is the callback to which APR passes a received signal number for handling in a dedicated signal thread.
 
-- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7809)
+- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9670)
 
   Setup the process for a single thread to be used for all signal handling.
 
-  **Call shape [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7809):**
+  **Call shape [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9670):**
 
   ```lm2
   os\thread\apr\setup_signal_thread()
@@ -1033,11 +1033,11 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b3b9b225b1d9f692).
 
-- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6710)
+- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8459)
 
   Make the current thread listen for signals. This thread will loop forever, calling a provided function whenever it receives a signal. That functions should return 1 if the signal has been handled, 0 otherwise. In APR version 1.6 and ealier, SIGUSR2 was part of these ignored signals and thus was never passed in to the signal_handler. From APR 1.7 this is no more the case so SIGUSR2 can be handled in signal_handler and acted upon like the other asynchronous signals.
 
-  **Call shape [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6710):**
+  **Call shape [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8459):**
 
   ```lm2
   os\thread\apr\signal_thread(input_signal_handler)
@@ -1055,11 +1055,11 @@ These operations coordinate shared initialization among participants.
 
 `control` is the once control shared by calling threads; `func` executes once. `apr_thread_once_init` creates the control in pool `p`.
 
-- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L7511)
+- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L9178)
 
   Run the specified function one time, regardless of how many threads call it.
 
-  **Call shape [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L7511):**
+  **Call shape [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L9178):**
 
   ```lm2
   os\thread\apr\thread_once(input_control input_func)
@@ -1071,11 +1071,11 @@ These operations coordinate shared initialization among participants.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_553093cfd65cd4d7).
 
-- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7739)
+- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9406)
 
   Initialize the control variable for apr_thread_once. If this isn't called, apr_initialize won't work.
 
-  **Call shape [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7739):**
+  **Call shape [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9406):**
 
   ```lm2
   os\thread\apr\thread_once_init(input_control input_p)
@@ -1093,11 +1093,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `attr` is the thread-attributes object; `guardsize` sets the guard area and `stacksize` the stack size. Both sizes are bytes.
 
-- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7550)
+- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9217)
 
   Set the stack guard area size of newly created threads.
 
-  **Call shape [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7550):**
+  **Call shape [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9217):**
 
   ```lm2
   os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
@@ -1109,11 +1109,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7abd52b8140a5e6c).
 
-- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7562)
+- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9229)
 
   Set the stack size of newly created threads.
 
-  **Call shape [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7562):**
+  **Call shape [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9229):**
 
   ```lm2
   os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
@@ -1131,13 +1131,13 @@ A timer schedules handling after an interval; time queries help determine the ne
 
 `time_point` specifies a sleep duration as a timespec: seconds and nanoseconds; `remaining` receives the unused duration on interruption. Thrd_yield takes no arguments.
 
-- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10551)
+- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13080)
 
   Put the calling thread to sleep. Suspend execution of the calling thread.
 
   **Result:** 0 (zero) on successful sleep, or -1 if an interrupt occurred.
 
-  **Call shape [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10551):**
+  **Call shape [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13080):**
 
   ```lm2
   os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
@@ -1149,11 +1149,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_eda223a0470adaa0).
 
-- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10696)
+- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13200)
 
   Yield execution to another thread. Permit other threads to run, even if the current thread would ordinarily continue to run.
 
-  **Call shape [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10696):**
+  **Call shape [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13200):**
 
   ```lm2
   os\thread\tinycthread\thrd_yield()
@@ -1181,14 +1181,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 | `mutex`, `m`, `mtx`, `rwlock` | An output handle or storage for a mutex/rwlock object, as specified by the selected create/init signature. |
 | `flags`, `type`, `mech`, `fname`, `pool` | Flags select the mutex type; APR mech/fname selects an interprocess mechanism and optional lock file, and pool owns the object. |
 
-- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9994)
+- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12513)
 
   Create a new mutex.
 
   **Result:** the initialized and unlocked mutex or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9994):**
+  **Call shape [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12513):**
 
   ```lm2
   os\thread\sdl\CreateMutex()
@@ -1200,14 +1200,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55d357ceb1608b70).
 
-- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10005)
+- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12524)
 
   Create a new read/write lock.
 
   **Result:** the initialized and unlocked read/write lock or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10005):**
+  **Call shape [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12524):**
 
   ```lm2
   os\thread\sdl\CreateRWLock()
@@ -1219,11 +1219,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6363dd894102b85d).
 
-- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7623)
+- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9312)
 
   Re-open a mutex in a child process. This function must be called to maintain portability, even if the underlying lock mechanism does not require it.
 
-  **Call shape [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7623):**
+  **Call shape [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9312):**
 
   ```lm2
   os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
@@ -1235,11 +1235,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f694402fb04517e4).
 
-- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7645)
+- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9294)
 
   Create and initialize a mutex that can be used to synchronize both processes and threads. Note: There is considerable overhead in using this API if only cross-process or cross-thread mutual exclusion is required. See apr_proc_mutex.h and apr_thread_mutex.h for more specialized lock routines.
 
-  **Call shape [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7645):**
+  **Call shape [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9294):**
 
   ```lm2
   os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -1261,9 +1261,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_976e1f48c0ed3e12).
 
-- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9422)
+- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11711)
 
-  **Call shape [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9422):**
+  **Call shape [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11711):**
 
   ```lm2
   os\thread\gb\mutex_init(input_m)
@@ -1275,11 +1275,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5991e23377880324).
 
-- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7726)
+- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9393)
 
   Create and initialize a mutex that can be used to synchronize threads.
 
-  **Call shape [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7726):**
+  **Call shape [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9393):**
 
   ```lm2
   os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
@@ -1291,11 +1291,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dfc91ed87e6c0e90).
 
-- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7752)
+- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9419)
 
   Create and initialize a read-write lock that can be used to synchronize threads.
 
-  **Call shape [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7752):**
+  **Call shape [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9419):**
 
   ```lm2
   os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
@@ -1307,14 +1307,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_437ba53d5061ce11).
 
-- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10645)
+- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13096)
 
   Create a mutex object. `mtx_plain` for a simple non-recursive mutex `mtx_timed` for a non-recursive mutex that supports timeout `mtx_try` for a non-recursive mutex that supports test and return `mtx_plain` | `mtx_recursive` (same as `mtx_plain`, but recursive) `mtx_timed` | `mtx_recursive` (same as `mtx_timed`, but recursive) `mtx_try` | `mtx_recursive` (same as `mtx_try`, but recursive)
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10645):**
+  **Call shape [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13096):**
 
   ```lm2
   os\thread\tinycthread\mtx_init(input_mtx input_type)
@@ -1340,11 +1340,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
 `mutex`, `rwlock`, `m`, `mtx` or `rw` selects a synchronization object to destroy. Use the destroy operation from the same API as create/init.
 
-- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10122)
+- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12641)
 
   Destroy a mutex created with SDL_CreateMutex().
 
-  **Call shape [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10122):**
+  **Call shape [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12641):**
 
   ```lm2
   os\thread\sdl\DestroyMutex(input_mutex)
@@ -1356,11 +1356,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a22f05bb899edc9).
 
-- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10201)
+- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12720)
 
   Destroy a read/write lock created with SDL_CreateRWLock().
 
-  **Call shape [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10201):**
+  **Call shape [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12720):**
 
   ```lm2
   os\thread\sdl\DestroyRWLock(input_rwlock)
@@ -1372,11 +1372,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e57fed687223c70f).
 
-- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7867)
+- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9728)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7867):**
+  **Call shape [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9728):**
 
   ```lm2
   os\thread\apr\global_mutex_destroy(input_mutex)
@@ -1388,9 +1388,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_adc78b75b2e28bfe).
 
-- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8824)
+- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10963)
 
-  **Call shape [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8824):**
+  **Call shape [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10963):**
 
   ```lm2
   os\thread\cute_sync\cute_mutex_destroy(input_mutex)
@@ -1402,9 +1402,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_8d9fbf7bab4062b0).
 
-- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9417)
+- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11706)
 
-  **Call shape [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9417):**
+  **Call shape [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11706):**
 
   ```lm2
   os\thread\gb\mutex_destroy(input_m)
@@ -1416,11 +1416,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3ebfe1d1ef728b9c).
 
-- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8024)
+- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9885)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8024):**
+  **Call shape [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9885):**
 
   ```lm2
   os\thread\apr\thread_mutex_destroy(input_mutex)
@@ -1432,11 +1432,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b1f44a2b523467e6).
 
-- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8056)
+- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9917)
 
   Destroy the read-write lock and free the associated memory.
 
-  **Call shape [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8056):**
+  **Call shape [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9917):**
 
   ```lm2
   os\thread\apr\thread_rwlock_destroy(input_rwlock)
@@ -1448,11 +1448,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3169cadf575645d8).
 
-- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10773)
+- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13277)
 
   Release any resources used by the given mutex.
 
-  **Call shape [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10773):**
+  **Call shape [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13277):**
 
   ```lm2
   os\thread\tinycthread\mtx_destroy(input_mtx)
@@ -1464,11 +1464,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_119d50abe17cb7d6).
 
-- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8846)
+- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10985)
 
   Destroys the internal semaphores, and mutex.
 
-  **Call shape [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8846):**
+  **Call shape [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10985):**
 
   ```lm2
   os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
@@ -1488,11 +1488,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 | `timeout`, `ts` | APR timedlock takes a relative timeout in microseconds; mtx_timedlock takes an absolute UTC deadline as a timespec. |
 | `a`, `time_out` | A GB atomic spin lock uses atomic a; time_out limits attempts, and a negative value leaves the wait without that limit. |
 
-- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10128)
+- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12647)
 
   Lock the mutex.
 
-  **Call shape [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10128):**
+  **Call shape [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12647):**
 
   ```lm2
   os\thread\sdl\LockMutex(input_mutex)
@@ -1504,11 +1504,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6232e39dd8ae4d1b).
 
-- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10207)
+- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12726)
 
   Lock the read/write lock for _read only_ operations.
 
-  **Call shape [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10207):**
+  **Call shape [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12726):**
 
   ```lm2
   os\thread\sdl\LockRWLockForReading(input_rwlock)
@@ -1520,11 +1520,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5805e9c5933e5516).
 
-- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10213)
+- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12732)
 
   Lock the read/write lock for _write_ operations.
 
-  **Call shape [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10213):**
+  **Call shape [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12732):**
 
   ```lm2
   os\thread\sdl\LockRWLockForWriting(input_rwlock)
@@ -1536,11 +1536,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_999320833591e84c).
 
-- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10284)
+- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12803)
 
   Lock a spin lock by setting it to a non-zero value.
 
-  **Call shape [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10284):**
+  **Call shape [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12803):**
 
   ```lm2
   os\thread\sdl\LockSpinlock(input_lock)
@@ -1552,13 +1552,13 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef0c05bfe9ef424e).
 
-- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10113)
+- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12632)
 
   Try to lock a mutex without blocking.
 
   **Result:** true on success, false if the mutex would block.
 
-  **Call shape [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10113):**
+  **Call shape [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12632):**
 
   ```lm2
   os\thread\sdl\TryLockMutex(input_mutex)
@@ -1570,13 +1570,13 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b06f069ae97ad589).
 
-- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10185)
+- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12704)
 
   Try to lock a read/write lock _for reading_ without blocking.
 
   **Result:** true on success, false if the lock would block.
 
-  **Call shape [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10185):**
+  **Call shape [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12704):**
 
   ```lm2
   os\thread\sdl\TryLockRWLockForReading(input_rwlock)
@@ -1588,13 +1588,13 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_755ebdd0604da3b6).
 
-- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10192)
+- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12711)
 
   Try to lock a read/write lock _for writing_ without blocking.
 
   **Result:** true on success, false if the lock would block.
 
-  **Call shape [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10192):**
+  **Call shape [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12711):**
 
   ```lm2
   os\thread\sdl\TryLockRWLockForWriting(input_rwlock)
@@ -1606,13 +1606,13 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_298b0dc658ac8c3b).
 
-- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10275)
+- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12794)
 
   Try to lock a spin lock by setting it to a non-zero value.
 
   **Result:** true if the lock succeeded, false if the lock is already held.
 
-  **Call shape [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10275):**
+  **Call shape [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12794):**
 
   ```lm2
   os\thread\sdl\TryLockSpinlock(input_lock)
@@ -1624,11 +1624,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2230e125c37bf03).
 
-- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10134)
+- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12653)
 
   Unlock the mutex.
 
-  **Call shape [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10134):**
+  **Call shape [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12653):**
 
   ```lm2
   os\thread\sdl\UnlockMutex(input_mutex)
@@ -1640,11 +1640,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae980e51980d06b1).
 
-- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10219)
+- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12738)
 
   Unlock the read/write lock.
 
-  **Call shape [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10219):**
+  **Call shape [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12738):**
 
   ```lm2
   os\thread\sdl\UnlockRWLock(input_rwlock)
@@ -1656,11 +1656,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_327379b54fa91454).
 
-- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10290)
+- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12809)
 
   Unlock a spin lock by setting it to 0.
 
-  **Call shape [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10290):**
+  **Call shape [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12809):**
 
   ```lm2
   os\thread\sdl\UnlockSpinlock(input_lock)
@@ -1672,11 +1672,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_485456a6c077d97b).
 
-- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7874)
+- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9735)
 
   Acquire the lock for the given mutex. If the mutex is already locked, the current thread will be put to sleep until the lock becomes available.
 
-  **Call shape [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7874):**
+  **Call shape [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9735):**
 
   ```lm2
   os\thread\apr\global_mutex_lock(input_mutex)
@@ -1688,11 +1688,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_effb615d036cda06).
 
-- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7898)
+- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9759)
 
   Return the name of the lockfile for the mutex, or NULL if the mutex doesn't use a lock file
 
-  **Call shape [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7898):**
+  **Call shape [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9759):**
 
   ```lm2
   os\thread\apr\global_mutex_lockfile(input_mutex)
@@ -1704,11 +1704,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0dca1ba254f0e266).
 
-- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7857)
+- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9718)
 
   Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7857):**
+  **Call shape [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9718):**
 
   ```lm2
   os\thread\apr\global_mutex_mech(input_mutex)
@@ -1720,11 +1720,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67d5333986d167b6).
 
-- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7087)
+- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8754)
 
   Attempt to acquire the lock for the given mutex until timeout expires. If the acquisition time outs, the call returns with APR_TIMEUP.
 
-  **Call shape [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7087):**
+  **Call shape [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8754):**
 
   ```lm2
   os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
@@ -1736,11 +1736,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_11510d4af85e2399).
 
-- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7882)
+- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9743)
 
   Attempt to acquire the lock for the given mutex. If the mutex has already been acquired, the call returns immediately with APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7882):**
+  **Call shape [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9743):**
 
   ```lm2
   os\thread\apr\global_mutex_trylock(input_mutex)
@@ -1752,11 +1752,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_71e3667a6b2b301f).
 
-- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7888)
+- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9749)
 
   Release the lock for the given mutex.
 
-  **Call shape [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7888):**
+  **Call shape [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9749):**
 
   ```lm2
   os\thread\apr\global_mutex_unlock(input_mutex)
@@ -1768,9 +1768,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e94506c0fe66291d).
 
-- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9427)
+- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11716)
 
-  **Call shape [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9427):**
+  **Call shape [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11716):**
 
   ```lm2
   os\thread\gb\mutex_lock(input_m)
@@ -1782,9 +1782,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b1214a9dcd114a1c).
 
-- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9409)
+- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11698)
 
-  **Call shape [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9409):**
+  **Call shape [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11698):**
 
   ```lm2
   os\thread\gb\mutex_try_lock(input_m)
@@ -1796,9 +1796,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_14f7219be35e9d60).
 
-- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9432)
+- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11721)
 
-  **Call shape [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9432):**
+  **Call shape [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11721):**
 
   ```lm2
   os\thread\gb\mutex_unlock(input_m)
@@ -1810,11 +1810,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9bcd799f65461f24).
 
-- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8031)
+- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9892)
 
   Acquire the lock for the given mutex. If the mutex is already locked, the current thread will be put to sleep until the lock becomes available.
 
-  **Call shape [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8031):**
+  **Call shape [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9892):**
 
   ```lm2
   os\thread\apr\thread_mutex_lock(input_mutex)
@@ -1826,11 +1826,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_00d9f6a1d3377d42).
 
-- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7496)
+- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9163)
 
   Attempt to acquire the lock for the given mutex until timeout expires. If the acquisition time outs, the call returns with APR_TIMEUP.
 
-  **Call shape [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7496):**
+  **Call shape [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9163):**
 
   ```lm2
   os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
@@ -1842,11 +1842,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c26720ecf799ffc5).
 
-- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8039)
+- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9900)
 
   Attempt to acquire the lock for the given mutex. If the mutex has already been acquired, the call returns immediately with APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8039):**
+  **Call shape [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9900):**
 
   ```lm2
   os\thread\apr\thread_mutex_trylock(input_mutex)
@@ -1858,11 +1858,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0afb38cf3b106506).
 
-- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8045)
+- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9906)
 
   Release the lock for the given mutex.
 
-  **Call shape [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8045):**
+  **Call shape [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9906):**
 
   ```lm2
   os\thread\apr\thread_mutex_unlock(input_mutex)
@@ -1874,11 +1874,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0116a22d236ed4c5).
 
-- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8063)
+- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9924)
 
   Acquire a shared-read lock on the given read-write lock. This will allow multiple threads to enter the same critical section while they have acquired the read lock.
 
-  **Call shape [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8063):**
+  **Call shape [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9924):**
 
   ```lm2
   os\thread\apr\thread_rwlock_rdlock(input_rwlock)
@@ -1890,11 +1890,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ee94d01ba0b043c7).
 
-- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8072)
+- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9933)
 
   Attempt to acquire the shared-read lock on the given read-write lock. This is the same as apr_thread_rwlock_rdlock(), only that the function fails if there is another thread holding the write lock, or if there are any write threads blocking on the lock. If the function fails for this case, APR_EBUSY will be returned. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8072):**
+  **Call shape [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9933):**
 
   ```lm2
   os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
@@ -1906,11 +1906,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2f8f2e4250b44774).
 
-- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8081)
+- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9942)
 
   Attempt to acquire the exclusive-write lock on the given read-write lock. This is the same as apr_thread_rwlock_wrlock(), only that the function fails if there is any other thread holding the lock (for reading or writing), in which case the function will return APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8081):**
+  **Call shape [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9942):**
 
   ```lm2
   os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
@@ -1922,11 +1922,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9215c67bb1aa4bc7).
 
-- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8088)
+- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9949)
 
   Release either the read or write lock currently held by the calling thread associated with the given read-write lock.
 
-  **Call shape [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8088):**
+  **Call shape [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9949):**
 
   ```lm2
   os\thread\apr\thread_rwlock_unlock(input_rwlock)
@@ -1938,11 +1938,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1f3200c267743e08).
 
-- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8096)
+- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9957)
 
   Acquire an exclusive-write lock on the given read-write lock. This will allow only one single thread to enter the critical sections. If there are any threads currently holding the read-lock, this thread is put to sleep until it can have exclusive access to the lock.
 
-  **Call shape [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8096):**
+  **Call shape [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9957):**
 
   ```lm2
   os\thread\apr\thread_rwlock_wrlock(input_rwlock)
@@ -1954,14 +1954,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c92499534570acd4).
 
-- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10748)
+- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13252)
 
   Lock the given mutex. Blocks until the given mutex can be locked. If the mutex is non-recursive, and the calling thread already has a lock on the mutex, this call will block forever.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10748):**
+  **Call shape [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13252):**
 
   ```lm2
   os\thread\tinycthread\mtx_lock(input_mtx)
@@ -1973,11 +1973,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f53e11efe3b3d51e).
 
-- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10629)
+- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13109)
 
   NOT YET IMPLEMENTED.
 
-  **Call shape [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10629):**
+  **Call shape [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13109):**
 
   ```lm2
   os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
@@ -1989,7 +1989,7 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f2a12ebae9124e1f).
 
-- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10757)
+- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13261)
 
   Try to lock the given mutex. The specified mutex shall support either test and return or timeout. If the mutex is already locked, the function returns without blocking.
 
@@ -1997,7 +1997,7 @@ A lock restricts concurrent access to shared data; release it after the protecte
   requested is already in use, or `thrd_error` if the request could not be
   honored.
 
-  **Call shape [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10757):**
+  **Call shape [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13261):**
 
   ```lm2
   os\thread\tinycthread\mtx_trylock(input_mtx)
@@ -2009,14 +2009,14 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_da17b18e1ba435d7).
 
-- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10764)
+- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13268)
 
   Unlock the given mutex.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10764):**
+  **Call shape [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13268):**
 
   ```lm2
   os\thread\tinycthread\mtx_unlock(input_mtx)
@@ -2028,9 +2028,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_c4e904628b6bb302).
 
-- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9187)
+- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11392)
 
-  **Call shape [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9187):**
+  **Call shape [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11392):**
 
   ```lm2
   os\thread\gb\atomic32_spin_lock(input_a input_time_out)
@@ -2042,9 +2042,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c1ce246a009413f).
 
-- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9050)
+- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11632)
 
-  **Call shape [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9050):**
+  **Call shape [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11632):**
 
   ```lm2
   os\thread\gb\atomic32_spin_unlock(input_a)
@@ -2056,9 +2056,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cca08a858992820d).
 
-- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9258)
+- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11463)
 
-  **Call shape [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9258):**
+  **Call shape [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11463):**
 
   ```lm2
   os\thread\gb\atomic64_spin_lock(input_a input_time_out)
@@ -2070,9 +2070,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8beaceeb143944d7).
 
-- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9078)
+- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11660)
 
-  **Call shape [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9078):**
+  **Call shape [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11660):**
 
   ```lm2
   os\thread\gb\atomic64_spin_unlock(input_a)
@@ -2084,9 +2084,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d4137e44e85e2ae6).
 
-- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9270)
+- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11475)
 
-  **Call shape [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9270):**
+  **Call shape [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11475):**
 
   ```lm2
   os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
@@ -2098,9 +2098,9 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_96894ad2f3b9357d).
 
-- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9106)
+- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11688)
 
-  **Call shape [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9106):**
+  **Call shape [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11688):**
 
   ```lm2
   os\thread\gb\atomic_ptr_spin_unlock(input_a)
@@ -2112,11 +2112,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3f97887e05c08afc).
 
-- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8804)
+- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10943)
 
   Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8804):**
+  **Call shape [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10943):**
 
   ```lm2
   os\thread\cute_sync\cute_lock(input_mutex)
@@ -2128,11 +2128,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5f88c2dd009e6783).
 
-- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8834)
+- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10973)
 
   Locks for reading. Many simultaneous readers are allowed.
 
-  **Call shape [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8834):**
+  **Call shape [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10973):**
 
   ```lm2
   os\thread\cute_sync\cute_read_lock(input_rw)
@@ -2144,11 +2144,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_2f396e4c4b5f2d11).
 
-- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8840)
+- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10979)
 
   Undoes a single call to `cute_read_lock`.
 
-  **Call shape [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8840):**
+  **Call shape [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10979):**
 
   ```lm2
   os\thread\cute_sync\cute_read_unlock(input_rw)
@@ -2160,11 +2160,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_3e88166780ee8498).
 
-- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8810)
+- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10949)
 
   Attempts to lock the mutex without blocking. Returns one if lock was acquired, otherwise returns zero.
 
-  **Call shape [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8810):**
+  **Call shape [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10949):**
 
   ```lm2
   os\thread\cute_sync\cute_trylock(input_mutex)
@@ -2176,11 +2176,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_54d4465b6ed2b8a7).
 
-- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8816)
+- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10955)
 
   Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8816):**
+  **Call shape [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10955):**
 
   ```lm2
   os\thread\cute_sync\cute_unlock(input_mutex)
@@ -2192,11 +2192,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_8a6f831c599e07f8).
 
-- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8852)
+- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10991)
 
   Locks for writing. When locked for writing, only one writer can be present, and no readers.
 
-  **Call shape [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8852):**
+  **Call shape [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10991):**
 
   ```lm2
   os\thread\cute_sync\cute_write_lock(input_rw)
@@ -2208,11 +2208,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_daaa4b874469aac3).
 
-- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8858)
+- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10997)
 
   Undoes a single call to `cute_write_lock`.
 
-  **Call shape [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8858):**
+  **Call shape [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10997):**
 
   ```lm2
   os\thread\cute_sync\cute_write_unlock(input_rw)
@@ -2228,11 +2228,11 @@ A lock restricts concurrent access to shared data; release it after the protecte
 
 `mutex` is an APR global mutex; the result names the mechanism it uses.
 
-- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7905)
+- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9766)
 
   Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7905):**
+  **Call shape [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9766):**
 
   ```lm2
   os\thread\apr\global_mutex_name(input_mutex)
@@ -2250,11 +2250,11 @@ These operations coordinate shared initialization among participants.
 
 `state` is an SDL_InitState shared between threads. ShouldInit/ShouldQuit selects a thread for the transition; SetInitialized records the outcome according to `initialized`.
 
-- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9840)
+- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12359)
 
   Finish an initialization state transition.
 
-  **Call shape [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9840):**
+  **Call shape [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12359):**
 
   ```lm2
   os\thread\sdl\SetInitialized(input_state input_initialized)
@@ -2266,13 +2266,13 @@ These operations coordinate shared initialization among participants.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0852243c4c3a0a5).
 
-- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10094)
+- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12613)
 
   Return whether initialization should be done.
 
   **Result:** true if initialization needs to be done, false otherwise.
 
-  **Call shape [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10094):**
+  **Call shape [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12613):**
 
   ```lm2
   os\thread\sdl\ShouldInit(input_state)
@@ -2284,13 +2284,13 @@ These operations coordinate shared initialization among participants.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0afe37d6128027de).
 
-- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10101)
+- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12620)
 
   Return whether cleanup should be done.
 
   **Result:** true if cleanup needs to be done, false otherwise.
 
-  **Call shape [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10101):**
+  **Call shape [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12620):**
 
   ```lm2
   os\thread\sdl\ShouldQuit(input_state)
@@ -2317,11 +2317,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 | `initial_count`, `initial_value`, `count` | Initial permit count and the number added by multi-post. |
 | `timeoutMS` | An SDL wait limit in milliseconds; -1 means an unlimited wait. |
 
-- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8630)
+- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10769)
 
   Creates a semaphore with an initial internal value of `initial_count`. Returns NULL on failure.
 
-  **Call shape [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8630):**
+  **Call shape [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10769):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_create(input_initial_count)
@@ -2333,9 +2333,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_152910621df72896).
 
-- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8896)
+- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035)
 
-  **Call shape [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8896):**
+  **Call shape [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
@@ -2347,11 +2347,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_68cf45f9d492a2f7).
 
-- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8870)
+- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11009)
 
   Automically increments the semaphore's value and then wakes a sleeping thread. Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8870):**
+  **Call shape [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11009):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_post(input_semaphore)
@@ -2363,11 +2363,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_2cbf2cb43b92c277).
 
-- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8876)
+- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L11015)
 
   Non-blocking version of `cute_semaphore_wait`. Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8876):**
+  **Call shape [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L11015):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_try(input_semaphore)
@@ -2379,9 +2379,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_324231e1dc372afe).
 
-- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8881)
+- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L11020)
 
-  **Call shape [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8881):**
+  **Call shape [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L11020):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_value(input_semaphore)
@@ -2393,11 +2393,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_03970cc22bab7d03).
 
-- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8888)
+- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11027)
 
   Suspends the calling thread's execution unless the semaphore's value is positive. Will decrement the value atomically afterwards. Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8888):**
+  **Call shape [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11027):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
@@ -2409,9 +2409,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_f3cbf45c69d469f5).
 
-- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9441)
+- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11730)
 
-  **Call shape [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9441):**
+  **Call shape [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11730):**
 
   ```lm2
   os\thread\gb\semaphore_destroy(input_s)
@@ -2423,9 +2423,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6e4bce6607e93e86).
 
-- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9446)
+- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11735)
 
-  **Call shape [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9446):**
+  **Call shape [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11735):**
 
   ```lm2
   os\thread\gb\semaphore_init(input_s)
@@ -2437,9 +2437,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_37afd6d717e2731f).
 
-- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9340)
+- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11545)
 
-  **Call shape [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9340):**
+  **Call shape [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11545):**
 
   ```lm2
   os\thread\gb\semaphore_post(input_s input_count)
@@ -2451,9 +2451,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dfc83f70788bb116).
 
-- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9451)
+- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11740)
 
-  **Call shape [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9451):**
+  **Call shape [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11740):**
 
   ```lm2
   os\thread\gb\semaphore_release(input_s)
@@ -2465,9 +2465,9 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8dd71df9615edfa2).
 
-- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9456)
+- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11745)
 
-  **Call shape [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9456):**
+  **Call shape [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11745):**
 
   ```lm2
   os\thread\gb\semaphore_wait(input_s)
@@ -2479,14 +2479,14 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_06de2943195fe284).
 
-- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9648)
+- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12167)
 
   Create a semaphore.
 
   **Result:** a new semaphore or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9648):**
+  **Call shape [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12167):**
 
   ```lm2
   os\thread\sdl\CreateSemaphore(input_initial_value)
@@ -2498,11 +2498,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70673d9b11c5de0b).
 
-- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10251)
+- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12770)
 
   Destroy a semaphore.
 
-  **Call shape [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10251):**
+  **Call shape [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12770):**
 
   ```lm2
   os\thread\sdl\DestroySemaphore(input_sem)
@@ -2514,13 +2514,13 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_907a6d8ed3685f7d).
 
-- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10231)
+- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12750)
 
   Get the current value of a semaphore.
 
   **Result:** the current value of the semaphore.
 
-  **Call shape [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10231):**
+  **Call shape [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12750):**
 
   ```lm2
   os\thread\sdl\GetSemaphoreValue(input_sem)
@@ -2532,11 +2532,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5b02904cbe3ee3f).
 
-- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10257)
+- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12776)
 
   Atomically increment a semaphore's value and wake waiting threads.
 
-  **Call shape [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10257):**
+  **Call shape [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12776):**
 
   ```lm2
   os\thread\sdl\SignalSemaphore(input_sem)
@@ -2548,13 +2548,13 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5a48287c1db4b1e).
 
-- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10242)
+- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12761)
 
   See if a semaphore has a positive value and decrement it if it does.
 
   **Result:** true if the wait succeeds, false if the wait would block.
 
-  **Call shape [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10242):**
+  **Call shape [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12761):**
 
   ```lm2
   os\thread\sdl\TryWaitSemaphore(input_sem)
@@ -2566,11 +2566,11 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cfdb17f4d01142f).
 
-- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10263)
+- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12782)
 
   Wait until a semaphore has a positive value and then decrements it.
 
-  **Call shape [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10263):**
+  **Call shape [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12782):**
 
   ```lm2
   os\thread\sdl\WaitSemaphore(input_sem)
@@ -2582,13 +2582,13 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22468c98da2017cd).
 
-- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9902)
+- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12421)
 
   Wait until a semaphore has a positive value and then decrements it.
 
   **Result:** true if the wait succeeds or false if the wait times out.
 
-  **Call shape [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9902):**
+  **Call shape [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12421):**
 
   ```lm2
   os\thread\sdl\WaitSemaphoreTimeout(input_sem input_timeoutMS)
@@ -2609,11 +2609,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 | `cond`, `cv`, `mutex`, `mtx` | A condition is associated with state protected by a mutex. Wait is called with the mutex locked, releases it while waiting and reacquires it before returning. |
 | `timeout`, `timeoutMS`, `ts`, `pool` | APR timeout is relative microseconds; SDL timeoutMS is milliseconds (-1 for unlimited); cnd_timedwait ts is an absolute UTC deadline. A pool owns the APR condition. |
 
-- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7999)
+- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9860)
 
   Signals all threads blocking on the given condition variable. Each thread that was signaled is then scheduled to wake up and acquire the associated mutex. This will happen in a serialized manner. If no threads are waiting on the condition variable, nothing happens.
 
-  **Call shape [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7999):**
+  **Call shape [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9860):**
 
   ```lm2
   os\thread\apr\thread_cond_broadcast(input_cond)
@@ -2625,11 +2625,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4a4f0d687a25bb69).
 
-- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7709)
+- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9376)
 
   Create and initialize a condition variable that can be used to signal and schedule threads in a single process.
 
-  **Call shape [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7709):**
+  **Call shape [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9376):**
 
   ```lm2
   os\thread\apr\thread_cond_create(input_cond input_pool)
@@ -2641,11 +2641,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_658f656c34840ce4).
 
-- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8005)
+- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9866)
 
   Destroy the condition variable and free the associated memory.
 
-  **Call shape [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8005):**
+  **Call shape [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9866):**
 
   ```lm2
   os\thread\apr\thread_cond_destroy(input_cond)
@@ -2657,11 +2657,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ad0c362b679e0a7).
 
-- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8013)
+- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9874)
 
   Signals a single thread, if one exists, that is blocking on the given condition variable. That thread is then scheduled to wake up and acquire the associated mutex. Although it is not required, if predictable scheduling is desired, that mutex must be locked while calling this function. If no threads are waiting on the condition variable, nothing happens.
 
-  **Call shape [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8013):**
+  **Call shape [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9874):**
 
   ```lm2
   os\thread\apr\thread_cond_signal(input_cond)
@@ -2673,11 +2673,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5a0176a86e5dc358).
 
-- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7482)
+- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9149)
 
   Put the active calling thread to sleep until signaled to wake up or the timeout is reached. Each condition variable must be associated with a mutex, and that mutex must be locked before calling this function, or the behavior will be undefined. As the calling thread is put to sleep, the given mutex will be simultaneously released; and as this thread wakes up the lock is again simultaneously acquired.
 
-  **Call shape [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7482):**
+  **Call shape [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9149):**
 
   ```lm2
   os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
@@ -2689,11 +2689,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8dee70d327cfd42e).
 
-- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7462)
+- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9129)
 
   Put the active calling thread to sleep until signaled to wake up. Each condition variable must be associated with a mutex, and that mutex must be locked before calling this function, or the behavior will be undefined. As the calling thread is put to sleep, the given mutex will be simultaneously released; and as this thread wakes up the lock is again simultaneously acquired. Spurious wakeups may occur. Before and after every call to wait on a condition variable, the caller should test whether the condition is already met.
 
-  **Call shape [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7462):**
+  **Call shape [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9129):**
 
   ```lm2
   os\thread\apr\thread_cond_wait(input_cond input_mutex)
@@ -2705,14 +2705,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bf894035f4d34ff3).
 
-- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10710)
+- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13214)
 
   Broadcast a condition variable. Unblocks all of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10710):**
+  **Call shape [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13214):**
 
   ```lm2
   os\thread\tinycthread\cnd_broadcast(input_cond)
@@ -2724,11 +2724,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_29328a620c741055).
 
-- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10735)
+- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13239)
 
   Release any resources used by the given condition variable.
 
-  **Call shape [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10735):**
+  **Call shape [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13239):**
 
   ```lm2
   os\thread\tinycthread\cnd_destroy(input_cond)
@@ -2740,14 +2740,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_d840eefd9d5ec224).
 
-- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10717)
+- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13221)
 
   Create a condition variable object.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10717):**
+  **Call shape [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13221):**
 
   ```lm2
   os\thread\tinycthread\cnd_init(input_cond)
@@ -2759,14 +2759,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_2276719ae21a476a).
 
-- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10726)
+- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13230)
 
   Signal a condition variable. Unblocks one of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10726):**
+  **Call shape [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13230):**
 
   ```lm2
   os\thread\tinycthread\cnd_signal(input_cond)
@@ -2778,14 +2778,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_f98b5b27791c87b1).
 
-- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10616)
+- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13064)
 
   Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast, or until after the specified time. When the calling thread becomes unblocked it locks the mutex before it returns. thrd_error if the request could not be honored.
 
   **Result:** `thrd_success` upon success, or `thrd_timeout` if the time
   specified in the call was reached without acquiring the requested resource, or
 
-  **Call shape [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10616):**
+  **Call shape [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13064):**
 
   ```lm2
   os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
@@ -2797,14 +2797,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_6cd86149e05ecfa6).
 
-- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10597)
+- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L13045)
 
   Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast. When the calling thread becomes unblocked it locks the mutex before it returns.
 
   **Result:** `thrd_success` on success, or `thrd_error` if the request could
   not be honored.
 
-  **Call shape [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10597):**
+  **Call shape [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L13045):**
 
   ```lm2
   os\thread\tinycthread\cnd_wait(input_cond input_mtx)
@@ -2816,11 +2816,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_7940997da910fc59).
 
-- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10070)
+- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12589)
 
   Restart all threads that are waiting on the condition variable.
 
-  **Call shape [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10070):**
+  **Call shape [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12589):**
 
   ```lm2
   os\thread\sdl\BroadcastCondition(input_cond)
@@ -2832,14 +2832,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51d43ee2819bc7ea).
 
-- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9984)
+- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12503)
 
   Create a condition variable.
 
   **Result:** a new condition variable or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9984):**
+  **Call shape [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12503):**
 
   ```lm2
   os\thread\sdl\CreateCondition()
@@ -2851,11 +2851,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90b9fa30a63ee1ff).
 
-- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10076)
+- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12595)
 
   Destroy a condition variable.
 
-  **Call shape [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10076):**
+  **Call shape [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12595):**
 
   ```lm2
   os\thread\sdl\DestroyCondition(input_cond)
@@ -2867,11 +2867,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c9d9f8443a7194c).
 
-- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10082)
+- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12601)
 
   Restart one of the threads that are waiting on the condition variable.
 
-  **Call shape [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10082):**
+  **Call shape [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12601):**
 
   ```lm2
   os\thread\sdl\SignalCondition(input_cond)
@@ -2883,11 +2883,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_290864872afa3197).
 
-- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9812)
+- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12331)
 
   Wait until a condition variable is signaled.
 
-  **Call shape [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9812):**
+  **Call shape [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12331):**
 
   ```lm2
   os\thread\sdl\WaitCondition(input_cond input_mutex)
@@ -2899,14 +2899,14 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2445621af938320e).
 
-- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9828)
+- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12347)
 
   Wait until a condition variable is signaled or a certain time has passed.
 
   **Result:** true if the condition variable is signaled, false if the condition
   is not signaled in the allotted time.
 
-  **Call shape [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9828):**
+  **Call shape [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12347):**
 
   ```lm2
   os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
@@ -2918,11 +2918,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f804628e2256a20).
 
-- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8712)
+- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10851)
 
   Places a thread to wait on the condition variable. Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8712):**
+  **Call shape [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10851):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
@@ -2944,9 +2944,9 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_4db5a852c15c5a59).
 
-- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8793)
+- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10932)
 
-  **Call shape [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8793):**
+  **Call shape [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10932):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_destroy(input_cv)
@@ -2958,11 +2958,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_463fce82a5ff5123).
 
-- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8778)
+- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10917)
 
   Signals all sleeping threads to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8778):**
+  **Call shape [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10917):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wake_all(input_cv)
@@ -2974,11 +2974,11 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_bb4c907529177bf3).
 
-- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8785)
+- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10924)
 
   Signals a single thread to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
 
-  **Call shape [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8785):**
+  **Call shape [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10924):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wake_one(input_cv)
@@ -3005,13 +3005,13 @@ Each operation specifies one indivisible action on the selected variable.
 | `v`, `val`, `value`, `addend`, `operand` | A new value for store/exchange or an operand for add/bitwise operations. |
 | `oldval`, `newval`, `with`, `cmp`, `expected`, `desired` | Compare-exchange compares the current value with expected/cmp/oldval and, on a match, writes desired/with/newval; the particular function determines the return form. |
 
-- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9732)
+- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12251)
 
   Add to an atomic variable.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9732):**
+  **Call shape [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12251):**
 
   ```lm2
   os\thread\sdl\AddAtomicInt(input_a input_v)
@@ -3023,13 +3023,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb97dedcb980c32f).
 
-- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9800)
+- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12319)
 
   Add to an atomic variable.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9800):**
+  **Call shape [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12319):**
 
   ```lm2
   os\thread\sdl\AddAtomicU32(input_a input_v)
@@ -3041,13 +3041,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56490eb1c5919abd).
 
-- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9756)
+- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12275)
 
   Set an atomic variable to a new value if it is currently an old value.
 
   **Result:** true if the atomic variable was set, false otherwise.
 
-  **Call shape [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9756):**
+  **Call shape [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12275):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
@@ -3059,13 +3059,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38e33d8ac808dfd2).
 
-- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9963)
+- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12482)
 
   Set a pointer to a new value if it is currently an old value.
 
   **Result:** true if the pointer was set, false otherwise.
 
-  **Call shape [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9963):**
+  **Call shape [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12482):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicPointer(input_a input_oldval input_newval)
@@ -3077,13 +3077,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92aa93bb85b8e233).
 
-- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9786)
+- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12305)
 
   Set an atomic variable to a new value if it is currently an old value.
 
   **Result:** true if the atomic variable was set, false otherwise.
 
-  **Call shape [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9786):**
+  **Call shape [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12305):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicU32(input_a input_oldval input_newval)
@@ -3095,13 +3095,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42542b04429833fc).
 
-- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10048)
+- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12567)
 
   Get the value of an atomic variable.
 
   **Result:** the current value of an atomic variable.
 
-  **Call shape [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10048):**
+  **Call shape [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12567):**
 
   ```lm2
   os\thread\sdl\GetAtomicInt(input_a)
@@ -3113,13 +3113,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5ec763bd89dae5b).
 
-- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10359)
+- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12878)
 
   Get the value of a pointer atomically.
 
   **Result:** the current value of a pointer.
 
-  **Call shape [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10359):**
+  **Call shape [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12878):**
 
   ```lm2
   os\thread\sdl\GetAtomicPointer(input_a)
@@ -3131,13 +3131,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bdff7beb77e687bf).
 
-- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10060)
+- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12579)
 
   Get the value of an atomic variable.
 
   **Result:** the current value of an atomic variable.
 
-  **Call shape [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10060):**
+  **Call shape [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12579):**
 
   ```lm2
   os\thread\sdl\GetAtomicU32(input_a)
@@ -3149,13 +3149,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c33266f88aa19205).
 
-- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9740)
+- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12259)
 
   Set an atomic variable to a value.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9740):**
+  **Call shape [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12259):**
 
   ```lm2
   os\thread\sdl\SetAtomicInt(input_a input_v)
@@ -3167,13 +3167,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_561dae3913b891a4).
 
-- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9947)
+- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12466)
 
   Set a pointer to a value atomically.
 
   **Result:** the previous value of the pointer.
 
-  **Call shape [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9947):**
+  **Call shape [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12466):**
 
   ```lm2
   os\thread\sdl\SetAtomicPointer(input_a input_v)
@@ -3185,13 +3185,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8a28119b5d0cc3af).
 
-- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9770)
+- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12289)
 
   Set an atomic variable to a value.
 
   **Result:** the previous value of the atomic variable.
 
-  **Call shape [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9770):**
+  **Call shape [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12289):**
 
   ```lm2
   os\thread\sdl\SetAtomicU32(input_a input_v)
@@ -3203,13 +3203,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5a52a5bf9d4c404).
 
-- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6901)
+- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9532)
 
   atomically add 'val' to an apr_uint32_t
 
   **Result:** old value pointed to by mem
 
-  **Call shape [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6901):**
+  **Call shape [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9532):**
 
   ```lm2
   os\thread\apr\atomic_add32(input_mem input_val)
@@ -3221,13 +3221,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_77f1eca4c5ef643e).
 
-- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6957)
+- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9588)
 
   atomically add 'val' to an apr_uint64_t
 
   **Result:** old value pointed to by mem
 
-  **Call shape [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6957):**
+  **Call shape [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9588):**
 
   ```lm2
   os\thread\apr\atomic_add64(input_mem input_val)
@@ -3239,13 +3239,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3b69c55fe7ebdd1a).
 
-- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6887)
+- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9574)
 
   compare an apr_uint32_t's value with 'cmp'. If they are the same swap the value with 'with'
 
   **Result:** the old value of *mem
 
-  **Call shape [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6887):**
+  **Call shape [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9574):**
 
   ```lm2
   os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
@@ -3257,13 +3257,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12665e4fc12cd068).
 
-- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6943)
+- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9630)
 
   compare an apr_uint64_t's value with 'cmp'. If they are the same swap the value with 'with'
 
   **Result:** the old value of *mem
 
-  **Call shape [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6943):**
+  **Call shape [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9630):**
 
   ```lm2
   os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
@@ -3275,13 +3275,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c1c7ee2bd6f657a8).
 
-- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7013)
+- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9660)
 
   compare the pointer's value with cmp. If they are the same swap the value with 'with'
 
   **Result:** the old value of the pointer
 
-  **Call shape [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7013):**
+  **Call shape [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9660):**
 
   ```lm2
   os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
@@ -3293,13 +3293,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87f87f4135af563a).
 
-- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6739)
+- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L10020)
 
   atomically decrement an apr_uint32_t by 1
 
   **Result:** zero if the value becomes zero on decrement, otherwise non-zero
 
-  **Call shape [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6739):**
+  **Call shape [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L10020):**
 
   ```lm2
   os\thread\apr\atomic_dec32(input_mem)
@@ -3311,13 +3311,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_20ae26dad1f950e0).
 
-- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6768)
+- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10049)
 
   atomically decrement an apr_uint64_t by 1
 
   **Result:** zero if the value becomes zero on decrement, otherwise non-zero
 
-  **Call shape [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6768):**
+  **Call shape [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10049):**
 
   ```lm2
   os\thread\apr\atomic_dec64(input_mem)
@@ -3329,13 +3329,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb0cbd1745c47af9).
 
-- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6722)
+- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L10003)
 
   atomically increment an apr_uint32_t by 1
 
   **Result:** old value pointed to by mem
 
-  **Call shape [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6722):**
+  **Call shape [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L10003):**
 
   ```lm2
   os\thread\apr\atomic_inc32(input_mem)
@@ -3347,13 +3347,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87c940f161b9501b).
 
-- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6751)
+- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L10032)
 
   atomically increment an apr_uint64_t by 1
 
   **Result:** old value pointed to by mem
 
-  **Call shape [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6751):**
+  **Call shape [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L10032):**
 
   ```lm2
   os\thread\apr\atomic_inc64(input_mem)
@@ -3365,13 +3365,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62b5b2b442cea557).
 
-- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7918)
+- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9779)
 
   this function is required on some platforms to initialize the atomic operation's internal structures Programs do NOT need to call this directly. APR will call this automatically from apr_initialize().
 
   **Result:** APR_SUCCESS on successful completion
 
-  **Call shape [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7918):**
+  **Call shape [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9779):**
 
   ```lm2
   os\thread\apr\atomic_init(input_p)
@@ -3383,11 +3383,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2404a740fc7b054d).
 
-- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6728)
+- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L10009)
 
   atomically read an apr_uint32_t from memory
 
-  **Call shape [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6728):**
+  **Call shape [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L10009):**
 
   ```lm2
   os\thread\apr\atomic_read32(input_mem)
@@ -3399,11 +3399,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_373b08403921b3b5).
 
-- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6757)
+- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L10038)
 
   atomically read an apr_uint64_t from memory
 
-  **Call shape [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6757):**
+  **Call shape [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L10038):**
 
   ```lm2
   os\thread\apr\atomic_read64(input_mem)
@@ -3415,11 +3415,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_862ad80b30756355).
 
-- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6920)
+- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9551)
 
   atomically set an apr_uint32_t in memory
 
-  **Call shape [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6920):**
+  **Call shape [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9551):**
 
   ```lm2
   os\thread\apr\atomic_set32(input_mem input_val)
@@ -3431,11 +3431,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_39316844b3acdee7).
 
-- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6976)
+- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9607)
 
   atomically set an apr_uint64_t in memory
 
-  **Call shape [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6976):**
+  **Call shape [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9607):**
 
   ```lm2
   os\thread\apr\atomic_set64(input_mem input_val)
@@ -3447,11 +3447,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0d093b8e71723400).
 
-- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6927)
+- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9558)
 
   atomically subtract 'val' from an apr_uint32_t
 
-  **Call shape [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6927):**
+  **Call shape [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9558):**
 
   ```lm2
   os\thread\apr\atomic_sub32(input_mem input_val)
@@ -3463,11 +3463,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_00b136861fbc657a).
 
-- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6983)
+- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9614)
 
   atomically subtract 'val' from an apr_uint64_t
 
-  **Call shape [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6983):**
+  **Call shape [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9614):**
 
   ```lm2
   os\thread\apr\atomic_sub64(input_mem input_val)
@@ -3479,13 +3479,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_953ee642f88ce588).
 
-- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6909)
+- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9540)
 
   exchange an apr_uint32_t's value with 'val'.
 
   **Result:** the old value of *mem
 
-  **Call shape [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6909):**
+  **Call shape [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9540):**
 
   ```lm2
   os\thread\apr\atomic_xchg32(input_mem input_val)
@@ -3497,13 +3497,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4b2ccf03812ad8db).
 
-- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6965)
+- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9596)
 
   exchange an apr_uint64_t's value with 'val'.
 
   **Result:** the old value of *mem
 
-  **Call shape [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6965):**
+  **Call shape [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9596):**
 
   ```lm2
   os\thread\apr\atomic_xchg64(input_mem input_val)
@@ -3515,13 +3515,13 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f12c4351973db402).
 
-- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6997)
+- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9644)
 
   exchange a pair of pointer values
 
   **Result:** the old value of the pointer
 
-  **Call shape [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6997):**
+  **Call shape [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9644):**
 
   ```lm2
   os\thread\apr\atomic_xchgptr(input_mem input_with)
@@ -3533,11 +3533,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0cbd9ff42723f5c9).
 
-- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8672)
+- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10811)
 
   Atomics implementation. Use SDL3's implementation if available, otherwise WIN32 and GCC-like compilers are supported out-of-the-box.
 
-  **Call shape [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8672):**
+  **Call shape [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10811):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
@@ -3549,11 +3549,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_3b197b4c8378747a).
 
-- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8699)
+- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10838)
 
   Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
 
-  **Call shape [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8699):**
+  **Call shape [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10838):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
@@ -3565,11 +3565,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9b0f17d04a998de7).
 
-- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8766)
+- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10905)
 
   Atomically fetches the value at `atomic`.
 
-  **Call shape [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8766):**
+  **Call shape [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10905):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_get(input_atomic)
@@ -3581,11 +3581,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_1485a27592554898).
 
-- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8755)
+- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10894)
 
   Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
 
-  **Call shape [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8755):**
+  **Call shape [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10894):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
@@ -3597,11 +3597,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9a15bfa1eda3f4fa).
 
-- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8963)
+- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11102)
 
   Atomically fetches the value at `atomic`.
 
-  **Call shape [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8963):**
+  **Call shape [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11102):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
@@ -3613,11 +3613,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_0e1dd35e3e87f689).
 
-- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8740)
+- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10879)
 
   Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
-  **Call shape [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8740):**
+  **Call shape [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10879):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
@@ -3629,11 +3629,11 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_0110f724f313e669).
 
-- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8684)
+- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10823)
 
   Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
-  **Call shape [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8684):**
+  **Call shape [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10823):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
@@ -3645,9 +3645,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_fb5c01c55b8ba325).
 
-- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9175)
+- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11380)
 
-  **Call shape [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9175):**
+  **Call shape [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11380):**
 
   ```lm2
   os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
@@ -3659,9 +3659,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f54f4e32384c5fad).
 
-- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9128)
+- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11333)
 
-  **Call shape [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9128):**
+  **Call shape [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11333):**
 
   ```lm2
   os\thread\gb\atomic32_exchanged(input_a input_desired)
@@ -3673,9 +3673,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e5d351c0454c9e63).
 
-- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9139)
+- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11344)
 
-  **Call shape [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9139):**
+  **Call shape [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11344):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_add(input_a input_operand)
@@ -3687,9 +3687,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7f67492a8d992893).
 
-- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9145)
+- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11350)
 
-  **Call shape [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9145):**
+  **Call shape [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11350):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_and(input_a input_operand)
@@ -3701,9 +3701,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_273997d76ed17613).
 
-- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9151)
+- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11356)
 
-  **Call shape [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9151):**
+  **Call shape [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11356):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_or(input_a input_operand)
@@ -3715,9 +3715,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b567a624e913d51d).
 
-- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9032)
+- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11614)
 
-  **Call shape [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9032):**
+  **Call shape [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11614):**
 
   ```lm2
   os\thread\gb\atomic32_load(input_a)
@@ -3729,9 +3729,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_25b286ffc58179e9).
 
-- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9161)
+- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11366)
 
-  **Call shape [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9161):**
+  **Call shape [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11366):**
 
   ```lm2
   os\thread\gb\atomic32_store(input_a input_value)
@@ -3743,9 +3743,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d4c1c8a57d9282ec).
 
-- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9042)
+- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11624)
 
-  **Call shape [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9042):**
+  **Call shape [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11624):**
 
   ```lm2
   os\thread\gb\atomic32_try_acquire_lock(input_a)
@@ -3757,9 +3757,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8314e52a83f37d04).
 
-- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9246)
+- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11451)
 
-  **Call shape [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9246):**
+  **Call shape [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11451):**
 
   ```lm2
   os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
@@ -3771,9 +3771,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c6312391a5cbaac).
 
-- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9199)
+- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11404)
 
-  **Call shape [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9199):**
+  **Call shape [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11404):**
 
   ```lm2
   os\thread\gb\atomic64_exchanged(input_a input_desired)
@@ -3785,9 +3785,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9bdbbb1686a1271b).
 
-- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9210)
+- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11415)
 
-  **Call shape [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9210):**
+  **Call shape [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11415):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_add(input_a input_operand)
@@ -3799,9 +3799,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_15bb78830ccc624b).
 
-- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9216)
+- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11421)
 
-  **Call shape [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9216):**
+  **Call shape [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11421):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_and(input_a input_operand)
@@ -3813,9 +3813,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d21104d9bec842c5).
 
-- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9222)
+- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11427)
 
-  **Call shape [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9222):**
+  **Call shape [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11427):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_or(input_a input_operand)
@@ -3827,9 +3827,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cd623e8bffdeb63b).
 
-- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9060)
+- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11642)
 
-  **Call shape [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9060):**
+  **Call shape [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11642):**
 
   ```lm2
   os\thread\gb\atomic64_load(input_a)
@@ -3841,9 +3841,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9056b3ea06998072).
 
-- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9232)
+- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11437)
 
-  **Call shape [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9232):**
+  **Call shape [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11437):**
 
   ```lm2
   os\thread\gb\atomic64_store(input_a input_value)
@@ -3855,9 +3855,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5aee15c9092c7c95).
 
-- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9070)
+- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11652)
 
-  **Call shape [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9070):**
+  **Call shape [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11652):**
 
   ```lm2
   os\thread\gb\atomic64_try_acquire_lock(input_a)
@@ -3869,9 +3869,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2898191b2cc70826).
 
-- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9329)
+- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11534)
 
-  **Call shape [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9329):**
+  **Call shape [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11534):**
 
   ```lm2
   os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
@@ -3883,9 +3883,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d78092521ca9d8c8).
 
-- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9282)
+- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11487)
 
-  **Call shape [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9282):**
+  **Call shape [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11487):**
 
   ```lm2
   os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
@@ -3897,9 +3897,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_48d13eb9b1d236d8).
 
-- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9293)
+- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11498)
 
-  **Call shape [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9293):**
+  **Call shape [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11498):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
@@ -3911,9 +3911,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5df121df5b3b34af).
 
-- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9299)
+- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11504)
 
-  **Call shape [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9299):**
+  **Call shape [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11504):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
@@ -3925,9 +3925,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_49f377f870e73f01).
 
-- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9305)
+- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11510)
 
-  **Call shape [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9305):**
+  **Call shape [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11510):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
@@ -3939,9 +3939,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_954be83385c5ec5e).
 
-- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9088)
+- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11670)
 
-  **Call shape [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9088):**
+  **Call shape [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11670):**
 
   ```lm2
   os\thread\gb\atomic_ptr_load(input_a)
@@ -3953,9 +3953,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d5a0368b58d59949).
 
-- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9315)
+- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11520)
 
-  **Call shape [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9315):**
+  **Call shape [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11520):**
 
   ```lm2
   os\thread\gb\atomic_ptr_store(input_a input_value)
@@ -3967,9 +3967,9 @@ Each operation specifies one indivisible action on the selected variable.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_317b9eb67565626b).
 
-- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9098)
+- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11680)
 
-  **Call shape [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9098):**
+  **Call shape [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11680):**
 
   ```lm2
   os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
@@ -3991,7 +3991,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.cute_atomic_int_t: atomic
+        @os\thread\cute_sync\cute_atomic_int_t: atomic
         return: int
         run:
             return: os\thread\cute_atomic_get(atomic)
@@ -4009,7 +4009,7 @@ Conditions of this example:
 
 The check expects the native result: `42`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -4019,9 +4019,9 @@ Barriers define operation-observation order or coordinate participant progress a
 
 There are no explicit arguments. Compiler/acquire/release barriers impose their respective memory-access ordering; CPU pause supplies a wait instruction for a spin loop.
 
-- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10012)
+- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12531)
 
-  **Call shape [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10012):**
+  **Call shape [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12531):**
 
   ```lm2
   os\thread\sdl\CPUPauseInstruction()
@@ -4033,11 +4033,11 @@ There are no explicit arguments. Compiler/acquire/release barriers impose their 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a21640f0170a488d).
 
-- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10024)
+- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12543)
 
   This is correct for all CPUs when using GCC or Solaris Studio 12.1+.
 
-  **Call shape [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10024):**
+  **Call shape [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12543):**
 
   ```lm2
   os\thread\sdl\CompilerBarrier()
@@ -4049,11 +4049,11 @@ There are no explicit arguments. Compiler/acquire/release barriers impose their 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7513c337714ce3d).
 
-- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10030)
+- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12549)
 
   Insert a memory acquire barrier (function version).
 
-  **Call shape [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10030):**
+  **Call shape [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12549):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierAcquireFunction()
@@ -4065,11 +4065,11 @@ There are no explicit arguments. Compiler/acquire/release barriers impose their 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9adfa9dc19610e4a).
 
-- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10036)
+- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12555)
 
   Insert a memory release barrier (function version).
 
-  **Call shape [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10036):**
+  **Call shape [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12555):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierReleaseFunction()
@@ -4092,9 +4092,9 @@ A synchronization object tracks participants and completion of the current phase
 
 `s` is a gbSync coordinating threads reaching a stage; `count` sets the number of participants needed to complete the stage.
 
-- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9484)
+- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11773)
 
-  **Call shape [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9484):**
+  **Call shape [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11773):**
 
   ```lm2
   os\thread\gb\sync_reach_and_wait(input_s)
@@ -4106,9 +4106,9 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_10442620d7714b1f).
 
-- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9474)
+- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11763)
 
-  **Call shape [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9474):**
+  **Call shape [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11763):**
 
   ```lm2
   os\thread\gb\sync_destroy(input_s)
@@ -4120,9 +4120,9 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8068f30f748b3db7).
 
-- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L9479)
+- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L11768)
 
-  **Call shape [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L9479):**
+  **Call shape [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L11768):**
 
   ```lm2
   os\thread\gb\sync_init(input_s)
@@ -4134,9 +4134,9 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_68cfc9028daf6365).
 
-- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9466)
+- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11755)
 
-  **Call shape [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9466):**
+  **Call shape [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11755):**
 
   ```lm2
   os\thread\gb\sync_reach(input_s)
@@ -4148,9 +4148,9 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d2e04f9d115524eb).
 
-- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L9489)
+- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L11778)
 
-  **Call shape [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L9489):**
+  **Call shape [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L11778):**
 
   ```lm2
   os\thread\gb\sync_release(input_s)
@@ -4162,9 +4162,9 @@ A synchronization object tracks participants and completion of the current phase
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e4758038f1c0727a).
 
-- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9351)
+- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11556)
 
-  **Call shape [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9351):**
+  **Call shape [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11556):**
 
   ```lm2
   os\thread\gb\sync_set_target(input_s input_count)
@@ -4186,13 +4186,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 | `func`, `param`, `priority`, `owner`, `time` | A task is callback func with param; priority selects order, and owner tags tasks for grouped cancellation. APR schedule time is a delay in microseconds. |
 | `timeout`, `thd`, `val` | APR `timeout` is idle-thread wait time in microseconds. `thd` selects the thread whose task owner is written through `owner`. `val` is the queued-task threshold for creating another worker. |
 
-- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8503)
+- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10542)
 
   Get the current number of busy threads
 
   **Result:** Number of busy threads
 
-  **Call shape [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8503):**
+  **Call shape [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10542):**
 
   ```lm2
   os\thread\apr_util\thread_pool_busy_count(input_me)
@@ -4204,14 +4204,14 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_204596c318ad5316).
 
-- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8482)
+- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10521)
 
   Create a thread pool
 
   **Result:** APR_SUCCESS if the thread pool was created successfully. Otherwise,
   the error code.
 
-  **Call shape [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8482):**
+  **Call shape [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10521):**
 
   ```lm2
   os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
@@ -4223,13 +4223,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bfd9d89b0197d32c).
 
-- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8583)
+- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10622)
 
   Destroy the thread pool and stop all the threads
 
   **Result:** APR_SUCCESS if all threads are stopped.
 
-  **Call shape [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8583):**
+  **Call shape [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10622):**
 
   ```lm2
   os\thread\apr_util\thread_pool_destroy(input_me)
@@ -4241,13 +4241,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_88df12da0f7d12c4).
 
-- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8510)
+- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10549)
 
   Get the current number of idle threads
 
   **Result:** Number of idle threads
 
-  **Call shape [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8510):**
+  **Call shape [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10549):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_count(input_me)
@@ -4259,13 +4259,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7fdc8f58edf28c2f).
 
-- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8517)
+- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10556)
 
   Access function for the maximum number of idle threads
 
   **Result:** The current maximum number
 
-  **Call shape [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8517):**
+  **Call shape [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10556):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_max_get(input_me)
@@ -4277,13 +4277,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c0124367dbcfa6ba).
 
-- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8361)
+- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10400)
 
   Access function for the maximum number of idle threads. Number of current idle threads will be reduced to the new limit.
 
   **Result:** The number of threads that were stopped.
 
-  **Call shape [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8361):**
+  **Call shape [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10400):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
@@ -4295,9 +4295,9 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7dbe38e14bd04a33).
 
-- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8492)
+- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10531)
 
-  **Call shape [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8492):**
+  **Call shape [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10531):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_wait_get(input_me)
@@ -4309,9 +4309,9 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_711e0dafd1334b8d).
 
-- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8346)
+- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10385)
 
-  **Call shape [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8346):**
+  **Call shape [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10385):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
@@ -4323,13 +4323,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_63de5dbbfd2ba162).
 
-- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8402)
+- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10441)
 
   Schedule a task to the bottom of the tasks of same priority.
 
   **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-  **Call shape [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8402):**
+  **Call shape [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10441):**
 
   ```lm2
   os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
@@ -4341,13 +4341,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d53e43e5987cda07).
 
-- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8433)
+- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10472)
 
   Schedule a task to be run after a delay
 
   **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-  **Call shape [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8433):**
+  **Call shape [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10472):**
 
   ```lm2
   os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
@@ -4359,13 +4359,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b8f8bbae54ccd615).
 
-- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8524)
+- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10563)
 
   Get the current number of scheduled tasks waiting in the queue
 
   **Result:** Number of scheduled tasks in the queue
 
-  **Call shape [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8524):**
+  **Call shape [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10563):**
 
   ```lm2
   os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
@@ -4377,13 +4377,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_509f92dc1b8e975e).
 
-- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8462)
+- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10501)
 
   Get owner of the task currently been executed by the thread.
 
   **Result:** APR_SUCCESS if the owner is retrieved successfully
 
-  **Call shape [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8462):**
+  **Call shape [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10501):**
 
   ```lm2
   os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
@@ -4395,13 +4395,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5cefbb7a8cf8eed5).
 
-- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8448)
+- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10487)
 
   Cancel tasks submitted by the owner. If there is any task from the owner that is currently running, the function will spin until the task finished.
 
   **Result:** APR_SUCCESS if the task has been cancelled successfully
 
-  **Call shape [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8448):**
+  **Call shape [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10487):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
@@ -4413,13 +4413,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_35a5859698f17857).
 
-- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8531)
+- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10570)
 
   Get the current number of tasks waiting in the queue
 
   **Result:** Number of tasks in the queue
 
-  **Call shape [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8531):**
+  **Call shape [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10570):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_count(input_me)
@@ -4431,9 +4431,9 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2c3ffecdf6cda05).
 
-- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8536)
+- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10575)
 
-  **Call shape [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8536):**
+  **Call shape [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10575):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_high_count(input_me)
@@ -4445,9 +4445,9 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b97b7bdca6125821).
 
-- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8541)
+- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10580)
 
-  **Call shape [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8541):**
+  **Call shape [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10580):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_run_count(input_me)
@@ -4459,13 +4459,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3c84192d1f572ae8).
 
-- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8548)
+- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10587)
 
   Access function for the maximum number of threads
 
   **Result:** The current maximum number
 
-  **Call shape [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8548):**
+  **Call shape [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10587):**
 
   ```lm2
   os\thread\apr_util\thread_pool_thread_max_get(input_me)
@@ -4477,13 +4477,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e23172f7a633e45b).
 
-- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8369)
+- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10408)
 
   Access function for the maximum number of threads.
 
   **Result:** The original maximum number of threads
 
-  **Call shape [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8369):**
+  **Call shape [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10408):**
 
   ```lm2
   os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
@@ -4495,13 +4495,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2d3832a4be273cb2).
 
-- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8555)
+- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10594)
 
   Get the current number of threads
 
   **Result:** Total number of threads
 
-  **Call shape [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8555):**
+  **Call shape [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10594):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_count(input_me)
@@ -4513,9 +4513,9 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d8f0aadb4c652ec3).
 
-- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8560)
+- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10599)
 
-  **Call shape [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8560):**
+  **Call shape [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10599):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_high_count(input_me)
@@ -4527,9 +4527,9 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_419298c4e0b7c3a6).
 
-- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8565)
+- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10604)
 
-  **Call shape [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8565):**
+  **Call shape [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10604):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
@@ -4541,13 +4541,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5265a2d5e74dc28a).
 
-- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8572)
+- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10611)
 
   Access function for the threshold of tasks in queue to trigger a new thread.
 
   **Result:** The current threshold
 
-  **Call shape [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8572):**
+  **Call shape [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10611):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threshold_get(input_me)
@@ -4559,13 +4559,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_63c46f447c13c4e3).
 
-- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8382)
+- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10421)
 
   Access function for the threshold of tasks in queue to trigger a new thread.
 
   **Result:** The original threshold
 
-  **Call shape [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8382):**
+  **Call shape [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10421):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
@@ -4577,13 +4577,13 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0b4b73150f470152).
 
-- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8413)
+- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10452)
 
   Schedule a task to the top of the tasks of same priority.
 
   **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-  **Call shape [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8413):**
+  **Call shape [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10452):**
 
   ```lm2
   os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
@@ -4595,11 +4595,11 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9af599ef291c5f7b).
 
-- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8727)
+- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10866)
 
   Atomically adds a single task to the internal task stack (FIFO order). The task is represented as a function pointer `func`, which does work. The `param` is passed to the `func` when the task is started.
 
-  **Call shape [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8727):**
+  **Call shape [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10866):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
@@ -4611,11 +4611,11 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5309bdba957c9aad).
 
-- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8658)
+- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10797)
 
   Constructs a threadpool containing `thread_count`, useful for implementing job/task systems. `mem_ctx` can be NULL, and is used for custom allocation purposes.
 
-  **Call shape [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8658):**
+  **Call shape [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10797):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
@@ -4627,11 +4627,11 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_0f6eb245efb585b9).
 
-- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8939)
+- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11078)
 
   Cleans up all resources created from `cute_threadpool_create`.
 
-  **Call shape [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8939):**
+  **Call shape [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11078):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_destroy(input_pool)
@@ -4643,11 +4643,11 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_c826adbcc3ff62e6).
 
-- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8945)
+- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11084)
 
   Wakes internal threads to perform tasks and immediately returns.
 
-  **Call shape [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8945):**
+  **Call shape [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11084):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_kick(input_pool)
@@ -4659,11 +4659,11 @@ Work is queued and executed by worker threads; completion is coordinated with re
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_7ca1d6785cfa4b14).
 
-- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8952)
+- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11091)
 
   Wakes internal threads to perform tasks, and waits for all tasks to complete before returning. The calling thread will help perform available tasks while waiting.
 
-  **Call shape [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8952):**
+  **Call shape [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11091):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
@@ -4696,14 +4696,14 @@ Start a process with arguments and an environment; separate methods access its s
 | `datasize`, `block` | `SDL_ReadProcess` writes its captured output length in bytes to `datasize`. `block` selects blocking behavior in `SDL_WaitProcess`. |
 | `mutex`, `fname`, `mech`, `timeout` | The separate APR process-mutex family takes `mutex`, an optional lock file `fname` and mechanism `mech`. `timeout` is relative microseconds; zero or a negative value requests an immediate attempt. |
 
-- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9718)
+- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12237)
 
   Create a new process.
 
   **Result:** the newly created and running process, or NULL if the process
   couldn't be created.
 
-  **Call shape [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9718):**
+  **Call shape [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12237):**
 
   ```lm2
   os\thread\sdl\CreateProcess(input_args input_pipe_stdio)
@@ -4715,14 +4715,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd0bfabb5834d5df).
 
-- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9612)
+- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12011)
 
   Create a new process with the specified properties.
 
   **Result:** the newly created and running process, or NULL if the process
   couldn't be created.
 
-  **Call shape [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9612):**
+  **Call shape [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12011):**
 
   ```lm2
   os\thread\sdl\CreateProcessWithProperties(input_props)
@@ -4734,11 +4734,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_385ed41e633741d3).
 
-- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10173)
+- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12692)
 
   Destroy a previously created process object.
 
-  **Call shape [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10173):**
+  **Call shape [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12692):**
 
   ```lm2
   os\thread\sdl\DestroyProcess(input_process)
@@ -4750,14 +4750,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9d41927ec4d19a4).
 
-- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10157)
+- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12676)
 
   Get the SDL_IOStream associated with process standard input.
 
   **Result:** the input stream or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10157):**
+  **Call shape [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12676):**
 
   ```lm2
   os\thread\sdl\GetProcessInput(input_process)
@@ -4769,14 +4769,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb04d02478c31de2).
 
-- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10164)
+- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12683)
 
   Get the SDL_IOStream associated with process standard output.
 
   **Result:** the output stream or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10164):**
+  **Call shape [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12683):**
 
   ```lm2
   os\thread\sdl\GetProcessOutput(input_process)
@@ -4788,14 +4788,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c62d9bd4545cea2).
 
-- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10146)
+- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12665)
 
   Get the properties associated with a process.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10146):**
+  **Call shape [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12665):**
 
   ```lm2
   os\thread\sdl\GetProcessProperties(input_process)
@@ -4807,14 +4807,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd088d382b32750b).
 
-- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9856)
+- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12375)
 
   Stop a process.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9856):**
+  **Call shape [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12375):**
 
   ```lm2
   os\thread\sdl\KillProcess(input_process input_force)
@@ -4826,14 +4826,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e3ff47f2a17bf3c).
 
-- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9888)
+- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12407)
 
   Read all the output from a process.
 
   **Result:** the data or NULL on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9888):**
+  **Call shape [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12407):**
 
   ```lm2
   os\thread\sdl\ReadProcess(input_process input_datasize input_exitcode)
@@ -4845,11 +4845,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d762e8cbef3fd974).
 
-- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7117)
+- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8784)
 
   Register a process to be killed when a pool dies.
 
-  **Call shape [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7117):**
+  **Call shape [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8784):**
 
   ```lm2
   os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
@@ -4861,11 +4861,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_64768c8245805e25).
 
-- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L7155)
+- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L8845)
 
   Create a new process and execute a new program within that process.
 
-  **Call shape [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L7155):**
+  **Call shape [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L8845):**
 
   ```lm2
   os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
@@ -4877,11 +4877,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8082b29d759e385d).
 
-- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6780)
+- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8641)
 
   Detach the process from the controlling terminal.
 
-  **Call shape [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6780):**
+  **Call shape [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8641):**
 
   ```lm2
   os\thread\apr\proc_detach(input_daemonize)
@@ -4893,11 +4893,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6393b7e1c6aa72b4).
 
-- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7221)
+- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8888)
 
   This is currently the only non-portable call in APR. This executes a standard unix fork. returns APR_INCHILD for the child, and APR_INPARENT for the parent or an error.
 
-  **Call shape [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7221):**
+  **Call shape [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8888):**
 
   ```lm2
   os\thread\apr\proc_fork(input_proc input_cont)
@@ -4909,11 +4909,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_abfc3e230f98aaba).
 
-- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7191)
+- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8858)
 
   Terminate a process.
 
-  **Call shape [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7191):**
+  **Call shape [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8858):**
 
   ```lm2
   os\thread\apr\proc_kill(input_proc input_sig)
@@ -4925,11 +4925,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2bdce5611f79d8a4).
 
-- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7207)
+- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8874)
 
   Notify the maintenance callback of a registered other child process that application has detected an event, such as death. An example of code using this behavior;
 
-  **Call shape [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7207):**
+  **Call shape [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8874):**
 
   ```lm2
   os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
@@ -4941,11 +4941,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a0f99c20c20ebb3f).
 
-- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7100)
+- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8767)
 
   Test one specific other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
 
-  **Call shape [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7100):**
+  **Call shape [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8767):**
 
   ```lm2
   os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
@@ -4957,11 +4957,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b8a86d42524ca2eb).
 
-- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6790)
+- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8651)
 
   Test all registered other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
 
-  **Call shape [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6790):**
+  **Call shape [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8651):**
 
   ```lm2
   os\thread\apr\proc_other_child_refresh_all(input_reason)
@@ -4973,11 +4973,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2bdb404b47081028).
 
-- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7178)
+- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8821)
 
   Register an other_child -- a child associated to its registered maintence callback. This callback is invoked when the process dies, is disconnected or disappears. write_fd duplicates the proc->out stream, it's really redundant and should be replaced in the APR 1.0 API with a bitflag of which proc->in/out/err handles should be health checked. no platform currently tests the pipes health.
 
-  **Call shape [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7178):**
+  **Call shape [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8821):**
 
   ```lm2
   os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
@@ -4989,11 +4989,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9e25d0cf0feb594e).
 
-- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7836)
+- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9697)
 
   Stop watching the specified other child.
 
-  **Call shape [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7836):**
+  **Call shape [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9697):**
 
   ```lm2
   os\thread\apr\proc_other_child_unregister(input_data)
@@ -5005,11 +5005,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e5a622c84fbf213).
 
-- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7243)
+- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8910)
 
   Wait for a child process to die The child's status is in the return code to this process. It is one of:
 
-  **Call shape [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7243):**
+  **Call shape [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8910):**
 
   ```lm2
   os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
@@ -5021,11 +5021,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d68365ba7ac6d9cc).
 
-- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8935)
 
   Wait for any current child process to die and return information about that child. Passing proc as a *proc rather than **proc was an odd choice for some platforms... this should be revisited in 1.0
 
-  **Call shape [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7268):**
+  **Call shape [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8935):**
 
   ```lm2
   os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
@@ -5037,11 +5037,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_98595f99f92a2c81).
 
-- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7297)
+- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8964)
 
   Determine if the child should start in its own address space or using the current one from its parent
 
-  **Call shape [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7297):**
+  **Call shape [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8964):**
 
   ```lm2
   os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
@@ -5053,11 +5053,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c5a55bd9366b6a6a).
 
-- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6837)
+- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9484)
 
   Set the child_err and parent_err values to existing apr_file_t values. This is NOT a required initializer function. This is useful if you have already opened a pipe (or multiple files) that you wish to use, perhaps persistently across multiple process invocations - such as a log file. Note that calling this function with two NULL files on some platforms creates an APR_FULL_BLOCK pipe, but this behavior is neither portable nor is it supported. @see apr_procattr_io_set instead for simple pipes.
 
-  **Call shape [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6837):**
+  **Call shape [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9484):**
 
   ```lm2
   os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
@@ -5069,11 +5069,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_74302cb3fcc9cad2).
 
-- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7415)
+- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9082)
 
   Specify an error function to be called in the child process if APR encounters an error in the child prior to running the specified program. At the present time, it will only be called from apr_proc_create() on platforms where fork() is used. It will never be called on other platforms, on those platforms apr_proc_create() will return the error in the parent process rather than invoke the callback in the now-forked child process.
 
-  **Call shape [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7415):**
+  **Call shape [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9082):**
 
   ```lm2
   os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
@@ -5085,11 +5085,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_49dc93b444814606).
 
-- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6854)
+- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9501)
 
   Set the child_in and/or parent_in values to existing apr_file_t values. This is NOT a required initializer function. This is useful if you have already opened a pipe (or multiple files) that you wish to use, perhaps persistently across multiple process invocations - such as a log file. You can save some extra function calls by not creating your own pipe since this creates one in the process space for you. Note that calling this function with two NULL files on some platforms creates an APR_FULL_BLOCK pipe, but this behavior is neither portable nor is it supported. @see apr_procattr_io_set instead for simple pipes.
 
-  **Call shape [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6854):**
+  **Call shape [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9501):**
 
   ```lm2
   os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
@@ -5101,11 +5101,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_aaa739b070aad5d0).
 
-- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6871)
+- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9518)
 
   Set the child_out and parent_out values to existing apr_file_t values. This is NOT a required initializer function. This is useful if you have already opened a pipe (or multiple files) that you wish to use, perhaps persistently across multiple process invocations - such as a log file. Note that calling this function with two NULL files on some platforms creates an APR_FULL_BLOCK pipe, but this behavior is neither portable nor is it supported. @see apr_procattr_io_set instead for simple pipes.
 
-  **Call shape [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6871):**
+  **Call shape [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9518):**
 
   ```lm2
   os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
@@ -5117,11 +5117,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a5385c48d26640d).
 
-- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7283)
+- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8950)
 
   Set what type of command the child process will call.
 
-  **Call shape [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7283):**
+  **Call shape [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8950):**
 
   ```lm2
   os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
@@ -5133,11 +5133,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_269e91fef18b4dbb).
 
-- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7696)
+- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9363)
 
   Create and initialize a new procattr variable
 
-  **Call shape [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7696):**
+  **Call shape [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9363):**
 
   ```lm2
   os\thread\apr\procattr_create(input_new_attr input_cont)
@@ -5149,11 +5149,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_73c23d7931ea7f08).
 
-- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7325)
+- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8992)
 
   Determine if the child should start in detached state.
 
-  **Call shape [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7325):**
+  **Call shape [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8992):**
 
   ```lm2
   os\thread\apr\procattr_detach_set(input_attr input_detach)
@@ -5165,11 +5165,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_04d669c849cce5ce).
 
-- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7371)
+- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L9038)
 
   Set which directory the child process should start executing in.
 
-  **Call shape [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7371):**
+  **Call shape [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L9038):**
 
   ```lm2
   os\thread\apr\procattr_dir_set(input_attr input_dir)
@@ -5181,11 +5181,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a599a995339db2c0).
 
-- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7313)
+- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8980)
 
   Specify that apr_proc_create() should do whatever it can to report failures to the caller of apr_proc_create(), rather than find out in the child. This flag only affects apr_proc_create() on platforms where fork() is used. This leads to extra overhead in the calling process, but that may help the application handle such errors more gracefully.
 
-  **Call shape [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7313):**
+  **Call shape [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8980):**
 
   ```lm2
   os\thread\apr\procattr_error_check_set(input_attr input_chk)
@@ -5197,11 +5197,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5f97ecd763560aac).
 
-- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7383)
+- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9050)
 
   Set the group used for running process
 
-  **Call shape [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7383):**
+  **Call shape [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9050):**
 
   ```lm2
   os\thread\apr\procattr_group_set(input_attr input_groupname)
@@ -5213,11 +5213,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_929599908ab0d436).
 
-- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7342)
+- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L9009)
 
   Determine if any of stdin, stdout, or stderr should be linked to pipes when starting a child process.
 
-  **Call shape [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7342):**
+  **Call shape [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L9009):**
 
   ```lm2
   os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
@@ -5229,11 +5229,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2aca5ad89811b014).
 
-- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7357)
+- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L9024)
 
   Set the Resource Utilization limits when starting a new process.
 
-  **Call shape [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7357):**
+  **Call shape [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L9024):**
 
   ```lm2
   os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
@@ -5245,11 +5245,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7dfe5d7c867548fd).
 
-- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7432)
+- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9099)
 
   Register permission set function
 
-  **Call shape [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7432):**
+  **Call shape [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9099):**
 
   ```lm2
   os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
@@ -5261,11 +5261,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fdfc8af80a29aed3).
 
-- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7399)
+- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9066)
 
   Set the username used for running process
 
-  **Call shape [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7399):**
+  **Call shape [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9066):**
 
   ```lm2
   os\thread\apr\procattr_user_set(input_attr input_username input_password)
@@ -5277,11 +5277,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6b2dc9fc33ec48df).
 
-- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7663)
+- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9350)
 
   Re-open a mutex in a child process. This function must be called to maintain portability, even if the underlying lock mechanism does not require it.
 
-  **Call shape [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7663):**
+  **Call shape [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9350):**
 
   ```lm2
   os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
@@ -5293,11 +5293,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a228df205062c310).
 
-- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7846)
+- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9707)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7846):**
+  **Call shape [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9707):**
 
   ```lm2
   os\thread\apr\proc_mutex_cleanup(input_mutex)
@@ -5309,11 +5309,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4dac23351169cce9).
 
-- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7683)
+- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9332)
 
   Create and initialize a mutex that can be used to synchronize processes.
 
-  **Call shape [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7683):**
+  **Call shape [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9332):**
 
   ```lm2
   os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -5325,11 +5325,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c08bfc73b1d4dd26).
 
-- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7818)
+- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9679)
 
   Display the name of the default mutex: APR_LOCK_DEFAULT
 
-  **Call shape [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7818):**
+  **Call shape [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9679):**
 
   ```lm2
   os\thread\apr\proc_mutex_defname()
@@ -5341,11 +5341,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0d736cb8fc874bcc).
 
-- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7948)
+- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9809)
 
   Destroy the mutex and free the memory associated with the lock.
 
-  **Call shape [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7948):**
+  **Call shape [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9809):**
 
   ```lm2
   os\thread\apr\proc_mutex_destroy(input_mutex)
@@ -5357,11 +5357,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5183c36b875fc808).
 
-- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7955)
+- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9816)
 
   Acquire the lock for the given mutex. If the mutex is already locked, the current thread will be put to sleep until the lock becomes available.
 
-  **Call shape [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7955):**
+  **Call shape [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9816):**
 
   ```lm2
   os\thread\apr\proc_mutex_lock(input_mutex)
@@ -5373,11 +5373,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f3b484c45f5f183c).
 
-- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7979)
+- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9840)
 
   Return the name of the lockfile for the mutex, or NULL if the mutex doesn't use a lock file
 
-  **Call shape [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7979):**
+  **Call shape [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9840):**
 
   ```lm2
   os\thread\apr\proc_mutex_lockfile(input_mutex)
@@ -5389,11 +5389,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e0bacd822e283019).
 
-- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7938)
+- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9799)
 
   Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7938):**
+  **Call shape [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9799):**
 
   ```lm2
   os\thread\apr\proc_mutex_mech(input_mutex)
@@ -5405,11 +5405,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c87de296cd827bea).
 
-- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7986)
+- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9847)
 
   Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
-  **Call shape [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7986):**
+  **Call shape [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9847):**
 
   ```lm2
   os\thread\apr\proc_mutex_name(input_mutex)
@@ -5421,11 +5421,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7def6ba9a5a09d98).
 
-- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7131)
+- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8798)
 
   Attempt to acquire the lock for the given mutex until timeout expires. If the acquisition time outs, the call returns with APR_TIMEUP.
 
-  **Call shape [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7131):**
+  **Call shape [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8798):**
 
   ```lm2
   os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
@@ -5437,11 +5437,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5fc86599d92fc5ca).
 
-- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7963)
+- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9824)
 
   Attempt to acquire the lock for the given mutex. If the mutex has already been acquired, the call returns immediately with APR_EBUSY. Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine if the return value was APR_EBUSY, for portability reasons.
 
-  **Call shape [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7963):**
+  **Call shape [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9824):**
 
   ```lm2
   os\thread\apr\proc_mutex_trylock(input_mutex)
@@ -5453,11 +5453,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a1299c8ead96ee28).
 
-- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7969)
+- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9830)
 
   Release the lock for the given mutex.
 
-  **Call shape [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7969):**
+  **Call shape [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9830):**
 
   ```lm2
   os\thread\apr\proc_mutex_unlock(input_mutex)
@@ -5469,13 +5469,13 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_96be46d91cb2f282).
 
-- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9872)
+- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12391)
 
   Wait for a process to finish.
 
   **Result:** true if the process exited, false otherwise.
 
-  **Call shape [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9872):**
+  **Call shape [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12391):**
 
   ```lm2
   os\thread\sdl\WaitProcess(input_process input_block input_exitcode)
@@ -5493,11 +5493,11 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
 `signo`/`signum` selects a signal; `func` is its handler. Block/unblock changes the signal mask, description_get returns its description, and init takes pool `pglobal`.
 
-- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L7026)
+- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L8693)
 
   Set the signal handler function for a given signal
 
-  **Call shape [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L7026):**
+  **Call shape [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L8693):**
 
   ```lm2
   os\thread\apr\signal(input_signo input_func)
@@ -5509,13 +5509,13 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4f0e92b8d9167b02).
 
-- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L6801)
+- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L8662)
 
   Block the delivery of a particular signal
 
   **Result:** status
 
-  **Call shape [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L6801):**
+  **Call shape [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L8662):**
 
   ```lm2
   os\thread\apr\signal_block(input_signum)
@@ -5527,13 +5527,13 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7c2f7cddeb7efffa).
 
-- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6819)
+- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8680)
 
   Get the description for a specific signal number
 
   **Result:** The description of the signal
 
-  **Call shape [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6819):**
+  **Call shape [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8680):**
 
   ```lm2
   os\thread\apr\signal_description_get(input_signum)
@@ -5545,11 +5545,11 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d40215d10b5e8da7).
 
-- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L7927)
+- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L9788)
 
   APR-private function for initializing the signal package
 
-  **Call shape [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L7927):**
+  **Call shape [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L9788):**
 
   ```lm2
   os\thread\apr\signal_init(input_pglobal)
@@ -5561,13 +5561,13 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3353b4a9098d206f).
 
-- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6808)
+- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8669)
 
   Enable the delivery of a particular signal
 
   **Result:** status
 
-  **Call shape [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6808):**
+  **Call shape [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8669):**
 
   ```lm2
   os\thread\apr\signal_unblock(input_signum)

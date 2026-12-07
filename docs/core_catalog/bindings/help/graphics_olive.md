@@ -25,6 +25,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `u2` | `@int` | — |
 | `det` | `@int` | — |
 
+**LMX result type:** `native_bool`.
+
 ```c
 static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int xp , int yp , int * u1 , int * u2 , int * det )
 ```
@@ -33,7 +35,7 @@ NOTE: we imply u3 = det - u1 - u2
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_barycentric`](../image.lm2#L65216):**
+**Call shape [`olivec_barycentric`](../image.lm2#L73696):**
 
 ```lm2
 image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -51,8 +53,8 @@ Source: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c1` | `@c.uint32_t` | — |
-| `c2` | `c.uint32_t` | — |
+| `c1` | `@uint32_t` | — |
+| `c2` | `uint32_t` | — |
 
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
@@ -81,7 +83,7 @@ TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_blend_color`](../image.lm2#L65252):**
+**Call shape [`olivec_blend_color`](../image.lm2#L73748):**
 
 ```lm2
 image\olive\olivec_blend_color(input_c1 input_c2)
@@ -99,10 +101,12 @@ Source: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pixels` | `@c.uint32_t` | — |
+| `pixels` | `@uint32_t` | — |
 | `width` | `size_t` | — |
 | `height` | `size_t` | — |
 | `stride` | `size_t` | — |
+
+**LMX result type:** `Olivec_Canvas`.
 
 ```c
 static inline Olivec_Canvas olivec_canvas ( uint32_t * pixels , size_t width , size_t height , size_t stride )
@@ -130,7 +134,7 @@ Olivec_Canvas vc_render(float dt)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_canvas`](../image.lm2#L65268):**
+**Call shape [`olivec_canvas`](../image.lm2#L73736):**
 
 ```lm2
 image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -150,11 +154,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `cx` | `int` | — |
 | `cy` | `int` | — |
 | `r` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_circle ( Olivec_Canvas oc , int cx , int cy , int r , uint32_t color )
@@ -182,7 +186,7 @@ olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_circle`](../image.lm2#L64892):**
+**Call shape [`olivec_circle`](../image.lm2#L73654):**
 
 ```lm2
 image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -202,12 +206,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `cx` | `int` | — |
 | `cy` | `int` | — |
 | `rx` | `int` | — |
 | `ry` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx , int ry , uint32_t color )
@@ -215,7 +219,7 @@ static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_ellipse`](../image.lm2#L64987):**
+**Call shape [`olivec_ellipse`](../image.lm2#L73600):**
 
 ```lm2
 image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -235,8 +239,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
-| `color` | `c.uint32_t` | — |
+| `oc` | `Olivec_Canvas` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
@@ -264,7 +268,7 @@ static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_fill`](../image.lm2#L64861):**
+**Call shape [`olivec_fill`](../image.lm2#L73665):**
 
 ```lm2
 image\olive\olivec_fill(input_oc input_color)
@@ -284,13 +288,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `thiccness` | `size_t` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int h , size_t thiccness , uint32_t color )
@@ -298,7 +302,7 @@ static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int
 
 **Native result:** `void`.
 
-**Call shape [`olivec_frame`](../image.lm2#L65185):**
+**Call shape [`olivec_frame`](../image.lm2#L73581):**
 
 ```lm2
 image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
@@ -318,9 +322,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
@@ -328,7 +334,7 @@ static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_in_bounds`](../image.lm2#L64875):**
+**Call shape [`olivec_in_bounds`](../image.lm2#L73344):**
 
 ```lm2
 image\olive\olivec_in_bounds(input_oc input_x input_y)
@@ -348,12 +354,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
@@ -365,7 +371,7 @@ TODO: AA for line
 
 **Native result:** `void`.
 
-**Call shape [`olivec_line`](../image.lm2#L65006):**
+**Call shape [`olivec_line`](../image.lm2#L73619):**
 
 ```lm2
 image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -389,7 +395,9 @@ Source: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 | `h` | `int` | — |
 | `canvas_width` | `size_t` | — |
 | `canvas_height` | `size_t` | — |
-| `nr` | `@c.Olivec_Normalized_Rect` | — |
+| `nr` | `@Olivec_Normalized_Rect` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_t canvas_width , size_t canvas_height , Olivec_Normalized_Rect * nr )
@@ -410,7 +418,7 @@ OLIVEC_PIXEL(oc, x, y) = 0x69696969;
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_normalize_rect`](../image.lm2#L65240):**
+**Call shape [`olivec_normalize_rect`](../image.lm2#L73720):**
 
 ```lm2
 image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -441,13 +449,15 @@ Source: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 | `ly` | `@int` | — |
 | `hy` | `@int` | — |
 
+**LMX result type:** `native_bool`.
+
 ```c
 static inline bool olivec_normalize_triangle ( size_t width , size_t height , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int * lx , int * hx , int * ly , int * hy )
 ```
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_normalize_triangle`](../image.lm2#L65300):**
+**Call shape [`olivec_normalize_triangle`](../image.lm2#L73780):**
 
 ```lm2
 image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -467,11 +477,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 | `nx` | `int` | — |
 | `ny` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , int ny , int w , int h )
@@ -481,7 +493,7 @@ TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it should
 
 **Native result:** `uint32_t`.
 
-**Call shape [`olivec_pixel_bilinear`](../image.lm2#L64929):**
+**Call shape [`olivec_pixel_bilinear`](../image.lm2#L73381):**
 
 ```lm2
 image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -499,12 +511,12 @@ Source: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int h , uint32_t color )
@@ -512,7 +524,7 @@ static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_rect`](../image.lm2#L65024):**
+**Call shape [`olivec_rect`](../image.lm2#L73637):**
 
 ```lm2
 image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -532,12 +544,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -545,7 +557,7 @@ static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_sprite_blend`](../image.lm2#L64948):**
+**Call shape [`olivec_sprite_blend`](../image.lm2#L73400):**
 
 ```lm2
 image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -565,12 +577,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -578,7 +590,7 @@ static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w
 
 **Native result:** `void`.
 
-**Call shape [`olivec_sprite_copy`](../image.lm2#L64958):**
+**Call shape [`olivec_sprite_copy`](../image.lm2#L73410):**
 
 ```lm2
 image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -598,12 +610,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -611,7 +623,7 @@ static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_sprite_copy_bilinear`](../image.lm2#L64968):**
+**Call shape [`olivec_sprite_copy_bilinear`](../image.lm2#L73420):**
 
 ```lm2
 image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -631,11 +643,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**LMX result type:** `Olivec_Canvas`.
 
 ```c
 static inline Olivec_Canvas olivec_subcanvas ( Olivec_Canvas oc , int x , int y , int w , int h )
@@ -663,7 +677,7 @@ for (size_t y = 0; y < vc_term_scaled_down_height; ++y) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape [`olivec_subcanvas`](../image.lm2#L64910):**
+**Call shape [`olivec_subcanvas`](../image.lm2#L73362):**
 
 ```lm2
 image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -683,13 +697,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
-| `text` | `c.lmx_graphics_olive_readonly_char_e0838c7647` | — |
+| `oc` | `Olivec_Canvas` | — |
+| `text` | `const_char_ptr` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
-| `font` | `c.Olivec_Font` | — |
+| `font` | `Olivec_Font` | — |
 | `size` | `size_t` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , int y , Olivec_Font font , size_t size , uint32_t color )
@@ -713,7 +727,7 @@ static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , 
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_text`](../image.lm2#L64850):**
+**Call shape [`olivec_text`](../image.lm2#L73330):**
 
 ```lm2
 image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
@@ -733,14 +747,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
 | `x3` | `int` | — |
 | `y3` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
@@ -750,7 +764,7 @@ TODO: AA for triangle
 
 **Native result:** `void`.
 
-**Call shape [`olivec_triangle`](../image.lm2#L65048):**
+**Call shape [`olivec_triangle`](../image.lm2#L73533):**
 
 ```lm2
 image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -768,16 +782,16 @@ Source: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
 | `x3` | `int` | — |
 | `y3` | `int` | — |
-| `c1` | `c.uint32_t` | — |
-| `c2` | `c.uint32_t` | — |
-| `c3` | `c.uint32_t` | — |
+| `c1` | `uint32_t` | — |
+| `c2` | `uint32_t` | — |
+| `c3` | `uint32_t` | — |
 
 ```c
 static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t c1 , uint32_t c2 , uint32_t c3 )
@@ -805,7 +819,7 @@ static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int 
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_triangle3c`](../image.lm2#L65075):**
+**Call shape [`olivec_triangle3c`](../image.lm2#L73560):**
 
 ```lm2
 image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -825,7 +839,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
@@ -841,7 +855,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `z1` | `float` | — |
 | `z2` | `float` | — |
 | `z3` | `float` | — |
-| `texture` | `c.Olivec_Canvas` | — |
+| `texture` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -849,7 +863,7 @@ static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int
 
 **Native result:** `void`.
 
-**Call shape [`olivec_triangle3uv`](../image.lm2#L65143):**
+**Call shape [`olivec_triangle3uv`](../image.lm2#L73488):**
 
 ```lm2
 image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -869,7 +883,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
@@ -885,7 +899,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `z1` | `float` | — |
 | `z2` | `float` | — |
 | `z3` | `float` | — |
-| `texture` | `c.Olivec_Canvas` | — |
+| `texture` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -893,7 +907,7 @@ static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int
 
 **Native result:** `void`.
 
-**Call shape [`olivec_triangle3uv_bilinear`](../image.lm2#L65164):**
+**Call shape [`olivec_triangle3uv_bilinear`](../image.lm2#L73509):**
 
 ```lm2
 image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -913,7 +927,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
@@ -950,7 +964,7 @@ olivec_fill(zb2, 0);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
-**Call shape [`olivec_triangle3z`](../image.lm2#L65102):**
+**Call shape [`olivec_triangle3z`](../image.lm2#L73447):**
 
 ```lm2
 image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)

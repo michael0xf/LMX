@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiUintmaxRead:
     @BridgeAbi\Integer: source
-    return: c.uintmax_t
+    return: uintmax_t
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        c.uintmax_t: value 0
+        uintmax_t: value 0
         int: status c.lmx_abi_parse_uintmax(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit uintmax_t")
         return: value
 ---
 BridgeAbiUintmaxWrite:
-    c.uintmax_t: value
+    uintmax_t: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

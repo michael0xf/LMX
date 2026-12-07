@@ -16,15 +16,15 @@
 | `dictBuffer` | `@` | — |
 | `dictContentSize` | `size_t` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
 
 ```c
 ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_API size_t ZDICT_addEntropyTablesFromBuffer ( void * dictBuffer , size_t dictContentSize , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
 ```
 
-**Native result:** `ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) size_t`.
+**Нативный результат:** `ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) size_t`.
 
 **Форма вызова `ZDICT_addEntropyTablesFromBuffer`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -42,12 +42,14 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 |---|---|---|
 | `dstDictBuffer` | `@` | — |
 | `maxDictSize` | `size_t` | — |
-| `dictContent` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictContent` | `const_void_ptr` | — |
 | `dictContentSize` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_params_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t maxDictSize , const void * dictContent , size_t dictContentSize , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_params_t parameters )
@@ -65,9 +67,9 @@ dstDictBuffer и dictContent могут перекрываться, и соде�
 
 `maxDictSize` должно быть >= max(dictContentSize, ZDICT_DICTSIZE_MIN).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L12110):**
+**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L15706):**
 
 ```lm2
 archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -85,8 +87,10 @@ archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t dictSize )
@@ -94,9 +98,9 @@ ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t d
 
 Возвращает размер заголовка словаря; при ошибке возвращает error code ZSTD.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L11634):**
+**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L14214):**
 
 ```lm2
 archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -114,8 +118,10 @@ archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSize )
@@ -123,9 +129,9 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 < извлекает dictID; @return ноль, если ошибка (неправильный словарь)
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L11646):**
+**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L14226):**
 
 ```lm2
 archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -145,13 +151,15 @@ archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 |---|---|---|
 | `errorCode` | `size_t` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L13502):**
+**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L16232):**
 
 ```lm2
 archive\zstd\ZDICT_getErrorName(input_errorCode)
@@ -173,13 +181,15 @@ archive\zstd\ZDICT_getErrorName(input_errorCode)
 |---|---|---|
 | `errorCode` | `size_t` | — |
 
+**Тип результата LMX:** `uint`.
+
 ```c
 ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 ```
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZDICT_isError`](../archive.lm2#L13511):**
+**Форма вызова [`ZDICT_isError`](../archive.lm2#L16241):**
 
 ```lm2
 archive\zstd\ZDICT_isError(input_errorCode)
@@ -201,10 +211,12 @@ archive\zstd\ZDICT_isError(input_errorCode)
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `@c.ZDICT_cover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `@ZDICT_cover_params_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t * parameters )
@@ -217,9 +229,9 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuff
 если шаги равны нулю, по умолчанию используется значение по умолчанию.
 Если k не равно нулю, мы не проверяем несколько значений k, в противном случае мы проверяем значения шагов в [50, 2000].
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L12038):**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15590):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -239,10 +251,12 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBuff
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `@c.ZDICT_fastCover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `@ZDICT_fastCover_params_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t * parameters )
@@ -250,9 +264,9 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dict
 
 Те же требования, что и выше, справедливы для всех parameter, кроме `parameters`. Эта function пробует множество комбинаций parameter (в частности, комбинации k и d) и выбирает лучшие parameter. `*parameters` заполняется лучшими найденными parameter, словарь, созданный с использованием этих parameter, сохраняется в `dictBuffer`. Все parameter d, k, шаги, f и ускорение являются необязательными. Если d не равно нулю, мы не проверяем несколько значений d, в противном случае мы проверяем d = {6, 8}. если шаги равны нулю, по умолчанию используется значение по умолчанию. Если k не равно нулю, мы не проверяем несколько значений k, в противном случае мы проверяем значения шагов в [50, 2000]. . Если f равно нулю, используется значение по умолчанию 20. Если ускорение равно нулю, используется значение по умолчанию 1.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L12084):**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15614):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -272,9 +286,11 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dict
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -282,9 +298,9 @@ ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBuffe
 
 Обучите словарь из array образцов. Перенаправление на однопоточный ZDICT_optimizeTrainFromBuffer_fastCover() с d=8, Steps=4, f=20 и Accel=1. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Полученный словарь будет сохранен в `dictBuffer`.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L12060):**
+**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L15497):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -304,10 +320,12 @@ archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_cover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_cover_params_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t parameters )
@@ -315,9 +333,9 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , siz
 
 Обучите словарь из array выборок с помощью алгоритма COVER. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Полученный словарь будет сохранен в `dictBuffer`.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L12015):**
+**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15520):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -337,10 +355,12 @@ archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_fastCover_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_fastCover_params_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t parameters )
@@ -348,9 +368,9 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer ,
 
 Обучите словарь из array выборок, используя модифицированную версию алгоритма COVER. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. d и k обязательны. Все остальные parameter являются необязательными, если они не указаны, будут использоваться значения по умолчанию. Результирующий словарь будет сохранен в `dictBuffer`.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L11968):**
+**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15543):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -370,10 +390,12 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 |---|---|---|
 | `dictBuffer` | `@` | — |
 | `dictBufferCapacity` | `size_t` | — |
-| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
-| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
-| `nbSamples` | `unsigned` | — |
-| `parameters` | `c.ZDICT_legacy_params_t` | — |
+| `samplesBuffer` | `const_void_ptr` | — |
+| `samplesSizes` | `const_size_t_ptr` | — |
+| `nbSamples` | `uint` | — |
+| `parameters` | `ZDICT_legacy_params_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_legacy_params_t parameters )
@@ -381,9 +403,9 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , si
 
 Обучите словарь из array образцов. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Результирующий словарь будет сохранен в `dictBuffer`. `parameters`  (это необязательно), и ему могут быть присвоены значения, установленные в 0, что означает "default".
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L11992):**
+**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15567):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -401,9 +423,11 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `@int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params * params , ZSTD_cParameter param , int * value )
@@ -413,7 +437,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params 
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L11578):**
+**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15804):**
 
 ```lm2
 archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -431,8 +455,10 @@ archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxParams` | `@c.ZSTD_CCtx_params` | — |
+| `cctxParams` | `@ZSTD_CCtx_params` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams , int compressionLevel )
@@ -440,9 +466,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams ,
 
 Инициализирует parameter сжатия cctxParams в соответствии с уровнем сжатия. Все остальные parameter сбрасываются до значений по умолчанию.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L12519):**
+**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L14692):**
 
 ```lm2
 archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -460,8 +486,10 @@ archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxParams` | `@c.ZSTD_CCtx_params` | Существующий object parameter, например возвращаемый ZSTD_createCCtxParams. Этот вызов обновляет его; выпустите его с помощью ZSTD_freeCCtxParams, когда он больше не нужен. |
-| `params` | `c.ZSTD_parameters` | Значение ZSTD_parameters, содержащее выбранные настройки сжатия и frame, передаваемое по значению. ZSTD_getParams может выдавать начальное значение. |
+| `cctxParams` | `@ZSTD_CCtx_params` | Существующий object parameter, например возвращаемый ZSTD_createCCtxParams. Этот вызов обновляет его; выпустите его с помощью ZSTD_freeCCtxParams, когда он больше не нужен. |
+| `params` | `ZSTD_parameters` | Значение ZSTD_parameters, содержащее выбранные настройки сжатия и frame, передаваемое по значению. ZSTD_getParams может выдавать начальное значение. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cctxParams , ZSTD_parameters params )
@@ -479,10 +507,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cct
 Example:
     return: int
     run:
-        @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+        @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
         if: options = 0
             return: 0
-        c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+        archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
         size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
         c.ZSTD_freeCCtxParams(options)
         return: c.ZSTD_isError(status) = 0
@@ -490,7 +518,7 @@ Example:
 
 Подготовленный пример LMX: создаёт и освобождает собственный native object parameter и проверяет native код состояния. Загрузите binding zstd с профилем native заголовка для расширенного API. Пример только настраивает parameter и не сжимает данные. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L12505):**
+**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14678):**
 
 ```lm2
 archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -508,9 +536,9 @@ archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
 | `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -522,9 +550,9 @@ ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_par
 
 См. тесты/zstreamtest.c для примера использования.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L12535):**
+**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14708):**
 
 ```lm2
 archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -542,7 +570,9 @@ archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProd
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
@@ -550,9 +580,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 
 Сбросьте параметры к значениям по умолчанию.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L13391):**
+**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L16008):**
 
 ```lm2
 archive\zstd\CCtxParams_reset(input_params)
@@ -570,9 +600,11 @@ archive\zstd\CCtxParams_reset(input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * params , ZSTD_cParameter param , int value )
@@ -582,7 +614,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * para
 
 **Результат:** : код, обозначающий успех или неудачу (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L12486):**
+**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14659):**
 
 ```lm2
 archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -600,9 +632,11 @@ archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `@int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD_cParameter param , int * value )
@@ -612,7 +646,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L11561):**
+**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L15787):**
 
 ```lm2
 archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -630,9 +664,11 @@ archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -653,7 +689,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * di
 Примечание 5: Этот method не использует LDM (режим междугородной связи).
 Если вы хотите использовать LDM для большого содержимого словаря, предпочитайте использовать ZSTD_CCtx_refPrefix(), описанный ниже.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L12414):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14570):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -671,11 +707,13 @@ archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -683,9 +721,9 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const 
 
 Требуется v1.6.0+ То же, что и ZSTD_CCtx_loadDictionary(), но дает более точный контроль над тем, как загружать словарь (путем копирования? по ссылке?) и как его интерпретировать (автоматически? принудительный необработанный режим? только полный режим?)
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L12370):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14642):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -703,9 +741,11 @@ archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -713,9 +753,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cct
 
 То же, что ZSTD_CCtx_loadDictionary(), но используется ссылка на содержимое словаря, а не копирование в CCtx. Это экономит немного memory, но также требует, чтобы `dict` переживал свое использование в `cctx`.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L12423):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14579):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -733,8 +773,10 @@ archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -748,7 +790,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cd
 Ссылка на новый словарь эффективно "discards" на любой предыдущий.
 Примечание 2: CDict просто упоминается, срок его службы должен пережить его использование в CCtx.
 
-**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L12350):**
+**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L14970):**
 
 ```lm2
 archive\zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -766,9 +808,11 @@ archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize )
@@ -787,7 +831,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix 
 Примечание 4: по умолчанию префикс интерпретируется как необработанное содержимое (ZSTD_dct_rawContent).
 Используйте экспериментальную функцию ZSTD_CCtx_refPrefix_advanced(), чтобы изменить интерпретацию словаря.
 
-**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L12448):**
+**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14604):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -805,10 +849,12 @@ archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -816,9 +862,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , cons
 
 То же, что ZSTD_CCtx_refPrefix(), но дает более точный контроль над тем, как интерпретировать содержимое префикса (автоматически? принудительный необработанный режим (по умолчанию)? только полный режим?)
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L12388):**
+**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14622):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -836,16 +882,18 @@ archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `pool` | `@c.ZSTD_threadPool` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `pool` | `@ZSTD_threadPool` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_threadPool * pool )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L12762):**
+**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14740):**
 
 ```lm2
 archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -865,8 +913,10 @@ archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `reset` | `c.ZSTD_ResetDirective` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `reset` | `ZSTD_ResetDirective` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective reset )
@@ -874,9 +924,9 @@ ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective rese
 
 Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются. С nbWorkers >= 1, it ожидает завершения уже начатых заданий. parameter сжатия и словарь остаются неизменными. Они будут использоваться для сжатия следующего frame. Сброс сеанса никогда не дает сбоя. - parameter: изменяет все parameter обратно на "default". При этом также удаляются любые ссылки на любой словарь или внешний производитель последовательностей. parameter можно изменять только между сеансами 2 (т. е. в настоящее время сжатие не происходит), в противном случае сброс не удастся, и function вернет значение ошибки (которое можно проверить с помощью ZSTD_isError()) - Оба: аналогично сбросу сеанса с последующим сбросом parameter.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L12253):**
+**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L14482):**
 
 ```lm2
 archive\zstd\CCtx_reset(input_cctx input_reset)
@@ -894,8 +944,10 @@ archive\zstd\CCtx_reset(input_cctx input_reset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `cparams` | `c.ZSTD_compressionParameters` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `cparams` | `ZSTD_compressionParameters` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compressionParameters cparams )
@@ -906,7 +958,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compres
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 В случае сбоя никакие parameter не обновляются.
 
-**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L12287):**
+**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L14516):**
 
 ```lm2
 archive\zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -924,8 +976,10 @@ archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `fparams` | `c.ZSTD_frameParameters` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `fparams` | `ZSTD_frameParameters` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_frameParameters fparams )
@@ -935,7 +989,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_framePa
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L12301):**
+**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L14530):**
 
 ```lm2
 archive\zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -953,9 +1007,11 @@ archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `param` | `c.ZSTD_cParameter` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `param` | `ZSTD_cParameter` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setParameter ( ZSTD_CCtx * cctx , ZSTD_cParameter param , int value )
@@ -985,7 +1041,7 @@ if (nbThreads > 1) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L12271):**
+**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L14500):**
 
 ```lm2
 archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1003,8 +1059,10 @@ archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * cctx , const ZSTD_CCtx_params * params )
@@ -1012,9 +1070,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * c
 
 Примените набор ZSTD_CCtx_params к context сжатия. Это можно сделать даже после начала сжатия, если nbWorkers==0, , это не повлияет, пока не будет начато новое сжатие. если nbWorkers>=1, новые parameter будут выбраны при следующем задании, с некоторыми ограничениями (windowLog, pledgedSrcSize, nbWorkers, jobSize,  и overlapLog не обновляются).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L12330):**
+**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14950):**
 
 ```lm2
 archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1032,8 +1090,10 @@ archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `params` | `c.ZSTD_parameters` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `params` | `ZSTD_parameters` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_parameters params )
@@ -1043,7 +1103,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_paramete
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L12315):**
+**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L14544):**
 
 ```lm2
 archive\zstd\CCtx_setParams(input_cctx input_params)
@@ -1061,8 +1121,10 @@ archive\zstd\CCtx_setParams(input_cctx input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setPledgedSrcSize ( ZSTD_CCtx * cctx , unsigned long long pledgedSrcSize )
@@ -1079,7 +1141,7 @@ ZSTD_CONTENTSIZE_UNKNOWN  — значение по умолчанию для л
 Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
 , вместо этого это значение автоматически переопределяется srcSize.
 
-**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L12469):**
+**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14991):**
 
 ```lm2
 archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1097,6 +1159,8 @@ archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_API size_t ZSTD_CStreamInSize ( void )
 ```
@@ -1108,7 +1172,7 @@ ZSTDLIB_API size_t ZSTD_CStreamInSize ( void )
 Нередко производительность тратится больше на интерфейс, чем на само сжатие.
 В этих случаях предпочтительнее использовать большие buffer, насколько это практически возможно, как для ввода, так и для вывода, чтобы уменьшить количество циклов туда и обратно.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1130,7 +1194,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L13325):**
+**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L15942):**
 
 ```lm2
 archive\zstd\CStreamInSize()
@@ -1148,13 +1212,15 @@ archive\zstd\CStreamInSize()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_API size_t ZSTD_CStreamOutSize ( void )
 ```
 
 <рекомендуемый размер output buffer. Гарантия успешной очистки хотя бы одного полного сжатого блока.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1176,7 +1242,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L13331):**
+**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L15948):**
 
 ```lm2
 archive\zstd\CStreamOutSize()
@@ -1194,9 +1260,11 @@ archive\zstd\CStreamOutSize()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `param` | `c.ZSTD_dParameter` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `param` | `ZSTD_dParameter` | — |
 | `value` | `@int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int * value )
@@ -1206,7 +1274,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dPara
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L12863):**
+**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L15092):**
 
 ```lm2
 archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1224,9 +1292,11 @@ archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1242,7 +1312,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * di
 Вместо этого используйте ZSTD_DCtx_loadDictionary_byReference() для ссылки на содержимое словаря.
 Примечание 3: используйте ZSTD_DCtx_loadDictionary_advanced(), чтобы контролировать загрузку и интерпретацию содержимого словаря.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L12949):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L15116):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -1260,11 +1330,13 @@ archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -1272,9 +1344,9 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const 
 
 Требуется v1.6.0+ То же, что и ZSTD_DCtx_loadDictionary(), но дает прямой контроль над тем, как загружать словарь (путем копирования? по ссылке?) и как его интерпретировать (автоматически? принудительный необработанный режим? только полный режим?).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L12925):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L15197):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -1292,9 +1364,11 @@ archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1302,9 +1376,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dct
 
 То же, что ZSTD_DCtx_loadDictionary(), но ссылается на содержимое `dict`, а не копирует его в `dctx`. Это экономит memory, если `dict` остается. Однако крайне важно, чтобы `dict` оставался доступным (и неизмененным) во время использования, поэтому он должен пережить распаковку.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L12959):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L15126):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -1322,8 +1396,10 @@ archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -1343,7 +1419,7 @@ memory для таблицы выделяется при первом вызов
 Специально: ссылка на NULL DDict означает "return to no-dictionary mode".
 Примечание. 2: DDict только что упоминается, срок его службы должен пережить его использование из DCtx.
 
-**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L12880):**
+**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L15319):**
 
 ```lm2
 archive\zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -1361,9 +1437,11 @@ archive\zstd\DCtx_refDDict(input_dctx input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize )
@@ -1383,7 +1461,7 @@ ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) сохраняет неиспол
 Используйте ZSTD_DCtx_refPrefix_advanced() для изменения dictMode (Экспериментальный раздел). Примечание 4: Ссылка на префикс необработанного содержимого практически не требует затрат ни процессора, ни memory.
 Полный словарь обходится дороже, так как требует построения таблиц.
 
-**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L12991):**
+**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15158):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1401,10 +1479,12 @@ archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `prefix` | `const_void_ptr` | — |
 | `prefixSize` | `size_t` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -1412,9 +1492,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , cons
 
 То же, что и ZSTD_DCtx_refPrefix(), но дает более точный контроль над интерпретацией содержимого префикса (автоматически? принудительный необработанный режим (по умолчанию)? только полный режим?). Префикс имеет такое же поведение одноразового использования и сброса, как описано в ZSTD_DCtx_refPrefix().
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L12905):**
+**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L15177):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1432,8 +1512,10 @@ archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `reset` | `c.ZSTD_ResetDirective` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `reset` | `ZSTD_ResetDirective` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective reset )
@@ -1443,7 +1525,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective rese
 
 **Результат:** : 0 или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L12829):**
+**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L15058):**
 
 ```lm2
 archive\zstd\DCtx_reset(input_dctx input_reset)
@@ -1461,14 +1543,14 @@ archive\zstd\DCtx_reset(input_dctx input_reset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `format` | `c.ZSTD_format_e` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `format` | `ZSTD_format_e` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) size_t`.
 
 **Форма вызова `ZSTD_DCtx_setFormat`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1484,8 +1566,10 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `maxWindowSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t maxWindowSize )
@@ -1495,7 +1579,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L13112):**
+**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15341):**
 
 ```lm2
 archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1513,9 +1597,11 @@ archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `param` | `c.ZSTD_dParameter` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `param` | `ZSTD_dParameter` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int value )
@@ -1525,7 +1611,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter p
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L12847):**
+**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L15076):**
 
 ```lm2
 archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1543,13 +1629,15 @@ archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_API size_t ZSTD_DStreamInSize ( void )
 ```
 
 <рекомендуемый размер input buffer
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1571,7 +1659,7 @@ static void decompressFile_orDie(const char* fname)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L13337):**
+**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L15954):**
 
 ```lm2
 archive\zstd\DStreamInSize()
@@ -1589,13 +1677,15 @@ archive\zstd\DStreamInSize()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 ```
 
 <рекомендуемый размер output buffer. Гарантия успешной очистки хотя бы одного полного блока при любых обстоятельствах.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1617,7 +1707,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L13344):**
+**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L15961):**
 
 ```lm2
 archive\zstd\DStreamOutSize()
@@ -1635,9 +1725,11 @@ archive\zstd\DStreamOutSize()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cPar` | `c.ZSTD_compressionParameters` | — |
-| `srcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `cPar` | `ZSTD_compressionParameters` | — |
+| `srcSize` | `ulonglong` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `ZSTD_compressionParameters`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compressionParameters cPar , unsigned long long srcSize , size_t dictSize )
@@ -1645,9 +1737,9 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compress
 
 Оптимизировать parameters для заданных `srcSize` и `dictSize`. Если `srcSize` неизвестен, используйте ZSTD_CONTENTSIZE_UNKNOWN. При отсутствии dictionary `dictSize` должен быть `0`. cPar может быть недопустимым: в возвращаемой @return struct все parameters ограничиваются допустимым range. Эта function никогда не завершается ошибкой (wide contract)
 
-**Native result:** `ZSTD_compressionParameters`.
+**Нативный результат:** `ZSTD_compressionParameters`.
 
-**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L11545):**
+**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L14158):**
 
 ```lm2
 archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1665,7 +1757,9 @@ archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParam` | `c.ZSTD_cParameter` | — |
+| `cParam` | `ZSTD_cParameter` | — |
+
+**Тип результата LMX:** `ZSTD_bounds`.
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
@@ -1677,7 +1771,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - нижняя и верхняя границы, оба включительно
 
-**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L11303):**
+**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L13802):**
 
 ```lm2
 archive\zstd\cParam_getBounds(input_cParam)
@@ -1695,7 +1789,9 @@ archive\zstd\cParam_getBounds(input_cParam)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `c.ZSTD_compressionParameters` | — |
+| `params` | `ZSTD_compressionParameters` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params )
@@ -1705,7 +1801,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params 
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError())
 
-**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L11329):**
+**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L13838):**
 
 ```lm2
 archive\zstd\checkCParams(input_params)
@@ -1725,9 +1821,11 @@ archive\zstd\checkCParams(input_params)
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -1757,7 +1855,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_compress`](../archive.lm2#L12197):**
+**Форма вызова [`ZSTD_compress`](../archive.lm2#L15729):**
 
 ```lm2
 archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -1775,11 +1873,13 @@ archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -1789,7 +1889,7 @@ ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCa
 
 **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_compress2`](../archive.lm2#L12704):**
+**Форма вызова [`ZSTD_compress2`](../archive.lm2#L14777):**
 
 ```lm2
 archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -1807,14 +1907,14 @@ archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_sr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin ( ZSTD_CCtx * cctx , int compressionLevel )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_compressBegin`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1830,11 +1930,11 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `params` | `c.ZSTD_parameters` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `params` | `ZSTD_parameters` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -1842,7 +1942,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 < pledgedSrcSize: если srcSize неизвестен во время инициализации, используйте ZSTD_CONTENTSIZE_UNKNOWN.
 
-**Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
 **Форма вызова `ZSTD_compressBegin_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1856,8 +1956,8 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -1865,7 +1965,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 < примечание: произойдет сбой, если cdict==NULL
 
-**Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_compressBegin_usingCDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1879,10 +1979,10 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_ZSTD_CCtx_const_0561fc1a9c` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_const_1e298ba293` | — |
-| `fParams` | `c.lmx_archives_zstd_ZSTD_frameParameters_const_88d9896050` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_const_06b6ef316a` | — |
+| `cctx` | `ZSTD_CCtx_ptr_const` | — |
+| `cdict` | `const_ZSTD_CDict_ptr_const` | — |
+| `fParams` | `ZSTD_frameParameters_const` | — |
+| `pledgedSrcSize` | `const_ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -1890,7 +1990,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 parameter сжатия уже установлены в cdict. pledgedSrcSize должен быть правильным. Если srcSize неизвестен, используйте макрос ZSTD_CONTENTSIZE_UNKNOWN.
 
-**Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
 **Форма вызова `ZSTD_compressBegin_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1904,8 +2004,8 @@ parameter сжатия уже установлены в cdict. pledgedSrcSize д
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
 
@@ -1913,7 +2013,7 @@ parameter сжатия уже установлены в cdict. pledgedSrcSize д
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingDict ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , int compressionLevel )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_compressBegin_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1929,17 +2029,17 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBlock ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_compressBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1957,13 +2057,15 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 |---|---|---|
 | `srcSize` | `size_t` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_API size_t ZSTD_compressBound ( size_t srcSize )
 ```
 
 < максимальный сжатый размер в худшем случае при однопроходном сценарии
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1985,7 +2087,7 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L13570):**
+**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L16300):**
 
 ```lm2
 archive\zstd\compressBound(input_srcSize)
@@ -2003,12 +2105,14 @@ archive\zstd\compressBound(input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -2016,9 +2120,9 @@ ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t ds
 
 То же, что и ZSTD_compress(), с использованием явного ZSTD_CCtx. Важно: чтобы отразить поведение `ZSTD_compress()`, эта function сжимает до запрошенного уровня сжатия __ignoring любой другой расширенный parameter__. Если какой-либо расширенный parameter был установлен с помощью расширенного API, все они будут сброшены. Остался только @compressionLevel.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L12630):**
+**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L14828):**
 
 ```lm2
 archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2036,17 +2140,17 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressContinue ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_compressContinue`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2062,17 +2166,17 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressEnd ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_compressEnd`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2088,13 +2192,15 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | — |
 | `inSeqsSize` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t inSeqsSize , const void * src , size_t srcSize )
@@ -2123,7 +2229,7 @@ ZSTD_c_repcodeResolution , что позволяет напрямую управ
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L12576):**
+**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L14909):**
 
 ```lm2
 archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -2141,15 +2247,17 @@ archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `inSeqs` | `@const_ZSTD_Sequence` | — |
 | `nbSequences` | `size_t` | — |
-| `literals` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `literals` | `const_void_ptr` | — |
 | `litSize` | `size_t` | — |
 | `litBufCapacity` | `size_t` | — |
 | `decompressedSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t nbSequences , const void * literals , size_t litSize , size_t litBufCapacity , size_t decompressedSize )
@@ -2159,7 +2267,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx ,
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L12607):**
+**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14882):**
 
 ```lm2
 archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -2177,9 +2285,11 @@ archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
-| `input` | `@c.ZSTD_inBuffer` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+| `input` | `@ZSTD_inBuffer` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -2187,9 +2297,9 @@ ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * o
 
 Альтернатива для ZSTD_compressStream2(zcs,output,input,ZSTD_e_continue). Примечание. return value отличается. ZSTD_compressStream() возвращает подсказку для следующего размера чтения (если оно не равно нулю и не является ошибкой). ZSTD_compressStream2() возвращает минимальное количество byte, оставшихся для сброса (если оно не равно нулю и не является ошибкой).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L12812):**
+**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L15041):**
 
 ```lm2
 archive\zstd\compressStream(input_zcs input_output input_input)
@@ -2207,10 +2317,12 @@ archive\zstd\compressStream(input_zcs input_output input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
-| `input` | `@c.ZSTD_inBuffer` | — |
-| `endOp` | `c.ZSTD_EndDirective` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+| `input` | `@ZSTD_inBuffer` | — |
+| `endOp` | `ZSTD_EndDirective` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * output , ZSTD_inBuffer * input , ZSTD_EndDirective endOp )
@@ -2218,7 +2330,7 @@ ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * ou
 
 Требуется v1.4.0+. Действует примерно так же, как ZSTD_compressStream, с дополнительным контролем в конечной директиве. - parameter сжатия помещаются в CCtx перед началом сжатия с помощью ZSTD_CCtx_set*() - parameter сжатия не могут быть изменены после начала сжатия (сохраните список исключений в многопоточном режиме) - вывод->pos должен быть <= dstCapacity, вход->pos должен быть <= srcSize - вывод->pos и ввод->pos будут обновлены. Они гарантированно останутся ниже соответствующего предела. - endOp должна быть допустимой директивой. - Если nbWorkers==0 (default), function блокируется: она завершает свою работу перед возвратом к вызывающей стороне. - Когда function nbWorkers>=1,  неблокируется: она копирует часть входных данных, распределяет задания по внутренним worker thread, сбрасывает на вывод все доступное, а затем немедленно возвращает, просто указывая, что остались некоторые данные, которые необходимо сбросить. Тем не менее, function гарантирует прогресс вперед: она вернется только после того, как прочитает или запишет хотя бы 1+ byte. - Исключение: если первый вызов запрашивает директиву ZSTD_e_end и предоставляет достаточно dstCapacity, function делегирует ZSTD_compress2(), которая всегда блокируется. - @return предоставляет минимальный объем данных, оставшихся для очистки из внутренних buffer, или error code, который можно проверить с помощью ZSTD_isError(). если @return != 0, очистка не завершена полностью, во внутренних buffer еще остались некоторые данные. Это полезно для ZSTD_e_flush, так как в этом случае необходимо больше сбросов для очистки всех buffer. Для ZSTD_e_end @return == 0, когда внутренние buffer полностью очищены и frame завершен. - после директивы ZSTD_e_end, если внутренний buffer не полностью очищен (@return != 0), разрешены только операции ZSTD_e_end или ZSTD_e_flush. Перед началом нового задания сжатия или изменением parameter сжатия необходимо полностью очистить внутренние buffer. - примечание: если операция завершается с ошибкой, @cctx может остаться в неопределенном состоянии. Следовательно, UB вызывает ZSTD_compressStream2() из ZSTD_compressStream() в таком состоянии. Для повторного использования после ошибки состояние должно быть сброшено, что можно сделать явно (ZSTD_CCtx_reset()) или иногда подразумевается method, запускающими новое задание сжатия (ZSTD_initCStream(), ZSTD_compressCCtx())
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -2240,7 +2352,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L12750):**
+**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L14728):**
 
 ```lm2
 archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2258,14 +2370,16 @@ archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
 | `dstPos` | `@size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `srcPos` | `@size_t` | — |
-| `endOp` | `c.ZSTD_EndDirective` | — |
+| `endOp` | `ZSTD_EndDirective` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos , ZSTD_EndDirective endOp )
@@ -2273,9 +2387,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , v
 
 То же, что ZSTD_compressStream2(), но использует в качестве argument только целочисленные type. Этот вариант может быть полезен для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L12730):**
+**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14935):**
 
 ```lm2
 archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2293,20 +2407,20 @@ archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `params` | `c.ZSTD_parameters` | — |
+| `params` | `ZSTD_parameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , ZSTD_parameters params )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_compress2" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_compress2" ) size_t`.
 
 **Форма вызова `ZSTD_compress_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2322,12 +2436,14 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict )
@@ -2335,7 +2451,7 @@ ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , si
 
 Сжатие с использованием переваренного словаря. Рекомендуется, когда один и тот же словарь используется несколько раз. Примечание. Уровень сжатия _определяется при создании словаря time_, а parameter frame жестко запрограммированы (dictID=да, contentSize=да, контрольная сумма=нет).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -2357,7 +2473,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L12681):**
+**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L14851):**
 
 ```lm2
 archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -2375,19 +2491,19 @@ archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
-| `fParams` | `c.ZSTD_frameParameters` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+| `fParams` | `ZSTD_frameParameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) size_t`.
 
 **Форма вызова `ZSTD_compress_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2403,14 +2519,16 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.ZSTD_CCtx` | — |
+| `ctx` | `@ZSTD_CCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , int compressionLevel )
@@ -2418,9 +2536,9 @@ ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size
 
 Сжатие на явном уровне сжатия с использованием словаря. Словарем может быть любой произвольный сегмент данных (также называемый префиксом) или buffer с указанной информацией (см. zdict.h). Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание 2: При `dict == NULL || dictSize < 8` словарь не используется.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L12658):**
+**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L14805):**
 
 ```lm2
 archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -2438,11 +2556,13 @@ archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src 
 
 Без аргументов.
 
+**Тип результата LMX:** `@ZSTD_CCtx`.
+
 ```c
 ZSTDLIB_API ZSTD_CCtx * ZSTD_createCCtx ( void )
 ```
 
-**Native result:** `ZSTD_CCtx *`.
+**Нативный результат:** `ZSTD_CCtx *`.
 
 **Фрагмент исходного примера:**
 
@@ -2464,7 +2584,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L13277):**
+**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L15894):**
 
 ```lm2
 archive\zstd\createCCtx()
@@ -2484,6 +2604,8 @@ archive\zstd\createCCtx()
 
 Без аргументов.
 
+**Тип результата LMX:** `@ZSTD_CCtx_params`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 ```
@@ -2492,9 +2614,9 @@ ZSTD_CCtx_params : Краткое руководство : - ZSTD_createCCtxPara
 
 Это можно использовать с ZSTD_estimateCCtxSize_advanced_usingCCtxParams() для статического выделения CCtx для однопоточного сжатия.
 
-**Native result:** `ZSTD_CCtx_params *`.
+**Нативный результат:** `ZSTD_CCtx_params *`.
 
-**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L13289):**
+**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L15906):**
 
 ```lm2
 archive\zstd\createCCtxParams()
@@ -2512,15 +2634,17 @@ archive\zstd\createCCtxParams()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_CCtx`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customMem )
 ```
 
-**Native result:** `ZSTD_CCtx *`.
+**Нативный результат:** `ZSTD_CCtx *`.
 
-**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L11339):**
+**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L13858):**
 
 ```lm2
 archive\zstd\createCCtx_advanced(input_customMem)
@@ -2540,9 +2664,11 @@ archive\zstd\createCCtx_advanced(input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2550,7 +2676,7 @@ ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dic
 
 При сжатии нескольких сообщений или блоков с использованием одного и того же словаря рекомендуется обрабатывать словарь только один раз, поскольку это дорогостоящая операция. ZSTD_createCDict() создаст состояние на основе словаря. Полученное состояние можно использовать для будущих операций сжатия с очень ограниченными затратами на запуск. ZSTD_CDict может быть создан один раз и использоваться несколькими thread одновременно, поскольку его использование доступно read-only. может быть выпущен после создания ZSTD_CDict, поскольку его содержимое копируется в CDict. Примечание 1: рассмотрите экспериментальную function `ZSTD_createCDict_byReference()`, если вы предпочитаете не дублировать контент @dictBuffer. Примечание 2: ZSTD_CDict может быть создан из пустого @dictBuffer, и в этом случае единственное, что он транспортирует, — это @compressionLevel. Это может быть полезно в конвейере, использующем исключительно ZSTD_compress_usingCDict(), ожидающем parameter ZSTD_CDict с любыми данными, в том числе без известного словаря.
 
-**Native result:** `ZSTD_CDict *`.
+**Нативный результат:** `ZSTD_CDict *`.
 
 **Фрагмент исходного примера:**
 
@@ -2572,7 +2698,7 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L11844):**
+**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L14424):**
 
 ```lm2
 archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -2590,20 +2716,22 @@ archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `cParams` | `c.ZSTD_compressionParameters` | — |
-| `customMem` | `c.ZSTD_customMem` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams , ZSTD_customMem customMem )
 ```
 
-**Native result:** `ZSTD_CDict *`.
+**Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L11805):**
+**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L14388):**
 
 ```lm2
 archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -2623,12 +2751,14 @@ archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `cctxParams` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
-| `customMem` | `c.ZSTD_customMem` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `cctxParams` | `@const_ZSTD_CCtx_params` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , const ZSTD_CCtx_params * cctxParams , ZSTD_customMem customMem )
@@ -2636,9 +2766,9 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict ,
 
 Этот API является временным и, как ожидается, изменится или исчезнет в будущем!
 
-**Native result:** `ZSTD_CDict *`.
+**Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L11826):**
+**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L14368):**
 
 ```lm2
 archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -2656,9 +2786,11 @@ archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `@ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2666,9 +2798,9 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dict
 
 Создание обобщенного словаря для сжатия. Содержимое словаря просто ссылается на него, а не дублируется. Как следствие, `dictBuffer` **должен** пережить CDict, а его содержимое должно оставаться неизменным на протяжении всего времени существования CDict. примечание: эквивалент ZSTD_createCDict_advanced(), с dictLoadMethod==ZSTD_dlm_byRef
 
-**Native result:** `ZSTD_CDict *`.
+**Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L11854):**
+**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L14434):**
 
 ```lm2
 archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -2686,13 +2818,15 @@ archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compr
 
 Без аргументов.
 
+**Тип результата LMX:** `@ZSTD_CStream`.
+
 ```c
 ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 ```
 
-**Native result:** `ZSTD_CStream *`.
+**Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L13297):**
+**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L15914):**
 
 ```lm2
 archive\zstd\createCStream()
@@ -2712,15 +2846,17 @@ archive\zstd\createCStream()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_CStream`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem customMem )
 ```
 
-**Native result:** `ZSTD_CStream *`.
+**Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L11348):**
+**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L13867):**
 
 ```lm2
 archive\zstd\createCStream_advanced(input_customMem)
@@ -2740,11 +2876,13 @@ archive\zstd\createCStream_advanced(input_customMem)
 
 Без аргументов.
 
+**Тип результата LMX:** `@ZSTD_DCtx`.
+
 ```c
 ZSTDLIB_API ZSTD_DCtx * ZSTD_createDCtx ( void )
 ```
 
-**Native result:** `ZSTD_DCtx *`.
+**Нативный результат:** `ZSTD_DCtx *`.
 
 **Фрагмент исходного примера:**
 
@@ -2766,7 +2904,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L13305):**
+**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L15922):**
 
 ```lm2
 archive\zstd\createDCtx()
@@ -2786,15 +2924,17 @@ archive\zstd\createDCtx()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_DCtx`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customMem )
 ```
 
-**Native result:** `ZSTD_DCtx *`.
+**Нативный результат:** `ZSTD_DCtx *`.
 
-**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L11357):**
+**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L13876):**
 
 ```lm2
 archive\zstd\createDCtx_advanced(input_customMem)
@@ -2814,8 +2954,10 @@ archive\zstd\createDCtx_advanced(input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `@ZSTD_DDict`.
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dictSize )
@@ -2823,7 +2965,7 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dic
 
 Создайте обработанный словарь, готовый начать операцию распаковки без задержки при запуске. dictBuffer можно освободить после создания DDict, поскольку его содержимое копируется внутри DDict.
 
-**Native result:** `ZSTD_DDict *`.
+**Нативный результат:** `ZSTD_DDict *`.
 
 **Фрагмент исходного примера:**
 
@@ -2845,7 +2987,7 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L11613):**
+**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L14193):**
 
 ```lm2
 archive\zstd\createDDict(input_dictBuffer input_dictSize)
@@ -2863,19 +3005,21 @@ archive\zstd\createDDict(input_dictBuffer input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `customMem` | `c.ZSTD_customMem` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_DDict`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_customMem customMem )
 ```
 
-**Native result:** `ZSTD_DDict *`.
+**Нативный результат:** `ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L11785):**
+**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L14406):**
 
 ```lm2
 archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -2895,8 +3039,10 @@ archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictBuffer` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `@ZSTD_DDict`.
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer , size_t dictSize )
@@ -2904,9 +3050,9 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer 
 
 Требуется v1.6.0+. Создайте готовый словарь, готовый начать операцию распаковки без задержки при запуске. Содержимое словаря имеет ссылку и поэтому остается в dictBuffer. Важно, чтобы dictBuffer переживал DDict, он должен оставаться доступным для чтения на протяжении всего времени существования DDict.
 
-**Native result:** `ZSTD_DDict *`.
+**Нативный результат:** `ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L11622):**
+**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L14202):**
 
 ```lm2
 archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -2924,13 +3070,15 @@ archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 
 Без аргументов.
 
+**Тип результата LMX:** `@ZSTD_DStream`.
+
 ```c
 ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 ```
 
-**Native result:** `ZSTD_DStream *`.
+**Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L13313):**
+**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L15930):**
 
 ```lm2
 archive\zstd\createDStream()
@@ -2950,15 +3098,17 @@ archive\zstd\createDStream()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `c.ZSTD_customMem` | — |
+| `customMem` | `ZSTD_customMem` | — |
+
+**Тип результата LMX:** `@ZSTD_DStream`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem customMem )
 ```
 
-**Native result:** `ZSTD_DStream *`.
+**Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L11366):**
+**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L13885):**
 
 ```lm2
 archive\zstd\createDStream_advanced(input_customMem)
@@ -2980,13 +3130,15 @@ archive\zstd\createDStream_advanced(input_customMem)
 |---|---|---|
 | `numThreads` | `size_t` | — |
 
+**Тип результата LMX:** `@ZSTD_threadPool`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 ```
 
-**Native result:** `ZSTD_threadPool *`.
+**Нативный результат:** `ZSTD_threadPool *`.
 
-**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L13539):**
+**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L16269):**
 
 ```lm2
 archive\zstd\createThreadPool(input_numThreads)
@@ -3006,7 +3158,9 @@ archive\zstd\createThreadPool(input_numThreads)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dParam` | `c.ZSTD_dParameter` | — |
+| `dParam` | `ZSTD_dParameter` | — |
+
+**Тип результата LMX:** `ZSTD_bounds`.
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
@@ -3018,7 +3172,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - как нижняя, так и верхняя границы включительно
 
-**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L11380):**
+**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L13909):**
 
 ```lm2
 archive\zstd\dParam_getBounds(input_dParam)
@@ -3036,8 +3190,10 @@ archive\zstd\dParam_getBounds(input_dParam)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `windowSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
-| `frameContentSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `windowSize` | `ulonglong` | — |
+| `frameContentSize` | `ulonglong` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windowSize , unsigned long long frameContentSize )
@@ -3045,9 +3201,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 < если размер содержимого фрейма неизвестен, введите frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L11506):**
+**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16321):**
 
 ```lm2
 archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -3067,8 +3223,10 @@ archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `compressedSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress ( void * dst , size_t dstCapacity , const void * src , size_t compressedSize )
@@ -3099,7 +3257,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_decompress`](../archive.lm2#L12174):**
+**Форма вызова [`ZSTD_decompress`](../archive.lm2#L15636):**
 
 ```lm2
 archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -3117,7 +3275,9 @@ archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
@@ -3125,9 +3285,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 
 Инициализируйте безбуферный декодер, чтобы начать новый frame без словаря. parameter декомпрессии необходимо настроить перед вызовом этой function. Вызовите эту function ZSTD_decompressBegin_usingDict() или ZSTD_decompressBegin_usingDDict() перед первым вызовом ZSTD_decompressContinue() для каждого frame, в том числе после ZSTD_DCtx_reset(). Используйте варианты использования словаря, когда фрейму требуется словарь.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L13442):**
+**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L16059):**
 
 ```lm2
 archive\zstd\decompressBegin(input_dctx)
@@ -3145,16 +3305,18 @@ archive\zstd\decompressBegin(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L12886):**
+**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15325):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -3174,17 +3336,19 @@ archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L12966):**
+**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L15133):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -3204,17 +3368,17 @@ archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_decompressBlock ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_decompressBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -3230,8 +3394,10 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_decompressBound ( const void * src , size_t srcSize )
@@ -3248,7 +3414,7 @@ note 2 : верхняя граница является точной, когда
 примечание 3: если field размера в распакованном виде недоступно, верхняя граница для этого frame рассчитывается по формуле:
 верхняя граница = # блоков * мин(128 KB, Window_Size)
 
-**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L11679):**
+**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L14316):**
 
 ```lm2
 archive\zstd\decompressBound(input_src input_srcSize)
@@ -3266,11 +3432,13 @@ archive\zstd\decompressBound(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | Должен точно совпадать с ожидаемым числом bytes (см. ZSTD_nextSrcSizeToDecompress()). |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3278,9 +3446,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * ds
 
 Декодируйте следующую часть frame, инициализированного с помощью ZSTD_decompressBegin() или одного из его вариантов использования словаря. Эта function не инициализирует декодер. После завершения frame или сброса сеанса снова инициализируйте декодер, прежде чем вызывать эту function для нового frame.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L13037):**
+**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L15218):**
 
 ```lm2
 archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3298,11 +3466,13 @@ archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3310,9 +3480,9 @@ ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t 
 
 То же, что и ZSTD_decompress(), требует выделенного ZSTD_DCtx. Совместим с липкими parameter (см. ниже). Сначала сбрасывается сеанс потоковой передачи @dctx, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). См. ZSTD_DCtx_refPrefix(), чтобы узнать о влиянии на ссылочный префикс.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L13049):**
+**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L15230):**
 
 ```lm2
 archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3330,9 +3500,11 @@ archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
-| `input` | `@c.ZSTD_inBuffer` | — |
+| `zds` | `@ZSTD_DStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+| `input` | `@ZSTD_inBuffer` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressStream ( ZSTD_DStream * zds , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -3368,7 +3540,7 @@ if (isEmpty) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L13138):**
+**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L15367):**
 
 ```lm2
 archive\zstd\decompressStream(input_zds input_output input_input)
@@ -3386,13 +3558,15 @@ archive\zstd\decompressStream(input_zds input_output input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
 | `dstPos` | `@size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 | `srcPos` | `@size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos )
@@ -3400,9 +3574,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , 
 
 То же, что ZSTD_decompressStream(), но использует в качестве argument только целочисленные type. Это может быть полезно для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L13096):**
+**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15302):**
 
 ```lm2
 archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -3420,12 +3594,14 @@ archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_DDict * ddict )
@@ -3433,7 +3609,7 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , 
 
 Распаковка с использованием переваренного словаря. Рекомендуется, когда один и тот же словарь используется несколько раз. Использует предоставленный DDict независимо от словарей, на которые есть ссылки в dctx. Сначала сбрасывается сеанс потоковой передачи @dctx, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -3455,7 +3631,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L13072):**
+**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L15278):**
 
 ```lm2
 archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -3473,13 +3649,15 @@ archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize )
@@ -3487,9 +3665,9 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , s
 
 Распаковка с использованием известного словаря. Словарь должен быть идентичен тому, который использовался при сжатии. Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание. При `dict == NULL || dictSize < 8` словарь не используется. Примечание. Сначала сеанс потоковой передачи @dctx сбрасывается, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L13016):**
+**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L15255):**
 
 ```lm2
 archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -3507,8 +3685,10 @@ archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | Сжатый frame(ы) |
+| `src` | `const_void_ptr` | Сжатый frame(ы) |
 | `srcSize` | `size_t` | Размер сжатого frame(ов) |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t srcSize )
@@ -3531,7 +3711,7 @@ v v v
 
 **Результат:** Запас декомпрессии или ошибка, которую можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L11725):**
+**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L14254):**
 
 ```lm2
 archive\zstd\decompressionMargin(input_src input_srcSize)
@@ -3549,15 +3729,17 @@ archive\zstd\decompressionMargin(input_src input_srcSize)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 ```
 
 < уровень сжатия по умолчанию, указанный ZSTD_CLEVEL_DEFAULT, требует v1.5.0+
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L13248):**
+**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L15865):**
 
 ```lm2
 archive\zstd\defaultCLevel()
@@ -3575,8 +3757,10 @@ archive\zstd\defaultCLevel()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -3584,9 +3768,9 @@ ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output
 
 Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_end).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_endStream`](../archive.lm2#L12788):**
+**Форма вызова [`ZSTD_endStream`](../archive.lm2#L15017):**
 
 ```lm2
 archive\zstd\endStream(input_zcs input_output)
@@ -3606,6 +3790,8 @@ archive\zstd\endStream(input_zcs input_output)
 |---|---|---|
 | `maxCompressionLevel` | `int` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
 ```
@@ -3624,9 +3810,9 @@ ZSTD_estimateCCtxSize() предоставит достаточно большо
 Примечание. Поддерживается только однопоточное сжатие.
 ZSTD_estimateCCtxSize_usingCCtxParams() вернет error code, если ZSTD_c_nbWorkers >= 1.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L11519):**
+**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L14132):**
 
 ```lm2
 archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -3644,15 +3830,17 @@ archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L11414):**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L16143):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -3672,15 +3860,17 @@ archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionParameters cParams )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L11313):**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13822):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -3703,15 +3893,17 @@ archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compressionLevel )
 ```
 
 ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() будет делать ставку на то, что размер src равен "small", а содержимое копируется, например ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() , что позволяет точно контролировать parameter сжатия, например ZSTD_createCDict_advanced(). Эти оценки возвращают error code, если dictSize слишком велик. Проверьте результат с помощью ZSTD_isError(). Примечание. Словари, созданные по ссылке (`ZSTD_dlm_byRef`), логически меньше.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L13229):**
+**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L15846):**
 
 ```lm2
 archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -3730,16 +3922,18 @@ archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictSize` | `size_t` | — |
-| `cParams` | `c.ZSTD_compressionParameters` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZSTD_compressionParameters cParams , ZSTD_dictLoadMethod_e dictLoadMethod )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L13201):**
+**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15818):**
 
 ```lm2
 archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -3761,6 +3955,8 @@ archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictL
 |---|---|---|
 | `maxCompressionLevel` | `int` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 ```
@@ -3772,9 +3968,9 @@ ZSTD_estimateCStreamSize() предоставит достаточно боль�
 Примечание: если потоковая передача инициализируется с помощью function ZSTD_init?Stream_usingDict(), будет создан внутренний ?Dict, дополнительный размер которого здесь не оценивается.
 В этом случае общий размер можно получить, добавив ZSTD_estimate?DictSize.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L11528):**
+**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L14141):**
 
 ```lm2
 archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -3792,15 +3988,17 @@ archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `params` | `@const_ZSTD_CCtx_params` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L11419):**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L16148):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -3820,15 +4018,17 @@ archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `cParams` | `ZSTD_compressionParameters` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressionParameters cParams )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L11318):**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13827):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -3848,13 +4048,15 @@ archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L13349):**
+**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L15966):**
 
 ```lm2
 archive\zstd\estimateDCtxSize()
@@ -3875,15 +4077,17 @@ archive\zstd\estimateDCtxSize()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L13213):**
+**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L15830):**
 
 ```lm2
 archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -3905,13 +4109,15 @@ archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 |---|---|---|
 | `maxWindowSize` | `size_t` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L13530):**
+**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L16260):**
 
 ```lm2
 archive\zstd\estimateDStreamSize(input_maxWindowSize)
@@ -3931,16 +4137,18 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src , size_t srcSize )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L11731):**
+**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14260):**
 
 ```lm2
 archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -3960,8 +4168,10 @@ archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_findDecompressedSize ( const void * src , size_t srcSize )
@@ -3983,7 +4193,7 @@ note 2 : распакованный размер всегда присутств
 Каждое приложение может устанавливать свои собственные ограничения.
 Примечание. 5 : ZSTD_findDecompressedSize  обрабатывает несколько frame, поэтому он должен пройти через вход, чтобы прочитать каждый содержащийся заголовок frame.  Это быстро, поскольку большая часть данных пропускается, однако это означает, что все данные frame должны присутствовать и действительны.
 
-**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L11699):**
+**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L14336):**
 
 ```lm2
 archive\zstd\findDecompressedSize(input_src input_srcSize)
@@ -4001,8 +4211,10 @@ archive\zstd\findDecompressedSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcSize )
@@ -4013,7 +4225,7 @@ ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcS
 **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
 Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
-**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L11744):**
+**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14273):**
 
 ```lm2
 archive\zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -4031,8 +4243,10 @@ archive\zstd\findFrameCompressedSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `output` | `@c.ZSTD_outBuffer` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `output` | `@ZSTD_outBuffer` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -4040,9 +4254,9 @@ ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * outp
 
 Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_flush).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L12795):**
+**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L15024):**
 
 ```lm2
 archive\zstd\flushStream(input_zcs input_output)
@@ -4060,8 +4274,10 @@ archive\zstd\flushStream(input_zcs input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSize )
@@ -4071,7 +4287,7 @@ srcSize должен быть достаточно большим, то есть
 
 **Результат:** : размер заголовка frame или error code (если srcSize слишком мал)
 
-**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L11752):**
+**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L14281):**
 
 ```lm2
 archive\zstd\frameHeaderSize(input_src input_srcSize)
@@ -4089,7 +4305,9 @@ archive\zstd\frameHeaderSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )
@@ -4097,7 +4315,7 @@ ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )
 
 совместим с pointer NULL
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -4119,7 +4337,7 @@ static char* createOutFilename_orDie(const char* filename)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L13369):**
+**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L15986):**
 
 ```lm2
 archive\zstd\freeCCtx(input_cctx)
@@ -4137,7 +4355,9 @@ archive\zstd\freeCCtx(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@c.ZSTD_CCtx_params` | — |
+| `params` | `@ZSTD_CCtx_params` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
@@ -4145,9 +4365,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 
 принять pointer NULL
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L13397):**
+**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L16014):**
 
 ```lm2
 archive\zstd\freeCCtxParams(input_params)
@@ -4165,7 +4385,9 @@ archive\zstd\freeCCtxParams(input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `CDict` | `@c.ZSTD_CDict` | — |
+| `CDict` | `@ZSTD_CDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
@@ -4173,7 +4395,7 @@ ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
 
 function освобождает memory, выделенную ZSTD_createCDict(). Если передается pointer NULL, никакая операция не выполняется.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -4191,7 +4413,7 @@ function освобождает memory, выделенную ZSTD_createCDict().
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L13408):**
+**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L16025):**
 
 ```lm2
 archive\zstd\freeCDict(input_CDict)
@@ -4209,7 +4431,9 @@ archive\zstd\freeCDict(input_CDict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
@@ -4217,9 +4441,9 @@ ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 
 принять pointer NULL
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L13419):**
+**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L16036):**
 
 ```lm2
 archive\zstd\freeCStream(input_zcs)
@@ -4237,7 +4461,9 @@ archive\zstd\freeCStream(input_zcs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )
@@ -4245,7 +4471,7 @@ ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )
 
 принять pointer NULL
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -4267,7 +4493,7 @@ int main(int argc, const char** argv)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L13448):**
+**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L16065):**
 
 ```lm2
 archive\zstd\freeDCtx(input_dctx)
@@ -4285,7 +4511,9 @@ archive\zstd\freeDCtx(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `@c.ZSTD_DDict` | — |
+| `ddict` | `@ZSTD_DDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
@@ -4293,7 +4521,7 @@ ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
 
 function освобождает memory, выделенную с помощью ZSTD_createDDict(). Если передается pointer NULL, никакая операция не выполняется.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -4311,7 +4539,7 @@ function освобождает memory, выделенную с помощью Z
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L13464):**
+**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L16081):**
 
 ```lm2
 archive\zstd\freeDDict(input_ddict)
@@ -4329,7 +4557,9 @@ archive\zstd\freeDDict(input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
+| `zds` | `@ZSTD_DStream` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
@@ -4337,9 +4567,9 @@ ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 
 принять pointer NULL
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L13475):**
+**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L16092):**
 
 ```lm2
 archive\zstd\freeDStream(input_zds)
@@ -4357,7 +4587,7 @@ archive\zstd\freeDStream(input_zds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.ZSTD_threadPool` | — |
+| `pool` | `@ZSTD_threadPool` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
@@ -4365,9 +4595,9 @@ ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 
 принять pointer NULL
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L13492):**
+**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L16109):**
 
 ```lm2
 archive\zstd\freeThreadPool(input_pool)
@@ -4385,17 +4615,17 @@ archive\zstd\freeThreadPool(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zc` | `@c.ZSTD_CCtx` | Compression context для ZSTD_compress2(). Установите на нём необходимые параметры compression. |
-| `outSeqs` | `@c.ZSTD_Sequence` | Выходной buffer sequences размером `outSeqsSize` |
+| `zc` | `@ZSTD_CCtx` | Compression context для ZSTD_compress2(). Установите на нём необходимые параметры compression. |
+| `outSeqs` | `@ZSTD_Sequence` | Выходной buffer sequences размером `outSeqsSize` |
 | `outSeqsCapacity` | `size_t` | Размер выходного buffer sequences. ZSTD_sequenceBound(srcSize) задаёт верхнюю границу числа sequences, которые могут быть созданы. |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | Source buffer размером `srcSize.`, из которого создаются sequences. |
+| `src` | `const_void_ptr` | Source buffer размером `srcSize.`, из которого создаются sequences. |
 | `srcSize` | `size_t` | Размер source buffer. |
 
 ```c
 ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) ZSTDLIB_STATIC_API size_t ZSTD_generateSequences ( ZSTD_CCtx * zc , ZSTD_Sequence * outSeqs , size_t outSeqsCapacity , const void * src , size_t srcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) size_t`.
 
 **Форма вызова `ZSTD_generateSequences`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4409,13 +4639,13 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_getBlockSize ( const ZSTD_CCtx * cctx )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_getBlockSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4432,8 +4662,10 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `compressionLevel` | `int` | — |
-| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `estimatedSrcSize` | `ulonglong` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `ZSTD_compressionParameters`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4442,7 +4674,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Результат:** structure ZSTD_compressionParameters для выбранного уровня сжатия и расчетное значение srcSize.
 `estimatedSrcSize`  не являются обязательными, выберите 0, если неизвестно.
 
-**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L11870):**
+**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L14450):**
 
 ```lm2
 archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -4460,14 +4692,14 @@ archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dict
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned long long ZSTD_getDecompressedSize ( const void * src , size_t srcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) unsigned long long`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) unsigned long long`.
 
 **Форма вызова `ZSTD_getDecompressedSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4483,7 +4715,9 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
@@ -4491,9 +4725,9 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 
 Требуется версия 1.5.0+. Предоставляет dictID словаря, загруженного в `cdict`. Если @return == 0, словарь не соответствует спецификации Zstandard или пуст. Несовместимые словари по-прежнему можно загружать, но как словари только по содержанию.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L11441):**
+**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L16170):**
 
 ```lm2
 archive\zstd\getDictID_fromCDict(input_cdict)
@@ -4511,7 +4745,9 @@ archive\zstd\getDictID_fromCDict(input_cdict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )
@@ -4519,7 +4755,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )
 
 Требуется версия 1.4.0+. Предоставляет dictID словаря, загруженного в `ddict`. Если @return == 0, словарь не соответствует спецификации Zstandard или пуст. Несовместимые словари по-прежнему можно загружать, но как словари только по содержанию.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -4541,7 +4777,7 @@ CHECK(actualDictID == expectedDictID,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L11483):**
+**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16212):**
 
 ```lm2
 archive\zstd\getDictID_fromDDict(input_ddict)
@@ -4559,8 +4795,10 @@ archive\zstd\getDictID_fromDDict(input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSize )
@@ -4568,9 +4806,9 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSi
 
 Требуется версия 1.4.0+. Предоставляет dictID, хранящийся в словаре. если @return == 0, словарь не соответствует спецификации Zstandard. Его по-прежнему можно загрузить, но как словарь только для содержимого.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L11659):**
+**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L14239):**
 
 ```lm2
 archive\zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -4588,8 +4826,10 @@ archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSize )
@@ -4597,7 +4837,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSiz
 
 Требуется версия 1.4.0+. Предоставляет dictID, необходимый для распаковки frame, хранящегося в `src`. Если @return == 0, dictID не может быть декодирован. Это может произойти по одной из следующих причин: - Для декодирования frame не требуется словарь (наиболее распространенный случай). - Рама была построена без намеренного удаления dictID. Какой бы словарь ни был необходим, это скрытая часть информации. Примечание. Этот вариант использования также имеет место при использовании несовместимого словаря. - `srcSize` слишком мал, и в результате заголовок frame не удалось декодировать (возможно только при `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - Это не фрейм Zstandard. При определении точной причины сбоя можно использовать ZSTD_getFrameHeader(), который предоставит более точный error code.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Фрагмент исходного примера:**
 
@@ -4619,7 +4859,7 @@ CHECK(actualDictID == expectedDictID,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L11767):**
+**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14296):**
 
 ```lm2
 archive\zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -4639,15 +4879,17 @@ archive\zstd\getDictID_fromFrame(input_src input_srcSize)
 |---|---|---|
 | `functionResult` | `size_t` | — |
 
+**Тип результата LMX:** `ZSTD_ErrorCode`.
+
 ```c
 ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 ```
 
 преобразовать результат в error code, который можно сравнить со списком перечисления ошибок
 
-**Native result:** `ZSTD_ErrorCode`.
+**Нативный результат:** `ZSTD_ErrorCode`.
 
-**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L13521):**
+**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L16251):**
 
 ```lm2
 archive\zstd\getErrorCode(input_functionResult)
@@ -4667,15 +4909,17 @@ archive\zstd\getErrorCode(input_functionResult)
 |---|---|---|
 | `result` | `size_t` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 ```
 
 < предоставляет читаемую string из результата function
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L13549):**
+**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L16279):**
 
 ```lm2
 archive\zstd\getErrorName(input_result)
@@ -4693,7 +4937,9 @@ archive\zstd\getErrorName(input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.ZSTD_ErrorCode` | — |
+| `code` | `ZSTD_ErrorCode` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
@@ -4701,9 +4947,9 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 < То же, что ZSTD_getErrorName, но с использованием argument перечисления `ZSTD_ErrorCode`.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L11289):**
+**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L13738):**
 
 ```lm2
 archive\zstd\getErrorString(input_code)
@@ -4721,8 +4967,10 @@ archive\zstd\getErrorString(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | pointer на начало frame, закодированного ZSTD. |
+| `src` | `const_void_ptr` | pointer на начало frame, закодированного ZSTD. |
 | `srcSize` | `size_t` | Размер buffer, на который указывает `src.`. Он должен быть не меньше заголовка frame. Достаточно любого значения, большего или равного `ZSTD_frameHeaderSize_max`. |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 ZSTDLIB_API unsigned long long ZSTD_getFrameContentSize ( const void * src , size_t srcSize )
@@ -4764,7 +5012,7 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L11710):**
+**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L14347):**
 
 ```lm2
 archive\zstd\getFrameContentSize(input_src input_srcSize)
@@ -4782,9 +5030,11 @@ archive\zstd\getFrameContentSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize )
@@ -4795,7 +5045,7 @@ ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void 
 **Результат:** : 0 => заголовок заполнен, `zfhPtr` заполнен правильно,
 >0 => `srcSize`  слишком мал, @return value — это желаемая сумма `srcSize`, `zfhPtr` не заполнен или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L13155):**
+**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L15384):**
 
 ```lm2
 archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -4813,10 +5063,12 @@ archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zfhPtr` | `@ZSTD_FrameHeader` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `format` | `c.ZSTD_format_e` | — |
+| `format` | `ZSTD_format_e` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize , ZSTD_format_e format )
@@ -4824,9 +5076,9 @@ ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhP
 
 то же, что ZSTD_getFrameHeader(), с добавленной возможностью выбора format (например, ZSTD_f_zstd1_magicless)
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L13172):**
+**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15401):**
 
 ```lm2
 archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -4844,7 +5096,9 @@ archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
+
+**Тип результата LMX:** `ZSTD_frameProgression`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_CCtx * cctx )
@@ -4852,9 +5106,9 @@ ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_C
 
 сообщает, сколько данных было принято (прочитано из ввода), использовано (ввод фактически сжат) и произведено (выведено) для текущего frame. Примечание. (принято-потреблено) — это объем входных данных, буферизованных во внутренней буферизации, но еще не сжатых. Агрегирует прогресс внутри активных worker thread.
 
-**Native result:** `ZSTD_frameProgression`.
+**Нативный результат:** `ZSTD_frameProgression`.
 
-**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L11393):**
+**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L16122):**
 
 ```lm2
 archive\zstd\getFrameProgression(input_cctx)
@@ -4873,8 +5127,10 @@ archive\zstd\getFrameProgression(input_cctx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `compressionLevel` | `int` | — |
-| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `estimatedSrcSize` | `ulonglong` | — |
 | `dictSize` | `size_t` | — |
+
+**Тип результата LMX:** `ZSTD_parameters`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4882,9 +5138,9 @@ ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsig
 
 то же, что ZSTD_getCParams(), но @return полный object `ZSTD_parameters` вместо подкомпонента `ZSTD_compressionParameters`. Все field `ZSTD_frameParameters` установлены по умолчанию: contentSize=1, checksum=0, noDictID=0.
 
-**Native result:** `ZSTD_parameters`.
+**Нативный результат:** `ZSTD_parameters`.
 
-**Форма вызова [`ZSTD_getParams`](../archive.lm2#L11886):**
+**Форма вызова [`ZSTD_getParams`](../archive.lm2#L14466):**
 
 ```lm2
 archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -4902,8 +5158,10 @@ archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictS
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
+| `zcs` | `@ZSTD_CStream` | — |
 | `compressionLevel` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel )
@@ -4916,9 +5174,9 @@ ZSTD_CCtx_refCDict(zcs, NULL); // очищаем словарь (если ест
 
 Обратите внимание, что ZSTD_initCStream() очищает любой ранее установленный словарь. Используйте новый API для сжатия со словарем.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L12775):**
+**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L15004):**
 
 ```lm2
 archive\zstd\initCStream(input_zcs input_compressionLevel)
@@ -4936,17 +5194,17 @@ archive\zstd\initCStream(input_zcs input_compressionLevel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `params` | `c.ZSTD_parameters` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `params` | `ZSTD_parameters` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initCStream_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4962,15 +5220,15 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
+| `zcs` | `@ZSTD_CStream` | — |
 | `compressionLevel` | `int` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initCStream_srcSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4986,14 +5244,14 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initCStream_usingCDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5009,16 +5267,16 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
-| `fParams` | `c.ZSTD_frameParameters` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+| `fParams` | `ZSTD_frameParameters` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initCStream_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5034,8 +5292,8 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 | `compressionLevel` | `int` | — |
 
@@ -5043,7 +5301,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingDict ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , int compressionLevel )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initCStream_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5059,7 +5317,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
+| `zds` | `@ZSTD_DStream` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
@@ -5071,9 +5331,9 @@ ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
 ZSTD_DCtx_reset(здс, ZSTD_reset_session_only);
 ZSTD_DCtx_refDDict(zds, NULL);
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L13482):**
+**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L16099):**
 
 ```lm2
 archive\zstd\initDStream(input_zds)
@@ -5091,14 +5351,14 @@ archive\zstd\initDStream(input_zds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `zds` | `@ZSTD_DStream` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDDict ( ZSTD_DStream * zds , const ZSTD_DDict * ddict )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initDStream_usingDDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5114,15 +5374,15 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `zds` | `@ZSTD_DStream` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDict ( ZSTD_DStream * zds , const void * dict , size_t dictSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_initDStream_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5140,6 +5400,8 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 |---|---|---|
 | `workspace` | `@` | Область memory, в которую будет помещен object. |
 | `workspaceSize` | `size_t` | Используйте ZSTD_estimate*Size(), чтобы определить |
+
+**Тип результата LMX:** `@ZSTD_CCtx`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_initStaticCCtx ( void * workspace , size_t workspaceSize )
@@ -5159,7 +5421,7 @@ ZSTD_initCStream_usingDict()  или ZSTD_initDStream_usingDict().
 Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью.
 Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
-**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L11910):**
+**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L15440):**
 
 ```lm2
 archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -5179,19 +5441,21 @@ archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 |---|---|---|
 | `workspace` | `@` | Область memory для размещения dictionary. Заданный pointer должен иметь выравнивание 8-bytes. Область должна существовать всё время использования dictionary. |
 | `workspaceSize` | `size_t` | Используйте ZSTD_estimateCDictSize(), чтобы определить необходимый размер workspace. |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
-| `cParams` | `c.ZSTD_compressionParameters` | Используйте ZSTD_getCParams() для преобразования compression level в соответствующие cParams. |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+| `cParams` | `ZSTD_compressionParameters` | Используйте ZSTD_getCParams() для преобразования compression level в соответствующие cParams. |
+
+**Тип результата LMX:** `@const_ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams )
 ```
 
-**Native result:** `const ZSTD_CDict *`.
+**Нативный результат:** `const ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L12132):**
+**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L15660):**
 
 ```lm2
 archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -5212,15 +5476,17 @@ archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict inpu
 | `workspace` | `@` | Область memory, в которую будет помещен object. |
 | `workspaceSize` | `size_t` | Используйте ZSTD_estimate*Size(), чтобы определить |
 
+**Тип результата LMX:** `@ZSTD_CStream`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , size_t workspaceSize )
 ```
 
 < то же, что ZSTD_initStaticCCtx()
 
-**Native result:** `ZSTD_CStream *`.
+**Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L11922):**
+**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L15452):**
 
 ```lm2
 archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -5241,13 +5507,15 @@ archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 | `workspace` | `@` | — |
 | `workspaceSize` | `size_t` | — |
 
+**Тип результата LMX:** `@ZSTD_DCtx`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t workspaceSize )
 ```
 
-**Native result:** `ZSTD_DCtx *`.
+**Нативный результат:** `ZSTD_DCtx *`.
 
-**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L11933):**
+**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L15463):**
 
 ```lm2
 archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -5269,18 +5537,20 @@ archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 |---|---|---|
 | `workspace` | `@` | — |
 | `workspaceSize` | `size_t` | — |
-| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dict` | `const_void_ptr` | — |
 | `dictSize` | `size_t` | — |
-| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
-| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `ZSTD_dictContentType_e` | — |
+
+**Тип результата LMX:** `@const_ZSTD_DDict`.
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
 ```
 
-**Native result:** `const ZSTD_DDict *`.
+**Нативный результат:** `const ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L12152):**
+**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L15680):**
 
 ```lm2
 archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -5303,15 +5573,17 @@ archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict inpu
 | `workspace` | `@` | — |
 | `workspaceSize` | `size_t` | — |
 
+**Тип результата LMX:** `@ZSTD_DStream`.
+
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , size_t workspaceSize )
 ```
 
 < то же, что ZSTD_initStaticDCtx()
 
-**Native result:** `ZSTD_DStream *`.
+**Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L11945):**
+**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L15475):**
 
 ```lm2
 archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -5329,8 +5601,8 @@ archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
-| `blockStart` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+| `blockStart` | `const_void_ptr` | — |
 | `blockSize` | `size_t` | — |
 
 ```c
@@ -5339,7 +5611,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 < вставить несжатый блок в историю `dctx`. Полезно для декомпрессии нескольких блоков.
 
-**Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
 **Форма вызова `ZSTD_insertBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5353,15 +5625,17 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 ```
 
 Возвращает 1, если библиотека собрана с использованием стандартных flag компиляции и участвует в гарантиях детерминизма с другими сборками той же версии. Если эта function возвращает 0, это означает, что библиотека была скомпилирована с нестандартными flag компиляции, которые изменяют выходные данные компрессора. В основном это используется для набора тестов детерминизма Zstd, который запускается только тогда, когда эта function возвращает 1.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L13257):**
+**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L15874):**
 
 ```lm2
 archive\zstd\isDeterministicBuild()
@@ -5380,6 +5654,8 @@ archive\zstd\isDeterministicBuild()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `result` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_API unsigned ZSTD_isError ( size_t result )
@@ -5409,7 +5685,7 @@ if (nbThreads > 1) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова [`ZSTD_isError`](../archive.lm2#L13560):**
+**Форма вызова [`ZSTD_isError`](../archive.lm2#L16290):**
 
 ```lm2
 archive\zstd\isError(input_result)
@@ -5427,8 +5703,10 @@ archive\zstd\isError(input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
@@ -5436,9 +5714,9 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 
 Сообщает, начинается ли содержимое `buffer` с допустимым идентификатором frame. Примечание. Идентификатор frame — это 4 byte. Если `size < 4`, @return всегда будет 0. Примечание 2: Идентификаторы устаревших frame считаются действительными только в том случае, если включена поддержка устаревших версий. Примечание 3: Идентификаторы frame с возможностью пропуска считаются действительными.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L11593):**
+**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L14173):**
 
 ```lm2
 archive\zstd\isFrame(input_buffer input_size)
@@ -5456,8 +5734,10 @@ archive\zstd\isFrame(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t size )
@@ -5465,9 +5745,9 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t
 
 Сообщает, начинается ли содержимое `buffer` с допустимого идентификатора frame для пропускаемого frame.
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L11600):**
+**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L14180):**
 
 ```lm2
 archive\zstd\isSkippableFrame(input_buffer input_size)
@@ -5485,15 +5765,17 @@ archive\zstd\isSkippableFrame(input_buffer input_size)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_maxCLevel ( void )
 ```
 
 < максимально доступный уровень сжатия
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L13263):**
+**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L15880):**
 
 ```lm2
 archive\zstd\maxCLevel()
@@ -5511,8 +5793,10 @@ archive\zstd\maxCLevel()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sequences` | `@c.ZSTD_Sequence` | — |
+| `sequences` | `@ZSTD_Sequence` | — |
 | `seqsSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences , size_t seqsSize )
@@ -5526,7 +5810,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences 
 
 **Результат:** : количество последовательностей, оставшихся после слияния
 
-**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L13187):**
+**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15416):**
 
 ```lm2
 archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -5544,15 +5828,17 @@ archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 ZSTDLIB_API int ZSTD_minCLevel ( void )
 ```
 
 < минимально допустимый уровень отрицательного сжатия, требуется v1.4.0+
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L13269):**
+**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L15886):**
 
 ```lm2
 archive\zstd\minCLevel()
@@ -5570,15 +5856,17 @@ archive\zstd\minCLevel()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**Тип результата LMX:** `ZSTD_nextInputType_e`.
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 ```
 
-**Native result:** `ZSTD_nextInputType_e`.
+**Нативный результат:** `ZSTD_nextInputType_e`.
 
-**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L13429):**
+**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L16046):**
 
 ```lm2
 archive\zstd\nextInputType(input_dctx)
@@ -5598,15 +5886,17 @@ archive\zstd\nextInputType(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dctx` | `@ZSTD_DCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L13453):**
+**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L16070):**
 
 ```lm2
 archive\zstd\nextSrcSizeToDecompress(input_dctx)
@@ -5628,9 +5918,11 @@ archive\zstd\nextSrcSizeToDecompress(input_dctx)
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `magicVariant` | `@unsigned` | Получает вариант magicVariant, заданный при записи кадра: magicNumber − ZSTD_MAGIC_SKIPPABLE_START. Допускается NULL, если вызывающей стороне это значение не нужно. |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `magicVariant` | `@uint` | Получает вариант magicVariant, заданный при записи кадра: magicNumber − ZSTD_MAGIC_SKIPPABLE_START. Допускается NULL, если вызывающей стороне это значение не нужно. |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapacity , unsigned * magicVariant , const void * src , size_t srcSize )
@@ -5645,7 +5937,7 @@ parameter @magicVariant получит magicVariant, который был пр�
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L12237):**
+**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L15771):**
 
 ```lm2
 archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -5663,9 +5955,9 @@ archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
 | `sequenceProducerState` | `@` | — |
-| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
+| `sequenceProducer` | `ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -5682,9 +5974,9 @@ sequenceProducerState должен быть инициализирован вы�
 
 Пользователю настоятельно рекомендуется прочитать полную документацию API (выше) перед вызовом этой function.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L12549):**
+**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L14754):**
 
 ```lm2
 archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -5702,14 +5994,14 @@ archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@c.ZSTD_CStream` | — |
-| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `zcs` | `@ZSTD_CStream` | — |
+| `pledgedSrcSize` | `ulonglong` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_resetCStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5725,13 +6017,13 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@c.ZSTD_DStream` | — |
+| `zds` | `@ZSTD_DStream` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetDStream ( ZSTD_DStream * zds )
 ```
 
-**Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) size_t`.
+**Нативный результат:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
 **Форма вызова `ZSTD_resetDStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -5749,6 +6041,8 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 |---|---|---|
 | `srcSize` | `size_t` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 ```
@@ -5759,7 +6053,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 
 примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
-**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L13578):**
+**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L16308):**
 
 ```lm2
 archive\zstd\sequenceBound(input_srcSize)
@@ -5777,7 +6071,9 @@ archive\zstd\sequenceBound(input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `cctx` | `@const_ZSTD_CCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
@@ -5785,9 +6081,9 @@ ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
 
 ZSTD_sizeof_*() : требуется версия 1.4.0+. Эти function определяют использование memory _current_ для выбранного object. Обратите внимание, что использование объектной memory может меняться (увеличиваться или уменьшаться) с течением времени.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L11404):**
+**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L16133):**
 
 ```lm2
 archive\zstd\sizeof_CCtx(input_cctx)
@@ -5805,15 +6101,17 @@ archive\zstd\sizeof_CCtx(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `cdict` | `@const_ZSTD_CDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L11429):**
+**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L16158):**
 
 ```lm2
 archive\zstd\sizeof_CDict(input_cdict)
@@ -5833,15 +6131,17 @@ archive\zstd\sizeof_CDict(input_cdict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `c.lmx_archives_zstd_readonly_ZSTD_CStream_f2e7b957a3` | — |
+| `zcs` | `@const_ZSTD_CStream` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L11451):**
+**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L16180):**
 
 ```lm2
 archive\zstd\sizeof_CStream(input_zcs)
@@ -5861,15 +6161,17 @@ archive\zstd\sizeof_CStream(input_zcs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `c.lmx_archives_zstd_readonly_ZSTD_DCtx_e9fe7ee755` | — |
+| `dctx` | `@const_ZSTD_DCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L11461):**
+**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L16190):**
 
 ```lm2
 archive\zstd\sizeof_DCtx(input_dctx)
@@ -5889,15 +6191,17 @@ archive\zstd\sizeof_DCtx(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
+| `ddict` | `@const_ZSTD_DDict` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L11471):**
+**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L16200):**
 
 ```lm2
 archive\zstd\sizeof_DDict(input_ddict)
@@ -5917,15 +6221,17 @@ archive\zstd\sizeof_DDict(input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `c.lmx_archives_zstd_readonly_ZSTD_DStream_9517e6b9ee` | — |
+| `zds` | `@const_ZSTD_DStream` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L11493):**
+**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L16222):**
 
 ```lm2
 archive\zstd\sizeof_DStream(input_zds)
@@ -5945,7 +6251,9 @@ archive\zstd\sizeof_DStream(input_zds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cctx` | `@ZSTD_CCtx` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
@@ -5957,7 +6265,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
 если @return == 0, это означает либо:
 + нет активного задания (можно проверить с помощью ZSTD_frameProgression()), или + самое старое задание все еще активно сжимает данные, но все, что оно создало, также было сброшено, поэтому скорость очистки ограничена скоростью производства самого старого задания, независимо от скорости параллельных (и более новых) заданий.
 
-**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L13380):**
+**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L15997):**
 
 ```lm2
 archive\zstd\toFlushNow(input_cctx)
@@ -5975,13 +6283,15 @@ archive\zstd\toFlushNow(input_cctx)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint`.
+
 ```c
 ZSTDLIB_API unsigned ZSTD_versionNumber ( void )
 ```
 
 Возвращает версию библиотеки времени выполнения, значение (MAJOR*100*100 + MINOR*100 + RELEASE).
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
 **Пример LMX:**
 
@@ -5991,7 +6301,7 @@ archive\zstd\versionNumber()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 10600. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L13358):**
+**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L15975):**
 
 ```lm2
 archive\zstd\versionNumber()
@@ -6009,15 +6319,17 @@ archive\zstd\versionNumber()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 ZSTDLIB_API const char * ZSTD_versionString ( void )
 ```
 
 Вернуть версию библиотеки времени выполнения, например "1.4.5". Требуется версия 1.3.0+.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_versionString`](../archive.lm2#L13239):**
+**Форма вызова [`ZSTD_versionString`](../archive.lm2#L15856):**
 
 ```lm2
 archive\zstd\versionString()
@@ -6037,9 +6349,11 @@ archive\zstd\versionString()
 |---|---|---|
 | `dst` | `@` | — |
 | `dstCapacity` | `size_t` | — |
-| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `src` | `const_void_ptr` | — |
 | `srcSize` | `size_t` | — |
-| `magicVariant` | `unsigned` | — |
+| `magicVariant` | `uint` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , unsigned magicVariant )
@@ -6054,7 +6368,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapa
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L12217):**
+**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L15749):**
 
 ```lm2
 archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)

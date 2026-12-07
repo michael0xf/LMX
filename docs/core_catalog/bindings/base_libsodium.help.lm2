@@ -4,6 +4,7 @@ C99Help_base_libsodium:
     []char: component "base:libsodium"
     []char: revision "2026-12-06"
     []char: adapterFile "crypto.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_libsodium.lmx"
     []char: methodGuide "help/base_libsodium.md#method-capi_4ef88f9e4de8749e"
     Brief:

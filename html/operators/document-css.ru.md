@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibCSS | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22563) | Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой. |
+| LibCSS | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L24285) | Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой. |
 
 ## Содержание
 
@@ -29,13 +29,13 @@
 | `sheet`, `ctx`, `parent`, `stylesheet`, `child` | Таблица стилей, контекст выбора или computed style. Parent/child задают стороны композиции стилей, node — элемент, для которого выполняется выбор. |
 | `url`, `media`, `origin`, `index`, `disabled`, `data`, `len`, `params` | CSS-текст с длиной, базовый URL и параметры таблицы. Origin/media/index задают происхождение, условия и место таблицы в каскаде; disabled отключает её участие. |
 
-- [`document\css\css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L23684)
+- [`document\css\css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L25473)
 
   Добавить таблицу стилей в context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L23684):**
+  **Форма вызова [`css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L25473):**
 
   ```lm2
   document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -47,13 +47,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_dc9481c01608de7d).
 
-- [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L23796)
+- [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25525)
 
   Подсчитайте количество листов верхнего уровня в context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L23796):**
+  **Форма вызова [`css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25525):**
 
   ```lm2
   document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -65,13 +65,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e44b4587256a2cb8).
 
-- [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L23734)
+- [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25541)
 
   Получить лист из context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L23734):**
+  **Форма вызова [`css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25541):**
 
   ```lm2
   document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -83,13 +83,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_68e8cb54a596970c).
 
-- [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L23704)
+- [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25493)
 
   Вставка таблицы стилей в context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L23704):**
+  **Форма вызова [`css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25493):**
 
   ```lm2
   document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -101,13 +101,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_af5f0b8f85d20410).
 
-- [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L23718)
+- [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25455)
 
   Удаление листа из context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L23718):**
+  **Форма вызова [`css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25455):**
 
   ```lm2
   document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -119,13 +119,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_273e3251e86975fa).
 
-- [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L23875)
+- [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25606)
 
   Добавить исходные данные в таблицу стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L23875):**
+  **Форма вызова [`css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25606):**
 
   ```lm2
   document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -137,13 +137,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c524fac499dafeeb).
 
-- [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L23646)
+- [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25391)
 
   Создать таблицу стилей
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при неверных parameter, CSS_NOMEM при нехватке memory
 
-  **Форма вызова [`css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L23646):**
+  **Форма вызова [`css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25391):**
 
   ```lm2
   document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -155,13 +155,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8d68065ab8641ff8).
 
-- [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L24038)
+- [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L26060)
 
   Пометить, что были просмотрены последние данные таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, CSS_IMPORTS_PENDING, если ожидается импорт, в противном случае соответствующая ошибка
 
-  **Форма вызова [`css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L24038):**
+  **Форма вызова [`css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L26060):**
 
   ```lm2
   document\css\libcss\css_stylesheet_data_done(input_sheet)
@@ -173,13 +173,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2b5b28013e80c753).
 
-- [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L24045)
+- [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L26067)
 
   Уничтожить таблицу стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L24045):**
+  **Форма вызова [`css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L26067):**
 
   ```lm2
   document\css\libcss\css_stylesheet_destroy(input_sheet)
@@ -191,13 +191,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ea5c46202801267a).
 
-- [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L23902)
+- [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25661)
 
   Получить отключенный статус таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L23902):**
+  **Форма вызова [`css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25661):**
 
   ```lm2
   document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -209,13 +209,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5dd3193ae10b4656).
 
-- [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L23929)
+- [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25634)
 
   Получить уровень языка таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L23929):**
+  **Форма вызова [`css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25634):**
 
   ```lm2
   document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -227,13 +227,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_9715894bede9ee21).
 
-- [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L23846)
+- [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25577)
 
   Получить заголовок, связанный с таблицей стилей
 
   **Результат:** CSS_Ok в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L23846):**
+  **Форма вызова [`css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25577):**
 
   ```lm2
   document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -245,13 +245,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_48c7077751189a02).
 
-- [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L23859)
+- [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25590)
 
   Получите URL, связанный с таблицей стилей.
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L23859):**
+  **Форма вызова [`css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25590):**
 
   ```lm2
   document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -263,7 +263,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_dcd5aaa34bbe30e6).
 
-- [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L23950)
+- [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25695)
 
   Получить следующий ожидающий импорт для родительской таблицы стилей.
 
@@ -275,7 +275,7 @@
 
   Если клиент не может получить импортированную таблицу стилей, он должен зарегистрировать на ее месте пустую таблицу стилей с родительским элементом.
 
-  **Форма вызова [`css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L23950):**
+  **Форма вызова [`css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25695):**
 
   ```lm2
   document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -287,13 +287,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bfa6e43f326a21d8).
 
-- [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L23889)
+- [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25648)
 
   Определите, разрешен ли необычный синтаксический анализ в таблице стилей.
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L23889):**
+  **Форма вызова [`css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25648):**
 
   ```lm2
   document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -305,7 +305,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e9f2366b60474298).
 
-- [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L24027)
+- [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L26049)
 
   Зарегистрируйте импортированную таблицу стилей с ее родителем
 
@@ -313,7 +313,7 @@
 
   Право собственности на импортированную таблицу стилей сохраняется за клиентом.
 
-  **Форма вызова [`css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L24027):**
+  **Форма вызова [`css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L26049):**
 
   ```lm2
   document\css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -325,13 +325,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2b5c74fa3e4286fb).
 
-- [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L23832)
+- [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25620)
 
   Установить отключенное состояние таблицы стилей
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L23832):**
+  **Форма вызова [`css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25620):**
 
   ```lm2
   document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -343,13 +343,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_9c46cefc8d04c715).
 
-- [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L23964)
+- [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25709)
 
   Определить резидентный размер таблицы стилей в memory
 
   **Результат:** CSS_OK об успехе.
 
-  **Форма вызова [`css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L23964):**
+  **Форма вызова [`css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25709):**
 
   ```lm2
   document\css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -361,13 +361,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_722bc72dad943bde).
 
-- [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L23915)
+- [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25674)
 
   Определите, использовался ли необычный синтаксический анализ в таблице стилей.
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L23915):**
+  **Форма вызова [`css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25674):**
 
   ```lm2
   document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -392,9 +392,9 @@
 | `length`, `unit`, `color`, `hlength`, `hunit`, `vlength`, `vunit`, `number` | Места для вычисленных свойств. Размер возвращается вместе с unit, цвет — отдельно; в computed-методах результат вызова также различает состояние свойства (например auto) и явное значение. |
 | `unit_ctx`, `available_px`, `px_out` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 
-- [`document\css\css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L22595)
+- [`document\css\css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L25719)
 
-  **Форма вызова [`css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L22595):**
+  **Форма вызова [`css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L25719):**
 
   ```lm2
   document\css\libcss\css_computed_align_content(input_style)
@@ -406,9 +406,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c9b9ba8bac8023fa).
 
-- [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L22600)
+- [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25724)
 
-  **Форма вызова [`css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L22600):**
+  **Форма вызова [`css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25724):**
 
   ```lm2
   document\css\libcss\css_computed_align_items(input_style)
@@ -420,9 +420,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a8fde3542ff7b2c5).
 
-- [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L22605)
+- [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25729)
 
-  **Форма вызова [`css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L22605):**
+  **Форма вызова [`css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25729):**
 
   ```lm2
   document\css\libcss\css_computed_align_self(input_style)
@@ -434,9 +434,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c6be7d348fd6cbec).
 
-- [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L23284)
+- [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L25172)
 
-  **Форма вызова [`css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L23284):**
+  **Форма вызова [`css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L25172):**
 
   ```lm2
   document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -448,9 +448,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0c042d9d479727f9).
 
-- [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L23413)
+- [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24808)
 
-  **Форма вызова [`css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L23413):**
+  **Форма вызова [`css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24808):**
 
   ```lm2
   document\css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -462,9 +462,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b268fa4c85a36298).
 
-- [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L22620)
+- [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25744)
 
-  **Форма вызова [`css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L22620):**
+  **Форма вызова [`css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25744):**
 
   ```lm2
   document\css\libcss\css_computed_border_bottom_style(input_style)
@@ -476,9 +476,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ff7c95481ed2e994).
 
-- [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L23003)
+- [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24921)
 
-  **Форма вызова [`css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L23003):**
+  **Форма вызова [`css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24921):**
 
   ```lm2
   document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -490,9 +490,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3d86e28379dbba51).
 
-- [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L22625)
+- [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25749)
 
-  **Форма вызова [`css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L22625):**
+  **Форма вызова [`css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25749):**
 
   ```lm2
   document\css\libcss\css_computed_border_collapse(input_style)
@@ -504,9 +504,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f1ab169b2c491612).
 
-- [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L23419)
+- [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24814)
 
-  **Форма вызова [`css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L23419):**
+  **Форма вызова [`css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24814):**
 
   ```lm2
   document\css\libcss\css_computed_border_left_color(input_style input_color)
@@ -518,9 +518,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bd9814eeea6c655a).
 
-- [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L22630)
+- [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25754)
 
-  **Форма вызова [`css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L22630):**
+  **Форма вызова [`css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25754):**
 
   ```lm2
   document\css\libcss\css_computed_border_left_style(input_style)
@@ -532,9 +532,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7c4b48a30bf906b8).
 
-- [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L23010)
+- [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24928)
 
-  **Форма вызова [`css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L23010):**
+  **Форма вызова [`css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24928):**
 
   ```lm2
   document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -546,9 +546,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7686248e1008f84b).
 
-- [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L23425)
+- [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24820)
 
-  **Форма вызова [`css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L23425):**
+  **Форма вызова [`css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24820):**
 
   ```lm2
   document\css\libcss\css_computed_border_right_color(input_style input_color)
@@ -560,9 +560,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3de720b500d46295).
 
-- [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L22635)
+- [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25759)
 
-  **Форма вызова [`css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L22635):**
+  **Форма вызова [`css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25759):**
 
   ```lm2
   document\css\libcss\css_computed_border_right_style(input_style)
@@ -574,9 +574,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e5a624529e0d35da).
 
-- [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L23017)
+- [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24935)
 
-  **Форма вызова [`css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L23017):**
+  **Форма вызова [`css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24935):**
 
   ```lm2
   document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -588,9 +588,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_87179eb7351cd6b1).
 
-- [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L23293)
+- [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L25181)
 
-  **Форма вызова [`css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L23293):**
+  **Форма вызова [`css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L25181):**
 
   ```lm2
   document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -602,9 +602,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8614575738748f5b).
 
-- [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L23431)
+- [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24826)
 
-  **Форма вызова [`css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L23431):**
+  **Форма вызова [`css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24826):**
 
   ```lm2
   document\css\libcss\css_computed_border_top_color(input_style input_color)
@@ -616,9 +616,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_907c27bafcd5e22a).
 
-- [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L22640)
+- [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25764)
 
-  **Форма вызова [`css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L22640):**
+  **Форма вызова [`css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25764):**
 
   ```lm2
   document\css\libcss\css_computed_border_top_style(input_style)
@@ -630,9 +630,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fb978c63ada390a3).
 
-- [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L23024)
+- [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24942)
 
-  **Форма вызова [`css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L23024):**
+  **Форма вызова [`css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24942):**
 
   ```lm2
   document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -644,9 +644,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d9c0a2fd9a8f56e2).
 
-- [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L23031)
+- [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24949)
 
-  **Форма вызова [`css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L23031):**
+  **Форма вызова [`css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24949):**
 
   ```lm2
   document\css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -658,9 +658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4b8122c60dbd7531).
 
-- [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L22645)
+- [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25769)
 
-  **Форма вызова [`css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L22645):**
+  **Форма вызова [`css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25769):**
 
   ```lm2
   document\css\libcss\css_computed_box_sizing(input_style)
@@ -672,9 +672,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3ba6ba5a12f344b9).
 
-- [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L22670)
+- [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25794)
 
-  **Форма вызова [`css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L22670):**
+  **Форма вызова [`css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25794):**
 
   ```lm2
   document\css\libcss\css_computed_clear(input_style)
@@ -686,9 +686,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bcdcad5b71b006f5).
 
-- [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L23512)
+- [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L25193)
 
-  **Форма вызова [`css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L23512):**
+  **Форма вызова [`css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L25193):**
 
   ```lm2
   document\css\libcss\css_computed_column_count(input_style input_column_count)
@@ -700,9 +700,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_555951df40efa7cf).
 
-- [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L22675)
+- [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25799)
 
-  **Форма вызова [`css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L22675):**
+  **Форма вызова [`css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25799):**
 
   ```lm2
   document\css\libcss\css_computed_column_fill(input_style)
@@ -714,9 +714,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7925b92ceb40ab97).
 
-- [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L23038)
+- [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24956)
 
-  **Форма вызова [`css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L23038):**
+  **Форма вызова [`css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24956):**
 
   ```lm2
   document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -728,9 +728,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_39044cf8c064c97d).
 
-- [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L23443)
+- [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24838)
 
-  **Форма вызова [`css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L23443):**
+  **Форма вызова [`css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24838):**
 
   ```lm2
   document\css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -742,9 +742,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_37b6a1339cb0672d).
 
-- [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L22680)
+- [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25804)
 
-  **Форма вызова [`css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L22680):**
+  **Форма вызова [`css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25804):**
 
   ```lm2
   document\css\libcss\css_computed_column_rule_style(input_style)
@@ -756,9 +756,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cf069582bf9726bf).
 
-- [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L23045)
+- [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24963)
 
-  **Форма вызова [`css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L23045):**
+  **Форма вызова [`css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24963):**
 
   ```lm2
   document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -770,9 +770,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_51bbe120cad17832).
 
-- [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L22685)
+- [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25809)
 
-  **Форма вызова [`css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L22685):**
+  **Форма вызова [`css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25809):**
 
   ```lm2
   document\css\libcss\css_computed_column_span(input_style)
@@ -784,9 +784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_929e9fa2233bf63e).
 
-- [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L23052)
+- [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24970)
 
-  **Форма вызова [`css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L23052):**
+  **Форма вызова [`css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24970):**
 
   ```lm2
   document\css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -798,9 +798,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bd4f832aa4197d4c).
 
-- [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L23395)
+- [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24734)
 
-  **Форма вызова [`css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L23395):**
+  **Форма вызова [`css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24734):**
 
   ```lm2
   document\css\libcss\css_computed_display(input_style input_root)
@@ -812,9 +812,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f2e12e301a92e3fd).
 
-- [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L22695)
+- [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25819)
 
-  **Форма вызова [`css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L22695):**
+  **Форма вызова [`css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25819):**
 
   ```lm2
   document\css\libcss\css_computed_display_static(input_style)
@@ -826,9 +826,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2d28df76be62e36d).
 
-- [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L23059)
+- [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24977)
 
-  **Форма вызова [`css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L23059):**
+  **Форма вызова [`css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24977):**
 
   ```lm2
   document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -840,9 +840,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0a51c432d9732be4).
 
-- [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L22705)
+- [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25829)
 
-  **Форма вызова [`css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L22705):**
+  **Форма вызова [`css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25829):**
 
   ```lm2
   document\css\libcss\css_computed_flex_direction(input_style)
@@ -854,9 +854,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ec9c11a060b2f9f7).
 
-- [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L23472)
+- [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24879)
 
-  **Форма вызова [`css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L23472):**
+  **Форма вызова [`css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24879):**
 
   ```lm2
   document\css\libcss\css_computed_flex_grow(input_style input_number)
@@ -868,9 +868,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_6b451636e7a028d7).
 
-- [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L23478)
+- [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24885)
 
-  **Форма вызова [`css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L23478):**
+  **Форма вызова [`css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24885):**
 
   ```lm2
   document\css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -882,9 +882,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d88d157253acfde2).
 
-- [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L22710)
+- [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25834)
 
-  **Форма вызова [`css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L22710):**
+  **Форма вызова [`css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25834):**
 
   ```lm2
   document\css\libcss\css_computed_flex_wrap(input_style)
@@ -896,9 +896,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_180e044cf9db5661).
 
-- [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L22715)
+- [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25839)
 
-  **Форма вызова [`css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L22715):**
+  **Форма вызова [`css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25839):**
 
   ```lm2
   document\css\libcss\css_computed_float(input_style)
@@ -910,9 +910,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2f2045241c1ad7c0).
 
-- [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L23073)
+- [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24991)
 
-  **Форма вызова [`css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L23073):**
+  **Форма вызова [`css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24991):**
 
   ```lm2
   document\css\libcss\css_computed_height(input_style input_length input_unit)
@@ -924,9 +924,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2d601333ca5cdb21).
 
-- [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L22735)
+- [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25859)
 
-  **Форма вызова [`css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L22735):**
+  **Форма вызова [`css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25859):**
 
   ```lm2
   document\css\libcss\css_computed_justify_content(input_style)
@@ -938,9 +938,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b34dc0eb3875bba6).
 
-- [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L23080)
+- [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24998)
 
-  **Форма вызова [`css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L23080):**
+  **Форма вызова [`css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24998):**
 
   ```lm2
   document\css\libcss\css_computed_left(input_style input_length input_unit)
@@ -952,9 +952,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0e15381201183947).
 
-- [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L23096)
+- [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L25014)
 
-  **Форма вызова [`css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L23096):**
+  **Форма вызова [`css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L25014):**
 
   ```lm2
   document\css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -966,9 +966,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d4c1d50bbda43084).
 
-- [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L22740)
+- [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25864)
 
-  **Форма вызова [`css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L22740):**
+  **Форма вызова [`css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25864):**
 
   ```lm2
   document\css\libcss\css_computed_list_style_position(input_style)
@@ -980,9 +980,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3feeb693ea11d685).
 
-- [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L23103)
+- [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L25021)
 
-  **Форма вызова [`css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L23103):**
+  **Форма вызова [`css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L25021):**
 
   ```lm2
   document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -994,9 +994,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d850f76876251c6f).
 
-- [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L23110)
+- [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L25028)
 
-  **Форма вызова [`css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L23110):**
+  **Форма вызова [`css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L25028):**
 
   ```lm2
   document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -1008,9 +1008,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_11bf1fa480f71350).
 
-- [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L23117)
+- [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L25035)
 
-  **Форма вызова [`css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L23117):**
+  **Форма вызова [`css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L25035):**
 
   ```lm2
   document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -1022,9 +1022,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_427ee470c36d7a2b).
 
-- [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L23124)
+- [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L25042)
 
-  **Форма вызова [`css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L23124):**
+  **Форма вызова [`css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L25042):**
 
   ```lm2
   document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -1036,9 +1036,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d80a55932e4195f6).
 
-- [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L23131)
+- [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L25049)
 
-  **Форма вызова [`css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L23131):**
+  **Форма вызова [`css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L25049):**
 
   ```lm2
   document\css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -1050,9 +1050,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_251e5b2d31c3aa2d).
 
-- [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L23138)
+- [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L25056)
 
-  **Форма вызова [`css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L23138):**
+  **Форма вызова [`css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L25056):**
 
   ```lm2
   document\css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -1064,9 +1064,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_21467ef9da445572).
 
-- [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L23145)
+- [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L25063)
 
-  **Форма вызова [`css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L23145):**
+  **Форма вызова [`css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L25063):**
 
   ```lm2
   document\css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -1078,9 +1078,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_86b67ba2c7176de2).
 
-- [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L23152)
+- [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L25070)
 
-  **Форма вызова [`css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L23152):**
+  **Форма вызова [`css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L25070):**
 
   ```lm2
   document\css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -1092,9 +1092,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_56d680a3572bfb45).
 
-- [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L23523)
+- [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L25204)
 
-  **Форма вызова [`css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L23523):**
+  **Форма вызова [`css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L25204):**
 
   ```lm2
   document\css\libcss\css_computed_order(input_style input_order)
@@ -1106,9 +1106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2149a281cbf7803f).
 
-- [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L23159)
+- [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L25077)
 
-  **Форма вызова [`css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L23159):**
+  **Форма вызова [`css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L25077):**
 
   ```lm2
   document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -1120,9 +1120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_51fa364151477df3).
 
-- [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L22755)
+- [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25879)
 
-  **Форма вызова [`css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L22755):**
+  **Форма вызова [`css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25879):**
 
   ```lm2
   document\css\libcss\css_computed_overflow_x(input_style)
@@ -1134,9 +1134,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_14a1395eb7095fc1).
 
-- [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L22760)
+- [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25884)
 
-  **Форма вызова [`css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L22760):**
+  **Форма вызова [`css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25884):**
 
   ```lm2
   document\css\libcss\css_computed_overflow_y(input_style)
@@ -1148,9 +1148,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4d00ac3da1001fdf).
 
-- [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L23166)
+- [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L25084)
 
-  **Форма вызова [`css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L23166):**
+  **Форма вызова [`css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L25084):**
 
   ```lm2
   document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -1162,9 +1162,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ea28883186608fb6).
 
-- [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L23173)
+- [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L25091)
 
-  **Форма вызова [`css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L23173):**
+  **Форма вызова [`css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L25091):**
 
   ```lm2
   document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -1176,9 +1176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_157eff0bf3c8a666).
 
-- [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L23180)
+- [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L25098)
 
-  **Форма вызова [`css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L23180):**
+  **Форма вызова [`css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L25098):**
 
   ```lm2
   document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -1190,9 +1190,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a47d359787ba5b78).
 
-- [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L23187)
+- [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L25105)
 
-  **Форма вызова [`css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L23187):**
+  **Форма вызова [`css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L25105):**
 
   ```lm2
   document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -1204,9 +1204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5b0c98a5cfe15718).
 
-- [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L22780)
+- [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25904)
 
-  **Форма вызова [`css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L22780):**
+  **Форма вызова [`css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25904):**
 
   ```lm2
   document\css\libcss\css_computed_position(input_style)
@@ -1218,9 +1218,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3608aea2c7af298e).
 
-- [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L23194)
+- [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L25112)
 
-  **Форма вызова [`css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L23194):**
+  **Форма вызова [`css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L25112):**
 
   ```lm2
   document\css\libcss\css_computed_right(input_style input_length input_unit)
@@ -1232,9 +1232,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0d0092a1c6adbca3).
 
-- [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L22790)
+- [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25914)
 
-  **Форма вызова [`css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L22790):**
+  **Форма вызова [`css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25914):**
 
   ```lm2
   document\css\libcss\css_computed_text_align(input_style)
@@ -1246,9 +1246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_89fa87ae5ebce5b1).
 
-- [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L23215)
+- [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L25133)
 
-  **Форма вызова [`css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L23215):**
+  **Форма вызова [`css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L25133):**
 
   ```lm2
   document\css\libcss\css_computed_top(input_style input_length input_unit)
@@ -1260,9 +1260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_853c7b6b9ea19a1f).
 
-- [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L23222)
+- [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L25140)
 
-  **Форма вызова [`css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L23222):**
+  **Форма вызова [`css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L25140):**
 
   ```lm2
   document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -1274,9 +1274,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cc009cefda557394).
 
-- [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L23229)
+- [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L25147)
 
-  **Форма вызова [`css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L23229):**
+  **Форма вызова [`css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L25147):**
 
   ```lm2
   document\css\libcss\css_computed_width(input_style input_length input_unit)
@@ -1288,13 +1288,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_596a5dc5062839e0).
 
-- [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L22968)
+- [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24790)
 
   Получите значение свойства ширины в пикселях устройства.
 
   **Результат:** CSS_WIDTH_SET или CSS_WIDTH_AUTO.
 
-  **Форма вызова [`css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L22968):**
+  **Форма вызова [`css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24790):**
 
   ```lm2
   document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -1313,9 +1313,9 @@
 | `style` | Таблица стилей, контекст выбора или computed style. Parent/child задают стороны композиции стилей, node — элемент, для которого выполняется выбор. |
 | `color`, `opacity`, `z_index` | Места для вычисленных свойств. Размер возвращается вместе с unit, цвет — отдельно; в computed-методах результат вызова также различает состояние свойства (например auto) и явное значение. |
 
-- [`document\css\css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L22610)
+- [`document\css\css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L25734)
 
-  **Форма вызова [`css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L22610):**
+  **Форма вызова [`css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L25734):**
 
   ```lm2
   document\css\libcss\css_computed_background_attachment(input_style)
@@ -1327,9 +1327,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ff8701bf1d5f9499).
 
-- [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L23407)
+- [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24802)
 
-  **Форма вызова [`css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L23407):**
+  **Форма вызова [`css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24802):**
 
   ```lm2
   document\css\libcss\css_computed_background_color(input_style input_color)
@@ -1341,9 +1341,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5f8197c9547d4fe0).
 
-- [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L23248)
+- [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25279)
 
-  **Форма вызова [`css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L23248):**
+  **Форма вызова [`css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25279):**
 
   ```lm2
   document\css\libcss\css_computed_background_image(input_style input_url)
@@ -1355,9 +1355,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1d46a1f8f2615577).
 
-- [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L22615)
+- [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25739)
 
-  **Форма вызова [`css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L22615):**
+  **Форма вызова [`css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25739):**
 
   ```lm2
   document\css\libcss\css_computed_background_repeat(input_style)
@@ -1369,9 +1369,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_6f14260b77dd80e3).
 
-- [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L23437)
+- [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24832)
 
-  **Форма вызова [`css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L23437):**
+  **Форма вызова [`css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24832):**
 
   ```lm2
   document\css\libcss\css_computed_color(input_style input_color)
@@ -1383,9 +1383,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_077db7f2875e6d82).
 
-- [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L23461)
+- [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24868)
 
-  **Форма вызова [`css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L23461):**
+  **Форма вызова [`css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24868):**
 
   ```lm2
   document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1397,9 +1397,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_706627dc2811a6e4).
 
-- [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L23489)
+- [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24896)
 
-  **Форма вызова [`css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L23489):**
+  **Форма вызова [`css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24896):**
 
   ```lm2
   document\css\libcss\css_computed_opacity(input_style input_opacity)
@@ -1411,9 +1411,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_73b45efb3af53c48).
 
-- [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L23449)
+- [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24844)
 
-  **Форма вызова [`css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L23449):**
+  **Форма вызова [`css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24844):**
 
   ```lm2
   document\css\libcss\css_computed_outline_color(input_style input_color)
@@ -1425,9 +1425,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_03bd466568cbad08).
 
-- [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L22750)
+- [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25874)
 
-  **Форма вызова [`css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L22750):**
+  **Форма вызова [`css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25874):**
 
   ```lm2
   document\css\libcss\css_computed_outline_style(input_style)
@@ -1439,9 +1439,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f4337afff33c482a).
 
-- [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L23500)
+- [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24907)
 
-  **Форма вызова [`css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L23500):**
+  **Форма вызова [`css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24907):**
 
   ```lm2
   document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -1453,9 +1453,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_132ec53bd8cd6762).
 
-- [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L22810)
+- [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25934)
 
-  **Форма вызова [`css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L22810):**
+  **Форма вызова [`css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25934):**
 
   ```lm2
   document\css\libcss\css_computed_visibility(input_style)
@@ -1467,9 +1467,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_98aec801991de0e3).
 
-- [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L23556)
+- [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25237)
 
-  **Форма вызова [`css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L23556):**
+  **Форма вызова [`css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25237):**
 
   ```lm2
   document\css\libcss\css_computed_z_index(input_style input_z_index)
@@ -1490,9 +1490,9 @@
 | `unit_ctx` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 | `result`, `results`, `media` | Callbacks доступа к дереву с пользовательским pw и результат выбора стиля. Для изменения узла action/clone_node уточняют событие, относящееся к сохранённым данным libcss. |
 
-- [`document\css\css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L23323)
+- [`document\css\css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L25297)
 
-  **Форма вызова [`css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L23323):**
+  **Форма вызова [`css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L25297):**
 
   ```lm2
   document\css\libcss\css_computed_font_family(input_style input_names)
@@ -1504,9 +1504,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8fbe70a866e2a503).
 
-- [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L23066)
+- [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24984)
 
-  **Форма вызова [`css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L23066):**
+  **Форма вызова [`css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24984):**
 
   ```lm2
   document\css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1518,9 +1518,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e0ecc82770deb999).
 
-- [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L22720)
+- [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25844)
 
-  **Форма вызова [`css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L22720):**
+  **Форма вызова [`css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25844):**
 
   ```lm2
   document\css\libcss\css_computed_font_style(input_style)
@@ -1532,9 +1532,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d5f03bac5f2ed943).
 
-- [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L22725)
+- [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25849)
 
-  **Форма вызова [`css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L22725):**
+  **Форма вызова [`css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25849):**
 
   ```lm2
   document\css\libcss\css_computed_font_variant(input_style)
@@ -1546,9 +1546,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ed42d0741c6d2334).
 
-- [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22730)
+- [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25854)
 
-  **Форма вызова [`css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22730):**
+  **Форма вызова [`css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25854):**
 
   ```lm2
   document\css\libcss\css_computed_font_weight(input_style)
@@ -1560,11 +1560,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cfd99f8008d17782).
 
-- [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L23089)
+- [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L25007)
 
   **************************************************************************** Средства доступа к свойствам * *************************************************************************
 
-  **Форма вызова [`css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L23089):**
+  **Форма вызова [`css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L25007):**
 
   ```lm2
   document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -1576,9 +1576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_978188605ba42988).
 
-- [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L22795)
+- [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25919)
 
-  **Форма вызова [`css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L22795):**
+  **Форма вызова [`css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25919):**
 
   ```lm2
   document\css\libcss\css_computed_text_decoration(input_style)
@@ -1590,9 +1590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8b6397b6cfb44710).
 
-- [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L23208)
+- [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L25126)
 
-  **Форма вызова [`css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L23208):**
+  **Форма вызова [`css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L25126):**
 
   ```lm2
   document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -1604,9 +1604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_16ed1c995a3faf6f).
 
-- [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L22800)
+- [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25924)
 
-  **Форма вызова [`css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L22800):**
+  **Форма вызова [`css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25924):**
 
   ```lm2
   document\css\libcss\css_computed_text_transform(input_style)
@@ -1618,9 +1618,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5b10913bf6b5f5a0).
 
-- [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L22815)
+- [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25939)
 
-  **Форма вызова [`css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L22815):**
+  **Форма вызова [`css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25939):**
 
   ```lm2
   document\css\libcss\css_computed_white_space(input_style)
@@ -1632,9 +1632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bc15e74a25dbe04c).
 
-- [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L23236)
+- [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L25154)
 
-  **Форма вызова [`css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L23236):**
+  **Форма вызова [`css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L25154):**
 
   ```lm2
   document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -1646,9 +1646,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_45aac5a3de0e3522).
 
-- [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L22820)
+- [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25944)
 
-  **Форма вызова [`css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L22820):**
+  **Форма вызова [`css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25944):**
 
   ```lm2
   document\css\libcss\css_computed_writing_mode(input_style)
@@ -1660,13 +1660,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2075d58ced58983f).
 
-- [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L23666)
+- [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25441)
 
   Поиск context выбора для определенных гарнитур шрифтов
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L23666):**
+  **Форма вызова [`css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25441):**
 
   ```lm2
   document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -1678,13 +1678,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4d55caf1b0213847).
 
-- [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24000)
+- [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L26022)
 
   Уничтожить набор результатов шрифта
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24000):**
+  **Форма вызова [`css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L26022):**
 
   ```lm2
   document\css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -1705,9 +1705,9 @@
 | `unit_ctx` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 | `handler`, `pw`, `result`, `results`, `media`, `action`, `clone_node`, `libcss_node_data` | Callbacks доступа к дереву с пользовательским pw и результат выбора стиля. Для изменения узла action/clone_node уточняют событие, относящееся к сохранённым данным libcss. |
 
-- [`document\css\css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L22650)
+- [`document\css\css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L25774)
 
-  **Форма вызова [`css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L22650):**
+  **Форма вызова [`css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L25774):**
 
   ```lm2
   document\css\libcss\css_computed_break_after(input_style)
@@ -1719,9 +1719,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_939a37f458ac393b).
 
-- [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L22655)
+- [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25779)
 
-  **Форма вызова [`css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L22655):**
+  **Форма вызова [`css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25779):**
 
   ```lm2
   document\css\libcss\css_computed_break_before(input_style)
@@ -1733,9 +1733,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e3a8cdddc8394cea).
 
-- [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22660)
+- [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25784)
 
-  **Форма вызова [`css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22660):**
+  **Форма вызова [`css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25784):**
 
   ```lm2
   document\css\libcss\css_computed_break_inside(input_style)
@@ -1747,9 +1747,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b7198fe807ac25b6).
 
-- [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L22665)
+- [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25789)
 
-  **Форма вызова [`css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L22665):**
+  **Форма вызова [`css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25789):**
 
   ```lm2
   document\css\libcss\css_computed_caption_side(input_style)
@@ -1761,9 +1761,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2626f68cec4561a0).
 
-- [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L22950)
+- [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24856)
 
-  **Форма вызова [`css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L22950):**
+  **Форма вызова [`css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24856):**
 
   ```lm2
   document\css\libcss\css_computed_clip(input_style input_rect)
@@ -1775,9 +1775,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_45910c35c48ad55a).
 
-- [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L23266)
+- [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25249)
 
-  **Форма вызова [`css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L23266):**
+  **Форма вызова [`css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25249):**
 
   ```lm2
   document\css\libcss\css_computed_content(input_style input_content)
@@ -1789,9 +1789,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a11fe91bde69df2b).
 
-- [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L23305)
+- [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25261)
 
-  **Форма вызова [`css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L23305):**
+  **Форма вызова [`css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25261):**
 
   ```lm2
   document\css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1803,9 +1803,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3949bd2169abdc6a).
 
-- [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L23311)
+- [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25267)
 
-  **Форма вызова [`css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L23311):**
+  **Форма вызова [`css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25267):**
 
   ```lm2
   document\css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1817,9 +1817,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e473c445e6b32615).
 
-- [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L23345)
+- [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25319)
 
-  **Форма вызова [`css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L23345):**
+  **Форма вызова [`css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25319):**
 
   ```lm2
   document\css\libcss\css_computed_cursor(input_style input_urls)
@@ -1831,9 +1831,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1555b9cfa5e0d0bc).
 
-- [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L22690)
+- [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25814)
 
-  **Форма вызова [`css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L22690):**
+  **Форма вызова [`css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25814):**
 
   ```lm2
   document\css\libcss\css_computed_direction(input_style)
@@ -1845,9 +1845,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f0c2dc39f3745dc3).
 
-- [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L22700)
+- [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25824)
 
-  **Форма вызова [`css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L22700):**
+  **Форма вызова [`css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25824):**
 
   ```lm2
   document\css\libcss\css_computed_empty_cells(input_style)
@@ -1859,13 +1859,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b4efa8165fab9328).
 
-- [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L22989)
+- [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24722)
 
   Форматирование значения в текстовую string, управляемую стилем списка.
 
   **Результат:** CSS_OK об успехе и buffer и format_length обновлены.
 
-  **Форма вызова [`css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L22989):**
+  **Форма вызова [`css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24722):**
 
   ```lm2
   document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1877,9 +1877,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e25444f6455746ef).
 
-- [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L23254)
+- [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25285)
 
-  **Форма вызова [`css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L23254):**
+  **Форма вызова [`css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25285):**
 
   ```lm2
   document\css\libcss\css_computed_list_style_image(input_style input_url)
@@ -1891,9 +1891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7b19aecef074f4ec).
 
-- [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L22745)
+- [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25869)
 
-  **Форма вызова [`css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L22745):**
+  **Форма вызова [`css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25869):**
 
   ```lm2
   document\css\libcss\css_computed_list_style_type(input_style)
@@ -1905,9 +1905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5acda1e1e09c6338).
 
-- [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L23534)
+- [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L25215)
 
-  **Форма вызова [`css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L23534):**
+  **Форма вызова [`css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L25215):**
 
   ```lm2
   document\css\libcss\css_computed_orphans(input_style input_orphans)
@@ -1919,9 +1919,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d524ffb05f9a8af6).
 
-- [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L22765)
+- [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25889)
 
-  **Форма вызова [`css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L22765):**
+  **Форма вызова [`css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25889):**
 
   ```lm2
   document\css\libcss\css_computed_page_break_after(input_style)
@@ -1933,9 +1933,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e373f21ebf9cd16c).
 
-- [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L22770)
+- [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25894)
 
-  **Форма вызова [`css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L22770):**
+  **Форма вызова [`css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25894):**
 
   ```lm2
   document\css\libcss\css_computed_page_break_before(input_style)
@@ -1947,9 +1947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_daecb92acb9cc04b).
 
-- [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22775)
+- [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25899)
 
-  **Форма вызова [`css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L22775):**
+  **Форма вызова [`css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25899):**
 
   ```lm2
   document\css\libcss\css_computed_page_break_inside(input_style)
@@ -1961,9 +1961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_85d1ac9ba3169d73).
 
-- [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L23334)
+- [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25308)
 
-  **Форма вызова [`css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L23334):**
+  **Форма вызова [`css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25308):**
 
   ```lm2
   document\css\libcss\css_computed_quotes(input_style input_quotes)
@@ -1975,9 +1975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_168e069844c55cc9).
 
-- [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L23201)
+- [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L25119)
 
-  **Форма вызова [`css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L23201):**
+  **Форма вызова [`css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L25119):**
 
   ```lm2
   document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -1989,13 +1989,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_77daa26727cc4206).
 
-- [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L23574)
+- [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24701)
 
   Составьте два вычисляемых стиля
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L23574):**
+  **Форма вызова [`css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24701):**
 
   ```lm2
   document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -2007,13 +2007,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3ea89517dc21e917).
 
-- [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L23976)
+- [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25998)
 
   Уничтожить вычисленный стиль
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L23976):**
+  **Форма вызова [`css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25998):**
 
   ```lm2
   document\css\libcss\css_computed_style_destroy(input_style)
@@ -2025,9 +2025,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e1188fc0ff751cdc).
 
-- [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L22785)
+- [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25909)
 
-  **Форма вызова [`css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L22785):**
+  **Форма вызова [`css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25909):**
 
   ```lm2
   document\css\libcss\css_computed_table_layout(input_style)
@@ -2039,9 +2039,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_441e9ecffe40cfe9).
 
-- [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L22805)
+- [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25929)
 
-  **Форма вызова [`css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L22805):**
+  **Форма вызова [`css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25929):**
 
   ```lm2
   document\css\libcss\css_computed_unicode_bidi(input_style)
@@ -2053,9 +2053,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cccaefa3af2bbf9c).
 
-- [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L23545)
+- [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25226)
 
-  **Форма вызова [`css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L23545):**
+  **Форма вызова [`css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25226):**
 
   ```lm2
   document\css\libcss\css_computed_widows(input_style input_widows)
@@ -2067,13 +2067,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_637bcd8095608069).
 
-- [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L23818)
+- [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25563)
 
   Обработка libcss_node_data при изменении/удалении DOM.
 
   **Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L23818):**
+  **Форма вызова [`css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25563):**
 
   ```lm2
   document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -2085,13 +2085,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1a90a59527bc0641).
 
-- [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L24057)
+- [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L26079)
 
   Создайте context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L24057):**
+  **Форма вызова [`css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L26079):**
 
   ```lm2
   document\css\libcss\css_select_ctx_create(input_result)
@@ -2103,13 +2103,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_515eca50da17d0ac).
 
-- [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L23988)
+- [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L26010)
 
   Уничтожить context выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L23988):**
+  **Форма вызова [`css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L26010):**
 
   ```lm2
   document\css\libcss\css_select_ctx_destroy(input_ctx)
@@ -2121,13 +2121,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_162b0915aa5af4bf).
 
-- [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L23782)
+- [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25511)
 
   Получите стиль по умолчанию, например. для анонимного блока подразумеваемого элемента
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L23782):**
+  **Форма вызова [`css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25511):**
 
   ```lm2
   document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -2139,13 +2139,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_df18c02f84a02de1).
 
-- [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24012)
+- [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L26034)
 
   Уничтожить набор результатов выбора
 
   **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L24012):**
+  **Форма вызова [`css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L26034):**
 
   ```lm2
   document\css\libcss\css_select_results_destroy(input_results)
@@ -2157,7 +2157,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8d24c22db59b6570).
 
-- [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L23764)
+- [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25421)
 
   Выберите стиль для данного узла
 
@@ -2168,7 +2168,7 @@
 
   Этот двухэтапный подход к вычислению стиля позволяет клиенту сохранять частично вычисленный стиль и эффективно обновлять полностью вычисленный стиль узла при изменении макета.
 
-  **Форма вызова [`css_select_style`](../../docs/core_catalog/bindings/document.lm2#L23764):**
+  **Форма вызова [`css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25421):**
 
   ```lm2
   document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -2192,13 +2192,13 @@ Font face описывает семейство шрифта и доступны
 | `device_dpi`, `css_pixels`, `device_pixels` | Контекст единиц, доступный размер и DPI для перевода CSS-размеров. Px_out/device_pixels принимают размер после преобразования. |
 | `font_face`, `src`, `font_family`, `count`, `index`, `location` | Font face и его источники: index выбирает источник, location возвращает его адрес, font_family — имя семейства. |
 
-- [`document\css\css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L23604)
+- [`document\css\css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L25347)
 
   Получите количество потенциальных местоположений источников для шрифта.
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова [`css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L23604):**
+  **Форма вызова [`css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L25347):**
 
   ```lm2
   document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -2210,13 +2210,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fd7a9b136d1567cb).
 
-- [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L22888)
+- [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25956)
 
   Получите стиль шрифта для шрифта-face.
 
   **Результат:** Стиль, как css_font_style_e
 
-  **Форма вызова [`css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L22888):**
+  **Форма вызова [`css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25956):**
 
   ```lm2
   document\css\libcss\css_font_face_font_style(input_font_face)
@@ -2228,13 +2228,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_724490157bf9407c).
 
-- [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22895)
+- [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25963)
 
   Получите вес шрифта для шрифта-face.
 
   **Результат:** Стиль, как css_font_weight_e
 
-  **Форма вызова [`css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L22895):**
+  **Форма вызова [`css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25963):**
 
   ```lm2
   document\css\libcss\css_font_face_font_weight(input_font_face)
@@ -2246,13 +2246,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_da5eb3a56742f09f).
 
-- [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L23618)
+- [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25333)
 
   Получить имя семейства шрифтов шрифта
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова [`css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L23618):**
+  **Форма вызова [`css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25333):**
 
   ```lm2
   document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -2264,13 +2264,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1371fe5a009f8cf8).
 
-- [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L23590)
+- [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25377)
 
   Получить определенное местоположение источника из шрифта
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова [`css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L23590):**
+  **Форма вызова [`css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25377):**
 
   ```lm2
   document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -2282,13 +2282,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fc871ceb124df683).
 
-- [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L22907)
+- [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25975)
 
   Получите format шрифта для источника Font-face.
 
   **Результат:** format, если он указан
 
-  **Форма вызова [`css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L22907):**
+  **Форма вызова [`css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25975):**
 
   ```lm2
   document\css\libcss\css_font_face_src_format(input_src)
@@ -2300,13 +2300,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3972ad1227ba508b).
 
-- [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L23632)
+- [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25361)
 
   Получите местоположение источника шрифта-face.
 
   **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-  **Форма вызова [`css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L23632):**
+  **Форма вызова [`css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25361):**
 
   ```lm2
   document\css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -2318,13 +2318,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a9810ee4e1dd79d5).
 
-- [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L22918)
+- [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25986)
 
   Получите type местоположения для источника шрифта-face.
 
   **Результат:** type местоположения
 
-  **Форма вызова [`css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L22918):**
+  **Форма вызова [`css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25986):**
 
   ```lm2
   document\css\libcss\css_font_face_src_location_type(input_src)
@@ -2336,13 +2336,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b31beab700c08902).
 
-- [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L22834)
+- [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24347)
 
   Преобразование пикселей CSS в физические пиксели.
 
   **Результат:** Длина в пикселях устройства.
 
-  **Форма вызова [`css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L22834):**
+  **Форма вызова [`css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24347):**
 
   ```lm2
   document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
@@ -2354,13 +2354,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d0b443b616874540).
 
-- [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L22847)
+- [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24360)
 
   Преобразуйте пиксели устройства в пиксели CSS.
 
   **Результат:** Длина в CSS-пикселях.
 
-  **Форма вызова [`css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L22847):**
+  **Форма вызова [`css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24360):**
 
   ```lm2
   document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
@@ -2372,13 +2372,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c3a1d57d79f9b47b).
 
-- [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L23363)
+- [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24752)
 
   Преобразуйте длину в точки (pt).
 
   **Результат:** Длина в пунктах.
 
-  **Форма вызова [`css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L23363):**
+  **Форма вызова [`css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24752):**
 
   ```lm2
   document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -2390,13 +2390,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f95ceeafdd355ee3).
 
-- [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L23373)
+- [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24762)
 
   Преобразуйте длину в пиксели CSS.
 
   **Результат:** Длина в пикселях CSS.
 
-  **Форма вызова [`css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L23373):**
+  **Форма вызова [`css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24762):**
 
   ```lm2
   document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -2408,13 +2408,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e74ac8ef874528e5).
 
-- [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L23383)
+- [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24772)
 
   Преобразуйте длину в пиксели устройства.
 
   **Результат:** Длина в пикселях устройства.
 
-  **Форма вызова [`css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L23383):**
+  **Форма вызова [`css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24772):**
 
   ```lm2
   document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
@@ -2435,9 +2435,9 @@ Font face описывает семейство шрифта и доступны
 | --- | --- |
 | `x`, `y`, `a`, `value`, `error` | Операнды арифметики с фиксированной точкой или значение преобразования. Error передают функции получения текста ошибки CSS. |
 
-- [`document\css\css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L22858)
+- [`document\css\css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L24371)
 
-  **Форма вызова [`css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L22858):**
+  **Форма вызова [`css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L24371):**
 
   ```lm2
   document\css\libcss\css_add_fixed(input_x input_y)
@@ -2449,9 +2449,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_315cb96c839b6e83).
 
-- [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L22864)
+- [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377)
 
-  **Форма вызова [`css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L22864):**
+  **Форма вызова [`css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377):**
 
   ```lm2
   document\css\libcss\css_divide_fixed(input_x input_y)
@@ -2463,13 +2463,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_baa366239306685c).
 
-- [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L22573)
+- [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24541)
 
   Преобразование значения ошибки libcss в string
 
   **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-  **Форма вызова [`css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L22573):**
+  **Форма вызова [`css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24541):**
 
   ```lm2
   document\css\libcss\css_error_to_string(input_error)
@@ -2481,9 +2481,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2565fef9f27072d1).
 
-- [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22928)
+- [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24469)
 
-  **Форма вызова [`css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22928):**
+  **Форма вызова [`css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24469):**
 
   ```lm2
   document\css\libcss\css_float_to_fixed(input_a)
@@ -2495,9 +2495,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_eb8f485296e358af).
 
-- [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22938)
+- [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24479)
 
-  **Форма вызова [`css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L22938):**
+  **Форма вызова [`css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24479):**
 
   ```lm2
   document\css\libcss\css_int_to_fixed(input_a)
@@ -2509,9 +2509,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d727ee68b3b0352c).
 
-- [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L22870)
+- [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383)
 
-  **Форма вызова [`css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L22870):**
+  **Форма вызова [`css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383):**
 
   ```lm2
   document\css\libcss\css_multiply_fixed(input_x input_y)
@@ -2523,13 +2523,13 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e27868817aafe0c4).
 
-- [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L22585)
+- [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24563)
 
   Округлите значение css_fixed до ближайшего целого числа.
 
   **Результат:** Значение округляется до целого числа.
 
-  **Форма вызова [`css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L22585):**
+  **Форма вызова [`css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24563):**
 
   ```lm2
   document\css\libcss\css_round_fixed(input_value)
@@ -2541,9 +2541,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a6202453d30e45bb).
 
-- [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L22876)
+- [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24389)
 
-  **Форма вызова [`css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L22876):**
+  **Форма вызова [`css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24389):**
 
   ```lm2
   document\css\libcss\css_subtract_fixed(input_x input_y)
@@ -2565,8 +2565,8 @@ Font face описывает семейство шрифта и доступны
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
-        return: c.css_fixed
+        const_int: a
+        return: document\css\libcss\css_fixed
         run:
             return: document\css\css_int_to_fixed(a)
 ```
@@ -2579,6 +2579,6 @@ Examples:
 
 Проверка ожидает нативный результат: `2048`.
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.

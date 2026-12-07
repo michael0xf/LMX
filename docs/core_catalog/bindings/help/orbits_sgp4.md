@@ -46,7 +46,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `zmol` | `double` | — |
 | `zmos` | `double` | — |
 | `init` | `char` | — |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 | `opsmode` | `char` | — |
 
 ```c
@@ -122,7 +122,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape [`dpper`](../orbit.lm2#L104):**
+**Call shape [`dpper`](../orbit.lm2#L124):**
 
 ```lm2
 orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -147,7 +147,7 @@ Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70c
 | `inclp` | `double` | inclination |
 | `nodep` | `double` | right ascension of ascending node |
 | `np` | `double` | mean motion |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
@@ -223,7 +223,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape [`dscom`](../orbit.lm2#L128):**
+**Call shape [`dscom`](../orbit.lm2#L148):**
 
 ```lm2
 orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -243,7 +243,7 @@ Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 |---|---|---|
 | `tc` | `double` | — |
 | `xpidot` | `double` | — |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
@@ -332,7 +332,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape [`dsinit`](../orbit.lm2#L142):**
+**Call shape [`dsinit`](../orbit.lm2#L162):**
 
 ```lm2
 orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -351,7 +351,7 @@ Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tc` | `double` | — |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void dspace ( double tc , ElsetRec * rec )
@@ -432,7 +432,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape [`dspace`](../orbit.lm2#L165):**
+**Call shape [`dspace`](../orbit.lm2#L185):**
 
 ```lm2
 orbit\sgp4\dspace(input_tc input_rec)
@@ -450,10 +450,10 @@ Source: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `@c.TLE` | — |
+| `tle` | `@TLE` | — |
 | `minutesAfterEpoch` | `double` | — |
-| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
-| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `r` | `double_array_3_parameter` | — |
+| `v` | `double_array_3_parameter` | — |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
@@ -461,7 +461,7 @@ void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 
 
 **Native result:** `void`.
 
-**Call shape [`getRV`](../orbit.lm2#L260):**
+**Call shape [`getRV`](../orbit.lm2#L265):**
 
 ```lm2
 orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -481,10 +481,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `@c.TLE` | — |
-| `millisSince1970` | `c.long` | — |
-| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
-| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `tle` | `@TLE` | — |
+| `millisSince1970` | `long` | — |
+| `r` | `double_array_3_parameter` | — |
+| `v` | `double_array_3_parameter` | — |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
@@ -492,7 +492,7 @@ void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v
 
 **Native result:** `void`.
 
-**Call shape [`getRVForDate`](../orbit.lm2#L245):**
+**Call shape [`getRVForDate`](../orbit.lm2#L280):**
 
 ```lm2
 orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -513,7 +513,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `whichconst` | `int` | which set of constants to use wgs72old, wgs72, wgs84 |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void getgravconst ( int whichconst , ElsetRec * rec )
@@ -551,7 +551,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape [`getgravconst`](../orbit.lm2#L201):**
+**Call shape [`getgravconst`](../orbit.lm2#L221):**
 
 ```lm2
 orbit\sgp4\getgravconst(input_whichconst input_rec)
@@ -570,6 +570,8 @@ Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `jdut1` | `double` | julian date in ut1 days from 4713 bc |
+
+**LMX result type:** `double`.
 
 ```c
 double gstime ( double jdut1 )
@@ -611,7 +613,7 @@ orbit\sgp4\gstime(2451545.0)
 
 Source-grounded example from the component help. Expected result: 4.894961212823059. Execution: NOT_RUN.
 
-**Call shape [`gstime`](../orbit.lm2#L13):**
+**Call shape [`gstime`](../orbit.lm2#L33):**
 
 ```lm2
 orbit\sgp4\gstime(input_jdut1)
@@ -630,7 +632,7 @@ Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `epoch` | `double` | epoch time in days from jan 0, 1950. 0 hr |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void initl ( double epoch , ElsetRec * rec )
@@ -691,7 +693,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape [`initl`](../orbit.lm2#L154):**
+**Call shape [`initl`](../orbit.lm2#L174):**
 
 ```lm2
 orbit\sgp4\initl(input_epoch input_rec)
@@ -757,7 +759,7 @@ vallado       2013, 183, alg 14, ex 3-4
 
 **Native result:** `void`.
 
-**Call shape [`jday`](../orbit.lm2#L189):**
+**Call shape [`jday`](../orbit.lm2#L209):**
 
 ```lm2
 orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -775,8 +777,10 @@ Source: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 | `str` | `@char` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long parseEpoch ( ElsetRec * rec , char * str )
@@ -784,7 +788,7 @@ long parseEpoch ( ElsetRec * rec , char * str )
 
 **Native result:** `long`.
 
-**Call shape [`parseEpoch`](../orbit.lm2#L230):**
+**Call shape [`parseEpoch`](../orbit.lm2#L250):**
 
 ```lm2
 orbit\sgp4\parseEpoch(input_rec input_str)
@@ -804,7 +808,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `@c.TLE` | — |
+| `tle` | `@TLE` | — |
 | `line1` | `@char` | — |
 | `line2` | `@char` | — |
 
@@ -814,7 +818,7 @@ void parseLines ( TLE * tle , char * line1 , char * line2 )
 
 **Native result:** `void`.
 
-**Call shape [`parseLines`](../orbit.lm2#L273):**
+**Call shape [`parseLines`](../orbit.lm2#L293):**
 
 ```lm2
 orbit\sgp4\parseLines(input_tle input_line1 input_line2)
@@ -834,10 +838,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `satrec` | `@c.ElsetRec` | initialised structure from sgp4init() call. |
+| `satrec` | `@ElsetRec` | initialised structure from sgp4init() call. |
 | `tsince` | `double` | time since epoch (minutes) |
 | `r` | `@double` | position vector km |
 | `v` | `@double` | velocity km/sec |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
@@ -932,7 +938,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `bool`.
 
-**Call shape [`sgp4`](../orbit.lm2#L218):**
+**Call shape [`sgp4`](../orbit.lm2#L238):**
 
 ```lm2
 orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -951,7 +957,9 @@ Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `opsmode` | `char` | mode of operation afspc or improved 'a', 'i' |
-| `satrec` | `@c.ElsetRec` | common values for subsequent calls |
+| `satrec` | `@ElsetRec` | common values for subsequent calls |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool sgp4init ( char opsmode , ElsetRec * satrec )
@@ -1041,7 +1049,7 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `bool`.
 
-**Call shape [`sgp4init`](../orbit.lm2#L26):**
+**Call shape [`sgp4init`](../orbit.lm2#L46):**
 
 ```lm2
 orbit\sgp4\sgp4init(input_opsmode input_satrec)

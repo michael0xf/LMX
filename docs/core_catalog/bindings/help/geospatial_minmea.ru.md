@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
-| `strict` | `c.bool` | — |
+| `sentence` | `const_char_ptr` | — |
+| `strict` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_check ( const char * sentence , bool strict )
@@ -22,9 +24,9 @@ bool minmea_check ( const char * sentence , bool strict )
 
 Проверьте валидность предложения и контрольную сумму. Возвращает true для допустимых предложений.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_check`](../geo.lm2#L3374):**
+**Форма вызова [`minmea_check`](../geo.lm2#L3859):**
 
 ```lm2
 geo\minmea\minmea_check(input_sentence input_strict)
@@ -42,7 +44,9 @@ geo\minmea\minmea_check(input_sentence input_strict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t minmea_checksum ( const char * sentence )
@@ -50,9 +54,9 @@ uint8_t minmea_checksum ( const char * sentence )
 
 Вычислить контрольную сумму необработанного предложения. Не проверяет целостность предложения.
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`minmea_checksum`](../geo.lm2#L3320):**
+**Форма вызова [`minmea_checksum`](../geo.lm2#L3770):**
 
 ```lm2
 geo\minmea\minmea_checksum(input_sentence)
@@ -70,9 +74,11 @@ geo\minmea\minmea_checksum(input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `c.lmx_geospatial_minmea_struct_tm_06b916d467` | — |
-| `date` | `c.lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a` | — |
-| `time_` | `c.lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51` | — |
+| `tm` | `@tm` | — |
+| `date` | `@const_struct_minmea_date` | — |
+| `time_` | `@const_struct_minmea_time` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , const struct minmea_time * time_ )
@@ -80,9 +86,9 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 
 Преобразуйте представление даты/времени GPS UTC  в календарное время UNIX.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`minmea_getdatetime`](../geo.lm2#L3538):**
+**Форма вызова [`minmea_getdatetime`](../geo.lm2#L4011):**
 
 ```lm2
 geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
@@ -100,9 +106,11 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `c.lmx_geospatial_minmea_struct_timespec_6a8023a82f` | — |
-| `date` | `c.lmx_geospatial_minmea_readonly_struct_minmea_date_4558df3c0a` | — |
-| `time_` | `c.lmx_geospatial_minmea_readonly_struct_minmea_time_1b58c0fc51` | — |
+| `ts` | `@timespec` | — |
+| `date` | `@const_struct_minmea_date` | — |
+| `time_` | `@const_struct_minmea_time` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , const struct minmea_time * time_ )
@@ -110,9 +118,9 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 
 Преобразуйте представление даты/времени GPS UTC  в метку времени UNIX.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`minmea_gettime`](../geo.lm2#L3523):**
+**Форма вызова [`minmea_gettime`](../geo.lm2#L3996):**
 
 ```lm2
 geo\minmea\minmea_gettime(input_ts input_date input_time_)
@@ -132,15 +140,17 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 static inline bool minmea_isfield ( char c )
 ```
 
 Проверьте, принадлежит ли символ к набору символов, разрешенному в field данных предложения.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_isfield`](../geo.lm2#L3348):**
+**Форма вызова [`minmea_isfield`](../geo.lm2#L3759):**
 
 ```lm2
 geo\minmea\minmea_isfield(input_c)
@@ -158,8 +168,10 @@ geo\minmea\minmea_isfield(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gbs_99b7fbffa3` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_gbs` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * sentence )
@@ -167,9 +179,9 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 
 Разберите определенный type предложения. Возвращает true в случае успеха.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3412):**
+**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3885):**
 
 ```lm2
 geo\minmea\minmea_parse_gbs(input_frame input_sentence)
@@ -187,14 +199,16 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gga_8ac59b2cc2` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_gga` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_gga ( struct minmea_sentence_gga * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -216,7 +230,7 @@ case MINMEA_SENTENCE_GGA: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3424):**
+**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3897):**
 
 ```lm2
 geo\minmea\minmea_parse_gga(input_frame input_sentence)
@@ -236,16 +250,18 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gll_a860835fe9` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_gll` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3436):**
+**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3909):**
 
 ```lm2
 geo\minmea\minmea_parse_gll(input_frame input_sentence)
@@ -265,16 +281,18 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gsa_759649d0e5` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_gsa` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3448):**
+**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3921):**
 
 ```lm2
 geo\minmea\minmea_parse_gsa(input_frame input_sentence)
@@ -294,14 +312,16 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gst_ddd5a3d9cb` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_gst` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_gst ( struct minmea_sentence_gst * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -323,7 +343,7 @@ case MINMEA_SENTENCE_GST: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3460):**
+**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3933):**
 
 ```lm2
 geo\minmea\minmea_parse_gst(input_frame input_sentence)
@@ -343,14 +363,16 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_gsv_8af88500c1` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_gsv` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_gsv ( struct minmea_sentence_gsv * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -372,7 +394,7 @@ case MINMEA_SENTENCE_GSV: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3472):**
+**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3945):**
 
 ```lm2
 geo\minmea\minmea_parse_gsv(input_frame input_sentence)
@@ -392,14 +414,16 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_rmc_eed9b0332d` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_rmc` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_rmc ( struct minmea_sentence_rmc * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -421,7 +445,7 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3484):**
+**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3957):**
 
 ```lm2
 geo\minmea\minmea_parse_rmc(input_frame input_sentence)
@@ -441,14 +465,16 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_vtg_d4442b4112` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_vtg` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_vtg ( struct minmea_sentence_vtg * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -470,7 +496,7 @@ case MINMEA_SENTENCE_VTG: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3496):**
+**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3969):**
 
 ```lm2
 geo\minmea\minmea_parse_vtg(input_frame input_sentence)
@@ -490,14 +516,16 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `frame` | `c.lmx_geospatial_minmea_struct_minmea_sentence_zda_63b8adac35` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `frame` | `@struct_minmea_sentence_zda` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_parse_zda ( struct minmea_sentence_zda * frame , const char * sentence )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -519,7 +547,7 @@ case MINMEA_SENTENCE_ZDA: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3508):**
+**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3981):**
 
 ```lm2
 geo\minmea\minmea_parse_zda(input_frame input_sentence)
@@ -539,8 +567,10 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
-| `new_scale` | `c.int_least32_t` | — |
+| `f` | `@const_struct_minmea_float` | — |
+| `new_scale` | `int_least32_t` | — |
+
+**Тип результата LMX:** `int_least32_t`.
 
 ```c
 static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int_least32_t new_scale )
@@ -548,7 +578,7 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Измените масштаб значения с фиксированной точкой на другой масштаб. Округляет в сторону нуля.
 
-**Native result:** `int_least32_t`.
+**Нативный результат:** `int_least32_t`.
 
 **Фрагмент исходного примера:**
 
@@ -570,7 +600,7 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_rescale`](../geo.lm2#L3399):**
+**Форма вызова [`minmea_rescale`](../geo.lm2#L3872):**
 
 ```lm2
 geo\minmea\minmea_rescale(input_f input_new_scale)
@@ -588,11 +618,13 @@ geo\minmea\minmea_rescale(input_f input_new_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
-| `format` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `sentence` | `const_char_ptr` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_scan ( const char * sentence , const char * format , ... )
@@ -600,7 +632,7 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 
 Scanf-подобный процессор для предложений NMEA. Поддерживает следующие format: c — одиночный символ (char *) d — направление, возвращается как 1/-1, default 0 (int *) f — дробный, возвращается как значение + масштаб (struct minmea_float *) i — десятичный, ноль по умолчанию (int *) s — string (char *) t - идентификатор и type говорящего (объединение minmea_type *) D - дата (struct minmea_date *) T - отметка времени (struct minmea_time *) _ - игнорировать это field; - следующие field являются необязательными. В случае успеха возвращается true. Подробности смотрите в исходном коде библиотеки.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Форма вызова `minmea_scan`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -614,7 +646,9 @@ Scanf-подобный процессор для предложений NMEA. П
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `id` | `c.lmx_geospatial_minmea_enum_minmea_sentence_id_99b2c29ee9` | — |
+| `id` | `enum_minmea_sentence_id` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
@@ -622,9 +656,9 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 
 Получите идентификатор предложения в виде string.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`minmea_sentence`](../geo.lm2#L3309):**
+**Форма вызова [`minmea_sentence`](../geo.lm2#L3821):**
 
 ```lm2
 geo\minmea\minmea_sentence(input_id)
@@ -642,8 +676,10 @@ geo\minmea\minmea_sentence(input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
-| `strict` | `c.bool` | — |
+| `sentence` | `const_char_ptr` | — |
+| `strict` | `native_bool` | — |
+
+**Тип результата LMX:** `enum_minmea_sentence_id`.
 
 ```c
 enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict )
@@ -651,7 +687,7 @@ enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict
 
 Определите идентификатор предложения.
 
-**Native result:** `enum minmea_sentence_id`.
+**Нативный результат:** `enum minmea_sentence_id`.
 
 **Фрагмент исходного примера:**
 
@@ -673,7 +709,7 @@ int main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3386):**
+**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3847):**
 
 ```lm2
 geo\minmea\minmea_sentence_id(input_sentence input_strict)
@@ -691,8 +727,10 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `talker` | `c.lmx_geospatial_minmea_char_3_df6311d1a7` | — |
-| `sentence` | `c.lmx_geospatial_minmea_readonly_char_4d90600eba` | — |
+| `talker` | `char_array_3_parameter` | — |
+| `sentence` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
@@ -700,9 +738,9 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 
 Определить идентификатор говорящего.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_talker_id`](../geo.lm2#L3361):**
+**Форма вызова [`minmea_talker_id`](../geo.lm2#L3834):**
 
 ```lm2
 geo\minmea\minmea_talker_id(input_talker input_sentence)
@@ -720,7 +758,9 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
+| `f` | `@const_struct_minmea_float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float minmea_tocoord ( const struct minmea_float * f )
@@ -728,7 +768,7 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Преобразуйте необработанную координату в значение DD.DDD...  с плавающей запятой. Возвращает NaN для значений "unknown".
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 **Фрагмент исходного примера:**
 
@@ -750,7 +790,7 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_tocoord`](../geo.lm2#L3331):**
+**Форма вызова [`minmea_tocoord`](../geo.lm2#L4022):**
 
 ```lm2
 geo\minmea\minmea_tocoord(input_f)
@@ -768,7 +808,9 @@ geo\minmea\minmea_tocoord(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_geospatial_minmea_readonly_struct_minmea_float_c55a78bc0a` | — |
+| `f` | `@const_struct_minmea_float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float minmea_tofloat ( const struct minmea_float * f )
@@ -776,7 +818,7 @@ static inline float minmea_tofloat ( const struct minmea_float * f )
 
 Преобразуйте значение с фиксированной точкой в значение с плавающей запятой. Возвращает NaN для значений "unknown".
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 **Фрагмент исходного примера:**
 
@@ -798,7 +840,7 @@ case MINMEA_SENTENCE_GGA: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Текст NMEA в stdin; GPS-устройство не требуется.
 
-**Форма вызова [`minmea_tofloat`](../geo.lm2#L3337):**
+**Форма вызова [`minmea_tofloat`](../geo.lm2#L4028):**
 
 ```lm2
 geo\minmea\minmea_tofloat(input_f)

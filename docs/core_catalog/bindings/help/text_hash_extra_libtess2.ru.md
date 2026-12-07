@@ -13,9 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | Pointer на tessellator object. |
+| `tess` | `@TESStesselator` | Pointer на tessellator object. |
 | `size` | `int` | Число coordinates на vertex; должно быть 2 или 3. |
-| `pointer` | `c.lmx_text_hash_extra_libtess2_readonly_void_7811f1cbdc` | Pointer на первую coordinate первого vertex в array. |
+| `pointer` | `const_void_ptr` | Pointer на первую coordinate первого vertex в array. |
 | `stride` | `int` | Offset в bytes между последовательными vertices. |
 | `count` | `int` | Число vertices в contour. |
 
@@ -25,9 +25,9 @@ void tessAddContour ( TESStesselator * tess , int size , const void * pointer , 
 
 tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tessAddContour`](../geo.lm2#L4663):**
+**Форма вызова [`tessAddContour`](../geo.lm2#L5543):**
 
 ```lm2
 geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
@@ -45,7 +45,7 @@ geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | Pointer на удаляемый tessellator object. |
+| `tess` | `@TESStesselator` | Pointer на удаляемый tessellator object. |
 
 ```c
 void tessDeleteTess ( TESStesselator * tess )
@@ -53,9 +53,9 @@ void tessDeleteTess ( TESStesselator * tess )
 
 tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tessDeleteTess`](../geo.lm2#L4780):**
+**Форма вызова [`tessDeleteTess`](../geo.lm2#L5661):**
 
 ```lm2
 geo\tessellation\libtess2\tessDeleteTess(input_tess)
@@ -73,7 +73,9 @@ geo\tessellation\libtess2\tessDeleteTess(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tessGetElementCount ( TESStesselator * tess )
@@ -81,9 +83,9 @@ int tessGetElementCount ( TESStesselator * tess )
 
 tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tessGetElementCount`](../geo.lm2#L4765):**
+**Форма вызова [`tessGetElementCount`](../geo.lm2#L5618):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetElementCount(input_tess)
@@ -101,7 +103,9 @@ geo\tessellation\libtess2\tessGetElementCount(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**Тип результата LMX:** `@const_TESSindex`.
 
 ```c
 const TESSindex * tessGetElements ( TESStesselator * tess )
@@ -109,9 +113,9 @@ const TESSindex * tessGetElements ( TESStesselator * tess )
 
 tessGetElements() — возвращает pointer на первый элемент.
 
-**Native result:** `const TESSindex *`.
+**Нативный результат:** `const TESSindex *`.
 
-**Форма вызова [`tessGetElements`](../geo.lm2#L4737):**
+**Форма вызова [`tessGetElements`](../geo.lm2#L5634):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetElements(input_tess)
@@ -129,7 +133,9 @@ geo\tessellation\libtess2\tessGetElements(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**Тип результата LMX:** `TESSstatus`.
 
 ```c
 TESSstatus tessGetStatus ( TESStesselator * tess )
@@ -137,9 +143,9 @@ TESSstatus tessGetStatus ( TESStesselator * tess )
 
 Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
 
-**Native result:** `TESSstatus`.
+**Нативный результат:** `TESSstatus`.
 
-**Форма вызова [`tessGetStatus`](../geo.lm2#L4727):**
+**Форма вызова [`tessGetStatus`](../geo.lm2#L5608):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetStatus(input_tess)
@@ -157,7 +163,9 @@ geo\tessellation\libtess2\tessGetStatus(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tessGetVertexCount ( TESStesselator * tess )
@@ -165,9 +173,9 @@ int tessGetVertexCount ( TESStesselator * tess )
 
 tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tessGetVertexCount`](../geo.lm2#L4771):**
+**Форма вызова [`tessGetVertexCount`](../geo.lm2#L5624):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetVertexCount(input_tess)
@@ -185,7 +193,9 @@ geo\tessellation\libtess2\tessGetVertexCount(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**Тип результата LMX:** `@const_TESSindex`.
 
 ```c
 const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
@@ -193,9 +203,9 @@ const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
 
 tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
 
-**Native result:** `const TESSindex *`.
+**Нативный результат:** `const TESSindex *`.
 
-**Форма вызова [`tessGetVertexIndices`](../geo.lm2#L4745):**
+**Форма вызова [`tessGetVertexIndices`](../geo.lm2#L5642):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
@@ -213,7 +223,9 @@ geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
+
+**Тип результата LMX:** `@const_TESSreal`.
 
 ```c
 const TESSreal * tessGetVertices ( TESStesselator * tess )
@@ -221,9 +233,9 @@ const TESSreal * tessGetVertices ( TESStesselator * tess )
 
 tessGetVertices() — Возвращает pointer на первую координату первой vertex.
 
-**Native result:** `const TESSreal *`.
+**Нативный результат:** `const TESSreal *`.
 
-**Форма вызова [`tessGetVertices`](../geo.lm2#L4755):**
+**Форма вызова [`tessGetVertices`](../geo.lm2#L5652):**
 
 ```lm2
 geo\tessellation\libtess2\tessGetVertices(input_tess)
@@ -241,7 +253,9 @@ geo\tessellation\libtess2\tessGetVertices(input_tess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `@c.TESSalloc` | Pointer на заполненную struct TESSalloc либо NULL для default allocator на основе malloc. |
+| `alloc` | `@TESSalloc` | Pointer на заполненную struct TESSalloc либо NULL для default allocator на основе malloc. |
+
+**Тип результата LMX:** `@TESStesselator`.
 
 ```c
 TESStesselator * tessNewTess ( TESSalloc * alloc )
@@ -256,7 +270,7 @@ alloc — pointer на заполненную структуру TESSalloc ил�
 
 **Результат:** новый object тесселятора.
 
-**Форма вызова [`tessNewTess`](../geo.lm2#L4714):**
+**Форма вызова [`tessNewTess`](../geo.lm2#L5595):**
 
 ```lm2
 geo\tessellation\libtess2\tessNewTess(input_alloc)
@@ -274,7 +288,7 @@ geo\tessellation\libtess2\tessNewTess(input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | — |
+| `tess` | `@TESStesselator` | — |
 | `option` | `int` | Одно из значений TessOption. |
 | `value` | `int` | 1 — включено, 0 — выключено. |
 
@@ -284,9 +298,9 @@ void tessSetOption ( TESStesselator * tess , int option , int value )
 
 tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tessSetOption`](../geo.lm2#L4678):**
+**Форма вызова [`tessSetOption`](../geo.lm2#L5558):**
 
 ```lm2
 geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
@@ -304,12 +318,14 @@ geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tess` | `@c.TESStesselator` | Pointer на tessellator object. |
+| `tess` | `@TESStesselator` | Pointer на tessellator object. |
 | `windingRule` | `int` | Winding rule для tessellation; одно из значений TessWindingRule. |
 | `elementType` | `int` | Тип элемента результата tessellation; одно из значений TessElementType. |
 | `polySize` | `int` | Максимальное число vertices на polygon, если output состоит из polygons. |
 | `vertexSize` | `int` | Число coordinates в vertex результата tessellation; должно быть 2 или 3. |
-| `normal` | `c.lmx_text_hash_extra_libtess2_readonly_TESSreal_bf67506ee9` | Normal входных contours; при null normal вычисляется автоматически. |
+| `normal` | `@const_TESSreal` | Normal входных contours; при null normal вычисляется автоматически. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )
@@ -319,7 +335,7 @@ tessTesselate() — мозаичные контуры. parameter: tess — point
 
 **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
-**Форма вызова [`tessTesselate`](../geo.lm2#L4702):**
+**Форма вызова [`tessTesselate`](../geo.lm2#L5583):**
 
 ```lm2
 geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)

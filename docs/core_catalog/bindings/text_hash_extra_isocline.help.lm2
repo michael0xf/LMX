@@ -4,6 +4,7 @@ C99Help_text_hash_extra_isocline:
     []char: component "text_hash_extra:isocline"
     []char: revision "2026-12-06"
     []char: adapterFile "ui.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_hash_extra_isocline.lmx"
     []char: methodGuide "help/text_hash_extra_isocline.md#method-capi_431c8368cb0a34c1"
     Brief:
@@ -13,8 +14,8 @@ C99Help_text_hash_extra_isocline:
         []char: nativeSymbol "ic_char_is_digit"
         []char: cDeclaration "bool ic_char_is_digit ( const char * s , long len )"
         []char: nativeResult "bool"
-        []char: resultModel "c.bool"
-        []char: adapterResult "c.bool"
+        []char: resultModel "native_bool"
+        []char: adapterResult "native_bool"
         []char: version "1.1.0"
         []char: license "MIT AND LicenseRef-Markus-Kuhn-wcwidth-permissive"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -46,9 +47,9 @@ C99Help_text_hash_extra_isocline:
     ---
     Examples:
         usage:
-            c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32: s
-            c.long: len
-            return: c.bool
+            const_char_ptr: s
+            long: len
+            return: native_bool
             run:
                 return: ui\terminal\ic_char_is_digit(s len)
     ---
@@ -60,13 +61,13 @@ C99Help_text_hash_extra_isocline:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Classify the one-byte character 7 as an ASCII digit."
         behavior:
-            c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32: s
-            c.long: len
+            const_char_ptr: s
+            long: len
             return: int
             check:
-                c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32: input00_00 s
-                c.long: input00_01 len
-                c.bool: actual00 C99Help_text_hash_extra_isocline\Examples\usage\run(input00_00 input00_01)
+                const_char_ptr: input00_00 s
+                long: input00_01 len
+                native_bool: actual00 C99Help_text_hash_extra_isocline\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

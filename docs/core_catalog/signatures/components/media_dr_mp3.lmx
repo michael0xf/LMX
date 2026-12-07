@@ -348,35 +348,35 @@ C99SignatureData_media_dr_mp3:
 
 C99Signatures_media_dr_mp3:
     Facades:
-        drmp3_bind_seek_table :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint32_ref_c_drmp3_seek_point\pMP3_seekPointCount_pSeekPoints_to_c_drmp3_bool32
-        drmp3_calculate_seek_points :: audio\dr_mp3\mixed_ref_c_drmp3_ref_c_drmp3_uint32_ref_c_drmp3_seek_point\pMP3_pSeekPointCount_pSeekPoints_to_c_drmp3_bool32
-        drmp3_free :: audio\dr_mp3\mixed_ref__c_lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2\p_pAllocationCallbacks_to_void
-        drmp3_get_mp3_and_pcm_frame_count :: audio\dr_mp3\mixed_ref_c_drmp3_ref_c_drmp3_uint64_ref_c_drmp3_uint64\pMP3_pMP3FrameCount_pPCMFrameCount_to_c_drmp3_bool32
-        drmp3_get_mp3_frame_count :: audio\dr_mp3\ref_c_drmp3\pMP3_to_c_drmp3_uint64
-        drmp3_get_pcm_frame_count :: audio\dr_mp3\ref_c_drmp3\pMP3_to_c_drmp3_uint64
-        drmp3_init :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_read_proc_c_drmp3_seek_proc_c_drmp3_tell_p_f48df1a54655\pMP3_onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_char_574b81bdba_c_lmx_e522f15bc917\pMP3_pFilePath_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file_w :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56_c_l_9bb59ba6abf9\pMP3_pFilePath_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file_with_metadata :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_char_574b81bdba_c_drmp_74e6991155fd\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file_with_metadata_w :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56_c_d_2f240ee79b4f\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_memory :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_f794555a8698\pMP3_pData_dataSize_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_memory_with_metadata :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_86bc751f98d2\pMP3_pData_dataSize_onMeta_pUserDataMeta_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_malloc :: audio\dr_mp3\mixed_size_t_c_lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2\sz_pAllocationCallbacks_to_ref_
-        drmp3_open_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_c_drmp3_read_proc_c_drmp3_seek_proc_c_drmp3_tell_proc_ref__ref_1bb5008d85ed\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_c1ae81387b36
-        drmp3_open_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_c_drmp3_read_proc_c_drmp3_seek_proc_c_drmp3_tell_proc_ref__ref_1bb5008d85ed\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_bee0332827ac
-        drmp3_open_file_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_char_574b81bdba_ref_c_drmp3_config_1a074030edca\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
-        drmp3_open_file_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_char_574b81bdba_ref_c_drmp3_config_1a074030edca\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_c_drmp3_int16
-        drmp3_open_memory_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_ref_c_drmp3_adaeff9bee88\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
-        drmp3_open_memory_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_ref_c_drmp3_adaeff9bee88\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_c_drmp3_int16
-        drmp3_read_pcm_frames_f32 :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint64_ref_float\pMP3_framesToRead_pBufferOut_to_c_drmp3_uint64
-        drmp3_read_pcm_frames_s16 :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint64_ref_c_drmp3_int16\pMP3_framesToRead_pBufferOut_to_c_drmp3_uint64
-        drmp3_seek_to_pcm_frame :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint64\pMP3_frameIndex_to_c_drmp3_bool32
-        drmp3_uninit :: audio\dr_mp3\ref_c_drmp3\pMP3_to_void
-        drmp3_version :: audio\dr_mp3\ref_c_drmp3_uint32\pMajor_pMinor_pRevision_to_void
-        drmp3_version_string :: audio\dr_mp3\none\empty_to_c_lmx_media_dr_mp3_readonly_char_4034c3a10e
-        drmp3dec_decode_frame :: audio\dr_mp3\mixed_ref_c_drmp3dec_c_lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade_b7b429df1871\dec_mp3_mp3_bytes_pcm_info_to_int
-        drmp3dec_f32_to_s16 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_float_c182ccf8ae_ref_c_drmp3_int16_size_t\in_out_num_samples_to_void
-        drmp3dec_init :: audio\dr_mp3\ref_c_drmp3dec\dec_to_void
+        drmp3_bind_seek_table :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint32_ref_drmp3_seek_point\pMP3_seekPointCount_pSeekPoints_to_drmp3_bool32
+        drmp3_calculate_seek_points :: audio\dr_mp3\mixed_ref_drmp3_ref_drmp3_uint32_ref_drmp3_seek_point\pMP3_pSeekPointCount_pSeekPoints_to_drmp3_bool32
+        drmp3_free :: audio\dr_mp3\mixed_ref__ref_const_drmp3_allocation_callbacks\p_pAllocationCallbacks_to_void
+        drmp3_get_mp3_and_pcm_frame_count :: audio\dr_mp3\mixed_ref_drmp3_ref_drmp3_uint64_ref_drmp3_uint64\pMP3_pMP3FrameCount_pPCMFrameCount_to_drmp3_bool32
+        drmp3_get_mp3_frame_count :: audio\dr_mp3\ref_drmp3\pMP3_to_drmp3_uint64
+        drmp3_get_pcm_frame_count :: audio\dr_mp3\ref_drmp3\pMP3_to_drmp3_uint64
+        drmp3_init :: audio\dr_mp3\mixed_ref_drmp3_drmp3_read_proc_drmp3_seek_proc_drmp3_tell_proc_drmp_fe4c640fde5f\pMP3_onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file :: audio\dr_mp3\mixed_ref_drmp3_const_char_ptr_ref_const_drmp3_allocation_callbacks\pMP3_pFilePath_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file_w :: audio\dr_mp3\mixed_ref_drmp3_const_wchar_t_ptr_ref_const_drmp3_allocation_callbacks\pMP3_pFilePath_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file_with_metadata :: audio\dr_mp3\mixed_ref_drmp3_const_char_ptr_drmp3_meta_proc_ref__ref_const_drmp3_allocation_callbacks\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file_with_metadata_w :: audio\dr_mp3\mixed_ref_drmp3_const_wchar_t_ptr_drmp3_meta_proc_ref__ref_const_drm_17fbb1403b28\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_memory :: audio\dr_mp3\mixed_ref_drmp3_const_void_ptr_size_t_ref_const_drmp3_allocation_callbacks\pMP3_pData_dataSize_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_memory_with_metadata :: audio\dr_mp3\mixed_ref_drmp3_const_void_ptr_size_t_drmp3_meta_proc_ref__ref_const_6faa9a99bb61\pMP3_pData_dataSize_onMeta_pUserDataMeta_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_malloc :: audio\dr_mp3\mixed_size_t_ref_const_drmp3_allocation_callbacks\sz_pAllocationCallbacks_to_ref_
+        drmp3_open_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_drmp3_read_proc_drmp3_seek_proc_drmp3_tell_proc_ref__ref_drmp3_383338fc00b8\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_c1ae81387b36
+        drmp3_open_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_drmp3_read_proc_drmp3_seek_proc_drmp3_tell_proc_ref__ref_drmp3_383338fc00b8\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_43f275aa77c1
+        drmp3_open_file_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_const_char_ptr_ref_drmp3_config_ref_drmp3_uint64_ref_const_drm_3f54d21dcd2d\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
+        drmp3_open_file_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_const_char_ptr_ref_drmp3_config_ref_drmp3_uint64_ref_const_drm_3f54d21dcd2d\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_drmp3_int16
+        drmp3_open_memory_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_const_void_ptr_size_t_ref_drmp3_config_ref_drmp3_uint64_ref_co_224bfa8bbb66\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
+        drmp3_open_memory_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_const_void_ptr_size_t_ref_drmp3_config_ref_drmp3_uint64_ref_co_224bfa8bbb66\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_drmp3_int16
+        drmp3_read_pcm_frames_f32 :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint64_ref_float\pMP3_framesToRead_pBufferOut_to_drmp3_uint64
+        drmp3_read_pcm_frames_s16 :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint64_ref_drmp3_int16\pMP3_framesToRead_pBufferOut_to_drmp3_uint64
+        drmp3_seek_to_pcm_frame :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint64\pMP3_frameIndex_to_drmp3_bool32
+        drmp3_uninit :: audio\dr_mp3\ref_drmp3\pMP3_to_void
+        drmp3_version :: audio\dr_mp3\ref_drmp3_uint32\pMajor_pMinor_pRevision_to_void
+        drmp3_version_string :: audio\dr_mp3\none\empty_to_const_char_ptr
+        drmp3dec_decode_frame :: audio\dr_mp3\mixed_ref_drmp3dec_ref_const_drmp3_uint8_int_ref__ref_drmp3dec_frame_info\dec_mp3_mp3_bytes_pcm_info_to_int
+        drmp3dec_f32_to_s16 :: audio\dr_mp3\mixed_const_float_ptr_ref_drmp3_int16_size_t\in_out_num_samples_to_void
+        drmp3dec_init :: audio\dr_mp3\ref_drmp3dec\dec_to_void
     Native:
         drmp3_L12_apply_scf_384 :: C99SignatureData_media_dr_mp3\d_d0b6b036b8e7026aa894
         drmp3_L12_dequantize_granule :: C99SignatureData_media_dr_mp3\d_95f825e274b867be7ff5
@@ -426,10 +426,10 @@ C99Signatures_media_dr_mp3:
         drmp3__on_tell_stdio :: C99SignatureData_media_dr_mp3\d_2c18651df12ccb622a4b
         drmp3__realloc_default :: C99SignatureData_media_dr_mp3\d_b7eb646df824ebc0f733
         drmp3__realloc_from_callbacks :: C99SignatureData_media_dr_mp3\d_2b44f4efa5ec540d549c
-        drmp3_bind_seek_table :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint32_ref_c_drmp3_seek_point\pMP3_seekPointCount_pSeekPoints_to_c_drmp3_bool32
+        drmp3_bind_seek_table :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint32_ref_drmp3_seek_point\pMP3_seekPointCount_pSeekPoints_to_drmp3_bool32
         drmp3_bs_get_bits :: C99SignatureData_media_dr_mp3\d_06fddfd52a3767191be5
         drmp3_bs_init :: C99SignatureData_media_dr_mp3\d_4152e7ee1774409d23ed
-        drmp3_calculate_seek_points :: audio\dr_mp3\mixed_ref_c_drmp3_ref_c_drmp3_uint32_ref_c_drmp3_seek_point\pMP3_pSeekPointCount_pSeekPoints_to_c_drmp3_bool32
+        drmp3_calculate_seek_points :: audio\dr_mp3\mixed_ref_drmp3_ref_drmp3_uint32_ref_drmp3_seek_point\pMP3_pSeekPointCount_pSeekPoints_to_drmp3_bool32
         drmp3_clip_int16_arm :: C99SignatureData_media_dr_mp3\d_22ae44132aa6f0da3f3a
         drmp3_copy_allocation_callbacks_or_defaults :: C99SignatureData_media_dr_mp3\d_4ddb25ad9329f00d80cf
         drmp3_cpuid :: C99SignatureData_media_dr_mp3\d_9c8ec22a3a4db9b4d352
@@ -440,12 +440,12 @@ C99Signatures_media_dr_mp3:
         drmp3_f32_to_s16 :: C99SignatureData_media_dr_mp3\d_4dd0fabdf74a529197e3
         drmp3_find_closest_seek_point :: C99SignatureData_media_dr_mp3\d_1b12c1b2070df5b88e21
         drmp3_fopen :: C99SignatureData_media_dr_mp3\d_263b30af9556bf83cc6c
-        drmp3_free :: audio\dr_mp3\mixed_ref__c_lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2\p_pAllocationCallbacks_to_void
+        drmp3_free :: audio\dr_mp3\mixed_ref__ref_const_drmp3_allocation_callbacks\p_pAllocationCallbacks_to_void
         drmp3_gcf_u32 :: C99SignatureData_media_dr_mp3\d_b8b8a0c21d8f4bfc1cb8
         drmp3_get_cursor_in_pcm_frames :: C99SignatureData_media_dr_mp3\d_9641ca8e5b0ac5ccb84a
-        drmp3_get_mp3_and_pcm_frame_count :: audio\dr_mp3\mixed_ref_c_drmp3_ref_c_drmp3_uint64_ref_c_drmp3_uint64\pMP3_pMP3FrameCount_pPCMFrameCount_to_c_drmp3_bool32
-        drmp3_get_mp3_frame_count :: audio\dr_mp3\ref_c_drmp3\pMP3_to_c_drmp3_uint64
-        drmp3_get_pcm_frame_count :: audio\dr_mp3\ref_c_drmp3\pMP3_to_c_drmp3_uint64
+        drmp3_get_mp3_and_pcm_frame_count :: audio\dr_mp3\mixed_ref_drmp3_ref_drmp3_uint64_ref_drmp3_uint64\pMP3_pMP3FrameCount_pPCMFrameCount_to_drmp3_bool32
+        drmp3_get_mp3_frame_count :: audio\dr_mp3\ref_drmp3\pMP3_to_drmp3_uint64
+        drmp3_get_pcm_frame_count :: audio\dr_mp3\ref_drmp3\pMP3_to_drmp3_uint64
         drmp3_hdr_bitrate_kbps :: C99SignatureData_media_dr_mp3\d_f346600e67f0d2ca24e8
         drmp3_hdr_compare :: C99SignatureData_media_dr_mp3\d_249b6fbc89f98b92be9e
         drmp3_hdr_frame_bytes :: C99SignatureData_media_dr_mp3\d_cac71c6d4441d58dd938
@@ -456,38 +456,38 @@ C99Signatures_media_dr_mp3:
         drmp3_hdr_padding :: C99SignatureData_media_dr_mp3\d_696d02f7f14990b44ef7
         drmp3_hdr_sample_rate_hz :: C99SignatureData_media_dr_mp3\d_f346600e67f0d2ca24e8
         drmp3_hdr_valid :: C99SignatureData_media_dr_mp3\d_696d02f7f14990b44ef7
-        drmp3_init :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_read_proc_c_drmp3_seek_proc_c_drmp3_tell_p_f48df1a54655\pMP3_onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_char_574b81bdba_c_lmx_e522f15bc917\pMP3_pFilePath_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file_w :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56_c_l_9bb59ba6abf9\pMP3_pFilePath_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file_with_metadata :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_char_574b81bdba_c_drmp_74e6991155fd\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_file_with_metadata_w :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56_c_d_2f240ee79b4f\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_c_drmp3_bool32
+        drmp3_init :: audio\dr_mp3\mixed_ref_drmp3_drmp3_read_proc_drmp3_seek_proc_drmp3_tell_proc_drmp_fe4c640fde5f\pMP3_onRead_onSeek_onTell_onMeta_pUserData_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file :: audio\dr_mp3\mixed_ref_drmp3_const_char_ptr_ref_const_drmp3_allocation_callbacks\pMP3_pFilePath_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file_w :: audio\dr_mp3\mixed_ref_drmp3_const_wchar_t_ptr_ref_const_drmp3_allocation_callbacks\pMP3_pFilePath_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file_with_metadata :: audio\dr_mp3\mixed_ref_drmp3_const_char_ptr_drmp3_meta_proc_ref__ref_const_drmp3_allocation_callbacks\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_file_with_metadata_w :: audio\dr_mp3\mixed_ref_drmp3_const_wchar_t_ptr_drmp3_meta_proc_ref__ref_const_drm_17fbb1403b28\pMP3_pFilePath_onMeta_pUserDataMeta_pAllocationCallbacks_to_drmp3_bool32
         drmp3_init_internal :: C99SignatureData_media_dr_mp3\d_db187f21e095bc8b9e71
-        drmp3_init_memory :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_f794555a8698\pMP3_pData_dataSize_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_init_memory_with_metadata :: audio\dr_mp3\mixed_ref_c_drmp3_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_86bc751f98d2\pMP3_pData_dataSize_onMeta_pUserDataMeta_pAllocationCallbacks_to_c_drmp3_bool32
-        drmp3_malloc :: audio\dr_mp3\mixed_size_t_c_lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2\sz_pAllocationCallbacks_to_ref_
+        drmp3_init_memory :: audio\dr_mp3\mixed_ref_drmp3_const_void_ptr_size_t_ref_const_drmp3_allocation_callbacks\pMP3_pData_dataSize_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_init_memory_with_metadata :: audio\dr_mp3\mixed_ref_drmp3_const_void_ptr_size_t_drmp3_meta_proc_ref__ref_const_6faa9a99bb61\pMP3_pData_dataSize_onMeta_pUserDataMeta_pAllocationCallbacks_to_drmp3_bool32
+        drmp3_malloc :: audio\dr_mp3\mixed_size_t_ref_const_drmp3_allocation_callbacks\sz_pAllocationCallbacks_to_ref_
         drmp3_mix_f32 :: C99SignatureData_media_dr_mp3\d_0b992d95e748c769335d
         drmp3_mix_f32_fast :: C99SignatureData_media_dr_mp3\d_0b992d95e748c769335d
-        drmp3_open_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_c_drmp3_read_proc_c_drmp3_seek_proc_c_drmp3_tell_proc_ref__ref_1bb5008d85ed\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_c1ae81387b36
-        drmp3_open_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_c_drmp3_read_proc_c_drmp3_seek_proc_c_drmp3_tell_proc_ref__ref_1bb5008d85ed\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_bee0332827ac
-        drmp3_open_file_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_char_574b81bdba_ref_c_drmp3_config_1a074030edca\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
-        drmp3_open_file_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_char_574b81bdba_ref_c_drmp3_config_1a074030edca\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_c_drmp3_int16
-        drmp3_open_memory_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_ref_c_drmp3_adaeff9bee88\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
-        drmp3_open_memory_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_void_33dfc0de3f_size_t_ref_c_drmp3_adaeff9bee88\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_c_drmp3_int16
-        drmp3_read_pcm_frames_f32 :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint64_ref_float\pMP3_framesToRead_pBufferOut_to_c_drmp3_uint64
+        drmp3_open_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_drmp3_read_proc_drmp3_seek_proc_drmp3_tell_proc_ref__ref_drmp3_383338fc00b8\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_c1ae81387b36
+        drmp3_open_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_drmp3_read_proc_drmp3_seek_proc_drmp3_tell_proc_ref__ref_drmp3_383338fc00b8\onRead_onSeek_onTell_pUserData_pConfig_pTotalFrameCount_pAllocationC_43f275aa77c1
+        drmp3_open_file_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_const_char_ptr_ref_drmp3_config_ref_drmp3_uint64_ref_const_drm_3f54d21dcd2d\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
+        drmp3_open_file_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_const_char_ptr_ref_drmp3_config_ref_drmp3_uint64_ref_const_drm_3f54d21dcd2d\filePath_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_drmp3_int16
+        drmp3_open_memory_and_read_pcm_frames_f32 :: audio\dr_mp3\mixed_const_void_ptr_size_t_ref_drmp3_config_ref_drmp3_uint64_ref_co_224bfa8bbb66\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_float
+        drmp3_open_memory_and_read_pcm_frames_s16 :: audio\dr_mp3\mixed_const_void_ptr_size_t_ref_drmp3_config_ref_drmp3_uint64_ref_co_224bfa8bbb66\pData_dataSize_pConfig_pTotalFrameCount_pAllocationCallbacks_to_ref_drmp3_int16
+        drmp3_read_pcm_frames_f32 :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint64_ref_float\pMP3_framesToRead_pBufferOut_to_drmp3_uint64
         drmp3_read_pcm_frames_raw :: C99SignatureData_media_dr_mp3\d_046270bce5116f96cc63
-        drmp3_read_pcm_frames_s16 :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint64_ref_c_drmp3_int16\pMP3_framesToRead_pBufferOut_to_c_drmp3_uint64
+        drmp3_read_pcm_frames_s16 :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint64_ref_drmp3_int16\pMP3_framesToRead_pBufferOut_to_drmp3_uint64
         drmp3_reset :: C99SignatureData_media_dr_mp3\d_a168a022e09f2233babf
         drmp3_result_from_errno :: C99SignatureData_media_dr_mp3\d_d962e40dd6e8c60dd5c2
         drmp3_s16_to_f32 :: C99SignatureData_media_dr_mp3\d_4dd0fabdf74a529197e3
         drmp3_seek_forward_by_pcm_frames__brute_force :: C99SignatureData_media_dr_mp3\d_61f7371da5c9acb86e06
         drmp3_seek_next_frame :: C99SignatureData_media_dr_mp3\d_6db472ddcfe31e75d280
-        drmp3_seek_to_pcm_frame :: audio\dr_mp3\mixed_ref_c_drmp3_c_drmp3_uint64\pMP3_frameIndex_to_c_drmp3_bool32
+        drmp3_seek_to_pcm_frame :: audio\dr_mp3\mixed_ref_drmp3_drmp3_uint64\pMP3_frameIndex_to_drmp3_bool32
         drmp3_seek_to_pcm_frame__brute_force :: C99SignatureData_media_dr_mp3\d_aef47d78d8c8123b084a
         drmp3_seek_to_pcm_frame__seek_table :: C99SignatureData_media_dr_mp3\d_aef47d78d8c8123b084a
         drmp3_seek_to_start_of_stream :: C99SignatureData_media_dr_mp3\d_6db472ddcfe31e75d280
-        drmp3_uninit :: audio\dr_mp3\ref_c_drmp3\pMP3_to_void
-        drmp3_version :: audio\dr_mp3\ref_c_drmp3_uint32\pMajor_pMinor_pRevision_to_void
-        drmp3_version_string :: audio\dr_mp3\none\empty_to_c_lmx_media_dr_mp3_readonly_char_4034c3a10e
+        drmp3_uninit :: audio\dr_mp3\ref_drmp3\pMP3_to_void
+        drmp3_version :: audio\dr_mp3\ref_drmp3_uint32\pMajor_pMinor_pRevision_to_void
+        drmp3_version_string :: audio\dr_mp3\none\empty_to_const_char_ptr
         drmp3_wfopen :: C99SignatureData_media_dr_mp3\d_f825059e3d98268ad07e
         drmp3d_DCT_II :: C99SignatureData_media_dr_mp3\d_e5bd7dca6f6c5837a7e2
         drmp3d_find_frame :: C99SignatureData_media_dr_mp3\d_be8c099696fff453b5b9
@@ -495,9 +495,9 @@ C99Signatures_media_dr_mp3:
         drmp3d_synth :: C99SignatureData_media_dr_mp3\d_5674c4765befbba02ecc
         drmp3d_synth_granule :: C99SignatureData_media_dr_mp3\d_343e713a9b9eae2edb70
         drmp3d_synth_pair :: C99SignatureData_media_dr_mp3\d_6835753b590c4ade9c71
-        drmp3dec_decode_frame :: audio\dr_mp3\mixed_ref_c_drmp3dec_c_lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade_b7b429df1871\dec_mp3_mp3_bytes_pcm_info_to_int
-        drmp3dec_f32_to_s16 :: audio\dr_mp3\mixed_c_lmx_media_dr_mp3_readonly_float_c182ccf8ae_ref_c_drmp3_int16_size_t\in_out_num_samples_to_void
-        drmp3dec_init :: audio\dr_mp3\ref_c_drmp3dec\dec_to_void
+        drmp3dec_decode_frame :: audio\dr_mp3\mixed_ref_drmp3dec_ref_const_drmp3_uint8_int_ref__ref_drmp3dec_frame_info\dec_mp3_mp3_bytes_pcm_info_to_int
+        drmp3dec_f32_to_s16 :: audio\dr_mp3\mixed_const_float_ptr_ref_drmp3_int16_size_t\in_out_num_samples_to_void
+        drmp3dec_init :: audio\dr_mp3\ref_drmp3dec\dec_to_void
     Callbacks:
         drmp3_meta_proc :: C99SignatureData_media_dr_mp3\d_615307bee6083f24bc3c
         drmp3_read_proc :: C99SignatureData_media_dr_mp3\d_3157c57741de3903fd37

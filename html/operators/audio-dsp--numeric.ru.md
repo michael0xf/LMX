@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4616) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-numeric"></a>
 ## Числовые и специальные функции
@@ -28,11 +28,11 @@
 | `_level`, `_callback`, `_context`, `_config`, `_fid` | Настройки журнала: порог сообщений, callback с пользовательскими данными, конфигурация или выходной поток. |
 | `_i`, `_wlen` | Индекс и длина окна для вспомогательных оконных функций. |
 
-- [`audio\dsp\liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L11605)
+- [`audio\dsp\liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8553)
 
   log Модифицированная function Бесселя первого рода
 
-  **Форма вызова [`liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L11605):**
+  **Форма вызова [`liquid_lnbesselif`](../../docs/core_catalog/bindings/audio.lm2#L8553):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
@@ -44,11 +44,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7366c55eda5af87c).
 
-- [`audio\dsp\liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L11598)
+- [`audio\dsp\liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8546)
 
   function Бесселя первого рода
 
-  **Форма вызова [`liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L11598):**
+  **Форма вызова [`liquid_besseljf`](../../docs/core_catalog/bindings/audio.lm2#L8546):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besseljf(input__nu input__z)
@@ -60,11 +60,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a92a735acc89eea7).
 
-- [`audio\dsp\liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L11945)
+- [`audio\dsp\liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8893)
 
   function Бесселя первого рода (нулевого порядка)
 
-  **Форма вызова [`liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L11945):**
+  **Форма вызова [`liquid_besselj0f`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besselj0f(input__z)
@@ -76,11 +76,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_da908e6db2bc586e).
 
-- [`audio\dsp\liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L11591)
+- [`audio\dsp\liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8539)
 
   Модифицированная function Бесселя первого рода.
 
-  **Форма вызова [`liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L11591):**
+  **Форма вызова [`liquid_besselif`](../../docs/core_catalog/bindings/audio.lm2#L8539):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besselif(input__nu input__z)
@@ -92,11 +92,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1e9fbb5bda1c8fc6).
 
-- [`audio\dsp\liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L11939)
+- [`audio\dsp\liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8887)
 
   Модифицированная function Бесселя первого рода (нулевого порядка)
 
-  **Форма вызова [`liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L11939):**
+  **Форма вызова [`liquid_besseli0f`](../../docs/core_catalog/bindings/audio.lm2#L8887):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_besseli0f(input__z)
@@ -108,11 +108,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_94f3d58dbc1a8d14).
 
-- [`audio\dsp\liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L11458)
+- [`audio\dsp\liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L8406)
 
   Q-function Маркума (M=1)
 
-  **Форма вызова [`liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L11458):**
+  **Форма вызова [`liquid_MarcumQ1f`](../../docs/core_catalog/bindings/audio.lm2#L8406):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
@@ -124,11 +124,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cb809efabb8a2181).
 
-- [`audio\dsp\liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L22882)
+- [`audio\dsp\liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L16729)
 
   Q-function Маркума
 
-  **Форма вызова [`liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L22882):**
+  **Форма вызова [`liquid_MarcumQf`](../../docs/core_catalog/bindings/audio.lm2#L16729):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
@@ -140,11 +140,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1f3e410cce269081).
 
-- [`audio\dsp\liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L11933)
+- [`audio\dsp\liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8881)
 
   Q-function
 
-  **Форма вызова [`liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L11933):**
+  **Форма вызова [`liquid_Qf`](../../docs/core_catalog/bindings/audio.lm2#L8881):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_Qf(input__z)
@@ -156,11 +156,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6032ae63b353e2cf).
 
-- [`audio\dsp\liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L11951)
+- [`audio\dsp\liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8899)
 
   Гамма(z)
 
-  **Форма вызова [`liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L11951):**
+  **Форма вызова [`liquid_gammaf`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_gammaf(input__z)
@@ -172,11 +172,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_658da9d4e126f5d0).
 
-- [`audio\dsp\liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L23550)
+- [`audio\dsp\liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L19480)
 
   n-мерная обратная function полезности Гаусса (минимум при _v = {0,0,0...}
 
-  **Форма вызова [`liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L23550):**
+  **Форма вызова [`liquid_invgauss`](../../docs/core_catalog/bindings/audio.lm2#L19480):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
@@ -188,11 +188,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bda28eaafb09468e).
 
-- [`audio\dsp\liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L11957)
+- [`audio\dsp\liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8905)
 
   MODULE : математика
 
-  **Форма вызова [`liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L11957):**
+  **Форма вызова [`liquid_lngammaf`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lngammaf(input__z)
@@ -204,11 +204,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_126a499af3c84399).
 
-- [`audio\dsp\liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11969)
+- [`audio\dsp\liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8917)
 
   нижняя неполная гамма-function
 
-  **Форма вызова [`liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11969):**
+  **Форма вызова [`liquid_lnlowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8917):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lnlowergammaf(input__z input__alpha)
@@ -220,11 +220,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5398e66ac671db7b).
 
-- [`audio\dsp\liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11976)
+- [`audio\dsp\liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8924)
 
   верхняя неполная гамма-function
 
-  **Форма вызова [`liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11976):**
+  **Форма вызова [`liquid_lnuppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8924):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lnuppergammaf(input__z input__alpha)
@@ -246,11 +246,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_028aff9a92fc9a9b).
 
-- [`audio\dsp\liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L18162)
+- [`audio\dsp\liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L17760)
 
   добавить callback с context
 
-  **Форма вызова [`liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L18162):**
+  **Форма вызова [`liquid_logger_add_callback`](../../docs/core_catalog/bindings/audio.lm2#L17760):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_callback(input__q input__callback input__context input__level)
@@ -262,11 +262,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cd0c12c009d1cd5f).
 
-- [`audio\dsp\liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L18267)
+- [`audio\dsp\liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L17788)
 
   добавить pointer файла, для которого будут добавляться журналы; используйте :api:`liquid_logger_close_file`, чтобы прекратить добавление в файл
 
-  **Форма вызова [`liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L18267):**
+  **Форма вызова [`liquid_logger_add_file`](../../docs/core_catalog/bindings/audio.lm2#L17788):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_file(input__q input__fid input__level)
@@ -278,11 +278,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_38d0f7fd4dd6071a).
 
-- [`audio\dsp\liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L18193)
+- [`audio\dsp\liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L17682)
 
   открыть файл для добавления логов, вернув pointer на file handle (или NULL в случае ошибки); используйте :api:`liquid_logger_close_file`, чтобы прекратить добавление к файлу _fid : file handle _return : pointer FILE, если файл был успешно открыт для записи, в противном случае NULL
 
-  **Форма вызова [`liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L18193):**
+  **Форма вызова [`liquid_logger_add_filename`](../../docs/core_catalog/bindings/audio.lm2#L17682):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_filename(input__q input__filename input__level)
@@ -294,11 +294,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fba2cd031025364d).
 
-- [`audio\dsp\liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L18252)
+- [`audio\dsp\liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L17773)
 
   закрыть файл и удалить из списка callback
 
-  **Форма вызова [`liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L18252):**
+  **Форма вызова [`liquid_logger_close_file`](../../docs/core_catalog/bindings/audio.lm2#L17773):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_close_file(input__q input__fid)
@@ -320,11 +320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_32a3f9c0da9f80a6).
 
-- [`audio\dsp\liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7770)
+- [`audio\dsp\liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10486)
 
   уничтожить object регистратора, освободив всю внутреннюю memory
 
-  **Форма вызова [`liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7770):**
+  **Форма вызова [`liquid_logger_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10486):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_destroy(input__q)
@@ -336,11 +336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5f229153547284a0).
 
-- [`audio\dsp\liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L7792)
+- [`audio\dsp\liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L10508)
 
   получить конфигурацию вывода
 
-  **Форма вызова [`liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L7792):**
+  **Форма вызова [`liquid_logger_get_config`](../../docs/core_catalog/bindings/audio.lm2#L10508):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_config(input_q)
@@ -352,11 +352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_125a2bb08e851ddc).
 
-- [`audio\dsp\liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L7798)
+- [`audio\dsp\liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L10514)
 
   получить уровень регистрации для основного дисплея
 
-  **Форма вызова [`liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L7798):**
+  **Форма вызова [`liquid_logger_get_level`](../../docs/core_catalog/bindings/audio.lm2#L10514):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_level(input_q)
@@ -368,11 +368,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9f7a2691415b5a88).
 
-- [`audio\dsp\liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L7808)
+- [`audio\dsp\liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L10524)
 
   получить количество используемых в данный момент callback. _return: количество используемых в данный момент callback.
 
-  **Форма вызова [`liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L7808):**
+  **Форма вызова [`liquid_logger_get_num_callbacks`](../../docs/core_catalog/bindings/audio.lm2#L10524):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_callbacks(input_q)
@@ -384,11 +384,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_847ba0c6da7ad4fc).
 
-- [`audio\dsp\liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L7814)
+- [`audio\dsp\liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L10530)
 
   получить количество зарегистрированных событий "debug". _return: количество зарегистрированных событий "debug".
 
-  **Форма вызова [`liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L7814):**
+  **Форма вызова [`liquid_logger_get_num_debug`](../../docs/core_catalog/bindings/audio.lm2#L10530):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_debug(input_q)
@@ -400,11 +400,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ecedc556b816912a).
 
-- [`audio\dsp\liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L7820)
+- [`audio\dsp\liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L10536)
 
   получить количество зарегистрированных событий "error". _return: количество зарегистрированных событий "error".
 
-  **Форма вызова [`liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L7820):**
+  **Форма вызова [`liquid_logger_get_num_error`](../../docs/core_catalog/bindings/audio.lm2#L10536):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_error(input_q)
@@ -416,11 +416,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2b0defe42f87a078).
 
-- [`audio\dsp\liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L7826)
+- [`audio\dsp\liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L10542)
 
   получить общее количество событий журнала. _return: общее количество событий журнала.
 
-  **Форма вызова [`liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L7826):**
+  **Форма вызова [`liquid_logger_get_num_events`](../../docs/core_catalog/bindings/audio.lm2#L10542):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_events(input_q)
@@ -432,11 +432,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6974ef998c9d0b09).
 
-- [`audio\dsp\liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L7832)
+- [`audio\dsp\liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L10548)
 
   получить количество зарегистрированных событий "fatal". _return: количество зарегистрированных событий "fatal".
 
-  **Форма вызова [`liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L7832):**
+  **Форма вызова [`liquid_logger_get_num_fatal`](../../docs/core_catalog/bindings/audio.lm2#L10548):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_fatal(input_q)
@@ -448,11 +448,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_249661479478034b).
 
-- [`audio\dsp\liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L7838)
+- [`audio\dsp\liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L10554)
 
   получить количество зарегистрированных событий "info". _return: количество зарегистрированных событий "info".
 
-  **Форма вызова [`liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L7838):**
+  **Форма вызова [`liquid_logger_get_num_info`](../../docs/core_catalog/bindings/audio.lm2#L10554):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_info(input_q)
@@ -464,11 +464,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a829a7ad4a11e996).
 
-- [`audio\dsp\liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L7844)
+- [`audio\dsp\liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L10560)
 
   получить количество зарегистрированных событий "trace". _return: количество зарегистрированных событий "trace".
 
-  **Форма вызова [`liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L7844):**
+  **Форма вызова [`liquid_logger_get_num_trace`](../../docs/core_catalog/bindings/audio.lm2#L10560):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_trace(input_q)
@@ -480,11 +480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9f38fcd6afdb1aba).
 
-- [`audio\dsp\liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L7850)
+- [`audio\dsp\liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L10566)
 
   получить количество зарегистрированных событий "warning". _return: количество зарегистрированных событий "warning".
 
-  **Форма вызова [`liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L7850):**
+  **Форма вызова [`liquid_logger_get_num_warn`](../../docs/core_catalog/bindings/audio.lm2#L10566):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_warn(input_q)
@@ -496,11 +496,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_07a649b84593c87e).
 
-- [`audio\dsp\liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L7776)
+- [`audio\dsp\liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L10492)
 
   вывести информацию о регистраторе на стандартный вывод
 
-  **Форма вызова [`liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L7776):**
+  **Форма вызова [`liquid_logger_print`](../../docs/core_catalog/bindings/audio.lm2#L10492):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_print(input__q)
@@ -512,11 +512,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98062ca87ea320db).
 
-- [`audio\dsp\liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L7782)
+- [`audio\dsp\liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L10498)
 
   сброс внутренних счетчиков object регистратора, уровень сброса, очистка callback
 
-  **Форма вызова [`liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L7782):**
+  **Форма вызова [`liquid_logger_reset`](../../docs/core_catalog/bindings/audio.lm2#L10498):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_reset(input__q)
@@ -528,11 +528,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b3a2c271af32cd27).
 
-- [`audio\dsp\liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L18206)
+- [`audio\dsp\liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L17695)
 
   установить конфигурацию выходного дисплея
 
-  **Форма вызова [`liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L18206):**
+  **Форма вызова [`liquid_logger_set_config`](../../docs/core_catalog/bindings/audio.lm2#L17695):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
@@ -544,11 +544,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6c897ab084f60e18).
 
-- [`audio\dsp\liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L18176)
+- [`audio\dsp\liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L17665)
 
   Настройте object журналирования на основе строки. Это устанавливает как отображение вывода, так и уровень, позволяющий легко анализировать командную строку.
 
-  **Форма вызова [`liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L18176):**
+  **Форма вызова [`liquid_logger_set_config_str`](../../docs/core_catalog/bindings/audio.lm2#L17665):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
@@ -560,11 +560,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7f02f4f86cb41ea9).
 
-- [`audio\dsp\liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L18218)
+- [`audio\dsp\liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L17707)
 
   установить уровень журнала; любое значение ниже этого не будет зарегистрировано
 
-  **Форма вызова [`liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L18218):**
+  **Форма вызова [`liquid_logger_set_level`](../../docs/core_catalog/bindings/audio.lm2#L17707):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_level(input_q input__level)
@@ -576,11 +576,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6743c215415dce50).
 
-- [`audio\dsp\liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L18145)
+- [`audio\dsp\liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L17743)
 
   добавить function lock с context
 
-  **Форма вызова [`liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L18145):**
+  **Форма вызова [`liquid_logger_set_lock`](../../docs/core_catalog/bindings/audio.lm2#L17743):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_lock(input__q input__callback input__context)
@@ -592,11 +592,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dfae10e75f76c60d).
 
-- [`audio\dsp\liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11983)
+- [`audio\dsp\liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8931)
 
   нижняя неполная гамма-function
 
-  **Форма вызова [`liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11983):**
+  **Форма вызова [`liquid_lowergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8931):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lowergammaf(input__z input__alpha)
@@ -608,11 +608,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c4989803c910f167).
 
-- [`audio\dsp\liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L29961)
+- [`audio\dsp\liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L32624)
 
   Треугольное окно
 
-  **Форма вызова [`liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L29961):**
+  **Форма вызова [`liquid_triangular`](../../docs/core_catalog/bindings/audio.lm2#L32624):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_triangular(input__i input__wlen input__n)
@@ -624,11 +624,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e114ae788987a8b2).
 
-- [`audio\dsp\liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11990)
+- [`audio\dsp\liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8938)
 
   верхняя неполная гамма-function
 
-  **Форма вызова [`liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L11990):**
+  **Форма вызова [`liquid_uppergammaf`](../../docs/core_catalog/bindings/audio.lm2#L8938):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_uppergammaf(input__z input__alpha)
@@ -640,11 +640,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fec19d525eeb5749).
 
-- [`audio\dsp\sincf`](../../docs/core_catalog/bindings/audio.lm2#L11744)
+- [`audio\dsp\sincf`](../../docs/core_catalog/bindings/audio.lm2#L8692)
 
   грех(пи х) / (пи х)
 
-  **Форма вызова [`sincf`](../../docs/core_catalog/bindings/audio.lm2#L11744):**
+  **Форма вызова [`sincf`](../../docs/core_catalog/bindings/audio.lm2#L8692):**
 
   ```lm2
   audio\dsp\liquid_dsp\sincf(input__x)
@@ -656,9 +656,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_460fee59c444a0ba).
 
-- [`audio\dsp\triangular`](../../docs/core_catalog/bindings/audio.lm2#L29968)
+- [`audio\dsp\triangular`](../../docs/core_catalog/bindings/audio.lm2#L32631)
 
-  **Форма вызова [`triangular`](../../docs/core_catalog/bindings/audio.lm2#L29968):**
+  **Форма вызова [`triangular`](../../docs/core_catalog/bindings/audio.lm2#L32631):**
 
   ```lm2
   audio\dsp\liquid_dsp\triangular(input__i input__wlen input__n)
@@ -678,11 +678,11 @@
 | `_theta`, `_n` | Массив из `_n` фаз в радианах; `unwrap` изменяет его на месте, устраняя скачки на 2π. |
 | `_v`, `_val`, `_unit`, `_scale` | Число для представления с масштабным множителем; `_unit`/`_scale` получают выбранную единицу и масштаб. |
 
-- [`audio\dsp\liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L29771)
+- [`audio\dsp\liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L30361)
 
   преобразовать необработанное значение в величину в метрическом масштабе и вернуть префикс единицы измерения, например: 0.01397 -> 13.97 с единицей измерения 'm'
 
-  **Форма вызова [`liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L29771):**
+  **Форма вызова [`liquid_convert_units`](../../docs/core_catalog/bindings/audio.lm2#L30361):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_convert_units(input__v)
@@ -694,11 +694,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_915e5fd82b4d51c5).
 
-- [`audio\dsp\liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22775)
+- [`audio\dsp\liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15159)
 
   получить масштаб для константы, особенно для целей построения графиков
 
-  **Форма вызова [`liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22775):**
+  **Форма вызова [`liquid_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15159):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_get_scale(input__val input__unit input__scale)
@@ -710,11 +710,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f0ea7408261cf456).
 
-- [`audio\dsp\liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L26330)
+- [`audio\dsp\liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L20552)
 
   НКО коммунальные услуги
 
-  **Форма вызова [`liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L26330):**
+  **Форма вызова [`liquid_unwrap_phase`](../../docs/core_catalog/bindings/audio.lm2#L20552):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
@@ -726,11 +726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fa32ce0658e16203).
 
-- [`audio\dsp\liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L26337)
+- [`audio\dsp\liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L20559)
 
   этап развертывания array (расширенный)
 
-  **Форма вызова [`liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L26337):**
+  **Форма вызова [`liquid_unwrap_phase2`](../../docs/core_catalog/bindings/audio.lm2#L20559):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
@@ -750,11 +750,11 @@
 | `_n`, `_p`, `_q`, `_base`, `_exp`, `_k`, `_x` | Целые аргументы факторизации, модульной степени, проверки простоты или битовой операции. |
 | `_factors`, `_num_factors` | Массив найденных множителей и место для их количества. |
 
-- [`audio\dsp\liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27345)
+- [`audio\dsp\liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27000)
 
   вычислить простые множители числа
 
-  **Форма вызова [`liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27345):**
+  **Форма вызова [`liquid_factor`](../../docs/core_catalog/bindings/audio.lm2#L27000):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
@@ -766,11 +766,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cddd8eb24e4207c8).
 
-- [`audio\dsp\liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30435)
+- [`audio\dsp\liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L33056)
 
   н!
 
-  **Форма вызова [`liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L30435):**
+  **Форма вызова [`liquid_factorialf`](../../docs/core_catalog/bindings/audio.lm2#L33056):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_factorialf(input__n)
@@ -782,11 +782,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f5e4b56cb9479d02).
 
-- [`audio\dsp\liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L30637)
+- [`audio\dsp\liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L33300)
 
   вычислить наибольший общий делитель между integer \(p\) и \(q\)
 
-  **Форма вызова [`liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L30637):**
+  **Форма вызова [`liquid_gcd`](../../docs/core_catalog/bindings/audio.lm2#L33300):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_gcd(input__p input__q)
@@ -798,11 +798,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a0e85fa013befd5a).
 
-- [`audio\dsp\liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30445)
+- [`audio\dsp\liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L33076)
 
   число простое?
 
-  **Форма вызова [`liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L30445):**
+  **Форма вызова [`liquid_is_prime`](../../docs/core_catalog/bindings/audio.lm2#L33076):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_is_prime(input__n)
@@ -814,11 +814,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a5f1c9643ff35e5f).
 
-- [`audio\dsp\liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L29871)
+- [`audio\dsp\liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L32534)
 
   вычислить c = base^exp (модуль n)
 
-  **Форма вызова [`liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L29871):**
+  **Форма вызова [`liquid_modpow`](../../docs/core_catalog/bindings/audio.lm2#L32534):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_modpow(input__base input__exp input__n)
@@ -830,11 +830,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d915f05bf47dfe11).
 
-- [`audio\dsp\liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30353)
+- [`audio\dsp\liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L33003)
 
   (n выберите k) = n! / (к! (н-к)!)
 
-  **Форма вызова [`liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L30353):**
+  **Форма вызова [`liquid_nchoosek`](../../docs/core_catalog/bindings/audio.lm2#L33003):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_nchoosek(input__n input__k)
@@ -846,11 +846,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3565e3717a48edd3).
 
-- [`audio\dsp\liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L30761)
+- [`audio\dsp\liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L33424)
 
   следующая степень 2 : y = ceil(log2(_x))
 
-  **Форма вызова [`liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L30761):**
+  **Форма вызова [`liquid_nextpow2`](../../docs/core_catalog/bindings/audio.lm2#L33424):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_nextpow2(input__x)
@@ -862,11 +862,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_12e5c14ec04c7a52).
 
-- [`audio\dsp\liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30316)
+- [`audio\dsp\liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L32979)
 
   найти наименьший примитивный корень из _n
 
-  **Форма вызова [`liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L30316):**
+  **Форма вызова [`liquid_primitive_root`](../../docs/core_catalog/bindings/audio.lm2#L32979):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_primitive_root(input__n)
@@ -878,11 +878,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d5dfefec3fae9ef3).
 
-- [`audio\dsp\liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30322)
+- [`audio\dsp\liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L32985)
 
   найти наименьший примитивный корень из _n, предполагая, что _n — простое число
 
-  **Форма вызова [`liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L30322):**
+  **Форма вызова [`liquid_primitive_root_prime`](../../docs/core_catalog/bindings/audio.lm2#L32985):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
@@ -894,11 +894,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_24ed94b6a4e1b95c).
 
-- [`audio\dsp\liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30328)
+- [`audio\dsp\liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L32991)
 
   function Эйлера
 
-  **Форма вызова [`liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L30328):**
+  **Форма вызова [`liquid_totient`](../../docs/core_catalog/bindings/audio.lm2#L32991):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_totient(input__n)
@@ -910,11 +910,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_aa8317deb66ea162).
 
-- [`audio\dsp\liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27353)
+- [`audio\dsp\liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27008)
 
   вычислить уникальные простые множители числа
 
-  **Форма вызова [`liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27353):**
+  **Форма вызова [`liquid_unique_factor`](../../docs/core_catalog/bindings/audio.lm2#L27008):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unique_factor(input__n input__factors input__num_factors)

@@ -12,10 +12,10 @@ System operations expose processes, environment settings, platform information a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1564) | Memory, strings, containers, files and system services. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L2014) | Memory, strings, containers, files and system services. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1377) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5430) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L1747) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6699) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -100,13 +100,13 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c).
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947)
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7471)
 
   An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS.
 
   **Result:** standard Unix main return value.
 
-  **Call shape [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947):**
+  **Call shape [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7471):**
 
   ```lm2
   os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
@@ -118,13 +118,13 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2a983008b88633a).
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222)
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7868)
 
   Return whether this is the main thread.
 
   **Result:** true if this thread is the main thread, or false otherwise.
 
-  **Call shape [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222):**
+  **Call shape [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7868):**
 
   ```lm2
   os\sdl\IsMainThread()
@@ -136,14 +136,14 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d101cc35c238a113).
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830)
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7354)
 
   Register a win32 window class for SDL's use.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830):**
+  **Call shape [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7354):**
 
   ```lm2
   os\sdl\RegisterApp(input_name input_style input_hInst)
@@ -155,7 +155,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f2c3d41a0b2497a3).
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971)
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7495)
 
   Initializes and launches an SDL application, by doing platform-specific initialization before calling your mainFunction and cleanups after it returns, if that is needed for a specific platform, otherwise it just calls mainFunction.
 
@@ -163,7 +163,7 @@ Entry points and notifications connect application startup, event handling and s
   failure; SDL_GetError() might have more information on the
   failure.
 
-  **Call shape [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971):**
+  **Call shape [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7495):**
 
   ```lm2
   os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
@@ -175,14 +175,14 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8860345fb186f).
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684)
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7222)
 
   Call a function on the main thread during event processing.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684):**
+  **Call shape [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7222):**
 
   ```lm2
   os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
@@ -194,11 +194,11 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47a3c881b263302a).
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450)
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8009)
 
   Circumvent failure of SDL_Init() when not using SDL_main() as an entry point.
 
-  **Call shape [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450):**
+  **Call shape [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8009):**
 
   ```lm2
   os\sdl\SetMainReady()
@@ -210,11 +210,11 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e399e4afaaea0e0).
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456)
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8015)
 
   Deregister the win32 window class from an SDL_RegisterApp call.
 
-  **Call shape [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456):**
+  **Call shape [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8015):**
 
   ```lm2
   os\sdl\UnregisterApp()
@@ -250,14 +250,14 @@ Named parameters store environment values, settings and application properties.
 | `name`, `envvar`, `value`, `overwrite` | A name selects a variable; a setter stores value, and overwrite permits replacement. APR env_get writes the found value through output value. |
 | `pool` | The APR pool owns a returned string-value copy. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7620)
 
   Create a set of environment variables
 
   **Result:** a pointer to the new environment or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511):**
+  **Call shape [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7620):**
 
   ```lm2
   os\sdl\CreateEnvironment(input_populated)
@@ -269,11 +269,11 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49e2d8e9e0cf1f7a).
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479)
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8038)
 
   Destroy a set of environment variables.
 
-  **Call shape [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479):**
+  **Call shape [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8038):**
 
   ```lm2
   os\sdl\DestroyEnvironment(input_env)
@@ -285,14 +285,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b176b03917fb8f2).
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360)
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7919)
 
   Get the process environment.
 
   **Result:** a pointer to the environment for the process or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360):**
+  **Call shape [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7919):**
 
   ```lm2
   os\sdl\GetEnvironment()
@@ -304,14 +304,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dd8ca0d8e317684).
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998)
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7509)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998):**
+  **Call shape [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7509):**
 
   ```lm2
   os\sdl\GetEnvironmentVariable(input_env input_name)
@@ -323,7 +323,7 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ac6eab9fd1974fe).
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470)
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8029)
 
   Get all variables in the environment.
 
@@ -332,7 +332,7 @@ Named parameters store environment values, settings and application properties.
   for more information. This is a single allocation that should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470):**
+  **Call shape [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8029):**
 
   ```lm2
   os\sdl\GetEnvironmentVariables(input_env)
@@ -344,14 +344,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e2f2a62dfd4e5bf).
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017)
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7541)
 
   Set the value of a variable in the environment.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017):**
+  **Call shape [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7541):**
 
   ```lm2
   os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
@@ -363,14 +363,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae736995ea2c6229).
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985)
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7522)
 
   Clear a variable from the environment.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985):**
+  **Call shape [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7522):**
 
   ```lm2
   os\sdl\UnsetEnvironmentVariable(input_env input_name)
@@ -382,14 +382,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cd888fe531c9cf6).
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5566)
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7093)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L5566):**
+  **Call shape [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7093):**
 
   ```lm2
   os\sdl\getenv(input_name)
@@ -401,14 +401,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1d10744d2ccfef).
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573)
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7100)
 
   Get the value of a variable in the environment.
 
   **Result:** a pointer to the value of the variable or NULL if it can't be
   found.
 
-  **Call shape [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573):**
+  **Call shape [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7100):**
 
   ```lm2
   os\sdl\getenv_unsafe(input_name)
@@ -420,13 +420,13 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f72c3a1b39c910a).
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861)
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7387)
 
   Set the value of a variable in the environment.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861):**
+  **Call shape [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7387):**
 
   ```lm2
   os\sdl\setenv_unsafe(input_name input_value input_overwrite)
@@ -438,13 +438,13 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5793bd5f4d36ffd).
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584)
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7111)
 
   Clear a variable from the environment.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584):**
+  **Call shape [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7111):**
 
   ```lm2
   os\sdl\unsetenv_unsafe(input_name)
@@ -456,11 +456,11 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dfc0e14e44717b5).
 
-- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L164)
+- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L496)
 
   Delete a variable from the environment
 
-  **Call shape [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L164):**
+  **Call shape [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L496):**
 
   ```lm2
   os\apr\env_delete(input_envvar input_pool)
@@ -472,11 +472,11 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07eebfbbe25f6baf).
 
-- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1073)
+- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1392)
 
   Get the value of an environment variable
 
-  **Call shape [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1073):**
+  **Call shape [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1392):**
 
   ```lm2
   os\apr\env_get(input_value input_envvar input_pool)
@@ -488,11 +488,11 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba986ba3495420e2).
 
-- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L137)
+- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L469)
 
   Set the value of an environment variable
 
-  **Call shape [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L137):**
+  **Call shape [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L469):**
 
   ```lm2
   os\apr\env_set(input_envvar input_value input_pool)
@@ -504,9 +504,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a171191e79501ac3).
 
-- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L1659)
+- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2110)
 
-  **Call shape [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L1659):**
+  **Call shape [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2110):**
 
   ```lm2
   os\gb\set_env(input_name input_value)
@@ -518,9 +518,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f56591458d7bf7d7).
 
-- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649)
+- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2100)
 
-  **Call shape [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649):**
+  **Call shape [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2100):**
 
   ```lm2
   os\gb\unset_env(input_name)
@@ -538,11 +538,11 @@ Queries return properties of the current platform, devices and available instruc
 
 There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend preparation is complete; SDL_GetAndroidJNIEnv returns the current thread’s JNI environment.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378)
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7937)
 
   Callback from the application to let the suspend continue.
 
-  **Call shape [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378):**
+  **Call shape [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7937):**
 
   ```lm2
   os\sdl\GDKSuspendComplete()
@@ -554,7 +554,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2291481e9710e35a).
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349)
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7908)
 
   Get the Android Java Native Interface Environment of the current thread.
 
@@ -562,7 +562,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   current thread is attached, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349):**
+  **Call shape [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7908):**
 
   ```lm2
   os\sdl\GetAndroidJNIEnv()
@@ -583,11 +583,11 @@ Start a process with arguments and an environment; separate methods access its s
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR converts native and APR process-mutex forms; mech selects the mechanism, cont the pool, and register_cleanup cleanup registration. |
 | `dll`, `proc_name` | A GB DLL handle and exported-function name; the result is the found function’s address. |
 
-- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289)
+- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L608)
 
   Convert the proc mutex from apr type to os specific type
 
-  **Call shape [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289):**
+  **Call shape [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L608):**
 
   ```lm2
   os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
@@ -599,11 +599,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f73beff92e8eee36).
 
-- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305)
+- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L624)
 
   Convert the proc mutex from apr type to os specific type, also providing the mechanism used by the apr mutex. Allows for disambiguation for platforms with multiple mechanisms available.
 
-  **Call shape [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305):**
+  **Call shape [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L624):**
 
   ```lm2
   os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
@@ -615,11 +615,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_103e1f21caace1ff).
 
-- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918)
+- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1237)
 
   Convert the proc mutex from os specific type to apr type
 
-  **Call shape [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918):**
+  **Call shape [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1237):**
 
   ```lm2
   os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
@@ -631,11 +631,11 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_380e841a4697e681).
 
-- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903)
+- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1222)
 
   Convert the proc mutex from os specific type to apr type, using the specified mechanism. Allows for disambiguation for platforms with multiple mechanisms available.
 
-  **Call shape [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903):**
+  **Call shape [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1222):**
 
   ```lm2
   os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
@@ -647,9 +647,9 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_daf00ada496a008e).
 
-- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826)
+- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2446)
 
-  **Call shape [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826):**
+  **Call shape [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2446):**
 
   ```lm2
   os\gb\dll_proc_address(input_dll input_proc_name)
@@ -667,9 +667,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
 `code` is the process exit code passed to gb_exit.
 
-- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L1700)
+- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L2988)
 
-  **Call shape [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L1700):**
+  **Call shape [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2988):**
 
   ```lm2
   os\gb\exit(input_code)
@@ -692,14 +692,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Outputs receive a module/symbol; get/put converts between APR DSO and native handles. |
 | `buf`, `bufsize` | Dso_error writes error text into a buffer of the specified byte capacity. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043)
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7581)
 
   Look up the address of the named function in a shared object.
 
   **Result:** a pointer to the function or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043):**
+  **Call shape [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7581):**
 
   ```lm2
   os\sdl\LoadFunction(input_handle input_name)
@@ -711,14 +711,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aee954a28fa03a60).
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614)
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7152)
 
   Dynamically load a shared object.
 
   **Result:** an opaque pointer to the object handle or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614):**
+  **Call shape [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7152):**
 
   ```lm2
   os\sdl\LoadObject(input_sofile)
@@ -730,11 +730,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab0e88c4c9760931).
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489)
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8048)
 
   Unload a shared object from memory.
 
-  **Call shape [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489):**
+  **Call shape [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8048):**
 
   ```lm2
   os\sdl\UnloadObject(input_handle)
@@ -746,11 +746,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb453615a28982ad).
 
-- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L222)
+- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L541)
 
   Report more information when a DSO function fails.
 
-  **Call shape [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L222):**
+  **Call shape [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L541):**
 
   ```lm2
   os\apr\dso_error(input_dso input_buf input_bufsize)
@@ -762,11 +762,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67188f2b45dcc57e).
 
-- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L778)
+- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1097)
 
   Load a DSO library. We aught to provide an alternative to RTLD_GLOBAL, which is the only supported method of loading DSOs today.
 
-  **Call shape [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L778):**
+  **Call shape [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1097):**
 
   ```lm2
   os\apr\dso_load(input_res_handle input_path input_ctx)
@@ -778,11 +778,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff55f1bc0152a70c).
 
-- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207)
+- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L526)
 
   Load a symbol from a DSO handle.
 
-  **Call shape [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207):**
+  **Call shape [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
   os\apr\dso_sym(input_ressym input_handle input_symname)
@@ -794,11 +794,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_536eed7b2f3a1871).
 
-- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134)
+- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1466)
 
   Close a DSO library.
 
-  **Call shape [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134):**
+  **Call shape [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1466):**
 
   ```lm2
   os\apr\dso_unload(input_handle)
@@ -810,11 +810,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6bb665cf0f04d669).
 
-- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250)
+- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L569)
 
   convert the apr dso handle into an os specific one
 
-  **Call shape [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250):**
+  **Call shape [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L569):**
 
   ```lm2
   os\apr\os_dso_handle_get(input_dso input_aprdso)
@@ -826,11 +826,11 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a73adf254f0a530a).
 
-- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762)
+- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1081)
 
   convert the dso handle from os specific to apr
 
-  **Call shape [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762):**
+  **Call shape [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1081):**
 
   ```lm2
   os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
@@ -861,7 +861,7 @@ Queries return properties of the current platform, devices and available instruc
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/title takes a string; controller vibration selects an index and motor strengths, and positioning takes coordinates. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` selects desktop fullscreen mode; `show` controls cursor visibility. `varargs` supplies values for the window-title format string. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7900)
 
   Retrieve the Java instance of the Android activity class.
 
@@ -869,7 +869,7 @@ Queries return properties of the current platform, devices and available instruc
   Android application, or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341):**
+  **Call shape [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7900):**
 
   ```lm2
   os\sdl\GetAndroidActivity()
@@ -881,14 +881,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61c08d1b0022821a).
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254)
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7663)
 
   Get the path used for caching data for this Android application.
 
   **Result:** the path used for caches for this application on success or NULL
   on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254):**
+  **Call shape [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7663):**
 
   ```lm2
   os\sdl\GetAndroidCachePath()
@@ -900,14 +900,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16df6890f201f682).
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262)
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7671)
 
   Get the path used for external storage for this Android application.
 
   **Result:** the path used for external storage for this application on success
   or NULL on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262):**
+  **Call shape [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7671):**
 
   ```lm2
   os\sdl\GetAndroidExternalStoragePath()
@@ -919,14 +919,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56a1ce6be78b67ac).
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093)
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7652)
 
   Get the current state of external storage for this Android application.
 
   **Result:** the current state of external storage, or 0 if external storage is
   currently unavailable.
 
-  **Call shape [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093):**
+  **Call shape [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7652):**
 
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
@@ -938,14 +938,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f94d0851df334f41).
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269)
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7678)
 
   Get the path used for internal storage for this Android application.
 
   **Result:** the path used for internal storage or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269):**
+  **Call shape [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7678):**
 
   ```lm2
   os\sdl\GetAndroidInternalStoragePath()
@@ -957,13 +957,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d605b5595ddb91a5).
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294)
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7703)
 
   Query Android API level of the current device.
 
   **Result:** the Android API level.
 
-  **Call shape [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294):**
+  **Call shape [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7703):**
 
   ```lm2
   os\sdl\GetAndroidSDKVersion()
@@ -975,13 +975,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e21c7bd64425c08b).
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301)
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7710)
 
   Determine the L1 cache line size of the CPU.
 
   **Result:** the L1 cache line size of the CPU, in bytes.
 
-  **Call shape [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301):**
+  **Call shape [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7710):**
 
   ```lm2
   os\sdl\GetCPUCacheLineSize()
@@ -993,14 +993,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13df3323a48f3c3b).
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642)
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7180)
 
   Get the DXGI Adapter and Output indices for the specified display.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642):**
+  **Call shape [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7180):**
 
   ```lm2
   os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
@@ -1012,14 +1012,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_766ba448b566e769).
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440)
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6769)
 
   Get the D3D9 adapter index that matches the specified display.
 
   **Result:** the D3D9 adapter index on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440):**
+  **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6769):**
 
   ```lm2
   os\sdl\GetDirect3D9AdapterIndex(input_displayID)
@@ -1031,14 +1031,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fee4d8f55ef52d7).
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513)
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8072)
 
   Gets a reference to the default user handle for GDK.
 
   **Result:** true if success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513):**
+  **Call shape [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8072):**
 
   ```lm2
   os\sdl\GetGDKDefaultUser(input_outUserHandle)
@@ -1050,14 +1050,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b3390127801f7d6).
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501)
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8060)
 
   Gets a reference to the global async task queue handle for GDK, initializing if needed.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501):**
+  **Call shape [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8060):**
 
   ```lm2
   os\sdl\GetGDKTaskQueue(input_outTaskQueue)
@@ -1069,14 +1069,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_872e7e2f3583dcaf).
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530)
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8089)
 
   Get the current power supply details.
 
   **Result:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530):**
+  **Call shape [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8089):**
 
   ```lm2
   os\sdl\GetPowerInfo(input_seconds input_percent)
@@ -1088,14 +1088,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4664260aa60f8771).
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284)
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7693)
 
   Get the code revision of the SDL library that is linked against your program.
 
   **Result:** an arbitrary string, uniquely identifying the exact revision of
   the SDL library in use.
 
-  **Call shape [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284):**
+  **Call shape [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7693):**
 
   ```lm2
   os\sdl\GetRevision()
@@ -1107,14 +1107,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6a0b123543054c1).
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370)
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7929)
 
   Report the alignment this system needs for SIMD allocations.
 
   **Result:** the alignment in bytes needed for available, known SIMD
   instructions.
 
-  **Call shape [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370):**
+  **Call shape [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7929):**
 
   ```lm2
   os\sdl\GetSIMDAlignment()
@@ -1126,14 +1126,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_748e7ae9415dcbdb).
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316)
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7725)
 
   Report the size of a page of memory.
 
   **Result:** the size of a single page of memory, in bytes, or 0 if SDL can't
   determine this information.
 
-  **Call shape [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316):**
+  **Call shape [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7725):**
 
   ```lm2
   os\sdl\GetSystemPageSize()
@@ -1145,13 +1145,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da41d10165d3f622).
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323)
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7732)
 
   Get the amount of RAM configured in the system.
 
   **Result:** the amount of RAM configured in the system in MiB.
 
-  **Call shape [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323):**
+  **Call shape [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7732):**
 
   ```lm2
   os\sdl\GetSystemRAM()
@@ -1163,13 +1163,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_622efd5d67b10966).
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330)
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7739)
 
   Get the version of SDL that is linked against your program.
 
   **Result:** the version of the linked library.
 
-  **Call shape [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330):**
+  **Call shape [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7739):**
 
   ```lm2
   os\sdl\GetVersion()
@@ -1181,13 +1181,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a394e04aaf5c17f8).
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110)
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7756)
 
   Determine whether the CPU has ARM SIMD (ARMv6) features.
 
   **Result:** true if the CPU has ARM SIMD features or false if not.
 
-  **Call shape [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110):**
+  **Call shape [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7756):**
 
   ```lm2
   os\sdl\HasARMSIMD()
@@ -1199,13 +1199,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8288bd332e40020).
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117)
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7763)
 
   Determine whether the CPU has AVX features.
 
   **Result:** true if the CPU has AVX features or false if not.
 
-  **Call shape [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117):**
+  **Call shape [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7763):**
 
   ```lm2
   os\sdl\HasAVX()
@@ -1217,13 +1217,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ce97b6961d18ee4).
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124)
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7770)
 
   Determine whether the CPU has AVX2 features.
 
   **Result:** true if the CPU has AVX2 features or false if not.
 
-  **Call shape [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124):**
+  **Call shape [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7770):**
 
   ```lm2
   os\sdl\HasAVX2()
@@ -1235,13 +1235,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4cd3c9c99491684).
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131)
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7777)
 
   Determine whether the CPU has AVX-512F (foundation) features.
 
   **Result:** true if the CPU has AVX-512F features or false if not.
 
-  **Call shape [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131):**
+  **Call shape [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7777):**
 
   ```lm2
   os\sdl\HasAVX512F()
@@ -1253,13 +1253,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f31c629140eaff62).
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138)
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7784)
 
   Determine whether the CPU has AltiVec features.
 
   **Result:** true if the CPU has AltiVec features or false if not.
 
-  **Call shape [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138):**
+  **Call shape [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7784):**
 
   ```lm2
   os\sdl\HasAltiVec()
@@ -1271,13 +1271,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06308db5aacdc075).
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145)
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7791)
 
   Determine whether the CPU has LASX (LOONGARCH SIMD) features.
 
   **Result:** true if the CPU has LOONGARCH LASX features or false if not.
 
-  **Call shape [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145):**
+  **Call shape [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7791):**
 
   ```lm2
   os\sdl\HasLASX()
@@ -1289,13 +1289,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81b9c5c9f3911665).
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152)
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7798)
 
   Determine whether the CPU has LSX (LOONGARCH SIMD) features.
 
   **Result:** true if the CPU has LOONGARCH LSX features or false if not.
 
-  **Call shape [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152):**
+  **Call shape [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7798):**
 
   ```lm2
   os\sdl\HasLSX()
@@ -1307,13 +1307,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f52d67ce6ce55f2).
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159)
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7805)
 
   Determine whether the CPU has MMX features.
 
   **Result:** true if the CPU has MMX features or false if not.
 
-  **Call shape [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159):**
+  **Call shape [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7805):**
 
   ```lm2
   os\sdl\HasMMX()
@@ -1325,13 +1325,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af61232b51f75aec).
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166)
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7812)
 
   Determine whether the CPU has NEON (ARM SIMD) features.
 
   **Result:** true if the CPU has ARM NEON features or false if not.
 
-  **Call shape [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166):**
+  **Call shape [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7812):**
 
   ```lm2
   os\sdl\HasNEON()
@@ -1343,13 +1343,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7a434ef3ee9b3a7).
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173)
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7819)
 
   Determine whether the CPU has SSE features.
 
   **Result:** true if the CPU has SSE features or false if not.
 
-  **Call shape [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173):**
+  **Call shape [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7819):**
 
   ```lm2
   os\sdl\HasSSE()
@@ -1361,13 +1361,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_849460993c8712d6).
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180)
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7826)
 
   Determine whether the CPU has SSE2 features.
 
   **Result:** true if the CPU has SSE2 features or false if not.
 
-  **Call shape [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180):**
+  **Call shape [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7826):**
 
   ```lm2
   os\sdl\HasSSE2()
@@ -1379,13 +1379,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dd9654c9a5ba5c0).
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187)
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7833)
 
   Determine whether the CPU has SSE3 features.
 
   **Result:** true if the CPU has SSE3 features or false if not.
 
-  **Call shape [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187):**
+  **Call shape [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7833):**
 
   ```lm2
   os\sdl\HasSSE3()
@@ -1397,13 +1397,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e210b56211613350).
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194)
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7840)
 
   Determine whether the CPU has SSE4.1 features.
 
   **Result:** true if the CPU has SSE4.1 features or false if not.
 
-  **Call shape [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194):**
+  **Call shape [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7840):**
 
   ```lm2
   os\sdl\HasSSE41()
@@ -1415,13 +1415,13 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36cb2a1ebb24604).
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201)
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7847)
 
   Determine whether the CPU has SSE4.2 features.
 
   **Result:** true if the CPU has SSE4.2 features or false if not.
 
-  **Call shape [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201):**
+  **Call shape [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7847):**
 
   ```lm2
   os\sdl\HasSSE42()
@@ -1433,7 +1433,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1c9112d034f75dc).
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812)
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7336)
 
   Request permissions at runtime, asynchronously.
 
@@ -1441,7 +1441,7 @@ Queries return properties of the current platform, devices and available instruc
   submitting. The result of the request is only ever reported
   through the callback, not this return value.
 
-  **Call shape [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812):**
+  **Call shape [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7336):**
 
   ```lm2
   os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
@@ -1453,11 +1453,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1f257b8e07dad10).
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444)
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8003)
 
   Trigger the Android system back button behavior.
 
-  **Call shape [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444):**
+  **Call shape [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8003):**
 
   ```lm2
   os\sdl\SendAndroidBackButton()
@@ -1469,14 +1469,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cf603e2f92d3ea1).
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752)
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7290)
 
   Send a user command to SDLActivity.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752):**
+  **Call shape [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7290):**
 
   ```lm2
   os\sdl\SendAndroidMessage(input_command input_param)
@@ -1488,14 +1488,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_415bdc74e890f9a8).
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897)
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7407)
 
   Shows an Android toast notification.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897):**
+  **Call shape [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7407):**
 
   ```lm2
   os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
@@ -1507,9 +1507,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fa76b7e944582bf).
 
-- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323)
+- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2888)
 
-  **Call shape [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323):**
+  **Call shape [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2888):**
 
   ```lm2
   os\gb\platform_destroy(input_p)
@@ -1521,9 +1521,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0d4a2f4786c8cdf0).
 
-- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328)
+- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2893)
 
-  **Call shape [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328):**
+  **Call shape [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2893):**
 
   ```lm2
   os\gb\platform_display(input_p)
@@ -1535,11 +1535,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5adbdc155d45539d).
 
-- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084)
+- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2694)
 
   Handle UTF-8
 
-  **Call shape [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084):**
+  **Call shape [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2694):**
 
   ```lm2
   os\gb\platform_get_clipboard_text(input_p input_a)
@@ -1551,9 +1551,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0dcd4905f95fa95e).
 
-- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315)
+- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2880)
 
-  **Call shape [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315):**
+  **Call shape [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2880):**
 
   ```lm2
   os\gb\platform_has_clipboard_text(input_p)
@@ -1565,9 +1565,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ecee9bcf31fe155c).
 
-- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333)
+- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2898)
 
-  **Call shape [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333):**
+  **Call shape [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2898):**
 
   ```lm2
   os\gb\platform_hide_window(input_p)
@@ -1579,11 +1579,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_05c319c8dcc5b1b0).
 
-- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158)
+- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2681)
 
   OpenGL Rendering
 
-  **Call shape [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158):**
+  **Call shape [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2681):**
 
   ```lm2
   os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
@@ -1595,11 +1595,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e1e5e145624e3aff).
 
-- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177)
+- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2654)
 
   Software rendering
 
-  **Call shape [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177):**
+  **Call shape [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2654):**
 
   ```lm2
   os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
@@ -1611,9 +1611,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_299576d7081d5a85).
 
-- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338)
+- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2903)
 
-  **Call shape [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338):**
+  **Call shape [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2903):**
 
   ```lm2
   os\gb\platform_make_opengl_context_current(input_p)
@@ -1625,11 +1625,11 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3b97dd718d6d266b).
 
-- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131)
+- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2635)
 
   Handle UTF-8
 
-  **Call shape [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131):**
+  **Call shape [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2635):**
 
   ```lm2
   os\gb\platform_set_clipboard_text(input_p input_str)
@@ -1641,9 +1641,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b3588b522889912).
 
-- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119)
+- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2729)
 
-  **Call shape [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119):**
+  **Call shape [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2729):**
 
   ```lm2
   os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
@@ -1655,9 +1655,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_833929bf47192154).
 
-- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097)
+- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2707)
 
-  **Call shape [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097):**
+  **Call shape [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2707):**
 
   ```lm2
   os\gb\platform_set_mouse_position(input_p input_x input_y)
@@ -1669,9 +1669,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_13336cf50bb88b40).
 
-- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104)
+- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2714)
 
-  **Call shape [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104):**
+  **Call shape [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2714):**
 
   ```lm2
   os\gb\platform_set_window_position(input_p input_x input_y)
@@ -1691,9 +1691,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4).
 
-- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071)
+- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2623)
 
-  **Call shape [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071):**
+  **Call shape [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2623):**
 
   ```lm2
   os\gb\platform_show_cursor(input_p input_show)
@@ -1705,9 +1705,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b67185914bb0e4df).
 
-- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343)
+- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2908)
 
-  **Call shape [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343):**
+  **Call shape [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2908):**
 
   ```lm2
   os\gb\platform_show_window(input_p)
@@ -1719,9 +1719,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fc741f192c32e0be).
 
-- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348)
+- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2913)
 
-  **Call shape [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348):**
+  **Call shape [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2913):**
 
   ```lm2
   os\gb\platform_toggle_borderless(input_p)
@@ -1733,9 +1733,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bfb2f70c631f4e8f).
 
-- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061)
+- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2613)
 
-  **Call shape [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061):**
+  **Call shape [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2613):**
 
   ```lm2
   os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
@@ -1747,9 +1747,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_de498578b9c924c3).
 
-- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353)
+- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2918)
 
-  **Call shape [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353):**
+  **Call shape [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2918):**
 
   ```lm2
   os\gb\platform_update(input_p)
@@ -1771,14 +1771,14 @@ Methods transform values, addresses and memory ranges used by system services.
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Platform hooks take a callback and user data; an iOS animation callback is associated with a window and frame interval. Enabled controls the iOS event pump. |
 | `pvsn`, `x` | APR version writes its version into pvsn; gb_is_power_of_two tests integer x. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7642)
 
   Get the application sandbox environment, if any.
 
   **Result:** the application sandbox environment or SDL_SANDBOX_NONE if the
   application is not running in a sandbox environment.
 
-  **Call shape [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083):**
+  **Call shape [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7642):**
 
   ```lm2
   os\sdl\GetSandbox()
@@ -1790,13 +1790,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9bbc068ab7ab25c).
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208)
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7854)
 
   Query if the application is running on a Chromebook.
 
   **Result:** true if this is a Chromebook, false otherwise.
 
-  **Call shape [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208):**
+  **Call shape [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7854):**
 
   ```lm2
   os\sdl\IsChromebook()
@@ -1808,13 +1808,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f058ab29f4766e2).
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215)
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7861)
 
   Query if the application is running on a Samsung DeX docking station.
 
   **Result:** true if this is a DeX docking station, false otherwise.
 
-  **Call shape [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215):**
+  **Call shape [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7861):**
 
   ```lm2
   os\sdl\IsDeXMode()
@@ -1826,13 +1826,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76784b9def00f934).
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229)
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L7875)
 
   Query if the current device is a TV.
 
   **Result:** true if the device is a TV, false otherwise.
 
-  **Call shape [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229):**
+  **Call shape [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7875):**
 
   ```lm2
   os\sdl\IsTV()
@@ -1844,13 +1844,13 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68521cf3f51f5a1).
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236)
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7882)
 
   Query if the current device is a tablet.
 
   **Result:** true if the device is a tablet, false otherwise.
 
-  **Call shape [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236):**
+  **Call shape [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7882):**
 
   ```lm2
   os\sdl\IsTablet()
@@ -1862,14 +1862,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcee8ef3fee32b93).
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722)
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7260)
 
   Sets the UNIX nice value for a thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722):**
+  **Call shape [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7260):**
 
   ```lm2
   os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
@@ -1881,14 +1881,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9938693bf1dfef49).
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738)
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7276)
 
   Sets the priority (not nice level) and scheduling policy for a thread.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738):**
+  **Call shape [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7276):**
 
   ```lm2
   os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
@@ -1900,11 +1900,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cbfd36e1d121c19).
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696)
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7234)
 
   Set a callback for every Windows message, run before TranslateMessage().
 
-  **Call shape [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696):**
+  **Call shape [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7234):**
 
   ```lm2
   os\sdl\SetWindowsMessageHook(input_callback input_userdata)
@@ -1916,11 +1916,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83f66e1603a9542d).
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708)
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7246)
 
   Set a callback for every X11 event.
 
-  **Call shape [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708):**
+  **Call shape [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7246):**
 
   ```lm2
   os\sdl\SetX11EventHook(input_callback input_userdata)
@@ -1932,14 +1932,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65fc7bb5ef3d0535).
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061)
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7599)
 
   Use this function to set the animation callback on Apple iOS.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061):**
+  **Call shape [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7599):**
 
   ```lm2
   os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
@@ -1951,11 +1951,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cc519a8f1a1150).
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500)
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7609)
 
   Use this function to enable or disable the SDL event pump on Apple iOS.
 
-  **Call shape [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500):**
+  **Call shape [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7609):**
 
   ```lm2
   os\sdl\SetiOSEventPump(input_enabled)
@@ -1967,11 +1967,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3fc968127ce5882a).
 
-- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1207)
+- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1539)
 
   Return APR's version information information in a numeric form.
 
-  **Call shape [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1207):**
+  **Call shape [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1539):**
 
   ```lm2
   os\apr\version(input_pvsn)
@@ -1983,11 +1983,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bfc5ebc665dab20).
 
-- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535)
+- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1985)
 
   Return APR-util's version information information in a numeric form.
 
-  **Call shape [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535):**
+  **Call shape [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1985):**
 
   ```lm2
   os\apr_util\apu_version(input_pvsn)
@@ -1999,11 +1999,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e32c57226c3109ba).
 
-- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630)
+- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2360)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630):**
+  **Call shape [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2360):**
 
   ```lm2
   os\gb\is_power_of_two(input_x)
@@ -2021,14 +2021,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `flags` is an SDL_INIT_* bitmask; the selected subsystems are initialized or shut down.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471)
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6860)
 
   Compatibility function to initialize the SDL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471):**
+  **Call shape [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6860):**
 
   ```lm2
   os\sdl\InitSubSystem(input_flags)
@@ -2040,11 +2040,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_409294002a7c55de).
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480)
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6869)
 
   Shut down specific SDL subsystems.
 
-  **Call shape [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480):**
+  **Call shape [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6869):**
 
   ```lm2
   os\sdl\QuitSubSystem(input_flags)
@@ -2062,11 +2062,11 @@ Entry points and notifications connect application startup, event handling and s
 
 There are no arguments; each function notifies SDL of the application-lifecycle event named by that function.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384)
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7943)
 
   Let iOS apps with external event handling report onApplicationDidChangeStatusBarOrientation.
 
-  **Call shape [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384):**
+  **Call shape [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7943):**
 
   ```lm2
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
@@ -2078,11 +2078,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487aa4fa878cacea).
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390)
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7949)
 
   Let iOS apps with external event handling report onApplicationDidEnterBackground.
 
-  **Call shape [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390):**
+  **Call shape [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7949):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
@@ -2094,11 +2094,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05faf77ff165a92).
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396)
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7955)
 
   Let iOS apps with external event handling report onApplicationDidBecomeActive.
 
-  **Call shape [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396):**
+  **Call shape [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7955):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterForeground()
@@ -2110,11 +2110,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57ce2af1b08dd481).
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402)
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7961)
 
   Let iOS apps with external event handling report onApplicationDidReceiveMemoryWarning.
 
-  **Call shape [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402):**
+  **Call shape [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7961):**
 
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
@@ -2126,11 +2126,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d4df74aee44a6ae).
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408)
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7967)
 
   Let iOS apps with external event handling report onApplicationWillResignActive.
 
-  **Call shape [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408):**
+  **Call shape [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7967):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterBackground()
@@ -2142,11 +2142,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff0e31513d1acad6).
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414)
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7973)
 
   Let iOS apps with external event handling report onApplicationWillEnterForeground.
 
-  **Call shape [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414):**
+  **Call shape [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7973):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
@@ -2158,11 +2158,11 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c2415525a8f0f03).
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420)
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7979)
 
   Let iOS apps with external event handling report onApplicationWillTerminate.
 
-  **Call shape [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420):**
+  **Call shape [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7979):**
 
   ```lm2
   os\sdl\OnApplicationWillTerminate()
@@ -2180,11 +2180,11 @@ Supporting functions compare and convert textual values.
 
 There are no arguments; the result is the APR or APR-util version string.
 
-- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1103)
+- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1435)
 
   Return APR's version information as a string.
 
-  **Call shape [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1103):**
+  **Call shape [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1435):**
 
   ```lm2
   os\apr\version_string()
@@ -2196,11 +2196,11 @@ There are no arguments; the result is the APR or APR-util version string.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_593dc0c95709b738).
 
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511)
+- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1961)
 
   Return APU's version information as a string.
 
-  **Call shape [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511):**
+  **Call shape [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1961):**
 
   ```lm2
   os\apr_util\apu_version_string()
@@ -2223,14 +2223,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 | `ostime`, `aprtime`, `cont` | APR native-time get/put converts between native and APR time; cont owns a created representation. |
 | `ms` | Gb_sleep_ms takes a delay in milliseconds; yield and utc_time_now take no arguments. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7370)
 
   Set a hint with a specific priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877):**
+  **Call shape [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7370):**
 
   ```lm2
   os\sdl\SetHintWithPriority(input_name input_value input_priority)
@@ -2242,11 +2242,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c56436fd822f9f31).
 
-- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856)
+- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1175)
 
   Get the exploded time in the platforms native format.
 
-  **Call shape [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856):**
+  **Call shape [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1175):**
 
   ```lm2
   os\apr\os_exp_time_get(input_ostime input_aprtime)
@@ -2258,11 +2258,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e1c40dc84105770).
 
-- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667)
+- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
 
   Put the exploded time in the APR format.
 
-  **Call shape [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667):**
+  **Call shape [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986):**
 
   ```lm2
   os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
@@ -2274,11 +2274,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2646947f72102820).
 
-- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869)
+- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1188)
 
   Get the imploded time in the platforms native format.
 
-  **Call shape [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869):**
+  **Call shape [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1188):**
 
   ```lm2
   os\apr\os_imp_time_get(input_ostime input_aprtime)
@@ -2290,11 +2290,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a016da5902164ea8).
 
-- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682)
+- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1001)
 
   Put the imploded time in the APR format.
 
-  **Call shape [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682):**
+  **Call shape [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1001):**
 
   ```lm2
   os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
@@ -2306,9 +2306,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1069d2a0e99e7c16).
 
-- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717)
+- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L3005)
 
-  **Call shape [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717):**
+  **Call shape [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L3005):**
 
   ```lm2
   os\gb\sleep_ms(input_ms)
@@ -2320,9 +2320,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8e3e40488a5ab0b2).
 
-- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251)
+- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2816)
 
-  **Call shape [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251):**
+  **Call shape [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2816):**
 
   ```lm2
   os\gb\utc_time_now()
@@ -2334,9 +2334,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_21eb697661654123).
 
-- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2273)
+- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2838)
 
-  **Call shape [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2273):**
+  **Call shape [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2838):**
 
   ```lm2
   os\gb\yield()
@@ -2348,11 +2348,11 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_477df23ada38cdb7).
 
-- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279)
+- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2844)
 
   Fences
 
-  **Call shape [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279):**
+  **Call shape [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2844):**
 
   ```lm2
   os\gb\yield_thread()
@@ -2375,14 +2375,14 @@ Register a handler for an event or parameter change and remove the registration 
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError formats error text; apr_strerror converts statcode to a string with explicit byte capacity. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks are registered by name with a function, order and before/after dependencies; aHooks selects the collection to sort. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7306)
 
   Add a function to watch a particular hint.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782):**
+  **Call shape [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7306):**
 
   ```lm2
   os\sdl\AddHintCallback(input_name input_callback input_userdata)
@@ -2394,13 +2394,13 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22cae20e06e2905e).
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559)
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7086)
 
   Get the value of a hint.
 
   **Result:** the string value of a hint or NULL if the hint isn't set.
 
-  **Call shape [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559):**
+  **Call shape [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7086):**
 
   ```lm2
   os\sdl\GetHint(input_name)
@@ -2412,14 +2412,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94be8a349b936058).
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844)
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7421)
 
   Get the boolean value of a hint variable.
 
   **Result:** the boolean value of a hint or the provided default value if the
   hint does not exist.
 
-  **Call shape [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844):**
+  **Call shape [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7421):**
 
   ```lm2
   os\sdl\GetHintBoolean(input_name input_default_value)
@@ -2431,11 +2431,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a023738841552e12).
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795)
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7319)
 
   Remove a function watching a particular hint.
 
-  **Call shape [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795):**
+  **Call shape [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7319):**
 
   ```lm2
   os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
@@ -2447,14 +2447,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10db4ea264fc1277).
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540)
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7122)
 
   Reset a hint to the default value.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540):**
+  **Call shape [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7122):**
 
   ```lm2
   os\sdl\ResetHint(input_name)
@@ -2466,11 +2466,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32657fa205e68ea7).
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432)
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7991)
 
   Reset all hints to the default values.
 
-  **Call shape [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432):**
+  **Call shape [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7991):**
 
   ```lm2
   os\sdl\ResetHints()
@@ -2494,13 +2494,13 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155).
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766)
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7567)
 
   Set the SDL error message for the current thread.
 
   **Result:** false.
 
-  **Call shape [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766):**
+  **Call shape [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7567):**
 
   ```lm2
   os\sdl\SetErrorV(input_fmt input_ap)
@@ -2512,14 +2512,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b7b6140197a0c24).
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603)
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7141)
 
   Set a hint with normal priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603):**
+  **Call shape [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7141):**
 
   ```lm2
   os\sdl\SetHint(input_name input_value)
@@ -2531,11 +2531,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61d44efcce78c66a).
 
-- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452)
+- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1902)
 
   Print all of the information about the current hook. This is used for debugging purposes.
 
-  **Call shape [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452):**
+  **Call shape [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1902):**
 
   ```lm2
   os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -2547,11 +2547,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2798b17fcef3bf4).
 
-- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519)
+- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1969)
 
   Remove all currently registered functions.
 
-  **Call shape [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519):**
+  **Call shape [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1969):**
 
   ```lm2
   os\apr_util\hook_deregister_all()
@@ -2563,11 +2563,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bad3f18a02484903).
 
-- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525)
+- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1975)
 
   Sort all of the registered functions for a given hook.
 
-  **Call shape [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525):**
+  **Call shape [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1975):**
 
   ```lm2
   os\apr_util\hook_sort_all()
@@ -2579,11 +2579,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f57e94f41348b69).
 
-- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475)
+- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1925)
 
   Register a hook function to be sorted.
 
-  **Call shape [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475):**
+  **Call shape [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1925):**
 
   ```lm2
   os\apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -2595,11 +2595,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_140d5b89a8157590).
 
-- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438)
+- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1888)
 
   Function to implement the APR_OPTIONAL_HOOK Macro
 
-  **Call shape [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438):**
+  **Call shape [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1888):**
 
   ```lm2
   os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -2611,11 +2611,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9e37ab8e8043b221).
 
-- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386)
+- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1836)
 
   **Result:** the hook structure for a given hook
 
-  **Call shape [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386):**
+  **Call shape [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1836):**
 
   ```lm2
   os\apr_util\optional_hook_get(input_szName)
@@ -2627,11 +2627,11 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_46f0e26ed0b5aefd).
 
-- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L122)
+- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L454)
 
   Return a human readable string describing the specified error.
 
-  **Call shape [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L122):**
+  **Call shape [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L454):**
 
   ```lm2
   os\apr\strerror(input_statcode input_buf input_bufsize)
@@ -2654,14 +2654,14 @@ Named parameters store environment values, settings and application properties.
 
 `appname`, `appversion`, `appidentifier` supply basic application metadata. For an individual property, `name` selects the key and `value` supplies its value; the getter returns the stored string.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552)
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7079)
 
   Get metadata about your app.
 
   **Result:** the current value of the metadata property, or the default if it
   is not set, NULL for properties with no default.
 
-  **Call shape [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552):**
+  **Call shape [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7079):**
 
   ```lm2
   os\sdl\GetAppMetadataProperty(input_name)
@@ -2673,14 +2673,14 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dd0ba0b89583c9f).
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529)
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L7067)
 
   Specify basic metadata about your app.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529):**
+  **Call shape [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L7067):**
 
   ```lm2
   os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
@@ -2692,9 +2692,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00cb291fde5be83f).
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595)
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7133)
 
-  **Call shape [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595):**
+  **Call shape [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7133):**
 
   ```lm2
   os\sdl\SetAppMetadataProperty(input_name input_value)
@@ -2715,14 +2715,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `flags`, `argc`, `argv`, `env` | SDL flags selects subsystems; APR app init takes argv/environment and updates parameters for platform startup. |
 | `a`, `core`, `thread` | GB affinity a holds CPU topology; core/thread selects an available hardware thread for affinity. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5464)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L6853)
 
   Initialize the SDL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L5464):**
+  **Call shape [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6853):**
 
   ```lm2
   os\sdl\Init(input_flags)
@@ -2734,11 +2734,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aa61475695e0c60).
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6426)
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L7985)
 
   Clean up all initialized subsystems.
 
-  **Call shape [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L6426):**
+  **Call shape [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7985):**
 
   ```lm2
   os\sdl\Quit()
@@ -2750,14 +2750,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67dc2ab451e17925).
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453)
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L6842)
 
   Get a mask of the specified subsystems which are currently initialized.
 
   **Result:** a mask of all initialized subsystems if `flags` is 0, otherwise it
   returns the initialization status of the specified subsystems.
 
-  **Call shape [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453):**
+  **Call shape [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6842):**
 
   ```lm2
   os\sdl\WasInit(input_flags)
@@ -2769,11 +2769,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2714e745a6ad9e07).
 
-- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732)
+- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1051)
 
   Set up an application with normalized argc, argv (and optionally env) in order to deal with platform-specific oddities, such as Win32 services, code pages and signals. This must be the first function called for any APR program. See apr_initialize() if this is a library consumer of apr. Otherwise, this call is identical to apr_initialize(), and must be closed with a call to apr_terminate() at the end of program execution.
 
-  **Call shape [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732):**
+  **Call shape [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1051):**
 
   ```lm2
   os\apr\app_initialize(input_argc input_argv input_env)
@@ -2785,11 +2785,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fce9271aefbeb732).
 
-- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1094)
+- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1426)
 
   Setup any APR internal data structures. This MUST be the first function called for any APR library. It is safe to call apr_initialize several times as long as apr_terminate() is called the same number of times. See apr_app_initialize() if this is an application, rather than a library consumer of apr.
 
-  **Call shape [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1094):**
+  **Call shape [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1426):**
 
   ```lm2
   os\apr\initialize()
@@ -2801,11 +2801,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec6699cedc87f849).
 
-- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1114)
+- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1446)
 
   Tear down any APR internal data structures which aren't torn down automatically. apr_terminate must be called once for every call to apr_initialize() or apr_app_initialize(). An APR program must call this function at termination once it has stopped using APR services. The APR developers suggest using atexit(apr_terminate) to ensure this is called. When using APR from a language other than C that has problems with the calling convention, use apr_terminate2() instead.
 
-  **Call shape [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1114):**
+  **Call shape [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1446):**
 
   ```lm2
   os\apr\terminate()
@@ -2817,11 +2817,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e088ee009e819d70).
 
-- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123)
+- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1455)
 
   Tear down any APR internal data structures which aren't torn down automatically, same as apr_terminate() An APR program must call either the apr_terminate() or apr_terminate2 function once it it has finished using APR services. The APR developers suggest using `atexit`(apr_terminate) to ensure this is done. apr_terminate2 exists to allow non-c language apps to tear down apr, while apr_terminate() is recommended from c language applications.
 
-  **Call shape [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123):**
+  **Call shape [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1455):**
 
   ```lm2
   os\apr\terminate2()
@@ -2833,11 +2833,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0e010497c34f7c33).
 
-- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295)
+- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2860)
 
   IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
 
-  **Call shape [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295):**
+  **Call shape [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2860):**
 
   ```lm2
   os\gb\affinity_init(input_a)
@@ -2849,9 +2849,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1322e1ba75833e44).
 
-- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039)
+- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2591)
 
-  **Call shape [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039):**
+  **Call shape [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2591):**
 
   ```lm2
   os\gb\affinity_set(input_a input_core input_thread)
@@ -2863,9 +2863,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d5eef3bb6c109d34).
 
-- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025)
+- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2577)
 
-  **Call shape [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025):**
+  **Call shape [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2577):**
 
   ```lm2
   os\gb\affinity_thread_count_for_core(input_a input_core)
@@ -2968,11 +2968,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 | `sl`, `p`, `to` | Sl is the skiplist; init creates it in pool p, and preheight takes integer to. |
 | `XXX1`, `XXX2`, `myfree` | XXX1/XXX2 are APR comparator functions for element order and lookup; myfree is called for a released element. |
 
-- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393)
+- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L712)
 
   Remove each element from the skip list.
 
-  **Call shape [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393):**
+  **Call shape [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L712):**
 
   ```lm2
   os\apr\skiplist_destroy(input_sl input_myfree)
@@ -2984,11 +2984,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a05e3436021b76ad).
 
-- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949)
+- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1268)
 
   Allocate a new skip list Unlike most APR functions, a pool is optional. If no pool is provided, the C standard library heap functions will be used instead.
 
-  **Call shape [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949):**
+  **Call shape [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1268):**
 
   ```lm2
   os\apr\skiplist_init(input_sl input_p)
@@ -3000,11 +3000,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21ca28a32df250ae).
 
-- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368)
+- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L687)
 
   Set the comparison functions to be used for searching the skip list. If existing comparison functions are being replaced, the index will be replaced during this call. That is a potentially expensive operation.
 
-  **Call shape [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368):**
+  **Call shape [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L687):**
 
   ```lm2
   os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
@@ -3016,11 +3016,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d4d62e9ce62635d9).
 
-- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414)
+- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733)
 
   Set a predefined maximum height for the skip list. When a preheight is used, the height of each inserted element is computed randomly up to this preheight instead of the current skip list's height plus one used by the default implementation. Using a preheight can probably ensure more fairness with long living elements (since with an adaptative height, former elements may have been created with a low height, hence a longest path to reach them while the skip list grows). On the other hand, the default behaviour (preheight <= 0) with a growing and decreasing maximum height is more adaptative/suitable for short living values.
 
-  **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414):**
+  **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733):**
 
   ```lm2
   os\apr\skiplist_set_preheight(input_sl input_to)
@@ -3038,9 +3038,9 @@ Supporting functions compare and convert textual values.
 
 `a` is the gbAffinity whose resources are released by gb_affinity_destroy.
 
-- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288)
+- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2853)
 
-  **Call shape [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288):**
+  **Call shape [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2853):**
 
   ```lm2
   os\gb\affinity_destroy(input_a)
@@ -3058,9 +3058,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
 `mask` is a 64-bit integer; the result is its number of set bits.
 
-- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736)
+- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L3034)
 
-  **Call shape [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736):**
+  **Call shape [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L3034):**
 
   ```lm2
   os\gb\count_set_bits(input_mask)
@@ -3078,9 +3078,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 `s` is a gbScratchMemory; `start` and `size` supply an external memory region and its byte length for the scratch allocator.
 
-- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202)
+- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2754)
 
-  **Call shape [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202):**
+  **Call shape [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2754):**
 
   ```lm2
   os\gb\scratch_memory_init(input_s input_start input_size)
@@ -3098,9 +3098,9 @@ Queries return properties of the current platform, devices and available instruc
 
 `modes` is an output gbVideoMode array, and `max_mode_count` is its element capacity. Get_fullscreen_modes returns the number of written modes; get_desktop takes no arguments and returns the desktop mode.
 
-- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237)
+- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2802)
 
-  **Call shape [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237):**
+  **Call shape [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2802):**
 
   ```lm2
   os\gb\video_mode_get_desktop()
@@ -3112,9 +3112,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8279e7a9a52a15c4).
 
-- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214)
+- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2766)
 
-  **Call shape [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214):**
+  **Call shape [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2766):**
 
   ```lm2
   os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
@@ -3190,11 +3190,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8).
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925)
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7449)
 
   Log a message with the specified category and priority.
 
-  **Call shape [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925):**
+  **Call shape [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7449):**
 
   ```lm2
   os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
@@ -3236,7 +3236,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b).
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309)
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7718)
 
   Get the number of logical CPU cores available.
 
@@ -3244,7 +3244,7 @@ A category and priority characterize a log entry; an error message describes the
   technologies such as hyperthreading, the number of logical cores
   may be more than the number of physical cores.
 
-  **Call shape [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309):**
+  **Call shape [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7718):**
 
   ```lm2
   os\sdl\GetNumLogicalCPUCores()
@@ -3256,13 +3256,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d9cdddf02e8d36c).
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626)
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7164)
 
   Get the priority of a particular log category.
 
   **Result:** the SDL_LogPriority for the requested category.
 
-  **Call shape [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626):**
+  **Call shape [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7164):**
 
   ```lm2
   os\sdl\GetLogPriority(input_category)
@@ -3274,11 +3274,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab35f1945c1cf10).
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909)
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7433)
 
   Set the priority of a particular log category.
 
-  **Call shape [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909):**
+  **Call shape [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7433):**
 
   ```lm2
   os\sdl\SetLogPriority(input_category input_priority)
@@ -3290,14 +3290,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9a339abddbdc0d).
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668)
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7206)
 
   Set the text prepended to log messages of a given priority.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668):**
+  **Call shape [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7206):**
 
   ```lm2
   os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
@@ -3309,13 +3309,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae4227a432913277).
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103)
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7749)
 
   Clear any previous error message for this thread.
 
   **Result:** true.
 
-  **Call shape [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103):**
+  **Call shape [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7749):**
 
   ```lm2
   os\sdl\ClearError()
@@ -3327,7 +3327,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee181ac0f24ca426).
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6277)
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7686)
 
   Retrieve a message about the last error that occurred on the current thread.
 
@@ -3335,7 +3335,7 @@ A category and priority characterize a log entry; an error message describes the
   or an empty string if there hasn't been an error message set since
   the last call to SDL_ClearError().
 
-  **Call shape [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L6277):**
+  **Call shape [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7686):**
 
   ```lm2
   os\sdl\GetError()
@@ -3357,13 +3357,13 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79).
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243)
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7889)
 
   Set an error indicating that memory allocation failed.
 
   **Result:** false.
 
-  **Call shape [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243):**
+  **Call shape [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7889):**
 
   ```lm2
   os\sdl\OutOfMemory()
@@ -3375,14 +3375,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0751845f66631d7a).
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072)
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7631)
 
   Get the default log output function.
 
   **Result:** the default log output callback. It should be called with NULL for
   the userdata argument.
 
-  **Call shape [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072):**
+  **Call shape [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7631):**
 
   ```lm2
   os\sdl\GetDefaultLogOutputFunction()
@@ -3394,11 +3394,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98b82d2ba78262eb).
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029)
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7553)
 
   Get the current log output function.
 
-  **Call shape [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029):**
+  **Call shape [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7553):**
 
   ```lm2
   os\sdl\GetLogOutputFunction(input_callback input_userdata)
@@ -3410,11 +3410,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c49dc98dcd21b67e).
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438)
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7997)
 
   Reset all priorities to default.
 
-  **Call shape [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438):**
+  **Call shape [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7997):**
 
   ```lm2
   os\sdl\ResetLogPriorities()
@@ -3426,11 +3426,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d24cc31ddcd3450).
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654)
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7192)
 
   Replace the default log output function with one of your own.
 
-  **Call shape [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654):**
+  **Call shape [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7192):**
 
   ```lm2
   os\sdl\SetLogOutputFunction(input_callback input_userdata)
@@ -3442,11 +3442,11 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b05f6f68c14bc14).
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490)
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6899)
 
   Set the priority of all log categories.
 
-  **Call shape [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490):**
+  **Call shape [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6899):**
 
   ```lm2
   os\sdl\SetLogPriorities(input_priority)
@@ -3471,9 +3471,9 @@ Methods transform values, addresses and memory ranges used by system services.
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap takes integer i; key_state_update takes the new press state. The assert handler takes a condition, location and message. |
 | `vm` | The gb virtual-memory region to purge or trim. `lead_size` and `size` give the retained region’s offset and size in bytes. |
 
-- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463)
+- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1913)
 
-  **Call shape [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463):**
+  **Call shape [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1913):**
 
   ```lm2
   os\apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -3485,11 +3485,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f8d951be2bf15aaa).
 
-- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396)
+- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1846)
 
   Private function! DO NOT USE!
 
-  **Call shape [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396):**
+  **Call shape [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1846):**
 
   ```lm2
   os\apr_util\dynamic_fn_retrieve(input_szName)
@@ -3501,11 +3501,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_574657af30eabda2).
 
-- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192)
+- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1405)
 
   Generate random bytes.
 
-  **Call shape [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192):**
+  **Call shape [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1405):**
 
   ```lm2
   os\apr\generate_random_bytes(input_buf input_length)
@@ -3517,9 +3517,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_83f41cb3509e3af4).
 
-- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966)
+- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2518)
 
-  **Call shape [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966):**
+  **Call shape [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2518):**
 
   ```lm2
   os\gb\align_forward(input_ptr input_alignment)
@@ -3539,11 +3539,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd).
 
-- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908)
+- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2415)
 
   Returns index or -1 if not found
 
-  **Call shape [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908):**
+  **Call shape [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2415):**
 
   ```lm2
   os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
@@ -3555,11 +3555,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b1663dc2275477d1).
 
-- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814)
+- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2434)
 
   Use this if you don't need a "fancy" resize allocation
 
-  **Call shape [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814):**
+  **Call shape [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2434):**
 
   ```lm2
   os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
@@ -3571,11 +3571,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2c2bc6dfc6efea98).
 
-- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641)
+- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2092)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641):**
+  **Call shape [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2092):**
 
   ```lm2
   os\gb\dll_load(input_filepath)
@@ -3587,9 +3587,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d88fd549525bfec7).
 
-- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571)
+- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2201)
 
-  **Call shape [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571):**
+  **Call shape [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2201):**
 
   ```lm2
   os\gb\dll_unload(input_dll)
@@ -3601,9 +3601,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_12a355d78bdb9ef9).
 
-- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691)
+- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2959)
 
-  **Call shape [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691):**
+  **Call shape [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2959):**
 
   ```lm2
   os\gb\endian_swap16(input_i)
@@ -3615,9 +3615,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d61f29f29effb59).
 
-- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709)
+- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2997)
 
-  **Call shape [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709):**
+  **Call shape [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2997):**
 
   ```lm2
   os\gb\endian_swap32(input_i)
@@ -3629,9 +3629,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d8fdf168ab829d34).
 
-- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727)
+- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L3025)
 
-  **Call shape [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727):**
+  **Call shape [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L3025):**
 
   ```lm2
   os\gb\endian_swap64(input_i)
@@ -3643,9 +3643,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8093d770ed9a73c).
 
-- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050)
+- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2602)
 
-  **Call shape [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050):**
+  **Call shape [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2602):**
 
   ```lm2
   os\gb\key_state_update(input_s input_is_down)
@@ -3657,9 +3657,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b5564f03bb198ed).
 
-- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2258)
+- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2823)
 
-  **Call shape [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2258):**
+  **Call shape [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2823):**
 
   ```lm2
   os\gb\lfence()
@@ -3671,9 +3671,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_acc12f29d47aa774).
 
-- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2263)
+- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2828)
 
-  **Call shape [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2263):**
+  **Call shape [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2828):**
 
   ```lm2
   os\gb\mfence()
@@ -3685,9 +3685,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5efe38b7599bceb1).
 
-- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977)
+- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2529)
 
-  **Call shape [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977):**
+  **Call shape [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2529):**
 
   ```lm2
   os\gb\pointer_add(input_ptr input_bytes)
@@ -3699,9 +3699,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7563bd2cbe8228e9).
 
-- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883)
+- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2390)
 
-  **Call shape [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883):**
+  **Call shape [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2390):**
 
   ```lm2
   os\gb\pointer_add_const(input_ptr input_bytes)
@@ -3713,9 +3713,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b47bbfd09d3e424e).
 
-- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681)
+- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2122)
 
-  **Call shape [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681):**
+  **Call shape [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2122):**
 
   ```lm2
   os\gb\pointer_diff(input_begin input_end)
@@ -3727,9 +3727,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_af22a50486b74cda).
 
-- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983)
+- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2535)
 
-  **Call shape [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983):**
+  **Call shape [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2535):**
 
   ```lm2
   os\gb\pointer_sub(input_ptr input_bytes)
@@ -3741,9 +3741,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ea1650053f0e0ef6).
 
-- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889)
+- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2396)
 
-  **Call shape [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889):**
+  **Call shape [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2396):**
 
   ```lm2
   os\gb\pointer_sub_const(input_ptr input_bytes)
@@ -3755,11 +3755,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4fdb629e8e8feb63).
 
-- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246)
+- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2811)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246):**
+  **Call shape [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2811):**
 
   ```lm2
   os\gb\rdtsc()
@@ -3771,9 +3771,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7dd6c36530deb284).
 
-- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2006)
+- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2558)
 
-  **Call shape [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2006):**
+  **Call shape [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2558):**
 
   ```lm2
   os\gb\reverse(input_base input_count input_size)
@@ -3785,9 +3785,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b13fd7ff7d20219).
 
-- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2268)
+- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2833)
 
-  **Call shape [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2268):**
+  **Call shape [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2833):**
 
   ```lm2
   os\gb\sfence()
@@ -3799,9 +3799,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_127fa273d07a6247).
 
-- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013)
+- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2565)
 
-  **Call shape [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013):**
+  **Call shape [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2565):**
 
   ```lm2
   os\gb\shuffle(input_base input_count input_size)
@@ -3813,9 +3813,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_faa3772da35ebc34).
 
-- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605)
+- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2305)
 
-  **Call shape [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605):**
+  **Call shape [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2305):**
 
   ```lm2
   os\gb\vm_purge(input_vm)
@@ -3827,9 +3827,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0fcf26c63f7e15d9).
 
-- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840)
+- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2460)
 
-  **Call shape [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840):**
+  **Call shape [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2460):**
 
   ```lm2
   os\gb\vm_trim(input_vm input_lead_size input_size)
@@ -3841,9 +3841,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ac87d128fbbf118d).
 
-- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993)
+- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2545)
 
-  **Call shape [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993):**
+  **Call shape [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2545):**
 
   ```lm2
   os\gb\zero_size(input_ptr input_size)
@@ -3855,11 +3855,11 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6fdf7cd6b4b47109).
 
-- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L179)
+- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L511)
 
   Helper macro for APR_STRINGIFY
 
-  **Call shape [`memchr`](../../docs/core_catalog/bindings/os.lm2#L179):**
+  **Call shape [`memchr`](../../docs/core_catalog/bindings/os.lm2#L511):**
 
   ```lm2
   os\apr\memchr(input_s input_c input_n)
@@ -3881,14 +3881,14 @@ User or group identifiers and names are converted using operating-system informa
 | `dirname`, `p` | `dirname` receives the named user’s home directory; output strings are allocated from APR pool `p`. |
 | `left`, `right` | Two identifiers of the same kind to compare. |
 
-- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27)
+- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L77)
 
   Compare two group identifiers for equality. This function is available only if APR_HAS_USER is defined.
 
   **Result:** APR_SUCCESS if the apr_gid_t structures identify the same group,
   APR_EMISMATCH if not, APR_BADARG if an apr_gid_t is invalid.
 
-  **Call shape [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27):**
+  **Call shape [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L77):**
 
   ```lm2
   os\apr\gid_compare(input_left input_right)
@@ -3900,11 +3900,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_af828884b3263df4).
 
-- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L237)
+- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L556)
 
   Get the groupid for a specified group name This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L237):**
+  **Call shape [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L556):**
 
   ```lm2
   os\apr\gid_get(input_groupid input_groupname input_p)
@@ -3916,11 +3916,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bed8b3e6db7ab4d).
 
-- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029)
+- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1348)
 
   Get the group name for a specified groupid This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029):**
+  **Call shape [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1348):**
 
   ```lm2
   os\apr\gid_name_get(input_groupname input_groupid input_p)
@@ -3932,14 +3932,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dac79a01a564236f).
 
-- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56)
+- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L406)
 
   Compare two user identifiers for equality. This function is available only if APR_HAS_USER is defined.
 
   **Result:** APR_SUCCESS if the apr_uid_t structures identify the same user,
   APR_EMISMATCH if not, APR_BADARG if an apr_uid_t is invalid.
 
-  **Call shape [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56):**
+  **Call shape [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L406):**
 
   ```lm2
   os\apr\uid_compare(input_left input_right)
@@ -3951,11 +3951,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_54bf12fa39f833ac).
 
-- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L715)
+- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1034)
 
   Get the userid (and groupid) of the calling process This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L715):**
+  **Call shape [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1034):**
 
   ```lm2
   os\apr\uid_current(input_userid input_groupid input_p)
@@ -3967,11 +3967,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9c32122c6786e730).
 
-- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L700)
+- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1019)
 
   Get the userid (and groupid) for the specified username This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L700):**
+  **Call shape [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1019):**
 
   ```lm2
   os\apr\uid_get(input_userid input_groupid input_username input_p)
@@ -3983,11 +3983,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16bfe2587ea0333e).
 
-- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059)
+- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1378)
 
   Get the home directory for the named user This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059):**
+  **Call shape [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1378):**
 
   ```lm2
   os\apr\uid_homepath_get(input_dirname input_username input_p)
@@ -3999,11 +3999,11 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66f78dd68d01cb06).
 
-- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044)
+- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1363)
 
   Get the user name for a specified userid This function is available only if APR_HAS_USER is defined.
 
-  **Call shape [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044):**
+  **Call shape [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1363):**
 
   ```lm2
   os\apr\uid_name_get(input_username input_userid input_p)
@@ -4025,11 +4025,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 | `ld`, `bindDN`, `bindPW` | LDAP connection and bind name/password for rebinding when following a referral. |
 | `pool`, `result_err` | APR pool for created data and output result/error details. |
 
-- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406)
+- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1856)
 
   Is this URL an ldap url? ldap://
 
-  **Call shape [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406):**
+  **Call shape [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1856):**
 
   ```lm2
   os\apr_util\ldap_is_ldap_url(input_url)
@@ -4041,11 +4041,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_efbec99ade192405).
 
-- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412)
+- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1862)
 
   Is this URL an ldap socket url? ldapi://
 
-  **Call shape [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412):**
+  **Call shape [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1862):**
 
   ```lm2
   os\apr_util\ldap_is_ldapi_url(input_url)
@@ -4057,11 +4057,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3ed1f46050fa5750).
 
-- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418)
+- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1868)
 
   Is this URL an SSL ldap url? ldaps://
 
-  **Call shape [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418):**
+  **Call shape [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1868):**
 
   ```lm2
   os\apr_util\ldap_is_ldaps_url(input_url)
@@ -4093,11 +4093,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4).
 
-- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492)
+- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1942)
 
   Parse an LDAP URL.
 
-  **Call shape [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492):**
+  **Call shape [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1942):**
 
   ```lm2
   os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -4109,11 +4109,11 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f9a39d891d8398ac).
 
-- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501)
+- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1951)
 
   Parse an LDAP URL.
 
-  **Call shape [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501):**
+  **Call shape [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1951):**
 
   ```lm2
   os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -4136,11 +4136,11 @@ Conversions associate a portable resource representation with its platform handl
 | `pool`, `cont`, `flags`, `register_cleanup` | A pool owns the wrapper; flags select file behavior, and register_cleanup selects cleanup when the pool ends. |
 | `tid1`, `tid2`, `uuid_data` | Thread_equal compares two native thread IDs; uuid_data receives a 16-byte UUID. |
 
-- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145)
+- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1477)
 
   Get the name of the system default character set.
 
-  **Call shape [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145):**
+  **Call shape [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1477):**
 
   ```lm2
   os\apr\os_default_encoding(input_pool)
@@ -4152,11 +4152,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bcb529e3576d5b1).
 
-- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843)
+- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1162)
 
   convert the dir from apr type to os specific type.
 
-  **Call shape [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843):**
+  **Call shape [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1162):**
 
   ```lm2
   os\apr\os_dir_get(input_thedir input_dir)
@@ -4168,11 +4168,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_da2abbbe615049f4).
 
-- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747)
+- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1066)
 
   convert the dir from os specific type to apr type.
 
-  **Call shape [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747):**
+  **Call shape [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1066):**
 
   ```lm2
   os\apr\os_dir_put(input_dir input_thedir input_cont)
@@ -4184,11 +4184,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21b2a10c25aad6b2).
 
-- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264)
+- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L583)
 
   convert the file from apr type to os specific type. On Unix, it is only possible to get a file descriptor from an apr file type.
 
-  **Call shape [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264):**
+  **Call shape [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L583):**
 
   ```lm2
   os\apr\os_file_get(input_thefile input_file)
@@ -4200,11 +4200,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_63495d02455c9e5a).
 
-- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796)
+- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1115)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796):**
+  **Call shape [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1115):**
 
   ```lm2
   os\apr\os_file_put(input_file input_thefile input_flags input_cont)
@@ -4216,9 +4216,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7dc2d0b9efe37212).
 
-- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276)
+- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L595)
 
-  **Call shape [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276):**
+  **Call shape [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L595):**
 
   ```lm2
   os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
@@ -4230,11 +4230,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca489cd225ebd756).
 
-- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152)
+- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1484)
 
   Get the name of the current locale character set. Defers to apr_os_default_encoding() if the current locale's data can't be retrieved on this system.
 
-  **Call shape [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152):**
+  **Call shape [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1484):**
 
   ```lm2
   os\apr\os_locale_encoding(input_pool)
@@ -4246,11 +4246,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a3844acb91487cb2).
 
-- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830)
+- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1149)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830):**
+  **Call shape [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1149):**
 
   ```lm2
   os\apr\os_pipe_put(input_file input_thefile input_cont)
@@ -4262,11 +4262,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70414c2b6a6f2fd4).
 
-- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814)
+- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1133)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
-  **Call shape [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814):**
+  **Call shape [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1133):**
 
   ```lm2
   os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
@@ -4278,11 +4278,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ce656e6b232e2fc).
 
-- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318)
+- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L637)
 
   convert the shm from apr type to os specific type.
 
-  **Call shape [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318):**
+  **Call shape [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L637):**
 
   ```lm2
   os\apr\os_shm_get(input_osshm input_shm)
@@ -4294,11 +4294,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_79b6ac03ba25b738).
 
-- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935)
+- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1254)
 
   convert the shared memory from os specific type to apr type. On fork()ed architectures, this is typically nothing more than the memory block mapped. On non-fork architectures, this is typically some internal handle to pass the mapping from process to process.
 
-  **Call shape [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935):**
+  **Call shape [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1254):**
 
   ```lm2
   os\apr\os_shm_put(input_shm input_osshm input_cont)
@@ -4310,11 +4310,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b3088b1c0338e653).
 
-- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331)
+- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L650)
 
   Convert the socket from an apr type to an OS specific socket
 
-  **Call shape [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331):**
+  **Call shape [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L650):**
 
   ```lm2
   os\apr\os_sock_get(input_thesock input_sock)
@@ -4326,11 +4326,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d6b9c56693173de).
 
-- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966)
+- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1285)
 
   Create a socket from an existing descriptor and local and remote socket addresses. If you only know the descriptor/handle or if it isn't really a true socket, use apr_os_sock_put() instead.
 
-  **Call shape [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966):**
+  **Call shape [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1285):**
 
   ```lm2
   os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
@@ -4342,11 +4342,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0f878120e3651d19).
 
-- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984)
+- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1303)
 
   Convert a socket from the os specific type to the APR type. If sock points to NULL, a socket will be created from the pool provided. If **sock does not point to NULL, the structure pointed to by sock will be reused and updated with the given socket. If it is a true socket, it is best to call apr_os_sock_make() and provide APR with more information about the socket.
 
-  **Call shape [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984):**
+  **Call shape [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1303):**
 
   ```lm2
   os\apr\os_sock_put(input_sock input_thesock input_cont)
@@ -4358,11 +4358,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_addce4698f2509eb).
 
-- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083)
+- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1415)
 
   Get the thread ID
 
-  **Call shape [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083):**
+  **Call shape [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1415):**
 
   ```lm2
   os\apr\os_thread_current()
@@ -4374,13 +4374,13 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c986fd177943dca4).
 
-- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41)
+- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L231)
 
   Compare two thread id's
 
   **Result:** non-zero if the two threads are equal, zero otherwise
 
-  **Call shape [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41):**
+  **Call shape [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L231):**
 
   ```lm2
   os\apr\os_thread_equal(input_tid1 input_tid2)
@@ -4392,11 +4392,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe3003a3f58e26b1).
 
-- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882)
+- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1201)
 
   convert the thread to os specific type from apr type.
 
-  **Call shape [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882):**
+  **Call shape [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1201):**
 
   ```lm2
   os\apr\os_thread_get(input_thethd input_thd)
@@ -4408,11 +4408,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_56457c4e03d0c586).
 
-- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999)
+- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1318)
 
   convert the thread from os specific type to apr type.
 
-  **Call shape [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999):**
+  **Call shape [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1318):**
 
   ```lm2
   os\apr\os_thread_put(input_thd input_thethd input_cont)
@@ -4424,11 +4424,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7e833a27ba316837).
 
-- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344)
+- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L663)
 
   convert the thread private memory key to os specific type from an apr type.
 
-  **Call shape [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344):**
+  **Call shape [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L663):**
 
   ```lm2
   os\apr\os_threadkey_get(input_thekey input_key)
@@ -4440,11 +4440,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3aebe013c1f5ae7c).
 
-- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014)
+- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1333)
 
   convert the thread private memory key from os specific type to apr type.
 
-  **Call shape [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014):**
+  **Call shape [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1333):**
 
   ```lm2
   os\apr\os_threadkey_put(input_key input_thekey input_cont)
@@ -4456,11 +4456,11 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_49cdbfa2a44f2147).
 
-- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107)
+- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1577)
 
   Private: apr-util's apr_uuid module when supported by the platform
 
-  **Call shape [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107):**
+  **Call shape [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1577):**
 
   ```lm2
   os\apr\os_uuid_get(input_uuid_data)
@@ -4485,11 +4485,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 | `mem`, `size` | Memory block and byte size for allocation/release through the skip list. |
 | `sl1`, `sl2` | Lists to merge: elements move into `sl1`, leaving `sl2` empty. |
 
-- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428)
+- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L747)
 
   Add an element into the skip list using the existing comparison function allowing for duplicates. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
-  **Call shape [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428):**
+  **Call shape [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L747):**
 
   ```lm2
   os\apr\skiplist_add(input_sl input_data)
@@ -4501,11 +4501,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc2536677cfcbb5d).
 
-- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465)
+- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L784)
 
   Add an element into the skip list using the specified comparison function allowing for duplicates.
 
-  **Call shape [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465):**
+  **Call shape [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L784):**
 
   ```lm2
   os\apr\skiplist_add_compare(input_sl input_data input_comp)
@@ -4517,11 +4517,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df2b4e2888d2fcb5).
 
-- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359)
+- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L678)
 
   Set the indexing functions to the specified comparison functions and rebuild the index. If an index already exists, it will not be replaced and the comparison functions will not be changed.
 
-  **Call shape [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359):**
+  **Call shape [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L678):**
 
   ```lm2
   os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
@@ -4533,11 +4533,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0bac282c926a8a72).
 
-- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652)
+- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L971)
 
   Allocate memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be allocated from the pool or from a free list maintained with the skip list. Otherwise, memory will be allocated using the C standard library heap functions.
 
-  **Call shape [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652):**
+  **Call shape [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L971):**
 
   ```lm2
   os\apr\skiplist_alloc(input_sl input_size)
@@ -4549,11 +4549,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_24e99b44c16298b5).
 
-- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197)
+- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1529)
 
   Return the element of the skip list node
 
-  **Call shape [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197):**
+  **Call shape [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1529):**
 
   ```lm2
   os\apr\skiplist_element(input_iter)
@@ -4565,11 +4565,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ee80e28f8c4b5c15).
 
-- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559)
+- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L878)
 
   Return the next matching element in the skip list using the current comparison function.
 
-  **Call shape [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559):**
+  **Call shape [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L878):**
 
   ```lm2
   os\apr\skiplist_find(input_sl input_data input_iter)
@@ -4581,11 +4581,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f869fdb583a2d3b1).
 
-- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600)
+- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L919)
 
   Return the next matching element in the skip list using the specified comparison function.
 
-  **Call shape [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600):**
+  **Call shape [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L919):**
 
   ```lm2
   os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
@@ -4597,11 +4597,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_817768bcb84df6eb).
 
-- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450)
+- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L769)
 
   Free memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be added to a free list maintained with the skip list and be available to operations on the skip list or to other calls to apr_skiplist_alloc(). Otherwise, memory will be freed using the C standard library heap functions.
 
-  **Call shape [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450):**
+  **Call shape [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L769):**
 
   ```lm2
   os\apr\skiplist_free(input_sl input_mem)
@@ -4613,11 +4613,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb8814c0e4c1d123).
 
-- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186)
+- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1518)
 
   Return the list maintained by the skip list abstraction.
 
-  **Call shape [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186):**
+  **Call shape [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1518):**
 
   ```lm2
   os\apr\skiplist_getlist(input_sl)
@@ -4629,11 +4629,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e3d2b0d4304015e).
 
-- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67)
+- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1550)
 
   Return the height of the list (number of skip paths), in O(1).
 
-  **Call shape [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67):**
+  **Call shape [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1550):**
 
   ```lm2
   os\apr\skiplist_height(input_sl)
@@ -4645,11 +4645,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c8b710c41614701).
 
-- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436)
+- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L755)
 
   Insert an element into the skip list using the existing comparison function if it does not already exist. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
-  **Call shape [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436):**
+  **Call shape [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L755):**
 
   ```lm2
   os\apr\skiplist_insert(input_sl input_data)
@@ -4661,11 +4661,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6a9b950114caf5c0).
 
-- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473)
+- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L792)
 
   Insert an element into the skip list using the specified comparison function if it does not already exist.
 
-  **Call shape [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473):**
+  **Call shape [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L792):**
 
   ```lm2
   os\apr\skiplist_insert_compare(input_sl input_data input_comp)
@@ -4677,11 +4677,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_620e1ef06441c747).
 
-- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567)
+- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L886)
 
   Return the last matching element in the skip list using the current comparison function.
 
-  **Call shape [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567):**
+  **Call shape [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L886):**
 
   ```lm2
   os\apr\skiplist_last(input_sl input_data input_iter)
@@ -4693,11 +4693,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_92d72ea72b5439b8).
 
-- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584)
+- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L903)
 
   Return the last matching element in the skip list using the specified comparison function.
 
-  **Call shape [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584):**
+  **Call shape [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L903):**
 
   ```lm2
   os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
@@ -4709,11 +4709,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_80a7b3bf158061a3).
 
-- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165)
+- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1497)
 
   Merge two skip lists. XXX SEMANTICS
 
-  **Call shape [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165):**
+  **Call shape [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1497):**
 
   ```lm2
   os\apr\skiplist_merge(input_sl1 input_sl2)
@@ -4725,11 +4725,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_64102e55fd811d81).
 
-- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629)
+- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L948)
 
   Return the next element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
-  **Call shape [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629):**
+  **Call shape [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L948):**
 
   ```lm2
   os\apr\skiplist_next(input_sl input_iter)
@@ -4741,11 +4741,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f648c139ab3a4f71).
 
-- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176)
+- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1508)
 
   Return the first element in the skip list, leaving the element in the skip list. NULL will be returned if there are no elements
 
-  **Call shape [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176):**
+  **Call shape [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1508):**
 
   ```lm2
   os\apr\skiplist_peek(input_sl)
@@ -4757,11 +4757,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_51fba7ba690bfc8a).
 
-- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382)
+- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L701)
 
   Return the first element in the skip list, removing the element from the skip list. NULL will be returned if there are no elements
 
-  **Call shape [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382):**
+  **Call shape [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L701):**
 
   ```lm2
   os\apr\skiplist_pop(input_sl input_myfree)
@@ -4773,11 +4773,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_043797c40684c978).
 
-- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73)
+- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1556)
 
   Return the predefined maximum height of the skip list.
 
-  **Call shape [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73):**
+  **Call shape [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1556):**
 
   ```lm2
   os\apr\skiplist_preheight(input_sl)
@@ -4789,11 +4789,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c93d4ebb5b045b7).
 
-- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637)
+- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L956)
 
   Return the previous element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
-  **Call shape [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637):**
+  **Call shape [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L956):**
 
   ```lm2
   os\apr\skiplist_previous(input_sl input_iter)
@@ -4805,11 +4805,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe42934ba09fcd6c).
 
-- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491)
+- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L810)
 
   Remove an element from the skip list using the existing comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned. If no comparison function has been set for the skip list, the element will not be removed and 0 will be returned.
 
-  **Call shape [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491):**
+  **Call shape [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L810):**
 
   ```lm2
   os\apr\skiplist_remove(input_sl input_data input_myfree)
@@ -4821,11 +4821,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c834201de754cbc).
 
-- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400)
+- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L719)
 
   Remove all elements from the skip list.
 
-  **Call shape [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400):**
+  **Call shape [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L719):**
 
   ```lm2
   os\apr\skiplist_remove_all(input_sl input_myfree)
@@ -4837,11 +4837,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c00c04170f05d87a).
 
-- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526)
+- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L845)
 
   Remove an element from the skip list using the specified comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned.
 
-  **Call shape [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526):**
+  **Call shape [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L845):**
 
   ```lm2
   os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
@@ -4853,11 +4853,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_50c47cb3e95e2f9a).
 
-- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615)
+- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L934)
 
   Remove a node from the skip list.
 
-  **Call shape [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615):**
+  **Call shape [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L934):**
 
   ```lm2
   os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
@@ -4869,11 +4869,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_801e2b4b717d26fa).
 
-- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507)
+- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L826)
 
   Add an element into the skip list using the existing comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
-  **Call shape [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507):**
+  **Call shape [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L826):**
 
   ```lm2
   os\apr\skiplist_replace(input_sl input_data input_myfree)
@@ -4885,11 +4885,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7ffec6ccde8ab614).
 
-- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544)
+- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L863)
 
   Add an element into the skip list using the specified comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
-  **Call shape [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544):**
+  **Call shape [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L863):**
 
   ```lm2
   os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
@@ -4901,11 +4901,11 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b18dff08a1e78bca).
 
-- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83)
+- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1566)
 
   Return the size of the list (number of elements), in O(1).
 
-  **Call shape [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83):**
+  **Call shape [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1566):**
 
   ```lm2
   os\apr\skiplist_size(input_sl)
@@ -4927,9 +4927,9 @@ Supporting functions compare and convert textual values.
 | `buffer`, `len` | UCS-2 → UTF-8 writes buffer with byte capacity len. |
 | `a`, `b`, `n` | Case-insensitive comparison takes two strings; n limits comparison to their first n bytes. |
 
-- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865)
+- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2372)
 
-  **Call shape [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865):**
+  **Call shape [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2372):**
 
   ```lm2
   os\gb\char_first_occurence(input_str input_c)
@@ -4941,9 +4941,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0a3ec27a5f0de4c9).
 
-- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761)
+- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2047)
 
-  **Call shape [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761):**
+  **Call shape [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2047):**
 
   ```lm2
   os\gb\char_is_alpha(input_c)
@@ -4955,9 +4955,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_79d4dc89deacd6e8).
 
-- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766)
+- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2052)
 
-  **Call shape [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766):**
+  **Call shape [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2052):**
 
   ```lm2
   os\gb\char_is_alphanumeric(input_c)
@@ -4969,9 +4969,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b9545684c2539ab4).
 
-- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771)
+- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2057)
 
-  **Call shape [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771):**
+  **Call shape [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2057):**
 
   ```lm2
   os\gb\char_is_digit(input_c)
@@ -4983,9 +4983,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_90e1c678f2d290b2).
 
-- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776)
+- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2062)
 
-  **Call shape [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776):**
+  **Call shape [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2062):**
 
   ```lm2
   os\gb\char_is_hex_digit(input_c)
@@ -4997,9 +4997,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d0622a2860cb52c).
 
-- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781)
+- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2067)
 
-  **Call shape [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781):**
+  **Call shape [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2067):**
 
   ```lm2
   os\gb\char_is_space(input_c)
@@ -5011,9 +5011,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_753a3e0d92b56f2c).
 
-- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871)
+- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2378)
 
-  **Call shape [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871):**
+  **Call shape [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2378):**
 
   ```lm2
   os\gb\char_last_occurence(input_str input_c)
@@ -5025,11 +5025,11 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe1614ca8209e761).
 
-- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747)
+- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2033)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747):**
+  **Call shape [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2033):**
 
   ```lm2
   os\gb\char_to_lower(input_c)
@@ -5041,9 +5041,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0).
 
-- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752)
+- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2038)
 
-  **Call shape [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752):**
+  **Call shape [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2038):**
 
   ```lm2
   os\gb\char_to_upper(input_c)
@@ -5055,9 +5055,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_44b76cc98929ab3d).
 
-- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790)
+- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2076)
 
-  **Call shape [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790):**
+  **Call shape [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2076):**
 
   ```lm2
   os\gb\digit_to_int(input_c)
@@ -5069,9 +5069,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_897f8836c285c580).
 
-- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795)
+- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2081)
 
-  **Call shape [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795):**
+  **Call shape [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2081):**
 
   ```lm2
   os\gb\hex_digit_to_int(input_c)
@@ -5083,9 +5083,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_be538fc6bd3a4758).
 
-- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853)
+- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2473)
 
-  **Call shape [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853):**
+  **Call shape [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2473):**
 
   ```lm2
   os\gb\i64_to_str(input_value input_string input_base)
@@ -5097,9 +5097,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_390abbf68a7bc06a).
 
-- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921)
+- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2793)
 
-  **Call shape [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921):**
+  **Call shape [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2793):**
 
   ```lm2
   os\gb\u64_to_str(input_value input_string input_base)
@@ -5111,9 +5111,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fd31bd3085212627).
 
-- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228)
+- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2780)
 
-  **Call shape [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228):**
+  **Call shape [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2780):**
 
   ```lm2
   os\gb\ucs2_to_utf8(input_buffer input_len input_str)
@@ -5125,9 +5125,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e830254c2dc3628b).
 
-- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669)
+- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2939)
 
-  **Call shape [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669):**
+  **Call shape [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2939):**
 
   ```lm2
   os\gb\ucs2_to_utf8_buf(input_str)
@@ -5139,11 +5139,11 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_17c6a93c9c3793df).
 
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96)
+- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L439)
 
   A couple of prototypes for functions in case some platform doesn't have it
 
-  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96):**
+  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L439):**
 
   ```lm2
   os\apr\strcasecmp(input_a input_b)
@@ -5155,9 +5155,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb9748c98bd1db26).
 
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151)
+- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L483)
 
-  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151):**
+  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L483):**
 
   ```lm2
   os\apr\strncasecmp(input_a input_b input_n)
@@ -5197,7 +5197,7 @@ Conditions of this example:
 
 The check expects the native result: `97`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -5211,11 +5211,11 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | The allocator callback takes the operation type, byte size/alignment and the old allocation for resize. |
 | `addr`, `vm`, `ptr` | VM alloc/free takes a requested address/mapping description; scratch is_in_use checks whether ptr belongs to an active scratch allocation. |
 
-- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364)
+- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2929)
 
   Allocation Types: alloc, free, free_all, resize
 
-  **Call shape [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364):**
+  **Call shape [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2929):**
 
   ```lm2
   os\gb\scratch_allocator(input_s)
@@ -5227,9 +5227,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ae8f54c876bbf9a).
 
-- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943)
+- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2495)
 
-  **Call shape [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943):**
+  **Call shape [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2495):**
 
   ```lm2
   os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -5241,9 +5241,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_816fd9b4a53d7376).
 
-- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189)
+- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2741)
 
-  **Call shape [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189):**
+  **Call shape [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2741):**
 
   ```lm2
   os\gb\scratch_memory_is_in_use(input_s input_ptr)
@@ -5255,9 +5255,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_32dfc451a0b98b17).
 
-- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305)
+- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2870)
 
-  **Call shape [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305):**
+  **Call shape [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2870):**
 
   ```lm2
   os\gb\temp_arena_memory_begin(input_arena)
@@ -5269,9 +5269,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f14fc4a2feff298c).
 
-- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580)
+- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2260)
 
-  **Call shape [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580):**
+  **Call shape [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2260):**
 
   ```lm2
   os\gb\temp_arena_memory_end(input_tmp_mem)
@@ -5283,9 +5283,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_10f36c3774c9eb99).
 
-- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955)
+- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2507)
 
-  **Call shape [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955):**
+  **Call shape [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2507):**
 
   ```lm2
   os\gb\vm_alloc(input_addr input_size)
@@ -5297,9 +5297,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_afb4501447584fdf).
 
-- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600)
+- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2300)
 
-  **Call shape [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600):**
+  **Call shape [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2300):**
 
   ```lm2
   os\gb\vm_free(input_vm)
@@ -5320,9 +5320,9 @@ Queries return properties of the current platform, devices and available instruc
 | `width`, `height`, `bits_per_pixel` | Pixel dimensions and bits per pixel form a gbVideoMode value. |
 | `mode` | A gbVideoMode value is passed to the mode-availability check. |
 
-- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619)
+- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2329)
 
-  **Call shape [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619):**
+  **Call shape [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2329):**
 
   ```lm2
   os\gb\video_mode(input_width input_height input_bits_per_pixel)
@@ -5334,9 +5334,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d43d557636583d92).
 
-- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590)
+- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2280)
 
-  **Call shape [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590):**
+  **Call shape [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2280):**
 
   ```lm2
   os\gb\video_mode_is_valid(input_mode)

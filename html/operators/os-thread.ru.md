@@ -12,12 +12,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_sync | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8621) | Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L9024) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6698) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8336) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L9602) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
-| TinyCThread | [Справка](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10482) | Системные потоки, мьютексы, переменные условия и локальные данные потоков. |
+| cute_sync | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10660) | Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11163) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8257) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10295) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11911) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| TinyCThread | [Справка](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13001) | Системные потоки, мьютексы, переменные условия и локальные данные потоков. |
 
 ## Содержание
 
@@ -43,11 +43,11 @@
 | `value`, `val`, `data`, `priv`, `new_mem` | Операция записи сохраняет переданный пользовательский указатель; операция чтения возвращает его либо записывает через выходной указатель. |
 | `destructor`, `dtor`, `cleanup`, `dest`, `cont` | `destructor`/`cleanup` освобождает данные ячейки; APR `cont` выбирает pool, владеющий ключом. |
 
-- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10018)
+- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12537)
 
   Очистите все данные TLS для этой темы.
 
-  **Форма вызова [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L10018):**
+  **Форма вызова [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12537):**
 
   ```lm2
   os\thread\sdl\CleanupTLS()
@@ -59,13 +59,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f533ee7e0d057c80).
 
-- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10303)
+- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12822)
 
   Получите значение текущего thread, связанное с thread-local storage ID.
 
   **Результат:** значение, связанное с ID для текущего thread или NULL, если значение не было установлено; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L10303):**
+  **Форма вызова [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12822):**
 
   ```lm2
   os\thread\sdl\GetTLS(input_id)
@@ -77,13 +77,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ca4ec998132bc55).
 
-- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9919)
+- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12438)
 
   Установите значение текущего thread, связанное с thread-local storage ID.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L9919):**
+  **Форма вызова [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12438):**
 
   ```lm2
   os\thread\sdl\SetTLS(input_id input_value input_destructor)
@@ -95,11 +95,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d510bf263fdd4f1).
 
-- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7592)
+- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9259)
 
   Верните пул, связанный с текущим ключом потока.
 
-  **Форма вызова [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L7592):**
+  **Форма вызова [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9259):**
 
   ```lm2
   os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
@@ -111,11 +111,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_59f79af9b9425f6b).
 
-- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7043)
+- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8727)
 
   Верните пул, связанный с текущим ключом потока.
 
-  **Форма вызова [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L7043):**
+  **Форма вызова [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8727):**
 
   ```lm2
   os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
@@ -127,11 +127,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f85de2d81b2fafaf).
 
-- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7799)
+- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9466)
 
   Создайте и инициализируйте частное address space нового thread.
 
-  **Форма вызова [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L7799):**
+  **Форма вызова [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9466):**
 
   ```lm2
   os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
@@ -143,11 +143,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7b179646dba6cb5d).
 
-- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8130)
+- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9991)
 
   Освободите личную memory thread
 
-  **Форма вызова [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L8130):**
+  **Форма вызова [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9991):**
 
   ```lm2
   os\thread\apr\threadkey_private_delete(input_key)
@@ -159,11 +159,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7d1f8af118e375d1).
 
-- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7605)
+- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9272)
 
   Получить pointer на частную memory thread
 
-  **Форма вызова [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L7605):**
+  **Форма вызова [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9272):**
 
   ```lm2
   os\thread\apr\threadkey_private_get(input_new_mem input_key)
@@ -175,11 +175,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_970c41216e7f1c24).
 
-- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7073)
+- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8740)
 
   Установите данные, которые будут храниться в частной memory thread
 
-  **Форма вызова [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L7073):**
+  **Форма вызова [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8740):**
 
   ```lm2
   os\thread\apr\threadkey_private_set(input_priv input_key)
@@ -191,13 +191,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1c58d2c71405ed84).
 
-- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L10676)
+- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L13140)
 
   Создайте storage для конкретного thread.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L10676):**
+  **Форма вызова [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L13140):**
 
   ```lm2
   os\thread\tinycthread\tss_create(input_key input_dtor)
@@ -209,11 +209,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f5f067a9a75ec3c2).
 
-- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10525)
+- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362)
 
   Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
 
-  **Форма вызова [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L10525):**
+  **Форма вызова [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362):**
 
   ```lm2
   os\thread\tinycthread\tss_delete(input_key)
@@ -225,13 +225,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_3dc0631076aa5509).
 
-- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L10516)
+- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L13353)
 
   Получите значение для storage, специфичного для thread.
 
   **Результат:** Значение текущего thread, хранящееся в заданном storage thread.
 
-  **Форма вызова [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L10516):**
+  **Форма вызова [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L13353):**
 
   ```lm2
   os\thread\tinycthread\tss_get(input_key)
@@ -243,13 +243,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_93e89d85a219885b).
 
-- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L10581)
+- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L13170)
 
   Установите значение для storage, специфичного для thread.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L10581):**
+  **Форма вызова [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L13170):**
 
   ```lm2
   os\thread\tinycthread\tss_set(input_key input_val)
@@ -276,13 +276,13 @@
 | `pfnBeginThread`, `pfnEndThread` | Функции запуска/завершения потока из выбранной runtime Windows для SDL вариантов Runtime. |
 | `thr0`, `thr1` | Два входных дескриптора для проверки, обозначают ли они один поток. |
 
-- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9682)
+- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12201)
 
   Создайте новый thread с размером stack по умолчанию.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L9682):**
+  **Форма вызова [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12201):**
 
   ```lm2
   os\thread\sdl\CreateThread(input_fn input_name input_data)
@@ -294,13 +294,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d0d9a6c826722703).
 
-- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9703)
+- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12222)
 
   Фактическая точка входа для SDL_CreateThread.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L9703):**
+  **Форма вызова [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12222):**
 
   ```lm2
   os\thread\sdl\CreateThreadRuntime(input_fn input_name input_data input_pfnBeginThread input_pfnEndThread)
@@ -312,13 +312,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5674eb5b53a84fb7).
 
-- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9624)
+- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12023)
 
   Создайте новый thread с указанными свойствами.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9624):**
+  **Форма вызова [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12023):**
 
   ```lm2
   os\thread\sdl\CreateThreadWithProperties(input_props)
@@ -330,13 +330,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_584b9a7e923f5630).
 
-- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9665)
+- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12184)
 
   Фактическая точка входа для SDL_CreateThreadWithProperties.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L9665):**
+  **Форма вызова [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12184):**
 
   ```lm2
   os\thread\sdl\CreateThreadWithPropertiesRuntime(input_props input_pfnBeginThread input_pfnEndThread)
@@ -348,11 +348,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc9386a2505a8c52).
 
-- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10347)
+- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12866)
 
   Позвольте thread очиститься при выходе без вмешательства.
 
-  **Форма вызова [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L10347):**
+  **Форма вызова [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12866):**
 
   ```lm2
   os\thread\sdl\DetachThread(input_thread)
@@ -364,13 +364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a5651f0de1b898d).
 
-- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9974)
+- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12493)
 
   Получите идентификатор thread для текущего thread.
 
   **Результат:** ID текущего thread.
 
-  **Форма вызова [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L9974):**
+  **Форма вызова [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12493):**
 
   ```lm2
   os\thread\sdl\GetCurrentThreadID()
@@ -382,13 +382,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5610a5532ff0f9a7).
 
-- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10315)
+- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12834)
 
   Получите идентификатор thread для указанного thread.
 
   **Результат:** ID указанного thread или ID текущего thread, если `thread` равен NULL.
 
-  **Форма вызова [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L10315):**
+  **Форма вызова [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12834):**
 
   ```lm2
   os\thread\sdl\GetThreadID(input_thread)
@@ -400,13 +400,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7da802f46de56536).
 
-- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10337)
+- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12856)
 
   Получите имя thread, указанное в SDL_CreateThread().
 
   **Результат:** pointer на string UTF-8 , которая называет указанный thread, или NULL, если у него нет имени.
 
-  **Форма вызова [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L10337):**
+  **Форма вызова [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12856):**
 
   ```lm2
   os\thread\sdl\GetThreadName(input_thread)
@@ -418,13 +418,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4a39918e85130b1a).
 
-- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10326)
+- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12845)
 
   Получить текущее состояние thread.
 
   **Результат:** текущее состояние thread или SDL_THREAD_UNKNOWN, если thread недействителен.
 
-  **Форма вызова [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L10326):**
+  **Форма вызова [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12845):**
 
   ```lm2
   os\thread\sdl\GetThreadState(input_thread)
@@ -436,13 +436,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c87920c246930bb).
 
-- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9636)
+- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12125)
 
   Установите приоритет для текущего thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L9636):**
+  **Форма вызова [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12125):**
 
   ```lm2
   os\thread\sdl\SetCurrentThreadPriority(input_priority)
@@ -454,11 +454,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2d2b66f39be5f7a).
 
-- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9933)
+- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12452)
 
   Подождите, пока thread завершится.
 
-  **Форма вызова [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L9933):**
+  **Форма вызова [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12452):**
 
   ```lm2
   os\thread\sdl\WaitThread(input_thread input_status)
@@ -470,11 +470,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e59bc1e1d5f7f384).
 
-- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L7771)
+- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L9438)
 
   Создать новый thread выполнения
 
-  **Форма вызова [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L7771):**
+  **Форма вызова [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L9438):**
 
   ```lm2
   os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
@@ -486,11 +486,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6b17f758e8e883ed).
 
-- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7577)
+- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9244)
 
   Возвращает пользовательские данные, связанные с текущим thread.
 
-  **Форма вызова [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L7577):**
+  **Форма вызова [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9244):**
 
   ```lm2
   os\thread\apr\thread_data_get(input_data input_key input_thread)
@@ -502,11 +502,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5a67951d8b140ad3).
 
-- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7060)
+- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8710)
 
   Установите пользовательские данные, связанные с текущим thread.
 
-  **Форма вызова [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L7060):**
+  **Форма вызова [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8710):**
 
   ```lm2
   os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
@@ -518,11 +518,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5c70efbbafb566f7).
 
-- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8107)
+- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9968)
 
   отсоединить нить
 
-  **Форма вызова [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8107):**
+  **Форма вызова [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9968):**
 
   ```lm2
   os\thread\apr\thread_detach(input_thd)
@@ -534,11 +534,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_203b7ce3ab50e361).
 
-- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7524)
+- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9191)
 
   остановить текущий thread
 
-  **Форма вызова [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L7524):**
+  **Форма вызова [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9191):**
 
   ```lm2
   os\thread\apr\thread_exit(input_thd input_retval)
@@ -550,11 +550,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_24d080d7da64b67d).
 
-- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L7445)
+- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9112)
 
   блокировать до тех пор, пока нужный thread не перестанет выполняться.
 
-  **Форма вызова [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L7445):**
+  **Форма вызова [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9112):**
 
   ```lm2
   os\thread\apr\thread_join(input_retval input_thd)
@@ -566,11 +566,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d7b205692d049219).
 
-- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7826)
+- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9687)
 
   заставить текущий thread передать процессор
 
-  **Форма вызова [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L7826):**
+  **Форма вызова [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9687):**
 
   ```lm2
   os\thread\apr\thread_yield()
@@ -582,11 +582,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_762411f74a110ec3).
 
-- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7784)
+- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9451)
 
   Создайте и инициализируйте новую переменную threadattr.
 
-  **Форма вызова [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L7784):**
+  **Форма вызова [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9451):**
 
   ```lm2
   os\thread\apr\threadattr_create(input_new_attr input_cont)
@@ -598,13 +598,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0360965bfc86e0de).
 
-- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8119)
+- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9980)
 
   Получите состояние отсоединения для этого threadattr.
 
   **Результат:** APR_DETACH, если thread должны быть отсоединены, или APR_NOTDETACH, если thread должны быть объединены.
 
-  **Форма вызова [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L8119):**
+  **Форма вызова [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9980):**
 
   ```lm2
   os\thread\apr\threadattr_detach_get(input_attr)
@@ -616,11 +616,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4f581a6bcc874e5f).
 
-- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7537)
+- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9204)
 
   Установите, если вновь созданные thread должны создаваться в отключенном состоянии.
 
-  **Форма вызова [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7537):**
+  **Форма вызова [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9204):**
 
   ```lm2
   os\thread\apr\threadattr_detach_set(input_attr input_on)
@@ -632,9 +632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_920e659408179403).
 
-- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8644)
+- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10783)
 
-  **Форма вызова [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L8644):**
+  **Форма вызова [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10783):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
@@ -646,11 +646,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_b69fbdd447c214db).
 
-- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8929)
+- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11068)
 
   Оптимизация, означающая, что thread никогда не будет вызывать `cute_thread_wait`. Полезно для некоторых долгоживущих thread. Недопустимо вызывать `cute_thread_wait` в отдельном thread. Недопустимо вызывать `cute_thread_wait` в thread более одного раза. Более подробное описание смотрите по этой ссылке: https://wiki.libsdl.org/SDL3/SDL_DetachThread.
 
-  **Форма вызова [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L8929):**
+  **Форма вызова [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11068):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_detach(input_thread)
@@ -662,9 +662,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_d6b36eff8e33b8ad).
 
-- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8906)
+- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11045)
 
-  **Форма вызова [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L8906):**
+  **Форма вызова [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11045):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_get_id(input_thread)
@@ -684,11 +684,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_9c76f3f12ee1686d).
 
-- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8918)
+- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11057)
 
   Ожидает завершения thread (если он еще не завершился) и возвращает код возврата thread. Если thread не был отсоединен, эту function необходимо использовать, в противном случае утечкой считается оставление thread висеть (даже если он завершил выполнение и вернулся).
 
-  **Форма вызова [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L8918):**
+  **Форма вызова [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11057):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_wait(input_thread)
@@ -700,9 +700,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_def9e8b0c15c1ce1).
 
-- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9399)
+- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11604)
 
-  **Форма вызова [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L9399):**
+  **Форма вызова [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11604):**
 
   ```lm2
   os\thread\gb\thread_current_id()
@@ -714,9 +714,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c4106ad4f180cac5).
 
-- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9498)
+- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11787)
 
-  **Форма вызова [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L9498):**
+  **Форма вызова [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11787):**
 
   ```lm2
   os\thread\gb\thread_destroy(input_t)
@@ -728,9 +728,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c451c028a1dffd84).
 
-- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L9503)
+- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L11792)
 
-  **Форма вызова [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L9503):**
+  **Форма вызова [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L11792):**
 
   ```lm2
   os\thread\gb\thread_init(input_t)
@@ -742,9 +742,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e129f5d1501a8684).
 
-- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9116)
+- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11807)
 
-  **Форма вызова [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L9116):**
+  **Форма вызова [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11807):**
 
   ```lm2
   os\thread\gb\thread_is_running(input_t)
@@ -756,9 +756,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_56245a4511cc5950).
 
-- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9508)
+- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L11797)
 
-  **Форма вызова [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9508):**
+  **Форма вызова [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L11797):**
 
   ```lm2
   os\thread\gb\thread_join(input_t)
@@ -770,9 +770,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9d3e630736e28ebd).
 
-- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9362)
+- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11567)
 
-  **Форма вызова [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L9362):**
+  **Форма вызова [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11567):**
 
   ```lm2
   os\thread\gb\thread_set_name(input_t input_name)
@@ -784,9 +784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3382350793807fd4).
 
-- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L9375)
+- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L11580)
 
-  **Форма вызова [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L9375):**
+  **Форма вызова [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L11580):**
 
   ```lm2
   os\thread\gb\thread_start(input_t input_proc input_data)
@@ -798,9 +798,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_00f653f7179684a1).
 
-- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9390)
+- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11595)
 
-  **Форма вызова [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L9390):**
+  **Форма вызова [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11595):**
 
   ```lm2
   os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
@@ -812,7 +812,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f0d66d3c25dc4cd0).
 
-- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10662)
+- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13126)
 
   Создайте новую тему.
 
@@ -838,7 +838,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L10662):**
+  **Форма вызова [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13126):**
 
   ```lm2
   os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
@@ -850,13 +850,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_2c3107e411f68857).
 
-- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10687)
+- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13191)
 
   Определите вызывающий thread.
 
   **Результат:** Идентификатор вызывающего thread.
 
-  **Форма вызова [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L10687):**
+  **Форма вызова [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13191):**
 
   ```lm2
   os\thread\tinycthread\thrd_current()
@@ -868,11 +868,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_0fb1f069aa7ff255).
 
-- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10504)
+- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13321)
 
   не YET IMPLEMENTED.
 
-  **Форма вызова [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L10504):**
+  **Форма вызова [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13321):**
 
   ```lm2
   os\thread\tinycthread\thrd_detach(input_thr)
@@ -884,14 +884,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_55d276627c6d821b).
 
-- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10494)
+- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13311)
 
   Сравните два идентификатора thread. function определяет, относятся ли два идентификатора thread к одному и тому же thread.
 
   **Результат:** Ноль, если два идентификатора thread относятся к разным thread.
   В противном случае возвращается ненулевое значение.
 
-  **Форма вызова [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L10494):**
+  **Форма вызова [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13311):**
 
   ```lm2
   os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
@@ -903,11 +903,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_dd46ba538bf8ad27).
 
-- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10535)
+- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L13029)
 
   Завершить выполнение вызывающего thread.
 
-  **Форма вызова [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L10535):**
+  **Форма вызова [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L13029):**
 
   ```lm2
   os\thread\tinycthread\thrd_exit(input_res)
@@ -919,7 +919,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_04aa9365a56af247).
 
-- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10567)
+- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13156)
 
   Подождите, пока thread завершится. function объединяет данный thread с текущим thread, блокируя его до тех пор, пока другой thread не завершится.
 
@@ -942,7 +942,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L10567):**
+  **Форма вызова [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13156):**
 
   ```lm2
   os\thread\tinycthread\thrd_join(input_thr input_res)
@@ -964,8 +964,8 @@
 ```lm2
 Examples:
     usage:
-        c.thrd_t: thr0
-        c.thrd_t: thr1
+        os\thread\tinycthread\thrd_t: thr0
+        os\thread\tinycthread\thrd_t: thr1
         return: int
         run:
             return: os\thread\thrd_equal(thr0 thr1)
@@ -986,7 +986,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L66)
+[Пример LMX](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L53) · [Проверка LMX](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L67)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -996,11 +996,11 @@ Examples:
 
 `signal_handler` — callback, которому APR передаёт номер полученного сигнала для обработки в выделенном потоке.
 
-- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7809)
+- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9670)
 
   Настройте процесс для одного thread, который будет использоваться для всей обработки сигналов.
 
-  **Форма вызова [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L7809):**
+  **Форма вызова [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9670):**
 
   ```lm2
   os\thread\apr\setup_signal_thread()
@@ -1012,11 +1012,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b3b9b225b1d9f692).
 
-- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6710)
+- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8459)
 
   Заставьте текущий thread прослушивать сигналы. Этот thread будет работать вечно, вызывая предоставленную function всякий раз, когда получает сигнал. Эти function должны возвращать 1, если сигнал был обработан, и 0 в противном случае. В версии APR 1.6 и более ранних версиях SIGUSR2 был частью этих игнорируемых сигналов и поэтому никогда не передавался в signal_handler. Начиная с APR 1.7 , это уже не так, поэтому SIGUSR2 можно обрабатывать в signal_handler и действовать так же, как и другие асинхронные сигналы.
 
-  **Форма вызова [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L6710):**
+  **Форма вызова [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8459):**
 
   ```lm2
   os\thread\apr\signal_thread(input_signal_handler)
@@ -1034,11 +1034,11 @@ Examples:
 
 `control` — состояние однократной инициализации, разделяемый вызывающими потоками; `func` выполняется один раз. `apr_thread_once_init` создаёт `control` в pool `p`.
 
-- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L7511)
+- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L9178)
 
   Запустите указанную function один раз, независимо от того, сколько thread ее вызывают.
 
-  **Форма вызова [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L7511):**
+  **Форма вызова [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L9178):**
 
   ```lm2
   os\thread\apr\thread_once(input_control input_func)
@@ -1050,11 +1050,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_553093cfd65cd4d7).
 
-- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7739)
+- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9406)
 
   Инициализируйте переменную управления для apr_thread_once. Если это не вызывается, apr_initialize не будет работать.
 
-  **Форма вызова [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L7739):**
+  **Форма вызова [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9406):**
 
   ```lm2
   os\thread\apr\thread_once_init(input_control input_p)
@@ -1072,11 +1072,11 @@ Examples:
 
 `attr` — атрибуты потока; `guardsize` задаёт защитную область, `stacksize` — размер стека. Оба размера задаются в байтах.
 
-- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7550)
+- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9217)
 
   Установите размер области защиты stack для вновь создаваемых thread.
 
-  **Форма вызова [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L7550):**
+  **Форма вызова [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9217):**
 
   ```lm2
   os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
@@ -1088,11 +1088,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7abd52b8140a5e6c).
 
-- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7562)
+- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9229)
 
   Установите размер stack вновь создаваемых thread.
 
-  **Форма вызова [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L7562):**
+  **Форма вызова [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9229):**
 
   ```lm2
   os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
@@ -1110,13 +1110,13 @@ Examples:
 
 `time_point` задаёт длительность ожидания как `timespec`: секунды и наносекунды; `remaining` принимает неиспользованный остаток при прерывании. `thrd_yield` вызывается без аргументов.
 
-- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10551)
+- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13080)
 
   Усыпите вызывающий thread. Приостановить выполнение вызывающего thread.
 
   **Результат:** 0 (ноль) при успешном переходе в режим сна или -1, если произошло прерывание.
 
-  **Форма вызова [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L10551):**
+  **Форма вызова [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13080):**
 
   ```lm2
   os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
@@ -1128,11 +1128,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_eda223a0470adaa0).
 
-- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10696)
+- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13200)
 
   Передать выполнение другому thread. Разрешить запуск других thread, даже если текущий thread обычно продолжает работать.
 
-  **Форма вызова [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L10696):**
+  **Форма вызова [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13200):**
 
   ```lm2
   os\thread\tinycthread\thrd_yield()
@@ -1160,13 +1160,13 @@ Examples:
 | `mutex`, `m`, `mtx`, `rwlock` | Выходной дескриптор или выделенное место для объекта `mutex`/`rwlock` — по сигнатуре выбранного create/init. |
 | `flags`, `type`, `mech`, `fname`, `pool` | Флаги выбирают тип `mutex`; APR `mech`/`fname` задают межпроцессный механизм и необязательный файл блокировки, `pool` владеет объектом. |
 
-- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9994)
+- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12513)
 
   Создайте новый mutex.
 
   **Результат:** инициализированный и разблокированный mutex или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L9994):**
+  **Форма вызова [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12513):**
 
   ```lm2
   os\thread\sdl\CreateMutex()
@@ -1178,13 +1178,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55d357ceb1608b70).
 
-- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10005)
+- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12524)
 
   Создайте новую lock чтения/записи.
 
   **Результат:** инициализированная и разблокированная lock чтения/записи или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L10005):**
+  **Форма вызова [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12524):**
 
   ```lm2
   os\thread\sdl\CreateRWLock()
@@ -1196,11 +1196,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6363dd894102b85d).
 
-- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7623)
+- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9312)
 
   Повторно откройте mutex в дочернем процессе. Эту function необходимо вызывать для обеспечения переносимости, даже если базовый механизм lock этого не требует.
 
-  **Форма вызова [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7623):**
+  **Форма вызова [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9312):**
 
   ```lm2
   os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
@@ -1212,11 +1212,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f694402fb04517e4).
 
-- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7645)
+- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9294)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации процессов и thread. Примечание. Использование этого API требует значительных накладных расходов, если требуется только взаимное исключение между процессами или thread. См. apr_proc_mutex.h и apr_thread_mutex.h для более специализированных процедур lock.
 
-  **Форма вызова [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7645):**
+  **Форма вызова [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9294):**
 
   ```lm2
   os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -1238,9 +1238,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_976e1f48c0ed3e12).
 
-- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9422)
+- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11711)
 
-  **Форма вызова [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L9422):**
+  **Форма вызова [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11711):**
 
   ```lm2
   os\thread\gb\mutex_init(input_m)
@@ -1252,11 +1252,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5991e23377880324).
 
-- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7726)
+- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9393)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации thread.
 
-  **Форма вызова [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7726):**
+  **Форма вызова [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9393):**
 
   ```lm2
   os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
@@ -1268,11 +1268,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dfc91ed87e6c0e90).
 
-- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7752)
+- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9419)
 
   Создайте и инициализируйте lock чтения и записи, которую можно использовать для синхронизации thread.
 
-  **Форма вызова [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L7752):**
+  **Форма вызова [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9419):**
 
   ```lm2
   os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
@@ -1284,13 +1284,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_437ba53d5061ce11).
 
-- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10645)
+- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13096)
 
   Создайте object-mutex. `mtx_plain` для простого нерекурсивного mutex `mtx_timed` для нерекурсивного mutex, поддерживающего timeout `mtx_try` для нерекурсивного mutex, поддерживающего проверку и возврат `mtx_plain` | `mtx_recursive` ( (то же, что `mtx_plain`, но рекурсивно) `mtx_timed` | `mtx_recursive` (то же, что `mtx_timed`, но рекурсивно) `mtx_try` | `mtx_recursive` ( то же, что `mtx_try`, но рекурсивно)
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L10645):**
+  **Форма вызова [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13096):**
 
   ```lm2
   os\thread\tinycthread\mtx_init(input_mtx input_type)
@@ -1316,11 +1316,11 @@ Examples:
 
 `mutex`, `rwlock`, `m`, `mtx` или `rw` выбирает созданный объект синхронизации для destroy. Используйте destroy из того же API, что и create/init.
 
-- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10122)
+- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12641)
 
   Уничтожить mutex, созданный с помощью SDL_CreateMutex().
 
-  **Форма вызова [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L10122):**
+  **Форма вызова [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12641):**
 
   ```lm2
   os\thread\sdl\DestroyMutex(input_mutex)
@@ -1332,11 +1332,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a22f05bb899edc9).
 
-- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10201)
+- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12720)
 
   Уничтожьте lock чтения/записи, созданную с помощью SDL_CreateRWLock().
 
-  **Форма вызова [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L10201):**
+  **Форма вызова [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12720):**
 
   ```lm2
   os\thread\sdl\DestroyRWLock(input_rwlock)
@@ -1348,11 +1348,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e57fed687223c70f).
 
-- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7867)
+- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9728)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7867):**
+  **Форма вызова [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9728):**
 
   ```lm2
   os\thread\apr\global_mutex_destroy(input_mutex)
@@ -1364,9 +1364,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_adc78b75b2e28bfe).
 
-- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8824)
+- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10963)
 
-  **Форма вызова [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8824):**
+  **Форма вызова [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10963):**
 
   ```lm2
   os\thread\cute_sync\cute_mutex_destroy(input_mutex)
@@ -1378,9 +1378,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_8d9fbf7bab4062b0).
 
-- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9417)
+- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11706)
 
-  **Форма вызова [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9417):**
+  **Форма вызова [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11706):**
 
   ```lm2
   os\thread\gb\mutex_destroy(input_m)
@@ -1392,11 +1392,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3ebfe1d1ef728b9c).
 
-- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8024)
+- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9885)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L8024):**
+  **Форма вызова [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9885):**
 
   ```lm2
   os\thread\apr\thread_mutex_destroy(input_mutex)
@@ -1408,11 +1408,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b1f44a2b523467e6).
 
-- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8056)
+- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9917)
 
   Уничтожьте lock чтения и записи и освободите связанную memory.
 
-  **Форма вызова [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8056):**
+  **Форма вызова [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9917):**
 
   ```lm2
   os\thread\apr\thread_rwlock_destroy(input_rwlock)
@@ -1424,11 +1424,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3169cadf575645d8).
 
-- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10773)
+- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13277)
 
   Освободите все ресурсы, используемые данным mutex.
 
-  **Форма вызова [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L10773):**
+  **Форма вызова [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13277):**
 
   ```lm2
   os\thread\tinycthread\mtx_destroy(input_mtx)
@@ -1440,11 +1440,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_119d50abe17cb7d6).
 
-- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8846)
+- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10985)
 
   Уничтожает внутренние semaphore и mutex.
 
-  **Форма вызова [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L8846):**
+  **Форма вызова [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10985):**
 
   ```lm2
   os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
@@ -1464,11 +1464,11 @@ Examples:
 | `timeout`, `ts` | APR timedlock принимает относительный `timeout` в микросекундах; `mtx_timedlock` — абсолютный UTC срок в timespec. |
 | `a`, `time_out` | GB atomic spin `lock` использует atomic `a`; `time_out` ограничивает число попыток, отрицательное значение оставляет ожидание без такого предела. |
 
-- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10128)
+- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12647)
 
   Заблокируйте mutex.
 
-  **Форма вызова [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L10128):**
+  **Форма вызова [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12647):**
 
   ```lm2
   os\thread\sdl\LockMutex(input_mutex)
@@ -1480,11 +1480,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6232e39dd8ae4d1b).
 
-- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10207)
+- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12726)
 
   Заблокируйте lock чтения/записи для операций _read only_.
 
-  **Форма вызова [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10207):**
+  **Форма вызова [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12726):**
 
   ```lm2
   os\thread\sdl\LockRWLockForReading(input_rwlock)
@@ -1496,11 +1496,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5805e9c5933e5516).
 
-- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10213)
+- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12732)
 
   Заблокируйте lock чтения/записи для операций _write_.
 
-  **Форма вызова [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10213):**
+  **Форма вызова [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12732):**
 
   ```lm2
   os\thread\sdl\LockRWLockForWriting(input_rwlock)
@@ -1512,11 +1512,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_999320833591e84c).
 
-- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10284)
+- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12803)
 
   Заблокируйте спин-lock, установив для нее ненулевое значение.
 
-  **Форма вызова [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10284):**
+  **Форма вызова [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12803):**
 
   ```lm2
   os\thread\sdl\LockSpinlock(input_lock)
@@ -1528,13 +1528,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef0c05bfe9ef424e).
 
-- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10113)
+- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12632)
 
   Попробуйте заблокировать mutex без lock.
 
   **Результат:** true в случае успеха и false, если mutex заблокируется.
 
-  **Форма вызова [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L10113):**
+  **Форма вызова [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12632):**
 
   ```lm2
   os\thread\sdl\TryLockMutex(input_mutex)
@@ -1546,13 +1546,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b06f069ae97ad589).
 
-- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10185)
+- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12704)
 
   Попробуйте заблокировать lock чтения/записи _для reading_ без lock.
 
   **Результат:** true в случае успеха и false, если lock заблокируется.
 
-  **Форма вызова [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L10185):**
+  **Форма вызова [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12704):**
 
   ```lm2
   os\thread\sdl\TryLockRWLockForReading(input_rwlock)
@@ -1564,13 +1564,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_755ebdd0604da3b6).
 
-- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10192)
+- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12711)
 
   Попробуйте заблокировать lock чтения/записи _для writing_ без lock.
 
   **Результат:** true в случае успеха и false, если lock заблокируется.
 
-  **Форма вызова [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L10192):**
+  **Форма вызова [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12711):**
 
   ```lm2
   os\thread\sdl\TryLockRWLockForWriting(input_rwlock)
@@ -1582,13 +1582,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_298b0dc658ac8c3b).
 
-- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10275)
+- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12794)
 
   Попробуйте заблокировать спин-lock, установив для нее ненулевое значение.
 
   **Результат:** true, если lock прошла успешно, false, если lock уже удержана.
 
-  **Форма вызова [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10275):**
+  **Форма вызова [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12794):**
 
   ```lm2
   os\thread\sdl\TryLockSpinlock(input_lock)
@@ -1600,11 +1600,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a2230e125c37bf03).
 
-- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10134)
+- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12653)
 
   Разблокируйте mutex.
 
-  **Форма вызова [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L10134):**
+  **Форма вызова [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12653):**
 
   ```lm2
   os\thread\sdl\UnlockMutex(input_mutex)
@@ -1616,11 +1616,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae980e51980d06b1).
 
-- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10219)
+- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12738)
 
   Разблокируйте lock чтения/записи.
 
-  **Форма вызова [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L10219):**
+  **Форма вызова [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12738):**
 
   ```lm2
   os\thread\sdl\UnlockRWLock(input_rwlock)
@@ -1632,11 +1632,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_327379b54fa91454).
 
-- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10290)
+- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12809)
 
   Разблокируйте спин-lock, установив для нее значение 0.
 
-  **Форма вызова [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L10290):**
+  **Форма вызова [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12809):**
 
   ```lm2
   os\thread\sdl\UnlockSpinlock(input_lock)
@@ -1648,11 +1648,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_485456a6c077d97b).
 
-- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7874)
+- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9735)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
-  **Форма вызова [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7874):**
+  **Форма вызова [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9735):**
 
   ```lm2
   os\thread\apr\global_mutex_lock(input_mutex)
@@ -1664,11 +1664,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_effb615d036cda06).
 
-- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7898)
+- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9759)
 
   Возвращает имя файла lock для mutex или NULL, если mutex не использует файл lock.
 
-  **Форма вызова [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7898):**
+  **Форма вызова [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9759):**
 
   ```lm2
   os\thread\apr\global_mutex_lockfile(input_mutex)
@@ -1680,11 +1680,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0dca1ba254f0e266).
 
-- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7857)
+- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9718)
 
   Получите механизм mutex, связанный с фактическим method, используемым для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7857):**
+  **Форма вызова [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9718):**
 
   ```lm2
   os\thread\apr\global_mutex_mech(input_mutex)
@@ -1696,11 +1696,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67d5333986d167b6).
 
-- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7087)
+- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8754)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
-  **Форма вызова [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7087):**
+  **Форма вызова [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8754):**
 
   ```lm2
   os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
@@ -1712,11 +1712,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_11510d4af85e2399).
 
-- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7882)
+- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9743)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7882):**
+  **Форма вызова [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9743):**
 
   ```lm2
   os\thread\apr\global_mutex_trylock(input_mutex)
@@ -1728,11 +1728,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_71e3667a6b2b301f).
 
-- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7888)
+- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9749)
 
   Снимите lock данного mutex.
 
-  **Форма вызова [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7888):**
+  **Форма вызова [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9749):**
 
   ```lm2
   os\thread\apr\global_mutex_unlock(input_mutex)
@@ -1744,9 +1744,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e94506c0fe66291d).
 
-- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9427)
+- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11716)
 
-  **Форма вызова [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9427):**
+  **Форма вызова [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11716):**
 
   ```lm2
   os\thread\gb\mutex_lock(input_m)
@@ -1758,9 +1758,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b1214a9dcd114a1c).
 
-- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9409)
+- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11698)
 
-  **Форма вызова [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L9409):**
+  **Форма вызова [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11698):**
 
   ```lm2
   os\thread\gb\mutex_try_lock(input_m)
@@ -1772,9 +1772,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_14f7219be35e9d60).
 
-- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9432)
+- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11721)
 
-  **Форма вызова [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9432):**
+  **Форма вызова [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11721):**
 
   ```lm2
   os\thread\gb\mutex_unlock(input_m)
@@ -1786,11 +1786,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9bcd799f65461f24).
 
-- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8031)
+- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9892)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
-  **Форма вызова [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L8031):**
+  **Форма вызова [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9892):**
 
   ```lm2
   os\thread\apr\thread_mutex_lock(input_mutex)
@@ -1802,11 +1802,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_00d9f6a1d3377d42).
 
-- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7496)
+- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9163)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
-  **Форма вызова [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7496):**
+  **Форма вызова [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9163):**
 
   ```lm2
   os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
@@ -1818,11 +1818,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c26720ecf799ffc5).
 
-- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8039)
+- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9900)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L8039):**
+  **Форма вызова [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9900):**
 
   ```lm2
   os\thread\apr\thread_mutex_trylock(input_mutex)
@@ -1834,11 +1834,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0afb38cf3b106506).
 
-- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8045)
+- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9906)
 
   Снимите lock данного mutex.
 
-  **Форма вызова [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L8045):**
+  **Форма вызова [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9906):**
 
   ```lm2
   os\thread\apr\thread_mutex_unlock(input_mutex)
@@ -1850,11 +1850,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0116a22d236ed4c5).
 
-- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8063)
+- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9924)
 
   Получите общую lock чтения для данной lock чтения-записи. Это позволит нескольким thread войти в одну и ту же критическую секцию, пока они получили lock чтения.
 
-  **Форма вызова [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L8063):**
+  **Форма вызова [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9924):**
 
   ```lm2
   os\thread\apr\thread_rwlock_rdlock(input_rwlock)
@@ -1866,11 +1866,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ee94d01ba0b043c7).
 
-- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8072)
+- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9933)
 
   Попытайтесь получить lock совместного чтения для данной lock чтения и записи. Это то же самое, что и apr_thread_rwlock_rdlock(), только function завершается сбоем, если есть другой thread, удерживающий lock записи, или если есть какие-либо thread записи, блокирующие lock. Если в этом случае function не сработает, будет возвращен APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L8072):**
+  **Форма вызова [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9933):**
 
   ```lm2
   os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
@@ -1882,11 +1882,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2f8f2e4250b44774).
 
-- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8081)
+- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9942)
 
   Попытаться получить lock исключительной записи для данной lock чтения-записи. Это то же самое, что и apr_thread_rwlock_wrlock(), только function завершается с ошибкой, если есть какой-либо другой thread, удерживающий lock (для чтения или записи), и в этом случае function вернет APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L8081):**
+  **Форма вызова [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9942):**
 
   ```lm2
   os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
@@ -1898,11 +1898,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9215c67bb1aa4bc7).
 
-- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8088)
+- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9949)
 
   Снимите lock чтения или записи, удерживаемую в данный момент вызывающим thread, связанным с данной lock чтения-записи.
 
-  **Форма вызова [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L8088):**
+  **Форма вызова [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9949):**
 
   ```lm2
   os\thread\apr\thread_rwlock_unlock(input_rwlock)
@@ -1914,11 +1914,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1f3200c267743e08).
 
-- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8096)
+- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9957)
 
   Получите lock исключительной записи для данной lock чтения и записи. Это позволит только одному thread войти в критические секции. Если в данный момент есть какие-либо thread, удерживающие lock чтения, этот thread приостанавливается до тех пор, пока он не получит монопольный доступ к lock.
 
-  **Форма вызова [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L8096):**
+  **Форма вызова [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9957):**
 
   ```lm2
   os\thread\apr\thread_rwlock_wrlock(input_rwlock)
@@ -1930,13 +1930,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c92499534570acd4).
 
-- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10748)
+- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13252)
 
   Заблокируйте данный mutex. Блокируется до тех пор, пока данный mutex не будет заблокирован. Если mutex нерекурсивный и вызывающий thread уже заблокировал mutex, этот вызов будет заблокирован навсегда.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L10748):**
+  **Форма вызова [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13252):**
 
   ```lm2
   os\thread\tinycthread\mtx_lock(input_mtx)
@@ -1948,11 +1948,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f53e11efe3b3d51e).
 
-- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10629)
+- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13109)
 
   не YET IMPLEMENTED.
 
-  **Форма вызова [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L10629):**
+  **Форма вызова [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13109):**
 
   ```lm2
   os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
@@ -1964,13 +1964,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f2a12ebae9124e1f).
 
-- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10757)
+- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13261)
 
   Попробуйте заблокировать данный mutex. Указанный mutex должен поддерживать проверку и возврат или timeout. Если mutex уже заблокирован, function возвращается без lock.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_busy`, если запрошенный ресурс уже используется, или `thrd_error`, если запрос не может быть обработан.
 
-  **Форма вызова [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L10757):**
+  **Форма вызова [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13261):**
 
   ```lm2
   os\thread\tinycthread\mtx_trylock(input_mtx)
@@ -1982,13 +1982,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_da17b18e1ba435d7).
 
-- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10764)
+- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13268)
 
   Разблокируйте данный mutex.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L10764):**
+  **Форма вызова [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13268):**
 
   ```lm2
   os\thread\tinycthread\mtx_unlock(input_mtx)
@@ -2000,9 +2000,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_c4e904628b6bb302).
 
-- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9187)
+- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11392)
 
-  **Форма вызова [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9187):**
+  **Форма вызова [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11392):**
 
   ```lm2
   os\thread\gb\atomic32_spin_lock(input_a input_time_out)
@@ -2014,9 +2014,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9c1ce246a009413f).
 
-- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9050)
+- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11632)
 
-  **Форма вызова [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9050):**
+  **Форма вызова [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11632):**
 
   ```lm2
   os\thread\gb\atomic32_spin_unlock(input_a)
@@ -2028,9 +2028,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cca08a858992820d).
 
-- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9258)
+- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11463)
 
-  **Форма вызова [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9258):**
+  **Форма вызова [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11463):**
 
   ```lm2
   os\thread\gb\atomic64_spin_lock(input_a input_time_out)
@@ -2042,9 +2042,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8beaceeb143944d7).
 
-- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9078)
+- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11660)
 
-  **Форма вызова [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9078):**
+  **Форма вызова [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11660):**
 
   ```lm2
   os\thread\gb\atomic64_spin_unlock(input_a)
@@ -2056,9 +2056,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d4137e44e85e2ae6).
 
-- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9270)
+- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11475)
 
-  **Форма вызова [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L9270):**
+  **Форма вызова [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11475):**
 
   ```lm2
   os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
@@ -2070,9 +2070,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_96894ad2f3b9357d).
 
-- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9106)
+- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11688)
 
-  **Форма вызова [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L9106):**
+  **Форма вызова [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11688):**
 
   ```lm2
   os\thread\gb\atomic_ptr_spin_unlock(input_a)
@@ -2084,11 +2084,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3f97887e05c08afc).
 
-- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8804)
+- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10943)
 
   Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L8804):**
+  **Форма вызова [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10943):**
 
   ```lm2
   os\thread\cute_sync\cute_lock(input_mutex)
@@ -2100,11 +2100,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_5f88c2dd009e6783).
 
-- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8834)
+- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10973)
 
   lock для чтения. Допускается одновременное использование нескольких читателей.
 
-  **Форма вызова [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L8834):**
+  **Форма вызова [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10973):**
 
   ```lm2
   os\thread\cute_sync\cute_read_lock(input_rw)
@@ -2116,11 +2116,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_2f396e4c4b5f2d11).
 
-- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8840)
+- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10979)
 
   Отменяет одиночный вызов `cute_read_lock`.
 
-  **Форма вызова [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L8840):**
+  **Форма вызова [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10979):**
 
   ```lm2
   os\thread\cute_sync\cute_read_unlock(input_rw)
@@ -2132,11 +2132,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_3e88166780ee8498).
 
-- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8810)
+- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10949)
 
   Пытается заблокировать mutex без lock. Возвращает единицу, если была получена lock, в противном случае возвращает ноль.
 
-  **Форма вызова [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L8810):**
+  **Форма вызова [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10949):**
 
   ```lm2
   os\thread\cute_sync\cute_trylock(input_mutex)
@@ -2148,11 +2148,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_54d4465b6ed2b8a7).
 
-- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8816)
+- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10955)
 
   Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L8816):**
+  **Форма вызова [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10955):**
 
   ```lm2
   os\thread\cute_sync\cute_unlock(input_mutex)
@@ -2164,11 +2164,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_8a6f831c599e07f8).
 
-- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8852)
+- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10991)
 
   Замки для записи. При lock записи может присутствовать только один писатель и ни один читатель.
 
-  **Форма вызова [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L8852):**
+  **Форма вызова [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10991):**
 
   ```lm2
   os\thread\cute_sync\cute_write_lock(input_rw)
@@ -2180,11 +2180,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_daaa4b874469aac3).
 
-- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8858)
+- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10997)
 
   Отменяет одиночный вызов `cute_write_lock`.
 
-  **Форма вызова [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L8858):**
+  **Форма вызова [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10997):**
 
   ```lm2
   os\thread\cute_sync\cute_write_unlock(input_rw)
@@ -2200,11 +2200,11 @@ Examples:
 
 `mutex` — APR global `mutex`; результат сообщает имя используемого механизма.
 
-- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7905)
+- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9766)
 
   Получите имя механизма mutex, поскольку оно относится к фактическому method, используемому для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7905):**
+  **Форма вызова [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9766):**
 
   ```lm2
   os\thread\apr\global_mutex_name(input_mutex)
@@ -2222,11 +2222,11 @@ Examples:
 
 `state` — SDL_InitState, разделяемый между потоками. ShouldInit/ShouldQuit выбирает поток для перехода; SetInitialized записывает итог в соответствии с `initialized`.
 
-- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9840)
+- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12359)
 
   Завершите переход состояния инициализации.
 
-  **Форма вызова [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L9840):**
+  **Форма вызова [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12359):**
 
   ```lm2
   os\thread\sdl\SetInitialized(input_state input_initialized)
@@ -2238,13 +2238,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0852243c4c3a0a5).
 
-- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10094)
+- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12613)
 
   Возвращает значение, нужно ли выполнять инициализацию.
 
   **Результат:** true, если необходимо выполнить инициализацию, в противном случае — false.
 
-  **Форма вызова [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L10094):**
+  **Форма вызова [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12613):**
 
   ```lm2
   os\thread\sdl\ShouldInit(input_state)
@@ -2256,13 +2256,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0afe37d6128027de).
 
-- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10101)
+- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12620)
 
   Укажите, следует ли выполнять очистку.
 
   **Результат:** true, если необходимо выполнить очистку, в противном случае — false.
 
-  **Форма вызова [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L10101):**
+  **Форма вызова [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12620):**
 
   ```lm2
   os\thread\sdl\ShouldQuit(input_state)
@@ -2289,11 +2289,11 @@ Examples:
 | `initial_count`, `initial_value`, `count` | Начальное число разрешений и количество, добавляемое multi-post. |
 | `timeoutMS` | Предел ожидания SDL в миллисекундах; -1 означает ожидание без предела. |
 
-- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8630)
+- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10769)
 
   Создает semaphore с начальным внутренним значением `initial_count`. Возвращает NULL в случае сбоя.
 
-  **Форма вызова [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L8630):**
+  **Форма вызова [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10769):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_create(input_initial_count)
@@ -2305,9 +2305,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_152910621df72896).
 
-- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8896)
+- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035)
 
-  **Форма вызова [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L8896):**
+  **Форма вызова [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
@@ -2319,11 +2319,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_68cf45f9d492a2f7).
 
-- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8870)
+- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11009)
 
   Автоматически увеличивает значение semaphore, а затем пробуждает спящий thread. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L8870):**
+  **Форма вызова [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11009):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_post(input_semaphore)
@@ -2335,11 +2335,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_2cbf2cb43b92c277).
 
-- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8876)
+- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L11015)
 
   Неблокирующая версия `cute_semaphore_wait`. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L8876):**
+  **Форма вызова [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L11015):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_try(input_semaphore)
@@ -2351,9 +2351,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_324231e1dc372afe).
 
-- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8881)
+- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L11020)
 
-  **Форма вызова [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L8881):**
+  **Форма вызова [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L11020):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_value(input_semaphore)
@@ -2365,11 +2365,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_03970cc22bab7d03).
 
-- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8888)
+- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11027)
 
   Приостанавливает выполнение вызывающего thread, если значение semaphore не является положительным. После этого значение будет уменьшаться атомарно. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L8888):**
+  **Форма вызова [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11027):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
@@ -2381,9 +2381,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_f3cbf45c69d469f5).
 
-- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9441)
+- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11730)
 
-  **Форма вызова [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L9441):**
+  **Форма вызова [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11730):**
 
   ```lm2
   os\thread\gb\semaphore_destroy(input_s)
@@ -2395,9 +2395,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6e4bce6607e93e86).
 
-- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9446)
+- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11735)
 
-  **Форма вызова [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L9446):**
+  **Форма вызова [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11735):**
 
   ```lm2
   os\thread\gb\semaphore_init(input_s)
@@ -2409,9 +2409,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_37afd6d717e2731f).
 
-- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9340)
+- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11545)
 
-  **Форма вызова [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L9340):**
+  **Форма вызова [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11545):**
 
   ```lm2
   os\thread\gb\semaphore_post(input_s input_count)
@@ -2423,9 +2423,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dfc83f70788bb116).
 
-- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9451)
+- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11740)
 
-  **Форма вызова [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L9451):**
+  **Форма вызова [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11740):**
 
   ```lm2
   os\thread\gb\semaphore_release(input_s)
@@ -2437,9 +2437,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8dd71df9615edfa2).
 
-- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9456)
+- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11745)
 
-  **Форма вызова [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L9456):**
+  **Форма вызова [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11745):**
 
   ```lm2
   os\thread\gb\semaphore_wait(input_s)
@@ -2451,13 +2451,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_06de2943195fe284).
 
-- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9648)
+- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12167)
 
   Создайте semaphore.
 
   **Результат:** новый semaphore или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L9648):**
+  **Форма вызова [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12167):**
 
   ```lm2
   os\thread\sdl\CreateSemaphore(input_initial_value)
@@ -2469,11 +2469,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_70673d9b11c5de0b).
 
-- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10251)
+- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12770)
 
   Уничтожить semaphore.
 
-  **Форма вызова [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L10251):**
+  **Форма вызова [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12770):**
 
   ```lm2
   os\thread\sdl\DestroySemaphore(input_sem)
@@ -2485,13 +2485,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_907a6d8ed3685f7d).
 
-- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10231)
+- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12750)
 
   Получить текущее значение semaphore.
 
   **Результат:** текущее значение semaphore.
 
-  **Форма вызова [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L10231):**
+  **Форма вызова [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12750):**
 
   ```lm2
   os\thread\sdl\GetSemaphoreValue(input_sem)
@@ -2503,11 +2503,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5b02904cbe3ee3f).
 
-- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10257)
+- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12776)
 
   Атомарно увеличивайте значение semaphore и пробуждайте ожидающие thread.
 
-  **Форма вызова [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10257):**
+  **Форма вызова [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12776):**
 
   ```lm2
   os\thread\sdl\SignalSemaphore(input_sem)
@@ -2519,13 +2519,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5a48287c1db4b1e).
 
-- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10242)
+- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12761)
 
   Посмотрите, имеет ли semaphore положительное значение, и уменьшите его, если оно есть.
 
   **Результат:** true, если ожидание успешно, и false, если ожидание будет заблокировано.
 
-  **Форма вызова [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10242):**
+  **Форма вызова [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12761):**
 
   ```lm2
   os\thread\sdl\TryWaitSemaphore(input_sem)
@@ -2537,11 +2537,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8cfdb17f4d01142f).
 
-- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10263)
+- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12782)
 
   Подождите, пока semaphore не примет положительное значение, а затем уменьшите его.
 
-  **Форма вызова [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L10263):**
+  **Форма вызова [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12782):**
 
   ```lm2
   os\thread\sdl\WaitSemaphore(input_sem)
@@ -2553,13 +2553,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22468c98da2017cd).
 
-- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9902)
+- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12421)
 
   Подождите, пока semaphore не примет положительное значение, а затем уменьшите его.
 
   **Результат:** true, если ожидание прошло успешно, или false, если время ожидания истекло.
 
-  **Форма вызова [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L9902):**
+  **Форма вызова [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12421):**
 
   ```lm2
   os\thread\sdl\WaitSemaphoreTimeout(input_sem input_timeoutMS)
@@ -2580,11 +2580,11 @@ Examples:
 | `cond`, `cv`, `mutex`, `mtx` | Условная переменная связана с проверяемым состоянием под `mutex`. Wait вызывается с захваченным `mutex`, освобождает его на время ожидания и захватывает снова перед возвратом. |
 | `timeout`, `timeoutMS`, `ts`, `pool` | APR `timeout` — относительные микросекунды; SDL `timeoutMS` — миллисекунды (-1 без предела); `cnd_timedwait` `ts` — абсолютный UTC срок. `pool` владеет условной переменной APR. |
 
-- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7999)
+- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9860)
 
   Сигнализирует о блокировке всех thread по данной условной переменной. Затем каждый thread, о котором поступил сигнал, должен проснуться и получить соответствующий mutex. Это будет происходить серийно. Если ни один thread не ожидает условной переменной, ничего не происходит.
 
-  **Форма вызова [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L7999):**
+  **Форма вызова [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9860):**
 
   ```lm2
   os\thread\apr\thread_cond_broadcast(input_cond)
@@ -2596,11 +2596,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4a4f0d687a25bb69).
 
-- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7709)
+- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9376)
 
   Создайте и инициализируйте переменную условия, которую можно использовать для сигнализации и планирования thread в одном процессе.
 
-  **Форма вызова [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L7709):**
+  **Форма вызова [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9376):**
 
   ```lm2
   os\thread\apr\thread_cond_create(input_cond input_pool)
@@ -2612,11 +2612,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_658f656c34840ce4).
 
-- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8005)
+- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9866)
 
   Уничтожьте переменную условия и освободите связанную с ней memory.
 
-  **Форма вызова [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L8005):**
+  **Форма вызова [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9866):**
 
   ```lm2
   os\thread\apr\thread_cond_destroy(input_cond)
@@ -2628,11 +2628,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9ad0c362b679e0a7).
 
-- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8013)
+- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9874)
 
   Сигнализирует об одном thread, если он существует, который блокируется по данной условной переменной. Затем этот thread должен проснуться и получить соответствующий mutex. Хотя это и не обязательно, но если требуется предсказуемое планирование, этот mutex должен быть заблокирован при вызове этой function. Если ни один thread не ожидает условной переменной, ничего не происходит.
 
-  **Форма вызова [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L8013):**
+  **Форма вызова [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9874):**
 
   ```lm2
   os\thread\apr\thread_cond_signal(input_cond)
@@ -2644,11 +2644,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5a0176a86e5dc358).
 
-- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7482)
+- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9149)
 
   Переведите активный вызывающий thread в спящий режим до тех пор, пока не будет получен сигнал о пробуждении или не истечет timeout. Каждая переменная условия должна быть связана с mutex, и этот mutex должен быть заблокирован перед вызовом этой function, иначе поведение будет неопределенным. Когда вызывающий thread переводится в режим сна, данный mutex одновременно освобождается; и когда этот thread просыпается, одновременно снова захватывается lock.
 
-  **Форма вызова [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L7482):**
+  **Форма вызова [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9149):**
 
   ```lm2
   os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
@@ -2660,11 +2660,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8dee70d327cfd42e).
 
-- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7462)
+- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9129)
 
   Поместите активный вызывающий thread в спящий режим до тех пор, пока не будет получен сигнал о пробуждении. Каждая переменная условия должна быть связана с mutex, и этот mutex должен быть заблокирован перед вызовом этой function, иначе поведение будет неопределенным. Когда вызывающий thread переводится в режим сна, данный mutex одновременно освобождается; и когда этот thread просыпается, одновременно снова захватывается lock. Могут возникнуть ложные пробуждения. До и после каждого вызова ожидания условной переменной вызывающая сторона должна проверить, выполнено ли уже условие.
 
-  **Форма вызова [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L7462):**
+  **Форма вызова [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9129):**
 
   ```lm2
   os\thread\apr\thread_cond_wait(input_cond input_mutex)
@@ -2676,13 +2676,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bf894035f4d34ff3).
 
-- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10710)
+- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13214)
 
   Передача условной переменной. Разблокирует все thread, заблокированные для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L10710):**
+  **Форма вызова [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13214):**
 
   ```lm2
   os\thread\tinycthread\cnd_broadcast(input_cond)
@@ -2694,11 +2694,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_29328a620c741055).
 
-- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10735)
+- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13239)
 
   Освободите все ресурсы, используемые данной условной переменной.
 
-  **Форма вызова [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L10735):**
+  **Форма вызова [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13239):**
 
   ```lm2
   os\thread\tinycthread\cnd_destroy(input_cond)
@@ -2710,13 +2710,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_d840eefd9d5ec224).
 
-- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10717)
+- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13221)
 
   Создайте object переменной условия.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L10717):**
+  **Форма вызова [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13221):**
 
   ```lm2
   os\thread\tinycthread\cnd_init(input_cond)
@@ -2728,13 +2728,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_2276719ae21a476a).
 
-- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10726)
+- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13230)
 
   Подайте сигнал об условной переменной. Разблокирует один из thread, заблокированных для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L10726):**
+  **Форма вызова [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13230):**
 
   ```lm2
   os\thread\tinycthread\cnd_signal(input_cond)
@@ -2746,13 +2746,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f98b5b27791c87b1).
 
-- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10616)
+- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13064)
 
   Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast, или до истечения указанного времени. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом. thrd_error, если запрос не может быть удовлетворен.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_timeout`, если время, указанное в вызове, было достигнуто без получения запрошенного ресурса, или
 
-  **Форма вызова [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L10616):**
+  **Форма вызова [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13064):**
 
   ```lm2
   os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
@@ -2764,13 +2764,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_6cd86149e05ecfa6).
 
-- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10597)
+- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L13045)
 
   Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L10597):**
+  **Форма вызова [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L13045):**
 
   ```lm2
   os\thread\tinycthread\cnd_wait(input_cond input_mtx)
@@ -2782,11 +2782,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_7940997da910fc59).
 
-- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10070)
+- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12589)
 
   Перезапустите все thread, ожидающие условной переменной.
 
-  **Форма вызова [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L10070):**
+  **Форма вызова [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12589):**
 
   ```lm2
   os\thread\sdl\BroadcastCondition(input_cond)
@@ -2798,13 +2798,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51d43ee2819bc7ea).
 
-- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9984)
+- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12503)
 
   Создайте переменную условия.
 
   **Результат:** новая переменная условия или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L9984):**
+  **Форма вызова [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12503):**
 
   ```lm2
   os\thread\sdl\CreateCondition()
@@ -2816,11 +2816,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90b9fa30a63ee1ff).
 
-- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10076)
+- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12595)
 
   Уничтожьте переменную условия.
 
-  **Форма вызова [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L10076):**
+  **Форма вызова [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12595):**
 
   ```lm2
   os\thread\sdl\DestroyCondition(input_cond)
@@ -2832,11 +2832,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c9d9f8443a7194c).
 
-- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10082)
+- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12601)
 
   Перезапустите один из thread, ожидающих условной переменной.
 
-  **Форма вызова [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L10082):**
+  **Форма вызова [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12601):**
 
   ```lm2
   os\thread\sdl\SignalCondition(input_cond)
@@ -2848,11 +2848,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_290864872afa3197).
 
-- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9812)
+- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12331)
 
   Подождите, пока не будет сигнализирована условная переменная.
 
-  **Форма вызова [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L9812):**
+  **Форма вызова [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12331):**
 
   ```lm2
   os\thread\sdl\WaitCondition(input_cond input_mutex)
@@ -2864,13 +2864,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2445621af938320e).
 
-- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9828)
+- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12347)
 
   Подождите, пока не будет сигнализирована условная переменная или не пройдет определенное время.
 
   **Результат:** true, если переменная условия сигнализируется, false, если условие не сигнализируется в течение отведенного времени.
 
-  **Форма вызова [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L9828):**
+  **Форма вызова [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12347):**
 
   ```lm2
   os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
@@ -2882,11 +2882,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f804628e2256a20).
 
-- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8712)
+- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10851)
 
   Размещает thread для ожидания условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L8712):**
+  **Форма вызова [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10851):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
@@ -2908,9 +2908,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_4db5a852c15c5a59).
 
-- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8793)
+- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10932)
 
-  **Форма вызова [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L8793):**
+  **Форма вызова [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10932):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_destroy(input_cv)
@@ -2922,11 +2922,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_463fce82a5ff5123).
 
-- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8778)
+- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10917)
 
   Сигнализирует о пробуждении всем спящим thread, ожидающим условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L8778):**
+  **Форма вызова [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10917):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wake_all(input_cv)
@@ -2938,11 +2938,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_bb4c907529177bf3).
 
-- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8785)
+- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10924)
 
   Сигнализирует о пробуждении одному thread, ожидающему условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L8785):**
+  **Форма вызова [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10924):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wake_one(input_cv)
@@ -2969,13 +2969,13 @@ Examples:
 | `v`, `val`, `value`, `addend`, `operand` | Новое значение для store/exchange либо операнд add/bitwise операции. |
 | `oldval`, `newval`, `with`, `cmp`, `expected`, `desired` | Compare-exchange сравнивает старое значение с `expected`/`cmp`/`oldval` и при совпадении записывает `desired`/`with`/`newval`; форму результата определяет конкретная функция. |
 
-- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9732)
+- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12251)
 
   Добавьте к atomic переменной.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9732):**
+  **Форма вызова [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12251):**
 
   ```lm2
   os\thread\sdl\AddAtomicInt(input_a input_v)
@@ -2987,13 +2987,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb97dedcb980c32f).
 
-- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9800)
+- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12319)
 
   Добавьте к atomic переменной.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9800):**
+  **Форма вызова [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12319):**
 
   ```lm2
   os\thread\sdl\AddAtomicU32(input_a input_v)
@@ -3005,13 +3005,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56490eb1c5919abd).
 
-- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9756)
+- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12275)
 
   Установите для atomic переменной новое значение, если в данный момент это старое значение.
 
   **Результат:** true, если была установлена atomic переменная, в противном случае — false.
 
-  **Форма вызова [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9756):**
+  **Форма вызова [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12275):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
@@ -3023,13 +3023,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38e33d8ac808dfd2).
 
-- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9963)
+- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12482)
 
   Установите pointer на новое значение, если в данный момент это старое значение.
 
   **Результат:** true, если pointer был установлен, в противном случае — false.
 
-  **Форма вызова [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9963):**
+  **Форма вызова [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12482):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicPointer(input_a input_oldval input_newval)
@@ -3041,13 +3041,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_92aa93bb85b8e233).
 
-- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9786)
+- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12305)
 
   Установите для atomic переменной новое значение, если в данный момент это старое значение.
 
   **Результат:** true, если была установлена atomic переменная, в противном случае — false.
 
-  **Форма вызова [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9786):**
+  **Форма вызова [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12305):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicU32(input_a input_oldval input_newval)
@@ -3059,13 +3059,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42542b04429833fc).
 
-- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10048)
+- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12567)
 
   Получить значение atomic переменной.
 
   **Результат:** текущее значение atomic переменной.
 
-  **Форма вызова [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L10048):**
+  **Форма вызова [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12567):**
 
   ```lm2
   os\thread\sdl\GetAtomicInt(input_a)
@@ -3077,13 +3077,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b5ec763bd89dae5b).
 
-- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10359)
+- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12878)
 
   Получите значение pointer атомарно.
 
   **Результат:** текущее значение pointer.
 
-  **Форма вызова [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L10359):**
+  **Форма вызова [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12878):**
 
   ```lm2
   os\thread\sdl\GetAtomicPointer(input_a)
@@ -3095,13 +3095,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bdff7beb77e687bf).
 
-- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10060)
+- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12579)
 
   Получить значение atomic переменной.
 
   **Результат:** текущее значение atomic переменной.
 
-  **Форма вызова [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L10060):**
+  **Форма вызова [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12579):**
 
   ```lm2
   os\thread\sdl\GetAtomicU32(input_a)
@@ -3113,13 +3113,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c33266f88aa19205).
 
-- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9740)
+- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12259)
 
   Присвойте atomic переменной значение.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L9740):**
+  **Форма вызова [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12259):**
 
   ```lm2
   os\thread\sdl\SetAtomicInt(input_a input_v)
@@ -3131,13 +3131,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_561dae3913b891a4).
 
-- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9947)
+- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12466)
 
   Установите pointer на значение атомарно.
 
   **Результат:** предыдущее значение pointer.
 
-  **Форма вызова [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L9947):**
+  **Форма вызова [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12466):**
 
   ```lm2
   os\thread\sdl\SetAtomicPointer(input_a input_v)
@@ -3149,13 +3149,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a28119b5d0cc3af).
 
-- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9770)
+- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12289)
 
   Присвойте atomic переменной значение.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L9770):**
+  **Форма вызова [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12289):**
 
   ```lm2
   os\thread\sdl\SetAtomicU32(input_a input_v)
@@ -3167,13 +3167,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5a52a5bf9d4c404).
 
-- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6901)
+- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9532)
 
   атомарно добавить 'val' к apr_uint32_t
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L6901):**
+  **Форма вызова [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9532):**
 
   ```lm2
   os\thread\apr\atomic_add32(input_mem input_val)
@@ -3185,13 +3185,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_77f1eca4c5ef643e).
 
-- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6957)
+- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9588)
 
   атомарно добавить 'val' к apr_uint64_t
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L6957):**
+  **Форма вызова [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9588):**
 
   ```lm2
   os\thread\apr\atomic_add64(input_mem input_val)
@@ -3203,13 +3203,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3b69c55fe7ebdd1a).
 
-- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6887)
+- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9574)
 
   сравните значение apr_uint32_t со значением 'cmp'. Если они одинаковые, замените значение на 'with'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L6887):**
+  **Форма вызова [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9574):**
 
   ```lm2
   os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
@@ -3221,13 +3221,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_12665e4fc12cd068).
 
-- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6943)
+- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9630)
 
   сравните значение apr_uint64_t со значением 'cmp'. Если они одинаковые, замените значение на 'with'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L6943):**
+  **Форма вызова [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9630):**
 
   ```lm2
   os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
@@ -3239,13 +3239,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c1c7ee2bd6f657a8).
 
-- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7013)
+- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9660)
 
   сравните значение pointer с cmp. Если они одинаковые, замените значение на 'with'.
 
   **Результат:** старое значение pointer
 
-  **Форма вызова [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L7013):**
+  **Форма вызова [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9660):**
 
   ```lm2
   os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
@@ -3257,13 +3257,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_87f87f4135af563a).
 
-- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6739)
+- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L10020)
 
   атомарно уменьшить apr_uint32_t на 1
 
   **Результат:** ноль, если значение становится нулевым при уменьшении, в противном случае ненулевое значение
 
-  **Форма вызова [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L6739):**
+  **Форма вызова [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L10020):**
 
   ```lm2
   os\thread\apr\atomic_dec32(input_mem)
@@ -3275,13 +3275,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_20ae26dad1f950e0).
 
-- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6768)
+- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10049)
 
   атомарно уменьшить apr_uint64_t на 1
 
   **Результат:** ноль, если значение становится нулевым при уменьшении, в противном случае ненулевое значение
 
-  **Форма вызова [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L6768):**
+  **Форма вызова [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10049):**
 
   ```lm2
   os\thread\apr\atomic_dec64(input_mem)
@@ -3293,13 +3293,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb0cbd1745c47af9).
 
-- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6722)
+- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L10003)
 
   атомарно увеличить apr_uint32_t на 1
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L6722):**
+  **Форма вызова [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L10003):**
 
   ```lm2
   os\thread\apr\atomic_inc32(input_mem)
@@ -3311,13 +3311,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_87c940f161b9501b).
 
-- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6751)
+- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L10032)
 
   атомарно увеличить apr_uint64_t на 1
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L6751):**
+  **Форма вызова [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L10032):**
 
   ```lm2
   os\thread\apr\atomic_inc64(input_mem)
@@ -3329,13 +3329,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62b5b2b442cea557).
 
-- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7918)
+- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9779)
 
   эта function требуется на некоторых платформах для инициализации внутренних structure atomic операции. Программам не нужно вызывать ее напрямую. APR автоматически вызовет это из apr_initialize().
 
   **Результат:** APR_SUCCESS при успешном завершении
 
-  **Форма вызова [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L7918):**
+  **Форма вызова [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9779):**
 
   ```lm2
   os\thread\apr\atomic_init(input_p)
@@ -3347,11 +3347,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2404a740fc7b054d).
 
-- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6728)
+- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L10009)
 
   атомарно прочитать apr_uint32_t из memory
 
-  **Форма вызова [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L6728):**
+  **Форма вызова [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L10009):**
 
   ```lm2
   os\thread\apr\atomic_read32(input_mem)
@@ -3363,11 +3363,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_373b08403921b3b5).
 
-- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6757)
+- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L10038)
 
   атомарно прочитать apr_uint64_t из memory
 
-  **Форма вызова [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L6757):**
+  **Форма вызова [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L10038):**
 
   ```lm2
   os\thread\apr\atomic_read64(input_mem)
@@ -3379,11 +3379,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_862ad80b30756355).
 
-- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6920)
+- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9551)
 
   атомарно установить apr_uint32_t в memory
 
-  **Форма вызова [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L6920):**
+  **Форма вызова [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9551):**
 
   ```lm2
   os\thread\apr\atomic_set32(input_mem input_val)
@@ -3395,11 +3395,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_39316844b3acdee7).
 
-- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6976)
+- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9607)
 
   атомарно установить apr_uint64_t в memory
 
-  **Форма вызова [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L6976):**
+  **Форма вызова [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9607):**
 
   ```lm2
   os\thread\apr\atomic_set64(input_mem input_val)
@@ -3411,11 +3411,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0d093b8e71723400).
 
-- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6927)
+- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9558)
 
   атомарно вычесть 'val' из apr_uint32_t
 
-  **Форма вызова [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L6927):**
+  **Форма вызова [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9558):**
 
   ```lm2
   os\thread\apr\atomic_sub32(input_mem input_val)
@@ -3427,11 +3427,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_00b136861fbc657a).
 
-- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6983)
+- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9614)
 
   атомарно вычесть 'val' из apr_uint64_t
 
-  **Форма вызова [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L6983):**
+  **Форма вызова [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9614):**
 
   ```lm2
   os\thread\apr\atomic_sub64(input_mem input_val)
@@ -3443,13 +3443,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_953ee642f88ce588).
 
-- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6909)
+- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9540)
 
   обменять значение apr_uint32_t на 'val'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L6909):**
+  **Форма вызова [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9540):**
 
   ```lm2
   os\thread\apr\atomic_xchg32(input_mem input_val)
@@ -3461,13 +3461,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4b2ccf03812ad8db).
 
-- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6965)
+- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9596)
 
   обменять значение apr_uint64_t на 'val'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L6965):**
+  **Форма вызова [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9596):**
 
   ```lm2
   os\thread\apr\atomic_xchg64(input_mem input_val)
@@ -3479,13 +3479,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f12c4351973db402).
 
-- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6997)
+- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9644)
 
   обменяться парой значений pointer
 
   **Результат:** старое значение pointer
 
-  **Форма вызова [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L6997):**
+  **Форма вызова [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9644):**
 
   ```lm2
   os\thread\apr\atomic_xchgptr(input_mem input_with)
@@ -3497,11 +3497,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0cbd9ff42723f5c9).
 
-- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8672)
+- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10811)
 
   Реализация атомики. Используйте реализацию SDL3, если она доступна, в противном случае compiler, подобные WIN32 и GCC, поддерживаются «из коробки».
 
-  **Форма вызова [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L8672):**
+  **Форма вызова [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10811):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
@@ -3513,11 +3513,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_3b197b4c8378747a).
 
-- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8699)
+- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10838)
 
   atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
-  **Форма вызова [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L8699):**
+  **Форма вызова [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10838):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
@@ -3529,11 +3529,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_9b0f17d04a998de7).
 
-- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8766)
+- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10905)
 
   atomic извлекает значение по адресу `atomic`.
 
-  **Форма вызова [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L8766):**
+  **Форма вызова [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10905):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_get(input_atomic)
@@ -3545,11 +3545,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_1485a27592554898).
 
-- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8755)
+- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10894)
 
   atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
-  **Форма вызова [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L8755):**
+  **Форма вызова [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10894):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
@@ -3561,11 +3561,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_9a15bfa1eda3f4fa).
 
-- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8963)
+- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11102)
 
   atomic извлекает значение по адресу `atomic`.
 
-  **Форма вызова [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L8963):**
+  **Форма вызова [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11102):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
@@ -3577,11 +3577,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_0e1dd35e3e87f689).
 
-- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8740)
+- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10879)
 
   atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
-  **Форма вызова [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L8740):**
+  **Форма вызова [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10879):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
@@ -3593,11 +3593,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_0110f724f313e669).
 
-- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8684)
+- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10823)
 
   atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
-  **Форма вызова [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L8684):**
+  **Форма вызова [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10823):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
@@ -3609,9 +3609,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_fb5c01c55b8ba325).
 
-- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9175)
+- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11380)
 
-  **Форма вызова [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9175):**
+  **Форма вызова [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11380):**
 
   ```lm2
   os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
@@ -3623,9 +3623,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f54f4e32384c5fad).
 
-- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9128)
+- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11333)
 
-  **Форма вызова [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9128):**
+  **Форма вызова [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11333):**
 
   ```lm2
   os\thread\gb\atomic32_exchanged(input_a input_desired)
@@ -3637,9 +3637,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e5d351c0454c9e63).
 
-- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9139)
+- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11344)
 
-  **Форма вызова [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9139):**
+  **Форма вызова [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11344):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_add(input_a input_operand)
@@ -3651,9 +3651,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7f67492a8d992893).
 
-- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9145)
+- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11350)
 
-  **Форма вызова [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9145):**
+  **Форма вызова [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11350):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_and(input_a input_operand)
@@ -3665,9 +3665,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_273997d76ed17613).
 
-- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9151)
+- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11356)
 
-  **Форма вызова [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9151):**
+  **Форма вызова [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11356):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_or(input_a input_operand)
@@ -3679,9 +3679,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b567a624e913d51d).
 
-- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9032)
+- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11614)
 
-  **Форма вызова [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L9032):**
+  **Форма вызова [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11614):**
 
   ```lm2
   os\thread\gb\atomic32_load(input_a)
@@ -3693,9 +3693,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_25b286ffc58179e9).
 
-- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9161)
+- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11366)
 
-  **Форма вызова [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L9161):**
+  **Форма вызова [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11366):**
 
   ```lm2
   os\thread\gb\atomic32_store(input_a input_value)
@@ -3707,9 +3707,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d4c1c8a57d9282ec).
 
-- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9042)
+- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11624)
 
-  **Форма вызова [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9042):**
+  **Форма вызова [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11624):**
 
   ```lm2
   os\thread\gb\atomic32_try_acquire_lock(input_a)
@@ -3721,9 +3721,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8314e52a83f37d04).
 
-- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9246)
+- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11451)
 
-  **Форма вызова [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9246):**
+  **Форма вызова [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11451):**
 
   ```lm2
   os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
@@ -3735,9 +3735,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9c6312391a5cbaac).
 
-- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9199)
+- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11404)
 
-  **Форма вызова [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9199):**
+  **Форма вызова [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11404):**
 
   ```lm2
   os\thread\gb\atomic64_exchanged(input_a input_desired)
@@ -3749,9 +3749,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9bdbbb1686a1271b).
 
-- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9210)
+- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11415)
 
-  **Форма вызова [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9210):**
+  **Форма вызова [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11415):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_add(input_a input_operand)
@@ -3763,9 +3763,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_15bb78830ccc624b).
 
-- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9216)
+- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11421)
 
-  **Форма вызова [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9216):**
+  **Форма вызова [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11421):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_and(input_a input_operand)
@@ -3777,9 +3777,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d21104d9bec842c5).
 
-- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9222)
+- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11427)
 
-  **Форма вызова [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9222):**
+  **Форма вызова [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11427):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_or(input_a input_operand)
@@ -3791,9 +3791,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cd623e8bffdeb63b).
 
-- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9060)
+- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11642)
 
-  **Форма вызова [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L9060):**
+  **Форма вызова [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11642):**
 
   ```lm2
   os\thread\gb\atomic64_load(input_a)
@@ -3805,9 +3805,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9056b3ea06998072).
 
-- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9232)
+- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11437)
 
-  **Форма вызова [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L9232):**
+  **Форма вызова [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11437):**
 
   ```lm2
   os\thread\gb\atomic64_store(input_a input_value)
@@ -3819,9 +3819,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5aee15c9092c7c95).
 
-- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9070)
+- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11652)
 
-  **Форма вызова [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9070):**
+  **Форма вызова [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11652):**
 
   ```lm2
   os\thread\gb\atomic64_try_acquire_lock(input_a)
@@ -3833,9 +3833,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2898191b2cc70826).
 
-- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9329)
+- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11534)
 
-  **Форма вызова [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L9329):**
+  **Форма вызова [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11534):**
 
   ```lm2
   os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
@@ -3847,9 +3847,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d78092521ca9d8c8).
 
-- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9282)
+- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11487)
 
-  **Форма вызова [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L9282):**
+  **Форма вызова [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11487):**
 
   ```lm2
   os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
@@ -3861,9 +3861,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_48d13eb9b1d236d8).
 
-- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9293)
+- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11498)
 
-  **Форма вызова [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L9293):**
+  **Форма вызова [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11498):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
@@ -3875,9 +3875,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5df121df5b3b34af).
 
-- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9299)
+- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11504)
 
-  **Форма вызова [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L9299):**
+  **Форма вызова [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11504):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
@@ -3889,9 +3889,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_49f377f870e73f01).
 
-- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9305)
+- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11510)
 
-  **Форма вызова [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L9305):**
+  **Форма вызова [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11510):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
@@ -3903,9 +3903,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_954be83385c5ec5e).
 
-- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9088)
+- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11670)
 
-  **Форма вызова [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L9088):**
+  **Форма вызова [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11670):**
 
   ```lm2
   os\thread\gb\atomic_ptr_load(input_a)
@@ -3917,9 +3917,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d5a0368b58d59949).
 
-- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9315)
+- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11520)
 
-  **Форма вызова [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L9315):**
+  **Форма вызова [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11520):**
 
   ```lm2
   os\thread\gb\atomic_ptr_store(input_a input_value)
@@ -3931,9 +3931,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_317b9eb67565626b).
 
-- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9098)
+- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11680)
 
-  **Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L9098):**
+  **Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11680):**
 
   ```lm2
   os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
@@ -3955,7 +3955,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.cute_atomic_int_t: atomic
+        @os\thread\cute_sync\cute_atomic_int_t: atomic
         return: int
         run:
             return: os\thread\cute_atomic_get(atomic)
@@ -3973,7 +3973,7 @@ Examples:
 
 Проверка ожидает нативный результат: `42`.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3983,9 +3983,9 @@ Examples:
 
 Явных аргументов нет. Барьеры компилятора и барьеры acquire/release задают соответствующее упорядочивание доступа к памяти; CPU pause служит инструкцией ожидания в цикле активного ожидания.
 
-- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10012)
+- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12531)
 
-  **Форма вызова [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L10012):**
+  **Форма вызова [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12531):**
 
   ```lm2
   os\thread\sdl\CPUPauseInstruction()
@@ -3997,11 +3997,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a21640f0170a488d).
 
-- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10024)
+- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12543)
 
   Это верно для всех CPU при использовании GCC или Solaris Studio 12.1+.
 
-  **Форма вызова [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L10024):**
+  **Форма вызова [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12543):**
 
   ```lm2
   os\thread\sdl\CompilerBarrier()
@@ -4013,11 +4013,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7513c337714ce3d).
 
-- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10030)
+- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12549)
 
   Вставьте барьер захвата memory (версия function).
 
-  **Форма вызова [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L10030):**
+  **Форма вызова [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12549):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierAcquireFunction()
@@ -4029,11 +4029,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9adfa9dc19610e4a).
 
-- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10036)
+- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12555)
 
   Вставьте барьер освобождения memory (функциональная версия).
 
-  **Форма вызова [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L10036):**
+  **Форма вызова [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12555):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierReleaseFunction()
@@ -4056,9 +4056,9 @@ Examples:
 
 `s` — gbSync, координирующий достижение этапа потоками; `count` задаёт число участников, после которого этап считается достигнутым.
 
-- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9484)
+- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11773)
 
-  **Форма вызова [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L9484):**
+  **Форма вызова [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11773):**
 
   ```lm2
   os\thread\gb\sync_reach_and_wait(input_s)
@@ -4070,9 +4070,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_10442620d7714b1f).
 
-- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9474)
+- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11763)
 
-  **Форма вызова [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L9474):**
+  **Форма вызова [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11763):**
 
   ```lm2
   os\thread\gb\sync_destroy(input_s)
@@ -4084,9 +4084,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8068f30f748b3db7).
 
-- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L9479)
+- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L11768)
 
-  **Форма вызова [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L9479):**
+  **Форма вызова [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L11768):**
 
   ```lm2
   os\thread\gb\sync_init(input_s)
@@ -4098,9 +4098,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_68cfc9028daf6365).
 
-- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9466)
+- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11755)
 
-  **Форма вызова [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L9466):**
+  **Форма вызова [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11755):**
 
   ```lm2
   os\thread\gb\sync_reach(input_s)
@@ -4112,9 +4112,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d2e04f9d115524eb).
 
-- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L9489)
+- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L11778)
 
-  **Форма вызова [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L9489):**
+  **Форма вызова [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L11778):**
 
   ```lm2
   os\thread\gb\sync_release(input_s)
@@ -4126,9 +4126,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e4758038f1c0727a).
 
-- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9351)
+- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11556)
 
-  **Форма вызова [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L9351):**
+  **Форма вызова [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11556):**
 
   ```lm2
   os\thread\gb\sync_set_target(input_s input_count)
@@ -4150,13 +4150,13 @@ Examples:
 | `func`, `param`, `priority`, `owner`, `time` | Задание — callback `func` с `param`; `priority` задаёт порядок, `owner` помечает задания для групповой отмены. APR schedule `time` — задержка в микросекундах. |
 | `timeout`, `thd`, `val` | APR `timeout` — время ожидания свободного потока в микросекундах. `thd` выбирает поток для запроса владельца задания, который записывается через `owner`. `val` — порог числа заданий, после которого создаётся дополнительный рабочий поток. |
 
-- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8503)
+- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10542)
 
   Получить текущее количество занятых thread
 
   **Результат:** Количество занятых thread
 
-  **Форма вызова [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L8503):**
+  **Форма вызова [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10542):**
 
   ```lm2
   os\thread\apr_util\thread_pool_busy_count(input_me)
@@ -4168,13 +4168,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_204596c318ad5316).
 
-- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8482)
+- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10521)
 
   Создать thread pool
 
   **Результат:** APR_SUCCESS, если thread pool был создан успешно. В противном случае error code.
 
-  **Форма вызова [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L8482):**
+  **Форма вызова [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10521):**
 
   ```lm2
   os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
@@ -4186,13 +4186,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bfd9d89b0197d32c).
 
-- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8583)
+- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10622)
 
   Уничтожить thread pool и остановить все thread
 
   **Результат:** APR_SUCCESS, если все thread остановлены.
 
-  **Форма вызова [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8583):**
+  **Форма вызова [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10622):**
 
   ```lm2
   os\thread\apr_util\thread_pool_destroy(input_me)
@@ -4204,13 +4204,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_88df12da0f7d12c4).
 
-- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8510)
+- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10549)
 
   Получить текущее количество простаивающих thread
 
   **Результат:** Количество простаивающих thread
 
-  **Форма вызова [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L8510):**
+  **Форма вызова [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10549):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_count(input_me)
@@ -4222,13 +4222,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7fdc8f58edf28c2f).
 
-- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8517)
+- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10556)
 
   function доступа для максимального количества простаивающих thread
 
   **Результат:** Текущее максимальное количество
 
-  **Форма вызова [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L8517):**
+  **Форма вызова [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10556):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_max_get(input_me)
@@ -4240,13 +4240,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c0124367dbcfa6ba).
 
-- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8361)
+- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10400)
 
   function доступа для максимального количества простаивающих thread. Количество текущих простаивающих thread будет уменьшено до нового предела.
 
   **Результат:** Количество остановленных thread.
 
-  **Форма вызова [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L8361):**
+  **Форма вызова [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10400):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
@@ -4258,9 +4258,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7dbe38e14bd04a33).
 
-- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8492)
+- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10531)
 
-  **Форма вызова [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L8492):**
+  **Форма вызова [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10531):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_wait_get(input_me)
@@ -4272,9 +4272,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_711e0dafd1334b8d).
 
-- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8346)
+- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10385)
 
-  **Форма вызова [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L8346):**
+  **Форма вызова [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10385):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
@@ -4286,13 +4286,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_63de5dbbfd2ba162).
 
-- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8402)
+- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10441)
 
   Запланируйте задачу ниже задач с тем же приоритетом.
 
   **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-  **Форма вызова [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L8402):**
+  **Форма вызова [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10441):**
 
   ```lm2
   os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
@@ -4304,13 +4304,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d53e43e5987cda07).
 
-- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8433)
+- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10472)
 
   Запланируйте запуск задачи после задержки
 
   **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-  **Форма вызова [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L8433):**
+  **Форма вызова [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10472):**
 
   ```lm2
   os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
@@ -4322,13 +4322,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b8f8bbae54ccd615).
 
-- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8524)
+- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10563)
 
   Получить текущее количество запланированных задач, ожидающих в queue.
 
   **Результат:** Количество запланированных задач в queue
 
-  **Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8524):**
+  **Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10563):**
 
   ```lm2
   os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
@@ -4340,13 +4340,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_509f92dc1b8e975e).
 
-- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8462)
+- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10501)
 
   Получить владельца задачи, которая в данный момент выполняется thread.
 
   **Результат:** APR_SUCCESS, если владелец найден успешно
 
-  **Форма вызова [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L8462):**
+  **Форма вызова [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10501):**
 
   ```lm2
   os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
@@ -4358,13 +4358,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5cefbb7a8cf8eed5).
 
-- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8448)
+- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10487)
 
   Отменить задачи, отправленные владельцем. Если в данный момент выполняется какая-либо задача от владельца, function будет вращаться до тех пор, пока задача не завершится.
 
   **Результат:** APR_SUCCESS, если задача была успешно отменена
 
-  **Форма вызова [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L8448):**
+  **Форма вызова [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10487):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
@@ -4376,13 +4376,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_35a5859698f17857).
 
-- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8531)
+- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10570)
 
   Получить текущее количество задач, ожидающих в queue
 
   **Результат:** Количество задач в queue
 
-  **Форма вызова [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L8531):**
+  **Форма вызова [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10570):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_count(input_me)
@@ -4394,9 +4394,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f2c3ffecdf6cda05).
 
-- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8536)
+- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10575)
 
-  **Форма вызова [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L8536):**
+  **Форма вызова [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10575):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_high_count(input_me)
@@ -4408,9 +4408,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b97b7bdca6125821).
 
-- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8541)
+- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10580)
 
-  **Форма вызова [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L8541):**
+  **Форма вызова [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10580):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_run_count(input_me)
@@ -4422,13 +4422,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3c84192d1f572ae8).
 
-- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8548)
+- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10587)
 
   function доступа для максимального количества thread
 
   **Результат:** Текущее максимальное количество
 
-  **Форма вызова [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L8548):**
+  **Форма вызова [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10587):**
 
   ```lm2
   os\thread\apr_util\thread_pool_thread_max_get(input_me)
@@ -4440,13 +4440,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e23172f7a633e45b).
 
-- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8369)
+- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10408)
 
   function доступа для максимального количества thread.
 
   **Результат:** Исходное максимальное количество thread
 
-  **Форма вызова [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L8369):**
+  **Форма вызова [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10408):**
 
   ```lm2
   os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
@@ -4458,13 +4458,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_2d3832a4be273cb2).
 
-- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8555)
+- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10594)
 
   Получить текущее количество thread
 
   **Результат:** Общее количество thread
 
-  **Форма вызова [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L8555):**
+  **Форма вызова [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10594):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_count(input_me)
@@ -4476,9 +4476,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d8f0aadb4c652ec3).
 
-- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8560)
+- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10599)
 
-  **Форма вызова [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L8560):**
+  **Форма вызова [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10599):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_high_count(input_me)
@@ -4490,9 +4490,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_419298c4e0b7c3a6).
 
-- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8565)
+- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10604)
 
-  **Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L8565):**
+  **Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10604):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
@@ -4504,13 +4504,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5265a2d5e74dc28a).
 
-- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8572)
+- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10611)
 
   function доступа к порогу задач в queue для запуска нового thread.
 
   **Результат:** Текущий порог
 
-  **Форма вызова [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L8572):**
+  **Форма вызова [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10611):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threshold_get(input_me)
@@ -4522,13 +4522,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_63c46f447c13c4e3).
 
-- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8382)
+- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10421)
 
   function доступа к порогу задач в queue для запуска нового thread.
 
   **Результат:** Исходный порог
 
-  **Форма вызова [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L8382):**
+  **Форма вызова [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10421):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
@@ -4540,13 +4540,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0b4b73150f470152).
 
-- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8413)
+- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10452)
 
   Поставьте задачу выше задач с одинаковым приоритетом.
 
   **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-  **Форма вызова [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L8413):**
+  **Форма вызова [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10452):**
 
   ```lm2
   os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
@@ -4558,11 +4558,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9af599ef291c5f7b).
 
-- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8727)
+- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10866)
 
   Атомарно добавляет одну задачу во внутренний stack задач (порядок FIFO). Задача представлена ​​в виде function pointer `func`, которая работает. `param` передается `func` при запуске задачи.
 
-  **Форма вызова [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L8727):**
+  **Форма вызова [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10866):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
@@ -4574,11 +4574,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_5309bdba957c9aad).
 
-- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8658)
+- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10797)
 
   Создает пул потоков, содержащий `thread_count`, полезный для реализации систем заданий/задач. `mem_ctx` может быть NULL и используется для целей пользовательского распределения.
 
-  **Форма вызова [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L8658):**
+  **Форма вызова [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10797):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
@@ -4590,11 +4590,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_0f6eb245efb585b9).
 
-- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8939)
+- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11078)
 
   Очищает все ресурсы, созданные из `cute_threadpool_create`.
 
-  **Форма вызова [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L8939):**
+  **Форма вызова [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11078):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_destroy(input_pool)
@@ -4606,11 +4606,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_c826adbcc3ff62e6).
 
-- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8945)
+- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11084)
 
   Пробуждает внутренние thread для выполнения задач и немедленно возвращается.
 
-  **Форма вызова [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L8945):**
+  **Форма вызова [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11084):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_kick(input_pool)
@@ -4622,11 +4622,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_7ca1d6785cfa4b14).
 
-- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8952)
+- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11091)
 
   Пробуждает внутренние thread для выполнения задач и ожидает завершения всех задач перед возвратом. Вызывающий thread поможет выполнить доступные задачи во время ожидания.
 
-  **Форма вызова [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L8952):**
+  **Форма вызова [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11091):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
@@ -4659,13 +4659,13 @@ Examples:
 | `datasize`, `block` | `SDL_ReadProcess` записывает в `datasize` длину полученного вывода в байтах. `block` выбирает блокирующее ожидание в `SDL_WaitProcess`. |
 | `mutex`, `fname`, `mech`, `timeout` | Отдельное семейство APR process-mutex получает объект `mutex`, необязательный файл блокировки `fname` и механизм `mech`. `timeout` — относительное ожидание в микросекундах; ноль и отрицательное значение означают немедленную попытку. |
 
-- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9718)
+- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12237)
 
   Создайте новый процесс.
 
   **Результат:** вновь созданный и запущенный процесс или NULL, если процесс не удалось создать.
 
-  **Форма вызова [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L9718):**
+  **Форма вызова [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12237):**
 
   ```lm2
   os\thread\sdl\CreateProcess(input_args input_pipe_stdio)
@@ -4677,13 +4677,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd0bfabb5834d5df).
 
-- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9612)
+- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12011)
 
   Создайте новый процесс с указанными свойствами.
 
   **Результат:** вновь созданный и запущенный процесс или NULL, если процесс не удалось создать.
 
-  **Форма вызова [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L9612):**
+  **Форма вызова [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12011):**
 
   ```lm2
   os\thread\sdl\CreateProcessWithProperties(input_props)
@@ -4695,11 +4695,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_385ed41e633741d3).
 
-- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10173)
+- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12692)
 
   Уничтожить ранее созданный object процесса.
 
-  **Форма вызова [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L10173):**
+  **Форма вызова [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12692):**
 
   ```lm2
   os\thread\sdl\DestroyProcess(input_process)
@@ -4711,13 +4711,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d9d41927ec4d19a4).
 
-- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10157)
+- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12676)
 
   Получите SDL_IOStream, связанный со стандартным вводом процесса.
 
   **Результат:** input stream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L10157):**
+  **Форма вызова [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12676):**
 
   ```lm2
   os\thread\sdl\GetProcessInput(input_process)
@@ -4729,13 +4729,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb04d02478c31de2).
 
-- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10164)
+- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12683)
 
   Получите SDL_IOStream, связанный со стандартным выводом процесса.
 
   **Результат:** output stream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L10164):**
+  **Форма вызова [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12683):**
 
   ```lm2
   os\thread\sdl\GetProcessOutput(input_process)
@@ -4747,13 +4747,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c62d9bd4545cea2).
 
-- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10146)
+- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12665)
 
   Получите свойства, связанные с процессом.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L10146):**
+  **Форма вызова [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12665):**
 
   ```lm2
   os\thread\sdl\GetProcessProperties(input_process)
@@ -4765,13 +4765,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd088d382b32750b).
 
-- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9856)
+- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12375)
 
   Остановить процесс.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L9856):**
+  **Форма вызова [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12375):**
 
   ```lm2
   os\thread\sdl\KillProcess(input_process input_force)
@@ -4783,13 +4783,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e3ff47f2a17bf3c).
 
-- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9888)
+- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12407)
 
   Прочитайте весь вывод процесса.
 
   **Результат:** данные или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L9888):**
+  **Форма вызова [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12407):**
 
   ```lm2
   os\thread\sdl\ReadProcess(input_process input_datasize input_exitcode)
@@ -4801,11 +4801,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d762e8cbef3fd974).
 
-- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7117)
+- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8784)
 
   Зарегистрируйте процесс, который будет завершен при выходе из строя пула.
 
-  **Форма вызова [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L7117):**
+  **Форма вызова [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8784):**
 
   ```lm2
   os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
@@ -4817,11 +4817,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_64768c8245805e25).
 
-- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L7155)
+- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L8845)
 
   Создайте новый процесс и выполните новую программу внутри этого процесса.
 
-  **Форма вызова [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L7155):**
+  **Форма вызова [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L8845):**
 
   ```lm2
   os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
@@ -4833,11 +4833,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8082b29d759e385d).
 
-- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6780)
+- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8641)
 
   Отсоедините процесс от управляющего терминала.
 
-  **Форма вызова [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L6780):**
+  **Форма вызова [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8641):**
 
   ```lm2
   os\thread\apr\proc_detach(input_daemonize)
@@ -4849,11 +4849,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6393b7e1c6aa72b4).
 
-- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7221)
+- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8888)
 
   На данный момент это единственный непереносимый вызов в APR. Это выполняет стандартную вилку Unix. возвращает APR_INCHILD для дочернего элемента и APR_INPARENT для родительского элемента или ошибку.
 
-  **Форма вызова [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L7221):**
+  **Форма вызова [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8888):**
 
   ```lm2
   os\thread\apr\proc_fork(input_proc input_cont)
@@ -4865,11 +4865,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_abfc3e230f98aaba).
 
-- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7191)
+- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8858)
 
   Завершить процесс.
 
-  **Форма вызова [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L7191):**
+  **Форма вызова [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8858):**
 
   ```lm2
   os\thread\apr\proc_kill(input_proc input_sig)
@@ -4881,11 +4881,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2bdce5611f79d8a4).
 
-- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7207)
+- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8874)
 
   Сообщите callback обслуживания зарегистрированного другого дочернего процесса о том, что приложение обнаружило событие, например смерть. Пример кода, использующего такое поведение;
 
-  **Форма вызова [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L7207):**
+  **Форма вызова [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8874):**
 
   ```lm2
   os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
@@ -4897,11 +4897,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a0f99c20c20ebb3f).
 
-- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7100)
+- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8767)
 
   Протестируйте один конкретный другой дочерний процесс и вызовите callback обслуживания с соответствующим кодом причины, если он все еще работает, или с соответствующим кодом причины, если процесс больше не работоспособен.
 
-  **Форма вызова [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L7100):**
+  **Форма вызова [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8767):**
 
   ```lm2
   os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
@@ -4913,11 +4913,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b8a86d42524ca2eb).
 
-- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6790)
+- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8651)
 
   Протестируйте все зарегистрированные другие дочерние процессы и вызовите callback обслуживания с соответствующим кодом причины, если он все еще работает, или соответствующим кодом причины, если процесс больше не работоспособен.
 
-  **Форма вызова [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L6790):**
+  **Форма вызова [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8651):**
 
   ```lm2
   os\thread\apr\proc_other_child_refresh_all(input_reason)
@@ -4929,11 +4929,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2bdb404b47081028).
 
-- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7178)
+- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8821)
 
   Зарегистрируйте other_child — дочерний элемент, связанный с зарегистрированным callback обслуживания. Этот callback вызывается, когда процесс умирает, отключается или исчезает. write_fd дублирует stream proc->out, он действительно избыточен и должен быть заменен в APR 1.0 API  битовым флагом того, какие handle proc->in/out/err должны быть проверены на работоспособность. ни одна платформа в настоящее время не проверяет работоспособность каналов.
 
-  **Форма вызова [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L7178):**
+  **Форма вызова [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8821):**
 
   ```lm2
   os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
@@ -4945,11 +4945,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9e25d0cf0feb594e).
 
-- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7836)
+- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9697)
 
   Прекратите наблюдать за указанным другим ребенком.
 
-  **Форма вызова [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L7836):**
+  **Форма вызова [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9697):**
 
   ```lm2
   os\thread\apr\proc_other_child_unregister(input_data)
@@ -4961,11 +4961,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6e5a622c84fbf213).
 
-- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7243)
+- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8910)
 
   Подождите, пока дочерний процесс завершится. Статус дочернего процесса указан в коде возврата этого процесса. Это один из:
 
-  **Форма вызова [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L7243):**
+  **Форма вызова [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8910):**
 
   ```lm2
   os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
@@ -4977,11 +4977,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d68365ba7ac6d9cc).
 
-- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8935)
 
   Подождите, пока любой текущий дочерний процесс завершится, и верните информацию об этом дочернем процессе. Передача proc как *proc, а не **proc была странным выбором для некоторых платформ... к этому следует вернуться в 1.0.
 
-  **Форма вызова [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L7268):**
+  **Форма вызова [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8935):**
 
   ```lm2
   os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
@@ -4993,11 +4993,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98595f99f92a2c81).
 
-- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7297)
+- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8964)
 
   Определите, должен ли дочерний элемент начинать работу в собственном address space или использовать текущее address space своего родителя.
 
-  **Форма вызова [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L7297):**
+  **Форма вызова [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8964):**
 
   ```lm2
   os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
@@ -5009,11 +5009,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c5a55bd9366b6a6a).
 
-- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6837)
+- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9484)
 
   Установите для значений child_err и parent_err существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
-  **Форма вызова [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L6837):**
+  **Форма вызова [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9484):**
 
   ```lm2
   os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
@@ -5025,11 +5025,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_74302cb3fcc9cad2).
 
-- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7415)
+- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9082)
 
   Укажите function ошибки, которая будет вызываться в дочернем процессе, если APR обнаружит ошибку в дочернем процессе перед запуском указанной программы. В настоящее время он будет вызываться только из apr_proc_create() на платформах, где используется fork(). Он никогда не будет вызываться на других платформах, на этих платформах apr_proc_create() вернет ошибку в родительском процессе, а не вызовет callback в теперь разветвленном дочернем процессе.
 
-  **Форма вызова [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L7415):**
+  **Форма вызова [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9082):**
 
   ```lm2
   os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
@@ -5041,11 +5041,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_49dc93b444814606).
 
-- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6854)
+- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9501)
 
   Установите для значений child_in и/или parent_in существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Вы можете сэкономить некоторые дополнительные вызовы function, не создавая собственный канал, поскольку при этом он создается для вас в пространстве процесса. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
-  **Форма вызова [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L6854):**
+  **Форма вызова [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9501):**
 
   ```lm2
   os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
@@ -5057,11 +5057,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_aaa739b070aad5d0).
 
-- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6871)
+- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9518)
 
   Установите для значений child_out и parent_out существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
-  **Форма вызова [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L6871):**
+  **Форма вызова [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9518):**
 
   ```lm2
   os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
@@ -5073,11 +5073,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0a5385c48d26640d).
 
-- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7283)
+- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8950)
 
   Установите type команды, которую будет вызывать дочерний процесс.
 
-  **Форма вызова [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L7283):**
+  **Форма вызова [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8950):**
 
   ```lm2
   os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
@@ -5089,11 +5089,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_269e91fef18b4dbb).
 
-- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7696)
+- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9363)
 
   Создайте и инициализируйте новую переменную procattr.
 
-  **Форма вызова [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L7696):**
+  **Форма вызова [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9363):**
 
   ```lm2
   os\thread\apr\procattr_create(input_new_attr input_cont)
@@ -5105,11 +5105,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_73c23d7931ea7f08).
 
-- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7325)
+- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8992)
 
   Определите, следует ли ребенку начинать в отсоединенном состоянии.
 
-  **Форма вызова [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L7325):**
+  **Форма вызова [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8992):**
 
   ```lm2
   os\thread\apr\procattr_detach_set(input_attr input_detach)
@@ -5121,11 +5121,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_04d669c849cce5ce).
 
-- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7371)
+- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L9038)
 
   Установите, в каком каталоге должен начать выполнение дочерний процесс.
 
-  **Форма вызова [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L7371):**
+  **Форма вызова [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L9038):**
 
   ```lm2
   os\thread\apr\procattr_dir_set(input_attr input_dir)
@@ -5137,11 +5137,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a599a995339db2c0).
 
-- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7313)
+- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8980)
 
   Укажите, что apr_proc_create() должен делать все возможное, чтобы сообщать об ошибках вызывающей стороне apr_proc_create(), а не выяснять это у дочернего процесса. Этот flag влияет только на apr_proc_create() на платформах, где используется fork(). Это приводит к дополнительным издержкам в вызывающем процессе, но может помочь приложению более корректно обрабатывать такие ошибки.
 
-  **Форма вызова [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L7313):**
+  **Форма вызова [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8980):**
 
   ```lm2
   os\thread\apr\procattr_error_check_set(input_attr input_chk)
@@ -5153,11 +5153,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5f97ecd763560aac).
 
-- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7383)
+- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9050)
 
   Установите группу, используемую для запуска процесса
 
-  **Форма вызова [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L7383):**
+  **Форма вызова [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9050):**
 
   ```lm2
   os\thread\apr\procattr_group_set(input_attr input_groupname)
@@ -5169,11 +5169,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_929599908ab0d436).
 
-- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7342)
+- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L9009)
 
   Определите, должны ли какие-либо из stdin, stdout или stderr быть связаны с каналами при запуске дочернего процесса.
 
-  **Форма вызова [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L7342):**
+  **Форма вызова [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L9009):**
 
   ```lm2
   os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
@@ -5185,11 +5185,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2aca5ad89811b014).
 
-- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7357)
+- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L9024)
 
   Установите ограничения использования ресурсов при запуске нового процесса.
 
-  **Форма вызова [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L7357):**
+  **Форма вызова [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L9024):**
 
   ```lm2
   os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
@@ -5201,11 +5201,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7dfe5d7c867548fd).
 
-- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7432)
+- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9099)
 
   Регистрация function установки разрешений
 
-  **Форма вызова [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L7432):**
+  **Форма вызова [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9099):**
 
   ```lm2
   os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
@@ -5217,11 +5217,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fdfc8af80a29aed3).
 
-- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7399)
+- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9066)
 
   Установите имя пользователя, используемое для запуска процесса
 
-  **Форма вызова [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L7399):**
+  **Форма вызова [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9066):**
 
   ```lm2
   os\thread\apr\procattr_user_set(input_attr input_username input_password)
@@ -5233,11 +5233,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6b2dc9fc33ec48df).
 
-- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7663)
+- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9350)
 
   Повторно откройте mutex в дочернем процессе. Эту function необходимо вызывать для обеспечения переносимости, даже если базовый механизм lock этого не требует.
 
-  **Форма вызова [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L7663):**
+  **Форма вызова [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9350):**
 
   ```lm2
   os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
@@ -5249,11 +5249,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a228df205062c310).
 
-- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7846)
+- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9707)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L7846):**
+  **Форма вызова [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9707):**
 
   ```lm2
   os\thread\apr\proc_mutex_cleanup(input_mutex)
@@ -5265,11 +5265,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4dac23351169cce9).
 
-- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7683)
+- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9332)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации процессов.
 
-  **Форма вызова [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L7683):**
+  **Форма вызова [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9332):**
 
   ```lm2
   os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -5281,11 +5281,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c08bfc73b1d4dd26).
 
-- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7818)
+- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9679)
 
   Отображение имени mutex по умолчанию: APR_LOCK_DEFAULT.
 
-  **Форма вызова [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L7818):**
+  **Форма вызова [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9679):**
 
   ```lm2
   os\thread\apr\proc_mutex_defname()
@@ -5297,11 +5297,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0d736cb8fc874bcc).
 
-- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7948)
+- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9809)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L7948):**
+  **Форма вызова [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9809):**
 
   ```lm2
   os\thread\apr\proc_mutex_destroy(input_mutex)
@@ -5313,11 +5313,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5183c36b875fc808).
 
-- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7955)
+- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9816)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
-  **Форма вызова [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L7955):**
+  **Форма вызова [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9816):**
 
   ```lm2
   os\thread\apr\proc_mutex_lock(input_mutex)
@@ -5329,11 +5329,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f3b484c45f5f183c).
 
-- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7979)
+- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9840)
 
   Возвращает имя файла lock для mutex или NULL, если mutex не использует файл lock.
 
-  **Форма вызова [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L7979):**
+  **Форма вызова [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9840):**
 
   ```lm2
   os\thread\apr\proc_mutex_lockfile(input_mutex)
@@ -5345,11 +5345,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e0bacd822e283019).
 
-- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7938)
+- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9799)
 
   Получите механизм mutex, связанный с фактическим method, используемым для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L7938):**
+  **Форма вызова [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9799):**
 
   ```lm2
   os\thread\apr\proc_mutex_mech(input_mutex)
@@ -5361,11 +5361,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c87de296cd827bea).
 
-- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7986)
+- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9847)
 
   Получите имя механизма mutex, поскольку оно относится к фактическому method, используемому для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L7986):**
+  **Форма вызова [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9847):**
 
   ```lm2
   os\thread\apr\proc_mutex_name(input_mutex)
@@ -5377,11 +5377,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7def6ba9a5a09d98).
 
-- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7131)
+- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8798)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
-  **Форма вызова [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L7131):**
+  **Форма вызова [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8798):**
 
   ```lm2
   os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
@@ -5393,11 +5393,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5fc86599d92fc5ca).
 
-- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7963)
+- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9824)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L7963):**
+  **Форма вызова [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9824):**
 
   ```lm2
   os\thread\apr\proc_mutex_trylock(input_mutex)
@@ -5409,11 +5409,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a1299c8ead96ee28).
 
-- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7969)
+- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9830)
 
   Снимите lock данного mutex.
 
-  **Форма вызова [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L7969):**
+  **Форма вызова [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9830):**
 
   ```lm2
   os\thread\apr\proc_mutex_unlock(input_mutex)
@@ -5425,13 +5425,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_96be46d91cb2f282).
 
-- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9872)
+- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12391)
 
   Подождите завершения процесса.
 
   **Результат:** true, если процесс завершился, в противном случае — false.
 
-  **Форма вызова [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L9872):**
+  **Форма вызова [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12391):**
 
   ```lm2
   os\thread\sdl\WaitProcess(input_process input_block input_exitcode)
@@ -5449,11 +5449,11 @@ Examples:
 
 `signo`/`signum` выбирает сигнал; `func` — его handler. Block/unblock меняет маску сигнала, description_get возвращает описание; init получает pool `pglobal`.
 
-- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L7026)
+- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L8693)
 
   Установите function обработчика сигнала для данного сигнала
 
-  **Форма вызова [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L7026):**
+  **Форма вызова [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L8693):**
 
   ```lm2
   os\thread\apr\signal(input_signo input_func)
@@ -5465,13 +5465,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4f0e92b8d9167b02).
 
-- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L6801)
+- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L8662)
 
   Блокировать доставку определенного сигнала
 
   **Результат:** статус
 
-  **Форма вызова [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L6801):**
+  **Форма вызова [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L8662):**
 
   ```lm2
   os\thread\apr\signal_block(input_signum)
@@ -5483,13 +5483,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7c2f7cddeb7efffa).
 
-- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6819)
+- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8680)
 
   Получить описание для конкретного номера сигнала
 
   **Результат:** Описание сигнала
 
-  **Форма вызова [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L6819):**
+  **Форма вызова [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8680):**
 
   ```lm2
   os\thread\apr\signal_description_get(input_signum)
@@ -5501,11 +5501,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d40215d10b5e8da7).
 
-- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L7927)
+- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L9788)
 
   APR-приватная function для инициализации пакета сигналов
 
-  **Форма вызова [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L7927):**
+  **Форма вызова [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L9788):**
 
   ```lm2
   os\thread\apr\signal_init(input_pglobal)
@@ -5517,13 +5517,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3353b4a9098d206f).
 
-- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6808)
+- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8669)
 
   Включить доставку определенного сигнала
 
   **Результат:** статус
 
-  **Форма вызова [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L6808):**
+  **Форма вызова [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8669):**
 
   ```lm2
   os\thread\apr\signal_unblock(input_signum)

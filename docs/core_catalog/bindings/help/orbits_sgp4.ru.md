@@ -46,7 +46,7 @@
 | `zmol` | `double` | — |
 | `zmos` | `double` | — |
 | `init` | `char` | — |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 | `opsmode` | `char` | — |
 
 ```c
@@ -82,9 +82,9 @@ hoots, отчет о космической трассе Норад #6 1986
 Hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dpper`](../orbit.lm2#L104):**
+**Форма вызова [`dpper`](../orbit.lm2#L124):**
 
 ```lm2
 orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -109,7 +109,7 @@ orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco i
 | `inclp` | `double` | Inclination орбиты. |
 | `nodep` | `double` | Right ascension восходящего узла. |
 | `np` | `double` | Mean motion. |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
@@ -180,9 +180,9 @@ hoots, отчет о космической трассе Норада #6 1986
 hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dscom`](../orbit.lm2#L128):**
+**Форма вызова [`dscom`](../orbit.lm2#L148):**
 
 ```lm2
 orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -202,7 +202,7 @@ orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nod
 |---|---|---|
 | `tc` | `double` | — |
 | `xpidot` | `double` | — |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
@@ -233,9 +233,9 @@ hoots, отчет о космической трассе Норада #6 1986
 hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dsinit`](../orbit.lm2#L142):**
+**Форма вызова [`dsinit`](../orbit.lm2#L162):**
 
 ```lm2
 orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -254,7 +254,7 @@ orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tc` | `double` | — |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void dspace ( double tc , ElsetRec * rec )
@@ -287,9 +287,9 @@ hoots, отчет о космической трассе Норада #6 1986
 hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dspace`](../orbit.lm2#L165):**
+**Форма вызова [`dspace`](../orbit.lm2#L185):**
 
 ```lm2
 orbit\sgp4\dspace(input_tc input_rec)
@@ -307,18 +307,18 @@ orbit\sgp4\dspace(input_tc input_rec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `@c.TLE` | — |
+| `tle` | `@TLE` | — |
 | `minutesAfterEpoch` | `double` | — |
-| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
-| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `r` | `double_array_3_parameter` | — |
+| `v` | `double_array_3_parameter` | — |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`getRV`](../orbit.lm2#L260):**
+**Форма вызова [`getRV`](../orbit.lm2#L265):**
 
 ```lm2
 orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -338,18 +338,18 @@ orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `@c.TLE` | — |
-| `millisSince1970` | `c.long` | — |
-| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
-| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `tle` | `@TLE` | — |
+| `millisSince1970` | `long` | — |
+| `r` | `double_array_3_parameter` | — |
+| `v` | `double_array_3_parameter` | — |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`getRVForDate`](../orbit.lm2#L245):**
+**Форма вызова [`getRVForDate`](../orbit.lm2#L280):**
 
 ```lm2
 orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -370,7 +370,7 @@ orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `whichconst` | `int` | Набор констант: wgs72old, wgs72 или wgs84. |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void getgravconst ( int whichconst , ElsetRec * rec )
@@ -399,9 +399,9 @@ tumin - минуты в одной единице времени mu - грави
 Отчет о космической трассе Норада #3 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ---------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`getgravconst`](../orbit.lm2#L201):**
+**Форма вызова [`getgravconst`](../orbit.lm2#L221):**
 
 ```lm2
 orbit\sgp4\getgravconst(input_whichconst input_rec)
@@ -420,6 +420,8 @@ orbit\sgp4\getgravconst(input_whichconst input_rec)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `jdut1` | `double` | Julian Date в шкале UT1, в днях от epoch в 4713 году до н. э. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double gstime ( double jdut1 )
@@ -448,7 +450,7 @@ temp - временная переменная для двойников rad tut
 валладо 2013, 187, eq 3-45
 ---------------------------------------------------------------------------
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -458,7 +460,7 @@ orbit\sgp4\gstime(2451545.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.894961212823059. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`gstime`](../orbit.lm2#L13):**
+**Форма вызова [`gstime`](../orbit.lm2#L33):**
 
 ```lm2
 orbit\sgp4\gstime(input_jdut1)
@@ -477,7 +479,7 @@ orbit\sgp4\gstime(input_jdut1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `epoch` | `double` | Epoch time, в днях от 0 января 1950 года, 00:00. |
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 
 ```c
 void initl ( double epoch , ElsetRec * rec )
@@ -511,9 +513,9 @@ hoots, отчет о космической трассе Норада #6 1986
 hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`initl`](../orbit.lm2#L154):**
+**Форма вызова [`initl`](../orbit.lm2#L174):**
 
 ```lm2
 orbit\sgp4\initl(input_epoch input_rec)
@@ -575,9 +577,9 @@ jd — дни юлианской даты от 4713 до н. э. jdfrac — до
 валладо 2013, 183, alg 14, бывший 3-4
 ---------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`jday`](../orbit.lm2#L189):**
+**Форма вызова [`jday`](../orbit.lm2#L209):**
 
 ```lm2
 orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -595,16 +597,18 @@ orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rec` | `@c.ElsetRec` | — |
+| `rec` | `@ElsetRec` | — |
 | `str` | `@char` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long parseEpoch ( ElsetRec * rec , char * str )
 ```
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`parseEpoch`](../orbit.lm2#L230):**
+**Форма вызова [`parseEpoch`](../orbit.lm2#L250):**
 
 ```lm2
 orbit\sgp4\parseEpoch(input_rec input_str)
@@ -624,7 +628,7 @@ orbit\sgp4\parseEpoch(input_rec input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tle` | `@c.TLE` | — |
+| `tle` | `@TLE` | — |
 | `line1` | `@char` | — |
 | `line2` | `@char` | — |
 
@@ -632,9 +636,9 @@ orbit\sgp4\parseEpoch(input_rec input_str)
 void parseLines ( TLE * tle , char * line1 , char * line2 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`parseLines`](../orbit.lm2#L273):**
+**Форма вызова [`parseLines`](../orbit.lm2#L293):**
 
 ```lm2
 orbit\sgp4\parseLines(input_tle input_line1 input_line2)
@@ -654,10 +658,12 @@ orbit\sgp4\parseLines(input_tle input_line1 input_line2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `satrec` | `@c.ElsetRec` | Структура, инициализированная вызовом sgp4init(). |
+| `satrec` | `@ElsetRec` | Структура, инициализированная вызовом sgp4init(). |
 | `tsince` | `double` | Время с epoch, в минутах. |
 | `r` | `@double` | Position vector, в km. |
 | `v` | `@double` | Velocity, в km/sec. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
@@ -695,9 +701,9 @@ hoots, отчет о космической трассе Норада #6 1986
 hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sgp4`](../orbit.lm2#L218):**
+**Форма вызова [`sgp4`](../orbit.lm2#L238):**
 
 ```lm2
 orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -716,7 +722,9 @@ orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `opsmode` | `char` | Режим работы: a — AFSPC, i — improved. |
-| `satrec` | `@c.ElsetRec` | Общие значения для последующих вызовов. |
+| `satrec` | `@ElsetRec` | Общие значения для последующих вызовов. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool sgp4init ( char opsmode , ElsetRec * satrec )
@@ -800,9 +808,9 @@ hoots, отчет о космической трассе Норада #6 1986
 hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
 ----------------------------------------------------------------------------
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`sgp4init`](../orbit.lm2#L26):**
+**Форма вызова [`sgp4init`](../orbit.lm2#L46):**
 
 ```lm2
 orbit\sgp4\sgp4init(input_opsmode input_satrec)

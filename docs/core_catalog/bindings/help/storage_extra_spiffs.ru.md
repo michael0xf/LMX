@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | — |
-| `num_pages` | `c.u32_t` | — |
+| `fs` | `@spiffs` | — |
+| `num_pages` | `u32_t` | — |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
@@ -22,9 +24,9 @@ u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
 
 Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
-**Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L3553):**
+**Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L4299):**
 
 ```lm2
 fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
@@ -42,8 +44,10 @@ fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | — |
-| `num_descs` | `c.u32_t` | — |
+| `fs` | `@spiffs` | — |
+| `num_descs` | `u32_t` | — |
+
+**Тип результата LMX:** `u32_t`.
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
@@ -51,9 +55,9 @@ u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
 
 Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
 
-**Native result:** `u32_t`.
+**Нативный результат:** `u32_t`.
 
-**Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L3541):**
+**Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L4287):**
 
 ```lm2
 fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
@@ -71,8 +75,10 @@ fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `bytes` | `c.u32_t` | количество byte данных файла для сопоставления |
+| `fs` | `@spiffs` | структура файловой системы |
+| `bytes` | `u32_t` | количество byte данных файла для сопоставления |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
@@ -82,7 +88,7 @@ s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
 
 **Результат:** необходимое количество элементов в array spiffs_page_ix, необходимое для отображения заданного количества byte в файле
 
-**Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L3514):**
+**Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L4260):**
 
 ```lm2
 fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
@@ -100,7 +106,9 @@ fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_check ( spiffs * fs )
@@ -108,9 +116,9 @@ s32_t SPIFFS_check ( spiffs * fs )
 
 Запускает проверку целостности данной файловой системы.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_check`](../fs.lm2#L3625):**
+**Форма вызова [`SPIFFS_check`](../fs.lm2#L4325):**
 
 ```lm2
 fs\spiffs\SPIFFS_check(input_fs)
@@ -128,7 +136,7 @@ fs\spiffs\SPIFFS_check(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
 
 ```c
 void SPIFFS_clearerr ( spiffs * fs )
@@ -136,9 +144,9 @@ void SPIFFS_clearerr ( spiffs * fs )
 
 Удаляет последнюю ошибку.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SPIFFS_clearerr`](../fs.lm2#L3662):**
+**Форма вызова [`SPIFFS_clearerr`](../fs.lm2#L4362):**
 
 ```lm2
 fs\spiffs\SPIFFS_clearerr(input_fs)
@@ -156,8 +164,10 @@ fs\spiffs\SPIFFS_clearerr(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла, который нужно закрыть |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла, который нужно закрыть |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
@@ -165,9 +175,9 @@ s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
 
 Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_close`](../fs.lm2#L3276):**
+**Форма вызова [`SPIFFS_close`](../fs.lm2#L4022):**
 
 ```lm2
 fs\spiffs\SPIFFS_close(input_fs input_fh)
@@ -185,7 +195,9 @@ fs\spiffs\SPIFFS_close(input_fs input_fh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.spiffs_DIR` | stream каталога, который нужно закрыть |
+| `d` | `@spiffs_DIR` | stream каталога, который нужно закрыть |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_closedir ( spiffs_DIR * d )
@@ -193,9 +205,9 @@ s32_t SPIFFS_closedir ( spiffs_DIR * d )
 
 Закрывает stream каталога
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_closedir`](../fs.lm2#L3679):**
+**Форма вызова [`SPIFFS_closedir`](../fs.lm2#L4379):**
 
 ```lm2
 fs\spiffs\SPIFFS_closedir(input_d)
@@ -213,9 +225,11 @@ fs\spiffs\SPIFFS_closedir(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь нового файла |
-| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@spiffs` | структура файловой системы |
+| `path` | `const_char_ptr` | путь нового файла |
+| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
@@ -223,9 +237,9 @@ s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
 
 Создает новый файл.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_creat`](../fs.lm2#L3162):**
+**Форма вызова [`SPIFFS_creat`](../fs.lm2#L3942):**
 
 ```lm2
 fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
@@ -243,8 +257,10 @@ fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла для проверки |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла для проверки |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
@@ -252,9 +268,9 @@ s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
 
 Проверьте, достиг ли EOF.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_eof`](../fs.lm2#L3283):**
+**Форма вызова [`SPIFFS_eof`](../fs.lm2#L4029):**
 
 ```lm2
 fs\spiffs\SPIFFS_eof(input_fs input_fh)
@@ -272,7 +288,9 @@ fs\spiffs\SPIFFS_eof(input_fs input_fh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_errno ( spiffs * fs )
@@ -280,9 +298,9 @@ s32_t SPIFFS_errno ( spiffs * fs )
 
 Возвращает последнюю ошибку последней операции с файлом.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_errno`](../fs.lm2#L3631):**
+**Форма вызова [`SPIFFS_errno`](../fs.lm2#L4331):**
 
 ```lm2
 fs\spiffs\SPIFFS_errno(input_fs)
@@ -300,8 +318,10 @@ fs\spiffs\SPIFFS_errno(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла для очистки |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла для очистки |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
@@ -309,9 +329,9 @@ s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
 
 Сбрасывает все ожидающие операции записи из cache для данного файла.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_fflush`](../fs.lm2#L3290):**
+**Форма вызова [`SPIFFS_fflush`](../fs.lm2#L4036):**
 
 ```lm2
 fs\spiffs\SPIFFS_fflush(input_fs input_fh)
@@ -329,7 +349,9 @@ fs\spiffs\SPIFFS_fflush(input_fs input_fh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_format ( spiffs * fs )
@@ -341,9 +363,9 @@ NB: форматирование неудобно. Из-за обратной с
 Если SPIFFS_mount завершается успешно, перед вызовом SPIFFS_format необходимо вызвать SPIFFS_unmount.
 В случае сбоя SPIFFS_mount можно вызвать SPIFFS_format напрямую, без предварительного вызова SPIFFS_unmount.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_format`](../fs.lm2#L3637):**
+**Форма вызова [`SPIFFS_format`](../fs.lm2#L4337):**
 
 ```lm2
 fs\spiffs\SPIFFS_format(input_fs)
@@ -361,8 +383,10 @@ fs\spiffs\SPIFFS_format(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла, который нужно удалить |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла, который нужно удалить |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
@@ -370,9 +394,9 @@ s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
 
 Удаляет файл по дескриптору файла
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_fremove`](../fs.lm2#L3297):**
+**Форма вызова [`SPIFFS_fremove`](../fs.lm2#L4043):**
 
 ```lm2
 fs\spiffs\SPIFFS_fremove(input_fs input_fh)
@@ -390,9 +414,11 @@ fs\spiffs\SPIFFS_fremove(input_fs input_fh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла для статистики |
-| `s` | `@c.spiffs_stat` | структура статистики для заполнения |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла для статистики |
+| `s` | `@spiffs_stat` | структура статистики для заполнения |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
@@ -400,9 +426,9 @@ s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
 
 Получает статус файла по дескриптору файла
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_fstat`](../fs.lm2#L3464):**
+**Форма вызова [`SPIFFS_fstat`](../fs.lm2#L4159):**
 
 ```lm2
 fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
@@ -420,9 +446,11 @@ fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла, который нужно обрезать |
-| `new_size` | `c.u32_t` | новый размер должен быть меньше существующего размера файла |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла, который нужно обрезать |
+| `new_size` | `u32_t` | новый размер должен быть меньше существующего размера файла |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
@@ -432,7 +460,7 @@ s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
 
 **Результат:** 0 в случае успеха, в противном случае — error code.
 
-**Форма вызова [`SPIFFS_ftruncate`](../fs.lm2#L3365):**
+**Форма вызова [`SPIFFS_ftruncate`](../fs.lm2#L4195):**
 
 ```lm2
 fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
@@ -450,9 +478,11 @@ fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | file handle |
-| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | file handle |
+| `meta` | `const_void_ptr` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
@@ -460,9 +490,9 @@ s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
 
 Обновляет метаданные файла
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_fupdate_meta`](../fs.lm2#L3329):**
+**Форма вызова [`SPIFFS_fupdate_meta`](../fs.lm2#L4091):**
 
 ```lm2
 fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
@@ -480,8 +510,10 @@ fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `size` | `c.u32_t` | количество byte, которое должно быть освобождено |
+| `fs` | `@spiffs` | структура файловой системы |
+| `size` | `u32_t` | количество byte, которое должно быть освобождено |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
@@ -493,9 +525,9 @@ NB: garbage collector вызывается автоматически, когд�
 
 Используйте с осторожностью.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_gc`](../fs.lm2#L3568):**
+**Форма вызова [`SPIFFS_gc`](../fs.lm2#L4314):**
 
 ```lm2
 fs\spiffs\SPIFFS_gc(input_fs input_size)
@@ -513,8 +545,10 @@ fs\spiffs\SPIFFS_gc(input_fs input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `max_free_pages` | `c.u16_t` | максимальное разрешенное количество свободных страниц в блоке |
+| `fs` | `@spiffs` | структура файловой системы |
+| `max_free_pages` | `u16_t` | максимальное разрешенное количество свободных страниц в блоке |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
@@ -530,9 +564,9 @@ NB: garbage collector вызывается автоматически, когд�
 
 Для err_no будет установлено значение SPIFFS_OK, если блок был найден и удален, SPIFFS_ERR_NO_DELETED_BLOCK, если соответствующий блок не найден или другая ошибка.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_gc_quick`](../fs.lm2#L3499):**
+**Форма вызова [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
 
 ```lm2
 fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
@@ -550,9 +584,11 @@ fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `total` | `@c.u32_t` | общее количество byte в файловой системе |
-| `used` | `@c.u32_t` | используемое количество byte в файловой системе |
+| `fs` | `@spiffs` | структура файловой системы |
+| `total` | `@u32_t` | общее количество byte в файловой системе |
+| `used` | `@u32_t` | используемое количество byte в файловой системе |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
@@ -560,9 +596,9 @@ s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
 
 Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_info`](../fs.lm2#L3614):**
+**Форма вызова [`SPIFFS_info`](../fs.lm2#L4009):**
 
 ```lm2
 fs\spiffs\SPIFFS_info(input_fs input_total input_used)
@@ -580,12 +616,14 @@ fs\spiffs\SPIFFS_info(input_fs input_total input_used)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | file handle для сопоставления |
-| `map` | `@c.spiffs_ix_map` | структура spiffs_ix_map, описывающая карту index |
-| `offset` | `c.u32_t` | абсолютное offset файла, где начинать карту index |
-| `len` | `c.u32_t` | длина отображения в фактических byte файла |
-| `map_buf` | `@c.spiffs_page_ix` | buffer array для поиска данных — количество необходимых элементов в array можно получить из function SPIFFS_bytes_to_ix_map_entries, учитывая длину |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | file handle для сопоставления |
+| `map` | `@spiffs_ix_map` | структура spiffs_ix_map, описывающая карту index |
+| `offset` | `u32_t` | абсолютное offset файла, где начинать карту index |
+| `len` | `u32_t` | длина отображения в фактических byte файла |
+| `map_buf` | `@spiffs_page_ix` | buffer array для поиска данных — количество необходимых элементов в array можно получить из function SPIFFS_bytes_to_ix_map_entries, учитывая длину |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )
@@ -593,9 +631,9 @@ s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t
 
 Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array. Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла. Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных. Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_ix_map`](../fs.lm2#L3449):**
+**Форма вызова [`SPIFFS_ix_map`](../fs.lm2#L4144):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
@@ -613,8 +651,10 @@ fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `map_page_ix_entries` | `c.u32_t` | количество записей в array spiffs_page_ix |
+| `fs` | `@spiffs` | структура файловой системы |
+| `map_page_ix_entries` | `u32_t` | количество записей в array spiffs_page_ix |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
@@ -624,7 +664,7 @@ s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
 
 **Результат:** количество данных файла в byte, которые могут быть сопоставлены с учетом buffer карты, имеющего заданное количество записей spiffs_page_ix
 
-**Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L3529):**
+**Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L4275):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
@@ -642,9 +682,11 @@ fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | handle сопоставленного файла для переназначения |
-| `offs` | `c.u32_t` | — |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | handle сопоставленного файла для переназначения |
+| `offs` | `u32_t` | — |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
@@ -652,9 +694,9 @@ s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
 
 Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_ix_remap`](../fs.lm2#L3380):**
+**Форма вызова [`SPIFFS_ix_remap`](../fs.lm2#L4210):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
@@ -672,8 +714,10 @@ fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | file handle для отмены сопоставления |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | file handle для отмены сопоставления |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
@@ -681,9 +725,9 @@ s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
 
 Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_ix_unmap`](../fs.lm2#L3307):**
+**Форма вызова [`SPIFFS_ix_unmap`](../fs.lm2#L4053):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
@@ -701,10 +745,12 @@ fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла |
-| `offs` | `c.s32_t` | сколько/куда переместить offset |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла |
+| `offs` | `s32_t` | сколько/куда переместить offset |
 | `whence` | `int` | если SPIFFS_SEEK_SET, offset файла должно быть установлено в byte offset. Если SPIFFS_SEEK_CUR, offset файла должно быть установлено в его текущее местоположение плюс offset. Если SPIFFS_SEEK_END, offset файла должно быть установлено в размер файла плюс offset, которое должно быть отрицательным. |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
@@ -712,9 +758,9 @@ s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
 
 Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_lseek`](../fs.lm2#L3349):**
+**Форма вызова [`SPIFFS_lseek`](../fs.lm2#L4179):**
 
 ```lm2
 fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
@@ -732,14 +778,16 @@ fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `config` | `@c.spiffs_config` | физическая и логическая конфигурация файловой системы |
-| `work` | `@c.u8_t` | рабочий buffer memory, содержащий byte 2*config->log_page_size, используемые во всех операциях с файловой системой. |
-| `fd_space` | `@c.u8_t` | memory для file descriptor |
-| `fd_space_size` | `c.u32_t` | размер memory file descriptor |
+| `fs` | `@spiffs` | структура файловой системы |
+| `config` | `@spiffs_config` | физическая и логическая конфигурация файловой системы |
+| `work` | `@u8_t` | рабочий buffer memory, содержащий byte 2*config->log_page_size, используемые во всех операциях с файловой системой. |
+| `fd_space` | `@u8_t` | memory для file descriptor |
+| `fd_space_size` | `u32_t` | размер memory file descriptor |
 | `cache` | `@` | memory для cache, может быть нулевой |
-| `cache_size` | `c.u32_t` | размер cache |
-| `check_cb_f` | `c.spiffs_check_callback` | callback для создания отчетов во время проверок согласованности |
+| `cache_size` | `u32_t` | размер cache |
+| `check_cb_f` | `spiffs_check_callback` | callback для создания отчетов во время проверок согласованности |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )
@@ -747,9 +795,9 @@ s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t *
 
 Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_mount`](../fs.lm2#L3596):**
+**Форма вызова [`SPIFFS_mount`](../fs.lm2#L3970):**
 
 ```lm2
 fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
@@ -767,7 +815,9 @@ fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
+
+**Тип результата LMX:** `u8_t`.
 
 ```c
 u8_t SPIFFS_mounted ( spiffs * fs )
@@ -775,9 +825,9 @@ u8_t SPIFFS_mounted ( spiffs * fs )
 
 Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
 
-**Native result:** `u8_t`.
+**Нативный результат:** `u8_t`.
 
-**Форма вызова [`SPIFFS_mounted`](../fs.lm2#L3653):**
+**Форма вызова [`SPIFFS_mounted`](../fs.lm2#L4353):**
 
 ```lm2
 fs\spiffs\SPIFFS_mounted(input_fs)
@@ -795,10 +845,12 @@ fs\spiffs\SPIFFS_mounted(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь нового файла |
-| `flags` | `c.spiffs_flags` | flag для команды открытия могут быть комбинацией SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
-| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@spiffs` | структура файловой системы |
+| `path` | `const_char_ptr` | путь нового файла |
+| `flags` | `spiffs_flags` | flag для команды открытия могут быть комбинацией SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
+| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+
+**Тип результата LMX:** `spiffs_file`.
 
 ```c
 spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )
@@ -806,9 +858,9 @@ spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags ,
 
 Открывает/создает файл.
 
-**Native result:** `spiffs_file`.
+**Нативный результат:** `spiffs_file`.
 
-**Форма вызова [`SPIFFS_open`](../fs.lm2#L3227):**
+**Форма вызова [`SPIFFS_open`](../fs.lm2#L3927):**
 
 ```lm2
 fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
@@ -826,10 +878,12 @@ fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | запись в каталоге файла |
-| `flags` | `c.spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
-| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@spiffs` | структура файловой системы |
+| `e` | `@struct_spiffs_dirent` | запись в каталоге файла |
+| `flags` | `spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
+| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+
+**Тип результата LMX:** `spiffs_file`.
 
 ```c
 spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )
@@ -837,9 +891,9 @@ spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spi
 
 Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
 
-**Native result:** `spiffs_file`.
+**Нативный результат:** `spiffs_file`.
 
-**Форма вызова [`SPIFFS_open_by_dirent`](../fs.lm2#L3263):**
+**Форма вызова [`SPIFFS_open_by_dirent`](../fs.lm2#L3991):**
 
 ```lm2
 fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
@@ -857,10 +911,12 @@ fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `page_ix` | `c.spiffs_page_ix` | index страницы |
-| `flags` | `c.spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
-| `mode` | `c.spiffs_mode` | игнорируется, для соответствия posix |
+| `fs` | `@spiffs` | структура файловой системы |
+| `page_ix` | `spiffs_page_ix` | index страницы |
+| `flags` | `spiffs_flags` | flag для команды открытия могут представлять собой комбинации SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT , в этом случае они не будут иметь никакого эффекта. |
+| `mode` | `spiffs_mode` | игнорируется, для соответствия posix |
+
+**Тип результата LMX:** `spiffs_file`.
 
 ```c
 spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )
@@ -868,9 +924,9 @@ spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_
 
 Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
 
-**Native result:** `spiffs_file`.
+**Нативный результат:** `spiffs_file`.
 
-**Форма вызова [`SPIFFS_open_by_page`](../fs.lm2#L3484):**
+**Форма вызова [`SPIFFS_open_by_page`](../fs.lm2#L4230):**
 
 ```lm2
 fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
@@ -888,9 +944,11 @@ fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | название каталога |
-| `d` | `@c.spiffs_DIR` | pointer stream каталога, который необходимо заполнить |
+| `fs` | `@spiffs` | структура файловой системы |
+| `name` | `const_char_ptr` | название каталога |
+| `d` | `@spiffs_DIR` | pointer stream каталога, который необходимо заполнить |
+
+**Тип результата LMX:** `@spiffs_DIR`.
 
 ```c
 spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
@@ -898,9 +956,9 @@ spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
 
 Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
 
-**Native result:** `spiffs_DIR *`.
+**Нативный результат:** `spiffs_DIR *`.
 
-**Форма вызова [`SPIFFS_opendir`](../fs.lm2#L3179):**
+**Форма вызова [`SPIFFS_opendir`](../fs.lm2#L3894):**
 
 ```lm2
 fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
@@ -918,7 +976,9 @@ fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@c.spiffs_config` | основные части физической и логической конфигурации файловой системы. |
+| `config` | `@spiffs_config` | основные части физической и логической конфигурации файловой системы. |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_probe_fs ( spiffs_config * config )
@@ -938,9 +998,9 @@ phys_addr, log_page_size,  и log_block_size.
 
 Примечание: эта function не защищена макросами SPIFFS_LOCK и SPIFFS_UNLOCK. Он возвращает error code напрямую, а не так, как читает SPIFFS_errno.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_probe_fs`](../fs.lm2#L3691):**
+**Форма вызова [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
 
 ```lm2
 fs\spiffs\SPIFFS_probe_fs(input_config)
@@ -958,10 +1018,12 @@ fs\spiffs\SPIFFS_probe_fs(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла |
 | `buf` | `@` | куда поместить прочитанные данные |
-| `len` | `c.s32_t` | сколько читать |
+| `len` | `s32_t` | сколько читать |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -971,7 +1033,7 @@ s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 
 **Результат:** количество прочитанных byte или -1 в случае ошибки
 
-**Форма вызова [`SPIFFS_read`](../fs.lm2#L3414):**
+**Форма вызова [`SPIFFS_read`](../fs.lm2#L4109):**
 
 ```lm2
 fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
@@ -989,8 +1051,10 @@ fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.spiffs_DIR` | pointer на stream каталога |
-| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | прямая структура, которая будет заполнена |
+| `d` | `@spiffs_DIR` | pointer на stream каталога |
+| `e` | `@struct_spiffs_dirent` | прямая структура, которая будет заполнена |
+
+**Тип результата LMX:** `@struct_spiffs_dirent`.
 
 ```c
 struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )
@@ -1000,7 +1064,7 @@ struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * 
 
 **Результат:** null, если ошибка или конец stream, иначе возвращается указанный адрес
 
-**Форма вызова [`SPIFFS_readdir`](../fs.lm2#L3134):**
+**Форма вызова [`SPIFFS_readdir`](../fs.lm2#L3834):**
 
 ```lm2
 fs\spiffs\SPIFFS_readdir(input_d input_e)
@@ -1018,8 +1082,10 @@ fs\spiffs\SPIFFS_readdir(input_d input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь к файлу, который нужно удалить |
+| `fs` | `@spiffs` | структура файловой системы |
+| `path` | `const_char_ptr` | путь к файлу, который нужно удалить |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_remove ( spiffs * fs , const char * path )
@@ -1027,9 +1093,9 @@ s32_t SPIFFS_remove ( spiffs * fs , const char * path )
 
 Удаляет файл по пути
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_remove`](../fs.lm2#L3147):**
+**Форма вызова [`SPIFFS_remove`](../fs.lm2#L3847):**
 
 ```lm2
 fs\spiffs\SPIFFS_remove(input_fs input_path)
@@ -1047,9 +1113,11 @@ fs\spiffs\SPIFFS_remove(input_fs input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `old` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь к файлу для переименования |
-| `newPath` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | новый путь к файлу |
+| `fs` | `@spiffs` | структура файловой системы |
+| `old` | `const_char_ptr` | путь к файлу для переименования |
+| `newPath` | `const_char_ptr` | новый путь к файлу |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
@@ -1057,9 +1125,9 @@ s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
 
 Переименовывает файл
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_rename`](../fs.lm2#L3242):**
+**Форма вызова [`SPIFFS_rename`](../fs.lm2#L3862):**
 
 ```lm2
 fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
@@ -1077,8 +1145,10 @@ fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `cb_func` | `c.spiffs_file_callback` | callback при файловых операциях |
+| `fs` | `@spiffs` | структура файловой системы |
+| `cb_func` | `spiffs_file_callback` | callback при файловых операциях |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )
@@ -1086,9 +1156,9 @@ s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func
 
 Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_set_file_callback_func`](../fs.lm2#L3396):**
+**Форма вызова [`SPIFFS_set_file_callback_func`](../fs.lm2#L4076):**
 
 ```lm2
 fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
@@ -1106,9 +1176,11 @@ fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | путь к файлу stat |
-| `s` | `@c.spiffs_stat` | структура статистики для заполнения |
+| `fs` | `@spiffs` | структура файловой системы |
+| `path` | `const_char_ptr` | путь к файлу stat |
+| `s` | `@spiffs_stat` | структура статистики для заполнения |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
@@ -1116,9 +1188,9 @@ s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
 
 Получает статус файла по пути
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_stat`](../fs.lm2#L3194):**
+**Форма вызова [`SPIFFS_stat`](../fs.lm2#L3909):**
 
 ```lm2
 fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
@@ -1136,8 +1208,10 @@ fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла для проверки |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла для проверки |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
@@ -1145,9 +1219,9 @@ s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
 
 Получить позицию в файле.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_tell`](../fs.lm2#L3314):**
+**Форма вызова [`SPIFFS_tell`](../fs.lm2#L4060):**
 
 ```lm2
 fs\spiffs\SPIFFS_tell(input_fs input_fh)
@@ -1165,7 +1239,7 @@ fs\spiffs\SPIFFS_tell(input_fs input_fh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
 
 ```c
 void SPIFFS_unmount ( spiffs * fs )
@@ -1173,9 +1247,9 @@ void SPIFFS_unmount ( spiffs * fs )
 
 Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SPIFFS_unmount`](../fs.lm2#L3668):**
+**Форма вызова [`SPIFFS_unmount`](../fs.lm2#L4368):**
 
 ```lm2
 fs\spiffs\SPIFFS_unmount(input_fs)
@@ -1193,9 +1267,11 @@ fs\spiffs\SPIFFS_unmount(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | — |
-| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
+| `fs` | `@spiffs` | структура файловой системы |
+| `name` | `const_char_ptr` | — |
+| `meta` | `const_void_ptr` | новые метаданные. должна иметь длину SPIFFS_OBJ_META_LEN byte. |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
@@ -1203,9 +1279,9 @@ s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
 
 Обновляет метаданные файла
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_update_meta`](../fs.lm2#L3209):**
+**Форма вызова [`SPIFFS_update_meta`](../fs.lm2#L3877):**
 
 ```lm2
 fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
@@ -1223,7 +1299,9 @@ fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
+| `fs` | `@spiffs` | структура файловой системы |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_vis ( spiffs * fs )
@@ -1231,9 +1309,9 @@ s32_t SPIFFS_vis ( spiffs * fs )
 
 Распечатывает визуализацию файловой системы.
 
-**Native result:** `s32_t`.
+**Нативный результат:** `s32_t`.
 
-**Форма вызова [`SPIFFS_vis`](../fs.lm2#L3643):**
+**Форма вызова [`SPIFFS_vis`](../fs.lm2#L4343):**
 
 ```lm2
 fs\spiffs\SPIFFS_vis(input_fs)
@@ -1251,10 +1329,12 @@ fs\spiffs\SPIFFS_vis(input_fs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fs` | `@c.spiffs` | структура файловой системы |
-| `fh` | `c.spiffs_file` | дескриптор файла |
+| `fs` | `@spiffs` | структура файловой системы |
+| `fh` | `spiffs_file` | дескриптор файла |
 | `buf` | `@` | данные для записи |
-| `len` | `c.s32_t` | сколько написать |
+| `len` | `s32_t` | сколько написать |
+
+**Тип результата LMX:** `s32_t`.
 
 ```c
 s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -1264,7 +1344,7 @@ s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 
 **Результат:** количество записанных byte или -1 в случае ошибки
 
-**Форма вызова [`SPIFFS_write`](../fs.lm2#L3424):**
+**Форма вызова [`SPIFFS_write`](../fs.lm2#L4119):**
 
 ```lm2
 fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)

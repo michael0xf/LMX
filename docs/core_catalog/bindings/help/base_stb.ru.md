@@ -13,11 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `@c.HexWave` | — |
+| `hex` | `@HexWave` | — |
 | `reflect` | `int` | — |
 | `peak_time` | `float` | — |
 | `half_height` | `float` | — |
 | `zero_wait` | `float` | — |
+
+**Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
 ```c
 STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -28,9 +30,9 @@ STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_t
 Reflection тестируется как 0 или ненулевой peak_time привязан к 0..1
 half_height  не закреплен zero_wait зафиксирован к 0..1
 
-**Native result:** `STB_HEXWAVE_DEF void`.
+**Нативный результат:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова [`hexwave_change`](../image.lm2#L68980):**
+**Форма вызова [`hexwave_change`](../image.lm2#L77919):**
 
 ```lm2
 image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
@@ -48,11 +50,13 @@ image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_heig
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `@c.HexWave` | — |
+| `hex` | `@HexWave` | — |
 | `reflect` | `int` | — |
 | `peak_time` | `float` | — |
 | `half_height` | `float` | — |
 | `zero_wait` | `float` | — |
+
+**Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
 ```c
 STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -60,9 +64,9 @@ STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_t
 
 user_buffer: передать тот же parameter, что и в hexwave_init.
 
-**Native result:** `STB_HEXWAVE_DEF void`.
+**Нативный результат:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова [`hexwave_create`](../image.lm2#L68990):**
+**Форма вызова [`hexwave_create`](../image.lm2#L77929):**
 
 ```lm2
 image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
@@ -82,8 +86,10 @@ image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_heig
 |---|---|---|
 | `output` | `@float` | — |
 | `num_samples` | `int` | — |
-| `hex` | `@c.HexWave` | — |
+| `hex` | `@HexWave` | — |
 | `freq` | `float` | — |
+
+**Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
 
 ```c
 STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples , HexWave * hex , float freq )
@@ -91,9 +97,9 @@ STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples
 
 см. документы
 
-**Native result:** `STB_HEXWAVE_DEF void`.
+**Нативный результат:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова [`hexwave_generate_samples`](../image.lm2#L70191):**
+**Форма вызова [`hexwave_generate_samples`](../image.lm2#L78314):**
 
 ```lm2
 image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
@@ -115,15 +121,17 @@ image\stb\hexwave_generate_samples(input_output input_num_samples input_hex inpu
 | `oversample` | `int` | — |
 | `user_buffer` | `@float` | — |
 
+**Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
+
 ```c
 STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_buffer )
 ```
 
 buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
 
-**Native result:** `STB_HEXWAVE_DEF void`.
+**Нативный результат:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова [`hexwave_init`](../image.lm2#L68877):**
+**Форма вызова [`hexwave_init`](../image.lm2#L77832):**
 
 ```lm2
 image\stb\hexwave_init(input_width input_oversample input_user_buffer)
@@ -143,6 +151,8 @@ image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 |---|---|---|
 | `user_buffer` | `@float` | необязательно, если это предусмотрено, библиотека не будет выполнять выделение. |
 
+**Тип результата LMX:** `STB_HEXWAVE_DEF_void`.
+
 ```c
 STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 ```
@@ -151,9 +161,9 @@ STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 
 ширина может быть больше, чем 64, если вы зададите для STB_HEXWAVE_MAX_BLEP_LENGTH большее значение.
 
-**Native result:** `STB_HEXWAVE_DEF void`.
+**Нативный результат:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова [`hexwave_shutdown`](../image.lm2#L70471):**
+**Форма вызова [`hexwave_shutdown`](../image.lm2#L79616):**
 
 ```lm2
 image\stb\hexwave_shutdown(input_user_buffer)
@@ -171,9 +181,9 @@ image\stb\hexwave_shutdown(input_user_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `c.lmx_base_stb_readonly_stb_lexer_4f7f469d83` | — |
-| `where` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `loc` | `@c.stb_lex_location` | — |
+| `lexer` | `@const_stb_lexer` | — |
+| `where` | `const_char_ptr` | — |
+| `loc` | `@stb_lex_location` | — |
 
 ```c
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
@@ -181,9 +191,9 @@ extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * wh
 
 эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stb_c_lexer_get_location`](../image.lm2#L68511):**
+**Форма вызова [`stb_c_lexer_get_location`](../image.lm2#L78297):**
 
 ```lm2
 image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
@@ -201,7 +211,9 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `@c.stb_lexer` | — |
+| `lexer` | `@stb_lexer` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stb_c_lexer_get_token ( stb_lexer * lexer )
@@ -211,9 +223,9 @@ extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 
 Обратите внимание: если input_stream_end — это NULL, то входная string должна заканчиваться NUL, и разрешено использовать STB_C_LEX_USE_STDLIB для анализа чисел. Если вы хотите использовать не-NULL input_stream_end, STB_C_LEX_USE_STDLIB , необходимо установить значение N, иначе библиотека просто вернет ошибки синтаксического анализа.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_c_lexer_get_token`](../image.lm2#L70355):**
+**Форма вызова [`stb_c_lexer_get_token`](../image.lm2#L79629):**
 
 ```lm2
 image\stb\stb_c_lexer_get_token(input_lexer)
@@ -231,9 +243,9 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `@c.stb_lexer` | — |
-| `input_stream` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `input_stream_end` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `lexer` | `@stb_lexer` | — |
+| `input_stream` | `const_char_ptr` | — |
+| `input_stream_end` | `const_char_ptr` | — |
 | `string_store` | `@char` | — |
 | `store_length` | `int` | — |
 
@@ -243,9 +255,9 @@ extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , c
 
 function API
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stb_c_lexer_init`](../image.lm2#L69298):**
+**Форма вызова [`stb_c_lexer_init`](../image.lm2#L78332):**
 
 ```lm2
 image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
@@ -263,16 +275,18 @@ image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
-| `src_r_one_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `dest` | `@uchar` | — |
+| `src_r_one_byte_per_pixel` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `STBDDEF_void`.
 
 ```c
 STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char * src_r_one_byte_per_pixel )
 ```
 
-**Native result:** `STBDDEF void`.
+**Нативный результат:** `STBDDEF void`.
 
-**Форма вызова [`stb_compress_bc4_block`](../image.lm2#L68835):**
+**Форма вызова [`stb_compress_bc4_block`](../image.lm2#L79414):**
 
 ```lm2
 image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
@@ -292,16 +306,18 @@ image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
-| `src_rg_two_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `dest` | `@uchar` | — |
+| `src_rg_two_byte_per_pixel` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `STBDDEF_void`.
 
 ```c
 STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char * src_rg_two_byte_per_pixel )
 ```
 
-**Native result:** `STBDDEF void`.
+**Нативный результат:** `STBDDEF void`.
 
-**Форма вызова [`stb_compress_bc5_block`](../image.lm2#L68846):**
+**Форма вызова [`stb_compress_bc5_block`](../image.lm2#L79425):**
 
 ```lm2
 image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
@@ -321,18 +337,20 @@ image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
-| `src_rgba_four_bytes_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `dest` | `@uchar` | — |
+| `src_rgba_four_bytes_per_pixel` | `const_uchar_ptr` | — |
 | `alpha` | `int` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `STBDDEF_void`.
 
 ```c
 STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char * src_rgba_four_bytes_per_pixel , int alpha , int mode )
 ```
 
-**Native result:** `STBDDEF void`.
+**Нативный результат:** `STBDDEF void`.
 
-**Форма вызова [`stb_compress_dxt_block`](../image.lm2#L68862):**
+**Форма вызова [`stb_compress_dxt_block`](../image.lm2#L79441):**
 
 ```lm2
 image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
@@ -355,13 +373,15 @@ image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel 
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_div_eucl`](../image.lm2#L68090):**
+**Форма вызова [`stb_div_eucl`](../image.lm2#L77340):**
 
 ```lm2
 image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
@@ -384,13 +404,15 @@ image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_div_floor`](../image.lm2#L68096):**
+**Форма вызова [`stb_div_floor`](../image.lm2#L77346):**
 
 ```lm2
 image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
@@ -413,13 +435,15 @@ image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_div_trunc`](../image.lm2#L68102):**
+**Форма вызова [`stb_div_trunc`](../image.lm2#L77352):**
 
 ```lm2
 image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
@@ -439,10 +463,12 @@ image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
+| `filename` | `const_char_ptr` | — |
+| `inject` | `const_char_ptr` | — |
+| `path_to_includes` | `const_char_ptr` | — |
+| `error` | `char_array_256_parameter` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * stb_include_file ( const char * filename , const char * inject , const char * path_to_includes , char error [ 256 ] )
@@ -450,9 +476,9 @@ char * stb_include_file ( const char * filename , const char * inject , const ch
 
 Загрузите файл 'filename' и выполните обработку включения string в нем. обратите внимание, что 'filename' открывается напрямую; 'path_to_includes' не используется. Чтобы освободить return value, передайте его в stb_include_free().
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stb_include_file`](../image.lm2#L68390):**
+**Форма вызова [`stb_include_file`](../image.lm2#L77406):**
 
 ```lm2
 image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
@@ -478,9 +504,9 @@ void stb_include_free ( char * p )
 
 Бесплатные возвратные значения stb_include_xxx
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stb_include_free`](../image.lm2#L70457):**
+**Форма вызова [`stb_include_free`](../image.lm2#L79602):**
 
 ```lm2
 image\stb\stb_include_free(input_p)
@@ -498,11 +524,13 @@ image\stb\stb_include_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
+| `str` | `const_char_ptr` | — |
+| `inject` | `const_char_ptr` | — |
+| `path_to_includes` | `const_char_ptr` | — |
+| `filename_for_line_directive` | `const_char_ptr` | — |
+| `error` | `char_array_256_parameter` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * stb_include_string ( const char * str , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -510,9 +538,9 @@ char * stb_include_string ( const char * str , const char * inject , const char 
 
 Выполните обработку включения string 'str'. Чтобы освободить return value, передайте его в stb_include_free().
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stb_include_string`](../image.lm2#L68372):**
+**Форма вызова [`stb_include_string`](../image.lm2#L77425):**
 
 ```lm2
 image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
@@ -530,12 +558,14 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strs` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `strs` | `const_char_ptr_ptr` | — |
 | `count` | `int` | — |
-| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
+| `inject` | `const_char_ptr` | — |
+| `path_to_includes` | `const_char_ptr` | — |
+| `filename_for_line_directive` | `const_char_ptr` | — |
+| `error` | `char_array_256_parameter` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * stb_include_strings ( const char * * strs , int count , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -543,9 +573,9 @@ char * stb_include_strings ( const char * * strs , int count , const char * inje
 
 Объедините string 'strs' и выполните обработку включения результата. Чтобы освободить return value, передайте его в stb_include_free().
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stb_include_strings`](../image.lm2#L68468):**
+**Форма вызова [`stb_include_strings`](../image.lm2#L77650):**
 
 ```lm2
 image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
@@ -565,16 +595,18 @@ image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_
 |---|---|---|
 | `nelem` | `size_t` | — |
 | `sz` | `size_t` | — |
-| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `file` | `const_char_ptr` | — |
 | `line` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * file , int line )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stb_leakcheck_calloc`](../image.lm2#L70221):**
+**Форма вызова [`stb_leakcheck_calloc`](../image.lm2#L79471):**
 
 ```lm2
 image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
@@ -598,9 +630,9 @@ image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 extern void stb_leakcheck_dumpmem ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stb_leakcheck_dumpmem`](../image.lm2#L70275):**
+**Форма вызова [`stb_leakcheck_dumpmem`](../image.lm2#L79525):**
 
 ```lm2
 image\stb\stb_leakcheck_dumpmem()
@@ -626,9 +658,9 @@ image\stb\stb_leakcheck_dumpmem()
 extern void stb_leakcheck_free ( void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stb_leakcheck_free`](../image.lm2#L70284):**
+**Форма вызова [`stb_leakcheck_free`](../image.lm2#L79534):**
 
 ```lm2
 image\stb\stb_leakcheck_free(input_ptr)
@@ -649,16 +681,18 @@ image\stb\stb_leakcheck_free(input_ptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sz` | `size_t` | — |
-| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `file` | `const_char_ptr` | — |
 | `line` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stb_leakcheck_malloc`](../image.lm2#L70205):**
+**Форма вызова [`stb_leakcheck_malloc`](../image.lm2#L79455):**
 
 ```lm2
 image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
@@ -680,16 +714,18 @@ image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
 |---|---|---|
 | `ptr` | `@` | — |
 | `sz` | `size_t` | — |
-| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `file` | `const_char_ptr` | — |
 | `line` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file , int line )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stb_leakcheck_realloc`](../image.lm2#L68893):**
+**Форма вызова [`stb_leakcheck_realloc`](../image.lm2#L78235):**
 
 ```lm2
 image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
@@ -712,13 +748,15 @@ image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_mod_eucl`](../image.lm2#L68108):**
+**Форма вызова [`stb_mod_eucl`](../image.lm2#L77358):**
 
 ```lm2
 image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
@@ -741,13 +779,15 @@ image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_mod_floor`](../image.lm2#L68114):**
+**Форма вызова [`stb_mod_floor`](../image.lm2#L77364):**
 
 ```lm2
 image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
@@ -770,13 +810,15 @@ image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stb_mod_trunc`](../image.lm2#L68120):**
+**Форма вызова [`stb_mod_trunc`](../image.lm2#L77370):**
 
 ```lm2
 image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
@@ -803,13 +845,15 @@ image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 | `gain` | `float` | — |
 | `octaves` | `int` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_fbm_noise3`](../math.lm2#L37286):**
+**Форма вызова [`stb_perlin_fbm_noise3`](../math.lm2#L40132):**
 
 ```lm2
 math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -836,13 +880,15 @@ math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_ga
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_noise3`](../math.lm2#L37316):**
+**Форма вызова [`stb_perlin_noise3`](../math.lm2#L40162):**
 
 ```lm2
 math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
@@ -873,13 +919,15 @@ math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap inp
 | `dy` | `@float` | — |
 | `dz` | `@float` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed , float * dx , float * dy , float * dz )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_noise3_derivatives`](../math.lm2#L37388):**
+**Форма вызова [`stb_perlin_noise3_derivatives`](../math.lm2#L40212):**
 
 ```lm2
 math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
@@ -907,13 +955,15 @@ math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap inpu
 | `z_wrap` | `int` | — |
 | `seed` | `int` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_noise3_seed`](../math.lm2#L37360):**
+**Форма вызова [`stb_perlin_noise3_seed`](../math.lm2#L40184):**
 
 ```lm2
 math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -939,15 +989,17 @@ math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wra
 | `x_wrap` | `int` | — |
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
-| `seed` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `seed` | `uchar` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , unsigned char seed )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L37338):**
+**Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L40234):**
 
 ```lm2
 math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -975,13 +1027,15 @@ math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap inp
 | `offset` | `float` | — |
 | `octaves` | `int` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacunarity , float gain , float offset , int octaves )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_ridge_noise3`](../math.lm2#L37266):**
+**Форма вызова [`stb_perlin_ridge_noise3`](../math.lm2#L40112):**
 
 ```lm2
 math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
@@ -1008,13 +1062,15 @@ math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_
 | `gain` | `float` | — |
 | `octaves` | `int` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stb_perlin_turbulence_noise3`](../math.lm2#L37296):**
+**Форма вызова [`stb_perlin_turbulence_noise3`](../math.lm2#L40142):**
 
 ```lm2
 math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -1034,9 +1090,11 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
@@ -1044,9 +1102,9 @@ extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
 
 получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`stbcc_get_unique_id`](../image.lm2#L69344):**
+**Форма вызова [`stbcc_get_unique_id`](../image.lm2#L78362):**
 
 ```lm2
 image\stb\stbcc_get_unique_id(input_g input_x input_y)
@@ -1064,6 +1122,8 @@ image\stb\stbcc_get_unique_id(input_g input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 extern size_t stbcc_grid_sizeof ( void )
 ```
@@ -1074,9 +1134,9 @@ extern size_t stbcc_grid_sizeof ( void )
 
 вы выделяете structure данных сетки под этот размер (обратите внимание, что она будет очень большой!!!)
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`stbcc_grid_sizeof`](../image.lm2#L70268):**
+**Форма вызова [`stbcc_grid_sizeof`](../image.lm2#L79518):**
 
 ```lm2
 image\stb\stbcc_grid_sizeof()
@@ -1094,8 +1154,8 @@ image\stb\stbcc_grid_sizeof()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
-| `map` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `g` | `@stbcc_grid` | — |
+| `map` | `@uchar` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 
@@ -1105,9 +1165,9 @@ extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int
 
 инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbcc_init_grid`](../image.lm2#L69314):**
+**Форма вызова [`stbcc_init_grid`](../image.lm2#L78413):**
 
 ```lm2
 image\stb\stbcc_init_grid(input_g input_map input_w input_h)
@@ -1125,11 +1185,13 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 , int x2 , int y2 )
@@ -1137,9 +1199,9 @@ extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 ,
 
 запрос, достижимы ли два квадрата сетки друг от друга
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbcc_query_grid_node_connection`](../image.lm2#L69379):**
+**Форма вызова [`stbcc_query_grid_node_connection`](../image.lm2#L78397):**
 
 ```lm2
 image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
@@ -1157,9 +1219,11 @@ image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
@@ -1167,9 +1231,9 @@ extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
 
 запросить structure данных сетки, является ли данный квадрат открытым или нет
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbcc_query_grid_open`](../image.lm2#L69329):**
+**Форма вызова [`stbcc_query_grid_open`](../image.lm2#L78347):**
 
 ```lm2
 image\stb\stbcc_query_grid_open(input_g input_x input_y)
@@ -1187,7 +1251,7 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
@@ -1199,9 +1263,9 @@ extern void stbcc_update_batch_begin ( stbcc_grid * g )
 
 оберните несколько вызовов stbcc_update_grid в эти function, чтобы более эффективно вычислять несколько обновлений; не могу делать запросы внутри пакета
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbcc_update_batch_begin`](../image.lm2#L70365):**
+**Форма вызова [`stbcc_update_batch_begin`](../image.lm2#L79639):**
 
 ```lm2
 image\stb\stbcc_update_batch_begin(input_g)
@@ -1219,15 +1283,15 @@ image\stb\stbcc_update_batch_begin(input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_end ( stbcc_grid * g )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbcc_update_batch_end`](../image.lm2#L70370):**
+**Форма вызова [`stbcc_update_batch_end`](../image.lm2#L79644):**
 
 ```lm2
 image\stb\stbcc_update_batch_end(input_g)
@@ -1247,7 +1311,7 @@ image\stb\stbcc_update_batch_end(input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `solid` | `int` | — |
@@ -1262,9 +1326,9 @@ extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 
 обновить состояние квадрата сетки, 0 = проходимо, не-0 твердое, я могу добавить пакетное обновление, если это необходимо
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbcc_update_grid`](../image.lm2#L69360):**
+**Форма вызова [`stbcc_update_grid`](../image.lm2#L78378):**
 
 ```lm2
 image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -1288,9 +1352,9 @@ image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 extern void stbds_arrfreef ( void * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbds_arrfreef`](../seq.lm2#L4858):**
+**Форма вызова [`stbds_arrfreef`](../seq.lm2#L5739):**
 
 ```lm2
 seq\stb\stbds_arrfreef(input_a)
@@ -1315,6 +1379,8 @@ seq\stb\stbds_arrfreef(input_a)
 | `addlen` | `size_t` | — |
 | `min_cap` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size_t min_cap )
 ```
@@ -1324,9 +1390,9 @@ extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size
 int *prev_allocs[65536];
 int num_prev;
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_arrgrowf`](../seq.lm2#L4804):**
+**Форма вызова [`stbds_arrgrowf`](../seq.lm2#L5685):**
 
 ```lm2
 seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
@@ -1348,15 +1414,17 @@ seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 | `len` | `size_t` | — |
 | `seed` | `size_t` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 ```
 
 это хеш-function, используемые внутри, если вы хотите их протестировать или использовать для других целей.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`stbds_hash_bytes`](../seq.lm2#L4787):**
+**Форма вызова [`stbds_hash_bytes`](../seq.lm2#L5668):**
 
 ```lm2
 seq\stb\stbds_hash_bytes(input_p input_len input_seed)
@@ -1377,13 +1445,15 @@ seq\stb\stbds_hash_bytes(input_p input_len input_seed)
 | `str` | `@char` | — |
 | `seed` | `size_t` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 extern size_t stbds_hash_string ( char * str , size_t seed )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`stbds_hash_string`](../seq.lm2#L4828):**
+**Форма вызова [`stbds_hash_string`](../seq.lm2#L5697):**
 
 ```lm2
 seq\stb\stbds_hash_string(input_str input_seed)
@@ -1405,18 +1475,20 @@ seq\stb\stbds_hash_string(input_str input_seed)
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
 | `keyoffset` | `size_t` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , size_t keysize , size_t keyoffset , int mode )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_hmdel_key`](../seq.lm2#L4772):**
+**Форма вызова [`stbds_hmdel_key`](../seq.lm2#L5653):**
 
 ```lm2
 seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
@@ -1443,9 +1515,9 @@ seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_key
 extern void stbds_hmfree_func ( void * p , size_t elemsize )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbds_hmfree_func`](../seq.lm2#L4705):**
+**Форма вызова [`stbds_hmfree_func`](../seq.lm2#L5586):**
 
 ```lm2
 seq\stb\stbds_hmfree_func(input_p input_elemsize)
@@ -1467,17 +1539,19 @@ seq\stb\stbds_hmfree_func(input_p input_elemsize)
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_hmget_key`](../seq.lm2#L4723):**
+**Форма вызова [`stbds_hmget_key`](../seq.lm2#L5604):**
 
 ```lm2
 seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
@@ -1499,18 +1573,20 @@ seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mod
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
-| `temp` | `@c.ptrdiff_t` | — |
+| `temp` | `@ptrdiff_t` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key , size_t keysize , ptrdiff_t * temp , int mode )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_hmget_key_ts`](../seq.lm2#L4752):**
+**Форма вызова [`stbds_hmget_key_ts`](../seq.lm2#L5633):**
 
 ```lm2
 seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
@@ -1533,13 +1609,15 @@ seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern void * stbds_hminit_impl ( void * a , size_t elemsize )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_hminit_impl`](../seq.lm2#L4689):**
+**Форма вызова [`stbds_hminit_impl`](../seq.lm2#L5570):**
 
 ```lm2
 seq\stb\stbds_hminit_impl(input_a input_elemsize)
@@ -1562,13 +1640,15 @@ seq\stb\stbds_hminit_impl(input_a input_elemsize)
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern void * stbds_hmput_default ( void * a , size_t elemsize )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_hmput_default`](../seq.lm2#L4695):**
+**Форма вызова [`stbds_hmput_default`](../seq.lm2#L5576):**
 
 ```lm2
 seq\stb\stbds_hmput_default(input_a input_elemsize)
@@ -1590,17 +1670,19 @@ seq\stb\stbds_hmput_default(input_a input_elemsize)
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_hmput_key`](../seq.lm2#L4732):**
+**Форма вызова [`stbds_hmput_key`](../seq.lm2#L5613):**
 
 ```lm2
 seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
@@ -1628,9 +1710,9 @@ extern void stbds_rand_seed ( size_t seed )
 
 для защиты от злоумышленников задайте в библиотеке случайное число, хотя бы time(), но лучше чем сильнее
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbds_rand_seed`](../seq.lm2#L4877):**
+**Форма вызова [`stbds_rand_seed`](../seq.lm2#L5758):**
 
 ```lm2
 seq\stb\stbds_rand_seed(input_seed)
@@ -1651,13 +1733,15 @@ seq\stb\stbds_rand_seed(input_seed)
 | `elemsize` | `size_t` | — |
 | `mode` | `int` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern void * stbds_shmode_func ( size_t elemsize , int mode )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbds_shmode_func`](../seq.lm2#L4840):**
+**Форма вызова [`stbds_shmode_func`](../seq.lm2#L5721):**
 
 ```lm2
 seq\stb\stbds_shmode_func(input_elemsize input_mode)
@@ -1677,16 +1761,18 @@ seq\stb\stbds_shmode_func(input_elemsize input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.stbds_string_arena` | — |
+| `a` | `@stbds_string_arena` | — |
 | `str` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stbds_stralloc`](../seq.lm2#L4816):**
+**Форма вызова [`stbds_stralloc`](../seq.lm2#L5709):**
 
 ```lm2
 seq\stb\stbds_stralloc(input_a input_str)
@@ -1706,15 +1792,15 @@ seq\stb\stbds_stralloc(input_a input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.stbds_string_arena` | — |
+| `a` | `@stbds_string_arena` | — |
 
 ```c
 extern void stbds_strreset ( stbds_string_arena * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbds_strreset`](../seq.lm2#L4867):**
+**Форма вызова [`stbds_strreset`](../seq.lm2#L5748):**
 
 ```lm2
 seq\stb\stbds_strreset(input_a)
@@ -1740,9 +1826,9 @@ extern void stbds_unit_tests ( void )
 
 нужно #define STBDS_UNIT_TESTS, чтобы вызвать это
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbds_unit_tests`](../seq.lm2#L4849):**
+**Форма вызова [`stbds_unit_tests`](../seq.lm2#L5730):**
 
 ```lm2
 seq\stb\stbds_unit_tests()
@@ -1760,11 +1846,13 @@ seq\stb\stbds_unit_tests()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@c.stbhw_tileset` | — |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `ts` | `@stbhw_tileset` | — |
+| `pixels` | `@uchar` | — |
 | `stride_in_bytes` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1772,9 +1860,9 @@ STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned 
 
 создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbhw_build_tileset_from_image`](../image.lm2#L69433):**
+**Форма вызова [`stbhw_build_tileset_from_image`](../image.lm2#L78490):**
 
 ```lm2
 image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
@@ -1792,7 +1880,7 @@ image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@c.stbhw_tileset` | — |
+| `ts` | `@stbhw_tileset` | — |
 
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
@@ -1800,9 +1888,9 @@ STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
 
 бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbhw_free_tileset`](../image.lm2#L70380):**
+**Форма вызова [`stbhw_free_tileset`](../image.lm2#L79654):**
 
 ```lm2
 image\stb\stbhw_free_tileset(input_ts)
@@ -1820,12 +1908,14 @@ image\stb\stbhw_free_tileset(input_ts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `@c.stbhw_tileset` | — |
+| `ts` | `@stbhw_tileset` | — |
 | `weighting` | `@@int` | — |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `pixels` | `@uchar` | — |
 | `stride_in_bytes` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1833,9 +1923,9 @@ STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting ,
 
 создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbhw_generate_image`](../image.lm2#L69456):**
+**Форма вызова [`stbhw_generate_image`](../image.lm2#L78469):**
 
 ```lm2
 image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
@@ -1853,15 +1943,17 @@ image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_strid
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 STBHW_EXTERN const char * stbhw_get_last_error ( void )
 ```
 
 возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`stbhw_get_last_error`](../image.lm2#L70254):**
+**Форма вызова [`stbhw_get_last_error`](../image.lm2#L79481):**
 
 ```lm2
 image\stb\stbhw_get_last_error()
@@ -1879,7 +1971,7 @@ image\stb\stbhw_get_last_error()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.stbhw_config` | — |
+| `c` | `@stbhw_config` | — |
 | `w` | `@int` | — |
 | `h` | `@int` | — |
 
@@ -1889,9 +1981,9 @@ STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h
 
 вычисляет размер, необходимый для изображения шаблона
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbhw_get_template_size`](../image.lm2#L69412):**
+**Форма вызова [`stbhw_get_template_size`](../image.lm2#L78427):**
 
 ```lm2
 image\stb\stbhw_get_template_size(input_c input_w input_h)
@@ -1909,11 +2001,13 @@ image\stb\stbhw_get_template_size(input_c input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.stbhw_config` | — |
-| `data` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `c` | `@stbhw_config` | — |
+| `data` | `@uchar` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `stride_in_bytes` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data , int w , int h , int stride_in_bytes )
@@ -1921,9 +2015,9 @@ STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data ,
 
 генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbhw_make_template`](../image.lm2#L69398):**
+**Форма вызова [`stbhw_make_template`](../image.lm2#L78446):**
 
 ```lm2
 image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
@@ -1949,9 +2043,9 @@ STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
 
 указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L67994):**
+**Форма вызова [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L77244):**
 
 ```lm2
 image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
@@ -1975,9 +2069,9 @@ image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_convert )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L67999):**
+**Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L77249):**
 
 ```lm2
 image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
@@ -1999,15 +2093,17 @@ image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_conver
 |---|---|---|
 | `buffer` | `@char` | — |
 | `bufferlen` | `size_t` | — |
-| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
+| `input` | `const_wchar_t_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_convert_wchar_to_utf8`](../image.lm2#L70167):**
+**Форма вызова [`stbi_convert_wchar_to_utf8`](../image.lm2#L78273):**
 
 ```lm2
 image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
@@ -2027,13 +2123,15 @@ image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 STBIDEF const char * stbi_failure_reason ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`stbi_failure_reason`](../image.lm2#L70259):**
+**Форма вызова [`stbi_failure_reason`](../image.lm2#L79486):**
 
 ```lm2
 image\stb\stbi_failure_reason()
@@ -2059,9 +2157,9 @@ image\stb\stbi_failure_reason()
 STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_flip_vertically_on_write`](../image.lm2#L68039):**
+**Форма вызова [`stbi_flip_vertically_on_write`](../image.lm2#L77289):**
 
 ```lm2
 image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
@@ -2087,9 +2185,9 @@ image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
 STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_hdr_to_ldr_gamma`](../image.lm2#L67966):**
+**Форма вызова [`stbi_hdr_to_ldr_gamma`](../image.lm2#L77216):**
 
 ```lm2
 image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
@@ -2115,9 +2213,9 @@ image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
 STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_hdr_to_ldr_scale`](../image.lm2#L67979):**
+**Форма вызова [`stbi_hdr_to_ldr_scale`](../image.lm2#L77229):**
 
 ```lm2
 image\stb\stbi_hdr_to_ldr_scale(input_scale)
@@ -2145,9 +2243,9 @@ STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
 
 освободите загруженное изображение -- это всего лишь free()
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_image_free`](../image.lm2#L70293):**
+**Форма вызова [`stbi_image_free`](../image.lm2#L79543):**
 
 ```lm2
 image\stb\stbi_image_free(input_retval_from_stbi_load)
@@ -2165,18 +2263,20 @@ image\stb\stbi_image_free(input_retval_from_stbi_load)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_info`](../image.lm2#L68301):**
+**Форма вызова [`stbi_info`](../image.lm2#L77666):**
 
 ```lm2
 image\stb\stbi_info(input_filename input_x input_y input_comp)
@@ -2196,15 +2296,17 @@ image\stb\stbi_info(input_filename input_x input_y input_comp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2 ( char const * filename )
 ```
 
-**Native result:** `stbi_info_res`.
+**Нативный результат:** `stbi_info_res`.
 
-**Форма вызова [`stbi_info2`](../image.lm2#L67943):**
+**Форма вызова [`stbi_info2`](../image.lm2#L77187):**
 
 ```lm2
 image\stb\stbi_info2(input_filename)
@@ -2224,16 +2326,18 @@ image\stb\stbi_info2(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
 ```
 
-**Native result:** `stbi_info_res`.
+**Нативный результат:** `stbi_info_res`.
 
-**Форма вызова [`stbi_info2_from_callbacks`](../image.lm2#L68596):**
+**Форма вызова [`stbi_info2_from_callbacks`](../image.lm2#L78519):**
 
 ```lm2
 image\stb\stbi_info2_from_callbacks(input_clbk input_user)
@@ -2253,15 +2357,17 @@ image\stb\stbi_info2_from_callbacks(input_clbk input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
+
+**Тип результата LMX:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
 ```
 
-**Native result:** `stbi_info_res`.
+**Нативный результат:** `stbi_info_res`.
 
-**Форма вызова [`stbi_info2_from_file`](../image.lm2#L70303):**
+**Форма вызова [`stbi_info2_from_file`](../image.lm2#L79567):**
 
 ```lm2
 image\stb\stbi_info2_from_file(input_f)
@@ -2281,16 +2387,18 @@ image\stb\stbi_info2_from_file(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len )
 ```
 
-**Native result:** `stbi_info_res`.
+**Нативный результат:** `stbi_info_res`.
 
-**Форма вызова [`stbi_info2_from_memory`](../image.lm2#L68701):**
+**Форма вызова [`stbi_info2_from_memory`](../image.lm2#L78624):**
 
 ```lm2
 image\stb\stbi_info2_from_memory(input_buffer input_len)
@@ -2310,19 +2418,21 @@ image\stb\stbi_info2_from_memory(input_buffer input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * comp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_info_from_callbacks`](../image.lm2#L68631):**
+**Форма вызова [`stbi_info_from_callbacks`](../image.lm2#L78537):**
 
 ```lm2
 image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
@@ -2342,18 +2452,20 @@ image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_info_from_file`](../image.lm2#L68909):**
+**Форма вызова [`stbi_info_from_file`](../image.lm2#L77848):**
 
 ```lm2
 image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
@@ -2373,11 +2485,13 @@ image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * comp )
@@ -2385,9 +2499,9 @@ STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x ,
 
 получить размеры и компоненты изображения без полного декодирования (старый API)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_info_from_memory`](../image.lm2#L68737):**
+**Форма вызова [`stbi_info_from_memory`](../image.lm2#L78643):**
 
 ```lm2
 image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
@@ -2405,15 +2519,17 @@ image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_com
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit ( char const * filename )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_16_bit`](../image.lm2#L67952):**
+**Форма вызова [`stbi_is_16_bit`](../image.lm2#L77173):**
 
 ```lm2
 image\stb\stbi_is_16_bit(input_filename)
@@ -2433,16 +2549,18 @@ image\stb\stbi_is_16_bit(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_16_bit_from_callbacks`](../image.lm2#L68607):**
+**Форма вызова [`stbi_is_16_bit_from_callbacks`](../image.lm2#L78502):**
 
 ```lm2
 image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
@@ -2462,15 +2580,17 @@ image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_16_bit_from_file`](../image.lm2#L70312):**
+**Форма вызова [`stbi_is_16_bit_from_file`](../image.lm2#L79553):**
 
 ```lm2
 image\stb\stbi_is_16_bit_from_file(input_f)
@@ -2490,16 +2610,18 @@ image\stb\stbi_is_16_bit_from_file(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_16_bit_from_memory`](../image.lm2#L68712):**
+**Форма вызова [`stbi_is_16_bit_from_memory`](../image.lm2#L78607):**
 
 ```lm2
 image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
@@ -2519,15 +2641,17 @@ image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr ( char const * filename )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_hdr`](../image.lm2#L67957):**
+**Форма вызова [`stbi_is_hdr`](../image.lm2#L77178):**
 
 ```lm2
 image\stb\stbi_is_hdr(input_filename)
@@ -2547,16 +2671,18 @@ image\stb\stbi_is_hdr(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_hdr_from_callbacks`](../image.lm2#L68613):**
+**Форма вызова [`stbi_is_hdr_from_callbacks`](../image.lm2#L78508):**
 
 ```lm2
 image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
@@ -2576,15 +2702,17 @@ image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr_from_file ( FILE * f )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_hdr_from_file`](../image.lm2#L70317):**
+**Форма вызова [`stbi_is_hdr_from_file`](../image.lm2#L79558):**
 
 ```lm2
 image\stb\stbi_is_hdr_from_file(input_f)
@@ -2604,16 +2732,18 @@ image\stb\stbi_is_hdr_from_file(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_is_hdr_from_memory`](../image.lm2#L68718):**
+**Форма вызова [`stbi_is_hdr_from_memory`](../image.lm2#L78613):**
 
 ```lm2
 image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
@@ -2639,9 +2769,9 @@ image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
 STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_ldr_to_hdr_gamma`](../image.lm2#L67971):**
+**Форма вызова [`stbi_ldr_to_hdr_gamma`](../image.lm2#L77221):**
 
 ```lm2
 image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
@@ -2667,9 +2797,9 @@ image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
 STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_ldr_to_hdr_scale`](../image.lm2#L67984):**
+**Форма вызова [`stbi_ldr_to_hdr_scale`](../image.lm2#L77234):**
 
 ```lm2
 image\stb\stbi_ldr_to_hdr_scale(input_scale)
@@ -2689,19 +2819,21 @@ image\stb\stbi_ldr_to_hdr_scale(input_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@stbi_uc`.
+
 ```c
 STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `stbi_uc *`.
+**Нативный результат:** `stbi_uc *`.
 
-**Форма вызова [`stbi_load`](../image.lm2#L68319):**
+**Форма вызова [`stbi_load`](../image.lm2#L77701):**
 
 ```lm2
 image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -2721,19 +2853,21 @@ image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@stbi_us`.
+
 ```c
 STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `stbi_us *`.
+**Нативный результат:** `stbi_us *`.
 
-**Форма вызова [`stbi_load_16`](../image.lm2#L68336):**
+**Форма вызова [`stbi_load_16`](../image.lm2#L77718):**
 
 ```lm2
 image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -2753,20 +2887,22 @@ image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@stbi_us`.
+
 ```c
 STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `stbi_us *`.
+**Нативный результат:** `stbi_us *`.
 
-**Форма вызова [`stbi_load_16_from_callbacks`](../image.lm2#L68670):**
+**Форма вызова [`stbi_load_16_from_callbacks`](../image.lm2#L78595):**
 
 ```lm2
 image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -2786,12 +2922,14 @@ image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**Тип результата LMX:** `@stbi_us`.
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2801,9 +2939,9 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 
 16-bit на канал интерфейс
 
-**Native result:** `stbi_us *`.
+**Нативный результат:** `stbi_us *`.
 
-**Форма вызова [`stbi_load_16_from_memory`](../image.lm2#L68778):**
+**Форма вызова [`stbi_load_16_from_memory`](../image.lm2#L78704):**
 
 ```lm2
 image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2821,20 +2959,22 @@ image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@stbi_uc`.
+
 ```c
 STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `stbi_uc *`.
+**Нативный результат:** `stbi_uc *`.
 
-**Форма вызова [`stbi_load_from_callbacks`](../image.lm2#L68651):**
+**Форма вызова [`stbi_load_from_callbacks`](../image.lm2#L78576):**
 
 ```lm2
 image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -2854,19 +2994,21 @@ image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@stbi_uc`.
+
 ```c
 STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `stbi_uc *`.
+**Нативный результат:** `stbi_uc *`.
 
-**Форма вызова [`stbi_load_from_file`](../image.lm2#L68927):**
+**Форма вызова [`stbi_load_from_file`](../image.lm2#L77883):**
 
 ```lm2
 image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -2886,19 +3028,21 @@ image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@stbi_us`.
+
 ```c
 STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `stbi_us *`.
+**Нативный результат:** `stbi_us *`.
 
-**Форма вызова [`stbi_load_from_file_16`](../image.lm2#L68944):**
+**Форма вызова [`stbi_load_from_file_16`](../image.lm2#L77900):**
 
 ```lm2
 image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -2918,12 +3062,14 @@ image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**Тип результата LMX:** `@stbi_uc`.
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2933,9 +3079,9 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 
 8-bit на канал интерфейс
 
-**Native result:** `stbi_uc *`.
+**Нативный результат:** `stbi_uc *`.
 
-**Форма вызова [`stbi_load_from_memory`](../image.lm2#L68758):**
+**Форма вызова [`stbi_load_from_memory`](../image.lm2#L78684):**
 
 ```lm2
 image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2953,7 +3099,7 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `delays` | `@@int` | — |
 | `x` | `@int` | — |
@@ -2962,15 +3108,17 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 | `comp` | `@int` | — |
 | `req_comp` | `int` | — |
 
+**Тип результата LMX:** `@stbi_uc`.
+
 ```c
 STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len , int * * delays , int * x , int * y , int * z , int * comp , int req_comp )
 ```
 
 для stbi_load_from_file pointer файла остается сразу после изображения
 
-**Native result:** `stbi_uc *`.
+**Нативный результат:** `stbi_uc *`.
 
-**Форма вызова [`stbi_load_gif_from_memory`](../image.lm2#L68823):**
+**Форма вызова [`stbi_load_gif_from_memory`](../image.lm2#L78729):**
 
 ```lm2
 image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
@@ -2988,19 +3136,21 @@ image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@float`.
+
 ```c
 STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`stbi_loadf`](../image.lm2#L68353):**
+**Форма вызова [`stbi_loadf`](../image.lm2#L77684):**
 
 ```lm2
 image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -3020,20 +3170,22 @@ image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@float`.
+
 ```c
 STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`stbi_loadf_from_callbacks`](../image.lm2#L68689):**
+**Форма вызова [`stbi_loadf_from_callbacks`](../image.lm2#L78557):**
 
 ```lm2
 image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -3053,19 +3205,21 @@ image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
 
+**Тип результата LMX:** `@float`.
+
 ```c
 STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`stbi_loadf_from_file`](../image.lm2#L68961):**
+**Форма вызова [`stbi_loadf_from_file`](../image.lm2#L77866):**
 
 ```lm2
 image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -3085,12 +3239,14 @@ image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3100,9 +3256,9 @@ STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int 
 
 float-поканальный интерфейс
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`stbi_loadf_from_memory`](../image.lm2#L68798):**
+**Форма вызова [`stbi_loadf_from_memory`](../image.lm2#L78664):**
 
 ```lm2
 image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -3128,9 +3284,9 @@ STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
 
 переверните изображение по вертикали, чтобы первый пиксель в выходном array был внизу слева
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_set_flip_vertically_on_load`](../image.lm2#L68008):**
+**Форма вызова [`stbi_set_flip_vertically_on_load`](../image.lm2#L77258):**
 
 ```lm2
 image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
@@ -3154,9 +3310,9 @@ image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_flip )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L68013):**
+**Форма вызова [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L77263):**
 
 ```lm2
 image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
@@ -3184,9 +3340,9 @@ STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremulti
 
 для format изображений, в которых явно указано, что у них предварительно умножена альфа, мы просто возвращаем цвета, хранящиеся в файле. установите этот flag, чтобы принудительно отменить предварительное умножение. результаты не определены, если переполнение без предварительного умножения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_set_unpremultiply_on_load`](../image.lm2#L68023):**
+**Форма вызова [`stbi_set_unpremultiply_on_load`](../image.lm2#L77273):**
 
 ```lm2
 image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
@@ -3212,9 +3368,9 @@ STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unp
 
 как указано выше, но применяется только к изображениям, загруженным в thread, вызывающий function. Эта function доступна только в том случае, если ваш compiler поддерживает локальные переменные thread; вызов его не сможет связать, если ваш compiler этого не сделает
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L68031):**
+**Форма вызова [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L77281):**
 
 ```lm2
 image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
@@ -3232,19 +3388,21 @@ image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unprem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp , const void * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_bmp`](../image.lm2#L68176):**
+**Форма вызова [`stbi_write_bmp`](../image.lm2#L77481):**
 
 ```lm2
 image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
@@ -3264,20 +3422,22 @@ image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_bmp_strided`](../image.lm2#L68223):**
+**Форма вызова [`stbi_write_bmp_strided`](../image.lm2#L77530):**
 
 ```lm2
 image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3297,21 +3457,23 @@ image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_bmp_strided_to_func`](../image.lm2#L69502):**
+**Форма вызова [`stbi_write_bmp_strided_to_func`](../image.lm2#L78845):**
 
 ```lm2
 image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3331,20 +3493,22 @@ image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_bmp_to_func`](../image.lm2#L69586):**
+**Форма вызова [`stbi_write_bmp_to_func`](../image.lm2#L78791):**
 
 ```lm2
 image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -3364,19 +3528,21 @@ image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `data` | `const_float_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp , const float * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_hdr`](../image.lm2#L68203):**
+**Форма вызова [`stbi_write_hdr`](../image.lm2#L77443):**
 
 ```lm2
 image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
@@ -3396,20 +3562,22 @@ image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_float_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_hdr_strided`](../image.lm2#L68263):**
+**Форма вызова [`stbi_write_hdr_strided`](../image.lm2#L77463):**
 
 ```lm2
 image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3429,21 +3597,23 @@ image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_float_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_hdr_strided_to_func`](../image.lm2#L69546):**
+**Форма вызова [`stbi_write_hdr_strided_to_func`](../image.lm2#L78771):**
 
 ```lm2
 image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3463,20 +3633,22 @@ image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `data` | `const_float_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_hdr_to_func`](../image.lm2#L69566):**
+**Форма вызова [`stbi_write_hdr_to_func`](../image.lm2#L78749):**
 
 ```lm2
 image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -3496,20 +3668,22 @@ image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
 | `quality` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp , const void * data , int quality )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_jpg`](../image.lm2#L68158):**
+**Форма вызова [`stbi_write_jpg`](../image.lm2#L77510):**
 
 ```lm2
 image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
@@ -3529,21 +3703,23 @@ image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
 | `quality` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_jpg_strided`](../image.lm2#L68285):**
+**Форма вызова [`stbi_write_jpg_strided`](../image.lm2#L77572):**
 
 ```lm2
 image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -3563,22 +3739,24 @@ image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
 | `quality` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_jpg_strided_to_func`](../image.lm2#L69480):**
+**Форма вызова [`stbi_write_jpg_strided_to_func`](../image.lm2#L78891):**
 
 ```lm2
 image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -3598,21 +3776,23 @@ image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
 | `quality` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , int quality )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_jpg_to_func`](../image.lm2#L69618):**
+**Форма вызова [`stbi_write_jpg_to_func`](../image.lm2#L78823):**
 
 ```lm2
 image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
@@ -3632,20 +3812,22 @@ image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_png`](../image.lm2#L68233):**
+**Форма вызова [`stbi_write_png`](../image.lm2#L77540):**
 
 ```lm2
 image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3665,21 +3847,23 @@ image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_png_to_func`](../image.lm2#L69513):**
+**Форма вызова [`stbi_write_png_to_func`](../image.lm2#L78856):**
 
 ```lm2
 image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3699,19 +3883,21 @@ image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp , const void * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_tga`](../image.lm2#L68185):**
+**Форма вызова [`stbi_write_tga`](../image.lm2#L77490):**
 
 ```lm2
 image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
@@ -3731,20 +3917,22 @@ image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_tga_strided`](../image.lm2#L68243):**
+**Форма вызова [`stbi_write_tga_strided`](../image.lm2#L77550):**
 
 ```lm2
 image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3764,21 +3952,23 @@ image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_tga_strided_to_func`](../image.lm2#L69524):**
+**Форма вызова [`stbi_write_tga_strided_to_func`](../image.lm2#L78867):**
 
 ```lm2
 image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3798,20 +3988,22 @@ image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_write_tga_to_func`](../image.lm2#L69596):**
+**Форма вызова [`stbi_write_tga_to_func`](../image.lm2#L78801):**
 
 ```lm2
 image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -3833,16 +4025,18 @@ image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_
 |---|---|---|
 | `obuffer` | `@char` | — |
 | `olen` | `int` | — |
-| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ibuffer` | `const_char_ptr` | — |
 | `ilen` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_zlib_decode_buffer`](../image.lm2#L70145):**
+**Форма вызова [`stbi_zlib_decode_buffer`](../image.lm2#L78251):**
 
 ```lm2
 image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
@@ -3862,17 +4056,19 @@ image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `outlen` | `@int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * outlen )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stbi_zlib_decode_malloc`](../image.lm2#L68439):**
+**Форма вызова [`stbi_zlib_decode_malloc`](../image.lm2#L77621):**
 
 ```lm2
 image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
@@ -3892,10 +4088,12 @@ image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `initial_size` | `int` | — |
 | `outlen` | `@int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len , int initial_size , int * outlen )
@@ -3903,9 +4101,9 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len
 
 Клиент ZLIB — используется PNG, доступен для других целей.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L68407):**
+**Форма вызова [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L77589):**
 
 ```lm2
 image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
@@ -3923,19 +4121,21 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `initial_size` | `int` | — |
 | `outlen` | `@int` | — |
 | `parse_header` | `int` | — |
 
+**Тип результата LMX:** `@char`.
+
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffer , int len , int initial_size , int * outlen , int parse_header )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L68425):**
+**Форма вызова [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L77607):**
 
 ```lm2
 image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
@@ -3957,16 +4157,18 @@ image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len in
 |---|---|---|
 | `obuffer` | `@char` | — |
 | `olen` | `int` | — |
-| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ibuffer` | `const_char_ptr` | — |
 | `ilen` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L70153):**
+**Форма вызова [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L78259):**
 
 ```lm2
 image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
@@ -3986,17 +4188,19 @@ image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `outlen` | `@int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len , int * outlen )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L68446):**
+**Форма вызова [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L77628):**
 
 ```lm2
 image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
@@ -4016,7 +4220,9 @@ image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
@@ -4031,9 +4237,9 @@ STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
 
 При этом создаются сэмплеры и выполняется одно распределение.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_build_samplers`](../image.lm2#L70328):**
+**Форма вызова [`stbir_build_samplers`](../image.lm2#L79578):**
 
 ```lm2
 image\stb\stbir_build_samplers(input_resize)
@@ -4051,8 +4257,10 @@ image\stb\stbir_build_samplers(input_resize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `try_splits` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_splits )
@@ -4065,9 +4273,9 @@ STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_
 Он возвращает количество разбиений (thread), с помощью которых вы можете его вызвать.
 Это может быть меньше: когда изображение не может быть разделено таким количеством способов или когда оценка сборки говорит, что большее количество thread не поможет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_build_samplers_with_splits`](../image.lm2#L69171):**
+**Форма вызова [`stbir_build_samplers_with_splits`](../image.lm2#L78037):**
 
 ```lm2
 image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
@@ -4085,7 +4293,7 @@ image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
@@ -4093,9 +4301,9 @@ STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
 
 Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_free_samplers`](../image.lm2#L70342):**
+**Форма вызова [`stbir_free_samplers`](../image.lm2#L79592):**
 
 ```lm2
 image\stb\stbir_free_samplers(input_resize)
@@ -4113,18 +4321,20 @@ image\stb\stbir_free_samplers(input_resize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_pixels` | `const_void_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
 | `output_pixels` | `@` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_layout` | `c.stbir_pixel_layout` | — |
-| `data_type` | `c.stbir_datatype` | — |
-| `edge` | `c.stbir_edge` | — |
-| `filter` | `c.stbir_filter` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_layout` | `stbir_pixel_layout` | — |
+| `data_type` | `stbir_datatype` | — |
+| `edge` | `stbir_edge` | — |
+| `filter` | `stbir_filter` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type , stbir_edge edge , stbir_filter filter )
@@ -4132,9 +4342,9 @@ STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int inp
 
 средний API
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`stbir_resize`](../image.lm2#L68584):**
+**Форма вызова [`stbir_resize`](../image.lm2#L77817):**
 
 ```lm2
 image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
@@ -4152,8 +4362,8 @@ image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
-| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `resize` | `@STBIR_RESIZE_const` | — |
 
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4161,9 +4371,9 @@ STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , 
 
 используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_resize_build_profile_info`](../image.lm2#L69002):**
+**Форма вызова [`stbir_resize_build_profile_info`](../image.lm2#L77941):**
 
 ```lm2
 image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
@@ -4181,15 +4391,17 @@ image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_resize_extended`](../image.lm2#L70333):**
+**Форма вызова [`stbir_resize_extended`](../image.lm2#L79583):**
 
 ```lm2
 image\stb\stbir_resize_extended(input_resize)
@@ -4209,8 +4421,8 @@ image\stb\stbir_resize_extended(input_resize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
-| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `resize` | `@STBIR_RESIZE_const` | — |
 
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4218,9 +4430,9 @@ STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info
 
 использовать после вызова stbir_resize_extended
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_resize_extended_profile_info`](../image.lm2#L69009):**
+**Форма вызова [`stbir_resize_extended_profile_info`](../image.lm2#L77948):**
 
 ```lm2
 image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
@@ -4238,9 +4450,11 @@ image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `split_start` | `int` | — |
 | `split_count` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_start , int split_count )
@@ -4253,9 +4467,9 @@ STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_sta
 Обычно вы всегда будете называть stbir_resize_extended_split с split_start как thread_index и "1" для split_count.
 Но если у вас возникла странная ситуация, когда вам MIGHT нужны thread 8, а иногда только thread 4, вы можете использовать 0,2,4,6  для split_start и использовать "2" для split_count каждый раз, чтобы превратиться в Изменение размера резьбы 4. (Это необычно).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_resize_extended_split`](../image.lm2#L69187):**
+**Форма вызова [`stbir_resize_extended_split`](../image.lm2#L78053):**
 
 ```lm2
 image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
@@ -4273,23 +4487,25 @@ image\stb\stbir_resize_extended_split(input_resize input_split_start input_split
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `input_pixels` | `const_float_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
 | `output_pixels` | `@float` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_type` | `c.stbir_pixel_layout` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_type` | `stbir_pixel_layout` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , float * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`stbir_resize_float_linear`](../image.lm2#L68494):**
+**Форма вызова [`stbir_resize_float_linear`](../image.lm2#L77744):**
 
 ```lm2
 image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -4309,17 +4525,17 @@ image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_pixels` | `const_void_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | Stride может быть zero |
+| `input_stride_in_bytes` | `stbir_int64` | Stride может быть zero |
 | `output_pixels` | `@` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | Stride может быть zero |
-| `pixel_layout` | `c.stbir_pixel_layout` | — |
-| `data_type` | `c.stbir_datatype` | — |
+| `output_stride_in_bytes` | `stbir_int64` | Stride может быть zero |
+| `pixel_layout` | `stbir_pixel_layout` | — |
+| `data_type` | `stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
@@ -4329,9 +4545,9 @@ API расширенной сложности
 
 Во-первых, вы всегда должны вызывать stbir_resize_init в structure изменения размера перед любыми другими вызовами!
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_resize_init`](../image.lm2#L69072):**
+**Форма вызова [`stbir_resize_init`](../image.lm2#L77994):**
 
 ```lm2
 image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
@@ -4349,8 +4565,8 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
-| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `resize` | `@STBIR_RESIZE_const` | — |
 | `split_start` | `int` | — |
 | `split_num` | `int` | — |
 
@@ -4360,9 +4576,9 @@ STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , 
 
 использовать после вызова stbir_resize_extended_split
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_resize_split_profile_info`](../image.lm2#L69025):**
+**Форма вызова [`stbir_resize_split_profile_info`](../image.lm2#L77964):**
 
 ```lm2
 image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
@@ -4380,23 +4596,25 @@ image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_spli
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_pixels` | `const_uchar_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
-| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
+| `output_pixels` | `@uchar` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_type` | `c.stbir_pixel_layout` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_type` | `stbir_pixel_layout` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbir_resize_uint8_linear`](../image.lm2#L68537):**
+**Форма вызова [`stbir_resize_uint8_linear`](../image.lm2#L77770):**
 
 ```lm2
 image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -4416,15 +4634,17 @@ image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_pixels` | `const_uchar_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
-| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
+| `output_pixels` | `@uchar` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_type` | `c.stbir_pixel_layout` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_type` | `stbir_pixel_layout` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4435,9 +4655,9 @@ STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_p
 Если output_pixels равен NULL (0), , то мы выделим buffer и вернем его вам.
 --------------------------------
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbir_resize_uint8_srgb`](../image.lm2#L68551):**
+**Форма вызова [`stbir_resize_uint8_srgb`](../image.lm2#L77784):**
 
 ```lm2
 image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -4455,19 +4675,19 @@ image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_pixels` | `const_void_ptr` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
 | `output_pixels` | `@` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
 
 ```c
 STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input_pixels , stbir_int64 input_stride_in_bytes , void * output_pixels , stbir_int64 output_stride_in_bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_set_buffer_ptrs`](../image.lm2#L69042):**
+**Форма вызова [`stbir_set_buffer_ptrs`](../image.lm2#L78011):**
 
 ```lm2
 image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
@@ -4487,17 +4707,17 @@ image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stri
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_type` | `c.stbir_datatype` | — |
-| `output_type` | `c.stbir_datatype` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_type` | `stbir_datatype` | — |
+| `output_type` | `stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input_type , stbir_datatype output_type )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_set_datatypes`](../image.lm2#L69085):**
+**Форма вызова [`stbir_set_datatypes`](../image.lm2#L78159):**
 
 ```lm2
 image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
@@ -4517,17 +4737,19 @@ image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_edge` | `c.stbir_edge` | — |
-| `vertical_edge` | `c.stbir_edge` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_edge` | `stbir_edge` | — |
+| `vertical_edge` | `stbir_edge` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal_edge , stbir_edge vertical_edge )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_edgemodes`](../image.lm2#L69099):**
+**Форма вызова [`stbir_set_edgemodes`](../image.lm2#L78173):**
 
 ```lm2
 image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
@@ -4547,11 +4769,13 @@ image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_filter` | `@c.stbir__kernel_callback` | — |
-| `horizontal_support` | `@c.stbir__support_callback` | — |
-| `vertical_filter` | `@c.stbir__kernel_callback` | — |
-| `vertical_support` | `@c.stbir__support_callback` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_filter` | `@stbir__kernel_callback` | — |
+| `horizontal_support` | `@stbir__support_callback` | — |
+| `vertical_filter` | `@stbir__kernel_callback` | — |
+| `vertical_support` | `@stbir__support_callback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_callback * horizontal_filter , stbir__support_callback * horizontal_support , stbir__kernel_callback * vertical_filter , stbir__support_callback * vertical_support )
@@ -4559,9 +4783,9 @@ STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_
 
 Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_filter_callbacks`](../image.lm2#L69267):**
+**Форма вызова [`stbir_set_filter_callbacks`](../image.lm2#L78133):**
 
 ```lm2
 image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
@@ -4579,21 +4803,23 @@ image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_filter` | `@c.stbir__kernel_callback_new` | — |
-| `horizontal_support` | `@c.stbir__support_callback_new` | — |
-| `horizontal_radius` | `@c.stbir__radius_callback_new` | — |
-| `vertical_filter` | `@c.stbir__kernel_callback_new` | — |
-| `vertical_support` | `@c.stbir__support_callback_new` | — |
-| `vertical_radius` | `@c.stbir__radius_callback_new` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_filter` | `@stbir__kernel_callback_new` | — |
+| `horizontal_support` | `@stbir__support_callback_new` | — |
+| `horizontal_radius` | `@stbir__radius_callback_new` | — |
+| `vertical_filter` | `@stbir__kernel_callback_new` | — |
+| `vertical_support` | `@stbir__support_callback_new` | — |
+| `vertical_radius` | `@stbir__radius_callback_new` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__kernel_callback_new * horizontal_filter , stbir__support_callback_new * horizontal_support , stbir__radius_callback_new * horizontal_radius , stbir__kernel_callback_new * vertical_filter , stbir__support_callback_new * vertical_support , stbir__radius_callback_new * vertical_radius )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_filter_callbacks_new`](../image.lm2#L69247):**
+**Форма вызова [`stbir_set_filter_callbacks_new`](../image.lm2#L78113):**
 
 ```lm2
 image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
@@ -4613,17 +4839,19 @@ image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_filter` | `c.stbir_filter` | — |
-| `vertical_filter` | `c.stbir_filter` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_filter` | `stbir_filter` | — |
+| `vertical_filter` | `stbir_filter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal_filter , stbir_filter vertical_filter )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_filters`](../image.lm2#L69113):**
+**Форма вызова [`stbir_set_filters`](../image.lm2#L78187):**
 
 ```lm2
 image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
@@ -4643,19 +4871,21 @@ image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `s0` | `c.stbir_real` | — |
-| `t0` | `c.stbir_real` | — |
-| `s1` | `c.stbir_real` | — |
-| `t1` | `c.stbir_real` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `s0` | `stbir_real` | — |
+| `t0` | `stbir_real` | — |
+| `s1` | `stbir_real` | — |
+| `t1` | `stbir_real` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , stbir_real t0 , stbir_real s1 , stbir_real t1 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_input_subrect`](../image.lm2#L69145):**
+**Форма вызова [`stbir_set_input_subrect`](../image.lm2#L78219):**
 
 ```lm2
 image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
@@ -4675,16 +4905,18 @@ image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `non_pma_alpha_speed_over_quality` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize , int non_pma_alpha_speed_over_quality )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L69157):**
+**Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L78023):**
 
 ```lm2
 image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
@@ -4704,19 +4936,21 @@ image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `subx` | `int` | — |
 | `suby` | `int` | — |
 | `subw` | `int` | — |
 | `subh` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_output_pixel_subrect`](../image.lm2#L69205):**
+**Форма вызова [`stbir_set_output_pixel_subrect`](../image.lm2#L78071):**
 
 ```lm2
 image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -4736,17 +4970,17 @@ image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_cb` | `@c.stbir_input_callback` | — |
-| `output_cb` | `@c.stbir_output_callback` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_cb` | `@stbir_input_callback` | — |
+| `output_cb` | `@stbir_output_callback` | — |
 
 ```c
 STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_callback * input_cb , stbir_output_callback * output_cb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_set_pixel_callbacks`](../image.lm2#L69280):**
+**Форма вызова [`stbir_set_pixel_callbacks`](../image.lm2#L78146):**
 
 ```lm2
 image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
@@ -4766,17 +5000,19 @@ image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_pixel_layout` | `c.stbir_pixel_layout` | — |
-| `output_pixel_layout` | `c.stbir_pixel_layout` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_pixel_layout` | `stbir_pixel_layout` | — |
+| `output_pixel_layout` | `stbir_pixel_layout` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layout input_pixel_layout , stbir_pixel_layout output_pixel_layout )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_pixel_layouts`](../image.lm2#L69127):**
+**Форма вызова [`stbir_set_pixel_layouts`](../image.lm2#L78201):**
 
 ```lm2
 image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
@@ -4796,19 +5032,21 @@ image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `subx` | `int` | — |
 | `suby` | `int` | — |
 | `subw` | `int` | — |
 | `subh` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbir_set_pixel_subrect`](../image.lm2#L69214):**
+**Форма вызова [`stbir_set_pixel_subrect`](../image.lm2#L78080):**
 
 ```lm2
 image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -4828,16 +5066,16 @@ image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `user_data` | `@` | — |
 
 ```c
 STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbir_set_user_data`](../image.lm2#L69225):**
+**Форма вызова [`stbir_set_user_data`](../image.lm2#L78091):**
 
 ```lm2
 image\stb\stbir_set_user_data(input_resize input_user_data)
@@ -4859,15 +5097,17 @@ image\stb\stbir_set_user_data(input_resize input_user_data)
 |---|---|---|
 | `buffer` | `@char` | — |
 | `bufferlen` | `size_t` | — |
-| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
+| `input` | `const_wchar_t_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbiw_convert_wchar_to_utf8`](../image.lm2#L70174):**
+**Форма вызова [`stbiw_convert_wchar_to_utf8`](../image.lm2#L78280):**
 
 ```lm2
 image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
@@ -4887,19 +5127,19 @@ image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
+| `context` | `@stbrp_context` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `nodes` | `@c.stbrp_node` | — |
+| `nodes` | `@stbrp_node` | — |
 | `num_nodes` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int height , stbrp_node * nodes , int num_nodes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbrp_init_target`](../image.lm2#L69660):**
+**Форма вызова [`stbrp_init_target`](../image.lm2#L78933):**
 
 ```lm2
 image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
@@ -4919,9 +5159,11 @@ image\stb\stbrp_init_target(input_context input_width input_height input_nodes i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `context` | `@stbrp_context` | — |
+| `rects` | `@stbrp_rect` | — |
 | `num_rects` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , int num_rects )
@@ -4929,9 +5171,9 @@ STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , 
 
 В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbrp_pack_rects`](../image.lm2#L69675):**
+**Форма вызова [`stbrp_pack_rects`](../image.lm2#L78948):**
 
 ```lm2
 image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
@@ -4949,7 +5191,7 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
+| `context` | `@stbrp_context` | — |
 | `allow_out_of_mem` | `int` | — |
 
 ```c
@@ -4970,9 +5212,9 @@ function "shutdown" нет. memory 'nodes' должна оставаться д�
 
 Если вы сделаете #2, то будет использоваться неквантованный алгоритм, но у алгоритма может не хватить временной memory, и он не сможет упаковать некоторые прямоугольники.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbrp_setup_allow_out_of_mem`](../image.lm2#L69631):**
+**Форма вызова [`stbrp_setup_allow_out_of_mem`](../image.lm2#L78904):**
 
 ```lm2
 image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
@@ -4990,7 +5232,7 @@ image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
+| `context` | `@stbrp_context` | — |
 | `heuristic` | `int` | — |
 
 ```c
@@ -4999,9 +5241,9 @@ STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
 
 При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbrp_setup_heuristic`](../image.lm2#L69643):**
+**Форма вызова [`stbrp_setup_heuristic`](../image.lm2#L78916):**
 
 ```lm2
 image\stb\stbrp_setup_heuristic(input_context input_heuristic)
@@ -5026,9 +5268,9 @@ image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 extern void stbsp_set_separators ( char comma , char period )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbsp_set_separators`](../text.lm2#L8245):**
+**Форма вызова [`stbsp_set_separators`](../text.lm2#L9506):**
 
 ```lm2
 text\stb\stbsp_set_separators(input_comma input_period)
@@ -5050,16 +5292,18 @@ text\stb\stbsp_set_separators(input_comma input_period)
 |---|---|---|
 | `buf` | `@char` | — |
 | `count` | `int` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `stbsp_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5076,16 +5320,18 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `@char` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `stbsp_sprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5103,16 +5349,18 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 |---|---|---|
 | `buf` | `@char` | — |
 | `count` | `int` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list va )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbsp_vsnprintf`](../text.lm2#L8293):**
+**Форма вызова [`stbsp_vsnprintf`](../text.lm2#L9554):**
 
 ```lm2
 text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
@@ -5133,16 +5381,18 @@ text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `@char` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbsp_vsprintf`](../text.lm2#L8277):**
+**Форма вызова [`stbsp_vsprintf`](../text.lm2#L9538):**
 
 ```lm2
 text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
@@ -5162,19 +5412,21 @@ text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `@c.STBSP_SPRINTFCB` | — |
+| `callback` | `@STBSP_SPRINTFCB` | — |
 | `user` | `@` | — |
 | `buf` | `@char` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * buf , char const * fmt , va_list va )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbsp_vsprintfcb`](../text.lm2#L8263):**
+**Форма вызова [`stbsp_vsprintfcb`](../text.lm2#L9524):**
 
 ```lm2
 text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
@@ -5194,16 +5446,16 @@ text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `act` | `c.lmx_base_stb_enum_stbte_action_dc1e748446` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `act` | `enum_stbte_action` | — |
 
 ```c
 extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_action`](../image.lm2#L69686):**
+**Форма вызова [`stbte_action`](../image.lm2#L78979):**
 
 ```lm2
 image\stb\stbte_action(input_tm input_act)
@@ -5223,7 +5475,7 @@ image\stb\stbte_action(input_tm input_act)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
@@ -5231,9 +5483,9 @@ extern void stbte_clear_map ( stbte_tilemap * tm )
 
 устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_clear_map`](../image.lm2#L70390):**
+**Форма вызова [`stbte_clear_map`](../image.lm2#L79664):**
 
 ```lm2
 image\stb\stbte_clear_map(input_tm)
@@ -5258,6 +5510,8 @@ image\stb\stbte_clear_map(input_tm)
 | `spacing_y` | `int` | — |
 | `max_tiles` | `int` | — |
 
+**Тип результата LMX:** `@stbte_tilemap`.
+
 ```c
 extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers , int spacing_x , int spacing_y , int max_tiles )
 ```
@@ -5266,9 +5520,9 @@ extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers
 
 создание
 
-**Native result:** `stbte_tilemap *`.
+**Нативный результат:** `stbte_tilemap *`.
 
-**Форма вызова [`stbte_create_map`](../image.lm2#L68070):**
+**Форма вызова [`stbte_create_map`](../image.lm2#L77320):**
 
 ```lm2
 image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -5286,10 +5540,10 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `id` | `c.lmx_base_stb_unsigned_short_a87f2775c6` | — |
-| `layermask` | `unsigned` | — |
-| `category` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `id` | `ushort` | — |
+| `layermask` | `uint` | — |
+| `category` | `const_char_ptr` | — |
 
 ```c
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
@@ -5299,9 +5553,9 @@ extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigne
 
 Если недостаточно memory, возвращается NULL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_define_tile`](../image.lm2#L69725):**
+**Форма вызова [`stbte_define_tile`](../image.lm2#L79238):**
 
 ```lm2
 image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -5319,7 +5573,7 @@ image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 
 ```c
 extern void stbte_draw ( stbte_tilemap * tm )
@@ -5331,9 +5585,9 @@ extern void stbte_draw ( stbte_tilemap * tm )
 
 каждый frame
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_draw`](../image.lm2#L70396):**
+**Форма вызова [`stbte_draw`](../image.lm2#L79670):**
 
 ```lm2
 image\stb\stbte_draw(input_tm)
@@ -5351,7 +5605,7 @@ image\stb\stbte_draw(input_tm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `max_x` | `@int` | — |
 | `max_y` | `@int` | — |
 
@@ -5365,9 +5619,9 @@ extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_
 
 format файла редактора не существует. Вам придется сохранять и загружать данные самостоятельно с помощью следующих function. Вы также можете использовать эти function для получения данных для непосредственной генерации уровней в игровом format. (Но сначала обязательно сохраните! Вы также можете периодически выполнять автоматическое сохранение во временный файл и т. д. и т. п.)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_get_dimensions`](../image.lm2#L69965):**
+**Форма вызова [`stbte_get_dimensions`](../image.lm2#L79207):**
 
 ```lm2
 image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -5385,7 +5639,7 @@ image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `destx` | `@int` | — |
@@ -5397,9 +5651,9 @@ extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , 
 
 получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_get_link`](../image.lm2#L69951):**
+**Форма вызова [`stbte_get_link`](../image.lm2#L79193):**
 
 ```lm2
 image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
@@ -5417,9 +5671,11 @@ image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
@@ -5427,9 +5683,9 @@ extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
 
 возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`stbte_get_properties`](../image.lm2#L69807):**
+**Форма вызова [`stbte_get_properties`](../image.lm2#L79035):**
 
 ```lm2
 image\stb\stbte_get_properties(input_tm input_x input_y)
@@ -5447,9 +5703,11 @@ image\stb\stbte_get_properties(input_tm input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**Тип результата LMX:** `@short`.
 
 ```c
 extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
@@ -5457,9 +5715,9 @@ extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
 
 получить размеры уровня, так как пользователь может их менять
 
-**Native result:** `short *`.
+**Нативный результат:** `short *`.
 
-**Форма вызова [`stbte_get_tile`](../image.lm2#L69792):**
+**Форма вызова [`stbte_get_tile`](../image.lm2#L79049):**
 
 ```lm2
 image\stb\stbte_get_tile(input_tm input_x input_y)
@@ -5477,7 +5735,7 @@ image\stb\stbte_get_tile(input_tm input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `right` | `int` | — |
@@ -5489,9 +5747,9 @@ image\stb\stbte_get_tile(input_tm input_x input_y)
 extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right , int down , int shifted , int scrollkey )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_mouse_button`](../image.lm2#L69932):**
+**Форма вызова [`stbte_mouse_button`](../image.lm2#L79155):**
 
 ```lm2
 image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
@@ -5511,7 +5769,7 @@ image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `shifted` | `int` | — |
@@ -5523,9 +5781,9 @@ extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted 
 
 в противном случае подключите их явно:
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_mouse_move`](../image.lm2#L69911):**
+**Форма вызова [`stbte_mouse_move`](../image.lm2#L79134):**
 
 ```lm2
 image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
@@ -5543,8 +5801,8 @@ image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollke
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `sdl_event` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `sdl_event` | `const_void_ptr` | — |
 | `xscale` | `float` | — |
 | `yscale` | `float` | — |
 | `xoffset` | `int` | — |
@@ -5561,9 +5819,9 @@ extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , floa
 если вы используете SDL, вызовите следующую function для SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
 . Преобразование позволяет масштабировать координаты мыши SDL до координат stb_tilemap_editor.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_mouse_sdl`](../image.lm2#L69706):**
+**Форма вызова [`stbte_mouse_sdl`](../image.lm2#L78968):**
 
 ```lm2
 image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -5581,7 +5839,7 @@ image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `vscroll` | `int` | — |
@@ -5590,9 +5848,9 @@ image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale inp
 extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_mouse_wheel`](../image.lm2#L69822):**
+**Форма вызова [`stbte_mouse_wheel`](../image.lm2#L79064):**
 
 ```lm2
 image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
@@ -5612,8 +5870,8 @@ image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `id` | `c.short` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `id` | `short` | — |
 
 ```c
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
@@ -5625,9 +5883,9 @@ extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 
 необязательно
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_background_tile`](../image.lm2#L69737):**
+**Форма вызова [`stbte_set_background_tile`](../image.lm2#L79219):**
 
 ```lm2
 image\stb\stbte_set_background_tile(input_tm input_id)
@@ -5645,7 +5903,7 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `max_x` | `int` | — |
 | `max_y` | `int` | — |
 
@@ -5655,9 +5913,9 @@ extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
 
 возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_dimensions`](../image.lm2#L69778):**
+**Форма вызова [`stbte_set_dimensions`](../image.lm2#L79020):**
 
 ```lm2
 image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
@@ -5686,9 +5944,9 @@ extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
 
 вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_display`](../image.lm2#L68138):**
+**Форма вызова [`stbte_set_display`](../image.lm2#L77388):**
 
 ```lm2
 image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
@@ -5706,9 +5964,9 @@ image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `layer` | `int` | — |
-| `layername` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `layername` | `const_char_ptr` | — |
 
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
@@ -5716,9 +5974,9 @@ extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * 
 
 вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_layername`](../image.lm2#L69763):**
+**Форма вызова [`stbte_set_layername`](../image.lm2#L79005):**
 
 ```lm2
 image\stb\stbte_set_layername(input_tm input_layer input_layername)
@@ -5736,7 +5994,7 @@ image\stb\stbte_set_layername(input_tm input_layer input_layername)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `destx` | `int` | — |
@@ -5748,9 +6006,9 @@ extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , in
 
 установите значение n-го слота плитки в координатах x,y
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_link`](../image.lm2#L69894):**
+**Форма вызова [`stbte_set_link`](../image.lm2#L79117):**
 
 ```lm2
 image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
@@ -5768,7 +6026,7 @@ image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `n` | `int` | — |
@@ -5780,9 +6038,9 @@ extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , fl
 
 плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_property`](../image.lm2#L69859):**
+**Форма вызова [`stbte_set_property`](../image.lm2#L79082):**
 
 ```lm2
 image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
@@ -5809,9 +6067,9 @@ extern void stbte_set_sidewidths ( int left , int right )
 
 выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_sidewidths`](../image.lm2#L68050):**
+**Форма вызова [`stbte_set_sidewidths`](../image.lm2#L77300):**
 
 ```lm2
 image\stb\stbte_set_sidewidths(input_left input_right)
@@ -5829,7 +6087,7 @@ image\stb\stbte_set_sidewidths(input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `spacing_x` | `int` | — |
 | `spacing_y` | `int` | — |
 | `palette_spacing_x` | `int` | — |
@@ -5841,9 +6099,9 @@ extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing
 
 вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_spacing`](../image.lm2#L69877):**
+**Форма вызова [`stbte_set_spacing`](../image.lm2#L79100):**
 
 ```lm2
 image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
@@ -5861,11 +6119,11 @@ image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palet
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `layer` | `int` | — |
-| `tile` | `c.lmx_base_stb_signed_short_1caa53896c` | — |
+| `tile` | `short` | — |
 
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
@@ -5873,9 +6131,9 @@ extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , si
 
 очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_set_tile`](../image.lm2#L69841):**
+**Форма вызова [`stbte_set_tile`](../image.lm2#L79174):**
 
 ```lm2
 image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
@@ -5893,16 +6151,16 @@ image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `time_in_seconds_since_last_frame` | `float` | — |
 
 ```c
 extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_frame )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbte_tick`](../image.lm2#L69748):**
+**Форма вызова [`stbte_tick`](../image.lm2#L78990):**
 
 ```lm2
 image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
@@ -5922,23 +6180,25 @@ image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `data` | `const_uchar_ptr` | — |
 | `offset` | `int` | Расположение font (для обычного .ttf используйте offset=0) |
 | `pixel_height` | `float` | Высота font в pixels |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `pixels` | `@uchar` | — |
 | `pw` | `int` | — |
 | `ph` | `int` | Bitmap для заполнения |
 | `first_char` | `int` | — |
 | `num_chars` | `int` | Characters для bake |
-| `chardata` | `@c.stbtt_bakedchar` | — |
+| `chardata` | `@stbtt_bakedchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , float pixel_height , unsigned char * pixels , int pw , int ph , int first_char , int num_chars , stbtt_bakedchar * chardata )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_BakeFontBitmap`](../text.lm2#L2536):**
+**Форма вызова [`stbtt_BakeFontBitmap`](../text.lm2#L1838):**
 
 ```lm2
 text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
@@ -5956,18 +6216,20 @@ text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `s1` | `const_char_ptr` | — |
 | `len1` | `int` | — |
-| `s2` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `s2` | `const_char_ptr` | — |
 | `len2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , const char * s2 , int len2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1600):**
+**Форма вызова [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1759):**
 
 ```lm2
 text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
@@ -5987,8 +6249,10 @@ text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `unicode_codepoint` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_codepoint )
@@ -6000,9 +6264,9 @@ STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_c
 
 CHARACTER TO GLYPH-INDEX CONVERSION
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_FindGlyphIndex`](../text.lm2#L2030):**
+**Форма вызова [`stbtt_FindGlyphIndex`](../text.lm2#L2096):**
 
 ```lm2
 text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
@@ -6020,9 +6284,11 @@ text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
-| `name` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `fontdata` | `const_uchar_ptr` | — |
+| `name` | `const_char_ptr` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const char * name , int flags )
@@ -6060,9 +6326,9 @@ stbtt_FindMatchingFont() будет использовать *чувствите
 stbtt_GetFontNameString() , что позволит вам самостоятельно получить любые string из файла и выполнить их собственные сравнения.
 Сначала вам нужно было вызвать stbtt_InitFont().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_FindMatchingFont`](../text.lm2#L2494):**
+**Форма вызова [`stbtt_FindMatchingFont`](../text.lm2#L1777):**
 
 ```lm2
 text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
@@ -6080,8 +6346,10 @@ text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `gl` | `int` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int gl )
@@ -6089,9 +6357,9 @@ STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int g
 
 освобождает данные, выделенные выше
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_FindSVGDoc`](../text.lm2#L2004):**
+**Форма вызова [`stbtt_FindSVGDoc`](../text.lm2#L2070):**
 
 ```lm2
 text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
@@ -6109,7 +6377,7 @@ text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `bitmap` | `@uchar` | — |
 | `userdata` | `@` | — |
 
 ```c
@@ -6122,9 +6390,9 @@ STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
 
 BITMAP RENDERING
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_FreeBitmap`](../text.lm2#L2567):**
+**Форма вызова [`stbtt_FreeBitmap`](../text.lm2#L2904):**
 
 ```lm2
 text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
@@ -6142,16 +6410,16 @@ text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `bitmap` | `@uchar` | — |
 | `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_FreeSDF`](../text.lm2#L2573):**
+**Форма вызова [`stbtt_FreeSDF`](../text.lm2#L2910):**
 
 ```lm2
 text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
@@ -6171,8 +6439,8 @@ text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `vertices` | `@c.stbtt_vertex` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `vertices` | `@stbtt_vertex` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
@@ -6182,9 +6450,9 @@ STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * ve
 
 Форма представляет собой серию контуров. Каждый из них начинается с STBTT_moveto, затем состоит из серии смешанных сегментов STBTT_lineto и STBTT_curveto. Lineto рисует линию от предыдущей конечной точки до ее x,y; кривая to рисует квадратичную кривую Безье от предыдущей конечной точки до ее x,y, используя cx,cy в качестве контрольной точки Безье.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_FreeShape`](../text.lm2#L2328):**
+**Форма вызова [`stbtt_FreeShape`](../text.lm2#L2516):**
 
 ```lm2
 text\font\stb\stbtt_FreeShape(input_info input_vertices)
@@ -6202,22 +6470,22 @@ text\font\stb\stbtt_FreeShape(input_info input_vertices)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chardata` | `c.lmx_base_stb_readonly_stbtt_bakedchar_a3b0f78236` | — |
+| `chardata` | `@const_stbtt_bakedchar` | — |
 | `pw` | `int` | — |
 | `ph` | `int` | Те же данные, что выше |
 | `char_index` | `int` | Character для отображения |
 | `xpos` | `@float` | — |
 | `ypos` | `@float` | Pointers на текущую позицию в пространстве screen pixels |
-| `q` | `@c.stbtt_aligned_quad` | Выход: quad для рисования |
+| `q` | `@stbtt_aligned_quad` | Выход: quad для рисования |
 | `opengl_fillrule` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int opengl_fillrule )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetBakedQuad`](../text.lm2#L1623):**
+**Форма вызова [`stbtt_GetBakedQuad`](../text.lm2#L1861):**
 
 ```lm2
 text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
@@ -6235,7 +6503,7 @@ text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `codepoint` | `int` | — |
@@ -6244,15 +6512,17 @@ text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_ind
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
 
+**Тип результата LMX:** `@uchar`.
+
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
 ```
 
 освобождает растровое изображение, расположенное ниже
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_GetCodepointBitmap`](../text.lm2#L1911):**
+**Форма вызова [`stbtt_GetCodepointBitmap`](../text.lm2#L1977):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
@@ -6270,7 +6540,7 @@ text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6285,9 +6555,9 @@ STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int c
 
 то же, что stbtt_MakeCodepointBitmapSubpixel, но выполняется предварительная фильтрация (см. stbtt_PackSetOversampling)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2081):**
+**Форма вызова [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2203):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6305,7 +6575,7 @@ text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6322,9 +6592,9 @@ STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font
 
 получить bbox растрового изображения, центрированный вокруг начала координат глифа; поэтому ширина растрового изображения равна ix1-ix0, высота — iy1-iy0, а место для размещения растрового изображения в левом верхнем углу — (leftSideBearing*scale,iy0). (Обратите внимание, что растровое изображение использует y-увеличение вниз, а фигура использует y-увеличение вверх, поэтому CodepointBitmapBox и CodepointBox инвертируются.)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2133):**
+**Форма вызова [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2153):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6342,7 +6612,7 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `shift_x` | `float` | — |
@@ -6353,6 +6623,8 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
 
+**Тип результата LMX:** `@uchar`.
+
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
 ```
@@ -6361,9 +6633,9 @@ STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinf
 
 xoff/yoff — это offset в пикселях от начала координат глифа до верхнего левого угла растрового изображения.
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1859):**
+**Форма вызова [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1925):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
@@ -6381,12 +6653,14 @@ text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
 | `y1` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoint , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6394,9 +6668,9 @@ STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoin
 
 дополнительная сумма для добавления к значению 'advance' между ch1 и ch2
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetCodepointBox`](../text.lm2#L2210):**
+**Форма вызова [`stbtt_GetCodepointBox`](../text.lm2#L2321):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
@@ -6414,7 +6688,7 @@ text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `advanceWidth` | `@int` | — |
 | `leftSideBearing` | `@int` | — |
@@ -6427,9 +6701,9 @@ STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int co
 
 Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetCodepointHMetrics`](../text.lm2#L2245):**
+**Форма вызова [`stbtt_GetCodepointHMetrics`](../text.lm2#L2271):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
@@ -6447,9 +6721,11 @@ text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `ch1` | `int` | — |
 | `ch2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int ch1 , int ch2 )
@@ -6457,9 +6733,9 @@ STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int 
 
 leftSideBearing — это offset от текущего горизонтального положения до левого края символа. advanceWidth — это offset от текущего горизонтального положения до следующего горизонтального положения. Они выражаются в немасштабированных координатах.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2176):**
+**Форма вызова [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2242):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
@@ -6477,24 +6753,26 @@ text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale` | `float` | — |
 | `codepoint` | `int` | — |
 | `padding` | `int` | — |
-| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `onedge_value` | `uchar` | — |
 | `pixel_dist_scale` | `float` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
 
+**Тип результата LMX:** `@uchar`.
+
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , float scale , int codepoint , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_GetCodepointSDF`](../text.lm2#L1963):**
+**Форма вызова [`stbtt_GetCodepointSDF`](../text.lm2#L2029):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
@@ -6514,17 +6792,19 @@ text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `unicode_codepoint` | `int` | — |
-| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `svg` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_codepoint , const char * * svg )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetCodepointSVG`](../text.lm2#L2057):**
+**Форма вызова [`stbtt_GetCodepointSVG`](../text.lm2#L2123):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
@@ -6544,9 +6824,11 @@ text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `unicode_codepoint` | `int` | — |
-| `vertices` | `@@c.stbtt_vertex` | — |
+| `vertices` | `@@stbtt_vertex` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicode_codepoint , stbtt_vertex * * vertices )
@@ -6554,9 +6836,9 @@ STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicod
 
 возвращает ненулевое значение, если для этого глифа ничего не нарисовано
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetCodepointShape`](../text.lm2#L2302):**
+**Форма вызова [`stbtt_GetCodepointShape`](../text.lm2#L2368):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
@@ -6574,7 +6856,7 @@ text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
@@ -6588,9 +6870,9 @@ STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0
 
 Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetFontBoundingBox`](../text.lm2#L2450):**
+**Форма вызова [`stbtt_GetFontBoundingBox`](../text.lm2#L2490):**
 
 ```lm2
 text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
@@ -6608,7 +6890,7 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `vertTypoAscender` | `@int` | — |
 | `vertTypoDescender` | `@int` | — |
 | `vertTypoLineGap` | `@int` | — |
@@ -6619,9 +6901,9 @@ STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertT
 
 восхождение — это координата над базовой линией, на которую простирается шрифт; спуск — это координата ниже базовой линии, на которую расширяется шрифт (т. е. обычно она отрицательна) lineGap — это расстояние между спуском одной строки и подъемом следующей строки... поэтому вам следует увеличить вертикальное положение на "*ascent - *descent + *lineGap", они выражены в немасштабированных координатах, поэтому вы должны умножить на коэффициент масштабирования для данного размера
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetFontHMetrics`](../text.lm2#L2431):**
+**Форма вызова [`stbtt_GetFontHMetrics`](../text.lm2#L2471):**
 
 ```lm2
 text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
@@ -6639,9 +6921,11 @@ text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vert
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `output_buffer` | `@char` | — |
 | `output_buffer_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * output_buffer , size_t output_buffer_len )
@@ -6653,9 +6937,9 @@ STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * ou
 https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
 http://www.microsoft.com/typography/otspec/name.htm
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetFontNameDefault`](../text.lm2#L2344):**
+**Форма вызова [`stbtt_GetFontNameDefault`](../text.lm2#L2384):**
 
 ```lm2
 text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
@@ -6673,12 +6957,14 @@ text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_outp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `length` | `@int` | — |
 | `platformID` | `int` | — |
 | `encodingID` | `int` | — |
 | `languageID` | `int` | — |
 | `nameID` | `int` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , int * length , int platformID , int encodingID , int languageID , int nameID )
@@ -6686,9 +6972,9 @@ STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , i
 
 возвращает 1/0 , идентична ли первая string, интерпретируемая как utf8, второй string, интерпретируемой как utf16 с прямым порядком байтов... полезно для string из следующей функции
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`stbtt_GetFontNameString`](../text.lm2#L2366):**
+**Форма вызова [`stbtt_GetFontNameString`](../text.lm2#L2406):**
 
 ```lm2
 text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
@@ -6706,8 +6992,10 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `data` | `const_uchar_ptr` | — |
 | `index` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int index )
@@ -6715,9 +7003,9 @@ STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int ind
 
 Эта function определит количество шрифтов в файле шрифтов. Файлы коллекции TrueType (.ttc) могут содержать несколько шрифтов, а файлы шрифтов TrueType (.ttf) содержат только один шрифт. Количество шрифтов можно использовать для индексации с помощью предыдущей function, где index находится в диапазоне от нуля до одного меньше, чем общее количество шрифтов. В случае возникновения ошибки возвращается -1.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetFontOffsetForIndex`](../text.lm2#L2510):**
+**Форма вызова [`stbtt_GetFontOffsetForIndex`](../text.lm2#L1793):**
 
 ```lm2
 text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
@@ -6735,9 +7023,11 @@ text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `position` | `@int` | — |
 | `thickness` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int * position , int * thickness )
@@ -6745,9 +7035,9 @@ STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int 
 
 ограничивающая рамка вокруг всех возможных символов
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2381):**
+**Форма вызова [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2421):**
 
 ```lm2
 text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
@@ -6765,7 +7055,7 @@ text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `ascent` | `@int` | — |
 | `descent` | `@int` | — |
 | `lineGap` | `@int` | — |
@@ -6776,9 +7066,9 @@ STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascen
 
 вычисляет коэффициент масштабирования для создания шрифта, размер EM которого сопоставлен с высотой 'pixels'. Вероятно, это то, что вычисляют традиционные API, но я не уверен.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetFontVMetrics`](../text.lm2#L2398):**
+**Форма вызова [`stbtt_GetFontVMetrics`](../text.lm2#L2438):**
 
 ```lm2
 text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
@@ -6796,18 +7086,20 @@ text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `typoAscent` | `@int` | — |
 | `typoDescent` | `@int` | — |
 | `typoLineGap` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typoAscent , int * typoDescent , int * typoLineGap )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2413):**
+**Форма вызова [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2453):**
 
 ```lm2
 text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
@@ -6827,7 +7119,7 @@ text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `glyph` | `int` | — |
@@ -6835,6 +7127,8 @@ text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDes
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int glyph , int * width , int * height , int * xoff , int * yoff )
@@ -6844,9 +7138,9 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , f
 
 Следующие function эквивалентны вышеуказанным function, но работают с index глифов вместо кодовых точек Unicode (для эффективности)
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_GetGlyphBitmap`](../text.lm2#L1935):**
+**Форма вызова [`stbtt_GetGlyphBitmap`](../text.lm2#L2001):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
@@ -6864,7 +7158,7 @@ text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `glyph` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6877,9 +7171,9 @@ text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_
 STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2103):**
+**Форма вызова [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2225):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6899,7 +7193,7 @@ text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `glyph` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6914,9 +7208,9 @@ text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input
 STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2159):**
+**Форма вызова [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2179):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6936,7 +7230,7 @@ text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `shift_x` | `float` | — |
@@ -6947,13 +7241,15 @@ text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
 
+**Тип результата LMX:** `@uchar`.
+
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int glyph , int * width , int * height , int * xoff , int * yoff )
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1886):**
+**Форма вызова [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1952):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
@@ -6973,20 +7269,22 @@ text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
 | `y1` | `@int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index , int * x0 , int * y0 , int * x1 , int * y1 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetGlyphBox`](../text.lm2#L2229):**
+**Форма вызова [`stbtt_GetGlyphBox`](../text.lm2#L2340):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
@@ -7006,7 +7304,7 @@ text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
 | `advanceWidth` | `@int` | — |
 | `leftSideBearing` | `@int` | — |
@@ -7017,9 +7315,9 @@ STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_
 
 Получает ограничивающую рамку видимой части глифа в немасштабированных координатах.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetGlyphHMetrics`](../text.lm2#L2274):**
+**Форма вызова [`stbtt_GetGlyphHMetrics`](../text.lm2#L2300):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
@@ -7037,17 +7335,19 @@ text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceW
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph1` | `int` | — |
 | `glyph2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyph1 , int glyph2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2189):**
+**Форма вызова [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2255):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
@@ -7067,16 +7367,18 @@ text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale` | `float` | — |
 | `glyph` | `int` | — |
 | `padding` | `int` | — |
-| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `onedge_value` | `uchar` | — |
 | `pixel_dist_scale` | `float` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , float scale , int glyph , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -7084,9 +7386,9 @@ STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , floa
 
 освобождает растровое изображение SDF, расположенное ниже
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`stbtt_GetGlyphSDF`](../text.lm2#L1991):**
+**Форма вызова [`stbtt_GetGlyphSDF`](../text.lm2#L2057):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
@@ -7104,17 +7406,19 @@ text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `gl` | `int` | — |
-| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `svg` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const char * * svg )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetGlyphSVG`](../text.lm2#L2044):**
+**Форма вызова [`stbtt_GetGlyphSVG`](../text.lm2#L2110):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
@@ -7134,17 +7438,19 @@ text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
-| `vertices` | `@@c.stbtt_vertex` | — |
+| `vertices` | `@@stbtt_vertex` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_index , stbtt_vertex * * vertices )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetGlyphShape`](../text.lm2#L2288):**
+**Форма вызова [`stbtt_GetGlyphShape`](../text.lm2#L2354):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
@@ -7164,7 +7470,7 @@ text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
 | `advanceHeight` | `@int` | — |
 | `topSideBearing` | `@int` | — |
@@ -7173,9 +7479,9 @@ text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceHeight , int * topSideBearing )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetGlyphVMetrics`](../text.lm2#L2259):**
+**Форма вызова [`stbtt_GetGlyphVMetrics`](../text.lm2#L2285):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
@@ -7195,17 +7501,19 @@ text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceH
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `table` | `@c.stbtt_kerningentry` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `table` | `@stbtt_kerningentry` | — |
 | `table_length` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kerningentry * table , int table_length )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetKerningTable`](../text.lm2#L2316):**
+**Форма вызова [`stbtt_GetKerningTable`](../text.lm2#L2504):**
 
 ```lm2
 text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
@@ -7225,15 +7533,17 @@ text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetKerningTableLength`](../text.lm2#L1573):**
+**Форма вызова [`stbtt_GetKerningTableLength`](../text.lm2#L2920):**
 
 ```lm2
 text\font\stb\stbtt_GetKerningTableLength(input_info)
@@ -7253,7 +7563,9 @@ text\font\stb\stbtt_GetKerningTableLength(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `data` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
@@ -7263,9 +7575,9 @@ STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
 
 FONT LOADING
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_GetNumberOfFonts`](../text.lm2#L1584):**
+**Форма вызова [`stbtt_GetNumberOfFonts`](../text.lm2#L1743):**
 
 ```lm2
 text\font\stb\stbtt_GetNumberOfFonts(input_data)
@@ -7283,13 +7595,13 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chardata` | `c.lmx_base_stb_readonly_stbtt_packedchar_f885680d42` | — |
+| `chardata` | `@const_stbtt_packedchar` | — |
 | `pw` | `int` | — |
 | `ph` | `int` | Те же данные, что выше |
 | `char_index` | `int` | Character для отображения |
 | `xpos` | `@float` | — |
 | `ypos` | `@float` | Pointers на текущую позицию в пространстве screen pixels |
-| `q` | `@c.stbtt_aligned_quad` | Выход: quad для рисования |
+| `q` | `@stbtt_aligned_quad` | Выход: quad для рисования |
 | `align_to_integer` | `int` | — |
 
 ```c
@@ -7298,9 +7610,9 @@ STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw 
 
 Если пропустить != 0, это указывает stb_truetype пропустить любые кодовые точки, для которых нет соответствующего глифа. Если Skip=0, что является значением по умолчанию, то кодовые точки без глифа получают глиф "missing character" шрифта, который по соглашению обычно представляет собой пустое поле.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetPackedQuad`](../text.lm2#L2476):**
+**Форма вызова [`stbtt_GetPackedQuad`](../text.lm2#L2714):**
 
 ```lm2
 text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
@@ -7318,7 +7630,7 @@ text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `fontdata` | `const_uchar_ptr` | — |
 | `index` | `int` | — |
 | `size` | `float` | — |
 | `ascent` | `@float` | — |
@@ -7329,9 +7641,9 @@ text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_in
 STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , int index , float size , float * ascent , float * descent , float * lineGap )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_GetScaledFontVMetrics`](../text.lm2#L2555):**
+**Форма вызова [`stbtt_GetScaledFontVMetrics`](../text.lm2#L1812):**
 
 ```lm2
 text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
@@ -7351,17 +7663,19 @@ text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.stbtt_fontinfo` | — |
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `info` | `@stbtt_fontinfo` | — |
+| `data` | `const_uchar_ptr` | — |
 | `offset` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * data , int offset )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_InitFont`](../text.lm2#L2619):**
+**Форма вызова [`stbtt_InitFont`](../text.lm2#L2760):**
 
 ```lm2
 text\font\stb\stbtt_InitFont(input_info input_data input_offset)
@@ -7381,16 +7695,18 @@ text\font\stb\stbtt_InitFont(input_info input_data input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_IsGlyphEmpty`](../text.lm2#L2015):**
+**Форма вызова [`stbtt_IsGlyphEmpty`](../text.lm2#L2081):**
 
 ```lm2
 text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
@@ -7410,8 +7726,8 @@ text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7425,9 +7741,9 @@ STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigne
 
 то же, что stbtt_GetCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_MakeCodepointBitmap`](../text.lm2#L1703):**
+**Форма вызова [`stbtt_MakeCodepointBitmap`](../text.lm2#L2666):**
 
 ```lm2
 text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
@@ -7445,8 +7761,8 @@ text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7462,9 +7778,9 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info ,
 
 то же самое, что stbtt_GetCodepointBitmap, но вы передаете в storage растровое изображение в виде 'output', с интервалом между строками 'out_stride' byte. растровое изображение обрезается до out_w/out_h bytes. Вызовите stbtt_GetCodepointBitmapBox, чтобы сначала получить информацию о ширине, высоте и расположении.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L1653):**
+**Форма вызова [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L2616):**
 
 ```lm2
 text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
@@ -7482,8 +7798,8 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7503,9 +7819,9 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo
 
 то же, что stbtt_MakeCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L1795):**
+**Форма вызова [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L2586):**
 
 ```lm2
 text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
@@ -7523,8 +7839,8 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7536,9 +7852,9 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output
 STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int glyph )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_MakeGlyphBitmap`](../text.lm2#L1725):**
+**Форма вызова [`stbtt_MakeGlyphBitmap`](../text.lm2#L2688):**
 
 ```lm2
 text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
@@ -7558,8 +7874,8 @@ text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7573,9 +7889,9 @@ text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_ou
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int glyph )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L1679):**
+**Форма вызова [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L2642):**
 
 ```lm2
 text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
@@ -7595,8 +7911,8 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7614,9 +7930,9 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w 
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int glyph )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L1760):**
+**Форма вызова [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L2551):**
 
 ```lm2
 text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
@@ -7636,21 +7952,23 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `pixels` | `@uchar` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride_in_bytes` | `int` | — |
 | `padding` | `int` | — |
 | `alloc_context` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixels , int width , int height , int stride_in_bytes , int padding , void * alloc_context )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_PackBegin`](../text.lm2#L2709):**
+**Форма вызова [`stbtt_PackBegin`](../text.lm2#L2876):**
 
 ```lm2
 text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
@@ -7670,7 +7988,7 @@ text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | — |
 
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
@@ -7680,9 +7998,9 @@ STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
 
 Возвращает 0 в случае неудачи и 1 в случае успеха.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_PackEnd`](../text.lm2#L2764):**
+**Форма вызова [`stbtt_PackEnd`](../text.lm2#L2933):**
 
 ```lm2
 text\font\stb\stbtt_PackEnd(input_spc)
@@ -7700,13 +8018,15 @@ text\font\stb\stbtt_PackEnd(input_spc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `fontdata` | `const_uchar_ptr` | — |
 | `font_index` | `int` | — |
 | `font_size` | `float` | — |
 | `first_unicode_char_in_range` | `int` | — |
 | `num_chars_in_range` | `int` | — |
-| `chardata_for_range` | `@c.stbtt_packedchar` | — |
+| `chardata_for_range` | `@stbtt_packedchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , float font_size , int first_unicode_char_in_range , int num_chars_in_range , stbtt_packedchar * chardata_for_range )
@@ -7714,9 +8034,9 @@ STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned ch
 
 Очищает context упаковки и освобождает всю memory.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_PackFontRange`](../text.lm2#L2687):**
+**Форма вызова [`stbtt_PackFontRange`](../text.lm2#L2783):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
@@ -7734,19 +8054,21 @@ text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `fontdata` | `const_uchar_ptr` | — |
 | `font_index` | `int` | — |
-| `ranges` | `@c.stbtt_pack_range` | — |
+| `ranges` | `@stbtt_pack_range` | — |
 | `num_ranges` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , stbtt_pack_range * ranges , int num_ranges )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_PackFontRanges`](../text.lm2#L2664):**
+**Форма вызова [`stbtt_PackFontRanges`](../text.lm2#L2801):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
@@ -7766,19 +8088,21 @@ text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `ranges` | `@c.stbtt_pack_range` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `ranges` | `@stbtt_pack_range` | — |
 | `num_ranges` | `int` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2637):**
+**Форма вызова [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2832):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
@@ -7798,17 +8122,17 @@ text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `rects` | `@stbrp_rect` | — |
 | `num_rects` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_rect * rects , int num_rects )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_PackFontRangesPackRects`](../text.lm2#L2735):**
+**Форма вызова [`stbtt_PackFontRangesPackRects`](../text.lm2#L2854):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
@@ -7828,19 +8152,21 @@ text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rect
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `ranges` | `@c.stbtt_pack_range` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `ranges` | `@stbtt_pack_range` | — |
 | `num_ranges` | `int` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2646):**
+**Форма вызова [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2841):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
@@ -7860,9 +8186,9 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ran
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `h_oversample` | `unsigned` | — |
-| `v_oversample` | `unsigned` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `h_oversample` | `uint` | — |
+| `v_oversample` | `uint` | — |
 
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
@@ -7870,9 +8196,9 @@ STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned i
 
 Создает растровые изображения символов из нескольких диапазонов символов, хранящихся в диапазонах. Обычно это создает более упакованное растровое изображение, чем несколько вызовов stbtt_PackFontRange. Обратите внимание, что вы можете вызывать это несколько раз в пределах одного PackBegin/PackEnd.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_PackSetOversampling`](../text.lm2#L2751):**
+**Форма вызова [`stbtt_PackSetOversampling`](../text.lm2#L2892):**
 
 ```lm2
 text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
@@ -7890,7 +8216,7 @@ text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_ove
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | — |
 | `skip` | `int` | — |
 
 ```c
@@ -7904,9 +8230,9 @@ STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , i
 
 Для использования с PackFontRangesGather и т. д. необходимо установить его перед вызовом PackFontRangesGatherRects.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2722):**
+**Форма вызова [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2814):**
 
 ```lm2
 text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
@@ -7924,9 +8250,9 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `@c.stbtt__bitmap` | 1-channel bitmap для рисования |
+| `result` | `@stbtt__bitmap` | 1-channel bitmap для рисования |
 | `flatness_in_pixels` | `float` | Допустимая ошибка curve в pixels |
-| `vertices` | `@c.stbtt_vertex` | Array vertices, определяющих shape |
+| `vertices` | `@stbtt_vertex` | Array vertices, определяющих shape |
 | `num_verts` | `int` | Число vertices в указанном выше array |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | Scale, применяемый к входным vertices |
@@ -7943,9 +8269,9 @@ STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixe
 
 растрировать фигуру с помощью квадратичного Безье в растровое изображение
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`stbtt_Rasterize`](../text.lm2#L2605):**
+**Форма вызова [`stbtt_Rasterize`](../text.lm2#L2746):**
 
 ```lm2
 text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
@@ -7963,8 +8289,10 @@ text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `pixels` | `float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , float pixels )
@@ -7972,9 +8300,9 @@ STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , 
 
 вычисляет коэффициент масштабирования для создания шрифта шириной 'pixels'. Ширина измеряется как расстояние от левого подшипника до правого подшипника.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1809):**
+**Форма вызова [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1875):**
 
 ```lm2
 text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
@@ -7992,8 +8320,10 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `pixels` | `float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float pixels )
@@ -8005,9 +8335,9 @@ STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float 
 
 CHARACTER PROPERTIES
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stbtt_ScaleForPixelHeight`](../text.lm2#L1818):**
+**Форма вызова [`stbtt_ScaleForPixelHeight`](../text.lm2#L1884):**
 
 ```lm2
 text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
@@ -8025,8 +8355,10 @@ text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `pixels` | `float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float pixels )
@@ -8034,9 +8366,9 @@ STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float p
 
 вычисляет коэффициент масштабирования для создания шрифта, высота "height" которого равна 'pixels'. Высота измеряется как расстояние от самого высокого верха до самого нижнего спускового устройства; другими словами, это эквивалентно вызову stbtt_GetFontVMetrics и вычислению: масштаб = пикселей / (подъем - спуск), поэтому, если вы предпочитаете измерять высоту только по подъему, используйте аналогичный расчет.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`stbtt_ScaleForPixelWidth`](../text.lm2#L1828):**
+**Форма вызова [`stbtt_ScaleForPixelWidth`](../text.lm2#L1894):**
 
 ```lm2
 text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
@@ -8054,8 +8386,10 @@ text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
-| `bounds` | `c.lmx_base_stb_float_2_3_d8b52270d5` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+| `bounds` | `float_array_2_by_3_parameter` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 3 ] )
@@ -8063,9 +8397,9 @@ STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 
 
 Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_get_bounds`](../image.lm2#L69979):**
+**Форма вызова [`stbvox_get_bounds`](../image.lm2#L79252):**
 
 ```lm2
 image\stb\stbvox_get_bounds(input_mm input_bounds)
@@ -8083,7 +8417,9 @@ image\stb\stbvox_get_bounds(input_mm input_bounds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**Тип результата LMX:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
@@ -8101,9 +8437,9 @@ STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 В режиме 1 и режиме 21 имеется два слота. Первый buffer должен быть в четыре раза больше второго buffer. Первый buffer содержит один атрибут vertex: 'attr_vertex', один 32-bit uint.
 Второй buffer содержит данные buffer texture (array битовых единиц 32), доступ к которым будет осуществляться через сэмплер, идентифицируемый STBVOX_UNIFORM_face_data.
 
-**Native result:** `STBVXDEC int`.
+**Нативный результат:** `STBVXDEC int`.
 
-**Форма вызова [`stbvox_get_buffer_count`](../image.lm2#L70409):**
+**Форма вызова [`stbvox_get_buffer_count`](../image.lm2#L79683):**
 
 ```lm2
 image\stb\stbvox_get_buffer_count(input_mm)
@@ -8121,8 +8457,10 @@ image\stb\stbvox_get_buffer_count(input_mm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `slot` | `int` | — |
+
+**Тип результата LMX:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot )
@@ -8130,9 +8468,9 @@ STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot
 
 Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
-**Native result:** `STBVXDEC int`.
+**Нативный результат:** `STBVXDEC int`.
 
-**Форма вызова [`stbvox_get_buffer_size_per_quad`](../image.lm2#L70037):**
+**Форма вызова [`stbvox_get_buffer_size_per_quad`](../image.lm2#L79310):**
 
 ```lm2
 image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -8150,15 +8488,17 @@ image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 
 Без аргументов.
 
+**Тип результата LMX:** `@STBVXDEC_char`.
+
 ```c
 STBVXDEC char * stbvox_get_fragment_shader ( void )
 ```
 
 Возвращает вершинный shader (в настоящее время только для GLSL).
 
-**Native result:** `STBVXDEC char *`.
+**Нативный результат:** `STBVXDEC char *`.
 
-**Форма вызова [`stbvox_get_fragment_shader`](../image.lm2#L70231):**
+**Форма вызова [`stbvox_get_fragment_shader`](../image.lm2#L79495):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader()
@@ -8176,15 +8516,17 @@ image\stb\stbvox_get_fragment_shader()
 
 Без аргументов.
 
+**Тип результата LMX:** `@STBVXDEC_char`.
+
 ```c
 STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 ```
 
 Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
 
-**Native result:** `STBVXDEC char *`.
+**Нативный результат:** `STBVXDEC char *`.
 
-**Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L70238):**
+**Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L79502):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -8202,7 +8544,9 @@ image\stb\stbvox_get_fragment_shader_alpha_only()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**Тип результата LMX:** `@STBVXDEC_stbvox_input_description`.
 
 ```c
 STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_maker * mm )
@@ -8210,9 +8554,9 @@ STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_m
 
 Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
-**Native result:** `STBVXDEC stbvox_input_description *`.
+**Нативный результат:** `STBVXDEC stbvox_input_description *`.
 
-**Форма вызова [`stbvox_get_input_description`](../image.lm2#L70428):**
+**Форма вызова [`stbvox_get_input_description`](../image.lm2#L79721):**
 
 ```lm2
 image\stb\stbvox_get_input_description(input_mm)
@@ -8230,8 +8574,10 @@ image\stb\stbvox_get_input_description(input_mm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `mesh` | `int` | — |
+
+**Тип результата LMX:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
@@ -8243,9 +8589,9 @@ STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 
 Как только вы закончите создание сетки в заданном buffer, рассмотрите следующие function:
 
-**Native result:** `STBVXDEC int`.
+**Нативный результат:** `STBVXDEC int`.
 
-**Форма вызова [`stbvox_get_quad_count`](../image.lm2#L70011):**
+**Форма вызова [`stbvox_get_quad_count`](../image.lm2#L79284):**
 
 ```lm2
 image\stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -8263,8 +8609,10 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
-| `transform` | `c.lmx_base_stb_float_3_3_ea399588b6` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+| `transform` | `float_array_3_by_3_parameter` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 3 ] [ 3 ] )
@@ -8272,9 +8620,9 @@ STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 
 
 Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_get_transform`](../image.lm2#L69995):**
+**Форма вызова [`stbvox_get_transform`](../image.lm2#L79268):**
 
 ```lm2
 image\stb\stbvox_get_transform(input_mm input_transform)
@@ -8292,16 +8640,18 @@ image\stb\stbvox_get_transform(input_mm input_transform)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@c.stbvox_uniform_info` | — |
+| `info` | `@stbvox_uniform_info` | — |
 | `uniform` | `int` | — |
+
+**Тип результата LMX:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform )
 ```
 
-**Native result:** `STBVXDEC int`.
+**Нативный результат:** `STBVXDEC int`.
 
-**Форма вызова [`stbvox_get_uniform_info`](../image.lm2#L70129):**
+**Форма вызова [`stbvox_get_uniform_info`](../image.lm2#L79402):**
 
 ```lm2
 image\stb\stbvox_get_uniform_info(input_info input_uniform)
@@ -8321,6 +8671,8 @@ image\stb\stbvox_get_uniform_info(input_info input_uniform)
 
 Без аргументов.
 
+**Тип результата LMX:** `@STBVXDEC_char`.
+
 ```c
 STBVXDEC char * stbvox_get_vertex_shader ( void )
 ```
@@ -8331,9 +8683,9 @@ STBVXDEC char * stbvox_get_vertex_shader ( void )
 
 RENDERING
 
-**Native result:** `STBVXDEC char *`.
+**Нативный результат:** `STBVXDEC char *`.
 
-**Форма вызова [`stbvox_get_vertex_shader`](../image.lm2#L70245):**
+**Форма вызова [`stbvox_get_vertex_shader`](../image.lm2#L79509):**
 
 ```lm2
 image\stb\stbvox_get_vertex_shader()
@@ -8351,7 +8703,9 @@ image\stb\stbvox_get_vertex_shader()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
@@ -8422,9 +8776,9 @@ MESHING
 
 Входные данные для этапа создания сетки описаны ниже.
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_init_mesh_maker`](../image.lm2#L70438):**
+**Форма вызова [`stbvox_init_mesh_maker`](../image.lm2#L79701):**
 
 ```lm2
 image\stb\stbvox_init_mesh_maker(input_mm)
@@ -8442,7 +8796,9 @@ image\stb\stbvox_init_mesh_maker(input_mm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**Тип результата LMX:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
@@ -8462,9 +8818,9 @@ STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 
 Верхние пределы зависят от режима, но все текущие method ограничены x1 < 127, y1 < 127, z1 < 255. Обратите внимание, что это не степени двойки; если вы хотите использовать фрагменты степени двойки (чтобы эффективно решать, в какой фрагмент попадает координата), вы ограничены максимум x1=64, y1=64, z1=128. Для классических миров в стиле Minecraft с ограниченной вертикальной протяженностью я рекомендую использовать один фрагмент на всю высоту, который ограничивает высоту блоками 255 (на один меньше, чем в Minecraft), и фрагментировать карту только по X и Y.
 
-**Native result:** `STBVXDEC int`.
+**Нативный результат:** `STBVXDEC int`.
 
-**Форма вызова [`stbvox_make_mesh`](../image.lm2#L70417):**
+**Форма вызова [`stbvox_make_mesh`](../image.lm2#L79691):**
 
 ```lm2
 image\stb\stbvox_make_mesh(input_mm)
@@ -8482,7 +8838,9 @@ image\stb\stbvox_make_mesh(input_mm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
@@ -8490,9 +8848,9 @@ STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 
 Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки. Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность. Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_reset_buffers`](../image.lm2#L70447):**
+**Форма вызова [`stbvox_reset_buffers`](../image.lm2#L79710):**
 
 ```lm2
 image\stb\stbvox_reset_buffers(input_mm)
@@ -8510,11 +8868,13 @@ image\stb\stbvox_reset_buffers(input_mm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `mesh` | `int` | — |
 | `slot` | `int` | — |
 | `buffer` | `@` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot , void * buffer , size_t len )
@@ -8522,9 +8882,9 @@ STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot ,
 
 Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_set_buffer`](../image.lm2#L70117):**
+**Форма вызова [`stbvox_set_buffer`](../image.lm2#L79390):**
 
 ```lm2
 image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
@@ -8542,8 +8902,10 @@ image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_le
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `mesh` | `int` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
@@ -8551,9 +8913,9 @@ STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
 
 Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_set_default_mesh`](../image.lm2#L70025):**
+**Форма вызова [`stbvox_set_default_mesh`](../image.lm2#L79298):**
 
 ```lm2
 image\stb\stbvox_set_default_mesh(input_mm input_mesh)
@@ -8571,7 +8933,7 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `x0` | `int` | — |
 | `y0` | `int` | — |
 | `z0` | `int` | — |
@@ -8579,15 +8941,17 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 | `y1` | `int` | — |
 | `z1` | `int` | — |
 
+**Тип результата LMX:** `STBVXDEC_void`.
+
 ```c
 STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 , int z0 , int x1 , int y1 , int z1 )
 ```
 
 Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_set_input_range`](../image.lm2#L70097):**
+**Форма вызова [`stbvox_set_input_range`](../image.lm2#L79370):**
 
 ```lm2
 image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
@@ -8605,9 +8969,11 @@ image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `x_stride_in_elements` | `int` | — |
 | `y_stride_in_elements` | `int` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in_elements , int y_stride_in_elements )
@@ -8617,9 +8983,9 @@ STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in
 
 Дополнительную документацию смотрите в описании stbvox_input_description ниже.
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_set_input_stride`](../image.lm2#L70054):**
+**Форма вызова [`stbvox_set_input_stride`](../image.lm2#L79327):**
 
 ```lm2
 image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -8637,10 +9003,12 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `z` | `int` | — |
+
+**Тип результата LMX:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int y , int z )
@@ -8653,9 +9021,9 @@ STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int
 Обратите внимание, что index buffer нет; данные, хранящиеся в buffer, должны отображаться в виде четырехугольников (например, с помощью GL_QUAD); Если ваш API не поддерживает четырехугольники, вы можете создать один index buffer, достаточно большой, чтобы отрисовать самый большой vertex buffer, и повторно использовать его для каждого рендеринга.
 (Обратите внимание, что если вы используете битовые index 32, вы будете использовать 24 byte пропускной способности на квадрат, что больше, чем byte 20 для данных сетки vertex/граней.)
 
-**Native result:** `STBVXDEC void`.
+**Нативный результат:** `STBVXDEC void`.
 
-**Форма вызова [`stbvox_set_mesh_coordinates`](../image.lm2#L70073):**
+**Форма вызова [`stbvox_set_mesh_coordinates`](../image.lm2#L79346):**
 
 ```lm2
 image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -8675,13 +9043,15 @@ image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 |---|---|---|
 | `n` | `int` | — |
 
+**Тип результата LMX:** `@char`.
+
 ```c
 char * strkey ( int n )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`strkey`](../image.lm2#L68079):**
+**Форма вызова [`strkey`](../image.lm2#L77329):**
 
 ```lm2
 image\stb\strkey(input_n)

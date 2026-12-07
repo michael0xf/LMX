@@ -13,10 +13,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rawData` | `c.lmx_graphics_tpng_readonly_uint8_t_6b56843431` | — |
-| `rawSize` | `c.uint32_t` | — |
-| `w` | `@c.uint32_t` | — |
-| `h` | `@c.uint32_t` | — |
+| `rawData` | `const_uint8_t_ptr` | — |
+| `rawSize` | `uint32_t` | — |
+| `w` | `@uint32_t` | — |
+| `h` | `@uint32_t` | — |
+
+**Тип результата LMX:** `@uint8_t`.
 
 ```c
 uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t * w , uint32_t * h )
@@ -24,9 +26,9 @@ uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t 
 
 Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
 
-**Native result:** `uint8_t *`.
+**Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`tpng_get_rgba`](../image.lm2#L73416):**
+**Форма вызова [`tpng_get_rgba`](../image.lm2#L83306):**
 
 ```lm2
 image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)

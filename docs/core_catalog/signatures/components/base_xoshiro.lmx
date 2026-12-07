@@ -3,23 +3,23 @@
 
 C99Signatures_base_xoshiro:
     Facades:
-        c99_gsl_rng_uniform :: random\xoshiro\ref_c_lmx_rng\rng_to_double
-        lmx_rng_jump :: random\xoshiro\ref_c_lmx_rng\rng_to_void
-        lmx_rng_jump_ce :: random\xoshiro\mixed_ref_c_lmx_rng_c_uint64_t_c_uint32_t\rng_c_e_to_void
-        lmx_rng_jump_n :: random\xoshiro\mixed_ref_c_lmx_rng_c_lmx_base_xoshiro_readonly_uint64_t_4_6660246752\rng_jump_to_void
-        lmx_rng_long_jump :: random\xoshiro\ref_c_lmx_rng\rng_to_void
-        lmx_rng_next :: random\xoshiro\ref_c_lmx_rng\rng_to_c_uint64_t
-        lmx_rng_seed :: random\xoshiro\mixed_ref_c_lmx_rng_c_uint64_t\rng_seed_to_void
-        lmx_rng_uniform :: random\xoshiro\ref_c_lmx_rng\rng_to_double
+        c99_gsl_rng_uniform :: random\xoshiro\ref_lmx_rng\rng_to_double
+        lmx_rng_jump :: random\xoshiro\ref_lmx_rng\rng_to_void
+        lmx_rng_jump_ce :: random\xoshiro\mixed_ref_lmx_rng_uint64_t_uint32_t\rng_c_e_to_void
+        lmx_rng_jump_n :: random\xoshiro\mixed_ref_lmx_rng_const_uint64_t_array_4_parameter\rng_jump_to_void
+        lmx_rng_long_jump :: random\xoshiro\ref_lmx_rng\rng_to_void
+        lmx_rng_next :: random\xoshiro\ref_lmx_rng\rng_to_uint64_t
+        lmx_rng_seed :: random\xoshiro\mixed_ref_lmx_rng_uint64_t\rng_seed_to_void
+        lmx_rng_uniform :: random\xoshiro\ref_lmx_rng\rng_to_double
     Native:
-        c99_gsl_rng_uniform :: random\xoshiro\ref_c_lmx_rng\rng_to_double
-        lmx_rng_jump :: random\xoshiro\ref_c_lmx_rng\rng_to_void
-        lmx_rng_jump_ce :: random\xoshiro\mixed_ref_c_lmx_rng_c_uint64_t_c_uint32_t\rng_c_e_to_void
-        lmx_rng_jump_n :: random\xoshiro\mixed_ref_c_lmx_rng_c_lmx_base_xoshiro_readonly_uint64_t_4_6660246752\rng_jump_to_void
-        lmx_rng_long_jump :: random\xoshiro\ref_c_lmx_rng\rng_to_void
-        lmx_rng_next :: random\xoshiro\ref_c_lmx_rng\rng_to_c_uint64_t
-        lmx_rng_seed :: random\xoshiro\mixed_ref_c_lmx_rng_c_uint64_t\rng_seed_to_void
-        lmx_rng_uniform :: random\xoshiro\ref_c_lmx_rng\rng_to_double
+        c99_gsl_rng_uniform :: random\xoshiro\ref_lmx_rng\rng_to_double
+        lmx_rng_jump :: random\xoshiro\ref_lmx_rng\rng_to_void
+        lmx_rng_jump_ce :: random\xoshiro\mixed_ref_lmx_rng_uint64_t_uint32_t\rng_c_e_to_void
+        lmx_rng_jump_n :: random\xoshiro\mixed_ref_lmx_rng_const_uint64_t_array_4_parameter\rng_jump_to_void
+        lmx_rng_long_jump :: random\xoshiro\ref_lmx_rng\rng_to_void
+        lmx_rng_next :: random\xoshiro\ref_lmx_rng\rng_to_uint64_t
+        lmx_rng_seed :: random\xoshiro\mixed_ref_lmx_rng_uint64_t\rng_seed_to_void
+        lmx_rng_uniform :: random\xoshiro\ref_lmx_rng\rng_to_double
 
 C99SignatureIndex_base_xoshiro:
     []char: format "lmx.named-c-contracts.v1"

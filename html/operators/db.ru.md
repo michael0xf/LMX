@@ -39,11 +39,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `pathname`, `type`, `flags` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 | `host`, `port`, `errcode`, `errbuf`, `errbufsize` | Адрес сервера и пределы пула соединений; stats принимает статистику. Диагностика возвращается кодом и текстовым буфером заданной ёмкости. |
 
-- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L112)
+- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L302)
 
   Получить значение record dbm по ключу
 
-  **Форма вызова [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L112):**
+  **Форма вызова [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L302):**
 
   ```lm2
   db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
@@ -55,11 +55,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7f2bb196cb2228e3).
 
-- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L125)
+- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L315)
 
   Получить первый ключ record из базы данных
 
-  **Форма вызова [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L125):**
+  **Форма вызова [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L315):**
 
   ```lm2
   db\apr_util\dbm_firstkey(input_dbm input_pkey)
@@ -71,11 +71,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_512008832dec1efe).
 
-- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L489)
+- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L665)
 
   Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
-  **Форма вызова [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L489):**
+  **Форма вызова [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L665):**
 
   ```lm2
   db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
@@ -87,13 +87,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d05e60315cfecc43).
 
-- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L445)
+- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L646)
 
   Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
   **Результат:** Ошибка, если указанный type недействителен.
 
-  **Форма вызова [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L445):**
+  **Форма вызова [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L646):**
 
   ```lm2
   db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
@@ -105,13 +105,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_97f5c7a50d6273a9).
 
-- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L150)
+- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L340)
 
   Сообщайте дополнительную информацию в случае сбоя function apr_dbm.
 
   **Результат:** parameter errbuf для удобства.
 
-  **Форма вызова [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L150):**
+  **Форма вызова [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L340):**
 
   ```lm2
   db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
@@ -123,11 +123,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0f108be064c1a753).
 
-- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L132)
+- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L322)
 
   Получить следующий ключ record из базы данных
 
-  **Форма вызова [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L132):**
+  **Форма вызова [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L322):**
 
   ```lm2
   db\apr_util\dbm_nextkey(input_dbm input_pkey)
@@ -139,11 +139,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0e2e91b990ac8996).
 
-- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L422)
+- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L679)
 
   Добавьте ключ в хэш для запроса multiget, если хэш (*значение) равен NULL, он будет создан.
 
-  **Форма вызова [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L422):**
+  **Форма вызова [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L679):**
 
   ```lm2
   db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
@@ -155,13 +155,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_dc65b67bace5e8c0).
 
-- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L305)
+- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L433)
 
   Находит object сервера на основе пары имя хоста/порт.
 
   **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-  **Форма вызова [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L305):**
+  **Форма вызова [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L433):**
 
   ```lm2
   db\apr_util\memcache_find_server(input_mc input_host input_port)
@@ -173,13 +173,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_456f4df0fd1e0324).
 
-- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L194)
+- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L384)
 
   Выбирает сервер на основе хеша
 
   **Результат:** сервер, который контролирует указанный хэш
 
-  **Форма вызова [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L194):**
+  **Форма вызова [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L384):**
 
   ```lm2
   db\apr_util\memcache_find_server_hash(input_mc input_hash)
@@ -191,11 +191,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_2b6d3fc64f9f5bce).
 
-- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L46)
+- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L236)
 
   выбор сервера, совместимого со стандартным клиентом Perl.
 
-  **Форма вызова [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L46):**
+  **Форма вызова [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L236):**
 
   ```lm2
   db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
@@ -207,11 +207,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9d170f44d549ae52).
 
-- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L373)
+- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L563)
 
   Получает значение с сервера, распределяя значение из p
 
-  **Форма вызова [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L373):**
+  **Форма вызова [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L563):**
 
   ```lm2
   db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
@@ -223,11 +223,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7faa0608d08e93a9).
 
-- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L391)
+- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L581)
 
   Получает несколько значений с сервера, распределяя значения из p
 
-  **Форма вызова [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L391):**
+  **Форма вызова [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L581):**
 
   ```lm2
   db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
@@ -239,11 +239,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b2fee75698c739e2).
 
-- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L573)
+- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L763)
 
   Получить значение record sdbm по ключу
 
-  **Форма вызова [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L573):**
+  **Форма вызова [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L763):**
 
   ```lm2
   db\apr_util\sdbm_fetch(input_db input_value input_key)
@@ -255,11 +255,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_03c75b7017e169b0).
 
-- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L551)
+- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L741)
 
   Получить первый ключ record из базы данных. Возвращенные ключи не упорядочены. Чтобы просмотреть список ключей для sdbm, открытого с помощью APR_SHARELOCK, вызывающая сторона должна использовать apr_sdbm_lock до получения первой record и удерживать lock до последнего вызова apr_sdbm_nextkey.
 
-  **Форма вызова [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L551):**
+  **Форма вызова [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L741):**
 
   ```lm2
   db\apr_util\sdbm_firstkey(input_db input_key)
@@ -271,11 +271,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_95d188689366ea65).
 
-- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L558)
+- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L748)
 
   Получить следующий ключ record из sdbm
 
-  **Форма вызова [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L558):**
+  **Форма вызова [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L748):**
 
   ```lm2
   db\apr_util\sdbm_nextkey(input_db input_key)
@@ -299,11 +299,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `baton` | Пул задаёт время жизни выделенных объектов, baton/cntxt передаёт пользовательское состояние обработчикам. |
 | `timeout`, `flags` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 
-- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L70)
+- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L260)
 
   Удаление значения record dbm по ключу Удаление несуществующей record не является ошибкой.
 
-  **Форма вызова [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L70):**
+  **Форма вызова [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L260):**
 
   ```lm2
   db\apr_util\dbm_delete(input_dbm input_key)
@@ -315,11 +315,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_24b7bb54c796a78b).
 
-- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L320)
+- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L448)
 
   Удаляет ключ с сервера
 
-  **Форма вызова [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L320):**
+  **Форма вызова [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L448):**
 
   ```lm2
   db\apr_util\memcache_delete(input_mc input_key input_timeout)
@@ -331,11 +331,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7da03f3e2e1c21e3).
 
-- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L289)
+- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L510)
 
   Устанавливает значение по ключу на сервере
 
-  **Форма вызова [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L289):**
+  **Форма вызова [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L510):**
 
   ```lm2
   db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -347,11 +347,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7c4ba6470f4f3f72).
 
-- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L520)
+- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L710)
 
   Удаление значения record sdbm по ключу Удаление несуществующей record не является ошибкой.
 
-  **Форма вызова [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L520):**
+  **Форма вызова [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L710):**
 
   ```lm2
   db\apr_util\sdbm_delete(input_db input_key)
@@ -376,11 +376,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `name`, `mode`, `flags`, `type`, `perm`, `timeout`, `perms`, `ttl` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 | `n`, `host`, `port`, `min`, `smax`, `max`, `max_servers`, `stats` | Адрес сервера и пределы пула соединений; stats принимает статистику. Диагностика возвращается кодом и текстовым буфером заданной ёмкости. |
 
-- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L655)
+- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L845)
 
   Закройте файл dbm, ранее открытый apr_dbm_open.
 
-  **Форма вызова [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L655):**
+  **Форма вызова [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L845):**
 
   ```lm2
   db\apr_util\dbm_close(input_dbm)
@@ -392,11 +392,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7026fee57f8e0ae9).
 
-- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L82)
+- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L272)
 
   Поиск ключа в базе данных
 
-  **Форма вызова [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L82):**
+  **Форма вызова [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L272):**
 
   ```lm2
   db\apr_util\dbm_exists(input_dbm input_key)
@@ -408,11 +408,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_edb335f19c671368).
 
-- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L58)
+- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L248)
 
   Заранее выбросьте всю memory, связанную с apr_datum_t.
 
-  **Форма вызова [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L58):**
+  **Форма вызова [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L248):**
 
   ```lm2
   db\apr_util\dbm_freedatum(input_dbm input_data)
@@ -424,11 +424,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_606fbf4113556aaa).
 
-- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L622)
+- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L785)
 
   Откройте файл dbm по имени файла. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов.
 
-  **Форма вызова [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L622):**
+  **Форма вызова [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L785):**
 
   ```lm2
   db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
@@ -440,11 +440,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_fdf570a0e1102c99).
 
-- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L600)
+- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L812)
 
   Откройте файл dbm по имени файла и type DBM. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов. В apr-util 0.9 и 1.x type arg был нечувствителен к регистру. Это было крайне неэффективно, и начиная с 2.x имя базы данных должно быть указано в правильном регистре (нижний регистр для всех связанных поставщиков).
 
-  **Форма вызова [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L600):**
+  **Форма вызова [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L812):**
 
   ```lm2
   db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
@@ -456,11 +456,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_44e6098ad66969fb).
 
-- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L97)
+- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L287)
 
   Сохранение значения record dbm по ключу
 
-  **Форма вызова [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L97):**
+  **Форма вызова [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L287):**
 
   ```lm2
   db\apr_util\dbm_store(input_dbm input_key input_value)
@@ -472,13 +472,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_759a2985990f25c3).
 
-- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L266)
+- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L487)
 
   Добавляет значение по ключу на сервере
 
   **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ уже существует на сервере.
 
-  **Форма вызова [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L266):**
+  **Форма вызова [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L487):**
 
   ```lm2
   db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -490,11 +490,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_95b2ceac299340d7).
 
-- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L352)
+- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L542)
 
   Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
-  **Форма вызова [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L352):**
+  **Форма вызова [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L542):**
 
   ```lm2
   db\apr_util\memcache_add_server(input_mc input_server)
@@ -506,11 +506,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_92aa75cf9e6612c8).
 
-- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L408)
+- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L598)
 
   Создает новый клиентский object memcached.
 
-  **Форма вызова [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L408):**
+  **Форма вызова [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L598):**
 
   ```lm2
   db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
@@ -522,11 +522,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_64982c7826ce7213).
 
-- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L228)
+- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L401)
 
   Уменьшает значение
 
-  **Форма вызова [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L228):**
+  **Форма вызова [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L401):**
 
   ```lm2
   db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
@@ -538,11 +538,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_603189dd797aa704).
 
-- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L333)
+- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L523)
 
   Отключить сервер
 
-  **Форма вызова [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L333):**
+  **Форма вызова [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L523):**
 
   ```lm2
   db\apr_util\memcache_disable_server(input_mc input_ms)
@@ -554,11 +554,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_77abd9a50fb77688).
 
-- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L340)
+- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L530)
 
   Позволяет снова использовать сервер
 
-  **Форма вызова [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L340):**
+  **Форма вызова [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L530):**
 
   ```lm2
   db\apr_util\memcache_enable_server(input_mc input_ms)
@@ -570,13 +570,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_29c17075638c577f).
 
-- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L211)
+- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L465)
 
   Создает хэш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами memcached.
 
   **Результат:** crc32 хеш данных
 
-  **Форма вызова [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L211):**
+  **Форма вызова [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L465):**
 
   ```lm2
   db\apr_util\memcache_hash(input_mc input_data input_data_len)
@@ -588,11 +588,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_8c3eacb21d55add6).
 
-- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L23)
+- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L213)
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
 
-  **Форма вызова [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L23):**
+  **Форма вызова [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L213):**
 
   ```lm2
   db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
@@ -604,11 +604,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_794037e333283ba7).
 
-- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L31)
+- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L221)
 
   хэш, совместимый со стандартным клиентом Perl.
 
-  **Форма вызова [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L31):**
+  **Форма вызова [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L221):**
 
   ```lm2
   db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
@@ -620,11 +620,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f9653edc442fba7e).
 
-- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L244)
+- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L417)
 
   Увеличивает значение
 
-  **Форма вызова [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L244):**
+  **Форма вызова [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L417):**
 
   ```lm2
   db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
@@ -636,13 +636,13 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_85cb906e34078fa8).
 
-- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L278)
+- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L499)
 
   Заменяет значение по ключу на сервере
 
   **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ не существовал на сервере.
 
-  **Форма вызова [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L278):**
+  **Форма вызова [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L499):**
 
   ```lm2
   db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -654,11 +654,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_72ee629275c2064b).
 
-- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L470)
+- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L623)
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
-  **Форма вызова [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L470):**
+  **Форма вызова [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L623):**
 
   ```lm2
   db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
@@ -670,11 +670,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6b395613eb883ed7).
 
-- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L165)
+- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L355)
 
   Запросить сервер для получения статистики
 
-  **Форма вызова [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L165):**
+  **Форма вызова [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L355):**
 
   ```lm2
   db\apr_util\memcache_stats(input_ms input_p input_stats)
@@ -686,11 +686,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_8980fbd56ecd6fa2).
 
-- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L180)
+- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L370)
 
   Запросить версию сервера
 
-  **Форма вызова [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L180):**
+  **Форма вызова [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L370):**
 
   ```lm2
   db\apr_util\memcache_version(input_ms input_p input_baton)
@@ -702,11 +702,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_04c4c2555bbefdf2).
 
-- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L666)
+- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L856)
 
   Закройте файл sdbm, ранее открытый apr_sdbm_open.
 
-  **Форма вызова [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L666):**
+  **Форма вызова [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L856):**
 
   ```lm2
   db\apr_util\sdbm_close(input_db)
@@ -718,11 +718,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b3631c9a235488a1).
 
-- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L536)
+- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L726)
 
   lock базы данных sdbm для одновременного выполнения нескольких операций. Вызовы apr_sdbm_lock могут быть вложенными. Все function apr_sdbm выполняют неявную lock. Поскольку lock APR_FLOCK_SHARED нельзя перенести переносимо на lock APR_FLOCK_EXCLUSIVE, вызовы apr_sdbm_store и apr_sdbm_delete завершатся неудачно, если lock APR_FLOCK_SHARED удерживается. Вызов apr_sdbm_lock требует, чтобы база данных была открыта со значением режима APR_SHARELOCK.
 
-  **Форма вызова [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L536):**
+  **Форма вызова [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L726):**
 
   ```lm2
   db\apr_util\sdbm_lock(input_db input_type)
@@ -734,11 +734,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1a689573b3ef2860).
 
-- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L645)
+- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L835)
 
   Откройте базу данных sdbm по имени файла. Имя sdbm не является настоящим именем файла, поскольку sdbm добавляет суффиксы для отдельных файлов данных и индексных файлов.
 
-  **Форма вызова [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L645):**
+  **Форма вызова [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L835):**
 
   ```lm2
   db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
@@ -750,11 +750,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6bb49cc1a685f934).
 
-- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L682)
+- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L872)
 
   Возвращает true, если база данных sdbm открыта для доступа read-only.
 
-  **Форма вызова [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L682):**
+  **Форма вызова [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L872):**
 
   ```lm2
   db\apr_util\sdbm_rdonly(input_db)
@@ -766,11 +766,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_abf2b51056f12322).
 
-- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L507)
+- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L697)
 
   Сохраните значение record sdbm по ключу
 
-  **Форма вызова [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L507):**
+  **Форма вызова [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L697):**
 
   ```lm2
   db\apr_util\sdbm_store(input_db input_key input_value input_opt)
@@ -782,11 +782,11 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eef53e8a725c1929).
 
-- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L672)
+- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L862)
 
   Снимите lock sdbm, ранее полученную apr_sdbm_lock.
 
-  **Форма вызова [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L672):**
+  **Форма вызова [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L862):**
 
   ```lm2
   db\apr_util\sdbm_unlock(input_db)

@@ -40,300 +40,300 @@ C99SignatureData_base_klib:
 
 C99Signatures_base_klib:
     Facades:
-        bgzf_check_EOF :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_close :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_dopen :: seq\klib\mixed_int_c_lmx_base_klib_readonly_char_9a5664cfb2\fd_mode_to_ref_c_BGZF
-        bgzf_flush :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_flush_try :: seq\klib\mixed_ref_c_BGZF_c_ssize_t\fp_size_to_int
-        bgzf_getc :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_getline :: seq\klib\mixed_ref_c_BGZF_int_ref_c_kstring_t\fp_delim_str_to_int
-        bgzf_is_bgzf :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\fn_to_int
-        bgzf_open :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\path_mode_to_ref_c_BGZF
-        bgzf_read :: seq\klib\mixed_ref_c_BGZF_ref__c_ssize_t\fp_data_length_to_c_ssize_t
-        bgzf_read_block :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_seek :: seq\klib\mixed_ref_c_BGZF_c_int64_t_int\fp_pos_whence_to_c_int64_t
-        bgzf_set_cache_size :: seq\klib\mixed_ref_c_BGZF_int\fp_size_to_void
-        bgzf_write :: seq\klib\mixed_ref_c_BGZF_c_lmx_base_klib_readonly_void_c7148274e8_c_ssize_t\fp_data_length_to_c_ssize_t
+        bgzf_check_EOF :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_close :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_dopen :: seq\klib\mixed_int_const_char_ptr\fd_mode_to_ref_BGZF
+        bgzf_flush :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_flush_try :: seq\klib\mixed_ref_BGZF_native_ssize_t\fp_size_to_int
+        bgzf_getc :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_getline :: seq\klib\mixed_ref_BGZF_int_ref_kstring_t\fp_delim_str_to_int
+        bgzf_is_bgzf :: seq\klib\const_char_ptr\fn_to_int
+        bgzf_open :: seq\klib\const_char_ptr\path_mode_to_ref_BGZF
+        bgzf_read :: seq\klib\mixed_ref_BGZF_ref__native_ssize_t\fp_data_length_to_native_ssize_t
+        bgzf_read_block :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_seek :: seq\klib\mixed_ref_BGZF_int64_t_int\fp_pos_whence_to_int64_t
+        bgzf_set_cache_size :: seq\klib\mixed_ref_BGZF_int\fp_size_to_void
+        bgzf_write :: seq\klib\mixed_ref_BGZF_const_void_ptr_native_ssize_t\fp_data_length_to_native_ssize_t
         calloc2 :: seq\klib\int\n_row_n_col_size_to_ref_ref_
-        hmm_Q :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_c_lmx_base_klib_9d6bf2534edd\hp_he_to_c_FLOAT
-        hmm_Q0 :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_exp_t\hp_he_to_c_FLOAT
-        hmm_Viterbi :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_c_FLOAT
-        hmm_add_expect :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff_ref_c_hmm_exp_t\he0_he1_to_void
-        hmm_backward :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_void
-        hmm_delete_data :: seq\klib\ref_c_hmm_data_t\hd_to_void
-        hmm_delete_exp :: seq\klib\ref_c_hmm_exp_t\he_to_void
-        hmm_delete_par :: seq\klib\ref_c_hmm_par_t\hp_to_void
-        hmm_expect :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_c_lmx_base_klib_87668df8c2b1\hp_hd_to_ref_c_hmm_exp_t
-        hmm_forward :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_void
-        hmm_lk :: seq\klib\c_lmx_base_klib_readonly_hmm_data_t_887d8c20d8\hd_to_c_FLOAT
-        hmm_new_data :: seq\klib\mixed_int_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_r_e0d194ece1ea\L_seq_hp_to_ref_c_hmm_data_t
-        hmm_new_exp :: seq\klib\c_lmx_base_klib_readonly_hmm_par_t_0f3da75414\hp_to_ref_c_hmm_exp_t
-        hmm_new_par :: seq\klib\int\mn_to_ref_c_hmm_par_t
-        hmm_post_decode :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_void
-        hmm_post_state :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_c_lmx_base_klib_0c79be2debb8\hp_hd_u_prob_to_c_FLOAT
-        hmm_pre_backward :: seq\klib\ref_c_hmm_par_t\hp_to_void
-        hmm_simulate :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_int\hp_L_to_ref_char
-        kba_alloc :: seq\klib\mixed_ref__unsigned_unsigned\kba_len_aln
-        kba_capacity :: seq\klib\c_lmx_base_klib_readonly_void_c7148274e8\ba__to_size_t
+        hmm_Q :: seq\klib\mixed_ref_const_hmm_par_t_ref_const_hmm_exp_t\hp_he_to_FLOAT
+        hmm_Q0 :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_exp_t\hp_he_to_FLOAT
+        hmm_Viterbi :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_FLOAT
+        hmm_add_expect :: seq\klib\mixed_ref_const_hmm_exp_t_ref_hmm_exp_t\he0_he1_to_void
+        hmm_backward :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_void
+        hmm_delete_data :: seq\klib\ref_hmm_data_t\hd_to_void
+        hmm_delete_exp :: seq\klib\ref_hmm_exp_t\he_to_void
+        hmm_delete_par :: seq\klib\ref_hmm_par_t\hp_to_void
+        hmm_expect :: seq\klib\mixed_ref_const_hmm_par_t_ref_const_hmm_data_t\hp_hd_to_ref_hmm_exp_t
+        hmm_forward :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_void
+        hmm_lk :: seq\klib\ref_const_hmm_data_t\hd_to_FLOAT
+        hmm_new_data :: seq\klib\mixed_int_const_char_ptr_ref_const_hmm_par_t\L_seq_hp_to_ref_hmm_data_t
+        hmm_new_exp :: seq\klib\ref_const_hmm_par_t\hp_to_ref_hmm_exp_t
+        hmm_new_par :: seq\klib\int\mn_to_ref_hmm_par_t
+        hmm_post_decode :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_void
+        hmm_post_state :: seq\klib\mixed_ref_const_hmm_par_t_ref_const_hmm_data_t_int_ref_FLOAT\hp_hd_u_prob_to_FLOAT
+        hmm_pre_backward :: seq\klib\ref_hmm_par_t\hp_to_void
+        hmm_simulate :: seq\klib\mixed_ref_const_hmm_par_t_int\hp_L_to_ref_char
+        kba_alloc :: seq\klib\mixed_ref__uint_uint\kba_len_aln
+        kba_capacity :: seq\klib\const_void_ptr\ba__to_size_t
         kba_destroy :: seq\klib\ref_\kba_to_void
-        kba_init :: seq\klib\unsigned\blen_to_ref_
+        kba_init :: seq\klib\uint\blen_to_ref_
         kba_restore :: seq\klib\ref_\kba_to_int
         kba_save :: seq\klib\ref_\kba_to_int
-        kbi_DNAcount64 :: seq\klib\mixed_c_uint64_t_int\yc
-        kbi_popcount64 :: seq\klib\c_uint64_t\y
+        kbi_DNAcount64 :: seq\klib\mixed_uint64_t_int\yc
+        kbi_popcount64 :: seq\klib\uint64_t\y
         kcalloc_6bfaf7ab6ec12b22 :: seq\klib\mixed_ref__size_t_size_t\km_count_size
         kclose :: seq\klib\ref_\handle_to_int
         ke_core_sstq :: seq\klib\mixed_int_ref_double_ref_double_ref_double_int_double_int\n_b_c_q_cal_ev_eps_l
         ke_core_strq :: seq\klib\mixed_int_ref_double_ref_double_ref_double\nqbc_to_void
-        ke_destroy :: seq\klib\ref_c_kexpr_t\ke_to_void
+        ke_destroy :: seq\klib\ref_kexpr_t\ke_to_void
         ke_eigen_sd :: seq\klib\mixed_int_ref_double_ref_double_int_double_int\n_a_v_cal_ev_eps_max_iter
-        ke_eval :: seq\klib\mixed_c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5_ref_c_int64_t_ref_16b1763f859f\ke__i__r__s_ret_type_to_int
-        ke_eval_int :: seq\klib\mixed_c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5_ref_int\ke_err_to_c_int64_t
-        ke_eval_real :: seq\klib\mixed_c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5_ref_int\ke_err_to_double
-        ke_parse :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_int\_s_err_to_ref_c_kexpr_t
-        ke_print :: seq\klib\c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5\ke_to_void
-        ke_set_default_func :: seq\klib\ref_c_kexpr_t\ke_to_int
-        ke_set_int :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_int64_t\ke_var_x_to_int
-        ke_set_real :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_double\ke_var_x_to_int
-        ke_set_real_func1 :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_b_de68922e8607\ke_name_func_to_int
-        ke_set_real_func2 :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_b_e78155802f80\ke_name_func_to_int
-        ke_set_str :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_b_37f535080985\ke_var_x_to_int
-        ke_unset :: seq\klib\ref_c_kexpr_t\e_to_void
-        ketopt :: seq\klib\mixed_ref_c_ketopt_t_int_c_lmx_base_klib_char_b69bd15ae6_int_c_lmx_b_4d900ce5dbeb\s_argc_argv_permute_ostr_longopts_to_int
-        ketopt_permute :: seq\klib\mixed_c_lmx_base_klib_char_b69bd15ae6_int_int\argv_j_n_to_void
+        ke_eval :: seq\klib\mixed_ref_const_kexpr_t_ref_int64_t_ref_double_const_char_ptr_ptr_ref_int\ke__i__r__s_ret_type_to_int
+        ke_eval_int :: seq\klib\mixed_ref_const_kexpr_t_ref_int\ke_err_to_int64_t
+        ke_eval_real :: seq\klib\mixed_ref_const_kexpr_t_ref_int\ke_err_to_double
+        ke_parse :: seq\klib\mixed_const_char_ptr_ref_int\_s_err_to_ref_kexpr_t
+        ke_print :: seq\klib\ref_const_kexpr_t\ke_to_void
+        ke_set_default_func :: seq\klib\ref_kexpr_t\ke_to_int
+        ke_set_int :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_int64_t\ke_var_x_to_int
+        ke_set_real :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_double\ke_var_x_to_int
+        ke_set_real_func1 :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_ke_set_real_func1_func_callback\ke_name_func_to_int
+        ke_set_real_func2 :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_ke_set_real_func2_func_callback\ke_name_func_to_int
+        ke_set_str :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_const_char_ptr\ke_var_x_to_int
+        ke_unset :: seq\klib\ref_kexpr_t\e_to_void
+        ketopt :: seq\klib\mixed_ref_ketopt_t_int_char_ptr_array_parameter_int_const_char_ptr_r_e06379ac19f0\s_argc_argv_permute_ostr_longopts_to_int
+        ketopt_permute :: seq\klib\mixed_char_ptr_array_parameter_int_int\argv_j_n_to_void
         kf_betai :: seq\klib\double\abx
         kf_erfc :: seq\klib\double\x
         kf_gammap :: seq\klib\double\sz
         kf_gammaq :: seq\klib\double\sz
         kf_lgamma :: seq\klib\double\z
         kfree_4c0805b572634c48 :: seq\klib\ref_\km_ptr_to_void
-        kgetline :: seq\klib\mixed_ref_c_kstring_t_ref_c_kgets_func_ref_\s_fgets_fp_to_int
-        kh_hash_bytes :: seq\klib\mixed_int_c_lmx_base_klib_readonly_unsigned_char_ddc9e276a5\len_s_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
-        kh_hash_str :: seq\klib\c_kh_cstr_t\s_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
-        kh_hash_uint32 :: seq\klib\c_khint_t\x_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
-        kh_hash_uint64 :: seq\klib\c_khint64_t\x_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
+        kgetline :: seq\klib\mixed_ref_kstring_t_ref_kgets_func_ref_\s_fgets_fp_to_int
+        kh_hash_bytes :: seq\klib\mixed_int_const_uchar_ptr\len_s_to_kh_inline_khint_t
+        kh_hash_str :: seq\klib\kh_cstr_t_arguments\s_to_kh_inline_khint_t
+        kh_hash_uint32 :: seq\klib\khint_t_arguments\x_to_kh_inline_khint_t
+        kh_hash_uint64 :: seq\klib\khint64_t_arguments\x_to_kh_inline_khint_t
         km_destroy :: seq\klib\ref_\km_to_void
         km_init :: seq\klib\none\empty_to_ref_
         km_init2 :: seq\klib\mixed_ref__size_t\km_par_min_core_size
-        km_stat :: seq\klib\mixed_c_lmx_base_klib_readonly_void_c7148274e8_ref_c_km_stat_t\_km_s_to_void
-        km_stat_print :: seq\klib\c_lmx_base_klib_readonly_void_c7148274e8\km_to_void
+        km_stat :: seq\klib\mixed_const_void_ptr_ref_km_stat_t\_km_s_to_void
+        km_stat_print :: seq\klib\const_void_ptr\km_to_void
         kmalloc_d8a4ee7ef195d3fc :: seq\klib\mixed_ref__size_t\km_size
-        kmemmem :: seq\klib\mixed_c_lmx_base_klib_readonly_void_c7148274e8_int_c_lmx_base_klib_r_7fb663f2912b\_str_n__pat_m__prep_to_ref_
-        kmin_brent :: seq\klib\mixed_c_kmin1_f_double_double_ref__double_ref_double\func_a_b_data_tol_xmin_to_double
-        kmin_hj :: seq\klib\mixed_c_kmin_f_int_ref_double_ref__double_double_int\func_n_x_data_r_eps_max_calls_to_double
+        kmemmem :: seq\klib\mixed_const_void_ptr_int_const_void_ptr_int_ref_ref_int\_str_n__pat_m__prep_to_ref_
+        kmin_brent :: seq\klib\mixed_kmin1_f_double_double_ref__double_ref_double\func_a_b_data_tol_xmin_to_double
+        kmin_hj :: seq\klib\mixed_kmin_f_int_ref_double_ref__double_double_int\func_n_x_data_r_eps_max_calls_to_double
         kmp_alloc_6443aff1768f9e84 :: seq\klib\ref_\mp
         kmp_destroy_e8c7a248698c2b49 :: seq\klib\ref_\mp_to_void
         kmp_free_e12d0dc607dc2dd2 :: seq\klib\ref_\mp_p_to_void
-        kmp_init_ac11ad4c97cc8455 :: seq\klib\unsigned\sz_to_ref_
-        kn_format :: seq\klib\mixed_c_lmx_base_klib_readonly_knhx1_t_3ca39cd54d_int_ref_c_kstring_t\node_root_s_to_void
-        kn_parse :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_int_ref_int\nhx__n__error_to_ref_c_knhx1_t
-        knet_close_ebfedf6fb5774ca8 :: seq\klib\ref_c_knetFile\fp_to_int
-        knet_dopen_70284ead63756455 :: seq\klib\mixed_int_c_lmx_base_klib_readonly_char_9a5664cfb2\fd_mode_to_ref_c_knetFile
-        knet_open_9f83cf5ffdc79db7 :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\fn_mode_to_ref_c_knetFile
-        knet_read_1b4b6a2b89a8d2b4 :: seq\klib\mixed_ref_c_knetFile_ref__c_off_t\fp_buf_len_to_c_off_t
-        knet_seek_ff18aab6c6890b92 :: seq\klib\mixed_ref_c_knetFile_c_int64_t_int\fp_off_whence_to_c_off_t
-        kopen :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_int\filename_fd_to_ref_
-        kputc :: seq\klib\mixed_int_ref_c_kstring_t\cs
-        kputc_ :: seq\klib\mixed_int_ref_c_kstring_t\cs
-        kputl :: seq\klib\mixed_c_long_ref_c_kstring_t\cs_to_int
-        kputs :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_c_kstring_t\ps_to_int
-        kputsn :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_int_ref_c_kstring_t\pls_to_int
-        kputsn_ :: seq\klib\mixed_c_lmx_base_klib_readonly_void_c7148274e8_int_ref_c_kstring_t\pls_to_int
-        kputuw :: seq\klib\mixed_unsigned_ref_c_kstring_t\cs_to_int
-        kputw :: seq\klib\mixed_int_ref_c_kstring_t\cs
-        kr_drand_r :: seq\klib\ref_c_krng_t\r_to_double
-        kr_jump_r :: seq\klib\ref_c_krng_t\r_to_void
-        kr_rand_r :: seq\klib\ref_c_krng_t\r_to_c_uint64_t
-        kr_splitmix64 :: seq\klib\c_uint64_t\x
-        kr_srand_r :: seq\klib\mixed_ref_c_krng_t_c_uint64_t\r_seed_to_void
+        kmp_init_ac11ad4c97cc8455 :: seq\klib\uint\sz_to_ref_
+        kn_format :: seq\klib\mixed_ref_const_knhx1_t_int_ref_kstring_t\node_root_s_to_void
+        kn_parse :: seq\klib\mixed_const_char_ptr_ref_int_ref_int\nhx__n__error_to_ref_knhx1_t
+        knet_close_ebfedf6fb5774ca8 :: seq\klib\ref_knetFile\fp_to_int
+        knet_dopen_70284ead63756455 :: seq\klib\mixed_int_const_char_ptr\fd_mode_to_ref_knetFile
+        knet_open_9f83cf5ffdc79db7 :: seq\klib\const_char_ptr\fn_mode_to_ref_knetFile
+        knet_read_1b4b6a2b89a8d2b4 :: seq\klib\mixed_ref_knetFile_ref__off_t\fp_buf_len_to_off_t
+        knet_seek_ff18aab6c6890b92 :: seq\klib\mixed_ref_knetFile_int64_t_int\fp_off_whence_to_off_t
+        kopen :: seq\klib\mixed_const_char_ptr_ref_int\filename_fd_to_ref_
+        kputc :: seq\klib\mixed_int_ref_kstring_t\cs
+        kputc_ :: seq\klib\mixed_int_ref_kstring_t\cs
+        kputl :: seq\klib\mixed_long_ref_kstring_t\cs_to_int
+        kputs :: seq\klib\mixed_const_char_ptr_ref_kstring_t\ps_to_int
+        kputsn :: seq\klib\mixed_const_char_ptr_int_ref_kstring_t\pls_to_int
+        kputsn_ :: seq\klib\mixed_const_void_ptr_int_ref_kstring_t\pls_to_int
+        kputuw :: seq\klib\mixed_uint_ref_kstring_t\cs_to_int
+        kputw :: seq\klib\mixed_int_ref_kstring_t\cs
+        kr_drand_r :: seq\klib\ref_krng_t\r_to_double
+        kr_jump_r :: seq\klib\ref_krng_t\r_to_void
+        kr_rand_r :: seq\klib\ref_krng_t\r_to_uint64_t
+        kr_splitmix64 :: seq\klib\uint64_t\x
+        kr_srand_r :: seq\klib\mixed_ref_krng_t_uint64_t\r_seed_to_void
         krealloc_f79ee37bb30d4da2 :: seq\klib\mixed_ref__ref__size_t\km_ptr_size
         krelocate :: seq\klib\mixed_ref__ref__size_t\km_ap_n_bytes
-        ks_len :: seq\klib\ref_c_kstring_t\s_to_size_t
-        ks_release :: seq\klib\ref_c_kstring_t\s_to_ref_char
-        ks_resize :: seq\klib\mixed_ref_c_kstring_t_size_t\s_size_to_int
-        ks_str :: seq\klib\ref_c_kstring_t\s_to_ref_char
-        ksa_bwt :: seq\klib\mixed_c_lmx_base_klib_unsigned_char_2fbb32064b_int_int\text_n_k_to_int
-        ksa_bwt64 :: seq\klib\mixed_c_lmx_base_klib_unsigned_char_2fbb32064b_c_int64_t_int\text_n_k_to_int
-        ksa_sa :: seq\klib\mixed_c_lmx_base_klib_readonly_unsigned_char_ddc9e276a5_ref_int_int_int\text_suffix_array_n_k_to_int
-        ksa_sa64 :: seq\klib\mixed_c_lmx_base_klib_readonly_unsigned_char_ddc9e276a5_ref_c_int64_t_c_int64_t_int\text_suffix_array_n_k_to_int
-        kson_by_index :: seq\klib\mixed_c_lmx_base_klib_readonly_kson_node_t_6c551ca7c0_c_long\pi_to_c_lmx_base_klib_readonly_kson_node_t_644d3d16c7
-        kson_by_key :: seq\klib\mixed_c_lmx_base_klib_readonly_kson_node_t_6c551ca7c0_c_lmx_base_kli_c84b594dd6fe\p_key_to_c_lmx_base_klib_readonly_kson_node_t_644d3d16c7
-        kson_destroy :: seq\klib\ref_c_kson_t\kson_to_void
-        kson_format :: seq\klib\c_lmx_base_klib_readonly_kson_node_t_6c551ca7c0\root_to_void
-        kson_parse :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\json_to_ref_c_kson_t
-        ksplit :: seq\klib\mixed_ref_c_kstring_t_int_ref_int\s_delimiter_n_to_ref_int
+        ks_len :: seq\klib\ref_kstring_t\s_to_size_t
+        ks_release :: seq\klib\ref_kstring_t\s_to_ref_char
+        ks_resize :: seq\klib\mixed_ref_kstring_t_size_t\s_size_to_int
+        ks_str :: seq\klib\ref_kstring_t\s_to_ref_char
+        ksa_bwt :: seq\klib\mixed_ref_uchar_int_int\text_n_k_to_int
+        ksa_bwt64 :: seq\klib\mixed_ref_uchar_int64_t_int\text_n_k_to_int
+        ksa_sa :: seq\klib\mixed_const_uchar_ptr_ref_int_int_int\text_suffix_array_n_k_to_int
+        ksa_sa64 :: seq\klib\mixed_const_uchar_ptr_ref_int64_t_int64_t_int\text_suffix_array_n_k_to_int
+        kson_by_index :: seq\klib\mixed_ref_const_kson_node_t_long\pi
+        kson_by_key :: seq\klib\mixed_ref_const_kson_node_t_const_char_ptr\p_key
+        kson_destroy :: seq\klib\ref_kson_t\kson_to_void
+        kson_format :: seq\klib\ref_const_kson_node_t\root_to_void
+        kson_parse :: seq\klib\const_char_ptr\json_to_ref_kson_t
+        ksplit :: seq\klib\mixed_ref_kstring_t_int_ref_int\s_delimiter_n_to_ref_int
         ksplit_core :: seq\klib\mixed_ref_char_int_ref_int_ref_ref_int\s_delimiter__max__offsets_to_int
-        kstrnstr :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_reado_e414c33e105f\str_pat_n__prep_to_ref_char
-        kstrstr :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_reado_a5bfc67debc8\str_pat__prep_to_ref_char
-        kstrtok :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_reado_4e43222a6b65\str_sep_aux_to_ref_char
-        kt_for :: seq\klib\mixed_int_c_lmx_base_klib_void_void_long_int_eea24fe8c7_ref__c_long\n_threads_func_data_n_to_void
-        kt_forpool :: seq\klib\mixed_ref__c_lmx_base_klib_void_void_long_int_eea24fe8c7_ref__c_long\_fp_func_data_n_to_void
+        kstrnstr :: seq\klib\mixed_const_char_ptr_const_char_ptr_int_ref_ref_int\str_pat_n__prep_to_ref_char
+        kstrstr :: seq\klib\mixed_const_char_ptr_const_char_ptr_ref_ref_int\str_pat__prep_to_ref_char
+        kstrtok :: seq\klib\mixed_const_char_ptr_const_char_ptr_ref_ks_tokaux_t\str_sep_aux_to_ref_char
+        kt_for :: seq\klib\mixed_int_kt_for_func_callback_ref__long\n_threads_func_data_n_to_void
+        kt_forpool :: seq\klib\mixed_ref__kt_forpool_func_callback_ref__long\_fp_func_data_n_to_void
         kt_forpool_destroy :: seq\klib\ref_\_fp_to_void
         kt_forpool_init :: seq\klib\int\n_threads_to_ref_
-        kt_pipeline :: seq\klib\mixed_int_c_lmx_base_klib_void_void_int_void_cba89b112e_ref__int\n_threads_func_shared_data_n_steps_to_void
-        kurl_buflen :: seq\klib\mixed_ref_c_kurl_t_int\ku_len_to_int
-        kurl_close :: seq\klib\ref_c_kurl_t\ku_to_int
+        kt_pipeline :: seq\klib\mixed_int_kt_pipeline_func_callback_ref__int\n_threads_func_shared_data_n_steps_to_void
+        kurl_buflen :: seq\klib\mixed_ref_kurl_t_int\ku_len_to_int
+        kurl_close :: seq\klib\ref_kurl_t\ku_to_int
         kurl_destroy :: seq\klib\none\empty_to_void
-        kurl_dopen :: seq\klib\int\fd_to_ref_c_kurl_t
-        kurl_eof :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_int
-        kurl_error :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_int
-        kurl_fileno :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_int
+        kurl_dopen :: seq\klib\int\fd_to_ref_kurl_t
+        kurl_eof :: seq\klib\ref_const_kurl_t\ku_to_int
+        kurl_error :: seq\klib\ref_const_kurl_t\ku_to_int
+        kurl_fileno :: seq\klib\ref_const_kurl_t\ku_to_int
         kurl_init :: seq\klib\none\empty_to_int
-        kurl_open :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_c_kurl_opt_t\url_opt_to_ref_c_kurl_t
-        kurl_read :: seq\klib\mixed_ref_c_kurl_t_ref__size_t\ku_buf_nbytes_to_c_ssize_t
-        kurl_seek :: seq\klib\mixed_ref_c_kurl_t_c_off_t_int\ku_offset_whence_to_c_off_t
-        kurl_tell :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_c_off_t
-        kvsprintf :: seq\klib\mixed_ref_c_kstring_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_va_list\s_fmt_ap_to_int
-        lmx_klib_strdup :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\s_to_ref_char
+        kurl_open :: seq\klib\mixed_const_char_ptr_ref_kurl_opt_t\url_opt_to_ref_kurl_t
+        kurl_read :: seq\klib\mixed_ref_kurl_t_ref__size_t\ku_buf_nbytes_to_native_ssize_t
+        kurl_seek :: seq\klib\mixed_ref_kurl_t_off_t_int\ku_offset_whence_to_off_t
+        kurl_tell :: seq\klib\ref_const_kurl_t\ku_to_off_t
+        kvsprintf :: seq\klib\mixed_ref_kstring_t_const_char_ptr_va_list\s_fmt_ap_to_int
+        lmx_klib_strdup :: seq\klib\const_char_ptr\s_to_ref_char
     Native:
         __ac_Wang_hash :: C99SignatureData_base_klib\d_fa80a774e37f593e2dc5
         __ac_X31_hash_string :: C99SignatureData_base_klib\d_b25dc9db06666ac7f986
         __kh_h2b :: C99SignatureData_base_klib\d_3aad6dbdeef8e206445f
-        bgzf_check_EOF :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_close :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_dopen :: seq\klib\mixed_int_c_lmx_base_klib_readonly_char_9a5664cfb2\fd_mode_to_ref_c_BGZF
-        bgzf_flush :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_flush_try :: seq\klib\mixed_ref_c_BGZF_c_ssize_t\fp_size_to_int
-        bgzf_getc :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_getline :: seq\klib\mixed_ref_c_BGZF_int_ref_c_kstring_t\fp_delim_str_to_int
-        bgzf_is_bgzf :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\fn_to_int
-        bgzf_open :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\path_mode_to_ref_c_BGZF
-        bgzf_read :: seq\klib\mixed_ref_c_BGZF_ref__c_ssize_t\fp_data_length_to_c_ssize_t
-        bgzf_read_block :: seq\klib\ref_c_BGZF\fp_to_int
-        bgzf_seek :: seq\klib\mixed_ref_c_BGZF_c_int64_t_int\fp_pos_whence_to_c_int64_t
-        bgzf_set_cache_size :: seq\klib\mixed_ref_c_BGZF_int\fp_size_to_void
-        bgzf_write :: seq\klib\mixed_ref_c_BGZF_c_lmx_base_klib_readonly_void_c7148274e8_c_ssize_t\fp_data_length_to_c_ssize_t
+        bgzf_check_EOF :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_close :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_dopen :: seq\klib\mixed_int_const_char_ptr\fd_mode_to_ref_BGZF
+        bgzf_flush :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_flush_try :: seq\klib\mixed_ref_BGZF_native_ssize_t\fp_size_to_int
+        bgzf_getc :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_getline :: seq\klib\mixed_ref_BGZF_int_ref_kstring_t\fp_delim_str_to_int
+        bgzf_is_bgzf :: seq\klib\const_char_ptr\fn_to_int
+        bgzf_open :: seq\klib\const_char_ptr\path_mode_to_ref_BGZF
+        bgzf_read :: seq\klib\mixed_ref_BGZF_ref__native_ssize_t\fp_data_length_to_native_ssize_t
+        bgzf_read_block :: seq\klib\ref_BGZF\fp_to_int
+        bgzf_seek :: seq\klib\mixed_ref_BGZF_int64_t_int\fp_pos_whence_to_int64_t
+        bgzf_set_cache_size :: seq\klib\mixed_ref_BGZF_int\fp_size_to_void
+        bgzf_write :: seq\klib\mixed_ref_BGZF_const_void_ptr_native_ssize_t\fp_data_length_to_native_ssize_t
         calloc2 :: seq\klib\int\n_row_n_col_size_to_ref_ref_
-        hmm_Q :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_c_lmx_base_klib_9d6bf2534edd\hp_he_to_c_FLOAT
-        hmm_Q0 :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_exp_t\hp_he_to_c_FLOAT
-        hmm_Viterbi :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_c_FLOAT
-        hmm_add_expect :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff_ref_c_hmm_exp_t\he0_he1_to_void
-        hmm_backward :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_void
-        hmm_delete_data :: seq\klib\ref_c_hmm_data_t\hd_to_void
-        hmm_delete_exp :: seq\klib\ref_c_hmm_exp_t\he_to_void
-        hmm_delete_par :: seq\klib\ref_c_hmm_par_t\hp_to_void
-        hmm_expect :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_c_lmx_base_klib_87668df8c2b1\hp_hd_to_ref_c_hmm_exp_t
-        hmm_forward :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_void
-        hmm_lk :: seq\klib\c_lmx_base_klib_readonly_hmm_data_t_887d8c20d8\hd_to_c_FLOAT
-        hmm_new_data :: seq\klib\mixed_int_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_r_e0d194ece1ea\L_seq_hp_to_ref_c_hmm_data_t
-        hmm_new_exp :: seq\klib\c_lmx_base_klib_readonly_hmm_par_t_0f3da75414\hp_to_ref_c_hmm_exp_t
-        hmm_new_par :: seq\klib\int\mn_to_ref_c_hmm_par_t
-        hmm_post_decode :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_ref_c_hmm_data_t\hp_hd_to_void
-        hmm_post_state :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_c_lmx_base_klib_0c79be2debb8\hp_hd_u_prob_to_c_FLOAT
-        hmm_pre_backward :: seq\klib\ref_c_hmm_par_t\hp_to_void
-        hmm_simulate :: seq\klib\mixed_c_lmx_base_klib_readonly_hmm_par_t_0f3da75414_int\hp_L_to_ref_char
-        kba_alloc :: seq\klib\mixed_ref__unsigned_unsigned\kba_len_aln
-        kba_capacity :: seq\klib\c_lmx_base_klib_readonly_void_c7148274e8\ba__to_size_t
+        hmm_Q :: seq\klib\mixed_ref_const_hmm_par_t_ref_const_hmm_exp_t\hp_he_to_FLOAT
+        hmm_Q0 :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_exp_t\hp_he_to_FLOAT
+        hmm_Viterbi :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_FLOAT
+        hmm_add_expect :: seq\klib\mixed_ref_const_hmm_exp_t_ref_hmm_exp_t\he0_he1_to_void
+        hmm_backward :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_void
+        hmm_delete_data :: seq\klib\ref_hmm_data_t\hd_to_void
+        hmm_delete_exp :: seq\klib\ref_hmm_exp_t\he_to_void
+        hmm_delete_par :: seq\klib\ref_hmm_par_t\hp_to_void
+        hmm_expect :: seq\klib\mixed_ref_const_hmm_par_t_ref_const_hmm_data_t\hp_hd_to_ref_hmm_exp_t
+        hmm_forward :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_void
+        hmm_lk :: seq\klib\ref_const_hmm_data_t\hd_to_FLOAT
+        hmm_new_data :: seq\klib\mixed_int_const_char_ptr_ref_const_hmm_par_t\L_seq_hp_to_ref_hmm_data_t
+        hmm_new_exp :: seq\klib\ref_const_hmm_par_t\hp_to_ref_hmm_exp_t
+        hmm_new_par :: seq\klib\int\mn_to_ref_hmm_par_t
+        hmm_post_decode :: seq\klib\mixed_ref_const_hmm_par_t_ref_hmm_data_t\hp_hd_to_void
+        hmm_post_state :: seq\klib\mixed_ref_const_hmm_par_t_ref_const_hmm_data_t_int_ref_FLOAT\hp_hd_u_prob_to_FLOAT
+        hmm_pre_backward :: seq\klib\ref_hmm_par_t\hp_to_void
+        hmm_simulate :: seq\klib\mixed_ref_const_hmm_par_t_int\hp_L_to_ref_char
+        kba_alloc :: seq\klib\mixed_ref__uint_uint\kba_len_aln
+        kba_capacity :: seq\klib\const_void_ptr\ba__to_size_t
         kba_destroy :: seq\klib\ref_\kba_to_void
-        kba_init :: seq\klib\unsigned\blen_to_ref_
+        kba_init :: seq\klib\uint\blen_to_ref_
         kba_restore :: seq\klib\ref_\kba_to_int
         kba_save :: seq\klib\ref_\kba_to_int
-        kbi_DNAcount64 :: seq\klib\mixed_c_uint64_t_int\yc
-        kbi_popcount64 :: seq\klib\c_uint64_t\y
+        kbi_DNAcount64 :: seq\klib\mixed_uint64_t_int\yc
+        kbi_popcount64 :: seq\klib\uint64_t\y
         kcalloc_6bfaf7ab6ec12b22 :: seq\klib\mixed_ref__size_t_size_t\km_count_size
         kclose :: seq\klib\ref_\handle_to_int
         ke_core_sstq :: seq\klib\mixed_int_ref_double_ref_double_ref_double_int_double_int\n_b_c_q_cal_ev_eps_l
         ke_core_strq :: seq\klib\mixed_int_ref_double_ref_double_ref_double\nqbc_to_void
-        ke_destroy :: seq\klib\ref_c_kexpr_t\ke_to_void
+        ke_destroy :: seq\klib\ref_kexpr_t\ke_to_void
         ke_eigen_sd :: seq\klib\mixed_int_ref_double_ref_double_int_double_int\n_a_v_cal_ev_eps_max_iter
-        ke_eval :: seq\klib\mixed_c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5_ref_c_int64_t_ref_16b1763f859f\ke__i__r__s_ret_type_to_int
-        ke_eval_int :: seq\klib\mixed_c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5_ref_int\ke_err_to_c_int64_t
-        ke_eval_real :: seq\klib\mixed_c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5_ref_int\ke_err_to_double
-        ke_parse :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_int\_s_err_to_ref_c_kexpr_t
-        ke_print :: seq\klib\c_lmx_base_klib_readonly_kexpr_t_fb9f71e6f5\ke_to_void
-        ke_set_default_func :: seq\klib\ref_c_kexpr_t\ke_to_int
-        ke_set_int :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_int64_t\ke_var_x_to_int
-        ke_set_real :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_double\ke_var_x_to_int
-        ke_set_real_func1 :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_b_de68922e8607\ke_name_func_to_int
-        ke_set_real_func2 :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_b_e78155802f80\ke_name_func_to_int
-        ke_set_str :: seq\klib\mixed_ref_c_kexpr_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_b_37f535080985\ke_var_x_to_int
-        ke_unset :: seq\klib\ref_c_kexpr_t\e_to_void
-        ketopt :: seq\klib\mixed_ref_c_ketopt_t_int_c_lmx_base_klib_char_b69bd15ae6_int_c_lmx_b_4d900ce5dbeb\s_argc_argv_permute_ostr_longopts_to_int
-        ketopt_permute :: seq\klib\mixed_c_lmx_base_klib_char_b69bd15ae6_int_int\argv_j_n_to_void
+        ke_eval :: seq\klib\mixed_ref_const_kexpr_t_ref_int64_t_ref_double_const_char_ptr_ptr_ref_int\ke__i__r__s_ret_type_to_int
+        ke_eval_int :: seq\klib\mixed_ref_const_kexpr_t_ref_int\ke_err_to_int64_t
+        ke_eval_real :: seq\klib\mixed_ref_const_kexpr_t_ref_int\ke_err_to_double
+        ke_parse :: seq\klib\mixed_const_char_ptr_ref_int\_s_err_to_ref_kexpr_t
+        ke_print :: seq\klib\ref_const_kexpr_t\ke_to_void
+        ke_set_default_func :: seq\klib\ref_kexpr_t\ke_to_int
+        ke_set_int :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_int64_t\ke_var_x_to_int
+        ke_set_real :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_double\ke_var_x_to_int
+        ke_set_real_func1 :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_ke_set_real_func1_func_callback\ke_name_func_to_int
+        ke_set_real_func2 :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_ke_set_real_func2_func_callback\ke_name_func_to_int
+        ke_set_str :: seq\klib\mixed_ref_kexpr_t_const_char_ptr_const_char_ptr\ke_var_x_to_int
+        ke_unset :: seq\klib\ref_kexpr_t\e_to_void
+        ketopt :: seq\klib\mixed_ref_ketopt_t_int_char_ptr_array_parameter_int_const_char_ptr_r_e06379ac19f0\s_argc_argv_permute_ostr_longopts_to_int
+        ketopt_permute :: seq\klib\mixed_char_ptr_array_parameter_int_int\argv_j_n_to_void
         kf_betai :: seq\klib\double\abx
         kf_erfc :: seq\klib\double\x
         kf_gammap :: seq\klib\double\sz
         kf_gammaq :: seq\klib\double\sz
         kf_lgamma :: seq\klib\double\z
         kfree_4c0805b572634c48 :: seq\klib\ref_\km_ptr_to_void
-        kgetline :: seq\klib\mixed_ref_c_kstring_t_ref_c_kgets_func_ref_\s_fgets_fp_to_int
-        kh_hash_bytes :: seq\klib\mixed_int_c_lmx_base_klib_readonly_unsigned_char_ddc9e276a5\len_s_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
-        kh_hash_str :: seq\klib\c_kh_cstr_t\s_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
-        kh_hash_uint32 :: seq\klib\c_khint_t\x_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
-        kh_hash_uint64 :: seq\klib\c_khint64_t\x_to_c_lmx_base_klib_kh_inline_khint_t_fdbaa21f68
+        kgetline :: seq\klib\mixed_ref_kstring_t_ref_kgets_func_ref_\s_fgets_fp_to_int
+        kh_hash_bytes :: seq\klib\mixed_int_const_uchar_ptr\len_s_to_kh_inline_khint_t
+        kh_hash_str :: seq\klib\kh_cstr_t_arguments\s_to_kh_inline_khint_t
+        kh_hash_uint32 :: seq\klib\khint_t_arguments\x_to_kh_inline_khint_t
+        kh_hash_uint64 :: seq\klib\khint64_t_arguments\x_to_kh_inline_khint_t
         km_destroy :: seq\klib\ref_\km_to_void
         km_init :: seq\klib\none\empty_to_ref_
         km_init2 :: seq\klib\mixed_ref__size_t\km_par_min_core_size
-        km_stat :: seq\klib\mixed_c_lmx_base_klib_readonly_void_c7148274e8_ref_c_km_stat_t\_km_s_to_void
-        km_stat_print :: seq\klib\c_lmx_base_klib_readonly_void_c7148274e8\km_to_void
+        km_stat :: seq\klib\mixed_const_void_ptr_ref_km_stat_t\_km_s_to_void
+        km_stat_print :: seq\klib\const_void_ptr\km_to_void
         kmalloc_d8a4ee7ef195d3fc :: seq\klib\mixed_ref__size_t\km_size
-        kmemmem :: seq\klib\mixed_c_lmx_base_klib_readonly_void_c7148274e8_int_c_lmx_base_klib_r_7fb663f2912b\_str_n__pat_m__prep_to_ref_
-        kmin_brent :: seq\klib\mixed_c_kmin1_f_double_double_ref__double_ref_double\func_a_b_data_tol_xmin_to_double
-        kmin_hj :: seq\klib\mixed_c_kmin_f_int_ref_double_ref__double_double_int\func_n_x_data_r_eps_max_calls_to_double
+        kmemmem :: seq\klib\mixed_const_void_ptr_int_const_void_ptr_int_ref_ref_int\_str_n__pat_m__prep_to_ref_
+        kmin_brent :: seq\klib\mixed_kmin1_f_double_double_ref__double_ref_double\func_a_b_data_tol_xmin_to_double
+        kmin_hj :: seq\klib\mixed_kmin_f_int_ref_double_ref__double_double_int\func_n_x_data_r_eps_max_calls_to_double
         kmp_alloc_6443aff1768f9e84 :: seq\klib\ref_\mp
         kmp_destroy_e8c7a248698c2b49 :: seq\klib\ref_\mp_to_void
         kmp_free_e12d0dc607dc2dd2 :: seq\klib\ref_\mp_p_to_void
-        kmp_init_ac11ad4c97cc8455 :: seq\klib\unsigned\sz_to_ref_
-        kn_format :: seq\klib\mixed_c_lmx_base_klib_readonly_knhx1_t_3ca39cd54d_int_ref_c_kstring_t\node_root_s_to_void
-        kn_parse :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_int_ref_int\nhx__n__error_to_ref_c_knhx1_t
-        knet_close_ebfedf6fb5774ca8 :: seq\klib\ref_c_knetFile\fp_to_int
-        knet_dopen_70284ead63756455 :: seq\klib\mixed_int_c_lmx_base_klib_readonly_char_9a5664cfb2\fd_mode_to_ref_c_knetFile
-        knet_open_9f83cf5ffdc79db7 :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\fn_mode_to_ref_c_knetFile
-        knet_read_1b4b6a2b89a8d2b4 :: seq\klib\mixed_ref_c_knetFile_ref__c_off_t\fp_buf_len_to_c_off_t
-        knet_seek_ff18aab6c6890b92 :: seq\klib\mixed_ref_c_knetFile_c_int64_t_int\fp_off_whence_to_c_off_t
-        kopen :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_int\filename_fd_to_ref_
-        kputc :: seq\klib\mixed_int_ref_c_kstring_t\cs
-        kputc_ :: seq\klib\mixed_int_ref_c_kstring_t\cs
-        kputl :: seq\klib\mixed_c_long_ref_c_kstring_t\cs_to_int
-        kputs :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_c_kstring_t\ps_to_int
-        kputsn :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_int_ref_c_kstring_t\pls_to_int
-        kputsn_ :: seq\klib\mixed_c_lmx_base_klib_readonly_void_c7148274e8_int_ref_c_kstring_t\pls_to_int
-        kputuw :: seq\klib\mixed_unsigned_ref_c_kstring_t\cs_to_int
-        kputw :: seq\klib\mixed_int_ref_c_kstring_t\cs
-        kr_drand_r :: seq\klib\ref_c_krng_t\r_to_double
-        kr_jump_r :: seq\klib\ref_c_krng_t\r_to_void
-        kr_rand_r :: seq\klib\ref_c_krng_t\r_to_c_uint64_t
-        kr_splitmix64 :: seq\klib\c_uint64_t\x
-        kr_srand_r :: seq\klib\mixed_ref_c_krng_t_c_uint64_t\r_seed_to_void
+        kmp_init_ac11ad4c97cc8455 :: seq\klib\uint\sz_to_ref_
+        kn_format :: seq\klib\mixed_ref_const_knhx1_t_int_ref_kstring_t\node_root_s_to_void
+        kn_parse :: seq\klib\mixed_const_char_ptr_ref_int_ref_int\nhx__n__error_to_ref_knhx1_t
+        knet_close_ebfedf6fb5774ca8 :: seq\klib\ref_knetFile\fp_to_int
+        knet_dopen_70284ead63756455 :: seq\klib\mixed_int_const_char_ptr\fd_mode_to_ref_knetFile
+        knet_open_9f83cf5ffdc79db7 :: seq\klib\const_char_ptr\fn_mode_to_ref_knetFile
+        knet_read_1b4b6a2b89a8d2b4 :: seq\klib\mixed_ref_knetFile_ref__off_t\fp_buf_len_to_off_t
+        knet_seek_ff18aab6c6890b92 :: seq\klib\mixed_ref_knetFile_int64_t_int\fp_off_whence_to_off_t
+        kopen :: seq\klib\mixed_const_char_ptr_ref_int\filename_fd_to_ref_
+        kputc :: seq\klib\mixed_int_ref_kstring_t\cs
+        kputc_ :: seq\klib\mixed_int_ref_kstring_t\cs
+        kputl :: seq\klib\mixed_long_ref_kstring_t\cs_to_int
+        kputs :: seq\klib\mixed_const_char_ptr_ref_kstring_t\ps_to_int
+        kputsn :: seq\klib\mixed_const_char_ptr_int_ref_kstring_t\pls_to_int
+        kputsn_ :: seq\klib\mixed_const_void_ptr_int_ref_kstring_t\pls_to_int
+        kputuw :: seq\klib\mixed_uint_ref_kstring_t\cs_to_int
+        kputw :: seq\klib\mixed_int_ref_kstring_t\cs
+        kr_drand_r :: seq\klib\ref_krng_t\r_to_double
+        kr_jump_r :: seq\klib\ref_krng_t\r_to_void
+        kr_rand_r :: seq\klib\ref_krng_t\r_to_uint64_t
+        kr_splitmix64 :: seq\klib\uint64_t\x
+        kr_srand_r :: seq\klib\mixed_ref_krng_t_uint64_t\r_seed_to_void
         krealloc_f79ee37bb30d4da2 :: seq\klib\mixed_ref__ref__size_t\km_ptr_size
         krelocate :: seq\klib\mixed_ref__ref__size_t\km_ap_n_bytes
-        ks_len :: seq\klib\ref_c_kstring_t\s_to_size_t
-        ks_release :: seq\klib\ref_c_kstring_t\s_to_ref_char
-        ks_resize :: seq\klib\mixed_ref_c_kstring_t_size_t\s_size_to_int
-        ks_str :: seq\klib\ref_c_kstring_t\s_to_ref_char
-        ksa_bwt :: seq\klib\mixed_c_lmx_base_klib_unsigned_char_2fbb32064b_int_int\text_n_k_to_int
-        ksa_bwt64 :: seq\klib\mixed_c_lmx_base_klib_unsigned_char_2fbb32064b_c_int64_t_int\text_n_k_to_int
-        ksa_sa :: seq\klib\mixed_c_lmx_base_klib_readonly_unsigned_char_ddc9e276a5_ref_int_int_int\text_suffix_array_n_k_to_int
-        ksa_sa64 :: seq\klib\mixed_c_lmx_base_klib_readonly_unsigned_char_ddc9e276a5_ref_c_int64_t_c_int64_t_int\text_suffix_array_n_k_to_int
-        kson_by_index :: seq\klib\mixed_c_lmx_base_klib_readonly_kson_node_t_6c551ca7c0_c_long\pi_to_c_lmx_base_klib_readonly_kson_node_t_644d3d16c7
-        kson_by_key :: seq\klib\mixed_c_lmx_base_klib_readonly_kson_node_t_6c551ca7c0_c_lmx_base_kli_c84b594dd6fe\p_key_to_c_lmx_base_klib_readonly_kson_node_t_644d3d16c7
-        kson_destroy :: seq\klib\ref_c_kson_t\kson_to_void
-        kson_format :: seq\klib\c_lmx_base_klib_readonly_kson_node_t_6c551ca7c0\root_to_void
-        kson_parse :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\json_to_ref_c_kson_t
-        ksplit :: seq\klib\mixed_ref_c_kstring_t_int_ref_int\s_delimiter_n_to_ref_int
+        ks_len :: seq\klib\ref_kstring_t\s_to_size_t
+        ks_release :: seq\klib\ref_kstring_t\s_to_ref_char
+        ks_resize :: seq\klib\mixed_ref_kstring_t_size_t\s_size_to_int
+        ks_str :: seq\klib\ref_kstring_t\s_to_ref_char
+        ksa_bwt :: seq\klib\mixed_ref_uchar_int_int\text_n_k_to_int
+        ksa_bwt64 :: seq\klib\mixed_ref_uchar_int64_t_int\text_n_k_to_int
+        ksa_sa :: seq\klib\mixed_const_uchar_ptr_ref_int_int_int\text_suffix_array_n_k_to_int
+        ksa_sa64 :: seq\klib\mixed_const_uchar_ptr_ref_int64_t_int64_t_int\text_suffix_array_n_k_to_int
+        kson_by_index :: seq\klib\mixed_ref_const_kson_node_t_long\pi
+        kson_by_key :: seq\klib\mixed_ref_const_kson_node_t_const_char_ptr\p_key
+        kson_destroy :: seq\klib\ref_kson_t\kson_to_void
+        kson_format :: seq\klib\ref_const_kson_node_t\root_to_void
+        kson_parse :: seq\klib\const_char_ptr\json_to_ref_kson_t
+        ksplit :: seq\klib\mixed_ref_kstring_t_int_ref_int\s_delimiter_n_to_ref_int
         ksplit_core :: seq\klib\mixed_ref_char_int_ref_int_ref_ref_int\s_delimiter__max__offsets_to_int
-        kstrnstr :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_reado_e414c33e105f\str_pat_n__prep_to_ref_char
-        kstrstr :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_reado_a5bfc67debc8\str_pat__prep_to_ref_char
-        kstrtok :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_c_lmx_base_klib_reado_4e43222a6b65\str_sep_aux_to_ref_char
-        kt_for :: seq\klib\mixed_int_c_lmx_base_klib_void_void_long_int_eea24fe8c7_ref__c_long\n_threads_func_data_n_to_void
-        kt_forpool :: seq\klib\mixed_ref__c_lmx_base_klib_void_void_long_int_eea24fe8c7_ref__c_long\_fp_func_data_n_to_void
+        kstrnstr :: seq\klib\mixed_const_char_ptr_const_char_ptr_int_ref_ref_int\str_pat_n__prep_to_ref_char
+        kstrstr :: seq\klib\mixed_const_char_ptr_const_char_ptr_ref_ref_int\str_pat__prep_to_ref_char
+        kstrtok :: seq\klib\mixed_const_char_ptr_const_char_ptr_ref_ks_tokaux_t\str_sep_aux_to_ref_char
+        kt_for :: seq\klib\mixed_int_kt_for_func_callback_ref__long\n_threads_func_data_n_to_void
+        kt_forpool :: seq\klib\mixed_ref__kt_forpool_func_callback_ref__long\_fp_func_data_n_to_void
         kt_forpool_destroy :: seq\klib\ref_\_fp_to_void
         kt_forpool_init :: seq\klib\int\n_threads_to_ref_
-        kt_pipeline :: seq\klib\mixed_int_c_lmx_base_klib_void_void_int_void_cba89b112e_ref__int\n_threads_func_shared_data_n_steps_to_void
-        kurl_buflen :: seq\klib\mixed_ref_c_kurl_t_int\ku_len_to_int
-        kurl_close :: seq\klib\ref_c_kurl_t\ku_to_int
+        kt_pipeline :: seq\klib\mixed_int_kt_pipeline_func_callback_ref__int\n_threads_func_shared_data_n_steps_to_void
+        kurl_buflen :: seq\klib\mixed_ref_kurl_t_int\ku_len_to_int
+        kurl_close :: seq\klib\ref_kurl_t\ku_to_int
         kurl_destroy :: seq\klib\none\empty_to_void
-        kurl_dopen :: seq\klib\int\fd_to_ref_c_kurl_t
-        kurl_eof :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_int
-        kurl_error :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_int
-        kurl_fileno :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_int
+        kurl_dopen :: seq\klib\int\fd_to_ref_kurl_t
+        kurl_eof :: seq\klib\ref_const_kurl_t\ku_to_int
+        kurl_error :: seq\klib\ref_const_kurl_t\ku_to_int
+        kurl_fileno :: seq\klib\ref_const_kurl_t\ku_to_int
         kurl_init :: seq\klib\none\empty_to_int
-        kurl_open :: seq\klib\mixed_c_lmx_base_klib_readonly_char_9a5664cfb2_ref_c_kurl_opt_t\url_opt_to_ref_c_kurl_t
-        kurl_read :: seq\klib\mixed_ref_c_kurl_t_ref__size_t\ku_buf_nbytes_to_c_ssize_t
-        kurl_seek :: seq\klib\mixed_ref_c_kurl_t_c_off_t_int\ku_offset_whence_to_c_off_t
-        kurl_tell :: seq\klib\c_lmx_base_klib_readonly_kurl_t_196ddd8220\ku_to_c_off_t
-        kvsprintf :: seq\klib\mixed_ref_c_kstring_t_c_lmx_base_klib_readonly_char_9a5664cfb2_c_va_list\s_fmt_ap_to_int
-        lmx_klib_strdup :: seq\klib\c_lmx_base_klib_readonly_char_9a5664cfb2\s_to_ref_char
+        kurl_open :: seq\klib\mixed_const_char_ptr_ref_kurl_opt_t\url_opt_to_ref_kurl_t
+        kurl_read :: seq\klib\mixed_ref_kurl_t_ref__size_t\ku_buf_nbytes_to_native_ssize_t
+        kurl_seek :: seq\klib\mixed_ref_kurl_t_off_t_int\ku_offset_whence_to_off_t
+        kurl_tell :: seq\klib\ref_const_kurl_t\ku_to_off_t
+        kvsprintf :: seq\klib\mixed_ref_kstring_t_const_char_ptr_va_list\s_fmt_ap_to_int
+        lmx_klib_strdup :: seq\klib\const_char_ptr\s_to_ref_char
     Callbacks:
         ke_set_real_func1__arg_func :: C99SignatureData_base_klib\d_ca4d55207ff34470b011
         ke_set_real_func2__arg_func :: C99SignatureData_base_klib\d_44ca966b51f9a7b3717d

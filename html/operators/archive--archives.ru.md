@@ -10,13 +10,13 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| zip | [Справка](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L189) | Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L2748) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9878) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L838) | Быстрое сжатие блоков без потерь. |
-| microtar | [Справка](../../docs/core_catalog/bindings/systems_microtar.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L6589) | Компактное чтение и запись TAR с явно заданными функциями read, write, seek и close. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
-| MiniZip | [Справка](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8789) | Чтение и запись ZIP-архивов и поиск записей по имени. |
+| zip | [Справка](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L269) | Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3208) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12007) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L958) | Быстрое сжатие блоков без потерь. |
+| microtar | [Справка](../../docs/core_catalog/bindings/systems_microtar.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8163) | Компактное чтение и запись TAR с явно заданными функциями read, write, seek и close. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| MiniZip | [Справка](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L10699) | Чтение и запись ZIP-архивов и поиск записей по имени. |
 
 <a id="purpose-archives"></a>
 ## Архивные записи и файлы
@@ -35,9 +35,9 @@
 | `comment`, `extrafield_local`, `size_extrafield_local`, `extrafield_global`, `size_extrafield_global`, `pComment`, `comment_size` | Комментарий и дополнительные поля ZIP. Каждое поле передаётся вместе с собственной длиной. |
 | `pCallback`, `pOpaque`, `read_callback`, `callback_opaque`, `on_extract`, `arg` | Обработчик чтения или извлечения и данные, которые архивный API передаст этому обработчику. |
 
-- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637)
+- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8221)
 
-  **Форма вызова [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L6637):**
+  **Форма вызова [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8221):**
 
   ```lm2
   archive\microtar\mtar_find(input_tar input_name input_h)
@@ -49,9 +49,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_11a12f4594220cea).
 
-- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735)
+- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8339)
 
-  **Форма вызова [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L6735):**
+  **Форма вызова [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8339):**
 
   ```lm2
   archive\microtar\mtar_next(input_tar)
@@ -63,9 +63,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_d1ae9b003cb45e02).
 
-- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691)
+- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8263)
 
-  **Форма вызова [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L6691):**
+  **Форма вызова [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8263):**
 
   ```lm2
   archive\microtar\mtar_read_data(input_tar input_ptr input_size)
@@ -77,9 +77,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_423c7d59fa1ed388).
 
-- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703)
+- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8287)
 
-  **Форма вызова [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L6703):**
+  **Форма вызова [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8287):**
 
   ```lm2
   archive\microtar\mtar_read_header(input_tar input_h)
@@ -91,9 +91,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_77ed8f2eca2347c3).
 
-- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677)
+- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8249)
 
-  **Форма вызова [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L6677):**
+  **Форма вызова [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8249):**
 
   ```lm2
   archive\microtar\mtar_write_data(input_tar input_data input_size)
@@ -105,9 +105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_a77791e16179c5fb).
 
-- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609)
+- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8193)
 
-  **Форма вызова [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L6609):**
+  **Форма вызова [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8193):**
 
   ```lm2
   archive\microtar\mtar_write_dir_header(input_tar input_name)
@@ -119,9 +119,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_5d1c70396ff66794).
 
-- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651)
+- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8235)
 
-  **Форма вызова [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L6651):**
+  **Форма вызова [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8235):**
 
   ```lm2
   archive\microtar\mtar_write_file_header(input_tar input_name input_size)
@@ -133,9 +133,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_b20585f4eb9815a5).
 
-- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663)
+- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8275)
 
-  **Форма вызова [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L6663):**
+  **Форма вызова [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8275):**
 
   ```lm2
   archive\microtar\mtar_write_header(input_tar input_h)
@@ -147,9 +147,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_6d312216e6c118e2).
 
-- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466)
+- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9171)
 
-  **Форма вызова [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L7466):**
+  **Форма вызова [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9171):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
@@ -161,9 +161,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0a7e6b12cbd734fc).
 
-- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718)
+- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9144)
 
-  **Форма вызова [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7718):**
+  **Форма вызова [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9144):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
@@ -175,9 +175,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3c403419bfe8ba2d).
 
-- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528)
+- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9251)
 
-  **Форма вызова [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7528):**
+  **Форма вызова [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9251):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
@@ -189,9 +189,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_274a0399d14e2618).
 
-- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622)
+- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8973)
 
-  **Форма вызова [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7622):**
+  **Форма вызова [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8973):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
@@ -203,9 +203,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d0ba2680377fa30b).
 
-- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512)
+- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9340)
 
-  **Форма вызова [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7512):**
+  **Форма вызова [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9340):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
@@ -217,9 +217,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_256f055ca4bbe4ac).
 
-- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787)
+- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9302)
 
-  **Форма вызова [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7787):**
+  **Форма вызова [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9302):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
@@ -231,9 +231,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d66a0a92147ec435).
 
-- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568)
+- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9324)
 
-  **Форма вызова [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L7568):**
+  **Форма вызова [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9324):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -245,9 +245,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_8bfd2ca7927e2929).
 
-- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518)
+- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10358)
 
-  **Форма вызова [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L8518):**
+  **Форма вызова [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10358):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
@@ -259,11 +259,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_1e1886203588749f).
 
-- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L8023)
+- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9520)
 
   Итерационное извлечение файла
 
-  **Форма вызова [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L8023):**
+  **Форма вызова [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9520):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
@@ -275,9 +275,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_787cc5e02ce1c355).
 
-- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252)
+- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9749)
 
-  **Форма вызова [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L8252):**
+  **Форма вызова [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9749):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
@@ -289,11 +289,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0ea483ef97211220).
 
-- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7993)
+- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9490)
 
   Извлекает архивный файл, используя callback для вывода данных файла.
 
-  **Форма вызова [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7993):**
+  **Форма вызова [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9490):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
@@ -305,11 +305,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a70757ed9760c2f4).
 
-- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8082)
+- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9537)
 
   Извлекает архивный файл, начиная с текущей позиции в целевом stream FILE.
 
-  **Форма вызова [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8082):**
+  **Форма вызова [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9537):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
@@ -321,11 +321,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c50dc4a3c9cd1dc9).
 
-- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7974)
+- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9471)
 
   Эта function извлекает только файлы, а не record каталога архива.
 
-  **Форма вызова [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L7974):**
+  **Форма вызова [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9471):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
@@ -337,11 +337,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_1ef9142980cb1ef6).
 
-- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8132)
+- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9629)
 
   Возвращает NULL и устанавливает последнюю ошибку в случае сбоя.
 
-  **Форма вызова [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8132):**
+  **Форма вызова [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9629):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
@@ -353,11 +353,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_b6d82fc62d83f0ad).
 
-- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8042)
+- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9556)
 
   Извлекает архивный файл в buffer memory.
 
-  **Форма вызова [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8042):**
+  **Форма вызова [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9556):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
@@ -369,11 +369,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_5f7cff571d993140).
 
-- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8065)
+- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9579)
 
   В stack должно быть как минимум достаточно места для хранения состояния инфлятора (~34 КБ или около того).
 
-  **Форма вызова [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8065):**
+  **Форма вызова [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9579):**
 
   ```lm2
   archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -385,11 +385,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4557f8f117573eef).
 
-- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7751)
+- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9284)
 
   Аналогично mz_zip_writer_add_file(), за исключением того, что данные файла считываются из указанного stream FILE.
 
-  **Форма вызова [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L7751):**
+  **Форма вызова [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9284):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -401,11 +401,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4b395dcb01a81447).
 
-- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L7590)
+- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8957)
 
   level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
-  **Форма вызова [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L7590):**
+  **Форма вызова [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8957):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
@@ -417,11 +417,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9c7988bc4af24edd).
 
-- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L8193)
+- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9690)
 
   Эта function полностью клонирует сжатые данные исходного файла (без повторного сжатия), а также его полное имя файла, дополнительные данные (она может добавлять или изменять field дополнительных данных локального заголовка zip64) и необязательный descriptor, следующий за сжатыми данными.
 
-  **Форма вызова [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L8193):**
+  **Форма вызова [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9690):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
@@ -433,11 +433,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f8f87816cfd0bfa6).
 
-- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L7807)
+- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L9091)
 
   level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
-  **Форма вызова [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L7807):**
+  **Форма вызова [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L9091):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
@@ -449,11 +449,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ad54bcfb5a8e1925).
 
-- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L7665)
+- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034)
 
   uncomp_size/uncomp_crc32 ar используется только в том случае, если указан flag MZ_ZIP_FLAG_COMPRESSED_DATA.
 
-  **Форма вызова [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L7665):**
+  **Форма вызова [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
@@ -465,9 +465,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ef1b429c0f61b7f1).
 
-- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843)
+- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L9070)
 
-  **Форма вызова [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L7843):**
+  **Форма вызова [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L9070):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -479,11 +479,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c56c3269c554a3e3).
 
-- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L7700)
+- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9126)
 
   Данные файла передаются через callback чтения. Пользователь mz_zip_writer_add_(c)file для непосредственного добавления файла.
 
-  **Форма вызова [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L7700):**
+  **Форма вызова [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9126):**
 
   ```lm2
   archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -495,11 +495,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_dc9aa06dd54011f6).
 
-- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8871)
+- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707)
 
   То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
 
-  **Форма вызова [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8871):**
+  **Форма вызова [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707):**
 
   ```lm2
   archive\minizip\unzCloseCurrentFile(input_file)
@@ -511,11 +511,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_060bf366faa7d41b).
 
-- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8890)
+- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11726)
 
   для чтения содержимого текущего zip-файла вы можете открыть его, прочитать из него данные и закрыть (вы можете закрыть его перед чтением всего файла)
 
-  **Форма вызова [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L8890):**
+  **Форма вызова [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11726):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile(input_file)
@@ -527,11 +527,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_92019bb2d44087d9).
 
-- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L9327)
+- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L11069)
 
   Открыть для чтения данных текущий файл в zip-архиве. пароль — это зашифрованный пароль. Если ошибок нет, return value — UNZ_OK.
 
-  **Форма вызова [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L9327):**
+  **Форма вызова [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L11069):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
@@ -543,11 +543,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_4bb39c54ace803a6).
 
-- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L9348)
+- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090)
 
   То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
 
-  **Форма вызова [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L9348):**
+  **Форма вызова [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
@@ -559,11 +559,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_783ed20d27140428).
 
-- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L9116)
+- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L11005)
 
   Открыть для чтения данных текущий файл в zip-архиве. Если ошибок нет, return value — UNZ_OK.
 
-  **Форма вызова [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L9116):**
+  **Форма вызова [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L11005):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
@@ -575,11 +575,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_ef97593434351b20).
 
-- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L9182)
+- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11237)
 
   Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
 
-  **Форма вызова [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L9182):**
+  **Форма вызова [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11237):**
 
   ```lm2
   archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
@@ -591,9 +591,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_09af489c1808d665).
 
-- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501)
+- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11535)
 
-  **Форма вызова [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9501):**
+  **Форма вызова [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11535):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
@@ -605,11 +605,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7a03b01b20c55bee).
 
-- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L9660)
+- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430)
 
   Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION). Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
 
-  **Форма вызова [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L9660):**
+  **Форма вызова [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
@@ -621,9 +621,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_84de1cc0699c54b6).
 
-- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533)
+- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11396)
 
-  **Форма вызова [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L9533):**
+  **Форма вызова [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11396):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
@@ -635,11 +635,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_5075e2554c4099b3).
 
-- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L9431)
+- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11319)
 
   То же, что и zipOpenNewFileInZip, за исключением того, что если raw=1, мы записываем необработанный файл.
 
-  **Форма вызова [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L9431):**
+  **Форма вызова [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11319):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
@@ -651,9 +651,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_0a60ca66d565f827).
 
-- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473)
+- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11577)
 
-  **Форма вызова [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L9473):**
+  **Форма вызова [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11577):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
@@ -665,11 +665,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7534e31f1393b419).
 
-- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L9578)
+- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11364)
 
   То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
 
-  **Форма вызова [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L9578):**
+  **Форма вызова [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11364):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
@@ -681,11 +681,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_1a19b90f198dc304).
 
-- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L9626)
+- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11507)
 
   Примечание. При записи RAW расширенную информацию ZIP64 в extrafield_local и extrafield_global необходимо удалить перед вызовом этой function, это можно сделать с помощью zipRemoveExtraInfoBlock.
 
-  **Форма вызова [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L9626):**
+  **Форма вызова [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11507):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
@@ -697,9 +697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_3ef6beb11dd92c2a).
 
-- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689)
+- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
 
-  **Форма вызова [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L9689):**
+  **Форма вызова [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11459):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
@@ -711,7 +711,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_780c5fa16b887faa).
 
-- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L268)
+- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L731)
 
   Закрывает запись zip, очищает buffer и освобождает ресурсы.
 
@@ -737,7 +737,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L268):**
+  **Форма вызова [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L731):**
 
   ```lm2
   archive\kuba_zip\zip_entry_close(input_zip)
@@ -749,13 +749,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_a9d9a36d16d6e7df).
 
-- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L601)
+- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L708)
 
   Извлекает текущую запись zip с помощью callback (on_extract).
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L601):**
+  **Форма вызова [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L708):**
 
   ```lm2
   archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -767,7 +767,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_2c6db1713f7cb10c).
 
-- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L576)
+- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L561)
 
   Извлекает текущую запись zip в выходной файл.
 
@@ -793,7 +793,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L576):**
+  **Форма вызова [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L561):**
 
   ```lm2
   archive\kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -805,7 +805,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_a5c7a6280c53f37b).
 
-- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L584)
+- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L569)
 
   Сжимает файл для текущей записи zip.
 
@@ -831,7 +831,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L584):**
+  **Форма вызова [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L569):**
 
   ```lm2
   archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -843,14 +843,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_53802a76bc6d0a84).
 
-- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L650)
+- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L602)
 
   Извлекает текущую запись zip в buffer memory, не выделяя memory.
 
   **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
   В противном случае отрицательное число (< 0) в случае ошибки (например, размер буфера недостаточно велик).
 
-  **Форма вызова [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L650):**
+  **Форма вызова [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L602):**
 
   ```lm2
   archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -862,14 +862,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_2f6646e260c16e97).
 
-- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L723)
+- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L691)
 
   Извлекает часть текущей записи zip в buffer memory, не выделяя memory для buffer.
 
   **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
   В противном случае отрицательное число (< 0) в случае ошибки (например, offset слишком велико).
 
-  **Форма вызова [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L723):**
+  **Форма вызова [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L691):**
 
   ```lm2
   archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -881,7 +881,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_365c13157eb57695).
 
-- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L555)
+- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L540)
 
   Открывает запись по имени в zip-архиве.
 
@@ -907,7 +907,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L555):**
+  **Форма вызова [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L540):**
 
   ```lm2
   archive\kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -919,7 +919,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_6b944e7fb95e80e3).
 
-- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L704)
+- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L656)
 
   Открывает новую запись по index в zip-архиве.
 
@@ -945,7 +945,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L704):**
+  **Форма вызова [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L656):**
 
   ```lm2
   archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -957,13 +957,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_2395e31527190e2f).
 
-- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L563)
+- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L548)
 
   Открывает запись по имени в zip-архиве.
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L563):**
+  **Форма вызова [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L548):**
 
   ```lm2
   archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -975,7 +975,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_b9101252565df1f9).
 
-- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L681)
+- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L619)
 
   Извлекает текущую запись zip в output buffer.
 
@@ -1002,7 +1002,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L681):**
+  **Форма вызова [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L619):**
 
   ```lm2
   archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1014,13 +1014,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_4f17861b68c605b4).
 
-- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L617)
+- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L585)
 
   Сжимает input buffer для текущей записи zip.
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L617):**
+  **Форма вызова [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L585):**
 
   ```lm2
   archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1042,8 +1042,8 @@
 ```lm2
 Examples:
     usage:
-        @c.mtar_t: tar
-        @c.mtar_header_t: h
+        @archive\microtar\mtar_t: tar
+        @archive\microtar\mtar_header_t: h
         return: int
         run:
             return: archive\mtar_read_header(tar h)
@@ -1063,7 +1063,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-7`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L65)
+[Пример LMX](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L66)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1077,11 +1077,11 @@ Examples:
 | `szFileName`, `pfile_info`, `pglobal_info`, `fileNameBufferSize`, `szComment`, `commentBufferSize`, `pStat` | Заголовок и метаданные записи или архива. В get-операциях передают место для результата; размер текстового буфера ограничивает запись имени или комментария. |
 | `file_pos`, `pos`, `folderIndex`, `offset`, `indexInFolder` | Сохранённая позиция или индекс в структуре архива. Эти значения используют для возврата к записи и адресации её содержимого. |
 
-- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L3561)
+- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6531)
 
   если dest == NULL, return value указывает требуемый размер buffer в битовых символах 16, включая символ, завершающийся нулем. если dest != NULL, return value определяет количество битовых символов 16, записываемых в dest, включая символ, заканчивающийся нулем.
 
-  **Форма вызова [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L3561):**
+  **Форма вызова [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6531):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
@@ -1109,9 +1109,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_402528a16b0f02bc).
 
-- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437)
+- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10277)
 
-  **Форма вызова [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L8437):**
+  **Форма вызова [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10277):**
 
   ```lm2
   archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
@@ -1123,11 +1123,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ac5ab639c45b18fd).
 
-- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L8097)
+- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9612)
 
   Возвращает подробную информацию о записи архивного файла.
 
-  **Форма вызова [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L8097):**
+  **Форма вызова [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9612):**
 
   ```lm2
   archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
@@ -1139,11 +1139,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4eb6730c2964e017).
 
-- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L8115)
+- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9597)
 
   Возвращает количество byte, записанных в pFilename, или, если filename_buf_size равно 0, эта function возвращает количество byte, необходимое для полного сохранения имени файла.
 
-  **Форма вызова [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L8115):**
+  **Форма вызова [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9597):**
 
   ```lm2
   archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
@@ -1155,11 +1155,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_50d8d4d64180a519).
 
-- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L8428)
+- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10268)
 
   Возвращает общее количество файлов в архиве.
 
-  **Форма вызова [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L8428):**
+  **Форма вызова [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10268):**
 
   ```lm2
   archive\miniz\mz_zip_reader_get_num_files(input_pZip)
@@ -1171,11 +1171,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_e7b8bf4625e1259b).
 
-- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L7872)
+- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9369)
 
   MZ_TRUE, если запись архивного файла является записью каталога.
 
-  **Форма вызова [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L7872):**
+  **Форма вызова [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9369):**
 
   ```lm2
   archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
@@ -1187,11 +1187,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_32cb31bb1efc3d54).
 
-- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L7879)
+- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9376)
 
   MZ_TRUE, если файл зашифрован/надежно зашифрован.
 
-  **Форма вызова [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L7879):**
+  **Форма вызова [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9376):**
 
   ```lm2
   archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
@@ -1203,11 +1203,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_68da552852528ac2).
 
-- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L7887)
+- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9384)
 
   MZ_TRUE, если method сжатия поддерживается, файл не зашифрован и не является сжатым файлом исправления.
 
-  **Форма вызова [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L7887):**
+  **Форма вызова [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9384):**
 
   ```lm2
   archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
@@ -1219,11 +1219,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cb8be476965a67ec).
 
-- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L7899)
+- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9396)
 
   Проверяет весь архив, вызывая mz_zip_validate_file() для каждого файла.
 
-  **Форма вызова [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L7899):**
+  **Форма вызова [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9396):**
 
   ```lm2
   archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
@@ -1235,11 +1235,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f8fbc6c1d3c1e544).
 
-- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L8009)
+- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9506)
 
   Он также проверяет, что каждый файл может быть успешно распакован, если не указан MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY.
 
-  **Форма вызова [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L8009):**
+  **Форма вызова [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9506):**
 
   ```lm2
   archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
@@ -1251,9 +1251,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_40fd7c8600304036).
 
-- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985)
+- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8550)
 
-  **Форма вызова [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L6985):**
+  **Форма вызова [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8550):**
 
   ```lm2
   archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
@@ -1265,11 +1265,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_2b04a0b726419578).
 
-- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L7062)
+- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8627)
 
   Разные утилиты/помощники, действительны для чтения или записи ZIP.
 
-  **Форма вызова [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L7062):**
+  **Форма вызова [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8627):**
 
   ```lm2
   archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
@@ -1281,9 +1281,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_6149d9992cf253b7).
 
-- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246)
+- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11154)
 
-  **Форма вызова [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L9246):**
+  **Форма вызова [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11154):**
 
   ```lm2
   archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -1295,11 +1295,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_658d1495b170d3e4).
 
-- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9222)
+- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11130)
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-  **Форма вызова [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9222):**
+  **Форма вызова [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11130):**
 
   ```lm2
   archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -1311,9 +1311,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_e4570cbb5862b97d).
 
-- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258)
+- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11166)
 
-  **Форма вызова [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9258):**
+  **Форма вызова [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11166):**
 
   ```lm2
   archive\minizip\unzGetFilePos(input_file input_file_pos)
@@ -1325,11 +1325,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_33db17ed768f4f15).
 
-- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9196)
+- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11104)
 
   typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset в файле ZPOS64_T num_of_file; // # файла } unz_file_pos;
 
-  **Форма вызова [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9196):**
+  **Форма вызова [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11104):**
 
   ```lm2
   archive\minizip\unzGetFilePos64(input_file input_file_pos)
@@ -1341,11 +1341,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_96ab2e37489b222f).
 
-- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L9279)
+- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11187)
 
   Закройте ZipFile, открытый с помощью unzOpen. Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose. верните UNZ_OK, если проблем нет.
 
-  **Форма вызова [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L9279):**
+  **Форма вызова [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11187):**
 
   ```lm2
   archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
@@ -1357,11 +1357,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_b6d41243e73d8c91).
 
-- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9293)
+- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11201)
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-  **Форма вызова [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L9293):**
+  **Форма вызова [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11201):**
 
   ```lm2
   archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
@@ -1373,9 +1373,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_466001e5c810b993).
 
-- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841)
+- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11741)
 
-  **Форма вызова [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L8841):**
+  **Форма вызова [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11741):**
 
   ```lm2
   archive\minizip\unzGetOffset(input_file)
@@ -1387,11 +1387,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_f620c092b8f55548).
 
-- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L8827)
+- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11683)
 
   Получить текущее offset файла
 
-  **Форма вызова [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L8827):**
+  **Форма вызова [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11683):**
 
   ```lm2
   archive\minizip\unzGetOffset64(input_file)
@@ -1403,9 +1403,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_696813c9ed34092e).
 
-- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264)
+- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11172)
 
-  **Форма вызова [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L9264):**
+  **Форма вызова [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11172):**
 
   ```lm2
   archive\minizip\unzGoToFilePos(input_file input_file_pos)
@@ -1417,9 +1417,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_0032e1989976e501).
 
-- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146)
+- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11051)
 
-  **Форма вызова [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L9146):**
+  **Форма вызова [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11051):**
 
   ```lm2
   archive\minizip\unzGoToFilePos64(input_file input_file_pos)
@@ -1431,11 +1431,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_84bd2d59413cb3ba).
 
-- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L8877)
+- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11713)
 
   Пакет распаковки позволяет просматривать каталог zip-файла.
 
-  **Форма вызова [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L8877):**
+  **Форма вызова [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11713):**
 
   ```lm2
   archive\minizip\unzGoToFirstFile(input_file)
@@ -1447,11 +1447,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_d0f4c7de13fd12e0).
 
-- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L8883)
+- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11719)
 
   Установите текущий файл zip-файла в качестве первого файла. верните UNZ_OK, если проблем нет.
 
-  **Форма вызова [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L8883):**
+  **Форма вызова [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11719):**
 
   ```lm2
   archive\minizip\unzGoToNextFile(input_file)
@@ -1463,14 +1463,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_a7d25b7166257f0e).
 
-- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L9134)
+- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L11023)
 
   Установите текущий файл zip-файла на следующий файл. верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
 
   **Результат:** UNZ_OK, если файл найден. Он становится текущим файлом.
   UNZ_END_OF_LIST_OF_FILE, если файл не найден
 
-  **Форма вызова [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L9134):**
+  **Форма вызова [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L11023):**
 
   ```lm2
   archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
@@ -1482,9 +1482,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_66e0e9bcdded63f0).
 
-- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158)
+- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11213)
 
-  **Форма вызова [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L9158):**
+  **Форма вызова [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11213):**
 
   ```lm2
   archive\minizip\unzSetOffset(input_file input_pos)
@@ -1496,11 +1496,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7168f26e441cb5a5).
 
-- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L9103)
+- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10992)
 
   Установить текущее offset файла
 
-  **Форма вызова [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L9103):**
+  **Форма вызова [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10992):**
 
   ```lm2
   archive\minizip\unzSetOffset64(input_file input_pos)
@@ -1512,11 +1512,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_97d995308904cca8).
 
-- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L8943)
+- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10806)
 
   Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
-  **Форма вызова [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L8943):**
+  **Форма вызова [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10806):**
 
   ```lm2
   archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
@@ -1528,7 +1528,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7663e78276659375).
 
-- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L210)
+- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L792)
 
   Возвращает сжатый размер текущей записи zip.
 
@@ -1554,7 +1554,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L210):**
+  **Форма вызова [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L792):**
 
   ```lm2
   archive\kuba_zip\zip_entry_comp_size(input_zip)
@@ -1566,13 +1566,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_00c60ebb8e58b467).
 
-- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L217)
+- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L799)
 
   Возвращает offset в byte текущей записи zip в центральном каталоге архива.
 
   **Результат:** offset в byte.
 
-  **Форма вызова [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L217):**
+  **Форма вызова [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L799):**
 
   ```lm2
   archive\kuba_zip\zip_entry_dir_offset(input_zip)
@@ -1584,13 +1584,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_2beb7545f08ce267).
 
-- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L224)
+- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L806)
 
   Возвращает offset локального файла заголовка текущей записи zip в byte.
 
   **Результат:** offset локального файла заголовка записи в byte.
 
-  **Форма вызова [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L224):**
+  **Форма вызова [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L806):**
 
   ```lm2
   archive\kuba_zip\zip_entry_header_offset(input_zip)
@@ -1602,13 +1602,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_2e8ec1f70a1f0c9b).
 
-- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L257)
+- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L770)
 
   Возвращает index текущей записи zip.
 
   **Результат:** index успеха, отрицательное число (< 0) — ошибка.
 
-  **Форма вызова [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L257):**
+  **Форма вызова [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L770):**
 
   ```lm2
   archive\kuba_zip\zip_entry_index(input_zip)
@@ -1620,7 +1620,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_a6c3caf17c7afbd3).
 
-- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L275)
+- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L738)
 
   Определяет, является ли текущая запись zip записью каталога.
 
@@ -1646,7 +1646,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L275):**
+  **Форма вызова [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L738):**
 
   ```lm2
   archive\kuba_zip\zip_entry_isdir(input_zip)
@@ -1658,13 +1658,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_912de4f45cdab70e).
 
-- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L282)
+- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L745)
 
   Определяет, является ли текущая запись zip символической ссылкой.
 
   **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-  **Форма вызова [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L282):**
+  **Форма вызова [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L745):**
 
   ```lm2
   archive\kuba_zip\zip_entry_issymlink(input_zip)
@@ -1676,7 +1676,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_24fc15f4a09683db).
 
-- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L199)
+- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L720)
 
   Возвращает локальное имя текущей записи zip.
 
@@ -1702,7 +1702,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L199):**
+  **Форма вызова [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L720):**
 
   ```lm2
   archive\kuba_zip\zip_entry_name(input_zip)
@@ -1714,7 +1714,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_3b5826a9745bb4f1).
 
-- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L232)
+- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L814)
 
   Возвращает несжатый размер текущей записи zip. Псевдоним zip_entry_uncomp_size (для обратной совместимости).
 
@@ -1740,7 +1740,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L232):**
+  **Форма вызова [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L814):**
 
   ```lm2
   archive\kuba_zip\zip_entry_size(input_zip)
@@ -1752,13 +1752,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_f65ca532064869ff).
 
-- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L239)
+- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L821)
 
   Возвращает несжатый размер текущей записи zip.
 
   **Результат:** несжатый размер в byte.
 
-  **Форма вызова [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L239):**
+  **Форма вызова [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L821):**
 
   ```lm2
   archive\kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1770,13 +1770,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_229c88073ab9303c).
 
-- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L664)
+- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L642)
 
   Возвращает offset в stream, где находится zip-заголовок.
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L664):**
+  **Форма вызова [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L642):**
 
   ```lm2
   archive\kuba_zip\zip_offset(input_zip input_offset)
@@ -1798,8 +1798,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
-        c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+        const_char_ptr: fileName1
+        const_char_ptr: fileName2
         int: iCaseSensitivity
         return: int
         run:
@@ -1820,7 +1820,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L70)
+[Пример LMX](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L71)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1834,8 +1834,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338: zip
-        return: c.lmx_archives_kuba_zip_unsigned_long_long_defbd7650f
+        @archive\kuba_zip\struct_zip_t: zip
+        return: ulonglong
         run:
             return: archive\zip_entry_size(zip)
 ```
@@ -1852,7 +1852,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1866,11 +1866,11 @@ Examples:
 | `szComment`, `uSizeBuf`, `buf`, `len` | Место для комментария или дополнительного поля и допустимая длина записи. |
 | `level`, `mode`, `stream`, `zipname`, `password`, `size` | Параметры потока ZIP: источник, режим открытия, уровень сжатия и пароль; size задаёт длину источника в памяти. |
 
-- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L10367)
+- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12326)
 
   То же, что и gzclose(), но gzclose_r() используется только при чтении, а gzclose_w() — только при записи или добавлении. Преимущество использования их вместо gzclose() заключается в том, что они позволяют избежать связывания кода сжатия или распаковки zlib, который не используется только при чтении или только записи соответственно. Если используется gzclose(), то код сжатия и распаковки будет включен в приложение при связывании со статической библиотекой zlib.
 
-  **Форма вызова [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L10367):**
+  **Форма вызова [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12326):**
 
   ```lm2
   archive\zlib\gzerror(input_file input_errnum)
@@ -1882,9 +1882,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_2e5cfd16b44b5c42).
 
-- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597)
+- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8181)
 
-  **Форма вызова [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L6597):**
+  **Форма вызова [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8181):**
 
   ```lm2
   archive\microtar\mtar_strerror(input_err)
@@ -1896,9 +1896,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_e87b93434283606d).
 
-- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451)
+- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10291)
 
-  **Форма вызова [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8451):**
+  **Форма вызова [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10291):**
 
   ```lm2
   archive\miniz\mz_zip_clear_last_error(input_pZip)
@@ -1910,9 +1910,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_099c57af46554ca3).
 
-- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442)
+- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10282)
 
-  **Форма вызова [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L8442):**
+  **Форма вызова [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10282):**
 
   ```lm2
   archive\miniz\mz_zip_get_archive_size(input_pZip)
@@ -1924,11 +1924,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f720f9c2ca0bc019).
 
-- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L8499)
+- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10339)
 
   Текущий максимальный поддерживаемый размер: <= MZ_UINT32_MAX.
 
-  **Форма вызова [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L8499):**
+  **Форма вызова [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10339):**
 
   ```lm2
   archive\miniz\mz_zip_get_central_dir_size(input_pZip)
@@ -1940,9 +1940,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_677316e56f9910b4).
 
-- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489)
+- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10329)
 
-  **Форма вызова [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8489):**
+  **Форма вызова [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10329):**
 
   ```lm2
   archive\miniz\mz_zip_get_cfile(input_pZip)
@@ -1954,9 +1954,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3df01b7b32766438).
 
-- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856)
+- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L10141)
 
-  **Форма вызова [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L6856):**
+  **Форма вызова [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L10141):**
 
   ```lm2
   archive\miniz\mz_zip_get_error_string(input_mz_err)
@@ -1968,9 +1968,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_6df54e900dd639c6).
 
-- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456)
+- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10296)
 
-  **Форма вызова [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8456):**
+  **Форма вызова [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10296):**
 
   ```lm2
   archive\miniz\mz_zip_get_last_error(input_pZip)
@@ -1982,11 +1982,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ea8d3f33599b4797).
 
-- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L8471)
+- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10311)
 
   ------------------- Разные утилиты
 
-  **Форма вызова [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L8471):**
+  **Форма вызова [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10311):**
 
   ```lm2
   archive\miniz\mz_zip_get_mode(input_pZip)
@@ -1998,9 +1998,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c95dbd979ed5591f).
 
-- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480)
+- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10320)
 
-  **Форма вызова [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L8480):**
+  **Форма вызова [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10320):**
 
   ```lm2
   archive\miniz\mz_zip_get_type(input_pZip)
@@ -2012,11 +2012,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_6d359dfce558031b).
 
-- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L8398)
+- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L10238)
 
   Файл считается zip64, если он содержит маркер конца центрального каталога zip64 или если он содержит какие-либо field расширенной информации о файле zip64 в центральном каталоге.
 
-  **Форма вызова [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L8398):**
+  **Форма вызова [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L10238):**
 
   ```lm2
   archive\miniz\mz_zip_is_zip64(input_pZip)
@@ -2028,9 +2028,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fc118c6b35ce121c).
 
-- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461)
+- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10301)
 
-  **Форма вызова [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8461):**
+  **Форма вызова [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10301):**
 
   ```lm2
   archive\miniz\mz_zip_peek_last_error(input_pZip)
@@ -2042,11 +2042,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_e9df8140cd0e9383).
 
-- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8145)
+- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9642)
 
   Обратите внимание, что функция m_last_error не является thread-safe.
 
-  **Форма вызова [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L8145):**
+  **Форма вызова [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9642):**
 
   ```lm2
   archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
@@ -2058,11 +2058,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_77f6932b6bb735b5).
 
-- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L8821)
+- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11677)
 
   Дополнение для GDAL : START
 
-  **Форма вызова [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L8821):**
+  **Форма вызова [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11677):**
 
   ```lm2
   archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
@@ -2074,11 +2074,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_fa8be89d24bf47e5).
 
-- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L9309)
+- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L11039)
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
-  **Форма вызова [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L9309):**
+  **Форма вызова [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L11039):**
 
   ```lm2
   archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
@@ -2090,11 +2090,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_e1c12f37dd13b9a3).
 
-- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L9173)
+- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11228)
 
   вернуть 1, если был достигнут конец файла, 0 в другом месте
 
-  **Форма вызова [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L9173):**
+  **Форма вызова [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11228):**
 
   ```lm2
   archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
@@ -2106,11 +2106,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_0b2b96eeee1a3952).
 
-- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L8896)
+- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11732)
 
   Укажите текущую позицию в несжатых данных
 
-  **Форма вызова [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L8896):**
+  **Форма вызова [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11732):**
 
   ```lm2
   archive\minizip\unzeof(input_file)
@@ -2122,11 +2122,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_1ee9a514ffe55428).
 
-- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L8852)
+- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L11752)
 
   Чтение byte из текущего файла (открытого unzOpenCurrentFile), buf содержит buffer, куда необходимо скопировать данные, размером len.
 
-  **Форма вызова [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L8852):**
+  **Форма вызова [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L11752):**
 
   ```lm2
   archive\minizip\unztell(input_file)
@@ -2138,9 +2138,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_77e0ca4e49272a13).
 
-- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832)
+- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11688)
 
-  **Форма вызова [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L8832):**
+  **Форма вызова [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11688):**
 
   ```lm2
   archive\minizip\unztell64(input_file)
@@ -2152,13 +2152,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_3cab8238d2b9846a).
 
-- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L762)
+- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L510)
 
   Открывает zip-архив из существующего stream FILE с уровнем сжатия, используя заданный режим. function дополнительно возвращает @param errnum — stream не будет закрыт при вызове zip_close.
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L762):**
+  **Форма вызова [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L510):**
 
   ```lm2
   archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -2170,7 +2170,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_e02077be556131c7).
 
-- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L250)
+- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L763)
 
   Возвращает количество всех записей (файлов и каталогов) в zip-архиве.
 
@@ -2196,7 +2196,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L250):**
+  **Форма вызова [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L763):**
 
   ```lm2
   archive\kuba_zip\zip_entries_total(input_zip)
@@ -2208,13 +2208,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_cafd60720e1ee524).
 
-- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L289)
+- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L752)
 
   Определяет, имеет ли архив конец заголовков центрального каталога в формате zip64.
 
   **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-  **Форма вызова [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L289):**
+  **Форма вызова [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L752):**
 
   ```lm2
   archive\kuba_zip\zip_is64(input_zip)
@@ -2226,7 +2226,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_530dcb56943e3feb).
 
-- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L405)
+- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L370)
 
   Открывает zip-архив с паролем, дополнительно возвращая error code.
 
@@ -2252,7 +2252,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L405):**
+  **Форма вызова [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L370):**
 
   ```lm2
   archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -2264,7 +2264,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_4c9bd5bcf68436db).
 
-- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L443)
+- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L389)
 
   Открывает zip-архив с заданным уровнем сжатия в заданном режиме. function дополнительно возвращает @param errnum —
 
@@ -2290,7 +2290,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L443):**
+  **Форма вызова [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L389):**
 
   ```lm2
   archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -2302,13 +2302,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_91d8527519970d95).
 
-- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L525)
+- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L471)
 
   Открывает stream zip-архива в memory. function дополнительно возвращает @param errnum —
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L525):**
+  **Форма вызова [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L471):**
 
   ```lm2
   archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -2320,7 +2320,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_954666ac4401e4b1).
 
-- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L333)
+- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L279)
 
   Ищет string сообщения об ошибке, соответствующую номеру ошибки.
 
@@ -2346,7 +2346,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L333):**
+  **Форма вызова [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L279):**
 
   ```lm2
   archive\kuba_zip\zip_strerror(input_errnum)
@@ -2370,11 +2370,11 @@ Examples:
 | `outBuffer`, `outBufferSize`, `offset`, `outSizeProcessed`, `blockIndex` | В SzArEx_Extract буфер и его размер сохраняют распакованный блок; offset и outSizeProcessed выделяют данные нужного файла внутри него. blockIndex позволяет повторно использовать уже распакованный блок. |
 | `entries`, `len`, `dir` | Список удаляемых записей и его длина либо каталог и имя назначения при извлечении. |
 
-- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3544)
+- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6514)
 
   SzArEx_Extract извлекает файл из архива
 
-  **Форма вызова [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L3544):**
+  **Форма вызова [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6514):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
@@ -2386,11 +2386,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_129fb708ed963e15).
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L6927)
+- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8495)
 
   TODO: Возможно, добавить возможность оставить существующий центральный каталог на месте на случай, если дополнение закроется? Затем мы могли бы обрезать файл (чтобы старый центральный каталог был в конце), если что-то пойдет не так.
 
-  **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L6927):**
+  **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8495):**
 
   ```lm2
   archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
@@ -2402,9 +2402,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a41c31a5fb0745bc).
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951)
+- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8519)
 
-  **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L6951):**
+  **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8519):**
 
   ```lm2
   archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
@@ -2416,11 +2416,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_aa4632b7dca09c00).
 
-- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L6903)
+- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8536)
 
   Возвращает NULL в случае ошибки.
 
-  **Форма вызова [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L6903):**
+  **Форма вызова [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8536):**
 
   ```lm2
   archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
@@ -2432,9 +2432,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_606d07360d716d0f).
 
-- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971)
+- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8470)
 
-  **Форма вызова [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L6971):**
+  **Форма вызова [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8470):**
 
   ```lm2
   archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
@@ -2446,13 +2446,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_8e41cdb6c3e1f423).
 
-- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L541)
+- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L526)
 
   Удаляет записи zip-архива.
 
   **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L541):**
+  **Форма вызова [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L526):**
 
   ```lm2
   archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -2464,13 +2464,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_58c22a1bf46c20dd).
 
-- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L633)
+- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L672)
 
   Удаляет записи zip-архива.
 
   **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L633):**
+  **Форма вызова [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L672):**
 
   ```lm2
   archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -2482,13 +2482,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_7310ee83d2f9a8a6).
 
-- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L367)
+- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L313)
 
   Извлекает файл zip-архива в каталог.
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L367):**
+  **Форма вызова [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L313):**
 
   ```lm2
   archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -2500,13 +2500,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_d77a201e748c0329).
 
-- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L463)
+- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L409)
 
   Извлекает stream zip-архива в каталог.
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L463):**
+  **Форма вызова [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L409):**
 
   ```lm2
   archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -2529,9 +2529,9 @@ Examples:
 | `size_to_reserve_at_beginning`, `initial_allocation_size`, `file_start_ofs`, `file_ofs`, `ppBuf`, `pSize` | Резерв памяти и смещения задают размещение архива. При завершении heap-архива ppBuf и pSize получают готовый буфер и его размер. |
 | `p`, `pzlib_filefunc_def`, `alloc`, `allocMain`, `allocTemp` | Состояние архивного API и выбранные аллокаторы или файловые callbacks. Освобождение использует тот же комплект функций, что и создание. |
 
-- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616)
+- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5896)
 
-  **Форма вызова [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L4616):**
+  **Форма вызова [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5896):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
@@ -2543,9 +2543,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_045ea1790a6ee0bc).
 
-- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896)
+- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7376)
 
-  **Форма вызова [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L5896):**
+  **Форма вызова [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7376):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Init(input_p)
@@ -2557,11 +2557,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e593529153a14804).
 
-- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L4605)
+- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5885)
 
   SzArEx_Open Ошибки: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
-  **Форма вызова [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L4605):**
+  **Форма вызова [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5885):**
 
   ```lm2
   archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
@@ -2573,9 +2573,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_095cda4e784a1bfd).
 
-- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725)
+- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8329)
 
-  **Форма вызова [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L6725):**
+  **Форма вызова [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8329):**
 
   ```lm2
   archive\microtar\mtar_close(input_tar)
@@ -2587,9 +2587,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_cca171f37c2023c0).
 
-- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730)
+- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8334)
 
-  **Форма вызова [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L6730):**
+  **Форма вызова [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8334):**
 
   ```lm2
   archive\microtar\mtar_finalize(input_tar)
@@ -2601,9 +2601,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_111876a16fbcacac).
 
-- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623)
+- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8207)
 
-  **Форма вызова [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L6623):**
+  **Форма вызова [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8207):**
 
   ```lm2
   archive\microtar\mtar_open(input_tar input_filename input_mode)
@@ -2615,9 +2615,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_0ee291788cf66b28).
 
-- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740)
+- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344)
 
-  **Форма вызова [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L6740):**
+  **Форма вызова [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344):**
 
   ```lm2
   archive\microtar\mtar_rewind(input_tar)
@@ -2629,9 +2629,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_06b4c6c00e0ad7a1).
 
-- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715)
+- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8299)
 
-  **Форма вызова [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L6715):**
+  **Форма вызова [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8299):**
 
   ```lm2
   archive\microtar\mtar_seek(input_tar input_pos)
@@ -2643,11 +2643,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_a978d58cd6b21922).
 
-- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L8391)
+- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L10231)
 
   Универсальная завершающая function — вызывает либо mz_zip_reader_end(), либо mz_zip_writer_end().
 
-  **Форма вызова [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L8391):**
+  **Форма вызова [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L10231):**
 
   ```lm2
   archive\miniz\mz_zip_end(input_pZip)
@@ -2659,11 +2659,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_21edc3a5dfdb25e9).
 
-- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L7957)
+- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9454)
 
   Считывает n byte необработанных архивных данных, начиная со offset файла file_ofs до pBuf.
 
-  **Форма вызова [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L7957):**
+  **Форма вызова [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9454):**
 
   ```lm2
   archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
@@ -2675,11 +2675,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cfe6ba38ba6a2fd1).
 
-- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L8405)
+- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10245)
 
   Завершает чтение архива, освобождает все выделения и закрывает входной файл архива, если использовался mz_zip_reader_init_file().
 
-  **Форма вызова [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L8405):**
+  **Форма вызова [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10245):**
 
   ```lm2
   archive\miniz\mz_zip_reader_end(input_pZip)
@@ -2691,11 +2691,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_df964912ef8e0cf4).
 
-- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L7940)
+- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9437)
 
   Эти function читают и проверяют центральный каталог архива.
 
-  **Форма вызова [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L7940):**
+  **Форма вызова [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9437):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
@@ -2707,11 +2707,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_e4c7bf92a2047e04).
 
-- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8176)
+- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9673)
 
   FILE не будет закрыт при вызове mz_zip_reader_end().
 
-  **Форма вызова [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8176):**
+  **Форма вызова [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9673):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
@@ -2723,11 +2723,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_7636df47a151009c).
 
-- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7482)
+- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9187)
 
   actual_archive_size — это истинный общий размер архива, который может быть меньше фактического размера файла на диске. Если ноль, весь файл рассматривается как архив.
 
-  **Форма вызова [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7482):**
+  **Форма вызова [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9187):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
@@ -2739,9 +2739,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3d02419a21deb369).
 
-- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546)
+- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9235)
 
-  **Форма вызова [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7546):**
+  **Форма вызова [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9235):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
@@ -2753,9 +2753,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0fa82d35d7c05e01).
 
-- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859)
+- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9356)
 
-  **Форма вызова [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L7859):**
+  **Форма вызова [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9356):**
 
   ```lm2
   archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
@@ -2767,11 +2767,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_292fc6aa020da570).
 
-- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L7638)
+- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8989)
 
   Возвращает -1, если файл не найден.
 
-  **Форма вызова [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L7638):**
+  **Форма вызова [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8989):**
 
   ```lm2
   archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
@@ -2783,9 +2783,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_84c7483c28731ef1).
 
-- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769)
+- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9007)
 
-  **Форма вызова [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7769):**
+  **Форма вызова [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9007):**
 
   ```lm2
   archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
@@ -2797,11 +2797,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f4f78a04726e62a3).
 
-- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L8412)
+- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10252)
 
   Обратите внимание, что для того, чтобы архив был действительным, он *должен* быть финализирован перед завершением (эта function не сделает это за вас).
 
-  **Форма вызова [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L8412):**
+  **Форма вызова [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10252):**
 
   ```lm2
   archive\miniz\mz_zip_writer_end(input_pZip)
@@ -2813,11 +2813,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_20b479f72a9b9e72).
 
-- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L8418)
+- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10258)
 
   Архив должен быть финализирован вручную путем вызова этой function, чтобы он был действительным.
 
-  **Форма вызова [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L8418):**
+  **Форма вызова [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10258):**
 
   ```lm2
   archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
@@ -2829,11 +2829,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_70e24b1555acbb44).
 
-- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L8208)
+- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9705)
 
   Блок heap будет выделен с использованием callback alloc/realloc mz_zip_archive.
 
-  **Форма вызова [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L8208):**
+  **Форма вызова [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9705):**
 
   ```lm2
   archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
@@ -2845,11 +2845,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9aa063607a9573ca).
 
-- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L7912)
+- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9409)
 
   Вывод является потоковым, т. е. file_ofs в mz_file_write_func всегда увеличивается только на n.
 
-  **Форма вызова [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L7912):**
+  **Форма вызова [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9409):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
@@ -2861,9 +2861,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_5d3c30f1d34ec896).
 
-- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159)
+- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9656)
 
-  **Форма вызова [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L8159):**
+  **Форма вызова [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9656):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
@@ -2875,9 +2875,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d3f3879afaa98d9e).
 
-- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496)
+- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9201)
 
-  **Форма вызова [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L7496):**
+  **Форма вызова [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9201):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
@@ -2889,9 +2889,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_67c431d4531c4df0).
 
-- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606)
+- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9217)
 
-  **Форма вызова [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L7606):**
+  **Форма вызова [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9217):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
@@ -2903,11 +2903,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_99d878f08204a54f).
 
-- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L7439)
+- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8934)
 
   архив завершен, центральный каталог файла будет удален.
 
-  **Форма вызова [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L7439):**
+  **Форма вызова [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8934):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
@@ -2919,9 +2919,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d5809562365996a8).
 
-- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453)
+- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9158)
 
-  **Форма вызова [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L7453):**
+  **Форма вызова [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9158):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
@@ -2933,9 +2933,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3820213b9243617).
 
-- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222)
+- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9719)
 
-  **Форма вызова [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L8222):**
+  **Форма вызова [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9719):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
@@ -2947,9 +2947,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ea7a21b05a1a8db5).
 
-- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238)
+- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9735)
 
-  **Форма вызова [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8238):**
+  **Форма вызова [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9735):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
@@ -2961,9 +2961,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d44c78959e5cd605).
 
-- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926)
+- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9423)
 
-  **Форма вызова [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L7926):**
+  **Форма вызова [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9423):**
 
   ```lm2
   archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
@@ -2975,11 +2975,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_db91236935cc660b).
 
-- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L8508)
+- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10348)
 
   Важно: это необходимо сделать перед передачей структуры в любую function mz_zip.
 
-  **Форма вызова [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L8508):**
+  **Форма вызова [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10348):**
 
   ```lm2
   archive\miniz\mz_zip_zero_struct(input_pZip)
@@ -2991,11 +2991,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0719b95f14a76238).
 
-- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L8863)
+- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11699)
 
   Откройте Zip-файл, например unz64Open, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
-  **Форма вызова [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L8863):**
+  **Форма вызова [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11699):**
 
   ```lm2
   archive\minizip\unzClose(input_file)
@@ -3007,11 +3007,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_e62997b436c6391e).
 
-- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L8800)
+- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10720)
 
   Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
-  **Форма вызова [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L8800):**
+  **Форма вызова [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10720):**
 
   ```lm2
   archive\minizip\unzOpen(input_path)
@@ -3023,11 +3023,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7ffb05db4a74ddd6).
 
-- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8989)
+- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852)
 
   Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
 
-  **Форма вызова [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8989):**
+  **Форма вызова [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852):**
 
   ```lm2
   archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
@@ -3039,11 +3039,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_26f05af6945b412b).
 
-- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9046)
+- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10909)
 
   Откройте zip-файл, например unzOpen, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
-  **Форма вызова [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9046):**
+  **Форма вызова [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10909):**
 
   ```lm2
   archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
@@ -3055,9 +3055,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_0cef6383b6d85974).
 
-- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810)
+- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10740)
 
-  **Форма вызова [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L8810):**
+  **Форма вызова [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10740):**
 
   ```lm2
   archive\minizip\unzOpen64(input_path)
@@ -3069,11 +3069,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_df6cfdd7f86c6f30).
 
-- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L8926)
+- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10789)
 
   Восстановить файл ZIP (отсутствует центральный каталог)
 
-  **Форма вызова [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L8926):**
+  **Форма вызова [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10789):**
 
   ```lm2
   archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
@@ -3085,7 +3085,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_8eee807b56a7a573).
 
-- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L309)
+- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L830)
 
   Закрывает zip-архив, освобождает ресурсы — всегда финализируйте.
 
@@ -3109,7 +3109,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L309):**
+  **Форма вызова [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L830):**
 
   ```lm2
   archive\kuba_zip\zip_close(input_zip)
@@ -3121,13 +3121,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_8ac385023df4bdf0).
 
-- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L349)
+- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L295)
 
   Создает новый архив и помещает файлы в один zip-архив.
 
   **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-  **Форма вызова [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L349):**
+  **Форма вызова [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L295):**
 
   ```lm2
   archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -3139,11 +3139,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_cd79a07b71af3108).
 
-- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L315)
+- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L836)
 
   Закрывает zip-архив, освобождает ресурсы — всегда финализируйте. Эта function является псевдонимом function zip_close.
 
-  **Форма вызова [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L315):**
+  **Форма вызова [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L836):**
 
   ```lm2
   archive\kuba_zip\zip_cstream_close(input_zip)
@@ -3155,13 +3155,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_51d14c89a1023d41).
 
-- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L742)
+- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L490)
 
   Открывает zip-архив из существующего stream FILE с уровнем сжатия, используя заданный режим. stream не закроется при вызове zip_close.
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L742):**
+  **Форма вызова [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L490):**
 
   ```lm2
   archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -3173,7 +3173,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_605708a1f79615e9).
 
-- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L384)
+- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L330)
 
   Открывает zip-архив с заданным уровнем сжатия в заданном режиме.
 
@@ -3199,7 +3199,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L384):**
+  **Форма вызова [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L330):**
 
   ```lm2
   archive\kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -3211,7 +3211,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_04eb4cc70b84b6f0).
 
-- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L424)
+- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L349)
 
   Открывает zip-архив с паролем для шифрования/дешифрования с использованием традиционного шифрования PKWARE.
 
@@ -3237,7 +3237,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT; во включённом miniz сохранены уведомления MIT и Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Имена файлов или архива и режим командной строки задаются аргументами.
 
-  **Форма вызова [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L424):**
+  **Форма вызова [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L349):**
 
   ```lm2
   archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -3249,11 +3249,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_91cecfc8b91873e3).
 
-- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L321)
+- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L842)
 
   Закрытие zip-архива освобождает ресурсы.
 
-  **Форма вызова [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L321):**
+  **Форма вызова [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L842):**
 
   ```lm2
   archive\kuba_zip\zip_stream_close(input_zip)
@@ -3265,13 +3265,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_852d4628b1e51572).
 
-- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L690)
+- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L628)
 
   Скопируйте output buffer stream zip-архива.
 
   **Результат:** размер копии
 
-  **Форма вызова [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L690):**
+  **Форма вызова [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L628):**
 
   ```lm2
   archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -3283,13 +3283,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_3e8e7542a5e49038).
 
-- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L503)
+- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L429)
 
   Открывает stream zip-архива в memory.
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L503):**
+  **Форма вызова [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L429):**
 
   ```lm2
   archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -3301,13 +3301,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_6cf5f7a2e65c7a2d).
 
-- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L483)
+- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L449)
 
   Открывает stream zip-архива в memory с паролем.
 
   **Результат:** обработчик zip-архива или NULL при ошибке
 
-  **Форма вызова [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L483):**
+  **Форма вызова [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L449):**
 
   ```lm2
   archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -3328,9 +3328,9 @@ Examples:
 | `file`, `p`, `stream` | Состояние файла, потока или поиска совпадений. Передают объект, подготовленный соответствующим open/init, и сохраняют его между последовательными операциями. |
 | `name`, `path`, `mode`, `pos`, `origin`, `offset`, `processedSize`, `flush` | Имя и режим открытия выбирают файл; позиция вместе с origin задаёт перемещение. processedSize сообщает число переданных байтов, flush управляет завершением буферизованной записи. |
 
-- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513)
+- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6993)
 
-  **Форма вызова [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5513):**
+  **Форма вызова [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6993):**
 
   ```lm2
   archive\lzma_sdk\FileInStream_CreateVTable(input_p)
@@ -3342,9 +3342,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1ae921a255d716a5).
 
-- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522)
+- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7002)
 
-  **Форма вызова [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5522):**
+  **Форма вызова [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7002):**
 
   ```lm2
   archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
@@ -3356,9 +3356,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e5c38d8c75813511).
 
-- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531)
+- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7011)
 
-  **Форма вызова [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5531):**
+  **Форма вызова [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7011):**
 
   ```lm2
   archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
@@ -3370,9 +3370,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ba03e4c3ec966d20).
 
-- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906)
+- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7386)
 
-  **Форма вызова [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L5906):**
+  **Форма вызова [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7386):**
 
   ```lm2
   archive\lzma_sdk\File_Close(input_p)
@@ -3384,11 +3384,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bfcf00c1bb1e0d60).
 
-- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5918)
+- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7398)
 
   function ReadFile и WriteFile в Windows имеют BUG: если вы читаете или записываете 64 МБ или более (вероятно, min_failure_size = 64 МБ - 32 КБ + 1) из/в сетевой файл, он возвращает ERROR_NO_SYSTEM_RESOURCES (недостаточно системных ресурсов для завершения запрошенной службы). Вероятно в какой-то версии Windows проблемы с другими размерами: для 32 MB (, возможно, и для 16 MB). , а сообщение может быть "Network connection was lost".
 
-  **Форма вызова [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5918):**
+  **Форма вызова [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7398):**
 
   ```lm2
   archive\lzma_sdk\File_Construct(input_p)
@@ -3400,9 +3400,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cef4c69fcb86a3ed).
 
-- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708)
+- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5955)
 
-  **Форма вызова [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L4708):**
+  **Форма вызова [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5955):**
 
   ```lm2
   archive\lzma_sdk\File_GetLength(input_p input_length)
@@ -3414,11 +3414,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1c281f14de85fefe).
 
-- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L4682)
+- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5970)
 
   читает max(*size, оставшийся размер файла) byte
 
-  **Форма вызова [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L4682):**
+  **Форма вызова [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5970):**
 
   ```lm2
   archive\lzma_sdk\File_Read(input_p input_data input_size)
@@ -3430,9 +3430,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_88b7ec68c55a7bc7).
 
-- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696)
+- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5943)
 
-  **Форма вызова [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L4696):**
+  **Форма вызова [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
 
   ```lm2
   archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
@@ -3444,11 +3444,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8adcec46ac4d9fed).
 
-- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L4667)
+- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5929)
 
   записывает *размер в byte
 
-  **Форма вызова [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L4667):**
+  **Форма вызова [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5929):**
 
   ```lm2
   archive\lzma_sdk\File_Write(input_p input_data input_size)
@@ -3460,9 +3460,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2ac31661116890ca).
 
-- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646)
+- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5908)
 
-  **Форма вызова [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4646):**
+  **Форма вызова [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5908):**
 
   ```lm2
   archive\lzma_sdk\InFile_Open(input_p input_name)
@@ -3474,9 +3474,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9230b9fb3288f6ac).
 
-- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628)
+- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5982)
 
-  **Форма вызова [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4628):**
+  **Форма вызова [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5982):**
 
   ```lm2
   archive\lzma_sdk\InFile_OpenW(input_p input_name)
@@ -3488,9 +3488,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b9e19c1fd3036a0a).
 
-- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272)
+- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4729)
 
-  **Форма вызова [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L3272):**
+  **Форма вызова [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4729):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
@@ -3502,9 +3502,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_601d0a1570807f6a).
 
-- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286)
+- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4743)
 
-  **Форма вызова [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L3286):**
+  **Форма вызова [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4743):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
@@ -3516,11 +3516,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5d8f69b62c82dc20).
 
-- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3303)
+- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4760)
 
   читает через ILookInStream::Read
 
-  **Форма вызова [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L3303):**
+  **Форма вызова [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4760):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
@@ -3532,9 +3532,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_56f634c61f74c9bb).
 
-- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258)
+- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4715)
 
-  **Форма вызова [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L3258):**
+  **Форма вызова [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4715):**
 
   ```lm2
   archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
@@ -3546,9 +3546,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_abcac241f253cb48).
 
-- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652)
+- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5914)
 
-  **Форма вызова [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L4652):**
+  **Форма вызова [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5914):**
 
   ```lm2
   archive\lzma_sdk\OutFile_Open(input_p input_name)
@@ -3560,9 +3560,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bb3fcdeabc8cc937).
 
-- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634)
+- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5988)
 
-  **Форма вызова [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L4634):**
+  **Форма вызова [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
 
   ```lm2
   archive\lzma_sdk\OutFile_OpenW(input_p input_name)
@@ -3574,11 +3574,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_28118bd0c223b982).
 
-- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3332)
+- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4774)
 
   SRes SeqInStream_Read (stream ISeqInStreamPtr, void *buf, размер size_t); SRes SeqInStream_Read2 (stream ISeqInStreamPtr, void *buf, размер size_t, SRes errorType);
 
-  **Форма вызова [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L3332):**
+  **Форма вызова [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4774):**
 
   ```lm2
   archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
@@ -3590,11 +3590,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3af223889aafd1b0).
 
-- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3318)
+- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4789)
 
   попробуйте прочитать столько, сколько доступно в stream и ограничено (*processedSize)
 
-  **Форма вызова [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L3318):**
+  **Форма вызова [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4789):**
 
   ```lm2
   archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
@@ -3606,11 +3606,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e604efaf8baf89a2).
 
-- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L9980)
+- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12171)
 
   Возвращает сообщение об ошибке для последней ошибки, произошедшей в файле. Если errnum не NULL, *errnum задается как номер ошибки zlib. Если ошибка произошла в файловой системе, а не в библиотеке сжатия, для *errnum устанавливается значение Z_ERRNO, и приложение может обратиться к errno, чтобы получить точный error code. Об ошибке сообщает gzerror() сразу после ее обнаружения, что может произойти до того, как будут возвращены все данные, прочитанные до ошибки.
 
-  **Форма вызова [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L9980):**
+  **Форма вызова [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12171):**
 
   ```lm2
   archive\zlib\gzclearerr(input_file)
@@ -3622,11 +3622,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_1810fb9c7e729028).
 
-- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L9920)
+- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L12111)
 
   Возвращайте true (1), если файл копируется непосредственно во время чтения, или false (0), если файл представляет собой распаковываемый stream gzip.
 
-  **Форма вызова [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L9920):**
+  **Форма вызова [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L12111):**
 
   ```lm2
   archive\zlib\gzclose(input_file)
@@ -3638,11 +3638,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_6d54667e67cd07d8).
 
-- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L9928)
+- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L12119)
 
   Очистите весь ожидающий вывод для файла, при необходимости закройте файл и освободите состояние (де) сжатия. Обратите внимание, что после закрытия файла вы не можете вызвать gzerror с файлом, поскольку его structure были освобождены. gzclose не должен вызываться более одного раза для одного и того же файла, так же как free не должен вызываться более одного раза в одном и том же месте.
 
-  **Форма вызова [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L9928):**
+  **Форма вызова [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L12119):**
 
   ```lm2
   archive\zlib\gzclose_r(input_file)
@@ -3654,11 +3654,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_79a3d1a6a6c1cc3e).
 
-- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L9934)
+- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L12125)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L9934):**
+  **Форма вызова [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L12125):**
 
   ```lm2
   archive\zlib\gzclose_w(input_file)
@@ -3670,11 +3670,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_031f6828d460df24).
 
-- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L9949)
+- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12140)
 
   ZEXTERN z_off_t ZEXPORT gzoffset (файл gzFile);
 
-  **Форма вызова [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L9949):**
+  **Форма вызова [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12140):**
 
   ```lm2
   archive\zlib\gzeof(input_file)
@@ -3686,11 +3686,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_170b26f56b8111e3).
 
-- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L10318)
+- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12277)
 
   Нажмите c обратно в stream, чтобы файл был прочитан как первый символ при следующем чтении. Всегда разрешен хотя бы один символ возврата. gzungetc() возвращает введенный символ или -1 в случае ошибки. gzungetc() завершится ошибкой, если c равен -1, и может завершиться ошибкой, если символ был отправлен, но еще не прочитан. Если gzungetc используется сразу после gzopen или gzdopen, допускается, по крайней мере, размер output buffer для передаваемых символов. (См. gzbuffer выше.) Вставленный символ будет отброшен, если положение stream будет изменено с помощью gzseek() или gzrewind().
 
-  **Форма вызова [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L10318):**
+  **Форма вызова [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12277):**
 
   ```lm2
   archive\zlib\gzflush(input_file input_flush)
@@ -3702,11 +3702,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_39c9b673b8c6afb6).
 
-- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L9956)
+- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12147)
 
   Сожмите и запишите c, преобразованный в unsigned char, в файл. gzputc возвращает записанное значение или -1 в случае ошибки.
 
-  **Форма вызова [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L9956):**
+  **Форма вызова [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12147):**
 
   ```lm2
   archive\zlib\gzgetc(input_file)
@@ -3718,11 +3718,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_be5fc5f0501c8383).
 
-- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L9962)
+- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12153)
 
   обратная совместимость
 
-  **Форма вызова [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L9962):**
+  **Форма вызова [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12153):**
 
   ```lm2
   archive\zlib\gzgetc_(input_file)
@@ -3734,11 +3734,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d9c28913cbc51c6e).
 
-- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L9993)
+- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L12038)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L9993):**
+  **Форма вызова [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L12038):**
 
   ```lm2
   archive\zlib\gzopen(input_arg1 input_arg2)
@@ -3750,11 +3750,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_17cd3a7d21342928).
 
-- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L10002)
+- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L12047)
 
   предоставить function offset bit 64, если определен _LARGEFILE64_SOURCE, и/или изменить обычные function на bit 64, если _FILE_OFFSET_BITS равно 64 (если оба значения верны, приложение получает function *64, а обычные function изменяются на 64 bit) — если они установлены в системах без поддержки больших файлов, _LFS64_LARGEFILE также должно быть истинным, за исключением родной Windows, где всегда доступны offset bit 64.
 
-  **Форма вызова [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L10002):**
+  **Форма вызова [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L12047):**
 
   ```lm2
   archive\zlib\gzopen64(input_arg1 input_arg2)
@@ -3766,11 +3766,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_51bf3d064f33db40).
 
-- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L10396)
+- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12215)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L10396):**
+  **Форма вызова [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12215):**
 
   ```lm2
   archive\zlib\gzopen_w(input_path input_mode)
@@ -3792,11 +3792,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_5b87b4f410281082).
 
-- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L10303)
+- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12262)
 
   Чтение и распаковка byte из файла в buf до тех пор, пока не будут прочитаны символы len-1, или пока символ новой string не будет прочитан и передан в buf, или пока не встретится условие конца файла. Если читаются какие-либо символы или если len равен единице, string завершается нулевым символом. Если символы не считываются из-за конца файла или len меньше единицы, то buffer остается нетронутым.
 
-  **Форма вызова [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L10303):**
+  **Форма вызова [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12262):**
 
   ```lm2
   archive\zlib\gzputc(input_file input_c)
@@ -3808,11 +3808,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_3d5b0067bcb615e0).
 
-- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L10208)
+- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12231)
 
   Преобразование, форматирование, сжатие и запись argument (...) в файл под управлением строкового format, как в fprintf. gzprintf возвращает количество фактически записанных несжатых byte или отрицательный error code zlib в случае ошибки. Количество записываемых несжатых byte ограничено 8191 или на единицу меньше размера buffer, заданного gzbuffer(). Вызывающий абонент должен убедиться, что этот предел не превышен. Если оно превышено, то gzprintf() вернет ошибку (0), в которой ничего не будет записано.
 
-  **Форма вызова [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L10208):**
+  **Форма вызова [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12231):**
 
   ```lm2
   archive\zlib\gzputs(input_file input_s)
@@ -3824,11 +3824,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_35d590cff62f0579).
 
-- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L10239)
+- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L12358)
 
   Динамически обновляйте уровень сжатия и стратегию для файла. Значение этих parameter см. в описании deflateInit2. Ранее предоставленные данные сбрасываются перед применением изменений parameter.
 
-  **Форма вызова [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L10239):**
+  **Форма вызова [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L12358):**
 
   ```lm2
   archive\zlib\gzread(input_file input_buf input_len)
@@ -3840,11 +3840,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_7dbf06d55aafa756).
 
-- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L10287)
+- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12406)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L10287):**
+  **Форма вызова [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12406):**
 
   ```lm2
   archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
@@ -3856,11 +3856,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_87e00f770687a721).
 
-- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L10272)
+- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12391)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L10272):**
+  **Форма вызова [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12391):**
 
   ```lm2
   archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
@@ -3872,11 +3872,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0b19132193476a02).
 
-- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L9909)
+- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L12100)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L9909):**
+  **Форма вызова [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L12100):**
 
   ```lm2
   archive\zlib\gztell(input_arg1)
@@ -3888,11 +3888,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_298564dd244a2d0a).
 
-- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L9893)
+- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L12084)
 
   -- см. zlib.h --
 
-  **Форма вызова [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L9893):**
+  **Форма вызова [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L12084):**
 
   ```lm2
   archive\zlib\gztell64(input_arg1)
@@ -3904,11 +3904,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d7b505a2f7facb20).
 
-- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L10257)
+- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12376)
 
   Считайте и распакуйте элементы размером до нескольких элементов из файла в buf, в противном случае действуйте так же, как это делает gzread(). Это дублирует интерфейс stdio fread() с type запроса и возврата size_t. Если библиотека определяет size_t, то z_size_t идентичен size_t. Если нет, то z_size_t — это integer type без знака, который может содержать pointer.
 
-  **Форма вызова [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L10257):**
+  **Форма вызова [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12376):**
 
   ```lm2
   archive\zlib\gzwrite(input_file input_buf input_len)
@@ -3920,11 +3920,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_941515acb3004feb).
 
-- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9705)
+- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11593)
 
   То же, что zipOpenNewFileInZip4, за исключением versionMadeBy: значение для версии, созданной по field flag: значение для field flag (будет добавлена информация об уровне сжатия)
 
-  **Форма вызова [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L9705):**
+  **Форма вызова [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11593):**
 
   ```lm2
   archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
@@ -3946,9 +3946,9 @@ Examples:
 | `distances`, `num`, `lim`, `lookahead`, `offset`, `origin` | Для match-finder distances принимает найденные длины и расстояния, num задаёт число пропускаемых позиций. В seek-операциях offset и origin задают новую позицию потока. |
 | `pImage`, `w`, `h`, `num_chans`, `pLen_out`, `flip` | Для PNG-помощника задают пиксели, ширину, высоту, число каналов и направление строк; pLen_out принимает длину полученного изображения. |
 
-- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397)
+- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5677)
 
-  **Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4397):**
+  **Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5677):**
 
   ```lm2
   archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -3960,9 +3960,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f66efaa964e1378f).
 
-- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348)
+- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5628)
 
-  **Форма вызова [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4348):**
+  **Форма вызова [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5628):**
 
   ```lm2
   archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
@@ -3974,9 +3974,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f5de13fc57269c4c).
 
-- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040)
+- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5315)
 
-  **Форма вызова [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L4040):**
+  **Форма вызова [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5315):**
 
   ```lm2
   archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
@@ -3988,9 +3988,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0c38f24d9a2682f0).
 
-- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026)
+- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301)
 
-  **Форма вызова [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4026):**
+  **Форма вызова [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301):**
 
   ```lm2
   archive\lzma_sdk\Buf_Free(input_p input_alloc)
@@ -4002,11 +4002,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1b70b6dc7a2d51c0).
 
-- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L5436)
+- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916)
 
   7zBuf.c — Байтовый buffer 2017-04-03 : Игорь Павлов: Общественное достояние
 
-  **Форма вызова [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L5436):**
+  **Форма вызова [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916):**
 
   ```lm2
   archive\lzma_sdk\Buf_Init(input_p)
@@ -4018,11 +4018,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_63c5cf29c35b6006).
 
-- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5474)
+- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6954)
 
   7zBuf2.c -- Байтовый buffer 2017-04-03 : Игорь Павлов : Общественное достояние
 
-  **Форма вызова [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5474):**
+  **Форма вызова [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6954):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_Construct(input_p)
@@ -4034,9 +4034,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c48af674e304c716).
 
-- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051)
+- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5326)
 
-  **Форма вызова [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L4051):**
+  **Форма вызова [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5326):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
@@ -4048,9 +4048,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_80f32b08facb9c83).
 
-- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479)
+- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6959)
 
-  **Форма вызова [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L5479):**
+  **Форма вызова [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6959):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
@@ -4062,9 +4062,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_14104f65dd6358ab).
 
-- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067)
+- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5342)
 
-  **Форма вызова [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L4067):**
+  **Форма вызова [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5342):**
 
   ```lm2
   archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
@@ -4076,9 +4076,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_98a720ba8fdfaefb).
 
-- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403)
+- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5683)
 
-  **Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L4403):**
+  **Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5683):**
 
   ```lm2
   archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -4090,9 +4090,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5d5cb52426b75b50).
 
-- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354)
+- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5634)
 
-  **Форма вызова [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L4354):**
+  **Форма вызова [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5634):**
 
   ```lm2
   archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
@@ -4104,7 +4104,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3dc5590b434607c3).
 
-- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1761)
+- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1984)
 
   Считайте содержимое lz4file в buffer. `lz4f` должен использовать LZ4_readOpen для установки первым. `buf` читает buffer данных. `size` Размер buffer чтения данных.
 
@@ -4112,7 +4112,7 @@ Examples:
   Файл, заканчивающийся внутри фрейма (усеченный), считается ошибкой (ERROR_io_read).
   После ошибки декодирования (поврежденные данные) он продолжает возвращать эту ошибку до тех пор, пока не будет выполнен обратный вызов LZ4F_seek().
 
-  **Форма вызова [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1761):**
+  **Форма вызова [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1984):**
 
   ```lm2
   archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
@@ -4124,11 +4124,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_be6f4b92f91ba64e).
 
-- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2455)
+- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2842)
 
   Закройте handle lz4file. `lz4f` должен использовать LZ4_readOpen для установки первым.
 
-  **Форма вызова [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2455):**
+  **Форма вызова [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2842):**
 
   ```lm2
   archive\lz4\LZ4F_readClose(input_lz4fRead)
@@ -4140,14 +4140,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_67cb41926cdfbb18).
 
-- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2201)
+- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2588)
 
   Открывает файл LZ4 для чтения. Обратите внимание, что handle FILE* `fp` должен быть открыт в двоичном режиме.
 
   **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае неудачи.
   Можно протестировать с помощью LZ4F_isError().
 
-  **Форма вызова [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2201):**
+  **Форма вызова [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2588):**
 
   ```lm2
   archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
@@ -4159,11 +4159,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_32e69b164d929bb7).
 
-- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2217)
+- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2604)
 
   v1.11.0+ То же, что и LZ4F_readOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context распаковки, вплоть до LZ4F_readClose().
 
-  **Форма вызова [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2217):**
+  **Форма вызова [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2604):**
 
   ```lm2
   archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
@@ -4175,14 +4175,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_027bf0813a7a4eb3).
 
-- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1742)
+- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1965)
 
   v1.11.0+ Перемещает позицию чтения в декодированных данных, например fseek(). : SEEK_SET (с начала) или SEEK_CUR (с текущей позиции). SEEK_END не поддерживается. Поиск вперед декодирует и отбрасывает данные до запрошенной позиции. Для поиска назад требуется, чтобы FILE* был доступным для поиска: декодирование возобновляется с ближайшей предыдущей точки возобновления, записываемой автоматически во время чтения: начинается frame, и блок начинается внутри frame с использованием независимых блоков. Внутри frame, использующих связанные блоки, декодирование возобновляется с начала frame: отдавайте предпочтение независимым блокам для файлов, предназначенных для произвольного доступа.
 
   **Результат:** : 0 в случае успеха или error code (можно проверить с помощью LZ4F_isError()).
   Поиск за пределами декодированных данных останавливается в конце и возвращает ошибку.
 
-  **Форма вызова [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1742):**
+  **Форма вызова [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1965):**
 
   ```lm2
   archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
@@ -4194,13 +4194,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_66bf90bcd786c72d).
 
-- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L902)
+- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2948)
 
   v1.11.0+
 
   **Результат:** : текущая позиция чтения в декодированных данных.
 
-  **Форма вызова [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L902):**
+  **Форма вызова [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2948):**
 
   ```lm2
   archive\lz4\LZ4F_tell(input_lz4fRead)
@@ -4212,11 +4212,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_c34335bc4eeab175).
 
-- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2052)
+- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2275)
 
   buffer записи в lz4file. `lz4f` должен использовать LZ4F_writeOpen для установки первым. `buf` buffer записи данных. `size` Размер buffer данных записи.
 
-  **Форма вызова [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2052):**
+  **Форма вызова [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2275):**
 
   ```lm2
   archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
@@ -4228,14 +4228,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f695ee67bdc6b0ed).
 
-- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2508)
+- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2895)
 
   Закройте handle lz4file. `lz4f` должен использовать LZ4F_writeOpen для установки первым.
 
   **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае сбоя, включая код из предыдущего LZ4F_write() : тогда frame будет неполным.
   Ресурсы освобождаются во всех случаях.
 
-  **Форма вызова [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2508):**
+  **Форма вызова [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2895):**
 
   ```lm2
   archive\lz4\LZ4F_writeClose(input_lz4fWrite)
@@ -4247,14 +4247,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_ca77e4e57f45a637).
 
-- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2235)
+- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2622)
 
   Открывает файл LZ4 для записи. Обратите внимание, что handle FILE* `fp` должен быть открыт в двоичном режиме записи.
 
   **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае неудачи.
   Можно протестировать с помощью LZ4F_isError().
 
-  **Форма вызова [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2235):**
+  **Форма вызова [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2622):**
 
   ```lm2
   archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
@@ -4266,11 +4266,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_9f7c9d1543b4b367).
 
-- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2253)
+- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2640)
 
   v1.11.0+ То же, что и LZ4F_writeOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context сжатия, вплоть до LZ4F_writeClose().
 
-  **Форма вызова [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2253):**
+  **Форма вызова [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2640):**
 
   ```lm2
   archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
@@ -4282,9 +4282,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_01133ac1c3853fb0).
 
-- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078)
+- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5353)
 
-  **Форма вызова [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4078):**
+  **Форма вызова [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
 
   ```lm2
   archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
@@ -4296,11 +4296,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e185c0c5cb4c4dcc).
 
-- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L4490)
+- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5770)
 
   void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
-  **Форма вызова [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L4490):**
+  **Форма вызова [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5770):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
@@ -4312,9 +4312,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cffad1c5bc3d1803).
 
-- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813)
+- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7293)
 
-  **Форма вызова [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5813):**
+  **Форма вызова [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7293):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
@@ -4326,9 +4326,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7a7443e8c6e09c65).
 
-- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818)
+- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7298)
 
-  **Форма вызова [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L5818):**
+  **Форма вызова [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7298):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
@@ -4340,9 +4340,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_dc4661165c5a4a2b).
 
-- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844)
+- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7324)
 
-  **Форма вызова [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5844):**
+  **Форма вызова [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7324):**
 
   ```lm2
   archive\lzma_sdk\SecToLook_CreateVTable(input_p)
@@ -4354,9 +4354,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c83bc8c5436dd03e).
 
-- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853)
+- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7333)
 
-  **Форма вызова [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5853):**
+  **Форма вызова [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7333):**
 
   ```lm2
   archive\lzma_sdk\SecToRead_CreateVTable(input_p)
@@ -4368,11 +4368,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6c3761bb2a237aab).
 
-- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3378)
+- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4846)
 
   7zAlloc.h -- function распределения 2023-03-04 : Игорь Павлов : Общественное достояние
 
-  **Форма вызова [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L3378):**
+  **Форма вызова [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4846):**
 
   ```lm2
   archive\lzma_sdk\SzAlloc(input_p input_size)
@@ -4384,9 +4384,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_46dd6a691edb7b39).
 
-- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389)
+- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4834)
 
-  **Форма вызова [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L3389):**
+  **Форма вызова [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4834):**
 
   ```lm2
   archive\lzma_sdk\SzAllocTemp(input_p input_size)
@@ -4398,9 +4398,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a8513a999a59f4c9).
 
-- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359)
+- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4816)
 
-  **Форма вызова [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L3359):**
+  **Форма вызова [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4816):**
 
   ```lm2
   archive\lzma_sdk\SzFree(input_p input_address)
@@ -4412,9 +4412,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0fde5807fe2e6492).
 
-- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365)
+- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4822)
 
-  **Форма вызова [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L3365):**
+  **Форма вызова [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4822):**
 
   ```lm2
   archive\lzma_sdk\SzFreeTemp(input_p input_address)
@@ -4426,9 +4426,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6380116b057a9c7a).
 
-- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720)
+- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L6000)
 
-  **Форма вызова [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L4720):**
+  **Форма вызова [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L6000):**
 
   ```lm2
   archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
@@ -4440,9 +4440,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b7c78653b4b87f51).
 
-- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755)
+- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11617)
 
-  **Форма вызова [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9755):**
+  **Форма вызова [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11617):**
 
   ```lm2
   archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
@@ -4454,9 +4454,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_f85d4a1843b7361c).
 
-- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764)
+- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11626)
 
-  **Форма вызова [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L9764):**
+  **Форма вызова [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11626):**
 
   ```lm2
   archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
@@ -4468,9 +4468,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_36a8aa57a3417ebf).
 
-- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731)
+- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10979)
 
-  **Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L9731):**
+  **Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10979):**
 
   ```lm2
   archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
@@ -4482,11 +4482,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_9bd14a0bfea4b759).
 
-- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L6886)
+- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8450)
 
   стратегия может быть либо MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, , либо MZ_FIXED.
 
-  **Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L6886):**
+  **Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8450):**
 
   ```lm2
   archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
@@ -4498,9 +4498,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fe101b284fd175d5).
 
-- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027)
+- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8568)
 
-  **Форма вызова [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L7027):**
+  **Форма вызова [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8568):**
 
   ```lm2
   archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
@@ -4512,11 +4512,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_8874763e3c9bfeae).
 
-- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L7009)
+- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8592)
 
   Вызывающий должен mz_free() вернуть блок heap (который обычно больше *pLen_out), когда он больше не нужен.
 
-  **Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L7009):**
+  **Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8592):**
 
   ```lm2
   archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
@@ -4528,11 +4528,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cb266e447308f882).
 
-- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L9376)
+- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11278)
 
   Верните 0, если имя еще не находится в центральном каталоге, 1, если оно есть, -1, если центральный каталог недействителен, -2, если недостаточно memory, или ZIP_PARAMERROR, если файл NULL.
 
-  **Форма вызова [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L9376):**
+  **Форма вызова [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11278):**
 
   ```lm2
   archive\minizip\zipAlreadyThere(input_file input_name)
@@ -4544,11 +4544,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_117b749d313fa3eb).
 
-- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L9390)
+- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11265)
 
   Закройте текущий файл в zip-файле, для файла, открытого с parameter raw=1 в zipOpenNewFileInZip2 uncompressed_size  и crc32 являются значениями для несжатого размера.
 
-  **Форма вызова [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L9390):**
+  **Форма вызова [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11265):**
 
   ```lm2
   archive\minizip\zipClose(input_file input_global_comment)
@@ -4560,11 +4560,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_b6ce2a1878178583).
 
-- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L8907)
+- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11853)
 
   Записать данные в zip-файл
 
-  **Форма вызова [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L8907):**
+  **Форма вызова [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11853):**
 
   ```lm2
   archive\minizip\zipCloseFileInZip(input_file)
@@ -4576,11 +4576,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_ba5531c475088d1b).
 
-- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L9720)
+- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11608)
 
   Закройте текущий файл в zip-файле
 
-  **Форма вызова [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L9720):**
+  **Форма вызова [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11608):**
 
   ```lm2
   archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
@@ -4592,9 +4592,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_33523d0cb3332d3e).
 
-- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362)
+- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11251)
 
-  **Форма вызова [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L9362):**
+  **Форма вызова [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11251):**
 
   ```lm2
   archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
@@ -4606,9 +4606,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_cbfb00ff16015f23).
 
-- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955)
+- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10818)
 
-  **Форма вызова [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L8955):**
+  **Форма вызова [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10818):**
 
   ```lm2
   archive\minizip\zipOpen(input_pathname input_append)
@@ -4620,11 +4620,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_1cd9d54730ac100a).
 
-- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8974)
+- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10837)
 
   Примечание. В zip-файле нет function удаления. Если вы хотите удалить файл в zip-файл, вы должны открыть zip-файл и создать другой. Конечно, вы можете использовать чтение и запись RAW, чтобы скопировать файл, который вы не хотели удалять.
 
-  **Форма вызова [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L8974):**
+  **Форма вызова [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10837):**
 
   ```lm2
   archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -4636,9 +4636,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_e6d33797337cf63e).
 
-- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033)
+- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10896)
 
-  **Форма вызова [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L9033):**
+  **Форма вызова [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10896):**
 
   ```lm2
   archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -4650,9 +4650,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_178e1f0e96ece663).
 
-- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017)
+- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10880)
 
-  **Форма вызова [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L9017):**
+  **Форма вызова [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10880):**
 
   ```lm2
   archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
@@ -4664,9 +4664,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_f83ead02103c95db).
 
-- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001)
+- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10864)
 
-  **Форма вызова [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L9001):**
+  **Форма вызова [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10864):**
 
   ```lm2
   archive\minizip\zipOpen64(input_pathname input_append)
@@ -4678,11 +4678,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_88278fe620d004fc).
 
-- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L9746)
+- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10924)
 
   Закройте zip-файл
 
-  **Форма вызова [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L9746):**
+  **Форма вызова [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10924):**
 
   ```lm2
   archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)

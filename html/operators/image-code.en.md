@@ -10,8 +10,8 @@ Group: `image\code`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1558) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
-| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1806) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1808) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2106) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
 
 ## Contents
 
@@ -35,11 +35,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Result array and encoder work storage. For qrcodegen, size them for the largest allowed QR version. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Error-correction level, permission to increase it, QR-version bounds and module mask. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1764)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2068)
 
   Encodes the given binary data to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
-  **Call shape [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1764):**
+  **Call shape [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2068):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -51,7 +51,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_65187046eaffcf92).
 
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1705)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version at the given ECC level, then false is returned.
 
@@ -75,7 +75,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1705):**
+  **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -87,11 +87,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20).
 
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1685)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
-  **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1685):**
+  **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -103,7 +103,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_7f218d1787f90060).
 
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1631)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931)
 
   Encodes the given text string to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
@@ -127,7 +127,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1631):**
+  **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -139,7 +139,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_8accdad006b01311).
 
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1657)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
   Returns a segment representing the given text string encoded in alphanumeric mode. The characters allowed are: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
@@ -163,7 +163,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1657):**
+  **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -175,7 +175,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_b8f00c94c4a07583).
 
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1738)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012)
 
   Returns a segment representing the given binary data encoded in byte mode. All input byte arrays are acceptable. Any text string can be converted to UTF-8 bytes and encoded as a byte mode segment.
 
@@ -199,7 +199,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1738):**
+  **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -211,11 +211,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_0fd95e0845734005).
 
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1778)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042)
 
   Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
 
-  **Call shape [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1778):**
+  **Call shape [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -227,7 +227,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_56f12dbc5a34ae1f).
 
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1644)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892)
 
   Returns a segment representing the given string of decimal digits encoded in numeric mode.
 
@@ -251,7 +251,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1644):**
+  **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
@@ -278,7 +278,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 | `w`, `h` | Recognizer image dimensions. |
 | `mode`, `numChars` | Segment mode and character count used to calculate size. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1605)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028)
 
   Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode. Notes: - Returns SIZE_MAX on failure, i.e. numChars > INT16_MAX or the internal calculation of the number of needed bits exceeds INT16_MAX (i.e. 32767). - Otherwise, all valid results are in the range [0, ceil(INT16_MAX / 8)], i.e. at most 4096. - It is okay for the user to allocate more bytes for the buffer than needed. - For byte mode, numChars measures the number of bytes, not Unicode code points. - For ECI mode, numChars must be 0, and the worst-case number of bytes is returned. An actual ECI segment can have shorter data. For non-ECI modes, the result is exact.
 
@@ -302,7 +302,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1605):**
+  **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -314,7 +314,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_32335b1553244aae).
 
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1722)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996)
 
   Returns the color of the module (pixel) at the given coordinates, which is false for light or true for dark. The top left corner has the coordinates (x=0, y=0). If the given coordinates are out of bounds, then false (light) is returned.
 
@@ -336,7 +336,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1722):**
+  **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -348,7 +348,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_a122e965b5e2274b).
 
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1589)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849)
 
   Returns the side length of the given QR Code, assuming that encoding succeeded. The result is in the range [21, 177]. Note that the length of the array buffer is related to the side length - every 'uint8_t qrcode[]' must have length at least qrcodegen_BUFFER_LEN_FOR_VERSION(version), which equals ceil(size^2 / 8 + 1).
 
@@ -372,7 +372,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-  **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1589):**
+  **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -384,11 +384,11 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_be22a293de9daf6d).
 
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L1893)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166)
 
   Resize the QR-code recognizer. The size of an image must be specified before codes can be analyzed.
 
-  **Call shape [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L1893):**
+  **Call shape [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166):**
 
   ```lm2
   image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -414,11 +414,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 | `text` | Text checked when selecting a QR mode. |
 | `err` | Error code to describe as text. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1569)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1819)
 
   Tests whether the given string can be encoded as a segment in alphanumeric mode. A string is encodable iff each character is in the following set: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
-  **Call shape [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1569):**
+  **Call shape [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1819):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -430,11 +430,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_afdcdccab64f388a).
 
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1576)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826)
 
   Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
 
-  **Call shape [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1576):**
+  **Call shape [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -446,11 +446,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_4768e115539dce6b).
 
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L1910)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183)
 
   These functions are used to process images for QR-code recognition. quirc_begin() must first be called to obtain access to a buffer into which the input image should be placed. Optionally, the current width and height may be returned.
 
-  **Call shape [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L1910):**
+  **Call shape [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183):**
 
   ```lm2
   image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -462,11 +462,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_03f6ef7bc55621cb).
 
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L1815)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234)
 
   Return the number of QR-codes identified in the last processed image.
 
-  **Call shape [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L1815):**
+  **Call shape [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234):**
 
   ```lm2
   image\code\quirc\quirc_count(input_q)
@@ -478,11 +478,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17).
 
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L1878)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137)
 
   Decode a QR-code, returning the payload data.
 
-  **Call shape [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L1878):**
+  **Call shape [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137):**
 
   ```lm2
   image\code\quirc\quirc_decode(input_code input_data)
@@ -494,11 +494,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_e61edb7fe7deb593).
 
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L1825)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244)
 
   Destroy a QR-code recognizer.
 
-  **Call shape [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L1825):**
+  **Call shape [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244):**
 
   ```lm2
   image\code\quirc\quirc_destroy(input_q)
@@ -510,9 +510,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_4138438764bdc40f).
 
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249)
 
-  **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830):**
+  **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249):**
 
   ```lm2
   image\code\quirc\quirc_end(input_q)
@@ -524,11 +524,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8de134e55c0f39b8).
 
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L1865)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151)
 
   Extract the QR-code specified by the given index.
 
-  **Call shape [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L1865):**
+  **Call shape [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151):**
 
   ```lm2
   image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -540,11 +540,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_924cbcce0b44151b).
 
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L1840)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259)
 
   Flip a QR-code according to optional mirror feature of ISO 18004:2015
 
-  **Call shape [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L1840):**
+  **Call shape [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259):**
 
   ```lm2
   image\code\quirc\quirc_flip(input_code)
@@ -556,11 +556,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8965102ceee75c04).
 
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L1929)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202)
 
   Construct a new QR-code recognizer. This function will return NULL if sufficient memory could not be allocated.
 
-  **Call shape [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L1929):**
+  **Call shape [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202):**
 
   ```lm2
   image\code\quirc\quirc_new()
@@ -572,11 +572,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_10f25b8a0ab13248).
 
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L1851)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
 
   Return a string error message for an error code.
 
-  **Call shape [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L1851):**
+  **Call shape [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223):**
 
   ```lm2
   image\code\quirc\quirc_strerror(input_err)
@@ -588,11 +588,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b0acb2607813b0a1).
 
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L1920)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193)
 
   Obtain the library version string.
 
-  **Call shape [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L1920):**
+  **Call shape [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193):**
 
   ```lm2
   image\code\quirc\quirc_version()
@@ -614,8 +614,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_qrcodegen_readonly_char_e2ed270516: text
-        return: c.bool
+        const_char_ptr: text
+        return: native_bool
         run:
             return: image\code\qrcodegen_isNumeric(text)
 ```
@@ -628,7 +628,7 @@ Native inputs of this example:
 
 The check expects the native result: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L58)
+[LMX example](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
 
 Test execution status: `NOT_RUN`.
 
@@ -642,7 +642,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: q
+        @image\code\quirc\const_struct_quirc: q
         return: int
         run:
             return: image\code\quirc_count(q)
@@ -660,6 +660,6 @@ Conditions of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.

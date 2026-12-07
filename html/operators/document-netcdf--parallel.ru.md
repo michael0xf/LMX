@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72608) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L70192) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L79789) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 <a id="purpose-parallel"></a>
 ## Параллельные операции и запросы
@@ -27,7 +27,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `info`, `ncidp`, `comm`, `cmode`, `mode`, `omode` | Режим создания/открытия и место для идентификатора файла; память с размером задаёт источник in-memory. Параллельное открытие получает MPI comm и info. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Режим заполнения и его прежнее значение; параметры enddef резервируют место заголовка/данных и выравнивают размещение переменных и записей. |
 
-- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136)
+- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70803)
 
   Создайте файл и включите параллельный ввод-вывод.
 
@@ -75,7 +75,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L64136):**
+  **Форма вызова [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70803):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
@@ -87,7 +87,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_1308e124b309749a).
 
-- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209)
+- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70856)
 
   Создайте файл netCDF для параллельного доступа из Fortran API.
 
@@ -100,7 +100,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ::NC_EHDFERR HDF5 error (только для файлов netCDF-4 ).
   ::NC_EFILEMETA Ошибка записи метаданных уровня файла netCDF-4  в файле HDF5. (Только для файлов netCDF-4 ).
 
-  **Форма вызова [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64209):**
+  **Форма вызова [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70856):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
@@ -112,7 +112,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_3b49cefdf0a58c00).
 
-- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162)
+- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70829)
 
   Откройте файл и включите параллельный ввод-вывод.
 
@@ -145,7 +145,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L64162):**
+  **Форма вызова [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70829):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
@@ -157,7 +157,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_6a678172f828ae2e).
 
-- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232)
+- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70879)
 
   Это то же самое, что и nc_open_par(), но принимает данные связи/информации MPI как integer.
 
@@ -167,7 +167,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ::NC_ENOMEM Недостаточно memory.
   ::NC_EHDFERR HDF5 ошибка. (Только файлы NetCDF-4.) ::NC_EDIMMETA Ошибка в метаданных измерения netCDF-4 . (Только файлы NetCDF-4.)
 
-  **Форма вызова [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L64232):**
+  **Форма вызова [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70879):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
@@ -179,11 +179,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_173bc46b24a3d575).
 
-- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803)
+- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L80066)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L72803):**
+  **Форма вызова [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L80066):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -195,11 +195,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2bbe3f0a08878398).
 
-- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642)
+- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L79903)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L72642):**
+  **Форма вызова [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L79903):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
@@ -211,11 +211,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_7ce6807013e94c4a).
 
-- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648)
+- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79909)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72648):**
+  **Форма вызова [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79909):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
@@ -227,11 +227,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e79940a95be29d84).
 
-- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660)
+- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L79921)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L72660):**
+  **Форма вызова [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L79921):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_close(input_ncid)
@@ -243,11 +243,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4b5de9baee1e4d83).
 
-- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718)
+- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L79979)
 
   Начать работу с файлами
 
-  **Форма вызова [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L72718):**
+  **Форма вызова [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L79979):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
@@ -259,11 +259,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8b64ec608983a1a9).
 
-- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748)
+- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L80009)
 
   ничего не делает для освобождения ресурсов. Пользователям рекомендуется вызвать ncmpi_close() перед вызовом этой function.
 
-  **Форма вызова [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L72748):**
+  **Форма вызова [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L80009):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
@@ -275,11 +275,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_160e8c675ce5e75d).
 
-- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666)
+- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79927)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L72666):**
+  **Форма вызова [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L79927):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
@@ -291,11 +291,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fb21aec95c6a6c54).
 
-- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672)
+- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L79933)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L72672):**
+  **Форма вызова [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L79933):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
@@ -307,11 +307,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1961a1c7ee7c9d84).
 
-- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679)
+- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L79940)
 
   Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
-  **Форма вызова [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L72679):**
+  **Форма вызова [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L79940):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_flush(input_ncid)
@@ -323,9 +323,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e05c2e98621bbde1).
 
-- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622)
+- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L96528)
 
-  **Форма вызова [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L86622):**
+  **Форма вызова [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L96528):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
@@ -337,9 +337,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c58778f897da3b90).
 
-- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735)
+- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L79996)
 
-  **Форма вызова [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L72735):**
+  **Форма вызова [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L79996):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
@@ -351,11 +351,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fd336819c4715567).
 
-- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685)
+- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L79946)
 
   Это коллективная подпрограмма.
 
-  **Форма вызова [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L72685):**
+  **Форма вызова [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L79946):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
@@ -367,9 +367,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_18c3c92491a3ecb7).
 
-- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164)
+- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L90538)
 
-  **Форма вызова [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L82164):**
+  **Форма вызова [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L90538):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
@@ -381,11 +381,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ddd257379617587d).
 
-- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692)
+- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L79953)
 
   Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
-  **Форма вызова [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L72692):**
+  **Форма вызова [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L79953):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
@@ -397,11 +397,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_0d01c8f676031a45).
 
-- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699)
+- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L79960)
 
   этот API является коллективным, но может вызываться в режиме независимых данных. Примечание. numrecs (количество record) всегда синхронизируется в memory и файле в режиме коллективных данных.
 
-  **Форма вызова [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L72699):**
+  **Форма вызова [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L79960):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
@@ -420,11 +420,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `ncid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
 | `array_of_requests`, `array_of_statuses`, `count`, `reqs`, `statuses`, `num`, `buf_size`, `usage` | Массивы запросов и результатов с их числом. Wait/cancel обрабатывает каждый запрос; буферные запросы возвращают размер, занятый объём или число ожидающих операций. |
 
-- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654)
+- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L79915)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L72654):**
+  **Форма вызова [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L79915):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
@@ -436,9 +436,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fec46b6b9ebb4bb2).
 
-- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216)
+- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L95348)
 
-  **Форма вызова [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L86216):**
+  **Форма вызова [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L95348):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
@@ -450,9 +450,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f638c16274b8b2ca).
 
-- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304)
+- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L96194)
 
-  **Форма вызова [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L86304):**
+  **Форма вызова [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L96194):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
@@ -464,9 +464,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3567e85cd8e1f8b2).
 
-- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365)
+- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L96259)
 
-  **Форма вызова [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L86365):**
+  **Форма вызова [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L96259):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
@@ -478,9 +478,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8b6b8f922470bd7d).
 
-- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477)
+- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L96371)
 
-  **Форма вызова [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L86477):**
+  **Форма вызова [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L96371):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
@@ -492,11 +492,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a5cbac679eab14db).
 
-- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960)
+- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L81497)
 
   Запуск function неблокирующего доступа к данным
 
-  **Форма вызова [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L72960):**
+  **Форма вызова [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L81497):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
@@ -508,9 +508,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_91542b5e0e96406b).
 
-- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968)
+- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L81507)
 
-  **Форма вызова [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L72968):**
+  **Форма вызова [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L81507):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
@@ -528,13 +528,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | --- | --- |
 | `txt`, `txt0`, `idp`, `nparamsp`, `paramsp`, `nuiparamsp`, `uiparams`, `formatp` | Текст описания фильтра или provenance и места для разобранных ID, параметров либо пар key/value. Счётчики возвращаются отдельно от массивов. |
 
-- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053)
+- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L71261)
 
   Разобрать string спецификации фильтра в NC_FILTER_SPEC*. Обратите внимание, что это отличается от обычного случая тем, что function вызывается один раз, чтобы получить как количество parameter, так и сами parameter (отсюда и unsigned parameter int**).
 
   **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
-  **Форма вызова [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L64053):**
+  **Форма вызова [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L71261):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
@@ -546,13 +546,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_e6fd62d8451795de).
 
-- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558)
+- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L71240)
 
   Разберите string parameter фильтра на последовательность целых чисел без знака.
 
   **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
-  **Форма вызова [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L64558):**
+  **Форма вызова [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L71240):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
@@ -564,9 +564,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_215c11ea1bcdc4d6).
 
-- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528)
+- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L71195)
 
-  **Форма вызова [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L64528):**
+  **Форма вызова [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L71195):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
@@ -578,13 +578,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_b30e0d5384cd0b1e).
 
-- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542)
+- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L71209)
 
   Предоставьте анализатор атрибута _NCProperties.
 
   **Результат:** NC_NOERR | NC_EXXX
 
-  **Форма вызова [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L64542):**
+  **Форма вызова [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L71209):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
@@ -604,11 +604,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `filename` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `formatp`, `ndimsp`, `nvarsp`, `ngattsp`, `unlimdimidp` | Места для сведений о файле/переменной: количества измерений, переменных и атрибутов, формат, тип и список измерений. |
 
-- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285)
+- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L96173)
 
   устарел
 
-  **Форма вызова [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L86285):**
+  **Форма вызова [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L96173):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
@@ -620,11 +620,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2f09e300b24c7e0c).
 
-- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563)
+- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L96459)
 
   ----< ncmpi_inq() >--------------------------------------------------------
 
-  **Форма вызова [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L86563):**
+  **Форма вызова [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L96459):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
@@ -636,11 +636,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ed315f25c5730b99).
 
-- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611)
+- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L96517)
 
   возвращает значение, подходящее для flag создания. Вернет одно или несколько из следующих значений, объединенных OR: NC_64BIT_OFFSET, NC_CLOBBER.
 
-  **Форма вызова [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L86611):**
+  **Форма вызова [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L96517):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
@@ -652,9 +652,9 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1ba922bde1df651d).
 
-- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760)
+- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L80021)
 
-  **Форма вызова [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L72760):**
+  **Форма вызова [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L80021):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
@@ -666,11 +666,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ac249dc4e75204f5).
 
-- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292)
+- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L96181)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L86292):**
+  **Форма вызова [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L96181):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
@@ -682,11 +682,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_abb46c4380e52d0e).
 
-- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442)
+- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L96336)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86442):**
+  **Форма вызова [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L96336):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
@@ -698,11 +698,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cefc2c7c1275c77c).
 
-- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340)
+- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L96232)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L86340):**
+  **Форма вызова [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L96232):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
@@ -714,11 +714,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cac504f901090e1a).
 
-- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316)
+- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L96207)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L86316):**
+  **Форма вызова [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L96207):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
@@ -730,11 +730,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_02c2e6a473c0fa43).
 
-- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347)
+- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L96240)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L86347):**
+  **Форма вызова [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L96240):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
@@ -746,11 +746,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_24b8824ca066c3d2).
 
-- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573)
+- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L96479)
 
   Начать function запроса
 
-  **Форма вызова [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L86573):**
+  **Форма вызова [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L96479):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_libvers()
@@ -762,11 +762,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3622ae3a523dae3a).
 
-- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582)
+- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L96488)
 
   Это независимая подпрограмма. пройтись по дереву malloc и распечатать еще не освобожденные остатки malloc
 
-  **Форма вызова [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L86582):**
+  **Форма вызова [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L96488):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
@@ -778,11 +778,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_849df90a59001b5b).
 
-- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593)
+- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L96499)
 
   Это независимая подпрограмма. получите максимальный водяной знак, когда-либо исследованный malloc (aggregated amount)
 
-  **Форма вызова [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L86593):**
+  **Форма вызова [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L96499):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
@@ -794,11 +794,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8d45cd966822ed2f).
 
-- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599)
+- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L96505)
 
   Это независимая подпрограмма. сообщить текущий совокупный размер, выделенный malloc, который еще не освобожден
 
-  **Форма вызова [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L86599):**
+  **Форма вызова [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L96505):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
@@ -810,11 +810,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_16d20a5122f15260).
 
-- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466)
+- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L96360)
 
   ----< ncmpi_inq_natts() >--------------------------------------------------
 
-  **Форма вызова [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L86466):**
+  **Форма вызова [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L96360):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
@@ -826,11 +826,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3d497ff322970a94).
 
-- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454)
+- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L96348)
 
   ----< ncmpi_inq_ndims() >--------------------------------------------------
 
-  **Форма вызова [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86454):**
+  **Форма вызова [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L96348):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
@@ -842,11 +842,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_af32951d168f7039).
 
-- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503)
+- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L96397)
 
   ----< ncmpi_inq_nvars() >--------------------------------------------------
 
-  **Форма вызова [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86503):**
+  **Форма вызова [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L96397):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
@@ -858,11 +858,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fb32205cee139e5f).
 
-- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354)
+- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L96247)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L86354):**
+  **Форма вызова [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L96247):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
@@ -874,11 +874,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_db6d702b77f77ce3).
 
-- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328)
+- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L96220)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L86328):**
+  **Форма вызова [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L96220):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
@@ -890,11 +890,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c8cb33beb2bd2421).
 
-- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544)
+- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L96440)
 
   Это независимая подпрограмма.
 
-  **Форма вызова [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L86544):**
+  **Форма вызова [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L96440):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
@@ -906,11 +906,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_eab2c7f8efd5fa58).
 
-- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430)
+- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L96324)
 
   ----< ncmpi_inq_version() >------------------------------------------------
 
-  **Форма вызова [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L86430):**
+  **Форма вызова [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L96324):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
@@ -922,11 +922,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4e7476c06f6afe85).
 
-- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381)
+- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L96275)
 
   Эта function устанавливает format создаваемого файла по умолчанию. Допустимые format: NC_FORMAT_CLASSIC, NC_FORMAT_CDF2,  и NC_FORMAT_CDF5. Этот API не является коллективным, поскольку нет возможности проверить его на коммуникаторе MPI. Его следует вызывать всеми процессами MPI, которые намереваются создать файл позже. Проверку согласованности необходимо будет выполнить в других API.
 
-  **Форма вызова [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L86381):**
+  **Форма вызова [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L96275):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
@@ -938,11 +938,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5f0b5510bb5ce3f3).
 
-- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617)
+- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L79878)
 
   распечатайте имя error code NC
 
-  **Форма вызова [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L72617):**
+  **Форма вызова [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L79878):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
@@ -954,11 +954,11 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_79f4b72fd7dcf6a1).
 
-- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623)
+- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L79884)
 
   Начать прототипы
 
-  **Форма вызова [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L72623):**
+  **Форма вызова [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L79884):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_strerror(input_err)

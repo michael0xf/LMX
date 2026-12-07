@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libsvgtiny:
     []char: component "netsurf_extra:libsvgtiny"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libsvgtiny.lmx"
     []char: methodGuide "help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libsvgtiny:
         []char: nativeSymbol "svgtiny_parse"
         []char: cDeclaration "svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )"
         []char: nativeResult "svgtiny_code"
-        []char: resultModel "c.svgtiny_code"
-        []char: adapterResult "c.svgtiny_code"
+        []char: resultModel "svgtiny_code"
+        []char: adapterResult "svgtiny_code"
         []char: version "0.1.8"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -60,19 +61,19 @@ C99Help_netsurf_extra_libsvgtiny:
             []char: valueNotation "8"
     ---
     Contracts:
-        ObserveShapeCount :: (c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: input0; c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input1; size_t: input2; c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input3; int: input4; int: input5; c.svgtiny_code: nativeResult; return: unsigned)
-        ObserveDiagramWidth :: (c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: input0; c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input1; size_t: input2; c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input3; int: input4; int: input5; c.svgtiny_code: nativeResult; return: int)
-        ObserveDiagramHeight :: (c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: input0; c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input1; size_t: input2; c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input3; int: input4; int: input5; c.svgtiny_code: nativeResult; return: int)
+        ObserveShapeCount :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const_char_ptr: input1; size_t: input2; const_char_ptr: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: uint)
+        ObserveDiagramWidth :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const_char_ptr: input1; size_t: input2; const_char_ptr: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: int)
+        ObserveDiagramHeight :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const_char_ptr: input1; size_t: input2; const_char_ptr: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: int)
     ---
     Examples:
         usage:
-            c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: diagram
-            c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: buffer
+            @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+            const_char_ptr: buffer
             size_t: size
-            c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: url
+            const_char_ptr: url
             int: width
             int: height
-            return: c.svgtiny_code
+            return: image\svg\libsvgtiny\svgtiny_code
             run:
                 return: image\svg\svgtiny_parse(diagram buffer size url width height)
     ---
@@ -86,7 +87,7 @@ C99Help_netsurf_extra_libsvgtiny:
         observationShapeCount:
             []char: argument "observeShapeCount"
             []char: meaning "Observe diagram.shape_count after successful parsing."
-            []char: resultType "unsigned"
+            []char: resultType "uint"
             []char: expected "1"
         observationDiagramWidth:
             []char: argument "observeDiagramWidth"
@@ -99,10 +100,10 @@ C99Help_netsurf_extra_libsvgtiny:
             []char: resultType "int"
             []char: expected "8"
         behavior:
-            c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: diagram
-            c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: buffer
+            @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+            const_char_ptr: buffer
             size_t: size
-            c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: url
+            const_char_ptr: url
             int: width
             int: height
             @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount: observeShapeCount
@@ -114,16 +115,16 @@ C99Help_netsurf_extra_libsvgtiny:
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount: savedShapeCount observeShapeCount
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth: savedDiagramWidth observeDiagramWidth
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight: savedDiagramHeight observeDiagramHeight
-                c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f: input00_00 diagram
-                c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input00_01 buffer
+                @image\svg\libsvgtiny\struct_svgtiny_diagram: input00_00 diagram
+                const_char_ptr: input00_01 buffer
                 size_t: input00_02 size
-                c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input00_03 url
+                const_char_ptr: input00_03 url
                 int: input00_04 width
                 int: input00_05 height
-                c.svgtiny_code: actual00 C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                image\svg\libsvgtiny\svgtiny_code: actual00 C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
-                unsigned: observed0ShapeCount savedShapeCount(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
+                uint: observed0ShapeCount savedShapeCount(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
                 if: observed0ShapeCount != (1)
                     return: 0
                 int: observed0DiagramWidth savedDiagramWidth(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)

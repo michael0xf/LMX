@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | the BMP image to analyse. |
+| `bmp` | `@bmp_image` | the BMP image to analyse. |
 | `size` | `size_t` | The size of data in cdata. |
-| `data` | `@c.uint8_t` | The bitmap source data. |
+| `data` | `@uint8_t` | The bitmap source data. |
+
+**LMX result type:** `bmp_result`.
 
 ```c
 bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
@@ -33,7 +35,7 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or error code on faliure.
 
-**Call shape [`bmp_analyse`](../image.lm2#L59863):**
+**Call shape [`bmp_analyse`](../image.lm2#L67149):**
 
 ```lm2
 image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
@@ -51,8 +53,10 @@ Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | The Bitmap to initialise |
-| `callbacks` | `@c.bmp_bitmap_callback_vt` | The callbacks the library will call on operations. |
+| `bmp` | `@bmp_image` | The Bitmap to initialise |
+| `callbacks` | `@bmp_bitmap_callback_vt` | The callbacks the library will call on operations. |
+
+**LMX result type:** `bmp_result`.
 
 ```c
 bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
@@ -64,7 +68,7 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape [`bmp_create`](../image.lm2#L59847):**
+**Call shape [`bmp_create`](../image.lm2#L67133):**
 
 ```lm2
 image\libnsbmp\bmp_create(input_bmp input_callbacks)
@@ -82,7 +86,9 @@ Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | the BMP image to decode |
+| `bmp` | `@bmp_image` | the BMP image to decode |
+
+**LMX result type:** `bmp_result`.
 
 ```c
 bmp_result bmp_decode ( bmp_image * bmp )
@@ -98,7 +104,7 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success
 
-**Call shape [`bmp_decode`](../image.lm2#L59920):**
+**Call shape [`bmp_decode`](../image.lm2#L67220):**
 
 ```lm2
 image\libnsbmp\bmp_decode(input_bmp)
@@ -116,8 +122,10 @@ Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | the BMP image to decode |
-| `transparent_colour` | `c.uint32_t` | — |
+| `bmp` | `@bmp_image` | the BMP image to decode |
+| `transparent_colour` | `uint32_t` | — |
+
+**LMX result type:** `bmp_result`.
 
 ```c
 bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
@@ -138,7 +146,7 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success
 
-**Call shape [`bmp_decode_trans`](../image.lm2#L59833):**
+**Call shape [`bmp_decode_trans`](../image.lm2#L67163):**
 
 ```lm2
 image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
@@ -156,7 +164,7 @@ Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `@c.bmp_image` | the BMP image to finalise. |
+| `bmp` | `@bmp_image` | the BMP image to finalise. |
 
 ```c
 void bmp_finalise ( bmp_image * bmp )
@@ -168,7 +176,7 @@ exported interface documented in libnsbmp.h
 
 **Native result:** `void`.
 
-**Call shape [`bmp_finalise`](../image.lm2#L59929):**
+**Call shape [`bmp_finalise`](../image.lm2#L67229):**
 
 ```lm2
 image\libnsbmp\bmp_finalise(input_bmp)
@@ -186,9 +194,11 @@ Source: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `@c.ico_collection` | the ICO image to analyse |
+| `ico` | `@ico_collection` | the ICO image to analyse |
 | `size` | `size_t` | The size of data in cdata. |
-| `data` | `@c.uint8_t` | The bitmap source data. |
+| `data` | `@uint8_t` | The bitmap source data. |
+
+**LMX result type:** `bmp_result`.
 
 ```c
 bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
@@ -205,7 +215,7 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success
 
-**Call shape [`ico_analyse`](../image.lm2#L59908):**
+**Call shape [`ico_analyse`](../image.lm2#L67193):**
 
 ```lm2
 image\libnsbmp\ico_analyse(input_ico input_size input_data)
@@ -223,8 +233,10 @@ Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `@c.ico_collection` | — |
-| `callbacks` | `@c.bmp_bitmap_callback_vt` | The callbacks the library will call on operations. |
+| `ico` | `@ico_collection` | — |
+| `callbacks` | `@bmp_bitmap_callback_vt` | The callbacks the library will call on operations. |
+
+**LMX result type:** `bmp_result`.
 
 ```c
 bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
@@ -236,7 +248,7 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape [`ico_collection_create`](../image.lm2#L59892):**
+**Call shape [`ico_collection_create`](../image.lm2#L67177):**
 
 ```lm2
 image\libnsbmp\ico_collection_create(input_ico input_callbacks)
@@ -254,7 +266,7 @@ Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `@c.ico_collection` | the ICO image to finalise, |
+| `ico` | `@ico_collection` | the ICO image to finalise, |
 
 ```c
 void ico_finalise ( ico_collection * ico )
@@ -266,7 +278,7 @@ exported interface documented in libnsbmp.h
 
 **Native result:** `void`.
 
-**Call shape [`ico_finalise`](../image.lm2#L59939):**
+**Call shape [`ico_finalise`](../image.lm2#L67239):**
 
 ```lm2
 image\libnsbmp\ico_finalise(input_ico)
@@ -284,9 +296,11 @@ Source: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `@c.ico_collection` | the ICO collection to examine |
-| `width` | `c.uint16_t` | the preferred width (0 to use ICO header width) |
-| `height` | `c.uint16_t` | the preferred height (0 to use ICO header height) |
+| `ico` | `@ico_collection` | the ICO collection to examine |
+| `width` | `uint16_t` | the preferred width (0 to use ICO header width) |
+| `height` | `uint16_t` | the preferred height (0 to use ICO header height) |
+
+**LMX result type:** `@bmp_image`.
 
 ```c
 bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
@@ -301,7 +315,7 @@ exported interface documented in libnsbmp.h
 
 **Native result:** `bmp_image *`.
 
-**Call shape [`ico_find`](../image.lm2#L59878):**
+**Call shape [`ico_find`](../image.lm2#L67208):**
 
 ```lm2
 image\libnsbmp\ico_find(input_ico input_width input_height)

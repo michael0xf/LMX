@@ -48,9 +48,10 @@ def c_type(requirement):
 
 def signature_source(record, header, data=None):
     fields = record["data"] if data is None else data
-    arguments = ", ".join(c_type(f["type"]) for f in fields) or "void"
+    arguments = ", ".join(c_type(native.backend_requirement(record, f["type"], parameter_name=f["name"]))
+                          for f in fields) or "void"
     return ('#include "' + header + '"\n'
-            + "typedef " + c_type(record["return"]) + " (*lmx_probe_signature)(" + arguments + ");\n"
+            + "typedef " + c_type(native.backend_requirement(record, record["return"])) + " (*lmx_probe_signature)(" + arguments + ");\n"
             + "lmx_probe_signature lmx_probe_target = &" + record["native_symbol"] + ";\n")
 
 

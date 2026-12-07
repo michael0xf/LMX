@@ -14,8 +14,10 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Размеры переменной |
-| `subs` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array индексов измерений |
+| `dims` | `const_int_ptr` | Размеры переменной |
+| `subs` | `const_int_ptr` | array индексов измерений |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * subs )
@@ -30,7 +32,7 @@ EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * s
 
 **Результат:** Одиночный (линейный) индекс
 
-**Форма вызова [`Mat_CalcSingleSubscript`](../document.lm2#L63009):**
+**Форма вызова [`Mat_CalcSingleSubscript`](../document.lm2#L69359):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
@@ -49,9 +51,11 @@ document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Размеры переменной |
-| `subs` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array индексов измерений |
+| `dims` | `const_size_t_ptr` | Размеры переменной |
+| `subs` | `const_size_t_ptr` | array индексов измерений |
 | `index` | `@size_t` | [out] Одиночный (линейный) индекс |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const size_t * subs , size_t * index )
@@ -64,7 +68,7 @@ EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const siz
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_CalcSingleSubscript2`](../document.lm2#L63043):**
+**Форма вызова [`Mat_CalcSingleSubscript2`](../document.lm2#L69393):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
@@ -83,8 +87,10 @@ document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Размеры переменной |
+| `dims` | `const_int_ptr` | Размеры переменной |
 | `index` | `int` | Линейный index |
+
+**Тип результата LMX:** `@EXTERN_int`.
 
 ```c
 EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )
@@ -97,7 +103,7 @@ EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )
 
 **Результат:** array индексов измерений
 
-**Форма вызова [`Mat_CalcSubscripts`](../document.lm2#L63025):**
+**Форма вызова [`Mat_CalcSubscripts`](../document.lm2#L69375):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
@@ -116,8 +122,10 @@ document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Размеры переменной |
+| `dims` | `const_size_t_ptr` | Размеры переменной |
 | `index` | `size_t` | Линейный index |
+
+**Тип результата LMX:** `@EXTERN_size_t`.
 
 ```c
 EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t index )
@@ -130,7 +138,7 @@ EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t in
 
 **Результат:** array индексов измерений
 
-**Форма вызова [`Mat_CalcSubscripts2`](../document.lm2#L63059):**
+**Форма вызова [`Mat_CalcSubscripts2`](../document.lm2#L69409):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
@@ -148,7 +156,9 @@ document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_Close ( mat_t * mat )
@@ -160,7 +170,7 @@ EXTERN int Mat_Close ( mat_t * mat )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_Close`](../document.lm2#L63324):**
+**Форма вызова [`Mat_Close`](../document.lm2#L69980):**
 
 ```lm2
 document\matrix\matio\Mat_Close(input_mat)
@@ -178,9 +188,11 @@ document\matrix\matio\Mat_Close(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемого файла MAT. |
-| `hdr_str` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Необязательная string заголовка NULL для использования по умолчанию. |
-| `mat_file_ver` | `c.lmx_knowledge_extra_matio_enum_mat_ft_7df6752057` | Версия файла MAT для создания |
+| `matname` | `const_char_ptr` | Имя создаваемого файла MAT. |
+| `hdr_str` | `const_char_ptr` | Необязательная string заголовка NULL для использования по умолчанию. |
+| `mat_file_ver` | `enum_mat_ft` | Версия файла MAT для создания |
+
+**Тип результата LMX:** `@EXTERN_mat_t`.
 
 ```c
 EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enum mat_ft mat_file_ver )
@@ -195,7 +207,7 @@ EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enu
 
 **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-**Форма вызова [`Mat_CreateVer`](../document.lm2#L62721):**
+**Форма вызова [`Mat_CreateVer`](../document.lm2#L69261):**
 
 ```lm2
 document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
@@ -213,16 +225,18 @@ document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Format string в формате printf. |
+| `format` | `const_char_ptr` | Format string в формате printf. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 ```
 
-**Native result:** `EXTERN void`.
+**Нативный результат:** `EXTERN void`.
 
 **Форма вызова `Mat_Critical`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -237,16 +251,18 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `level` | `int` | Debug level. |
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Формат message. |
+| `format` | `const_char_ptr` | Формат message. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2
 ```
 
-**Native result:** `EXTERN int`.
+**Нативный результат:** `EXTERN int`.
 
 **Форма вызова `Mat_DebugMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -260,16 +276,18 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Format string в формате printf. |
+| `format` | `const_char_ptr` | Format string в формате printf. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `EXTERN_MATIO_NORETURN_void`.
 
 ```c
 EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETURNATTR MATIO_FORMATATTR_PRINTF1
 ```
 
-**Native result:** `EXTERN MATIO_NORETURN void`.
+**Нативный результат:** `EXTERN MATIO_NORETURN void`.
 
 **Форма вызова `Mat_Error`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -283,8 +301,10 @@ EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETUR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `mat` | `@mat_t` | pointer на файл MAT. |
 | `n` | `@size_t` | [out] Количество переменных в данном файле MAT. |
+
+**Тип результата LMX:** `@EXTERN_char_ptr_const`.
 
 ```c
 EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
@@ -296,7 +316,7 @@ EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
 
 **Результат:** array имен переменных
 
-**Форма вызова [`Mat_GetDir`](../document.lm2#L63227):**
+**Форма вызова [`Mat_GetDir`](../document.lm2#L69782):**
 
 ```lm2
 document\matrix\matio\Mat_GetDir(input_mat input_n)
@@ -314,7 +334,9 @@ document\matrix\matio\Mat_GetDir(input_mat input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
+| `mat` | `@const_mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `EXTERN_enum_mat_acc`.
 
 ```c
 EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
@@ -326,7 +348,7 @@ EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
 
 **Результат:** Режим доступа к файлу MAT
 
-**Форма вызова [`Mat_GetFileAccessMode`](../document.lm2#L62567):**
+**Форма вызова [`Mat_GetFileAccessMode`](../document.lm2#L69879):**
 
 ```lm2
 document\matrix\matio\Mat_GetFileAccessMode(input_mat)
@@ -344,7 +366,9 @@ document\matrix\matio\Mat_GetFileAccessMode(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
+| `mat` | `@const_mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `@EXTERN_const_char`.
 
 ```c
 EXTERN const char * Mat_GetFilename ( const mat_t * mat )
@@ -356,7 +380,7 @@ EXTERN const char * Mat_GetFilename ( const mat_t * mat )
 
 **Результат:** MAT имя файла
 
-**Форма вызова [`Mat_GetFilename`](../document.lm2#L62589):**
+**Форма вызова [`Mat_GetFilename`](../document.lm2#L69901):**
 
 ```lm2
 document\matrix\matio\Mat_GetFilename(input_mat)
@@ -374,7 +398,9 @@ document\matrix\matio\Mat_GetFilename(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
+| `mat` | `@const_mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `@EXTERN_const_char`.
 
 ```c
 EXTERN const char * Mat_GetHeader ( const mat_t * mat )
@@ -386,7 +412,7 @@ EXTERN const char * Mat_GetHeader ( const mat_t * mat )
 
 **Результат:** Заголовок MAT
 
-**Форма вызова [`Mat_GetHeader`](../document.lm2#L62596):**
+**Форма вызова [`Mat_GetHeader`](../document.lm2#L69908):**
 
 ```lm2
 document\matrix\matio\Mat_GetHeader(input_mat)
@@ -408,6 +434,8 @@ document\matrix\matio\Mat_GetHeader(input_mat)
 | `minor` | `@int` | pointer для хранения дополнительного номера версии библиотеки. |
 | `release` | `@int` | pointer для хранения номера версии библиотеки. |
 
+**Тип результата LMX:** `EXTERN_void`.
+
 ```c
 EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
 ```
@@ -418,9 +446,9 @@ EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
 
 Получает номер версии библиотеки
 
-**Native result:** `EXTERN void`.
+**Нативный результат:** `EXTERN void`.
 
-**Форма вызова [`Mat_GetLibraryVersion`](../document.lm2#L63375):**
+**Форма вызова [`Mat_GetLibraryVersion`](../document.lm2#L69968):**
 
 ```lm2
 document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
@@ -438,7 +466,9 @@ document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_releas
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
+| `mat` | `@const_mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `EXTERN_enum_mat_ft`.
 
 ```c
 EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
@@ -450,7 +480,7 @@ EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
 
 **Результат:** Версия файла MAT
 
-**Форма вызова [`Mat_GetVersion`](../document.lm2#L62578):**
+**Форма вызова [`Mat_GetVersion`](../document.lm2#L69890):**
 
 ```lm2
 document\matrix\matio\Mat_GetVersion(input_mat)
@@ -468,7 +498,9 @@ document\matrix\matio\Mat_GetVersion(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `helpstr` | `c.lmx_knowledge_extra_matio_readonly_char_fddbeeafc3` | array string с NULL в качестве последнего элемента |
+| `helpstr` | `const_char_ptr_array_parameter` | array string с NULL в качестве последнего элемента |
+
+**Тип результата LMX:** `EXTERN_MATIO_NORETURN_void`.
 
 ```c
 EXTERN MATIO_NORETURN void Mat_Help ( const char * helpstr [ ] )
@@ -478,7 +510,7 @@ EXTERN MATIO_NORETURN void Mat_Help ( const char * helpstr [ ] )
 
 Выводит array string на стандартный вывод и завершает работу со статусом EXIT_SUCCESS.  array string должен иметь NULL в качестве последнего элемента.
 
-**Native result:** `EXTERN MATIO_NORETURN void`.
+**Нативный результат:** `EXTERN MATIO_NORETURN void`.
 
 **Пример из документации:**
 
@@ -489,7 +521,7 @@ Mat_Help(helpstr);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`Mat_Help`](../document.lm2#L62555):**
+**Форма вызова [`Mat_Help`](../document.lm2#L69094):**
 
 ```lm2
 document\matrix\matio\Mat_Help(input_helpstr)
@@ -507,15 +539,17 @@ document\matrix\matio\Mat_Help(input_helpstr)
 
 Без аргументов.
 
+**Тип результата LMX:** `EXTERN_int`.
+
 ```c
 EXTERN int Mat_LogClose ( void )
 ```
 
 Закрывает систему журналирования
 
-**Native result:** `EXTERN int`.
+**Нативный результат:** `EXTERN int`.
 
-**Форма вызова [`Mat_LogClose`](../document.lm2#L63303):**
+**Форма вызова [`Mat_LogClose`](../document.lm2#L69858):**
 
 ```lm2
 document\matrix\matio\Mat_LogClose()
@@ -533,7 +567,9 @@ document\matrix\matio\Mat_LogClose()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prog_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя программы, инициализирующей function журналирования |
+| `prog_name` | `const_char_ptr` | Имя программы, инициализирующей function журналирования |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_LogInit ( const char * prog_name )
@@ -543,7 +579,7 @@ EXTERN int Mat_LogInit ( const char * prog_name )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_LogInit`](../document.lm2#L62544):**
+**Форма вызова [`Mat_LogInit`](../document.lm2#L69083):**
 
 ```lm2
 document\matrix\matio\Mat_LogInit(input_prog_name)
@@ -561,8 +597,10 @@ document\matrix\matio\Mat_LogInit(input_prog_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prog_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя программы, инициализирующей function журналирования |
-| `log_func` | `c.lmx_knowledge_extra_matio_void_int_log_level_readonly_char_message_b144e94906` | pointer на function для ведения журнала |
+| `prog_name` | `const_char_ptr` | Имя программы, инициализирующей function журналирования |
+| `log_func` | `Mat_LogInitFunc_log_func_callback` | pointer на function для ведения журнала |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int log_level , const char * message ) )
@@ -572,7 +610,7 @@ EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int 
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_LogInitFunc`](../document.lm2#L62735):**
+**Форма вызова [`Mat_LogInitFunc`](../document.lm2#L69244):**
 
 ```lm2
 document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
@@ -590,16 +628,18 @@ document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Формат message. |
+| `format` | `const_char_ptr` | Формат message. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 ```
 
-**Native result:** `EXTERN int`.
+**Нативный результат:** `EXTERN int`.
 
 **Форма вызова `Mat_Message`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -613,8 +653,10 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя файла MAT, который нужно открыть. |
+| `matname` | `const_char_ptr` | Имя файла MAT, который нужно открыть. |
 | `mode` | `int` | Режим доступа к файлам (MAT_ACC_RDONLY,MAT_ACC_RDWR,etc). |
+
+**Тип результата LMX:** `@EXTERN_mat_t`.
 
 ```c
 EXTERN mat_t * Mat_Open ( const char * matname , int mode )
@@ -626,7 +668,7 @@ EXTERN mat_t * Mat_Open ( const char * matname , int mode )
 
 **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-**Форма вызова [`Mat_Open`](../document.lm2#L62750):**
+**Форма вызова [`Mat_Open`](../document.lm2#L69305):**
 
 ```lm2
 document\matrix\matio\Mat_Open(input_matname input_mode)
@@ -644,7 +686,9 @@ document\matrix\matio\Mat_Open(input_matname input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_Rewind ( mat_t * mat )
@@ -656,7 +700,7 @@ EXTERN int Mat_Rewind ( mat_t * mat )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_Rewind`](../document.lm2#L63331):**
+**Форма вызова [`Mat_Rewind`](../document.lm2#L69987):**
 
 ```lm2
 document\matrix\matio\Mat_Rewind(input_mat)
@@ -676,6 +720,8 @@ document\matrix\matio\Mat_Rewind(input_mat)
 |---|---|---|
 | `d` | `int` | устанавливает уровень отладки журналирования |
 
+**Тип результата LMX:** `EXTERN_int`.
+
 ```c
 EXTERN int Mat_SetDebug ( int d )
 ```
@@ -684,9 +730,9 @@ EXTERN int Mat_SetDebug ( int d )
 
 Устанавливает уровень отладки.  Это значение используется программой для определения того, какую информацию следует вывести на экран.
 
-**Native result:** `EXTERN int`.
+**Нативный результат:** `EXTERN int`.
 
-**Форма вызова [`Mat_SetDebug`](../document.lm2#L62663):**
+**Форма вызова [`Mat_SetDebug`](../document.lm2#L69188):**
 
 ```lm2
 document\matrix\matio\Mat_SetDebug(input_d)
@@ -707,6 +753,8 @@ document\matrix\matio\Mat_SetDebug(input_d)
 | `verb` | `int` | устанавливает уровень детализации журналирования |
 | `s` | `int` | устанавливает уровень молчания при регистрации |
 
+**Тип результата LMX:** `EXTERN_int`.
+
 ```c
 EXTERN int Mat_SetVerbose ( int verb , int s )
 ```
@@ -717,9 +765,9 @@ io.c
 
 Устанавливает уровень подробностей и уровень молчания.  Эти значения используются программами для определения того, какую информацию следует вывести на экран.
 
-**Native result:** `EXTERN int`.
+**Нативный результат:** `EXTERN int`.
 
-**Форма вызова [`Mat_SetVerbose`](../document.lm2#L62675):**
+**Форма вызова [`Mat_SetVerbose`](../document.lm2#L69200):**
 
 ```lm2
 document\matrix\matio\Mat_SetVerbose(input_verb input_s)
@@ -737,7 +785,9 @@ document\matrix\matio\Mat_SetVerbose(input_verb input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data_type` | `c.lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44` | Перечисление datatype |
+| `data_type` | `enum_matio_types` | Перечисление datatype |
+
+**Тип результата LMX:** `EXTERN_size_t`.
 
 ```c
 EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
@@ -747,7 +797,7 @@ EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
 
 **Результат:** размер datatype в byte
 
-**Форма вызова [`Mat_SizeOf`](../document.lm2#L62532):**
+**Форма вызова [`Mat_SizeOf`](../document.lm2#L69166):**
 
 ```lm2
 document\matrix\matio\Mat_SizeOf(input_data_type)
@@ -767,6 +817,8 @@ document\matrix\matio\Mat_SizeOf(input_data_type)
 |---|---|---|
 | `class_type` | `int` | type class Matlab (MAT_C_*) |
 
+**Тип результата LMX:** `EXTERN_size_t`.
+
 ```c
 EXTERN size_t Mat_SizeOfClass ( int class_type )
 ```
@@ -777,7 +829,7 @@ EXTERN size_t Mat_SizeOfClass ( int class_type )
 
 **Результат:** Размер class
 
-**Форма вызова [`Mat_SizeOfClass`](../document.lm2#L62653):**
+**Форма вызова [`Mat_SizeOfClass`](../document.lm2#L69178):**
 
 ```lm2
 document\matrix\matio\Mat_SizeOfClass(input_class_type)
@@ -795,8 +847,10 @@ document\matrix\matio\Mat_SizeOfClass(input_class_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | pointer на переменную Structure MAT |
-| `fieldname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя добавляемого field |
+| `matvar` | `@matvar_t` | pointer на переменную Structure MAT |
+| `fieldname` | `const_char_ptr` | Имя добавляемого field |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
@@ -810,7 +864,7 @@ EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
 
 устарело: вместо этого используйте Mat_VarAddStructField2.
 
-**Форма вызова [`Mat_VarAddStructField`](../document.lm2#L63241):**
+**Форма вызова [`Mat_VarAddStructField`](../document.lm2#L69796):**
 
 ```lm2
 document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
@@ -828,6 +882,8 @@ document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
 
 Без аргументов.
 
+**Тип результата LMX:** `@EXTERN_matvar_t`.
+
 ```c
 EXTERN matvar_t * Mat_VarCalloc ( void )
 ```
@@ -836,9 +892,9 @@ MAT переменные function
 
 Выделяет memory для нового matvar_t и инициализирует все field.
 
-**Native result:** `EXTERN matvar_t *`.
+**Нативный результат:** `EXTERN matvar_t *`.
 
-**Форма вызова [`Mat_VarCalloc`](../document.lm2#L63312):**
+**Форма вызова [`Mat_VarCalloc`](../document.lm2#L69867):**
 
 ```lm2
 document\matrix\matio\Mat_VarCalloc()
@@ -856,13 +912,15 @@ document\matrix\matio\Mat_VarCalloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемой переменной |
-| `class_type` | `c.lmx_knowledge_extra_matio_enum_matio_classes_97adcd2a6f` | type class переменной в Matlab (один из class mx) |
-| `data_type` | `c.lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44` | datatype переменной (один из type MAT_T_) |
+| `name` | `const_char_ptr` | Имя создаваемой переменной |
+| `class_type` | `enum_matio_classes` | type class переменной в Matlab (один из class mx) |
+| `data_type` | `enum_matio_types` | datatype переменной (один из type MAT_T_) |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array размерностей переменной ранга размера |
-| `data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | pointer на данные |
+| `dims` | `const_size_t_ptr` | array размерностей переменной ранга размера |
+| `data` | `const_void_ptr` | pointer на данные |
 | `opt` | `int` | 0, или поразрядно, или из следующих вариантов: - MAT_F_DONT_COPY_DATA, чтобы просто использовать pointer на данные, а не копировать сами данные. Обратите внимание, что pointer не должен освобождаться, пока вы не закончите работу с переменной mat.  function Mat_VarFree не освобождает данные, созданные с помощью MAT_F_DONT_COPY_DATA, поэтому освободите их самостоятельно. - MAT_F_COMPLEX, чтобы указать, что данные являются сложными.  Переменная данных должна быть pointer на type mat_complex_split_t. - MAT_F_GLOBAL, чтобы назначить переменную как глобальную переменную. - MAT_F_LOGICAL, чтобы указать, что это логическая переменная. |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarCreate ( const char * name , enum matio_classes class_type , enum matio_types data_type , int rank , const size_t * dims , const void * data , int opt )
@@ -912,7 +970,7 @@ matvar_t * .
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`Mat_VarCreate`](../document.lm2#L62704):**
+**Форма вызова [`Mat_VarCreate`](../document.lm2#L69290):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
@@ -930,11 +988,13 @@ document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемой структурной переменной |
+| `name` | `const_char_ptr` | Имя создаваемой структурной переменной |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array размерностей переменной ранга размера |
-| `fields` | `c.lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6` | array имен полей `nfields` |
-| `nfields` | `unsigned` | Количество field в structure |
+| `dims` | `const_size_t_ptr` | array размерностей переменной ранга размера |
+| `fields` | `const_char_ptr_const_ptr` | array имен полей `nfields` |
+| `nfields` | `uint` | Количество field в structure |
+
+**Тип результата LMX:** `@EXTERN_MATIO_DEPRECATED_matvar_t`.
 
 ```c
 EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int rank , const size_t * dims , const char * const * fields , unsigned nfields )
@@ -944,7 +1004,7 @@ EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int
 
 **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarCreateStruct`](../document.lm2#L62788):**
+**Форма вызова [`Mat_VarCreateStruct`](../document.lm2#L69343):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
@@ -962,10 +1022,12 @@ document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемой структурной переменной |
+| `name` | `const_char_ptr` | Имя создаваемой структурной переменной |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array размерностей переменной ранга размера |
-| `fields` | `c.lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6` | NULL-заканчивающийся array имен полей |
+| `dims` | `const_size_t_ptr` | array размерностей переменной ранга размера |
+| `fields` | `const_char_ptr_const_ptr` | NULL-заканчивающийся array имен полей |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const size_t * dims , const char * const * fields )
@@ -975,7 +1037,7 @@ EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const si
 
 **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarCreateStruct2`](../document.lm2#L62768):**
+**Форма вызова [`Mat_VarCreateStruct2`](../document.lm2#L69323):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
@@ -993,8 +1055,10 @@ document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файловую structure mat_t |
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя переменной, которую нужно удалить |
+| `mat` | `@mat_t` | pointer на файловую structure mat_t |
+| `name` | `const_char_ptr` | Имя переменной, которую нужно удалить |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
@@ -1004,7 +1068,7 @@ EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarDelete`](../document.lm2#L63073):**
+**Форма вызова [`Mat_VarDelete`](../document.lm2#L69628):**
 
 ```lm2
 document\matrix\matio\Mat_VarDelete(input_mat input_name)
@@ -1022,8 +1086,10 @@ document\matrix\matio\Mat_VarDelete(input_mat input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на structure matvar_t, которую нужно продублировать |
+| `in` | `@const_matvar_t` | pointer на structure matvar_t, которую нужно продублировать |
 | `opt` | `int` | 0 выполняет неглубокий дубликат и присваивает только pointer данных дублированному array.  1 выполнит глубокое дублирование и фактически дублирует содержимое данных.  Предупреждение. Если вы выполните поверхностное копирование и освободите обе structure, данные будут освобождены дважды, а memory будет повреждена.  Это может быть исправлено в более поздней версии. |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )
@@ -1035,7 +1101,7 @@ EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )
 
 **Результат:** pointer на дублированную structure matvar_t.
 
-**Форма вызова [`Mat_VarDuplicate`](../document.lm2#L62895):**
+**Форма вызова [`Mat_VarDuplicate`](../document.lm2#L69516):**
 
 ```lm2
 document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
@@ -1053,7 +1119,9 @@ document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | pointer на structure matvar_t |
+| `matvar` | `@matvar_t` | pointer на structure matvar_t |
+
+**Тип результата LMX:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_VarFree ( matvar_t * matvar )
@@ -1063,9 +1131,9 @@ EXTERN void Mat_VarFree ( matvar_t * matvar )
 
 Освобождает memory, используемую переменной MAT.  Освобождает данные, связанные с переменной MAT, если она не NULL и MAT_F_DONT_COPY_DATA не использовалась.
 
-**Native result:** `EXTERN void`.
+**Нативный результат:** `EXTERN void`.
 
-**Форма вызова [`Mat_VarFree`](../document.lm2#L63360):**
+**Форма вызова [`Mat_VarFree`](../document.lm2#L70016):**
 
 ```lm2
 document\matrix\matio\Mat_VarFree(input_matvar)
@@ -1083,8 +1151,10 @@ document\matrix\matio\Mat_VarFree(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную MAT Cell Array |
+| `matvar` | `@const_matvar_t` | pointer на переменную MAT Cell Array |
 | `index` | `int` | линейный index возвращаемой ячейки |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )
@@ -1097,7 +1167,7 @@ EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )
 
 **Результат:** pointer на field array ячеек в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetCell`](../document.lm2#L62908):**
+**Форма вызова [`Mat_VarGetCell`](../document.lm2#L69529):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
@@ -1115,10 +1185,12 @@ document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Переменная Matlab Cell Array |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с stride для каждого измерения. |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+| `matvar` | `@const_matvar_t` | Переменная Matlab Cell Array |
+| `start` | `const_int_ptr` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
+| `stride` | `const_int_ptr` | вектор ранга длины с stride для каждого измерения. |
+| `edge` | `const_int_ptr` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+
+**Тип результата LMX:** `@@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * start , const int * stride , const int * edge )
@@ -1133,7 +1205,7 @@ EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * star
 
 **Результат:** array pointer на ячейки
 
-**Форма вызова [`Mat_VarGetCells`](../document.lm2#L62842):**
+**Форма вызова [`Mat_VarGetCells`](../document.lm2#L69479):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
@@ -1151,10 +1223,12 @@ document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Переменная Matlab Cell Array |
+| `matvar` | `@const_matvar_t` | Переменная Matlab Cell Array |
 | `start` | `int` | стартовый index |
 | `stride` | `int` | шагать |
 | `edge` | `int` | Количество ячеек, которое нужно получить |
+
+**Тип результата LMX:** `@@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start , int stride , int edge )
@@ -1168,7 +1242,7 @@ EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start 
 
 **Результат:** array pointer на ячейки
 
-**Форма вызова [`Mat_VarGetCellsLinear`](../document.lm2#L62938):**
+**Форма вызова [`Mat_VarGetCellsLinear`](../document.lm2#L69559):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
@@ -1186,7 +1260,9 @@ document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_strid
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на structure matvar_t |
+| `matvar` | `@const_matvar_t` | pointer на structure matvar_t |
+
+**Тип результата LMX:** `@EXTERN_const_char`.
 
 ```c
 EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
@@ -1196,7 +1272,7 @@ EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
 
 **Результат:** string имени class или NULL, если это не переменная MCOS.
 
-**Форма вызова [`Mat_VarGetClassName`](../document.lm2#L62619):**
+**Форма вызова [`Mat_VarGetClassName`](../document.lm2#L69953):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetClassName(input_matvar)
@@ -1214,7 +1290,9 @@ document\matrix\matio\Mat_VarGetClassName(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
+| `matvar` | `@const_matvar_t` | structure переменной Matlab |
+
+**Тип результата LMX:** `EXTERN_unsigned`.
 
 ```c
 EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
@@ -1226,7 +1304,7 @@ EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
 
 **Результат:** Количество field
 
-**Форма вызова [`Mat_VarGetNumberOfFields`](../document.lm2#L62641):**
+**Форма вызова [`Mat_VarGetNumberOfFields`](../document.lm2#L69931):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
@@ -1244,7 +1322,9 @@ document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | переменная Matlab |
+| `matvar` | `@const_matvar_t` | переменная Matlab |
+
+**Тип результата LMX:** `EXTERN_size_t`.
 
 ```c
 EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
@@ -1254,7 +1334,7 @@ EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
 
 **Результат:** размер переменной в byte или 0 в случае ошибки
 
-**Форма вызова [`Mat_VarGetSize`](../document.lm2#L62630):**
+**Форма вызова [`Mat_VarGetSize`](../document.lm2#L69920):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetSize(input_matvar)
@@ -1272,10 +1352,12 @@ document\matrix\matio\Mat_VarGetSize(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную Structure MAT |
+| `matvar` | `@const_matvar_t` | pointer на переменную Structure MAT |
 | `name_or_index` | `@` | Имя field или index field, относительный к 1. Если index используется, он должен быть адресом integer переменной, значением которой является номер index. |
 | `opt` | `int` | MAT_BY_NAME, если name_or_index — это имя, или MAT_BY_INDEX, если index был передан. |
 | `index` | `int` | линейный index structure для нахождения field |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_or_index , int opt , int index )
@@ -1287,7 +1369,7 @@ EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetStructField`](../document.lm2#L62977):**
+**Форма вызова [`Mat_VarGetStructField`](../document.lm2#L69598):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
@@ -1305,9 +1387,11 @@ document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную Structure MAT |
+| `matvar` | `@const_matvar_t` | pointer на переменную Structure MAT |
 | `field_index` | `size_t` | 0 — относительный index field. |
 | `index` | `size_t` | линейный index array structure |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_t field_index , size_t index )
@@ -1319,7 +1403,7 @@ EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetStructFieldByIndex`](../document.lm2#L62993):**
+**Форма вызова [`Mat_VarGetStructFieldByIndex`](../document.lm2#L69614):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
@@ -1337,9 +1421,11 @@ document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_inde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную Structure MAT |
-| `field_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя field structure |
+| `matvar` | `@const_matvar_t` | pointer на переменную Structure MAT |
+| `field_name` | `const_char_ptr` | Имя field structure |
 | `index` | `size_t` | линейный index array structure |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const char * field_name , size_t index )
@@ -1351,7 +1437,7 @@ EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const 
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetStructFieldByName`](../document.lm2#L62878):**
+**Форма вызова [`Mat_VarGetStructFieldByName`](../document.lm2#L69461):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
@@ -1369,7 +1455,9 @@ document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
+| `matvar` | `@const_matvar_t` | structure переменной Matlab |
+
+**Тип результата LMX:** `@EXTERN_char_ptr_const`.
 
 ```c
 EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
@@ -1381,7 +1469,7 @@ EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
 
 **Результат:** array имен полей
 
-**Форма вызова [`Mat_VarGetStructFieldnames`](../document.lm2#L62608):**
+**Форма вызова [`Mat_VarGetStructFieldnames`](../document.lm2#L69942):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
@@ -1399,11 +1487,13 @@ document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с stride для каждого измерения. |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+| `matvar` | `@const_matvar_t` | structure переменной Matlab |
+| `start` | `const_int_ptr` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
+| `stride` | `const_int_ptr` | вектор ранга длины с stride для каждого измерения. |
+| `edge` | `const_int_ptr` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
 | `copy_fields` | `int` | 1, чтобы скопировать field, 0, чтобы просто установить на них pointer. |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * start , const int * stride , const int * edge , int copy_fields )
@@ -1417,7 +1507,7 @@ EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * star
 
 **Результат:** Новый array structure с field, индексированными от `matvar.`.
 
-**Форма вызова [`Mat_VarGetStructs`](../document.lm2#L62862):**
+**Форма вызова [`Mat_VarGetStructs`](../document.lm2#L69499):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -1435,11 +1525,13 @@ document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
+| `matvar` | `@const_matvar_t` | structure переменной Matlab |
 | `start` | `int` | стартовый index (0-относительно) |
 | `stride` | `int` | stride (1 считывает последовательные элементы) |
 | `edge` | `int` | Количество элементов для чтения |
 | `copy_fields` | `int` | 1, чтобы скопировать field, 0, чтобы просто установить на них pointer. |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start , int stride , int edge , int copy_fields )
@@ -1452,7 +1544,7 @@ EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start 
 
 **Результат:** Новая structure с field, проиндексированными из matvar.
 
-**Форма вызова [`Mat_VarGetStructsLinear`](../document.lm2#L62958):**
+**Форма вызова [`Mat_VarGetStructsLinear`](../document.lm2#L69579):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -1470,8 +1562,10 @@ document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на structure matvar_t |
+| `matvar` | `@const_matvar_t` | pointer на structure matvar_t |
 | `printdata` | `int` | установите значение 1, если данные переменных должны быть напечатаны, иначе 0 |
+
+**Тип результата LMX:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )
@@ -1481,9 +1575,9 @@ EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )
 
 Выводит в стандартный формат значения structure `matvar_t`.
 
-**Native result:** `EXTERN void`.
+**Нативный результат:** `EXTERN void`.
 
-**Форма вызова [`Mat_VarPrint`](../document.lm2#L62920):**
+**Форма вызова [`Mat_VarPrint`](../document.lm2#L69541):**
 
 ```lm2
 document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
@@ -1501,8 +1595,10 @@ document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя переменной для чтения |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+| `name` | `const_char_ptr` | Имя переменной для чтения |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
@@ -1514,7 +1610,7 @@ EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarRead`](../document.lm2#L63086):**
+**Форма вызова [`Mat_VarRead`](../document.lm2#L69641):**
 
 ```lm2
 document\matrix\matio\Mat_VarRead(input_mat input_name)
@@ -1532,12 +1628,14 @@ document\matrix\matio\Mat_VarRead(input_mat input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT файл для чтения данных. |
-| `matvar` | `@c.matvar_t` | MAT информация о переменной |
+| `mat` | `@mat_t` | MAT файл для чтения данных. |
+| `matvar` | `@matvar_t` | MAT информация о переменной |
 | `data` | `@` | pointer для хранения данных (должен быть предварительно выделен) |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array стартовых index |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | stride данных |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array, определяющий число для чтения в каждом направлении |
+| `start` | `const_int_ptr` | array стартовых index |
+| `stride` | `const_int_ptr` | stride данных |
+| `edge` | `const_int_ptr` | array, определяющий число для чтения в каждом направлении |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )
@@ -1549,7 +1647,7 @@ EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , con
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarReadData`](../document.lm2#L63191):**
+**Форма вызова [`Mat_VarReadData`](../document.lm2#L69746):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1567,8 +1665,10 @@ document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer файловой structure Matlab MAT |
-| `matvar` | `@c.matvar_t` | Переменная, данные которой необходимо прочитать |
+| `mat` | `@mat_t` | pointer файловой structure Matlab MAT |
+| `matvar` | `@matvar_t` | Переменная, данные которой необходимо прочитать |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
@@ -1580,7 +1680,7 @@ EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
 
 **Результат:** ненулевое значение в случае ошибки
 
-**Форма вызова [`Mat_VarReadDataAll`](../document.lm2#L63133):**
+**Форма вызова [`Mat_VarReadDataAll`](../document.lm2#L69688):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
@@ -1598,12 +1698,14 @@ document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT файл для чтения данных. |
-| `matvar` | `@c.matvar_t` | MAT информация о переменной |
+| `mat` | `@mat_t` | MAT файл для чтения данных. |
+| `matvar` | `@matvar_t` | MAT информация о переменной |
 | `data` | `@` | pointer для хранения данных (должен быть предварительно выделен) |
 | `start` | `int` | стартовый index |
 | `stride` | `int` | stride данных |
 | `edge` | `int` | количество элементов для чтения |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data , int start , int stride , int edge )
@@ -1615,7 +1717,7 @@ EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarReadDataLinear`](../document.lm2#L63213):**
+**Форма вызова [`Mat_VarReadDataLinear`](../document.lm2#L69768):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1633,8 +1735,10 @@ document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя переменной для чтения |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+| `name` | `const_char_ptr` | Имя переменной для чтения |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
@@ -1646,7 +1750,7 @@ EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadInfo`](../document.lm2#L63094):**
+**Форма вызова [`Mat_VarReadInfo`](../document.lm2#L69649):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
@@ -1664,7 +1768,9 @@ document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
@@ -1676,7 +1782,7 @@ EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNext`](../document.lm2#L63342):**
+**Форма вызова [`Mat_VarReadNext`](../document.lm2#L69998):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNext(input_mat)
@@ -1694,7 +1800,9 @@ document\matrix\matio\Mat_VarReadNext(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
@@ -1706,7 +1814,7 @@ EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNextInfo`](../document.lm2#L63349):**
+**Форма вызова [`Mat_VarReadNextInfo`](../document.lm2#L70005):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextInfo(input_mat)
@@ -1724,9 +1832,11 @@ document\matrix\matio\Mat_VarReadNextInfo(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
-| `pred` | `c.mat_iter_pred_t` | callback пользователя |
-| `user_data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | Пользовательские данные, которые будут переданы в callback |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+| `pred` | `mat_iter_pred_t` | callback пользователя |
+| `user_data` | `const_void_ptr` | Пользовательские данные, которые будут переданы в callback |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )
@@ -1740,7 +1850,7 @@ EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t p
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNextInfoPredicate`](../document.lm2#L63110):**
+**Форма вызова [`Mat_VarReadNextInfoPredicate`](../document.lm2#L69665):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
@@ -1758,9 +1868,11 @@ document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_us
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | pointer на файл MAT. |
-| `pred` | `c.mat_iter_pred_t` | — |
-| `user_data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | — |
+| `mat` | `@mat_t` | pointer на файл MAT. |
+| `pred` | `mat_iter_pred_t` | — |
+| `user_data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )
@@ -1773,7 +1885,7 @@ EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred 
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNextPredicate`](../document.lm2#L63119):**
+**Форма вызова [`Mat_VarReadNextPredicate`](../document.lm2#L69674):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
@@ -1791,9 +1903,11 @@ document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | pointer на переменную array ячеек |
+| `matvar` | `@matvar_t` | pointer на переменную array ячеек |
 | `index` | `int` | 0 — относительный линейный index устанавливаемой ячейки. |
-| `cell` | `@c.matvar_t` | pointer на ячейку для установки |
+| `cell` | `@matvar_t` | pointer на ячейку для установки |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * cell )
@@ -1805,7 +1919,7 @@ EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * ce
 
 **Результат:** pointer на предыдущий элемент ячейки или NULL, если предыдущего элемента ячейки не было или произошла ошибка.
 
-**Форма вызова [`Mat_VarSetCell`](../document.lm2#L63275):**
+**Форма вызова [`Mat_VarSetCell`](../document.lm2#L69830):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
@@ -1823,10 +1937,12 @@ document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | pointer на переменную structure MAT |
+| `matvar` | `@matvar_t` | pointer на переменную structure MAT |
 | `field_index` | `size_t` | 0 — относительный index field. |
 | `index` | `size_t` | линейный index array structure |
-| `field` | `@c.matvar_t` | Новая переменная field |
+| `field` | `@matvar_t` | Новая переменная field |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t field_index , size_t index , matvar_t * field )
@@ -1838,7 +1954,7 @@ EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t fiel
 
 **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-**Форма вызова [`Mat_VarSetStructFieldByIndex`](../document.lm2#L63293):**
+**Форма вызова [`Mat_VarSetStructFieldByIndex`](../document.lm2#L69848):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
@@ -1856,10 +1972,12 @@ document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_inde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | pointer на переменную Structure MAT |
-| `field_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя field structure |
+| `matvar` | `@matvar_t` | pointer на переменную Structure MAT |
+| `field_name` | `const_char_ptr` | Имя field structure |
 | `index` | `size_t` | линейный index array structure |
-| `field` | `@c.matvar_t` | Новая переменная field |
+| `field` | `@matvar_t` | Новая переменная field |
+
+**Тип результата LMX:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char * field_name , size_t index , matvar_t * field )
@@ -1871,7 +1989,7 @@ EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char *
 
 **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-**Форма вызова [`Mat_VarSetStructFieldByName`](../document.lm2#L63259):**
+**Форма вызова [`Mat_VarSetStructFieldByName`](../document.lm2#L69814):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
@@ -1889,9 +2007,11 @@ document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT файл для записи. |
-| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
-| `compress` | `c.lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285` | Сжимать или нет данные (действительно только для файлов и переменных версий 5 и 7.3 MAT  и переменных с числовыми данными) |
+| `mat` | `@mat_t` | MAT файл для записи. |
+| `matvar` | `@matvar_t` | MAT переменная информация для записи |
+| `compress` | `enum_matio_compression` | Сжимать или нет данные (действительно только для файлов и переменных версий 5 и 7.3 MAT  и переменных с числовыми данными) |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compression compress )
@@ -1904,7 +2024,7 @@ EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compressi
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarWrite`](../document.lm2#L63150):**
+**Форма вызова [`Mat_VarWrite`](../document.lm2#L69705):**
 
 ```lm2
 document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
@@ -1922,10 +2042,12 @@ document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT файл для записи. |
-| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
-| `compress` | `c.lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285` | Сжимать или нет данные (действительно только для файлов и переменных версии 7.3 MAT  с числовыми данными) |
+| `mat` | `@mat_t` | MAT файл для записи. |
+| `matvar` | `@matvar_t` | MAT переменная информация для записи |
+| `compress` | `enum_matio_compression` | Сжимать или нет данные (действительно только для файлов и переменных версии 7.3 MAT  с числовыми данными) |
 | `dim` | `int` | измерение для добавления данных (действительно только для файлов версии 7.3 MAT  и переменных с числовыми данными) |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_compression compress , int dim )
@@ -1937,7 +2059,7 @@ EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_com
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarWriteAppend`](../document.lm2#L63169):**
+**Форма вызова [`Mat_VarWriteAppend`](../document.lm2#L69724):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
@@ -1955,12 +2077,14 @@ document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | MAT файл для записи. |
-| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
+| `mat` | `@const_mat_t` | MAT файл для записи. |
+| `matvar` | `@matvar_t` | MAT переменная информация для записи |
 | `data` | `@` | pointer на данные для записи |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array стартовых index |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | stride данных |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array, определяющий число для чтения в каждом направлении |
+| `start` | `const_int_ptr` | array стартовых index |
+| `stride` | `const_int_ptr` | stride данных |
+| `edge` | `const_int_ptr` | array, определяющий число для чтения в каждом направлении |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )
@@ -1975,7 +2099,7 @@ EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * dat
 устарел:
 см.: Mat_VarWrite/Mat_VarWriteAppend
 
-**Форма вызова [`Mat_VarWriteData`](../document.lm2#L62810):**
+**Форма вызова [`Mat_VarWriteData`](../document.lm2#L69445):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1993,8 +2117,10 @@ document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | MAT файл для записи. |
-| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
+| `mat` | `@const_mat_t` | MAT файл для записи. |
+| `matvar` | `@matvar_t` | MAT переменная информация для записи |
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
@@ -2010,7 +2136,7 @@ EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
 устарел:
 см.: Mat_VarWrite/Mat_VarWriteAppend
 
-**Форма вызова [`Mat_VarWriteInfo`](../document.lm2#L62824):**
+**Форма вызова [`Mat_VarWriteInfo`](../document.lm2#L69423):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
@@ -2029,16 +2155,18 @@ document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `level` | `int` | Уровень подробности вывода. |
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Формат message. |
+| `format` | `const_char_ptr` | Формат message. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2
 ```
 
-**Native result:** `EXTERN int`.
+**Нативный результат:** `EXTERN int`.
 
 **Форма вызова `Mat_VerbMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2052,16 +2180,18 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Format string в формате printf. |
+| `format` | `const_char_ptr` | Format string в формате printf. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 ```
 
-**Native result:** `EXTERN void`.
+**Нативный результат:** `EXTERN void`.
 
 **Форма вызова `Mat_Warning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 

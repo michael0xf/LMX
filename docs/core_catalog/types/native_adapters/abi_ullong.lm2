@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiUllongRead:
     @BridgeAbi\Integer: source
-    return: ullong
+    return: ulonglong
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        ullong: value 0
+        ulonglong: value 0
         int: status c.lmx_abi_read_ullong(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit unsigned long long")
         return: value
 ---
 BridgeAbiUllongWrite:
-    ullong: value
+    ulonglong: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

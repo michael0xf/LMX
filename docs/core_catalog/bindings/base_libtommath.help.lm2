@@ -4,6 +4,7 @@ C99Help_base_libtommath:
     []char: component "base:libtommath"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_libtommath.lmx"
     []char: methodGuide "help/base_libtommath.md#method-capi_b86a2b9115a978ef"
     Brief:

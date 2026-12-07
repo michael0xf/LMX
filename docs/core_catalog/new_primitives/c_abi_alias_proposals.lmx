@@ -1,5 +1,6 @@
-# DRAFT alias additions. No kernel table is modified by reading this DATA.
-# Native c.TYPE names already remain usable at the L2 foreign-type boundary.
+# Historical alias proposals, synchronized with ../types/type_table.lmx.
+# ptrdiff_t is already a bootstrap scalar; intmax_t/uintmax_t are native settings.
+# Reading these descriptions does not modify a kernel table.
 # These aliases join the ordinary TypeRef canonicalization when implemented;
 # they do not create numeric type ids, independent arenas or opaque-width casts.
 #
@@ -11,20 +12,20 @@ CAbiAliasProposals:
         []char: adapter "types/native_adapters/abi_ptrdiff.lm2"
         []char: interimModel "BridgeAbi\\Integer"
         []char: typeIdentity "canonical system TypeRef of the complete admitted native requirement"
-        []char: status "PROPOSED_SIMPLE_NAME; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
+        []char: status "BOOTSTRAP_SCALAR; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; FULL_RUNTIME_INTEGRATION_NOT_RUN"
     intmax_t:
         []char: cSpelling "intmax_t"
         []char: header "stdint.h"
         []char: valueContract "greatest-width signed integer of selected C implementation"
         []char: adapter "types/native_adapters/abi_intmax.lm2"
         []char: interimModel "BridgeAbi\\Integer"
-        []char: typeIdentity "exact native typedef target, never guessed equal to i64 or llong"
-        []char: status "PROPOSED_SIMPLE_NAME; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
+        []char: typeIdentity "exact native typedef target, never guessed equal to int64_t or longlong"
+        []char: status "NATIVE_ALIAS_SETTINGS; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
     uintmax_t:
         []char: cSpelling "uintmax_t"
         []char: header "stdint.h"
         []char: valueContract "greatest-width unsigned integer of selected C implementation"
         []char: adapter "types/native_adapters/abi_uintmax.lm2"
         []char: interimModel "BridgeAbi\\Integer"
-        []char: typeIdentity "exact native typedef target, never guessed equal to u64 or ullong"
-        []char: status "PROPOSED_SIMPLE_NAME; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"
+        []char: typeIdentity "exact native typedef target, never guessed equal to uint64_t or ulonglong"
+        []char: status "NATIVE_ALIAS_SETTINGS; C99_TYPE_DEFINED; L2_ADAPTER_DRAFT; KERNEL_INTEGRATION_NOT_RUN"

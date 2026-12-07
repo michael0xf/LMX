@@ -14,9 +14,9 @@ C99SignatureData_base_cmpfit:
 
 C99Signatures_base_cmpfit:
     Facades:
-        mpfit :: math\fit\cmpfit\mixed_c_mp_func_int_int_ref_double_ref_c_mp_par_ref_c_mp_config_ref__ref_c_mp_result\funct_m_npar_xall_pars_config_private_data_result_to_int
+        mpfit :: math\fit\cmpfit\mixed_mp_func_int_int_ref_double_ref_mp_par_ref_mp_config_ref__ref_mp_result\funct_m_npar_xall_pars_config_private_data_result_to_int
     Native:
-        mpfit :: math\fit\cmpfit\mixed_c_mp_func_int_int_ref_double_ref_c_mp_par_ref_c_mp_config_ref__ref_c_mp_result\funct_m_npar_xall_pars_config_private_data_result_to_int
+        mpfit :: math\fit\cmpfit\mixed_mp_func_int_int_ref_double_ref_mp_par_ref_mp_config_ref__ref_mp_result\funct_m_npar_xall_pars_config_private_data_result_to_int
     Callbacks:
         mp_func :: C99SignatureData_base_cmpfit\d_2d566593b44ab2e8294b
         mp_iterproc :: C99SignatureData_base_cmpfit\d_bb5bb1b3a77487eecdeb

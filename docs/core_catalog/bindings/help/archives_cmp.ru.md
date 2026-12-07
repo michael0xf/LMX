@@ -13,11 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `buf` | `@` | — |
-| `read` | `c.cmp_reader` | — |
-| `skip` | `c.cmp_skipper` | — |
-| `write` | `c.cmp_writer` | — |
+| `read` | `cmp_reader` | — |
+| `skip` | `cmp_skipper` | — |
+| `write` | `cmp_writer` | — |
 
 ```c
 void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
@@ -31,9 +31,9 @@ void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper ski
 
 Если вы не собираетесь писать, `write` может быть NULL, но вызов function `*write*` приведет к сбою; чека нет.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cmp_init`](../document.lm2#L1602):**
+**Форма вызова [`cmp_init`](../document.lm2#L1139):**
 
 ```lm2
 document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
@@ -51,15 +51,17 @@ document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_wri
 
 Без аргументов.
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 uint32_t cmp_mp_version ( void )
 ```
 
 Возвращает версию MessagePack, используемую CMP.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`cmp_mp_version`](../document.lm2#L2163):**
+**Форма вызова [`cmp_mp_version`](../document.lm2#L2157):**
 
 ```lm2
 document\binary\cmp\cmp_mp_version()
@@ -77,16 +79,18 @@ document\binary\cmp\cmp_mp_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_array`](../document.lm2#L823):**
+**Форма вызова [`cmp_object_as_array`](../document.lm2#L2099):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_array(input_obj input_size)
@@ -106,16 +110,18 @@ document\binary\cmp\cmp_object_as_array(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_bin`](../document.lm2#L829):**
+**Форма вызова [`cmp_object_as_bin`](../document.lm2#L2105):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_bin(input_obj input_size)
@@ -135,16 +141,18 @@ document\binary\cmp\cmp_object_as_bin(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `b` | `@c.bool` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `b` | `@native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_bool`](../document.lm2#L720):**
+**Форма вызова [`cmp_object_as_bool`](../document.lm2#L2064):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_bool(input_obj input_b)
@@ -164,16 +172,18 @@ document\binary\cmp\cmp_object_as_bool(input_obj input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `c` | `@c.int8_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `c` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_char`](../document.lm2#L774):**
+**Форма вызова [`cmp_object_as_char`](../document.lm2#L2038):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_char(input_obj input_c)
@@ -193,16 +203,18 @@ document\binary\cmp\cmp_object_as_char(input_obj input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `d` | `@double` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_double`](../document.lm2#L883):**
+**Форма вызова [`cmp_object_as_double`](../document.lm2#L1972):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_double(input_obj input_d)
@@ -222,17 +234,19 @@ document\binary\cmp\cmp_object_as_double(input_obj input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_ext`](../document.lm2#L788):**
+**Форма вызова [`cmp_object_as_ext`](../document.lm2#L2052):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
@@ -252,16 +266,18 @@ document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `f` | `@float` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_float`](../document.lm2#L895):**
+**Форма вызова [`cmp_object_as_float`](../document.lm2#L1984):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_float(input_obj input_f)
@@ -281,16 +297,18 @@ document\binary\cmp\cmp_object_as_float(input_obj input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `i` | `@c.int32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `i` | `@int32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_int`](../document.lm2#L744):**
+**Форма вызова [`cmp_object_as_int`](../document.lm2#L2008):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_int(input_obj input_i)
@@ -310,16 +328,18 @@ document\binary\cmp\cmp_object_as_int(input_obj input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `d` | `@c.int64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `d` | `@int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_long`](../document.lm2#L756):**
+**Форма вызова [`cmp_object_as_long`](../document.lm2#L2020):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_long(input_obj input_d)
@@ -339,16 +359,18 @@ document\binary\cmp\cmp_object_as_long(input_obj input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_map`](../document.lm2#L835):**
+**Форма вызова [`cmp_object_as_map`](../document.lm2#L2111):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_map(input_obj input_size)
@@ -368,16 +390,18 @@ document\binary\cmp\cmp_object_as_map(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `s` | `@c.int16_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `s` | `@int16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_short`](../document.lm2#L732):**
+**Форма вызова [`cmp_object_as_short`](../document.lm2#L1996):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_short(input_obj input_s)
@@ -397,16 +421,18 @@ document\binary\cmp\cmp_object_as_short(input_obj input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `d` | `@c.int64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `d` | `@int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_sinteger`](../document.lm2#L762):**
+**Форма вызова [`cmp_object_as_sinteger`](../document.lm2#L2026):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
@@ -426,16 +452,18 @@ document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `size` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_str`](../document.lm2#L841):**
+**Форма вызова [`cmp_object_as_str`](../document.lm2#L2117):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_str(input_obj input_size)
@@ -455,16 +483,18 @@ document\binary\cmp\cmp_object_as_str(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `c` | `@c.uint8_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `c` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_uchar`](../document.lm2#L871):**
+**Форма вызова [`cmp_object_as_uchar`](../document.lm2#L2147):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
@@ -484,16 +514,18 @@ document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `i` | `@c.uint32_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `i` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_uint`](../document.lm2#L812):**
+**Форма вызова [`cmp_object_as_uint`](../document.lm2#L2088):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_uint(input_obj input_i)
@@ -513,16 +545,18 @@ document\binary\cmp\cmp_object_as_uint(input_obj input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `u` | `@c.uint64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `u` | `@uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_uinteger`](../document.lm2#L853):**
+**Форма вызова [`cmp_object_as_uinteger`](../document.lm2#L2129):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
@@ -542,16 +576,18 @@ document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `u` | `@c.uint64_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `u` | `@uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_ulong`](../document.lm2#L859):**
+**Форма вызова [`cmp_object_as_ulong`](../document.lm2#L2135):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
@@ -571,16 +607,18 @@ document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
-| `s` | `@c.uint16_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+| `s` | `@uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_as_ushort`](../document.lm2#L800):**
+**Форма вызова [`cmp_object_as_ushort`](../document.lm2#L2076):**
 
 ```lm2
 document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
@@ -600,15 +638,17 @@ document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_array ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_array`](../document.lm2#L612):**
+**Форма вызова [`cmp_object_is_array`](../document.lm2#L2218):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_array(input_obj)
@@ -628,15 +668,17 @@ document\binary\cmp\cmp_object_is_array(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_bin ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_bin`](../document.lm2#L617):**
+**Форма вызова [`cmp_object_is_bin`](../document.lm2#L2223):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_bin(input_obj)
@@ -656,15 +698,17 @@ document\binary\cmp\cmp_object_is_bin(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_bool ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_bool`](../document.lm2#L622):**
+**Форма вызова [`cmp_object_is_bool`](../document.lm2#L2228):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_bool(input_obj)
@@ -684,15 +728,17 @@ document\binary\cmp\cmp_object_is_bool(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_char ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_char`](../document.lm2#L627):**
+**Форма вызова [`cmp_object_is_char`](../document.lm2#L2233):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_char(input_obj)
@@ -712,15 +758,17 @@ document\binary\cmp\cmp_object_is_char(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_double ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_double`](../document.lm2#L632):**
+**Форма вызова [`cmp_object_is_double`](../document.lm2#L2238):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_double(input_obj)
@@ -740,15 +788,17 @@ document\binary\cmp\cmp_object_is_double(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_ext ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_ext`](../document.lm2#L637):**
+**Форма вызова [`cmp_object_is_ext`](../document.lm2#L2243):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_ext(input_obj)
@@ -768,15 +818,17 @@ document\binary\cmp\cmp_object_is_ext(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_float ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_float`](../document.lm2#L642):**
+**Форма вызова [`cmp_object_is_float`](../document.lm2#L2248):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_float(input_obj)
@@ -796,15 +848,17 @@ document\binary\cmp\cmp_object_is_float(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_int ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_int`](../document.lm2#L647):**
+**Форма вызова [`cmp_object_is_int`](../document.lm2#L2253):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_int(input_obj)
@@ -824,7 +878,9 @@ document\binary\cmp\cmp_object_is_int(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | pointer на инициализированный cmp_object_t, тег type которого проверяется. object не изменен. |
+| `obj` | `@const_cmp_object_t` | pointer на инициализированный cmp_object_t, тег type которого проверяется. object не изменен. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_long ( const cmp_object_t * obj )
@@ -845,7 +901,7 @@ bool is_signed = cmp_object_is_long(&object); /* true */
 
 Пример использования на основе закреплённой реализации и открытого описания field object. Все читаемые field инициализированы. В рамках проверок адаптеров LMX пример не запускался.
 
-**Форма вызова [`cmp_object_is_long`](../document.lm2#L658):**
+**Форма вызова [`cmp_object_is_long`](../document.lm2#L2264):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_long(input_obj)
@@ -863,15 +919,17 @@ document\binary\cmp\cmp_object_is_long(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_map ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_map`](../document.lm2#L663):**
+**Форма вызова [`cmp_object_is_map`](../document.lm2#L2269):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_map(input_obj)
@@ -891,15 +949,17 @@ document\binary\cmp\cmp_object_is_map(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_nil ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_nil`](../document.lm2#L668):**
+**Форма вызова [`cmp_object_is_nil`](../document.lm2#L2274):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_nil(input_obj)
@@ -919,15 +979,17 @@ document\binary\cmp\cmp_object_is_nil(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_short ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_short`](../document.lm2#L673):**
+**Форма вызова [`cmp_object_is_short`](../document.lm2#L2279):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_short(input_obj)
@@ -947,15 +1009,17 @@ document\binary\cmp\cmp_object_is_short(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_sinteger ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_sinteger`](../document.lm2#L678):**
+**Форма вызова [`cmp_object_is_sinteger`](../document.lm2#L2284):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_sinteger(input_obj)
@@ -975,15 +1039,17 @@ document\binary\cmp\cmp_object_is_sinteger(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_str ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_str`](../document.lm2#L683):**
+**Форма вызова [`cmp_object_is_str`](../document.lm2#L2289):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_str(input_obj)
@@ -1003,15 +1069,17 @@ document\binary\cmp\cmp_object_is_str(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_uchar ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_uchar`](../document.lm2#L688):**
+**Форма вызова [`cmp_object_is_uchar`](../document.lm2#L2294):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_uchar(input_obj)
@@ -1031,15 +1099,17 @@ document\binary\cmp\cmp_object_is_uchar(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_uint ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_uint`](../document.lm2#L693):**
+**Форма вызова [`cmp_object_is_uint`](../document.lm2#L2299):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_uint(input_obj)
@@ -1059,15 +1129,17 @@ document\binary\cmp\cmp_object_is_uint(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_uinteger ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_uinteger`](../document.lm2#L698):**
+**Форма вызова [`cmp_object_is_uinteger`](../document.lm2#L2304):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_uinteger(input_obj)
@@ -1087,15 +1159,17 @@ document\binary\cmp\cmp_object_is_uinteger(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_ulong ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_ulong`](../document.lm2#L703):**
+**Форма вызова [`cmp_object_is_ulong`](../document.lm2#L2309):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_ulong(input_obj)
@@ -1115,15 +1189,17 @@ document\binary\cmp\cmp_object_is_ulong(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_is_ushort ( const cmp_object_t * obj )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_is_ushort`](../document.lm2#L708):**
+**Форма вызова [`cmp_object_is_ushort`](../document.lm2#L2314):**
 
 ```lm2
 document\binary\cmp\cmp_object_is_ushort(input_obj)
@@ -1143,18 +1219,20 @@ document\binary\cmp\cmp_object_is_ushort(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `data` | `@` | — |
-| `buf_size` | `c.uint32_t` | — |
+| `buf_size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * data , uint32_t buf_size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_to_bin`](../document.lm2#L1270):**
+**Форма вызова [`cmp_object_to_bin`](../document.lm2#L1253):**
 
 ```lm2
 document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
@@ -1174,18 +1252,20 @@ document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
 | `data` | `@char` | — |
-| `buf_size` | `c.uint32_t` | — |
+| `buf_size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * data , uint32_t buf_size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_object_to_str`](../document.lm2#L1286):**
+**Форма вызова [`cmp_object_to_str`](../document.lm2#L1269):**
 
 ```lm2
 document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
@@ -1205,8 +1285,10 @@ document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
@@ -1214,9 +1296,9 @@ bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
 
 Считывает array из бэкэнда
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_array`](../document.lm2#L2011):**
+**Форма вызова [`cmp_read_array`](../document.lm2#L1647):**
 
 ```lm2
 document\binary\cmp\cmp_read_array(input_ctx input_size)
@@ -1234,9 +1316,11 @@ document\binary\cmp\cmp_read_array(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `data` | `@` | — |
-| `size` | `@c.uint32_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
@@ -1244,9 +1328,9 @@ bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
 
 Считывает упакованные двоичные данные с серверной части.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_bin`](../document.lm2#L1617):**
+**Форма вызова [`cmp_read_bin`](../document.lm2#L1154):**
 
 ```lm2
 document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
@@ -1264,8 +1348,10 @@ document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
@@ -1273,9 +1359,9 @@ bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
 
 Считывает размер упакованных двоичных данных с серверной части.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_bin_size`](../document.lm2#L2018):**
+**Форма вызова [`cmp_read_bin_size`](../document.lm2#L1654):**
 
 ```lm2
 document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
@@ -1293,8 +1379,10 @@ document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `@c.bool` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `@native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
@@ -1302,9 +1390,9 @@ bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
 
 Считывает boolean значение из бэкэнда
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_bool`](../document.lm2#L1630):**
+**Форма вызова [`cmp_read_bool`](../document.lm2#L1597):**
 
 ```lm2
 document\binary\cmp\cmp_read_bool(input_ctx input_b)
@@ -1322,8 +1410,10 @@ document\binary\cmp\cmp_read_bool(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
@@ -1331,9 +1421,9 @@ bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
 
 Считывает boolean значение как unsigned char из серверной части; это полезно, если ваше приложение использует другой boolean type.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_bool_as_u8`](../document.lm2#L2077):**
+**Форма вызова [`cmp_read_bool_as_u8`](../document.lm2#L1713):**
 
 ```lm2
 document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
@@ -1351,8 +1441,10 @@ document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
@@ -1360,9 +1452,9 @@ bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
 
 Считывает integer со знаком, которое помещается в число char со знаком.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_char`](../document.lm2#L1759):**
+**Форма вызова [`cmp_read_char`](../document.lm2#L1382):**
 
 ```lm2
 document\binary\cmp\cmp_read_char(input_ctx input_c)
@@ -1380,8 +1472,10 @@ document\binary\cmp\cmp_read_char(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `@double` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
@@ -1389,9 +1483,9 @@ bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
 
 Считывает значение с плавающей запятой (одинарной или с точностью double) из серверной части.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_decimal`](../document.lm2#L2135):**
+**Форма вызова [`cmp_read_decimal`](../document.lm2#L1282):**
 
 ```lm2
 document\binary\cmp\cmp_read_decimal(input_ctx input_d)
@@ -1409,16 +1503,18 @@ document\binary\cmp\cmp_read_decimal(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `@double` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_double`](../document.lm2#L2141):**
+**Форма вызова [`cmp_read_double`](../document.lm2#L1288):**
 
 ```lm2
 document\binary\cmp\cmp_read_double(input_ctx input_d)
@@ -1438,10 +1534,12 @@ document\binary\cmp\cmp_read_double(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
@@ -1449,9 +1547,9 @@ bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * d
 
 Считывает расширенный type из серверной части
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext`](../document.lm2#L1923):**
+**Форма вызова [`cmp_read_ext`](../document.lm2#L1546):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
@@ -1469,18 +1567,20 @@ document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint16_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext16`](../document.lm2#L1884):**
+**Форма вызова [`cmp_read_ext16`](../document.lm2#L1507):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
@@ -1500,17 +1600,19 @@ document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext16_marker`](../document.lm2#L1868):**
+**Форма вызова [`cmp_read_ext16_marker`](../document.lm2#L1491):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
@@ -1530,18 +1632,20 @@ document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext32`](../document.lm2#L1931):**
+**Форма вызова [`cmp_read_ext32`](../document.lm2#L1554):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
@@ -1561,17 +1665,19 @@ document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext32_marker`](../document.lm2#L1898):**
+**Форма вызова [`cmp_read_ext32_marker`](../document.lm2#L1521):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
@@ -1591,18 +1697,20 @@ document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint8_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext8`](../document.lm2#L1961):**
+**Форма вызова [`cmp_read_ext8`](../document.lm2#L1584):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
@@ -1622,17 +1730,19 @@ document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext8_marker`](../document.lm2#L1945):**
+**Форма вызова [`cmp_read_ext8_marker`](../document.lm2#L1568):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
@@ -1652,9 +1762,11 @@ document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
@@ -1662,9 +1774,9 @@ bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 
 Считывает маркер расширенного type из серверной части.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ext_marker`](../document.lm2#L1906):**
+**Форма вызова [`cmp_read_ext_marker`](../document.lm2#L1529):**
 
 ```lm2
 document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
@@ -1682,17 +1794,19 @@ document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext1`](../document.lm2#L1826):**
+**Форма вызова [`cmp_read_fixext1`](../document.lm2#L1449):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
@@ -1712,17 +1826,19 @@ document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext16`](../document.lm2#L1833):**
+**Форма вызова [`cmp_read_fixext16`](../document.lm2#L1456):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
@@ -1742,16 +1858,18 @@ document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext16_marker`](../document.lm2#L1788):**
+**Форма вызова [`cmp_read_fixext16_marker`](../document.lm2#L1411):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
@@ -1771,16 +1889,18 @@ document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext1_marker`](../document.lm2#L1794):**
+**Форма вызова [`cmp_read_fixext1_marker`](../document.lm2#L1417):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
@@ -1800,17 +1920,19 @@ document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext2`](../document.lm2#L1840):**
+**Форма вызова [`cmp_read_fixext2`](../document.lm2#L1463):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
@@ -1830,16 +1952,18 @@ document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext2_marker`](../document.lm2#L1800):**
+**Форма вызова [`cmp_read_fixext2_marker`](../document.lm2#L1423):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
@@ -1859,17 +1983,19 @@ document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext4`](../document.lm2#L1847):**
+**Форма вызова [`cmp_read_fixext4`](../document.lm2#L1470):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
@@ -1889,16 +2015,18 @@ document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext4_marker`](../document.lm2#L1806):**
+**Форма вызова [`cmp_read_fixext4_marker`](../document.lm2#L1429):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
@@ -1918,17 +2046,19 @@ document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext8`](../document.lm2#L1854):**
+**Форма вызова [`cmp_read_fixext8`](../document.lm2#L1477):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
@@ -1948,16 +2078,18 @@ document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_fixext8_marker`](../document.lm2#L1812):**
+**Форма вызова [`cmp_read_fixext8_marker`](../document.lm2#L1435):**
 
 ```lm2
 document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
@@ -1977,16 +2109,18 @@ document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `f` | `@float` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_float`](../document.lm2#L2153):**
+**Форма вызова [`cmp_read_float`](../document.lm2#L1300):**
 
 ```lm2
 document\binary\cmp\cmp_read_float(input_ctx input_f)
@@ -2006,8 +2140,10 @@ document\binary\cmp\cmp_read_float(input_ctx input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.int32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@int32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
@@ -2015,9 +2151,9 @@ bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
 
 Считывает integer со знаком, которое помещается в число int со знаком.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_int`](../document.lm2#L1709):**
+**Форма вызова [`cmp_read_int`](../document.lm2#L1332):**
 
 ```lm2
 document\binary\cmp\cmp_read_int(input_ctx input_i)
@@ -2035,8 +2171,10 @@ document\binary\cmp\cmp_read_int(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `d` | `@c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `d` | `@int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
@@ -2044,9 +2182,9 @@ bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
 
 Читает integer со знаком
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_integer`](../document.lm2#L1728):**
+**Форма вызова [`cmp_read_integer`](../document.lm2#L1351):**
 
 ```lm2
 document\binary\cmp\cmp_read_integer(input_ctx input_d)
@@ -2064,8 +2202,10 @@ document\binary\cmp\cmp_read_integer(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `d` | `@c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `d` | `@int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
@@ -2073,9 +2213,9 @@ bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
 
 Считывает integer со знаком, которое помещается внутри длинного числа со знаком.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_long`](../document.lm2#L1735):**
+**Форма вызова [`cmp_read_long`](../document.lm2#L1358):**
 
 ```lm2
 document\binary\cmp\cmp_read_long(input_ctx input_d)
@@ -2093,8 +2233,10 @@ document\binary\cmp\cmp_read_long(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
@@ -2102,9 +2244,9 @@ bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
 
 Считывает карту из бэкэнда
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_map`](../document.lm2#L2025):**
+**Форма вызова [`cmp_read_map`](../document.lm2#L1661):**
 
 ```lm2
 document\binary\cmp\cmp_read_map(input_ctx input_size)
@@ -2122,16 +2264,18 @@ document\binary\cmp\cmp_read_map(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_nfix`](../document.lm2#L1765):**
+**Форма вызова [`cmp_read_nfix`](../document.lm2#L1388):**
 
 ```lm2
 document\binary\cmp\cmp_read_nfix(input_ctx input_c)
@@ -2151,7 +2295,9 @@ document\binary\cmp\cmp_read_nfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_nil ( cmp_ctx_t * ctx )
@@ -2159,9 +2305,9 @@ bool cmp_read_nil ( cmp_ctx_t * ctx )
 
 "Reads" (больше похоже на "skips") значение NULL из серверной части.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_nil`](../document.lm2#L2180):**
+**Форма вызова [`cmp_read_nil`](../document.lm2#L2184):**
 
 ```lm2
 document\binary\cmp\cmp_read_nil(input_ctx)
@@ -2179,8 +2325,10 @@ document\binary\cmp\cmp_read_nil(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2188,9 +2336,9 @@ bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 
 Считывает object из бэкэнда
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_object`](../document.lm2#L1643):**
+**Форма вызова [`cmp_read_object`](../document.lm2#L1182):**
 
 ```lm2
 document\binary\cmp\cmp_read_object(input_ctx input_obj)
@@ -2208,16 +2356,18 @@ document\binary\cmp\cmp_read_object(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_pfix`](../document.lm2#L2088):**
+**Форма вызова [`cmp_read_pfix`](../document.lm2#L1724):**
 
 ```lm2
 document\binary\cmp\cmp_read_pfix(input_ctx input_c)
@@ -2237,16 +2387,18 @@ document\binary\cmp\cmp_read_pfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.int16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@int16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_s16`](../document.lm2#L1689):**
+**Форма вызова [`cmp_read_s16`](../document.lm2#L1312):**
 
 ```lm2
 document\binary\cmp\cmp_read_s16(input_ctx input_s)
@@ -2266,16 +2418,18 @@ document\binary\cmp\cmp_read_s16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.int32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@int32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_s32`](../document.lm2#L1715):**
+**Форма вызова [`cmp_read_s32`](../document.lm2#L1338):**
 
 ```lm2
 document\binary\cmp\cmp_read_s32(input_ctx input_i)
@@ -2295,16 +2449,18 @@ document\binary\cmp\cmp_read_s32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `@c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `@int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_s64`](../document.lm2#L1746):**
+**Форма вызова [`cmp_read_s64`](../document.lm2#L1369):**
 
 ```lm2
 document\binary\cmp\cmp_read_s64(input_ctx input_l)
@@ -2324,16 +2480,18 @@ document\binary\cmp\cmp_read_s64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_s8`](../document.lm2#L1771):**
+**Форма вызова [`cmp_read_s8`](../document.lm2#L1394):**
 
 ```lm2
 document\binary\cmp\cmp_read_s8(input_ctx input_c)
@@ -2353,16 +2511,18 @@ document\binary\cmp\cmp_read_s8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_sfix`](../document.lm2#L1777):**
+**Форма вызова [`cmp_read_sfix`](../document.lm2#L1400):**
 
 ```lm2
 document\binary\cmp\cmp_read_sfix(input_ctx input_c)
@@ -2382,8 +2542,10 @@ document\binary\cmp\cmp_read_sfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.int16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@int16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
@@ -2391,9 +2553,9 @@ bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
 
 Считывает integer со знаком, которое помещается внутри короткого числа со знаком.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_short`](../document.lm2#L1696):**
+**Форма вызова [`cmp_read_short`](../document.lm2#L1319):**
 
 ```lm2
 document\binary\cmp\cmp_read_short(input_ctx input_s)
@@ -2411,9 +2573,11 @@ document\binary\cmp\cmp_read_short(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `data` | `@char` | — |
-| `size` | `@c.uint32_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
@@ -2421,9 +2585,9 @@ bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
 
 Считывает string из серверной части; согласно спецификации, данные string должны быть закодированы с помощью UTF-8,.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_str`](../document.lm2#L2122):**
+**Форма вызова [`cmp_read_str`](../document.lm2#L1169):**
 
 ```lm2
 document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
@@ -2441,8 +2605,10 @@ document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
@@ -2450,9 +2616,9 @@ bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
 
 Считывает размер string из серверной части
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_str_size`](../document.lm2#L2032):**
+**Форма вызова [`cmp_read_str_size`](../document.lm2#L1668):**
 
 ```lm2
 document\binary\cmp\cmp_read_str_size(input_ctx input_size)
@@ -2470,16 +2636,18 @@ document\binary\cmp\cmp_read_str_size(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_u16`](../document.lm2#L1973):**
+**Форма вызова [`cmp_read_u16`](../document.lm2#L1609):**
 
 ```lm2
 document\binary\cmp\cmp_read_u16(input_ctx input_s)
@@ -2499,16 +2667,18 @@ document\binary\cmp\cmp_read_u16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_u32`](../document.lm2#L1992):**
+**Форма вызова [`cmp_read_u32`](../document.lm2#L1628):**
 
 ```lm2
 document\binary\cmp\cmp_read_u32(input_ctx input_i)
@@ -2528,16 +2698,18 @@ document\binary\cmp\cmp_read_u32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `@c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `@uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_u64`](../document.lm2#L2044):**
+**Форма вызова [`cmp_read_u64`](../document.lm2#L1680):**
 
 ```lm2
 document\binary\cmp\cmp_read_u64(input_ctx input_l)
@@ -2557,16 +2729,18 @@ document\binary\cmp\cmp_read_u64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_u8`](../document.lm2#L2094):**
+**Форма вызова [`cmp_read_u8`](../document.lm2#L1730):**
 
 ```lm2
 document\binary\cmp\cmp_read_u8(input_ctx input_c)
@@ -2586,8 +2760,10 @@ document\binary\cmp\cmp_read_u8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2595,9 +2771,9 @@ bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
 
 Считывает unsigned integer, которое помещается в unsigned char.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_uchar`](../document.lm2#L2101):**
+**Форма вызова [`cmp_read_uchar`](../document.lm2#L1737):**
 
 ```lm2
 document\binary\cmp\cmp_read_uchar(input_ctx input_c)
@@ -2615,16 +2791,18 @@ document\binary\cmp\cmp_read_uchar(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `@c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `@uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ufix`](../document.lm2#L2107):**
+**Форма вызова [`cmp_read_ufix`](../document.lm2#L1743):**
 
 ```lm2
 document\binary\cmp\cmp_read_ufix(input_ctx input_c)
@@ -2644,8 +2822,10 @@ document\binary\cmp\cmp_read_ufix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `@c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
@@ -2653,9 +2833,9 @@ bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
 
 Считывает unsigned integer, которое помещается в unsigned int.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_uint`](../document.lm2#L1999):**
+**Форма вызова [`cmp_read_uint`](../document.lm2#L1635):**
 
 ```lm2
 document\binary\cmp\cmp_read_uint(input_ctx input_i)
@@ -2673,8 +2853,10 @@ document\binary\cmp\cmp_read_uint(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `u` | `@c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `u` | `@uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
@@ -2682,9 +2864,9 @@ bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
 
 Читает unsigned integer
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_uinteger`](../document.lm2#L2056):**
+**Форма вызова [`cmp_read_uinteger`](../document.lm2#L1692):**
 
 ```lm2
 document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
@@ -2702,8 +2884,10 @@ document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `u` | `@c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `u` | `@uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
@@ -2711,9 +2895,9 @@ bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
 
 Считывает unsigned integer, которое помещается внутри unsigned длинного числа.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ulong`](../document.lm2#L2063):**
+**Форма вызова [`cmp_read_ulong`](../document.lm2#L1699):**
 
 ```lm2
 document\binary\cmp\cmp_read_ulong(input_ctx input_u)
@@ -2731,8 +2915,10 @@ document\binary\cmp\cmp_read_ulong(input_ctx input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `@c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `@uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
@@ -2740,9 +2926,9 @@ bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
 
 Считывает unsigned integer, которое помещается внутри unsigned короткого числа.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_read_ushort`](../document.lm2#L1980):**
+**Форма вызова [`cmp_read_ushort`](../document.lm2#L1616):**
 
 ```lm2
 document\binary\cmp\cmp_read_ushort(input_ctx input_s)
@@ -2760,8 +2946,10 @@ document\binary\cmp\cmp_read_ushort(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2769,9 +2957,9 @@ bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 
 Пропускает следующий object из серверной части. Если этот object является array или картой, эта function: - Если `obj` не `NULL`, заполните `obj` этим object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Верните `true`
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_skip_object`](../document.lm2#L1652):**
+**Форма вызова [`cmp_skip_object`](../document.lm2#L1191):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object(input_ctx input_obj)
@@ -2789,8 +2977,10 @@ document\binary\cmp\cmp_skip_object(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2800,9 +2990,9 @@ bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
 
 предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_skip_object_flat`](../document.lm2#L1662):**
+**Форма вызова [`cmp_skip_object_flat`](../document.lm2#L1201):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
@@ -2820,9 +3010,11 @@ document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `@c.cmp_object_t` | — |
-| `limit` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@cmp_object_t` | — |
+| `limit` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )
@@ -2844,9 +3036,9 @@ elements невозможно сбрасывать его после спуск�
 вызывается `cmp_skip_object_limit(ctx, &obj, 2)`. Для array, содержащего
 4 arrays по 1 string, вызывается тот же `cmp_skip_object_limit(ctx, &obj, 2)`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_skip_object_limit`](../document.lm2#L1677):**
+**Форма вызова [`cmp_skip_object_limit`](../document.lm2#L1216):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
@@ -2864,7 +3056,9 @@ document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
@@ -2874,9 +3068,9 @@ bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
 
 предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_skip_object_no_limit`](../document.lm2#L2186):**
+**Форма вызова [`cmp_skip_object_no_limit`](../document.lm2#L2190):**
 
 ```lm2
 document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
@@ -2894,7 +3088,9 @@ document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * cmp_strerror ( cmp_ctx_t * ctx )
@@ -2902,9 +3098,9 @@ const char * cmp_strerror ( cmp_ctx_t * ctx )
 
 Возвращает строковое описание ошибки context CMP.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`cmp_strerror`](../document.lm2#L2214):**
+**Форма вызова [`cmp_strerror`](../document.lm2#L2174):**
 
 ```lm2
 document\binary\cmp\cmp_strerror(input_ctx)
@@ -2922,15 +3118,17 @@ document\binary\cmp\cmp_strerror(input_ctx)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 uint32_t cmp_version ( void )
 ```
 
 Возвращает версию CMP.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`cmp_version`](../document.lm2#L2169):**
+**Форма вызова [`cmp_version`](../document.lm2#L2163):**
 
 ```lm2
 document\binary\cmp\cmp_version()
@@ -2948,8 +3146,10 @@ document\binary\cmp\cmp_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
@@ -2957,9 +3157,9 @@ bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
 
 Записывает array на серверную часть.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_array`](../document.lm2#L1401):**
+**Форма вызова [`cmp_write_array`](../document.lm2#L1808):**
 
 ```lm2
 document\binary\cmp\cmp_write_array(input_ctx input_size)
@@ -2977,16 +3177,18 @@ document\binary\cmp\cmp_write_array(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_array16`](../document.lm2#L1359):**
+**Форма вызова [`cmp_write_array16`](../document.lm2#L1766):**
 
 ```lm2
 document\binary\cmp\cmp_write_array16(input_ctx input_size)
@@ -3006,16 +3208,18 @@ document\binary\cmp\cmp_write_array16(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_array32`](../document.lm2#L1407):**
+**Форма вызова [`cmp_write_array32`](../document.lm2#L1814):**
 
 ```lm2
 document\binary\cmp\cmp_write_array32(input_ctx input_size)
@@ -3035,9 +3239,11 @@ document\binary\cmp\cmp_write_array32(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
@@ -3045,9 +3251,9 @@ bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 
 Записывает двоичные данные на серверную часть
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin`](../document.lm2#L1315):**
+**Форма вызова [`cmp_write_bin`](../document.lm2#L799):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
@@ -3065,17 +3271,19 @@ document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin16`](../document.lm2#L1300):**
+**Форма вызова [`cmp_write_bin16`](../document.lm2#L784):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
@@ -3095,16 +3303,18 @@ document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin16_marker`](../document.lm2#L1365):**
+**Форма вызова [`cmp_write_bin16_marker`](../document.lm2#L1772):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
@@ -3124,17 +3334,19 @@ document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin32`](../document.lm2#L1322):**
+**Форма вызова [`cmp_write_bin32`](../document.lm2#L806):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
@@ -3154,16 +3366,18 @@ document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin32_marker`](../document.lm2#L1413):**
+**Форма вызова [`cmp_write_bin32_marker`](../document.lm2#L1820):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
@@ -3183,17 +3397,19 @@ document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_void_ptr` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin8`](../document.lm2#L1336):**
+**Форма вызова [`cmp_write_bin8`](../document.lm2#L820):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
@@ -3213,16 +3429,18 @@ document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin8_marker`](../document.lm2#L1529):**
+**Форма вызова [`cmp_write_bin8_marker`](../document.lm2#L1936):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
@@ -3242,8 +3460,10 @@ document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -3251,9 +3471,9 @@ bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bin_marker`](../document.lm2#L1421):**
+**Форма вызова [`cmp_write_bin_marker`](../document.lm2#L1828):**
 
 ```lm2
 document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
@@ -3271,8 +3491,10 @@ document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `c.bool` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
@@ -3280,9 +3502,9 @@ bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
 
 Записывает boolean значение в серверную часть
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_bool`](../document.lm2#L908):**
+**Форма вызова [`cmp_write_bool`](../document.lm2#L1121):**
 
 ```lm2
 document\binary\cmp\cmp_write_bool(input_ctx input_b)
@@ -3300,8 +3522,10 @@ document\binary\cmp\cmp_write_bool(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `double` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
@@ -3309,9 +3533,9 @@ bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
 
 Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_decimal`](../document.lm2#L1566):**
+**Форма вызова [`cmp_write_decimal`](../document.lm2#L833):**
 
 ```lm2
 document\binary\cmp\cmp_write_decimal(input_ctx input_d)
@@ -3329,16 +3553,18 @@ document\binary\cmp\cmp_write_decimal(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `d` | `double` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_double ( cmp_ctx_t * ctx , double d )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_double`](../document.lm2#L1572):**
+**Форма вызова [`cmp_write_double`](../document.lm2#L839):**
 
 ```lm2
 document\binary\cmp\cmp_write_double(input_ctx input_d)
@@ -3358,10 +3584,12 @@ document\binary\cmp\cmp_write_double(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
@@ -3369,9 +3597,9 @@ bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void 
 
 Записывает расширенный type в бэкэнд
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext`](../document.lm2#L1127):**
+**Форма вызова [`cmp_write_ext`](../document.lm2#L1070):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
@@ -3389,18 +3617,20 @@ document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint16_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint16_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext16`](../document.lm2#L1087):**
+**Форма вызова [`cmp_write_ext16`](../document.lm2#L1030):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
@@ -3420,17 +3650,19 @@ document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext16_marker`](../document.lm2#L1071):**
+**Форма вызова [`cmp_write_ext16_marker`](../document.lm2#L1014):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
@@ -3450,18 +3682,20 @@ document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext32`](../document.lm2#L1135):**
+**Форма вызова [`cmp_write_ext32`](../document.lm2#L1078):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
@@ -3481,17 +3715,19 @@ document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext32_marker`](../document.lm2#L1101):**
+**Форма вызова [`cmp_write_ext32_marker`](../document.lm2#L1044):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
@@ -3511,18 +3747,20 @@ document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext8`](../document.lm2#L1165):**
+**Форма вызова [`cmp_write_ext8`](../document.lm2#L1108):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
@@ -3542,17 +3780,19 @@ document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext8_marker`](../document.lm2#L1149):**
+**Форма вызова [`cmp_write_ext8_marker`](../document.lm2#L1092):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
@@ -3572,9 +3812,11 @@ document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
@@ -3582,9 +3824,9 @@ bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 
 Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ext_marker`](../document.lm2#L1110):**
+**Форма вызова [`cmp_write_ext_marker`](../document.lm2#L1053):**
 
 ```lm2
 document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
@@ -3602,7 +3844,9 @@ document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_false ( cmp_ctx_t * ctx )
@@ -3610,9 +3854,9 @@ bool cmp_write_false ( cmp_ctx_t * ctx )
 
 Записывает false на серверную часть
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_false`](../document.lm2#L2192):**
+**Форма вызова [`cmp_write_false`](../document.lm2#L2196):**
 
 ```lm2
 document\binary\cmp\cmp_write_false(input_ctx)
@@ -3630,16 +3874,18 @@ document\binary\cmp\cmp_write_false(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixarray`](../document.lm2#L1535):**
+**Форма вызова [`cmp_write_fixarray`](../document.lm2#L1942):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
@@ -3659,17 +3905,19 @@ document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext1`](../document.lm2#L1029):**
+**Форма вызова [`cmp_write_fixext1`](../document.lm2#L972):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
@@ -3689,17 +3937,19 @@ document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext16`](../document.lm2#L1036):**
+**Форма вызова [`cmp_write_fixext16`](../document.lm2#L979):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
@@ -3719,16 +3969,18 @@ document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext16_marker`](../document.lm2#L991):**
+**Форма вызова [`cmp_write_fixext16_marker`](../document.lm2#L934):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
@@ -3748,16 +4000,18 @@ document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext1_marker`](../document.lm2#L997):**
+**Форма вызова [`cmp_write_fixext1_marker`](../document.lm2#L940):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
@@ -3777,17 +4031,19 @@ document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext2`](../document.lm2#L1043):**
+**Форма вызова [`cmp_write_fixext2`](../document.lm2#L986):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
@@ -3807,16 +4063,18 @@ document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext2_marker`](../document.lm2#L1003):**
+**Форма вызова [`cmp_write_fixext2_marker`](../document.lm2#L946):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
@@ -3836,17 +4094,19 @@ document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext4`](../document.lm2#L1050):**
+**Форма вызова [`cmp_write_fixext4`](../document.lm2#L993):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
@@ -3866,16 +4126,18 @@ document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext4_marker`](../document.lm2#L1009):**
+**Форма вызова [`cmp_write_fixext4_marker`](../document.lm2#L952):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
@@ -3895,17 +4157,19 @@ document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+| `data` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext8`](../document.lm2#L1057):**
+**Форма вызова [`cmp_write_fixext8`](../document.lm2#L1000):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
@@ -3925,16 +4189,18 @@ document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `type` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `type` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixext8_marker`](../document.lm2#L1015):**
+**Форма вызова [`cmp_write_fixext8_marker`](../document.lm2#L958):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
@@ -3954,16 +4220,18 @@ document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixmap`](../document.lm2#L1541):**
+**Форма вызова [`cmp_write_fixmap`](../document.lm2#L1948):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
@@ -3983,17 +4251,19 @@ document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixstr`](../document.lm2#L1226):**
+**Форма вызова [`cmp_write_fixstr`](../document.lm2#L763):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
@@ -4013,16 +4283,18 @@ document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_fixstr_marker`](../document.lm2#L1547):**
+**Форма вызова [`cmp_write_fixstr_marker`](../document.lm2#L1954):**
 
 ```lm2
 document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
@@ -4042,16 +4314,18 @@ document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
 | `f` | `float` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_float ( cmp_ctx_t * ctx , float f )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_float`](../document.lm2#L1584):**
+**Форма вызова [`cmp_write_float`](../document.lm2#L851):**
 
 ```lm2
 document\binary\cmp\cmp_write_float(input_ctx input_f)
@@ -4071,8 +4345,10 @@ document\binary\cmp\cmp_write_float(input_ctx input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `d` | `c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `d` | `int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
@@ -4080,9 +4356,9 @@ bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
 
 Записывает integer со знаком в серверную часть
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_integer`](../document.lm2#L945):**
+**Форма вызова [`cmp_write_integer`](../document.lm2#L888):**
 
 ```lm2
 document\binary\cmp\cmp_write_integer(input_ctx input_d)
@@ -4100,8 +4376,10 @@ document\binary\cmp\cmp_write_integer(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
@@ -4109,9 +4387,9 @@ bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
 
 Записывает карту в бэкэнд.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_map`](../document.lm2#L1428):**
+**Форма вызова [`cmp_write_map`](../document.lm2#L1835):**
 
 ```lm2
 document\binary\cmp\cmp_write_map(input_ctx input_size)
@@ -4129,16 +4407,18 @@ document\binary\cmp\cmp_write_map(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_map16`](../document.lm2#L1371):**
+**Форма вызова [`cmp_write_map16`](../document.lm2#L1778):**
 
 ```lm2
 document\binary\cmp\cmp_write_map16(input_ctx input_size)
@@ -4158,16 +4438,18 @@ document\binary\cmp\cmp_write_map16(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_map32`](../document.lm2#L1434):**
+**Форма вызова [`cmp_write_map32`](../document.lm2#L1841):**
 
 ```lm2
 document\binary\cmp\cmp_write_map32(input_ctx input_size)
@@ -4187,16 +4469,18 @@ document\binary\cmp\cmp_write_map32(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_nfix`](../document.lm2#L968):**
+**Форма вызова [`cmp_write_nfix`](../document.lm2#L911):**
 
 ```lm2
 document\binary\cmp\cmp_write_nfix(input_ctx input_c)
@@ -4216,7 +4500,9 @@ document\binary\cmp\cmp_write_nfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_nil ( cmp_ctx_t * ctx )
@@ -4224,9 +4510,9 @@ bool cmp_write_nil ( cmp_ctx_t * ctx )
 
 Записывает NULL на серверную часть.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_nil`](../document.lm2#L2198):**
+**Форма вызова [`cmp_write_nil`](../document.lm2#L2202):**
 
 ```lm2
 document\binary\cmp\cmp_write_nil(input_ctx)
@@ -4244,8 +4530,10 @@ document\binary\cmp\cmp_write_nil(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
@@ -4253,9 +4541,9 @@ bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 
 Записывает object в бэкэнд
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_object`](../document.lm2#L1246):**
+**Форма вызова [`cmp_write_object`](../document.lm2#L1229):**
 
 ```lm2
 document\binary\cmp\cmp_write_object(input_ctx input_obj)
@@ -4273,8 +4561,10 @@ document\binary\cmp\cmp_write_object(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `obj` | `@const_cmp_object_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
@@ -4282,9 +4572,9 @@ bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 
 Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_object_v4`](../document.lm2#L1254):**
+**Форма вызова [`cmp_write_object_v4`](../document.lm2#L1237):**
 
 ```lm2
 document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
@@ -4302,16 +4592,18 @@ document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_pfix`](../document.lm2#L1506):**
+**Форма вызова [`cmp_write_pfix`](../document.lm2#L1913):**
 
 ```lm2
 document\binary\cmp\cmp_write_pfix(input_ctx input_c)
@@ -4331,16 +4623,18 @@ document\binary\cmp\cmp_write_pfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `c.int16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `int16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_s16`](../document.lm2#L920):**
+**Форма вызова [`cmp_write_s16`](../document.lm2#L863):**
 
 ```lm2
 document\binary\cmp\cmp_write_s16(input_ctx input_s)
@@ -4360,16 +4654,18 @@ document\binary\cmp\cmp_write_s16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `c.int32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `int32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_s32`](../document.lm2#L932):**
+**Форма вызова [`cmp_write_s32`](../document.lm2#L875):**
 
 ```lm2
 document\binary\cmp\cmp_write_s32(input_ctx input_i)
@@ -4389,16 +4685,18 @@ document\binary\cmp\cmp_write_s32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `c.int64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_s64`](../document.lm2#L956):**
+**Форма вызова [`cmp_write_s64`](../document.lm2#L899):**
 
 ```lm2
 document\binary\cmp\cmp_write_s64(input_ctx input_l)
@@ -4418,16 +4716,18 @@ document\binary\cmp\cmp_write_s64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_s8`](../document.lm2#L974):**
+**Форма вызова [`cmp_write_s8`](../document.lm2#L917):**
 
 ```lm2
 document\binary\cmp\cmp_write_s8(input_ctx input_c)
@@ -4447,16 +4747,18 @@ document\binary\cmp\cmp_write_s8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.int8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `int8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_sfix`](../document.lm2#L980):**
+**Форма вызова [`cmp_write_sfix`](../document.lm2#L923):**
 
 ```lm2
 document\binary\cmp\cmp_write_sfix(input_ctx input_c)
@@ -4476,9 +4778,11 @@ document\binary\cmp\cmp_write_sfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4486,9 +4790,9 @@ bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str`](../document.lm2#L1195):**
+**Форма вызова [`cmp_write_str`](../document.lm2#L732):**
 
 ```lm2
 document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
@@ -4506,17 +4810,19 @@ document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str16`](../document.lm2#L1179):**
+**Форма вызова [`cmp_write_str16`](../document.lm2#L716):**
 
 ```lm2
 document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
@@ -4536,16 +4842,18 @@ document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str16_marker`](../document.lm2#L1377):**
+**Форма вызова [`cmp_write_str16_marker`](../document.lm2#L1784):**
 
 ```lm2
 document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
@@ -4565,17 +4873,19 @@ document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str32`](../document.lm2#L1202):**
+**Форма вызова [`cmp_write_str32`](../document.lm2#L739):**
 
 ```lm2
 document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
@@ -4595,16 +4905,18 @@ document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str32_marker`](../document.lm2#L1440):**
+**Форма вызова [`cmp_write_str32_marker`](../document.lm2#L1847):**
 
 ```lm2
 document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
@@ -4624,17 +4936,19 @@ document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str8`](../document.lm2#L1233):**
+**Форма вызова [`cmp_write_str8`](../document.lm2#L770):**
 
 ```lm2
 document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
@@ -4654,16 +4968,18 @@ document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str8_marker`](../document.lm2#L1553):**
+**Форма вызова [`cmp_write_str8_marker`](../document.lm2#L1960):**
 
 ```lm2
 document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
@@ -4683,8 +4999,10 @@ document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -4692,9 +5010,9 @@ bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str_marker`](../document.lm2#L1448):**
+**Форма вызова [`cmp_write_str_marker`](../document.lm2#L1855):**
 
 ```lm2
 document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
@@ -4712,8 +5030,10 @@ document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
@@ -4721,9 +5041,9 @@ bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
 
 Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str_marker_v4`](../document.lm2#L1457):**
+**Форма вызова [`cmp_write_str_marker_v4`](../document.lm2#L1864):**
 
 ```lm2
 document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
@@ -4741,9 +5061,11 @@ document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
-| `size` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `data` | `const_char_ptr` | — |
+| `size` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4751,9 +5073,9 @@ bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_str_v4`](../document.lm2#L1212):**
+**Форма вызова [`cmp_write_str_v4`](../document.lm2#L749):**
 
 ```lm2
 document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
@@ -4771,7 +5093,9 @@ document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_true ( cmp_ctx_t * ctx )
@@ -4779,9 +5103,9 @@ bool cmp_write_true ( cmp_ctx_t * ctx )
 
 Пишет правду на серверную часть
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_true`](../document.lm2#L2204):**
+**Форма вызова [`cmp_write_true`](../document.lm2#L2208):**
 
 ```lm2
 document\binary\cmp\cmp_write_true(input_ctx)
@@ -4799,16 +5123,18 @@ document\binary\cmp\cmp_write_true(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `s` | `c.uint16_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `s` | `uint16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_u16`](../document.lm2#L1348):**
+**Форма вызова [`cmp_write_u16`](../document.lm2#L1755):**
 
 ```lm2
 document\binary\cmp\cmp_write_u16(input_ctx input_s)
@@ -4828,16 +5154,18 @@ document\binary\cmp\cmp_write_u16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `i` | `c.uint32_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `i` | `uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_u32`](../document.lm2#L1389):**
+**Форма вызова [`cmp_write_u32`](../document.lm2#L1796):**
 
 ```lm2
 document\binary\cmp\cmp_write_u32(input_ctx input_i)
@@ -4857,16 +5185,18 @@ document\binary\cmp\cmp_write_u32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `l` | `c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `l` | `uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_u64`](../document.lm2#L1469):**
+**Форма вызова [`cmp_write_u64`](../document.lm2#L1876):**
 
 ```lm2
 document\binary\cmp\cmp_write_u64(input_ctx input_l)
@@ -4886,16 +5216,18 @@ document\binary\cmp\cmp_write_u64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_u8`](../document.lm2#L1512):**
+**Форма вызова [`cmp_write_u8`](../document.lm2#L1919):**
 
 ```lm2
 document\binary\cmp\cmp_write_u8(input_ctx input_c)
@@ -4915,8 +5247,10 @@ document\binary\cmp\cmp_write_u8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `b` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `b` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
@@ -4924,9 +5258,9 @@ bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
 
 Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_u8_as_bool`](../document.lm2#L1495):**
+**Форма вызова [`cmp_write_u8_as_bool`](../document.lm2#L1902):**
 
 ```lm2
 document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
@@ -4944,16 +5278,18 @@ document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `c` | `c.uint8_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `c` | `uint8_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_ufix`](../document.lm2#L1518):**
+**Форма вызова [`cmp_write_ufix`](../document.lm2#L1925):**
 
 ```lm2
 document\binary\cmp\cmp_write_ufix(input_ctx input_c)
@@ -4973,8 +5309,10 @@ document\binary\cmp\cmp_write_ufix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.cmp_ctx_t` | — |
-| `u` | `c.uint64_t` | — |
+| `ctx` | `@cmp_ctx_t` | — |
+| `u` | `uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
@@ -4982,9 +5320,9 @@ bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
 
 Записывает integer без знака на серверную часть
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cmp_write_uinteger`](../document.lm2#L1481):**
+**Форма вызова [`cmp_write_uinteger`](../document.lm2#L1888):**
 
 ```lm2
 document\binary\cmp\cmp_write_uinteger(input_ctx input_u)

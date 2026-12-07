@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_1minus ( kad_node_t * x )
@@ -23,7 +25,7 @@ f(x) = 1 - x
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_1minus`](../ml.lm2#L1487):**
+**Call shape [`kad_1minus`](../ml.lm2#L1637):**
 
 ```lm2
 ml\kann\kad_1minus(input_x)
@@ -41,8 +43,10 @@ Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
@@ -52,7 +56,7 @@ operators taking two operands
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_add`](../ml.lm2#L1571):**
+**Call shape [`kad_add`](../ml.lm2#L1721):**
 
 ```lm2
 ml\kann\kad_add(input_x input_y)
@@ -71,7 +75,9 @@ Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_avg ( int n , kad_node_t * * x )
@@ -81,7 +87,7 @@ operators taking an indefinite number of operands (e.g. pooling)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_avg`](../ml.lm2#L685):**
+**Call shape [`kad_avg`](../ml.lm2#L776):**
 
 ```lm2
 ml\kann\kad_avg(input_n input_x)
@@ -99,10 +105,12 @@ Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )
@@ -112,7 +120,7 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_avg1d`](../ml.lm2#L978):**
+**Call shape [`kad_avg1d`](../ml.lm2#L1195):**
 
 ```lm2
 ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
@@ -130,8 +138,10 @@ Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
@@ -141,7 +151,7 @@ binary cross-entropy for (0,1)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_bin`](../ml.lm2#L1578):**
+**Call shape [`kad_ce_bin`](../ml.lm2#L1728):**
 
 ```lm2
 ml\kann\kad_ce_bin(input_x input_y)
@@ -159,8 +169,10 @@ Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
@@ -170,7 +182,7 @@ binary cross-entropy for (-1,1)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_bin_neg`](../ml.lm2#L1585):**
+**Call shape [`kad_ce_bin_neg`](../ml.lm2#L1735):**
 
 ```lm2
 ml\kann\kad_ce_bin_neg(input_x input_y)
@@ -188,8 +200,10 @@ Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
@@ -199,7 +213,7 @@ multi-class cross-entropy; x is the preidction and y is the truth
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_multi`](../ml.lm2#L1592):**
+**Call shape [`kad_ce_multi`](../ml.lm2#L1742):**
 
 ```lm2
 ml\kann\kad_ce_multi(input_x input_y)
@@ -217,9 +231,11 @@ Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pred` | `@c.kad_node_t` | — |
-| `truth` | `@c.kad_node_t` | — |
-| `weight` | `@c.kad_node_t` | — |
+| `pred` | `@kad_node_t` | — |
+| `truth` | `@kad_node_t` | — |
+| `weight` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , kad_node_t * weight )
@@ -227,7 +243,7 @@ kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , ka
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_multi_weighted`](../ml.lm2#L1477):**
+**Call shape [`kad_ce_multi_weighted`](../ml.lm2#L1627):**
 
 ```lm2
 ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
@@ -248,7 +264,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@c.kad_node_t` | — |
+| `a` | `@@kad_node_t` | — |
 | `from` | `int` | — |
 
 ```c
@@ -257,7 +273,7 @@ void kad_check_grad ( int n , kad_node_t * * a , int from )
 
 **Native result:** `void`.
 
-**Call shape [`kad_check_grad`](../ml.lm2#L727):**
+**Call shape [`kad_check_grad`](../ml.lm2#L818):**
 
 ```lm2
 ml\kann\kad_check_grad(input_n input_a input_from)
@@ -278,8 +294,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
 | `batch_size` | `int` | — |
+
+**LMX result type:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
@@ -287,7 +305,7 @@ kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 
 **Native result:** `kad_node_t * *`.
 
-**Call shape [`kad_clone`](../ml.lm2#L761):**
+**Call shape [`kad_clone`](../ml.lm2#L852):**
 
 ```lm2
 ml\kann\kad_clone(input_n input_v input_batch_size)
@@ -307,8 +325,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
@@ -318,7 +338,7 @@ f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_cmul`](../ml.lm2#L1599):**
+**Call shape [`kad_cmul`](../ml.lm2#L1749):**
 
 ```lm2
 ml\kann\kad_cmul(input_x input_y)
@@ -342,6 +362,8 @@ Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
+**LMX result type:** `@@kad_node_t`.
+
 ```c
 kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 ```
@@ -364,7 +386,9 @@ Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `n_node` | `@int` | number of nodes (out) |
 | `n_roots` | `int` | number of nodes without predecessors |
-| `roots` | `@@c.kad_node_t` | list of nodes without predecessors |
+| `roots` | `@@kad_node_t` | list of nodes without predecessors |
+
+**LMX result type:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )
@@ -376,7 +400,7 @@ IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
 
 **Result:** list of nodes, of size *n_node
 
-**Call shape [`kad_compile_array`](../ml.lm2#L1329):**
+**Call shape [`kad_compile_array`](../ml.lm2#L999):**
 
 ```lm2
 ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
@@ -400,6 +424,8 @@ Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_concat ( int axis , int n , ... )
 ```
@@ -422,7 +448,9 @@ Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `axis` | `int` | — |
 | `n` | `int` | — |
-| `p` | `@@c.kad_node_t` | — |
+| `p` | `@@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
@@ -432,7 +460,7 @@ the array version of concat
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_concat_array`](../ml.lm2#L621):**
+**Call shape [`kad_concat_array`](../ml.lm2#L692):**
 
 ```lm2
 ml\kann\kad_concat_array(input_axis input_n input_p)
@@ -456,6 +484,8 @@ Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_const ( float * x , int n_d , ... )
 ```
@@ -476,10 +506,12 @@ Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `w` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `w` | `@kad_node_t` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )
@@ -489,7 +521,7 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_conv1d`](../ml.lm2#L1084):**
+**Call shape [`kad_conv1d`](../ml.lm2#L1301):**
 
 ```lm2
 ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
@@ -507,12 +539,14 @@ Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `w` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `w` | `@kad_node_t` | — |
 | `r_stride` | `int` | — |
 | `c_stride` | `int` | — |
 | `r_pad` | `int` | — |
 | `c_pad` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )
@@ -522,7 +556,7 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_conv2d`](../ml.lm2#L1105):**
+**Call shape [`kad_conv2d`](../ml.lm2#L1322):**
 
 ```lm2
 ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -541,7 +575,7 @@ Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@c.kad_node_t` | — |
+| `a` | `@@kad_node_t` | — |
 
 ```c
 void kad_delete ( int n , kad_node_t * * a )
@@ -555,7 +589,7 @@ Miscellaneous on compiled graphs *
 
 **Native result:** `void`.
 
-**Call shape [`kad_delete`](../ml.lm2#L655):**
+**Call shape [`kad_delete`](../ml.lm2#L746):**
 
 ```lm2
 ml\kann\kad_delete(input_n input_a)
@@ -575,13 +609,15 @@ Source: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `d` | `@` | — |
 
+**LMX result type:** `double`.
+
 ```c
 double kad_drand ( void * d )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`kad_drand`](../ml.lm2#L1439):**
+**Call shape [`kad_drand`](../ml.lm2#L1570):**
 
 ```lm2
 ml\kann\kad_drand(input_d)
@@ -603,13 +639,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `d` | `@` | — |
 
+**LMX result type:** `double`.
+
 ```c
 double kad_drand_normal ( void * d )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`kad_drand_normal`](../ml.lm2#L1444):**
+**Call shape [`kad_drand_normal`](../ml.lm2#L1575):**
 
 ```lm2
 ml\kann\kad_drand_normal(input_d)
@@ -629,8 +667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `r` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `r` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
@@ -642,7 +682,7 @@ dropout at rate r
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_dropout`](../ml.lm2#L1559):**
+**Call shape [`kad_dropout`](../ml.lm2#L1709):**
 
 ```lm2
 ml\kann\kad_dropout(input_x input_r)
@@ -661,8 +701,10 @@ Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | number of nodes |
-| `a` | `@@c.kad_node_t` | list of nodes |
+| `a` | `@@kad_node_t` | list of nodes |
 | `from` | `int` | compute the value at this node, 0<=from<n |
+
+**LMX result type:** `const_float_ptr`.
 
 ```c
 const float * kad_eval_at ( int n , kad_node_t * * a , int from )
@@ -673,7 +715,7 @@ Compute the value at a node
 **Result:** a pointer to the value (pointing to kad_node_t::x, so don't call
 free() on it!)
 
-**Call shape [`kad_eval_at`](../ml.lm2#L715):**
+**Call shape [`kad_eval_at`](../ml.lm2#L806):**
 
 ```lm2
 ml\kann\kad_eval_at(input_n input_a input_from)
@@ -692,7 +734,7 @@ Source: [kautodiff.h:103](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@c.kad_node_t` | — |
+| `a` | `@@kad_node_t` | — |
 
 ```c
 void kad_eval_marked ( int n , kad_node_t * * a )
@@ -700,7 +742,7 @@ void kad_eval_marked ( int n , kad_node_t * * a )
 
 **Native result:** `void`.
 
-**Call shape [`kad_eval_marked`](../ml.lm2#L661):**
+**Call shape [`kad_eval_marked`](../ml.lm2#L752):**
 
 ```lm2
 ml\kann\kad_eval_marked(input_n input_a)
@@ -720,7 +762,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_exp ( kad_node_t * x )
@@ -730,7 +774,7 @@ f(x) = exp(x)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_exp`](../ml.lm2#L1493):**
+**Call shape [`kad_exp`](../ml.lm2#L1643):**
 
 ```lm2
 ml\kann\kad_exp(input_x)
@@ -753,6 +797,8 @@ Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_feed ( int n_d , ... )
 ```
@@ -774,7 +820,7 @@ Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | number of nodes |
-| `a` | `@@c.kad_node_t` | list of nodes |
+| `a` | `@@kad_node_t` | list of nodes |
 | `from` | `int` | the function node; must be a scalar (compute \nabla a[from]) |
 
 ```c
@@ -785,7 +831,7 @@ Compute gradient
 
 **Native result:** `void`.
 
-**Call shape [`kad_grad`](../ml.lm2#L735):**
+**Call shape [`kad_grad`](../ml.lm2#L826):**
 
 ```lm2
 ml\kann\kad_grad(input_n input_a input_from)
@@ -803,7 +849,9 @@ Source: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_kann_kann_readonly_kad_node_t_34e369b675` | — |
+| `p` | `@const_kad_node_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int kad_len ( const kad_node_t * p )
@@ -811,7 +859,7 @@ static int kad_len ( const kad_node_t * p )
 
 **Native result:** `int`.
 
-**Call shape [`kad_len`](../ml.lm2#L416):**
+**Call shape [`kad_len`](../ml.lm2#L1604):**
 
 ```lm2
 ml\kann\kad_len(input_p)
@@ -831,8 +879,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `_n_node` | `@int` | — |
+
+**LMX result type:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_load ( FILE * fp , int * _n_node )
@@ -840,7 +890,7 @@ kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 
 **Native result:** `kad_node_t * *`.
 
-**Call shape [`kad_load`](../ml.lm2#L855):**
+**Call shape [`kad_load`](../ml.lm2#L923):**
 
 ```lm2
 ml\kann\kad_load(input_fp input__n_node)
@@ -860,7 +910,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_log ( kad_node_t * x )
@@ -870,7 +922,7 @@ f(x) = log(x)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_log`](../ml.lm2#L1499):**
+**Call shape [`kad_log`](../ml.lm2#L1649):**
 
 ```lm2
 ml\kann\kad_log(input_x)
@@ -888,8 +940,10 @@ Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
@@ -899,7 +953,7 @@ f(x,y) = x * y (general matrix product)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_matmul`](../ml.lm2#L1606):**
+**Call shape [`kad_matmul`](../ml.lm2#L1756):**
 
 ```lm2
 ml\kann\kad_matmul(input_x input_y)
@@ -918,7 +972,9 @@ Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_max ( int n , kad_node_t * * x )
@@ -928,7 +984,7 @@ f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_max`](../ml.lm2#L692):**
+**Call shape [`kad_max`](../ml.lm2#L783):**
 
 ```lm2
 ml\kann\kad_max(input_n input_x)
@@ -946,10 +1002,12 @@ Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )
@@ -959,7 +1017,7 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_max1d`](../ml.lm2#L987):**
+**Call shape [`kad_max1d`](../ml.lm2#L1204):**
 
 ```lm2
 ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
@@ -977,13 +1035,15 @@ Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `kernel_h` | `int` | — |
 | `kernel_w` | `int` | — |
 | `r_stride` | `int` | — |
 | `c_stride` | `int` | — |
 | `r_pad` | `int` | — |
 | `c_pad` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )
@@ -993,7 +1053,7 @@ kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_st
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_max2d`](../ml.lm2#L1028):**
+**Call shape [`kad_max2d`](../ml.lm2#L1245):**
 
 ```lm2
 ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -1011,8 +1071,10 @@ Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
@@ -1022,7 +1084,7 @@ loss functions; output scalar
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_mse`](../ml.lm2#L1613):**
+**Call shape [`kad_mse`](../ml.lm2#L1763):**
 
 ```lm2
 ml\kann\kad_mse(input_x input_y)
@@ -1040,8 +1102,10 @@ Source: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
@@ -1051,7 +1115,7 @@ f(x,y) = x * y (generalized element-wise product)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_mul`](../ml.lm2#L1620):**
+**Call shape [`kad_mul`](../ml.lm2#L1770):**
 
 ```lm2
 ml\kann\kad_mul(input_x input_y)
@@ -1070,7 +1134,9 @@ Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n_v` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kad_n_pivots ( int n_v , kad_node_t * * v )
@@ -1078,7 +1144,7 @@ int kad_n_pivots ( int n_v , kad_node_t * * v )
 
 **Native result:** `int`.
 
-**Call shape [`kad_n_pivots`](../ml.lm2#L644):**
+**Call shape [`kad_n_pivots`](../ml.lm2#L735):**
 
 ```lm2
 ml\kann\kad_n_pivots(input_n_v input_v)
@@ -1098,9 +1164,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `n` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
 
 ```c
 void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
@@ -1108,7 +1174,7 @@ void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 
 **Native result:** `void`.
 
-**Call shape [`kad_print_graph`](../ml.lm2#L831):**
+**Call shape [`kad_print_graph`](../ml.lm2#L911):**
 
 ```lm2
 ml\kann\kad_print_graph(input_fp input_n input_v)
@@ -1130,13 +1196,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `d` | `@` | — |
 
+**LMX result type:** `uint64_t`.
+
 ```c
 uint64_t kad_rand ( void * d )
 ```
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kad_rand`](../ml.lm2#L1430):**
+**Call shape [`kad_rand`](../ml.lm2#L1584):**
 
 ```lm2
 ml\kann\kad_rand(input_d)
@@ -1156,8 +1224,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
@@ -1167,7 +1237,7 @@ tf.reduce_mean(x, axis)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reduce_mean`](../ml.lm2#L891):**
+**Call shape [`kad_reduce_mean`](../ml.lm2#L1108):**
 
 ```lm2
 ml\kann\kad_reduce_mean(input_x input_axis)
@@ -1185,8 +1255,10 @@ Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
@@ -1196,7 +1268,7 @@ dimension reduction
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reduce_sum`](../ml.lm2#L898):**
+**Call shape [`kad_reduce_sum`](../ml.lm2#L1115):**
 
 ```lm2
 ml\kann\kad_reduce_sum(input_x input_axis)
@@ -1214,7 +1286,9 @@ Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_relu ( kad_node_t * x )
@@ -1224,7 +1298,7 @@ f(x) = max{0,x} (element-wise rectifier, aka ReLU)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_relu`](../ml.lm2#L1505):**
+**Call shape [`kad_relu`](../ml.lm2#L1655):**
 
 ```lm2
 ml\kann\kad_relu(input_x)
@@ -1242,9 +1316,11 @@ Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `n_d` | `int` | — |
 | `d` | `@int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
@@ -1254,7 +1330,7 @@ reshape; similar behavior to TensorFlow's reshape()
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reshape`](../ml.lm2#L1067):**
+**Call shape [`kad_reshape`](../ml.lm2#L1284):**
 
 ```lm2
 ml\kann\kad_reshape(input_x input_n_d input_d)
@@ -1272,8 +1348,10 @@ Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_reverse ( kad_node_t * x , int axis )
@@ -1281,7 +1359,7 @@ kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reverse`](../ml.lm2#L904):**
+**Call shape [`kad_reverse`](../ml.lm2#L1121):**
 
 ```lm2
 ml\kann\kad_reverse(input_x input_axis)
@@ -1301,6 +1379,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@`.
+
 ```c
 void * kad_rng ( void )
 ```
@@ -1309,7 +1389,7 @@ random number generator
 
 **Native result:** `void *`.
 
-**Call shape [`kad_rng`](../ml.lm2#L1412):**
+**Call shape [`kad_rng`](../ml.lm2#L1552):**
 
 ```lm2
 ml\kann\kad_rng()
@@ -1327,7 +1407,9 @@ Source: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sample_normal ( kad_node_t * x )
@@ -1337,7 +1419,7 @@ f(x) = x * r, where r is drawn from a standard normal distribution
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sample_normal`](../ml.lm2#L1511):**
+**Call shape [`kad_sample_normal`](../ml.lm2#L1661):**
 
 ```lm2
 ml\kann\kad_sample_normal(input_x)
@@ -1355,9 +1437,11 @@ Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `n_node` | `int` | — |
-| `node` | `@@c.kad_node_t` | — |
+| `node` | `@@kad_node_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
@@ -1367,7 +1451,7 @@ graph I/O
 
 **Native result:** `int`.
 
-**Call shape [`kad_save`](../ml.lm2#L819):**
+**Call shape [`kad_save`](../ml.lm2#L899):**
 
 ```lm2
 ml\kann\kad_save(input_fp input_n_node input_node)
@@ -1387,7 +1471,7 @@ Source: [kautodiff.h:209](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `n` | `int` | — |
 | `a` | `float` | — |
-| `x` | `c.lmx_kann_kann_readonly_float_70970642d3` | — |
+| `x` | `const_float_ptr` | — |
 | `y` | `@float` | — |
 
 ```c
@@ -1396,7 +1480,7 @@ void kad_saxpy ( int n , float a , const float * x , float * y )
 
 **Native result:** `void`.
 
-**Call shape [`kad_saxpy`](../ml.lm2#L606):**
+**Call shape [`kad_saxpy`](../ml.lm2#L677):**
 
 ```lm2
 ml\kann\kad_saxpy(input_n input_a input_x input_y)
@@ -1417,8 +1501,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
 | `which` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
@@ -1428,7 +1514,7 @@ f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_select`](../ml.lm2#L775):**
+**Call shape [`kad_select`](../ml.lm2#L866):**
 
 ```lm2
 ml\kann\kad_select(input_n input_x input_which)
@@ -1446,7 +1532,9 @@ Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sigm ( kad_node_t * x )
@@ -1456,7 +1544,7 @@ f(x) = 1/(1+exp(-x)) (element-wise sigmoid)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sigm`](../ml.lm2#L1517):**
+**Call shape [`kad_sigm`](../ml.lm2#L1667):**
 
 ```lm2
 ml\kann\kad_sigm(input_x)
@@ -1474,7 +1562,9 @@ Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sin ( kad_node_t * x )
@@ -1484,7 +1574,7 @@ f(x) = sin(x)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sin`](../ml.lm2#L1523):**
+**Call shape [`kad_sin`](../ml.lm2#L1673):**
 
 ```lm2
 ml\kann\kad_sin(input_x)
@@ -1503,7 +1593,9 @@ Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `c.lmx_kann_kann_kad_node_t_const_77084b9675` | — |
+| `v` | `@kad_node_t_ptr_const` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kad_size_const ( int n , kad_node_t * const * v )
@@ -1513,7 +1605,7 @@ total size of all constants
 
 **Native result:** `int`.
 
-**Call shape [`kad_size_const`](../ml.lm2#L562):**
+**Call shape [`kad_size_const`](../ml.lm2#L716):**
 
 ```lm2
 ml\kann\kad_size_const(input_n input_v)
@@ -1532,7 +1624,9 @@ Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `c.lmx_kann_kann_kad_node_t_const_77084b9675` | — |
+| `v` | `@kad_node_t_ptr_const` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kad_size_var ( int n , kad_node_t * const * v )
@@ -1542,7 +1636,7 @@ miscellaneous operations on a compiled graph
 
 **Native result:** `int`.
 
-**Call shape [`kad_size_var`](../ml.lm2#L569):**
+**Call shape [`kad_size_var`](../ml.lm2#L723):**
 
 ```lm2
 ml\kann\kad_size_var(input_n input_v)
@@ -1560,10 +1654,12 @@ Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
 | `axis` | `int` | — |
 | `start` | `int` | — |
 | `end` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
@@ -1575,7 +1671,7 @@ special operators
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_slice`](../ml.lm2#L962):**
+**Call shape [`kad_slice`](../ml.lm2#L1179):**
 
 ```lm2
 ml\kann\kad_slice(input_x input_axis input_start input_end)
@@ -1593,7 +1689,9 @@ Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_softmax ( kad_node_t * x )
@@ -1603,7 +1701,7 @@ f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_softmax`](../ml.lm2#L1529):**
+**Call shape [`kad_softmax`](../ml.lm2#L1679):**
 
 ```lm2
 ml\kann\kad_softmax(input_x)
@@ -1621,7 +1719,9 @@ Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_square ( kad_node_t * x )
@@ -1631,7 +1731,7 @@ operators taking one operand
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_square`](../ml.lm2#L1535):**
+**Call shape [`kad_square`](../ml.lm2#L1685):**
 
 ```lm2
 ml\kann\kad_square(input_x)
@@ -1650,7 +1750,7 @@ Source: [kautodiff.h:174](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `@` | — |
-| `seed` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 void kad_srand ( void * d , uint64_t seed )
@@ -1658,7 +1758,7 @@ void kad_srand ( void * d , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`kad_srand`](../ml.lm2#L804):**
+**Call shape [`kad_srand`](../ml.lm2#L946):**
 
 ```lm2
 ml\kann\kad_srand(input_d input_seed)
@@ -1679,7 +1779,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@c.kad_node_t` | — |
+| `x` | `@@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_stack ( int n , kad_node_t * * x )
@@ -1689,7 +1791,7 @@ f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_stack`](../ml.lm2#L699):**
+**Call shape [`kad_stack`](../ml.lm2#L790):**
 
 ```lm2
 ml\kann\kad_stack(input_n input_x)
@@ -1707,7 +1809,9 @@ Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_stdnorm ( kad_node_t * x )
@@ -1717,7 +1821,7 @@ layer normalization; applied to the last dimension
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_stdnorm`](../ml.lm2#L1541):**
+**Call shape [`kad_stdnorm`](../ml.lm2#L1691):**
 
 ```lm2
 ml\kann\kad_stdnorm(input_x)
@@ -1735,8 +1839,10 @@ Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
-| `y` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+| `y` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
@@ -1746,7 +1852,7 @@ f(x,y) = x - y (generalized element-wise subtraction)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sub`](../ml.lm2#L1627):**
+**Call shape [`kad_sub`](../ml.lm2#L1777):**
 
 ```lm2
 ml\kann\kad_sub(input_x input_y)
@@ -1765,7 +1871,9 @@ Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `p` | `@@c.kad_node_t` | — |
+| `p` | `@@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_switch ( int n , kad_node_t * * p )
@@ -1775,7 +1883,7 @@ manually (as a hyperparameter) choose one input, default to 0
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_switch`](../ml.lm2#L673):**
+**Call shape [`kad_switch`](../ml.lm2#L764):**
 
 ```lm2
 ml\kann\kad_switch(input_n input_p)
@@ -1794,8 +1902,10 @@ Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@@c.kad_node_t` | — |
+| `v` | `@@kad_node_t` | — |
 | `batch_size` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
@@ -1803,7 +1913,7 @@ int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 
 **Native result:** `int`.
 
-**Call shape [`kad_sync_dim`](../ml.lm2#L748):**
+**Call shape [`kad_sync_dim`](../ml.lm2#L839):**
 
 ```lm2
 ml\kann\kad_sync_dim(input_n input_v input_batch_size)
@@ -1823,7 +1933,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.kad_node_t` | — |
+| `x` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kad_tanh ( kad_node_t * x )
@@ -1833,7 +1945,7 @@ f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_tanh`](../ml.lm2#L1547):**
+**Call shape [`kad_tanh`](../ml.lm2#L1697):**
 
 ```lm2
 ml\kann\kad_tanh(input_x)
@@ -1863,7 +1975,7 @@ debugging routines
 
 **Native result:** `void`.
 
-**Call shape [`kad_trap_fe`](../ml.lm2#L1420):**
+**Call shape [`kad_trap_fe`](../ml.lm2#L1560):**
 
 ```lm2
 ml\kann\kad_trap_fe()
@@ -1882,9 +1994,11 @@ Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n_v` | `int` | number of nodes |
-| `v` | `@@c.kad_node_t` | list of nodes |
+| `v` | `@@kad_node_t` | list of nodes |
 | `new_n` | `@int` | number of nodes in the unrolled graph (out) |
 | `len` | `@int` | how many times to unroll, one for each pivot |
+
+**LMX result type:** `@@kad_node_t`.
 
 ```c
 kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )
@@ -1894,7 +2008,7 @@ Unroll a recurrent computation graph
 
 **Result:** list of nodes in the unrolled graph
 
-**Call shape [`kad_unroll`](../ml.lm2#L793):**
+**Call shape [`kad_unroll`](../ml.lm2#L884):**
 
 ```lm2
 ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
@@ -1919,6 +2033,8 @@ Source: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 ```
@@ -1941,9 +2057,9 @@ Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `n` | `int` | number of variables |
 | `h0` | `float` | learning rate |
-| `h` | `c.lmx_kann_kann_readonly_float_70970642d3` | per-variable learning rate; NULL if not applicable |
+| `h` | `const_float_ptr` | per-variable learning rate; NULL if not applicable |
 | `decay` | `float` | RMSprop decay; use 0.9 if unsure |
-| `g` | `c.lmx_kann_kann_readonly_float_70970642d3` | gradient, of size n |
+| `g` | `const_float_ptr` | gradient, of size n |
 | `t` | `@float` | variables to change |
 | `r` | `@float` | memory, of size n |
 
@@ -1959,7 +2075,7 @@ RMSprop update
 
 **Native result:** `void`.
 
-**Call shape [`kann_RMSprop`](../ml.lm2#L591):**
+**Call shape [`kann_RMSprop`](../ml.lm2#L662):**
 
 ```lm2
 ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
@@ -1977,8 +2093,10 @@ Source: [kann.c:795](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `x` | `@float` | — |
+
+**LMX result type:** `const_float_ptr`.
 
 ```c
 const float * kann_apply1 ( kann_t * a , float * x )
@@ -1986,7 +2104,7 @@ const float * kann_apply1 ( kann_t * a , float * x )
 
 **Native result:** `const float *`.
 
-**Call shape [`kann_apply1`](../ml.lm2#L1285):**
+**Call shape [`kann_apply1`](../ml.lm2#L1470):**
 
 ```lm2
 ml\kann\kann_apply1(input_a input_x)
@@ -2006,10 +2124,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `x` | `@float` | — |
 | `ext_flag` | `int` | — |
 | `ext_label` | `int` | — |
+
+**LMX result type:** `const_float_ptr`.
 
 ```c
 const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_label )
@@ -2017,7 +2137,7 @@ const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_l
 
 **Native result:** `const float *`.
 
-**Call shape [`kann_apply1_to`](../ml.lm2#L1301):**
+**Call shape [`kann_apply1_to`](../ml.lm2#L1486):**
 
 ```lm2
 ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
@@ -2037,8 +2157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | — |
+| `ann` | `@const_kann_t` | — |
 | `base` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_class_error ( const kann_t * ann , int * base )
@@ -2046,7 +2168,7 @@ int kann_class_error ( const kann_t * ann , int * base )
 
 **Native result:** `int`.
 
-**Call shape [`kann_class_error`](../ml.lm2#L523):**
+**Call shape [`kann_class_error`](../ml.lm2#L958):**
 
 ```lm2
 ml\kann\kann_class_error(input_ann input_base)
@@ -2066,8 +2188,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `batch_size` | `int` | — |
+
+**LMX result type:** `@kann_t`.
 
 ```c
 kann_t * kann_clone ( kann_t * a , int batch_size )
@@ -2075,7 +2199,7 @@ kann_t * kann_clone ( kann_t * a , int batch_size )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_clone`](../ml.lm2#L1204):**
+**Call shape [`kann_clone`](../ml.lm2#L1389):**
 
 ```lm2
 ml\kann\kann_clone(input_a input_batch_size)
@@ -2095,7 +2219,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | network |
+| `a` | `@kann_t` | network |
 | `mbs` | `int` | mini-batch size; use kad_sync_dim(a->n, a->v, -1) for robustness to RNN |
 | `i` | `int` | node ID |
 
@@ -2110,7 +2234,7 @@ each node. This function copies values back to a specified node.
 
 **Native result:** `void`.
 
-**Call shape [`kann_copy_mt`](../ml.lm2#L1244):**
+**Call shape [`kann_copy_mt`](../ml.lm2#L1429):**
 
 ```lm2
 ml\kann\kann_copy_mt(input_a input_mbs input_i)
@@ -2128,9 +2252,11 @@ Source: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | network |
+| `a` | `@kann_t` | network |
 | `cost_label` | `int` | required external label |
 | `cal_grad` | `int` | whether to compute gradients |
+
+**LMX result type:** `float`.
 
 ```c
 float kann_cost ( kann_t * a , int cost_label , int cal_grad )
@@ -2140,7 +2266,7 @@ Compute the cost and optionally gradients
 
 **Result:** cost
 
-**Call shape [`kann_cost`](../ml.lm2#L1231):**
+**Call shape [`kann_cost`](../ml.lm2#L1416):**
 
 ```lm2
 ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
@@ -2158,10 +2284,12 @@ Source: [kann.h:124](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `n` | `int` | — |
 | `x` | `@@float` | — |
 | `y` | `@@float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
@@ -2169,7 +2297,7 @@ float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 
 **Native result:** `float`.
 
-**Call shape [`kann_cost_fnn1`](../ml.lm2#L1273):**
+**Call shape [`kann_cost_fnn1`](../ml.lm2#L1458):**
 
 ```lm2
 ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
@@ -2189,7 +2317,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.kann_data_t` | — |
+| `d` | `@kann_data_t` | — |
 
 ```c
 void kann_data_free ( kann_data_t * d )
@@ -2197,7 +2325,7 @@ void kann_data_free ( kann_data_t * d )
 
 **Native result:** `void`.
 
-**Call shape [`kann_data_free`](../ml.lm2#L1636):**
+**Call shape [`kann_data_free`](../ml.lm2#L1786):**
 
 ```lm2
 ml\kann\kann_data_free(input_d)
@@ -2217,7 +2345,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
+| `fn` | `const_char_ptr` | — |
+
+**LMX result type:** `@kann_data_t`.
 
 ```c
 kann_data_t * kann_data_read ( const char * fn )
@@ -2225,7 +2355,7 @@ kann_data_t * kann_data_read ( const char * fn )
 
 **Native result:** `kann_data_t *`.
 
-**Call shape [`kann_data_read`](../ml.lm2#L397):**
+**Call shape [`kann_data_read`](../ml.lm2#L477):**
 
 ```lm2
 ml\kann\kann_data_read(input_fn)
@@ -2245,7 +2375,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 
 ```c
 void kann_delete ( kann_t * a )
@@ -2255,7 +2385,7 @@ delete a network generated by kann_new() or kann_layer_final()
 
 **Native result:** `void`.
 
-**Call shape [`kann_delete`](../ml.lm2#L1655):**
+**Call shape [`kann_delete`](../ml.lm2#L1805):**
 
 ```lm2
 ml\kann\kann_delete(input_a)
@@ -2273,7 +2403,7 @@ Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 
 ```c
 void kann_delete_unrolled ( kann_t * a )
@@ -2283,7 +2413,7 @@ delete a network generated by kann_unroll()
 
 **Native result:** `void`.
 
-**Call shape [`kann_delete_unrolled`](../ml.lm2#L1661):**
+**Call shape [`kann_delete_unrolled`](../ml.lm2#L1811):**
 
 ```lm2
 ml\kann\kann_delete_unrolled(input_a)
@@ -2301,9 +2431,11 @@ Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
-| `ext_flag` | `c.uint32_t` | — |
+| `a` | `@kann_t` | — |
+| `ext_flag` | `uint32_t` | — |
 | `ext_label` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
@@ -2311,7 +2443,7 @@ int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 
 **Native result:** `int`.
 
-**Call shape [`kann_eval`](../ml.lm2#L1137):**
+**Call shape [`kann_eval`](../ml.lm2#L1512):**
 
 ```lm2
 ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
@@ -2331,7 +2463,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_eval_out ( kann_t * a )
@@ -2339,7 +2473,7 @@ int kann_eval_out ( kann_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`kann_eval_out`](../ml.lm2#L1646):**
+**Call shape [`kann_eval_out`](../ml.lm2#L1796):**
 
 ```lm2
 ml\kann\kann_eval_out(input_a)
@@ -2359,10 +2493,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | network |
-| `ext_flag` | `c.uint32_t` | required external flags |
-| `ext_label` | `c.int32_t` | required external label |
+| `a` | `@kann_t` | network |
+| `ext_flag` | `uint32_t` | required external flags |
+| `ext_label` | `int32_t` | required external label |
 | `x` | `@@float` | pointers (size equal to the number of matching feed nodes) |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )
@@ -2372,7 +2508,7 @@ Bind float arrays to feed nodes
 
 **Result:** number of matching feed nodes
 
-**Call shape [`kann_feed_bind`](../ml.lm2#L1123):**
+**Call shape [`kann_feed_bind`](../ml.lm2#L1530):**
 
 ```lm2
 ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
@@ -2390,9 +2526,11 @@ Source: [kann.h:112](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | network |
-| `ext_flag` | `c.uint32_t` | required external flags |
-| `ext_label` | `c.int32_t` | required external label |
+| `a` | `@const_kann_t` | network |
+| `ext_flag` | `uint32_t` | required external flags |
+| `ext_label` | `int32_t` | required external label |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
@@ -2402,7 +2540,7 @@ Get the size of a feed node, assuming mini-batch size 1
 
 **Result:** size>=0; -1 if not found; -2 if found multiple
 
-**Call shape [`kann_feed_dim`](../ml.lm2#L502):**
+**Call shape [`kann_feed_dim`](../ml.lm2#L974):**
 
 ```lm2
 ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
@@ -2420,9 +2558,11 @@ Source: [kann.h:162](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_kann_kann_readonly_kann_t_ec3f42f5c2` | network |
-| `ext_flag` | `c.uint32_t` | required external flags; set to 0 to match all flags |
-| `ext_label` | `c.int32_t` | required external label |
+| `a` | `@const_kann_t` | network |
+| `ext_flag` | `uint32_t` | required external flags; set to 0 to match all flags |
+| `ext_label` | `int32_t` | required external label |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
@@ -2432,7 +2572,7 @@ Find a node
 
 **Result:** >=0 if found; -1 if not found; -2 if found multiple
 
-**Call shape [`kann_find`](../ml.lm2#L511):**
+**Call shape [`kann_find`](../ml.lm2#L983):**
 
 ```lm2
 ml\kann\kann_find(input_a input_ext_flag input_ext_label)
@@ -2454,13 +2594,15 @@ Source: [kann.h:151](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | `n` | `int` | — |
 | `g` | `@float` | — |
 
+**LMX result type:** `float`.
+
 ```c
 float kann_grad_clip ( float thres , int n , float * g )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`kann_grad_clip`](../ml.lm2#L549):**
+**Call shape [`kann_grad_clip`](../ml.lm2#L640):**
 
 ```lm2
 ml\kann\kann_grad_clip(input_thres input_n input_g)
@@ -2480,11 +2622,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n_flt` | `int` | — |
 | `k_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int stride , int pad )
@@ -2492,7 +2636,7 @@ kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_conv1d`](../ml.lm2#L1005):**
+**Call shape [`kann_layer_conv1d`](../ml.lm2#L1222):**
 
 ```lm2
 ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
@@ -2512,7 +2656,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n_flt` | `int` | — |
 | `k_rows` | `int` | — |
 | `k_cols` | `int` | — |
@@ -2521,13 +2665,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `pad_r` | `int` | — |
 | `pad_c` | `int` | — |
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int k_cols , int stride_r , int stride_c , int pad_r , int pad_c )
 ```
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_conv2d`](../ml.lm2#L1052):**
+**Call shape [`kann_layer_conv2d`](../ml.lm2#L1269):**
 
 ```lm2
 ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
@@ -2547,9 +2693,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.kad_node_t` | — |
+| `t` | `@kad_node_t` | — |
 | `n_out` | `int` | — |
 | `cost_type` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
@@ -2557,7 +2705,7 @@ kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_cost`](../ml.lm2#L945):**
+**Call shape [`kann_layer_cost`](../ml.lm2#L1162):**
 
 ```lm2
 ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
@@ -2577,8 +2725,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
@@ -2586,7 +2736,7 @@ kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dense`](../ml.lm2#L879):**
+**Call shape [`kann_layer_dense`](../ml.lm2#L1096):**
 
 ```lm2
 ml\kann\kann_layer_dense(input_in input_n1)
@@ -2607,9 +2757,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@c.kad_node_p` | — |
-| `in` | `@c.kad_node_t` | — |
+| `par` | `@kad_node_p` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * in , int n1 )
@@ -2617,7 +2769,7 @@ kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dense2`](../ml.lm2#L1361):**
+**Call shape [`kann_layer_dense2`](../ml.lm2#L1031):**
 
 ```lm2
 ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
@@ -2637,8 +2789,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.kad_node_t` | — |
+| `t` | `@kad_node_t` | — |
 | `r` | `float` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
@@ -2646,7 +2800,7 @@ kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dropout`](../ml.lm2#L867):**
+**Call shape [`kann_layer_dropout`](../ml.lm2#L1084):**
 
 ```lm2
 ml\kann\kann_layer_dropout(input_t input_r)
@@ -2667,9 +2821,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@c.kad_node_p` | — |
-| `t` | `@c.kad_node_t` | — |
+| `par` | `@kad_node_p` | — |
+| `t` | `@kad_node_t` | — |
 | `r` | `float` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t * t , float r )
@@ -2677,7 +2833,7 @@ kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dropout2`](../ml.lm2#L1345):**
+**Call shape [`kann_layer_dropout2`](../ml.lm2#L1015):**
 
 ```lm2
 ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
@@ -2697,9 +2853,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
@@ -2707,7 +2865,7 @@ kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_gru`](../ml.lm2#L918):**
+**Call shape [`kann_layer_gru`](../ml.lm2#L1135):**
 
 ```lm2
 ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
@@ -2728,10 +2886,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@c.kad_node_t` | — |
-| `in` | `@c.kad_node_t` | — |
-| `h0` | `@c.kad_node_t` | — |
+| `par` | `@@kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+| `h0` | `@kad_node_t` | — |
 | `rnn_flag` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )
@@ -2739,7 +2899,7 @@ kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_gru2`](../ml.lm2#L1393):**
+**Call shape [`kann_layer_gru2`](../ml.lm2#L1063):**
 
 ```lm2
 ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -2761,6 +2921,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `n1` | `int` | — |
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_layer_input ( int n1 )
 ```
@@ -2769,7 +2931,7 @@ common layers
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_input`](../ml.lm2#L427):**
+**Call shape [`kann_layer_input`](../ml.lm2#L517):**
 
 ```lm2
 ml\kann\kann_layer_input(input_n1)
@@ -2787,7 +2949,9 @@ Source: [kann.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_layernorm ( kad_node_t * in )
@@ -2795,7 +2959,7 @@ kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_layernorm`](../ml.lm2#L1464):**
+**Call shape [`kann_layer_layernorm`](../ml.lm2#L1614):**
 
 ```lm2
 ml\kann\kann_layer_layernorm(input_in)
@@ -2816,8 +2980,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@c.kad_node_t` | — |
-| `in` | `@c.kad_node_t` | — |
+| `par` | `@@kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_node_t * in )
@@ -2825,7 +2991,7 @@ kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_nod
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_layernorm2`](../ml.lm2#L1375):**
+**Call shape [`kann_layer_layernorm2`](../ml.lm2#L1045):**
 
 ```lm2
 ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
@@ -2845,9 +3011,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
@@ -2855,7 +3023,7 @@ kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_lstm`](../ml.lm2#L925):**
+**Call shape [`kann_layer_lstm`](../ml.lm2#L1142):**
 
 ```lm2
 ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
@@ -2875,9 +3043,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@c.kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
@@ -2885,7 +3055,7 @@ kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_rnn`](../ml.lm2#L932):**
+**Call shape [`kann_layer_rnn`](../ml.lm2#L1149):**
 
 ```lm2
 ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
@@ -2906,10 +3076,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@c.kad_node_t` | — |
-| `in` | `@c.kad_node_t` | — |
-| `h0` | `@c.kad_node_t` | — |
+| `par` | `@@kad_node_t` | — |
+| `in` | `@kad_node_t` | — |
+| `h0` | `@kad_node_t` | — |
 | `rnn_flag` | `int` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * in , kad_node_t * h0 , int rnn_flag )
@@ -2917,7 +3089,7 @@ kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_rnn2`](../ml.lm2#L1402):**
+**Call shape [`kann_layer_rnn2`](../ml.lm2#L1072):**
 
 ```lm2
 ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -2937,7 +3109,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
+| `fn` | `const_char_ptr` | — |
+
+**LMX result type:** `@kann_t`.
 
 ```c
 kann_t * kann_load ( const char * fn )
@@ -2945,7 +3119,7 @@ kann_t * kann_load ( const char * fn )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_load`](../ml.lm2#L406):**
+**Call shape [`kann_load`](../ml.lm2#L486):**
 
 ```lm2
 ml\kann\kann_load(input_fn)
@@ -2965,7 +3139,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
+
+**LMX result type:** `@kann_t`.
 
 ```c
 kann_t * kann_load_fp ( FILE * fp )
@@ -2973,7 +3149,7 @@ kann_t * kann_load_fp ( FILE * fp )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_load_fp`](../ml.lm2#L1454):**
+**Call shape [`kann_load_fp`](../ml.lm2#L1594):**
 
 ```lm2
 ml\kann\kann_load_fp(input_fp)
@@ -2993,7 +3169,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@c.kann_t` | network |
+| `ann` | `@kann_t` | network |
 | `n_threads` | `int` | number of threads; <=1 to completely disable multi-threading |
 | `max_batch_size` | `int` | max mini-batch size; shall no smaller than n_threads |
 
@@ -3009,7 +3185,7 @@ multi-threading.
 
 **Native result:** `void`.
 
-**Call shape [`kann_mt`](../ml.lm2#L1257):**
+**Call shape [`kann_mt`](../ml.lm2#L1442):**
 
 ```lm2
 ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
@@ -3027,11 +3203,13 @@ Source: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cost` | `@c.kad_node_t` | cost node (must be a scalar, i.e. cost->n_d==0) |
+| `cost` | `@kad_node_t` | cost node (must be a scalar, i.e. cost->n_d==0) |
 | `n_rest` | `int` | number of other nodes without predecessors |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@kann_t`.
 
 ```c
 kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )
@@ -3061,13 +3239,15 @@ Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 |---|---|---|
 | `n` | `int` | — |
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_bias ( int n )
 ```
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_bias`](../ml.lm2#L475):**
+**Call shape [`kann_new_bias`](../ml.lm2#L565):**
 
 ```lm2
 ml\kann\kann_new_bias(input_n)
@@ -3087,12 +3267,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flag` | `c.uint8_t` | — |
+| `flag` | `uint8_t` | — |
 | `x0_01` | `float` | — |
 | `n_d` | `int` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )
@@ -3115,13 +3297,15 @@ Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@c.kad_node_p` | — |
-| `flag` | `c.uint8_t` | — |
+| `par` | `@kad_node_p` | — |
+| `flag` | `uint8_t` | — |
 | `x0_01` | `float` | — |
 | `n_d` | `int` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , float x0_01 , int n_d , ... )
@@ -3143,8 +3327,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flag` | `c.uint8_t` | — |
+| `flag` | `uint8_t` | — |
 | `x` | `float` | — |
+
+**LMX result type:** `@kad_node_t`.
 
 ```c
 kad_node_t * kann_new_scalar ( uint8_t flag , float x )
@@ -3152,7 +3338,7 @@ kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_scalar`](../ml.lm2#L535):**
+**Call shape [`kann_new_scalar`](../ml.lm2#L1542):**
 
 ```lm2
 ml\kann\kann_new_scalar(input_flag input_x)
@@ -3175,13 +3361,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n_row` | `int` | — |
 | `n_col` | `int` | — |
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_weight ( int n_row , int n_col )
 ```
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_weight`](../ml.lm2#L466):**
+**Call shape [`kann_new_weight`](../ml.lm2#L556):**
 
 ```lm2
 ml\kann\kann_new_weight(input_n_row input_n_col)
@@ -3205,13 +3393,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `n_in` | `int` | — |
 | `kernel_len` | `int` | — |
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 ```
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_weight_conv1d`](../ml.lm2#L455):**
+**Call shape [`kann_new_weight_conv1d`](../ml.lm2#L545):**
 
 ```lm2
 ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
@@ -3236,13 +3426,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `k_row` | `int` | — |
 | `k_col` | `int` | — |
 
+**LMX result type:** `@kad_node_t`.
+
 ```c
 kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_col )
 ```
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_weight_conv2d`](../ml.lm2#L442):**
+**Call shape [`kann_new_weight_conv2d`](../ml.lm2#L532):**
 
 ```lm2
 ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
@@ -3262,7 +3454,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 
 ```c
 void kann_rnn_end ( kann_t * a )
@@ -3270,7 +3462,7 @@ void kann_rnn_end ( kann_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`kann_rnn_end`](../ml.lm2#L1666):**
+**Call shape [`kann_rnn_end`](../ml.lm2#L1816):**
 
 ```lm2
 ml\kann\kann_rnn_end(input_a)
@@ -3290,7 +3482,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | network |
+| `a` | `@kann_t` | network |
 
 ```c
 void kann_rnn_start ( kann_t * a )
@@ -3300,7 +3492,7 @@ Get an RNN ready for continuous feeding
 
 **Native result:** `void`.
 
-**Call shape [`kann_rnn_start`](../ml.lm2#L1672):**
+**Call shape [`kann_rnn_start`](../ml.lm2#L1822):**
 
 ```lm2
 ml\kann\kann_rnn_start(input_a)
@@ -3318,8 +3510,8 @@ Source: [kann.h:173](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `c.lmx_kann_kann_readonly_char_74b9bcb07e` | — |
-| `ann` | `@c.kann_t` | — |
+| `fn` | `const_char_ptr` | — |
+| `ann` | `@kann_t` | — |
 
 ```c
 void kann_save ( const char * fn , kann_t * ann )
@@ -3327,7 +3519,7 @@ void kann_save ( const char * fn , kann_t * ann )
 
 **Native result:** `void`.
 
-**Call shape [`kann_save`](../ml.lm2#L486):**
+**Call shape [`kann_save`](../ml.lm2#L626):**
 
 ```lm2
 ml\kann\kann_save(input_fn input_ann)
@@ -3347,8 +3539,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
-| `ann` | `@c.kann_t` | — |
+| `fp` | `@FILE` | — |
+| `ann` | `@kann_t` | — |
 
 ```c
 void kann_save_fp ( FILE * fp , kann_t * ann )
@@ -3362,7 +3554,7 @@ model I/O
 
 **Native result:** `void`.
 
-**Call shape [`kann_save_fp`](../ml.lm2#L843):**
+**Call shape [`kann_save_fp`](../ml.lm2#L935):**
 
 ```lm2
 ml\kann\kann_save_fp(input_fp input_ann)
@@ -3389,7 +3581,7 @@ void kann_shuffle ( int n , int * s )
 
 **Native result:** `void`.
 
-**Call shape [`kann_shuffle`](../ml.lm2#L632):**
+**Call shape [`kann_shuffle`](../ml.lm2#L703):**
 
 ```lm2
 ml\kann\kann_shuffle(input_n input_s)
@@ -3409,7 +3601,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | network |
+| `a` | `@kann_t` | network |
 | `is_train` | `int` | 0 for prediction network and non-zero for training net |
 
 ```c
@@ -3420,7 +3612,7 @@ Switch between training and prediction networks (effective only when there are s
 
 **Native result:** `void`.
 
-**Call shape [`kann_switch`](../ml.lm2#L1215):**
+**Call shape [`kann_switch`](../ml.lm2#L1400):**
 
 ```lm2
 ml\kann\kann_switch(input_a input_is_train)
@@ -3438,7 +3630,7 @@ Source: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@c.kann_t` | — |
+| `ann` | `@kann_t` | — |
 | `lr` | `float` | — |
 | `mini_size` | `int` | — |
 | `max_epoch` | `int` | — |
@@ -3448,13 +3640,15 @@ Source: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | `_x` | `@@float` | — |
 | `_y` | `@@float` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`kann_train_fnn1`](../ml.lm2#L1163):**
+**Call shape [`kann_train_fnn1`](../ml.lm2#L1348):**
 
 ```lm2
 ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -3474,7 +3668,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@c.kann_t` | — |
+| `ann` | `@kann_t` | — |
 | `lr` | `float` | — |
 | `mini_size` | `int` | — |
 | `max_epoch` | `int` | — |
@@ -3484,6 +3678,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `_x` | `@@float` | — |
 | `_y` | `@@float` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
@@ -3497,7 +3693,7 @@ operations on network with a single input node and a single output node
 
 **Native result:** `int`.
 
-**Call shape [`kann_train_fnn1b`](../ml.lm2#L1192):**
+**Call shape [`kann_train_fnn1b`](../ml.lm2#L1377):**
 
 ```lm2
 ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -3515,10 +3711,12 @@ Source: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | network |
+| `a` | `@kann_t` | network |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@kann_t`.
 
 ```c
 kann_t * kann_unroll ( kann_t * a , ... )
@@ -3540,8 +3738,10 @@ Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.kann_t` | — |
+| `a` | `@kann_t` | — |
 | `len` | `@int` | — |
+
+**LMX result type:** `@kann_t`.
 
 ```c
 kann_t * kann_unroll_array ( kann_t * a , int * len )
@@ -3549,7 +3749,7 @@ kann_t * kann_unroll_array ( kann_t * a , int * len )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_unroll_array`](../ml.lm2#L1313):**
+**Call shape [`kann_unroll_array`](../ml.lm2#L1498):**
 
 ```lm2
 ml\kann\kann_unroll_array(input_a input_len)

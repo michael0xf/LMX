@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | — |
 
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
@@ -21,9 +21,9 @@ void spritebatch_clear ( spritebatch_t * sb )
 
 Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_clear`](../image.lm2#L67882):**
+**Форма вызова [`spritebatch_clear`](../image.lm2#L76952):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
@@ -41,7 +41,9 @@ image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int spritebatch_defrag ( spritebatch_t * sb )
@@ -49,9 +51,9 @@ int spritebatch_defrag ( spritebatch_t * sb )
 
 Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно. Поскольку некоторые texture перестают прорисовываться на экране, они со временем "decay". Как только достаточное количество изображений в атласе распадается, атлас удаляется, а любые изображения "live" в атласе используются для создания новых атласов. Может вызываться каждый 1/N раз, когда вызывается `spritebatch_flush`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spritebatch_defrag`](../image.lm2#L67863):**
+**Форма вызова [`spritebatch_defrag`](../image.lm2#L76933):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
@@ -69,10 +71,12 @@ image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `sb` | `@spritebatch_t` | — |
+| `image_id` | `SPRITEBATCH_U64` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**Тип результата LMX:** `spritebatch_sprite_t`.
 
 ```c
 spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
@@ -80,9 +84,9 @@ spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 im
 
 Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
-**Native result:** `spritebatch_sprite_t`.
+**Нативный результат:** `spritebatch_sprite_t`.
 
-**Форма вызова [`spritebatch_fetch`](../image.lm2#L67753):**
+**Форма вызова [`spritebatch_fetch`](../image.lm2#L76823):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
@@ -100,7 +104,9 @@ image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int spritebatch_flush ( spritebatch_t * sb )
@@ -108,9 +114,9 @@ int spritebatch_flush ( spritebatch_t * sb )
 
 Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spritebatch_flush`](../image.lm2#L67872):**
+**Форма вызова [`spritebatch_flush`](../image.lm2#L76942):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
@@ -128,17 +134,19 @@ image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `config` | `@c.spritebatch_config_t` | — |
+| `sb` | `@spritebatch_t` | — |
+| `config` | `@spritebatch_config_t` | — |
 | `udata` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void * udata )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`spritebatch_init`](../image.lm2#L67819):**
+**Форма вызова [`spritebatch_init`](../image.lm2#L76877):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
@@ -158,8 +166,8 @@ image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `sb` | `@spritebatch_t` | — |
+| `image_id` | `SPRITEBATCH_U64` | — |
 
 ```c
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
@@ -167,9 +175,9 @@ void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 
 Полезно для повторной загрузки пикселей в GPU. Делает недействительным внутренний cache для определенного спрайта. Если этот спрайт находится в атласе texture, весь атлас перекомпилируется. Если спрайт находится в одиночном buffer, воссоздается только отдельная texture. Возможно, вы захотите усилить `lonely_buffer_count_till_flush` в конфигурации `spritebatch_config_t`, если хотите часто делать спрайты недействительными — это может помочь предотвратить постоянное признание недействительными внутренних атласов и их перекомпиляцию, а вместо этого помещать ваши динамические texture в одиночный buffer.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_invalidate`](../image.lm2#L67734):**
+**Форма вызова [`spritebatch_invalidate`](../image.lm2#L76804):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
@@ -187,8 +195,8 @@ image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `image_id` | `c.SPRITEBATCH_U64` | — |
+| `sb` | `@spritebatch_t` | — |
+| `image_id` | `SPRITEBATCH_U64` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 
@@ -198,9 +206,9 @@ void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int 
 
 Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_prefetch`](../image.lm2#L67771):**
+**Форма вызова [`spritebatch_prefetch`](../image.lm2#L76841):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
@@ -218,8 +226,8 @@ image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `sprite` | `c.spritebatch_sprite_t` | — |
+| `sb` | `@spritebatch_t` | — |
+| `sprite` | `spritebatch_sprite_t` | — |
 
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
@@ -227,9 +235,9 @@ void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
 
 Помещает спрайт во внутренний buffer. Никакой другой логики.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_push`](../image.lm2#L67805):**
+**Форма вызова [`spritebatch_push`](../image.lm2#L76910):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
@@ -247,12 +255,12 @@ image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `texture_id` | `c.SPRITEBATCH_U64` | — |
+| `sb` | `@spritebatch_t` | — |
+| `texture_id` | `SPRITEBATCH_U64` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `sprite_count` | `int` | — |
-| `sprites` | `@c.spritebatch_premade_sprite_t` | — |
+| `sprites` | `@spritebatch_premade_sprite_t` | — |
 
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
@@ -263,9 +271,9 @@ void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 t
 С точки зрения производительности готовые атласы предоставляют еще один способ настройки производительности пакетной обработки.
 Если вы заранее знаете, что лучше внедрить готовый атлас в пакет спрайтов вместо использования `spritebatch_push`, это может быть хорошим вариантом. Например, это имеет смысл для систем рендеринга текста, которые создают собственный атлас texture шрифтов. Понять влияние на производительность может оказаться намного проще, чем заполнять `spritebatch_push` множеством уникальных глифов, используемых вкратце.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_register_premade_atlas`](../image.lm2#L67793):**
+**Форма вызова [`spritebatch_register_premade_atlas`](../image.lm2#L76863):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
@@ -283,12 +291,12 @@ image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
-| `batch_callback` | `@c.submit_batch_fn` | — |
-| `get_pixels_callback` | `@c.get_pixels_fn` | — |
-| `generate_texture_callback` | `@c.generate_texture_handle_fn` | — |
-| `delete_texture_callback` | `@c.destroy_texture_handle_fn` | — |
-| `sprites_sorter_callback` | `@c.sprites_sorter_fn` | — |
+| `sb` | `@spritebatch_t` | — |
+| `batch_callback` | `@submit_batch_fn` | — |
+| `get_pixels_callback` | `@get_pixels_fn` | — |
+| `generate_texture_callback` | `@generate_texture_handle_fn` | — |
+| `delete_texture_callback` | `@destroy_texture_handle_fn` | — |
+| `sprites_sorter_callback` | `@sprites_sorter_fn` | — |
 
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
@@ -296,9 +304,9 @@ void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * ba
 
 Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_reset_function_ptrs`](../image.lm2#L67840):**
+**Форма вызова [`spritebatch_reset_function_ptrs`](../image.lm2#L76898):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
@@ -316,7 +324,7 @@ image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_bat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@c.spritebatch_config_t` | — |
+| `config` | `@spritebatch_config_t` | — |
 
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
@@ -324,9 +332,9 @@ void spritebatch_set_default_config ( spritebatch_config_t * config )
 
 Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_set_default_config`](../image.lm2#L67850):**
+**Форма вызова [`spritebatch_set_default_config`](../image.lm2#L76920):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
@@ -344,15 +352,15 @@ image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | — |
 
 ```c
 void spritebatch_term ( spritebatch_t * sb )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_term`](../image.lm2#L67887):**
+**Форма вызова [`spritebatch_term`](../image.lm2#L76957):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_term(input_sb)
@@ -372,7 +380,7 @@ image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sb` | `@c.spritebatch_t` | — |
+| `sb` | `@spritebatch_t` | — |
 
 ```c
 void spritebatch_tick ( spritebatch_t * sb )
@@ -380,9 +388,9 @@ void spritebatch_tick ( spritebatch_t * sb )
 
 Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`spritebatch_tick`](../image.lm2#L67893):**
+**Форма вызова [`spritebatch_tick`](../image.lm2#L76963):**
 
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_tick(input_sb)

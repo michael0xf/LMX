@@ -13,14 +13,16 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `funct` | `c.mp_func` | — |
+| `funct` | `mp_func` | — |
 | `m` | `int` | — |
 | `npar` | `int` | — |
 | `xall` | `@double` | — |
-| `pars` | `@c.mp_par` | — |
-| `config` | `@c.mp_config` | — |
+| `pars` | `@mp_par` | — |
+| `config` | `@mp_config` | — |
 | `private_data` | `@` | — |
-| `result` | `@c.mp_result` | — |
+| `result` | `@mp_result` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )
@@ -139,9 +141,9 @@ wa4 — рабочий array длиной m.
 
 **********
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpfit`](../math.lm2#L2672):**
+**Форма вызова [`mpfit`](../math.lm2#L2902):**
 
 ```lm2
 math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)

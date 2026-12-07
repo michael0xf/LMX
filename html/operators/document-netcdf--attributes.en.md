@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-attributes"></a>
 ## Attributes
@@ -26,7 +26,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ip`, `value` | The buffer in which get_att reads attribute values; the function suffix selects the in-memory element type. |
 
-- [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L66618)
+- [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L72230)
 
   Read an attribute of any type.
 
@@ -66,7 +66,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L66618):**
+  **Call shape [`nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L72230):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
@@ -78,7 +78,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec90447970c63479).
 
-- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L66725)
+- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L72277)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -90,7 +90,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L66725):**
+  **Call shape [`nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L72277):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
@@ -102,7 +102,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d0bb6a1b91793fc7).
 
-- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L66744)
+- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L72296)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -114,7 +114,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L66744):**
+  **Call shape [`nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L72296):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
@@ -126,7 +126,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3de94b188d5ef7d4).
 
-- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L66784)
+- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L72336)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -138,7 +138,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L66784):**
+  **Call shape [`nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L72336):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
@@ -150,7 +150,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f0633a4ea3210327).
 
-- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L66646)
+- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L72355)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -162,7 +162,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L66646):**
+  **Call shape [`nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L72355):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
@@ -174,7 +174,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec36786a402d453f).
 
-- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L65871)
+- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L72374)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -186,7 +186,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L65871):**
+  **Call shape [`nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L72374):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
@@ -198,7 +198,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_53c73747f21528fb).
 
-- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L66356)
+- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L72482)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -210,7 +210,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L66356):**
+  **Call shape [`nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L72482):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
@@ -222,7 +222,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6328fb1c4aebce5b).
 
-- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L66687)
+- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L72501)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -234,7 +234,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L66687):**
+  **Call shape [`nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L72501):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
@@ -246,7 +246,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a99313390cdc41d8).
 
-- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L66804)
+- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L72463)
 
   nc_get_att_string_example Example
 
@@ -309,7 +309,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L66804):**
+  **Call shape [`nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L72463):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
@@ -321,7 +321,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9956775815528f87).
 
-- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L66706)
+- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L72258)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -363,7 +363,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L66706):**
+  **Call shape [`nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L72258):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
@@ -375,7 +375,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8ef9a8dbf6087055).
 
-- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66156)
+- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72542)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -387,7 +387,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66156):**
+  **Call shape [`nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72542):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
@@ -399,7 +399,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e698beff0b16c2a8).
 
-- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66167)
+- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L72553)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -411,7 +411,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66167):**
+  **Call shape [`nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L72553):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
@@ -423,7 +423,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_febe2ac4a6da117b).
 
-- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66095)
+- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L72572)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -435,7 +435,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66095):**
+  **Call shape [`nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L72572):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
@@ -447,7 +447,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8147d1a8226717e6).
 
-- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66030)
+- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72592)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -459,7 +459,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66030):**
+  **Call shape [`nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72592):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
@@ -471,7 +471,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_34b7c3a634759ab0).
 
-- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66114)
+- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L72611)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -483,7 +483,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory.
   ::NC_ERANGE Data conversion went out of range.
 
-  **Call shape [`nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66114):**
+  **Call shape [`nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L72611):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
@@ -495,9 +495,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_70e5a6c455b0500a).
 
-- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79305)
+- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L80598)
 
-  **Call shape [`ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79305):**
+  **Call shape [`ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L80598):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att(input_ncid input_varid input_name input_value)
@@ -509,9 +509,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5bf26d665cbf8279).
 
-- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79401)
+- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L80646)
 
-  **Call shape [`ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79401):**
+  **Call shape [`ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L80646):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_double(input_ncid input_varid input_name input_ip)
@@ -523,9 +523,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d1b6bfac3c6537d5).
 
-- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79417)
+- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L80662)
 
-  **Call shape [`ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79417):**
+  **Call shape [`ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L80662):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_float(input_ncid input_varid input_name input_ip)
@@ -537,9 +537,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1740771b0e4394de).
 
-- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79449)
+- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L80694)
 
-  **Call shape [`ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79449):**
+  **Call shape [`ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L80694):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_int(input_ncid input_varid input_name input_ip)
@@ -551,9 +551,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea97b15686a91967).
 
-- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79337)
+- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L80735)
 
-  **Call shape [`ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79337):**
+  **Call shape [`ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L80735):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_long(input_ncid input_varid input_name input_ip)
@@ -565,9 +565,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_26ed0cbee9afa836).
 
-- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L78946)
+- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L80751)
 
-  **Call shape [`ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L78946):**
+  **Call shape [`ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L80751):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_longlong(input_ncid input_varid input_name input_ip)
@@ -579,9 +579,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_80fd42f2678b8283).
 
-- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L78819)
+- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L80802)
 
-  **Call shape [`ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L78819):**
+  **Call shape [`ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L80802):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_schar(input_ncid input_varid input_name input_ip)
@@ -593,9 +593,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7dda4ae3200fccd4).
 
-- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79369)
+- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L80818)
 
-  **Call shape [`ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79369):**
+  **Call shape [`ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L80818):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_short(input_ncid input_varid input_name input_ip)
@@ -607,9 +607,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_055d6cd8d81dcf88).
 
-- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79385)
+- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L80630)
 
-  **Call shape [`ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79385):**
+  **Call shape [`ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L80630):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_text(input_ncid input_varid input_name input_ip)
@@ -621,9 +621,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_045b503b18f64a36).
 
-- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78835)
+- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L80834)
 
-  **Call shape [`ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78835):**
+  **Call shape [`ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L80834):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_ubyte(input_ncid input_varid input_name input_ip)
@@ -635,9 +635,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_875893ba4bb37c80).
 
-- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78843)
+- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L80842)
 
-  **Call shape [`ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78843):**
+  **Call shape [`ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L80842):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_uchar(input_ncid input_varid input_name input_ip)
@@ -649,9 +649,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4c898ce0862af804).
 
-- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79115)
+- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L80858)
 
-  **Call shape [`ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79115):**
+  **Call shape [`ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L80858):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_uint(input_ncid input_varid input_name input_ip)
@@ -663,9 +663,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c4707be97a933ca1).
 
-- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79039)
+- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80874)
 
-  **Call shape [`ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79039):**
+  **Call shape [`ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80874):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_ulonglong(input_ncid input_varid input_name input_ip)
@@ -677,9 +677,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2447f8c699d27391).
 
-- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78879)
+- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L80890)
 
-  **Call shape [`ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78879):**
+  **Call shape [`ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L80890):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name input_ip)
@@ -700,13 +700,13 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `xtype`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `len`, `op`, `value`, `nelems` | Source attribute values and their count. Text attributes use a char-element length; numeric attributes count elements of the selected type. |
 
-- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L66424)
+- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L72196)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L66424):**
+  **Call shape [`NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L72196):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
@@ -718,7 +718,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_959176b3a72a5430).
 
-- [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L66250)
+- [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L72172)
 
   Write an attribute of any type.
 
@@ -761,7 +761,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L66250):**
+  **Call shape [`nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L72172):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -773,7 +773,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eebf060127c71c90).
 
-- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L65937)
+- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71904)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -782,7 +782,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L65937):**
+  **Call shape [`nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71904):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -794,7 +794,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dfbd7069f7a99e8a).
 
-- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L66010)
+- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71927)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -803,7 +803,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L66010):**
+  **Call shape [`nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71927):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -815,7 +815,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_66a0407552c51613).
 
-- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L66273)
+- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71950)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -824,7 +824,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L66273):**
+  **Call shape [`nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71950):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -836,7 +836,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7ee46ba28cc7dcb6).
 
-- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L66076)
+- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71973)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -845,7 +845,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L66076):**
+  **Call shape [`nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71973):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -857,7 +857,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_605c14f0ea21384e).
 
-- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L66447)
+- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71996)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -866,7 +866,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L66447):**
+  **Call shape [`nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71996):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -878,7 +878,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_983b6ea09ddacccb).
 
-- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L65987)
+- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L72019)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -887,7 +887,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L65987):**
+  **Call shape [`nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L72019):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -899,7 +899,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_036eaa37e78da882).
 
-- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L66379)
+- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L72042)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -908,7 +908,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L66379):**
+  **Call shape [`nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L72042):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -920,7 +920,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f20388807a49f1ee).
 
-- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L66317)
+- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L72654)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -929,7 +929,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L66317):**
+  **Call shape [`nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L72654):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
@@ -941,7 +941,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_aa640125aac65fd6).
 
-- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L66226)
+- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L72633)
 
   Begin {put,get}_att
 
@@ -984,7 +984,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L66226):**
+  **Call shape [`nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L72633):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
@@ -996,7 +996,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_090a6d7088166c4a).
 
-- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66191)
+- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72066)
 
   Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
 
@@ -1007,7 +1007,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L66191):**
+  **Call shape [`nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72066):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1019,7 +1019,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7b5964304d38f6c4).
 
-- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66204)
+- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L72079)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1028,7 +1028,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L66204):**
+  **Call shape [`nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L72079):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1040,7 +1040,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_329fa4ee191b3574).
 
-- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66053)
+- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L72102)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1049,7 +1049,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L66053):**
+  **Call shape [`nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L72102):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1061,7 +1061,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_87a553618a5233ab).
 
-- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66137)
+- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72125)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1070,7 +1070,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L66137):**
+  **Call shape [`nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72125):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1082,7 +1082,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6890c5a73bcbb01a).
 
-- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66296)
+- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L72148)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1091,7 +1091,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ::NC_ENOMEM Out of memory
   ::NC_ELATEFILL Too late to set fill value.
 
-  **Call shape [`nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L66296):**
+  **Call shape [`nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L72148):**
 
   ```lm2
   document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1103,9 +1103,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0f56d712779c364d).
 
-- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79213)
+- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L80582)
 
-  **Call shape [`ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79213):**
+  **Call shape [`ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L80582):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att(input_ncid input_varid input_name input_xtype input_nelems input_value)
@@ -1117,9 +1117,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8ec9eb08aaecd495).
 
-- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79059)
+- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L80351)
 
-  **Call shape [`ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79059):**
+  **Call shape [`ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L80351):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1131,9 +1131,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f0140ee0def37938).
 
-- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L78966)
+- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L80371)
 
-  **Call shape [`ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L78966):**
+  **Call shape [`ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L80371):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1145,9 +1145,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6dd9df466869fac7).
 
-- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79004)
+- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L80391)
 
-  **Call shape [`ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79004):**
+  **Call shape [`ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L80391):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1159,9 +1159,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_caa623482c9e28f0).
 
-- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L78899)
+- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L80411)
 
-  **Call shape [`ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L78899):**
+  **Call shape [`ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L80411):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1173,9 +1173,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6cdf1a4bb1b2c804).
 
-- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79173)
+- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L80431)
 
-  **Call shape [`ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79173):**
+  **Call shape [`ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L80431):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1187,9 +1187,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ede3eaa28a54b8e1).
 
-- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79079)
+- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L80451)
 
-  **Call shape [`ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79079):**
+  **Call shape [`ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L80451):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1201,9 +1201,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_218d8299d9b48f08).
 
-- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79193)
+- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L80471)
 
-  **Call shape [`ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79193):**
+  **Call shape [`ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L80471):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1215,9 +1215,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3983461961fa37fd).
 
-- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79133)
+- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L80292)
 
-  **Call shape [`ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79133):**
+  **Call shape [`ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L80292):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_text(input_ncid input_varid input_name input_len input_op)
@@ -1229,9 +1229,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0dff5c4a57943f4e).
 
-- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78919)
+- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L80491)
 
-  **Call shape [`ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L78919):**
+  **Call shape [`ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L80491):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1243,11 +1243,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ef8dfec9877f05f9).
 
-- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78930)
+- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L80502)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
-  **Call shape [`ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L78930):**
+  **Call shape [`ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L80502):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1259,9 +1259,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_66a4a48c8069dba1).
 
-- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79153)
+- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L80522)
 
-  **Call shape [`ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79153):**
+  **Call shape [`ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L80522):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1273,9 +1273,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a8f51d4f55b153f7).
 
-- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79099)
+- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80542)
 
-  **Call shape [`ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79099):**
+  **Call shape [`ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80542):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1287,9 +1287,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cce02e20ad83951a).
 
-- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78863)
+- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L80562)
 
-  **Call shape [`ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L78863):**
+  **Call shape [`ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L80562):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1310,13 +1310,13 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `xtypep`, `xtype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `xtypep`, `lenp`, `newname`, `attnum`, `idp`, `attrid`, `bufsize` | An attribute index/ID, type and length or a new name for renaming; bufsize bounds the buffer in generic interfaces that take it. |
 
-- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L66499)
+- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71718)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L66499):**
+  **Call shape [`NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71718):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
@@ -1328,13 +1328,13 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5e6c2d94647a7e11).
 
-- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65889)
+- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71805)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65889):**
+  **Call shape [`NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71805):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
@@ -1346,11 +1346,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4e6bf0e50a261b9a).
 
-- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81798)
+- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L83330)
 
   Returns the metadata of an attribute of a given attribute ID, specified by it ID 'attrid' of a given variable, specified by its ID, 'varid'. The returned metadata includes the attribute's name, external netCDF data type, number of elements, and a pointer to its contents in the external format, i.e. in Big-Endian. Note users should not alter the contents pointed by arguments 'name' and 'value'.
 
-  **Call shape [`cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81798):**
+  **Call shape [`cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L83330):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid input_name input_xtype input_nelems input_value)
@@ -1362,13 +1362,13 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1247483f74d200c0).
 
-- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L66588)
+- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71850)
 
   Copy an attribute from one open file to another.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L66588):**
+  **Call shape [`nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71850):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -1380,7 +1380,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_432dc4b2bdbb89f9).
 
-- [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L66527)
+- [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71746)
 
   Delete an attribute.
 
@@ -1419,7 +1419,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L66527):**
+  **Call shape [`nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71746):**
 
   ```lm2
   document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
@@ -1431,7 +1431,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8b2d1b01827551b1).
 
-- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L65964)
+- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L72443)
 
   Begin _att
 
@@ -1471,7 +1471,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L65964):**
+  **Call shape [`nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L72443):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -1483,7 +1483,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_134d1bc1992ff74a).
 
-- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L66766)
+- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L72318)
 
   nc_inq_attid_example Example
 
@@ -1531,7 +1531,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L66766):**
+  **Call shape [`nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L72318):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
@@ -1543,7 +1543,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_df6952c08ae1e43c).
 
-- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L66826)
+- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L72523)
 
   nc_inq_attlen_example Example
 
@@ -1584,7 +1584,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L66826):**
+  **Call shape [`nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L72523):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
@@ -1596,7 +1596,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_063563c6093871fa).
 
-- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L69719)
+- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L75817)
 
   nc_inq_attname_example Example
 
@@ -1659,7 +1659,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L69719):**
+  **Call shape [`nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L75817):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
@@ -1671,7 +1671,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9f7f07c4ca4727eb).
 
-- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L66668)
+- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L72396)
 
   nc_inq_atttype_example Example
 
@@ -1704,7 +1704,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L66668):**
+  **Call shape [`nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L72396):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
@@ -1716,7 +1716,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d1e231228cbede5c).
 
-- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65905)
+- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71821)
 
   Rename an attribute.
 
@@ -1754,7 +1754,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L65905):**
+  **Call shape [`nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71821):**
 
   ```lm2
   document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
@@ -1766,11 +1766,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dafab09c9d2a89fb).
 
-- [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L66598)
+- [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71860)
 
   **Result:** 0 for success or -1 for failure.
 
-  **Call shape [`ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L66598):**
+  **Call shape [`ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71860):**
 
   ```lm2
   document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -1782,11 +1782,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8e9783c87486e1a2).
 
-- [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L66546)
+- [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71765)
 
   **Result:** 1 for success or -1 for failure.
 
-  **Call shape [`ncattdel`](../../docs/core_catalog/bindings/document.lm2#L66546):**
+  **Call shape [`ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71765):**
 
   ```lm2
   document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
@@ -1798,11 +1798,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d2a5e2658d08006).
 
-- [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L66627)
+- [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L72239)
 
   **Result:** 1 for success or -1 for failure.
 
-  **Call shape [`ncattget`](../../docs/core_catalog/bindings/document.lm2#L66627):**
+  **Call shape [`ncattget`](../../docs/core_catalog/bindings/document.lm2#L72239):**
 
   ```lm2
   document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
@@ -1814,12 +1814,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b57e992ea353a4f4).
 
-- [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L66337)
+- [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L72416)
 
   **Result:** 1 for success or -1 for failure. (That's a delightful
   artifact of a by-gone era of C programming, isn't it?)
 
-  **Call shape [`ncattinq`](../../docs/core_catalog/bindings/document.lm2#L66337):**
+  **Call shape [`ncattinq`](../../docs/core_catalog/bindings/document.lm2#L72416):**
 
   ```lm2
   document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -1831,11 +1831,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_39f60bce86f569df).
 
-- [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L69728)
+- [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L75826)
 
   **Result:** attnum for success or -1 for failure.
 
-  **Call shape [`ncattname`](../../docs/core_catalog/bindings/document.lm2#L69728):**
+  **Call shape [`ncattname`](../../docs/core_catalog/bindings/document.lm2#L75826):**
 
   ```lm2
   document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
@@ -1847,11 +1847,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7197bf271aee6b6a).
 
-- [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L66400)
+- [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L71881)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncattput`](../../docs/core_catalog/bindings/document.lm2#L66400):**
+  **Call shape [`ncattput`](../../docs/core_catalog/bindings/document.lm2#L71881):**
 
   ```lm2
   document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -1863,11 +1863,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_33cbc6002fe23da1).
 
-- [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L65914)
+- [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71830)
 
   **Result:** 1 for success or -1 for failure.
 
-  **Call shape [`ncattrename`](../../docs/core_catalog/bindings/document.lm2#L65914):**
+  **Call shape [`ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71830):**
 
   ```lm2
   document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
@@ -1879,9 +1879,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2aabf8533281692c).
 
-- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L72784)
+- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L80045)
 
-  **Call shape [`ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L72784):**
+  **Call shape [`ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L80045):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
@@ -1893,11 +1893,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d44df06b0844984f).
 
-- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79289)
+- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L80331)
 
   This is a collective subroutine. ncid_out must be in define mode. If varid_in's attribute name has already existed in varid_out, it means to overwrite the attribute in varid_out. In this case, if the space used by varid_in's attribute is larger than varid_out's, then this API must be called when the file is in define mode.
 
-  **Call shape [`ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79289):**
+  **Call shape [`ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L80331):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -1909,11 +1909,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4dc5cedf13904416).
 
-- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79241)
+- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L80247)
 
   This is a collective subroutine. This API must be called in define mode.
 
-  **Call shape [`ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79241):**
+  **Call shape [`ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L80247):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
@@ -1925,11 +1925,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c4182c5ff9cd4987).
 
-- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79023)
+- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L80786)
 
   Begin _att
 
-  **Call shape [`ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79023):**
+  **Call shape [`ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L80786):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -1941,11 +1941,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bf81029f20c0b446).
 
-- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79434)
+- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L80679)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79434):**
+  **Call shape [`ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L80679):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_attid(input_ncid input_varid input_name input_idp)
@@ -1957,9 +1957,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5b393f524c68bdf7).
 
-- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79321)
+- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L80614)
 
-  **Call shape [`ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79321):**
+  **Call shape [`ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L80614):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_attlen(input_ncid input_varid input_name input_lenp)
@@ -1971,9 +1971,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9c1ea272f2a3f1ec).
 
-- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81772)
+- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L83302)
 
-  **Call shape [`ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81772):**
+  **Call shape [`ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L83302):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_attname(input_ncid input_varid input_attnum input_name)
@@ -1985,9 +1985,9 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_597e9806f1e1c288).
 
-- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79353)
+- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L80767)
 
-  **Call shape [`ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79353):**
+  **Call shape [`ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L80767):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_atttype(input_ncid input_varid input_name input_xtypep)
@@ -1999,11 +1999,11 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4d005fc3566de7cf).
 
-- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L78984)
+- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L80310)
 
   This is a collective subroutine. If the new name is longer than the old name, this API must be called in define mode.
 
-  **Call shape [`ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L78984):**
+  **Call shape [`ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L80310):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_rename_att(input_ncid input_varid input_name input_newname)

@@ -4,6 +4,7 @@ C99Help_numeric_extra_libfixmath:
     []char: component "numeric_extra:libfixmath"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/numeric_extra_libfixmath.lmx"
     []char: methodGuide "help/numeric_extra_libfixmath.md#method-capi_1dd2bf772f44f74d"
     Brief:
@@ -42,7 +43,7 @@ C99Help_numeric_extra_libfixmath:
     ---
     Examples:
         usage:
-            c.fix16_t: a
+            number\fixed\libfixmath\fix16_t: a
             return: float
             run:
                 return: number\fixed\fix16_to_float(a)
@@ -55,10 +56,10 @@ C99Help_numeric_extra_libfixmath:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Convert the fixed-point encoding 98304 to the exactly representable float 1.5."
         behavior:
-            c.fix16_t: a
+            number\fixed\libfixmath\fix16_t: a
             return: int
             check:
-                c.fix16_t: input00_00 a
+                number\fixed\libfixmath\fix16_t: input00_00 a
                 float: actual00 C99Help_numeric_extra_libfixmath\Examples\usage\run(input00_00)
                 if: actual00 != (1.5)
                     return: 0

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_ezxml.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L61867).
+Адаптеры: [document\markup](../bindings/document.lm2#L68138).
 
 Версия: `0.8.6`.
 Записей: **28**; кандидатов вызова: **19**; scalar prototypes: **0**.

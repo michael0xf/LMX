@@ -16,13 +16,15 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `N` | `int` | — |
 | `L` | `int` | — |
 
+**LMX result type:** `conv_object`.
+
 ```c
 conv_object conv_init ( int N , int L )
 ```
 
 **Native result:** `conv_object`.
 
-**Call shape [`conv_init`](../math.lm2#L38417):**
+**Call shape [`conv_init`](../math.lm2#L41391):**
 
 ```lm2
 math\transform\wavelib\conv_init(input_N input_L)
@@ -42,8 +44,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `cwt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void cwt ( cwt_object wt , const double * inp )
@@ -51,7 +53,7 @@ void cwt ( cwt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape [`cwt`](../math.lm2#L38452):**
+**Call shape [`cwt`](../math.lm2#L41444):**
 
 ```lm2
 math\transform\wavelib\cwt(input_wt input_inp)
@@ -71,7 +73,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.cwt_object` | — |
+| `object` | `cwt_object` | — |
 
 ```c
 void cwt_free ( cwt_object object )
@@ -79,7 +81,7 @@ void cwt_free ( cwt_object object )
 
 **Native result:** `void`.
 
-**Call shape [`cwt_free`](../math.lm2#L38296):**
+**Call shape [`cwt_free`](../math.lm2#L41332):**
 
 ```lm2
 math\transform\wavelib\cwt_free(input_object)
@@ -99,11 +101,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wave` | `const_char_ptr` | — |
 | `param` | `double` | — |
 | `siglength` | `int` | — |
 | `dt` | `double` | — |
 | `J` | `int` | — |
+
+**LMX result type:** `cwt_object`.
 
 ```c
 cwt_object cwt_init ( const char * wave , double param , int siglength , double dt , int J )
@@ -111,7 +115,7 @@ cwt_object cwt_init ( const char * wave , double param , int siglength , double 
 
 **Native result:** `cwt_object`.
 
-**Call shape [`cwt_init`](../math.lm2#L38526):**
+**Call shape [`cwt_init`](../math.lm2#L41433):**
 
 ```lm2
 math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
@@ -131,7 +135,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 
 ```c
 void cwt_summary ( cwt_object wt )
@@ -139,7 +143,7 @@ void cwt_summary ( cwt_object wt )
 
 **Native result:** `void`.
 
-**Call shape [`cwt_summary`](../math.lm2#L38304):**
+**Call shape [`cwt_summary`](../math.lm2#L41340):**
 
 ```lm2
 math\transform\wavelib\cwt_summary(input_wt)
@@ -159,7 +163,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
+| `obj` | `denoise_object` | — |
 | `signal` | `@double` | — |
 | `denoised` | `@double` | — |
 
@@ -183,7 +187,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.denoise_object` | — |
+| `object` | `denoise_object` | — |
 
 ```c
 void denoise_free ( denoise_object object )
@@ -207,7 +211,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `length` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+
+**LMX result type:** `denoise_object`.
 
 ```c
 denoise_object denoise_init ( int length , int J , const char * wname )
@@ -239,7 +245,7 @@ void dispWT2Coeffs ( double * A , int row , int col )
 
 **Native result:** `void`.
 
-**Call shape [`dispWT2Coeffs`](../math.lm2#L38907):**
+**Call shape [`dispWT2Coeffs`](../math.lm2#L41513):**
 
 ```lm2
 math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
@@ -259,8 +265,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wpt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void dwpt ( wpt_object wt , const double * inp )
@@ -268,7 +274,7 @@ void dwpt ( wpt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape [`dwpt`](../math.lm2#L38622):**
+**Call shape [`dwpt`](../math.lm2#L41609):**
 
 ```lm2
 math\transform\wavelib\dwpt(input_wt input_inp)
@@ -288,8 +294,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void dwt ( wt_object wt , const double * inp )
@@ -297,7 +303,7 @@ void dwt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape [`dwt`](../math.lm2#L38781):**
+**Call shape [`dwt`](../math.lm2#L41768):**
 
 ```lm2
 math\transform\wavelib\dwt(input_wt input_inp)
@@ -317,8 +323,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `inp` | `@double` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * dwt2 ( wt2_object wt , double * inp )
@@ -326,7 +334,7 @@ double * dwt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Call shape [`dwt2`](../math.lm2#L38685):**
+**Call shape [`dwt2`](../math.lm2#L41672):**
 
 ```lm2
 math\transform\wavelib\dwt2(input_wt input_inp)
@@ -349,6 +357,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `N` | `int` | — |
 | `sgn` | `int` | — |
 
+**LMX result type:** `fft_object`.
+
 ```c
 fft_object fft_init ( int N , int sgn )
 ```
@@ -360,7 +370,7 @@ Author: Rafat Hussain
 
 **Native result:** `fft_object`.
 
-**Call shape [`fft_init`](../math.lm2#L38429):**
+**Call shape [`fft_init`](../math.lm2#L41403):**
 
 ```lm2
 math\transform\wavelib\fft_init(input_N input_sgn)
@@ -381,6 +391,8 @@ Source: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d81
 | `N` | `int` | — |
 | `sgn` | `int` | — |
 
+**LMX result type:** `fft_real_object`.
+
 ```c
 fft_real_object fft_real_init ( int N , int sgn )
 ```
@@ -392,7 +404,7 @@ Author: Rafat Hussain
 
 **Native result:** `fft_real_object`.
 
-**Call shape [`fft_real_init`](../math.lm2#L38441):**
+**Call shape [`fft_real_init`](../math.lm2#L41415):**
 
 ```lm2
 math\transform\wavelib\fft_real_init(input_N input_sgn)
@@ -412,6 +424,8 @@ Source: [real.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d819
 |---|---|---|
 | `N` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int getCWTScaleLength ( int N )
 ```
@@ -426,7 +440,7 @@ math\transform\wavelib\getCWTScaleLength(8)
 
 Source-grounded example from the component help. Expected result: 4. Execution: NOT_RUN.
 
-**Call shape [`getCWTScaleLength`](../math.lm2#L38406):**
+**Call shape [`getCWTScaleLength`](../math.lm2#L41380):**
 
 ```lm2
 math\transform\wavelib\getCWTScaleLength(input_N)
@@ -446,7 +460,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 | `X` | `int` | — |
 | `Y` | `int` | — |
 | `coeffs` | `@double` | — |
@@ -458,7 +472,7 @@ void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
 
 **Native result:** `void`.
 
-**Call shape [`getDWPTCoeffs`](../math.lm2#L38651):**
+**Call shape [`getDWPTCoeffs`](../math.lm2#L41638):**
 
 ```lm2
 math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -478,8 +492,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 | `X` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int getDWPTNodelength ( wpt_object wt , int X )
@@ -487,7 +503,7 @@ int getDWPTNodelength ( wpt_object wt , int X )
 
 **Native result:** `int`.
 
-**Call shape [`getDWPTNodelength`](../math.lm2#L38634):**
+**Call shape [`getDWPTNodelength`](../math.lm2#L41621):**
 
 ```lm2
 math\transform\wavelib\getDWPTNodelength(input_wt input_X)
@@ -509,8 +525,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `coeff` | `@double` | — |
 | `length` | `@int` | — |
-| `ctype` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ctype` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
 | `level` | `int` | — |
 | `J` | `int` | — |
 | `lpr` | `@double` | — |
@@ -539,8 +555,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `wavecoeffs` | `@double` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * getDWTmra ( wt_object wt , double * wavecoeffs )
@@ -548,7 +566,7 @@ double * getDWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Call shape [`getDWTmra`](../math.lm2#L38831):**
+**Call shape [`getDWTmra`](../math.lm2#L41818):**
 
 ```lm2
 math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
@@ -568,8 +586,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `wavecoeffs` | `@double` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * getMODWTmra ( wt_object wt , double * wavecoeffs )
@@ -577,7 +597,7 @@ double * getMODWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Call shape [`getMODWTmra`](../math.lm2#L38837):**
+**Call shape [`getMODWTmra`](../math.lm2#L41824):**
 
 ```lm2
 math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
@@ -597,8 +617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `wavecoeffs` | `@double` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * getSWTmra ( wt_object wt , double * wavecoeffs )
@@ -606,7 +628,7 @@ double * getSWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Call shape [`getSWTmra`](../math.lm2#L38843):**
+**Call shape [`getSWTmra`](../math.lm2#L41830):**
 
 ```lm2
 math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
@@ -626,12 +648,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wcoeffs` | `@double` | — |
 | `level` | `int` | — |
 | `type` | `@char` | — |
 | `rows` | `@int` | — |
 | `cols` | `@int` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * type , int * rows , int * cols )
@@ -639,7 +663,7 @@ double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * ty
 
 **Native result:** `double *`.
 
-**Call shape [`getWT2Coeffs`](../math.lm2#L38717):**
+**Call shape [`getWT2Coeffs`](../math.lm2#L41704):**
 
 ```lm2
 math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
@@ -659,7 +683,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
+| `wt` | `wtree_object` | — |
 | `X` | `int` | — |
 | `Y` | `int` | — |
 | `coeffs` | `@double` | — |
@@ -671,7 +695,7 @@ void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N 
 
 **Native result:** `void`.
 
-**Call shape [`getWTREECoeffs`](../math.lm2#L38894):**
+**Call shape [`getWTREECoeffs`](../math.lm2#L41881):**
 
 ```lm2
 math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -691,8 +715,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
+| `wt` | `wtree_object` | — |
 | `X` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int getWTREENodelength ( wtree_object wt , int X )
@@ -700,7 +726,7 @@ int getWTREENodelength ( wtree_object wt , int X )
 
 **Native result:** `int`.
 
-**Call shape [`getWTREENodelength`](../math.lm2#L38877):**
+**Call shape [`getWTREENodelength`](../math.lm2#L41864):**
 
 ```lm2
 math\transform\wavelib\getWTREENodelength(input_wt input_X)
@@ -720,7 +746,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 | `cwtop` | `@double` | — |
 
 ```c
@@ -729,7 +755,7 @@ void icwt ( cwt_object wt , double * cwtop )
 
 **Native result:** `void`.
 
-**Call shape [`icwt`](../math.lm2#L38508):**
+**Call shape [`icwt`](../math.lm2#L41500):**
 
 ```lm2
 math\transform\wavelib\icwt(input_wt input_cwtop)
@@ -749,7 +775,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 | `dwtop` | `@double` | — |
 
 ```c
@@ -758,7 +784,7 @@ void idwpt ( wpt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Call shape [`idwpt`](../math.lm2#L38662):**
+**Call shape [`idwpt`](../math.lm2#L41649):**
 
 ```lm2
 math\transform\wavelib\idwpt(input_wt input_dwtop)
@@ -778,7 +804,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `dwtop` | `@double` | — |
 
 ```c
@@ -787,7 +813,7 @@ void idwt ( wt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Call shape [`idwt`](../math.lm2#L38804):**
+**Call shape [`idwt`](../math.lm2#L41791):**
 
 ```lm2
 math\transform\wavelib\idwt(input_wt input_dwtop)
@@ -807,7 +833,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wavecoeff` | `@double` | — |
 | `oup` | `@double` | — |
 
@@ -817,7 +843,7 @@ void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Native result:** `void`.
 
-**Call shape [`idwt2`](../math.lm2#L38730):**
+**Call shape [`idwt2`](../math.lm2#L41717):**
 
 ```lm2
 math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
@@ -837,7 +863,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `dwtop` | `@double` | — |
 
 ```c
@@ -846,7 +872,7 @@ void imodwt ( wt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Call shape [`imodwt`](../math.lm2#L38810):**
+**Call shape [`imodwt`](../math.lm2#L41797):**
 
 ```lm2
 math\transform\wavelib\imodwt(input_wt input_dwtop)
@@ -866,7 +892,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wavecoeff` | `@double` | — |
 | `oup` | `@double` | — |
 
@@ -876,7 +902,7 @@ void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Native result:** `void`.
 
-**Call shape [`imodwt2`](../math.lm2#L38737):**
+**Call shape [`imodwt2`](../math.lm2#L41724):**
 
 ```lm2
 math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
@@ -896,7 +922,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `swtop` | `@double` | — |
 
 ```c
@@ -905,7 +931,7 @@ void iswt ( wt_object wt , double * swtop )
 
 **Native result:** `void`.
 
-**Call shape [`iswt`](../math.lm2#L38820):**
+**Call shape [`iswt`](../math.lm2#L41807):**
 
 ```lm2
 math\transform\wavelib\iswt(input_wt input_swtop)
@@ -925,7 +951,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wavecoeffs` | `@double` | — |
 | `oup` | `@double` | — |
 
@@ -935,7 +961,7 @@ void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
 
 **Native result:** `void`.
 
-**Call shape [`iswt2`](../math.lm2#L38749):**
+**Call shape [`iswt2`](../math.lm2#L41736):**
 
 ```lm2
 math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
@@ -958,6 +984,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `@double` | — |
 | `N` | `int` | — |
 
+**LMX result type:** `double`.
+
 ```c
 double mad ( double * x , int N )
 ```
@@ -978,8 +1006,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void modwt ( wt_object wt , const double * inp )
@@ -987,7 +1015,7 @@ void modwt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape [`modwt`](../math.lm2#L38787):**
+**Call shape [`modwt`](../math.lm2#L41774):**
 
 ```lm2
 math\transform\wavelib\modwt(input_wt input_inp)
@@ -1007,8 +1035,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `inp` | `@double` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * modwt2 ( wt2_object wt , double * inp )
@@ -1016,7 +1046,7 @@ double * modwt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Call shape [`modwt2`](../math.lm2#L38691):**
+**Call shape [`modwt2`](../math.lm2#L41678):**
 
 ```lm2
 math\transform\wavelib\modwt2(input_wt input_inp)
@@ -1039,10 +1069,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `signal` | `@double` | — |
 | `N` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+| `cmethod` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
+| `thresh` | `const_char_ptr` | — |
 | `denoised` | `@double` | — |
 
 ```c
@@ -1065,7 +1095,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 | `pad` | `int` | — |
 
 ```c
@@ -1074,7 +1104,7 @@ void setCWTPadding ( cwt_object wt , int pad )
 
 **Native result:** `void`.
 
-**Call shape [`setCWTPadding`](../math.lm2#L38497):**
+**Call shape [`setCWTPadding`](../math.lm2#L41489):**
 
 ```lm2
 math\transform\wavelib\setCWTPadding(input_wt input_pad)
@@ -1094,8 +1124,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
-| `scale` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `cwt_object` | — |
+| `scale` | `const_double_ptr` | — |
 | `J` | `int` | — |
 | `s0` | `double` | — |
 | `dj` | `double` | — |
@@ -1106,7 +1136,7 @@ void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s
 
 **Native result:** `void`.
 
-**Call shape [`setCWTScaleVector`](../math.lm2#L38469):**
+**Call shape [`setCWTScaleVector`](../math.lm2#L41461):**
 
 ```lm2
 math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
@@ -1126,10 +1156,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 | `s0` | `double` | — |
 | `dj` | `double` | — |
-| `type` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `type` | `const_char_ptr` | — |
 | `power` | `int` | — |
 
 ```c
@@ -1138,7 +1168,7 @@ void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , 
 
 **Native result:** `void`.
 
-**Call shape [`setCWTScales`](../math.lm2#L38486):**
+**Call shape [`setCWTScales`](../math.lm2#L41478):**
 
 ```lm2
 math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
@@ -1158,8 +1188,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
-| `entropy` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wpt_object` | — |
+| `entropy` | `const_char_ptr` | — |
 | `eparam` | `double` | — |
 
 ```c
@@ -1168,7 +1198,7 @@ void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
 
 **Native result:** `void`.
 
-**Call shape [`setDWPTEntropy`](../math.lm2#L38611):**
+**Call shape [`setDWPTEntropy`](../math.lm2#L41598):**
 
 ```lm2
 math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
@@ -1188,8 +1218,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wpt_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDWPTExtension ( wpt_object wt , const char * extension )
@@ -1197,7 +1227,7 @@ void setDWPTExtension ( wpt_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape [`setDWPTExtension`](../math.lm2#L38598):**
+**Call shape [`setDWPTExtension`](../math.lm2#L41585):**
 
 ```lm2
 math\transform\wavelib\setDWPTExtension(input_wt input_extension)
@@ -1217,8 +1247,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wt2_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDWT2Extension ( wt2_object wt , const char * extension )
@@ -1226,7 +1256,7 @@ void setDWT2Extension ( wt2_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape [`setDWT2Extension`](../math.lm2#L38673):**
+**Call shape [`setDWT2Extension`](../math.lm2#L41660):**
 
 ```lm2
 math\transform\wavelib\setDWT2Extension(input_wt input_extension)
@@ -1246,8 +1276,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wt_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDWTExtension ( wt_object wt , const char * extension )
@@ -1255,7 +1285,7 @@ void setDWTExtension ( wt_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape [`setDWTExtension`](../math.lm2#L38770):**
+**Call shape [`setDWTExtension`](../math.lm2#L41757):**
 
 ```lm2
 math\transform\wavelib\setDWTExtension(input_wt input_extension)
@@ -1275,8 +1305,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `dmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `dmethod` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseMethod ( denoise_object obj , const char * dmethod )
@@ -1298,9 +1328,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `thresh` | `const_char_ptr` | — |
+| `level` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )
@@ -1322,8 +1352,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseWTExtension ( denoise_object obj , const char * extension )
@@ -1345,8 +1375,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `wmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `wmethod` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
@@ -1368,8 +1398,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wt_object` | — |
+| `cmethod` | `const_char_ptr` | — |
 
 ```c
 void setWTConv ( wt_object wt , const char * cmethod )
@@ -1377,7 +1407,7 @@ void setWTConv ( wt_object wt , const char * cmethod )
 
 **Native result:** `void`.
 
-**Call shape [`setWTConv`](../math.lm2#L38760):**
+**Call shape [`setWTConv`](../math.lm2#L41747):**
 
 ```lm2
 math\transform\wavelib\setWTConv(input_wt input_cmethod)
@@ -1397,8 +1427,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wtree_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setWTREEExtension ( wtree_object wt , const char * extension )
@@ -1406,7 +1436,7 @@ void setWTREEExtension ( wtree_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape [`setWTREEExtension`](../math.lm2#L38854):**
+**Call shape [`setWTREEExtension`](../math.lm2#L41841):**
 
 ```lm2
 math\transform\wavelib\setWTREEExtension(input_wt input_extension)
@@ -1429,11 +1459,11 @@ The retained source has no individual prose comment for this declaration. The si
 | `signal` | `@double` | — |
 | `N` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+| `method` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
+| `thresh` | `const_char_ptr` | — |
+| `level` | `const_char_ptr` | — |
 | `denoised` | `@double` | — |
 
 ```c
@@ -1456,8 +1486,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void swt ( wt_object wt , const double * inp )
@@ -1465,7 +1495,7 @@ void swt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape [`swt`](../math.lm2#L38793):**
+**Call shape [`swt`](../math.lm2#L41780):**
 
 ```lm2
 math\transform\wavelib\swt(input_wt input_inp)
@@ -1485,8 +1515,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `inp` | `@double` | — |
+
+**LMX result type:** `@double`.
 
 ```c
 double * swt2 ( wt2_object wt , double * inp )
@@ -1494,7 +1526,7 @@ double * swt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Call shape [`swt2`](../math.lm2#L38697):**
+**Call shape [`swt2`](../math.lm2#L41684):**
 
 ```lm2
 math\transform\wavelib\swt2(input_wt input_inp)
@@ -1517,11 +1549,11 @@ The retained source has no individual prose comment for this declaration. The si
 | `signal` | `@double` | — |
 | `N` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+| `method` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
+| `thresh` | `const_char_ptr` | — |
+| `level` | `const_char_ptr` | — |
 | `denoised` | `@double` | — |
 
 ```c
@@ -1544,7 +1576,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.wave_object` | — |
+| `object` | `wave_object` | — |
 
 ```c
 void wave_free ( wave_object object )
@@ -1552,7 +1584,7 @@ void wave_free ( wave_object object )
 
 **Native result:** `void`.
 
-**Call shape [`wave_free`](../math.lm2#L38331):**
+**Call shape [`wave_free`](../math.lm2#L41908):**
 
 ```lm2
 math\transform\wavelib\wave_free(input_object)
@@ -1572,7 +1604,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+
+**LMX result type:** `wave_object`.
 
 ```c
 wave_object wave_init ( const char * wname )
@@ -1580,7 +1614,7 @@ wave_object wave_init ( const char * wname )
 
 **Native result:** `wave_object`.
 
-**Call shape [`wave_init`](../math.lm2#L38314):**
+**Call shape [`wave_init`](../math.lm2#L41303):**
 
 ```lm2
 math\transform\wavelib\wave_init(input_wname)
@@ -1600,7 +1634,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.wave_object` | — |
+| `obj` | `wave_object` | — |
 
 ```c
 void wave_summary ( wave_object obj )
@@ -1608,7 +1642,7 @@ void wave_summary ( wave_object obj )
 
 **Native result:** `void`.
 
-**Call shape [`wave_summary`](../math.lm2#L38323):**
+**Call shape [`wave_summary`](../math.lm2#L41900):**
 
 ```lm2
 math\transform\wavelib\wave_summary(input_obj)
@@ -1628,7 +1662,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.wpt_object` | — |
+| `object` | `wpt_object` | — |
 
 ```c
 void wpt_free ( wpt_object object )
@@ -1636,7 +1670,7 @@ void wpt_free ( wpt_object object )
 
 **Native result:** `void`.
 
-**Call shape [`wpt_free`](../math.lm2#L38340):**
+**Call shape [`wpt_free`](../math.lm2#L41927):**
 
 ```lm2
 math\transform\wavelib\wpt_free(input_object)
@@ -1656,9 +1690,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
+| `wave` | `wave_object` | — |
 | `siglength` | `int` | — |
 | `J` | `int` | — |
+
+**LMX result type:** `wpt_object`.
 
 ```c
 wpt_object wpt_init ( wave_object wave , int siglength , int J )
@@ -1666,7 +1702,7 @@ wpt_object wpt_init ( wave_object wave , int siglength , int J )
 
 **Native result:** `wpt_object`.
 
-**Call shape [`wpt_init`](../math.lm2#L38574):**
+**Call shape [`wpt_init`](../math.lm2#L41561):**
 
 ```lm2
 math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
@@ -1686,7 +1722,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 
 ```c
 void wpt_summary ( wpt_object wt )
@@ -1694,7 +1730,7 @@ void wpt_summary ( wpt_object wt )
 
 **Native result:** `void`.
 
-**Call shape [`wpt_summary`](../math.lm2#L38348):**
+**Call shape [`wpt_summary`](../math.lm2#L41935):**
 
 ```lm2
 math\transform\wavelib\wpt_summary(input_wt)
@@ -1714,7 +1750,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 
 ```c
 void wt2_free ( wt2_object wt )
@@ -1722,7 +1758,7 @@ void wt2_free ( wt2_object wt )
 
 **Native result:** `void`.
 
-**Call shape [`wt2_free`](../math.lm2#L38357):**
+**Call shape [`wt2_free`](../math.lm2#L41954):**
 
 ```lm2
 math\transform\wavelib\wt2_free(input_wt)
@@ -1742,11 +1778,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wave` | `wave_object` | — |
+| `method` | `const_char_ptr` | — |
 | `rows` | `int` | — |
 | `cols` | `int` | — |
 | `J` | `int` | — |
+
+**LMX result type:** `wt2_object`.
 
 ```c
 wt2_object wt2_init ( wave_object wave , const char * method , int rows , int cols , int J )
@@ -1754,7 +1792,7 @@ wt2_object wt2_init ( wave_object wave , const char * method , int rows , int co
 
 **Native result:** `wt2_object`.
 
-**Call shape [`wt2_init`](../math.lm2#L38560):**
+**Call shape [`wt2_init`](../math.lm2#L41547):**
 
 ```lm2
 math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
@@ -1774,7 +1812,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 
 ```c
 void wt2_summary ( wt2_object wt )
@@ -1782,7 +1820,7 @@ void wt2_summary ( wt2_object wt )
 
 **Native result:** `void`.
 
-**Call shape [`wt2_summary`](../math.lm2#L38362):**
+**Call shape [`wt2_summary`](../math.lm2#L41959):**
 
 ```lm2
 math\transform\wavelib\wt2_summary(input_wt)
@@ -1802,7 +1840,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.wt_object` | — |
+| `object` | `wt_object` | — |
 
 ```c
 void wt_free ( wt_object object )
@@ -1810,7 +1848,7 @@ void wt_free ( wt_object object )
 
 **Native result:** `void`.
 
-**Call shape [`wt_free`](../math.lm2#L38371):**
+**Call shape [`wt_free`](../math.lm2#L41978):**
 
 ```lm2
 math\transform\wavelib\wt_free(input_object)
@@ -1830,10 +1868,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wave` | `wave_object` | — |
+| `method` | `const_char_ptr` | — |
 | `siglength` | `int` | — |
 | `J` | `int` | — |
+
+**LMX result type:** `wt_object`.
 
 ```c
 wt_object wt_init ( wave_object wave , const char * method , int siglength , int J )
@@ -1841,7 +1881,7 @@ wt_object wt_init ( wave_object wave , const char * method , int siglength , int
 
 **Native result:** `wt_object`.
 
-**Call shape [`wt_init`](../math.lm2#L38542):**
+**Call shape [`wt_init`](../math.lm2#L41529):**
 
 ```lm2
 math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
@@ -1861,7 +1901,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 
 ```c
 void wt_summary ( wt_object wt )
@@ -1869,7 +1909,7 @@ void wt_summary ( wt_object wt )
 
 **Native result:** `void`.
 
-**Call shape [`wt_summary`](../math.lm2#L38379):**
+**Call shape [`wt_summary`](../math.lm2#L41986):**
 
 ```lm2
 math\transform\wavelib\wt_summary(input_wt)
@@ -1889,8 +1929,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wtree_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void wtree ( wtree_object wt , const double * inp )
@@ -1898,7 +1938,7 @@ void wtree ( wtree_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape [`wtree`](../math.lm2#L38865):**
+**Call shape [`wtree`](../math.lm2#L41852):**
 
 ```lm2
 math\transform\wavelib\wtree(input_wt input_inp)
@@ -1918,7 +1958,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `c.wtree_object` | — |
+| `object` | `wtree_object` | — |
 
 ```c
 void wtree_free ( wtree_object object )
@@ -1926,7 +1966,7 @@ void wtree_free ( wtree_object object )
 
 **Native result:** `void`.
 
-**Call shape [`wtree_free`](../math.lm2#L38388):**
+**Call shape [`wtree_free`](../math.lm2#L42005):**
 
 ```lm2
 math\transform\wavelib\wtree_free(input_object)
@@ -1946,9 +1986,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
+| `wave` | `wave_object` | — |
 | `siglength` | `int` | — |
 | `J` | `int` | — |
+
+**LMX result type:** `wtree_object`.
 
 ```c
 wtree_object wtree_init ( wave_object wave , int siglength , int J )
@@ -1956,7 +1998,7 @@ wtree_object wtree_init ( wave_object wave , int siglength , int J )
 
 **Native result:** `wtree_object`.
 
-**Call shape [`wtree_init`](../math.lm2#L38587):**
+**Call shape [`wtree_init`](../math.lm2#L41574):**
 
 ```lm2
 math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
@@ -1976,7 +2018,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
+| `wt` | `wtree_object` | — |
 
 ```c
 void wtree_summary ( wtree_object wt )
@@ -1984,7 +2026,7 @@ void wtree_summary ( wtree_object wt )
 
 **Native result:** `void`.
 
-**Call shape [`wtree_summary`](../math.lm2#L38396):**
+**Call shape [`wtree_summary`](../math.lm2#L42013):**
 
 ```lm2
 math\transform\wavelib\wtree_summary(input_wt)

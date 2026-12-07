@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_spritebatch:
     []char: component "bundles_extra:cute_spritebatch"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_spritebatch.lmx"
     []char: methodGuide "help/bundles_extra_cute_spritebatch.md#method-capi_edf027e54d5ea7ce"
     Brief:
@@ -42,11 +43,11 @@ C99Help_bundles_extra_cute_spritebatch:
             []char: meaning "A successfully initialized spritebatch_t with zero pending input sprites, zero queued output sprites and no previously retained textures."
     ---
     Contracts:
-        ObserveCallbackInvocations :: (@c.spritebatch_t: input0; int: nativeResult; return: size_t)
+        ObserveCallbackInvocations :: (@image\sprite\cute_spritebatch\spritebatch_t: input0; int: nativeResult; return: size_t)
     ---
     Examples:
         usage:
-            @c.spritebatch_t: sb
+            @image\sprite\cute_spritebatch\spritebatch_t: sb
             return: int
             run:
                 return: image\sprite\spritebatch_flush(sb)
@@ -64,13 +65,13 @@ C99Help_bundles_extra_cute_spritebatch:
             []char: resultType "size_t"
             []char: expected "0"
         behavior:
-            @c.spritebatch_t: sb
+            @image\sprite\cute_spritebatch\spritebatch_t: sb
             @C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations: observeCallbackInvocations
             return: int
             check:
                 throws: copy(@observeCallbackInvocations\throws)
                 @C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations: savedCallbackInvocations observeCallbackInvocations
-                @c.spritebatch_t: input00_00 sb
+                @image\sprite\cute_spritebatch\spritebatch_t: input00_00 sb
                 int: actual00 C99Help_bundles_extra_cute_spritebatch\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

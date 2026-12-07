@@ -2,7 +2,7 @@
 """Render bilingual method references from the retained help index.
 
 This command never scans C headers or regenerates adapter/native sources. It
-updates only help Markdown, their hashes in the binding index and its own
+updates help Markdown, their coverage and hashes in the binding index, and its
 translation report. The original native-generation report remains untouched.
 """
 from __future__ import annotations
@@ -103,12 +103,17 @@ def prepared_outputs(root):
              method_help.render_help_pages(records, components, translations=translations).items()}
     hashes = {name: digest(content) for name, content in pages.items()}
     english = {name: value for name, value in hashes.items() if not name.endswith(".ru.md")}
+    retained_coverage = help_index.get("coverage", {})
+    coverage = method_help.help_coverage(records, retained_coverage.get("source_revision", ""),
+                                         retained_coverage.get("evidence_issues", []))
+    coverage_bytes = json_bytes(coverage, pretty=True)
     generated_hashes = dict(hashes, **{
         "bindings/help/index.json.gz": digest(inputs["bindings/help/index.json.gz"]),
+        "bindings/help/coverage.json": digest(coverage_bytes),
     })
     projected = dict(binding, generated_files=dict(previous_files, **generated_hashes))
     index_bytes = gzip.compress(json_bytes(projected), mtime=0)
-    outputs = dict(pages, **{INDEX: index_bytes})
+    outputs = dict(pages, **{INDEX: index_bytes, "bindings/help/coverage.json": coverage_bytes})
     preserved_index = {key: value for key, value in binding.items() if key != "generated_files"}
     preserved_files = {name: value for name, value in previous_files.items() if name not in generated_hashes}
     native_report = root / "bindings/verification/generation.json"
@@ -127,6 +132,8 @@ def prepared_outputs(root):
             "unused_catalogue_entries": len(translations.translations.keys() - required),
             "arguments_with_local_russian_meaning": sum(bool(argument.get("description_ru"))
                 for record in records.values() for argument in record["arguments"]),
+            "arguments_with_meaning": coverage["counts"]["arguments_with_source_prose"],
+            "arguments_without_meaning": coverage["counts"]["arguments_without_meaning"],
         },
         "bilingual_generation": {
             "status": "RENDERED_FROM_RETAINED_HELP_AND_BINDING_CONTRACTS",

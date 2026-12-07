@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -24,7 +26,7 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape [`utf8casecmp`](../text.lm2#L10209):**
+**Call shape [`utf8casecmp`](../text.lm2#L12030):**
 
 ```lm2
 text\utf8\utf8casecmp(input_src1 input_src2)
@@ -42,8 +44,10 @@ Source: [utf8.h:133](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `haystack` | `@const_utf8_int8_t` | — |
+| `needle` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -53,7 +57,7 @@ The position of the utf8 string needle in the utf8 string haystack, case insensi
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8casestr`](../text.lm2#L10190):**
+**Call shape [`utf8casestr`](../text.lm2#L12011):**
 
 ```lm2
 text\utf8\utf8casestr(input_haystack input_needle)
@@ -71,8 +75,10 @@ Source: [utf8.h:238](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -82,7 +88,7 @@ Append the utf8 string src onto the utf8 string dst.
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8cat`](../text.lm2#L10560):**
+**Call shape [`utf8cat`](../text.lm2#L11965):**
 
 ```lm2
 text\utf8\utf8cat(input_dst input_src)
@@ -100,9 +106,11 @@ Source: [utf8.h:138](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.utf8_int8_t` | — |
-| `chr` | `c.utf8_int32_t` | — |
+| `str` | `@utf8_int8_t` | — |
+| `chr` | `utf8_int32_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )
@@ -112,7 +120,7 @@ Write a codepoint to the given string, and return the address to the next place 
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8catcodepoint`](../text.lm2#L10598):**
+**Call shape [`utf8catcodepoint`](../text.lm2#L11952):**
 
 ```lm2
 text\utf8\utf8catcodepoint(input_str input_chr input_n)
@@ -130,8 +138,10 @@ Source: [utf8.h:270](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `chr` | `c.utf8_int32_t` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )
@@ -141,7 +151,7 @@ Find the first match of the utf8 codepoint chr in the utf8 string src.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8chr`](../text.lm2#L10422):**
+**Call shape [`utf8chr`](../text.lm2#L11905):**
 
 ```lm2
 text\utf8\utf8chr(input_src input_chr)
@@ -159,8 +169,10 @@ Source: [utf8.h:142](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -170,7 +182,7 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape [`utf8cmp`](../text.lm2#L10216):**
+**Call shape [`utf8cmp`](../text.lm2#L12037):**
 
 ```lm2
 text\utf8\utf8cmp(input_src1 input_src2)
@@ -188,8 +200,10 @@ Source: [utf8.h:146](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
-| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -199,7 +213,7 @@ Sets out_codepoint to the current utf8 codepoint in str, and returns the address
 
 **Native result:** `utf8_nonnull utf8_int8_t *`.
 
-**Call shape [`utf8codepoint`](../text.lm2#L10513):**
+**Call shape [`utf8codepoint`](../text.lm2#L11782):**
 
 ```lm2
 text\utf8\utf8codepoint(input_str input_out_codepoint)
@@ -217,7 +231,9 @@ Source: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )
@@ -227,7 +243,7 @@ Calculates the size of the next utf8 codepoint in str.
 
 **Native result:** `utf8_nonnull size_t`.
 
-**Call shape [`utf8codepointcalcsize`](../text.lm2#L10276):**
+**Call shape [`utf8codepointcalcsize`](../text.lm2#L12107):**
 
 ```lm2
 text\utf8\utf8codepointcalcsize(input_str)
@@ -245,7 +261,9 @@ Source: [utf8.h:263](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `c.utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
@@ -255,7 +273,7 @@ Returns the size of the given codepoint in bytes.
 
 **Native result:** `size_t`.
 
-**Call shape [`utf8codepointsize`](../text.lm2#L10352):**
+**Call shape [`utf8codepointsize`](../text.lm2#L12186):**
 
 ```lm2
 text\utf8\utf8codepointsize(input_chr)
@@ -273,8 +291,10 @@ Source: [utf8.h:267](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_constexpr14_impl_int`.
 
 ```c
 utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -296,8 +316,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -307,7 +329,7 @@ Copy the utf8 string src onto the memory allocated in dst.
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8cpy`](../text.lm2#L10567):**
+**Call shape [`utf8cpy`](../text.lm2#L11972):**
 
 ```lm2
 text\utf8\utf8cpy(input_dst input_src)
@@ -325,8 +347,10 @@ Source: [utf8.h:151](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `reject` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `reject` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )
@@ -336,7 +360,7 @@ Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8cspn`](../text.lm2#L10242):**
+**Call shape [`utf8cspn`](../text.lm2#L12063):**
 
 ```lm2
 text\utf8\utf8cspn(input_src input_reject)
@@ -354,7 +378,9 @@ Source: [utf8.h:155](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
@@ -364,7 +390,7 @@ Duplicate the utf8 string src by getting its size, malloc'ing a new buffer copyi
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8dup`](../text.lm2#L10253):**
+**Call shape [`utf8dup`](../text.lm2#L12074):**
 
 ```lm2
 text\utf8\utf8dup(input_src)
@@ -382,9 +408,11 @@ Source: [utf8.h:160](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
-| `user_data` | `@c.utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | — |
+| `user_data` | `@utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -394,7 +422,7 @@ Duplicate the utf8 string src by getting its size, calling alloc_func_ptr to cop
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8dup_ex`](../text.lm2#L10384):**
+**Call shape [`utf8dup_ex`](../text.lm2#L11921):**
 
 ```lm2
 text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
@@ -412,7 +440,9 @@ Source: [utf8.h:301](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_constexpr14_impl_utf8_int8_t`.
 
 ```c
 utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
@@ -434,7 +464,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `c.utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
@@ -444,7 +476,7 @@ Returns 1 if the given character is lowercase, or 0 if it is not.
 
 **Native result:** `int`.
 
-**Call shape [`utf8islower`](../text.lm2#L10336):**
+**Call shape [`utf8islower`](../text.lm2#L12170):**
 
 ```lm2
 text\utf8\utf8islower(input_chr)
@@ -462,7 +494,9 @@ Source: [utf8.h:277](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chr` | `c.utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
@@ -472,7 +506,7 @@ Returns 1 if the given character is uppercase, or 0 if it is not.
 
 **Native result:** `int`.
 
-**Call shape [`utf8isupper`](../text.lm2#L10342):**
+**Call shape [`utf8isupper`](../text.lm2#L12176):**
 
 ```lm2
 text\utf8\utf8isupper(input_chr)
@@ -490,7 +524,9 @@ Source: [utf8.h:280](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )
@@ -500,7 +536,7 @@ Number of utf8 codepoints in the utf8 string str, excluding the null terminating
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8len`](../text.lm2#L10286):**
+**Call shape [`utf8len`](../text.lm2#L12117):**
 
 ```lm2
 text\utf8\utf8len(input_str)
@@ -518,7 +554,9 @@ Source: [utf8.h:164](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_weak_void`.
 
 ```c
 utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
@@ -528,7 +566,7 @@ Transform the given string into all lowercase codepoints.
 
 **Native result:** `utf8_nonnull utf8_weak void`.
 
-**Call shape [`utf8lwr`](../text.lm2#L10319):**
+**Call shape [`utf8lwr`](../text.lm2#L12243):**
 
 ```lm2
 text\utf8\utf8lwr(input_str)
@@ -546,7 +584,9 @@ Source: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `c.utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | — |
+
+**LMX result type:** `utf8_int32_t`.
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
@@ -556,7 +596,7 @@ Make a codepoint lower case if possible.
 
 **Native result:** `utf8_int32_t`.
 
-**Call shape [`utf8lwrcodepoint`](../text.lm2#L10362):**
+**Call shape [`utf8lwrcodepoint`](../text.lm2#L12196):**
 
 ```lm2
 text\utf8\utf8lwrcodepoint(input_cp)
@@ -574,8 +614,10 @@ Source: [utf8.h:289](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.utf8_int8_t` | — |
-| `replacement` | `c.lmx_text_paths_utf8_readonly_utf8_int32_t_be9c6dec25` | — |
+| `str` | `@utf8_int8_t` | — |
+| `replacement` | `const_utf8_int32_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_weak_int`.
 
 ```c
 utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )
@@ -585,7 +627,7 @@ Given a null-terminated string, makes the string valid by replacing invalid code
 
 **Native result:** `utf8_nonnull utf8_weak int`.
 
-**Call shape [`utf8makevalid`](../text.lm2#L10581):**
+**Call shape [`utf8makevalid`](../text.lm2#L11935):**
 
 ```lm2
 text\utf8\utf8makevalid(input_str input_replacement)
@@ -603,9 +645,11 @@ Source: [utf8.h:252](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -615,7 +659,7 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape [`utf8ncasecmp`](../text.lm2#L10400):**
+**Call shape [`utf8ncasecmp`](../text.lm2#L11819):**
 
 ```lm2
 text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
@@ -633,9 +677,11 @@ Source: [utf8.h:172](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -645,7 +691,7 @@ Append the utf8 string src onto the utf8 string dst, writing at most n+1 bytes. 
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8ncat`](../text.lm2#L10537):**
+**Call shape [`utf8ncat`](../text.lm2#L11988):**
 
 ```lm2
 text\utf8\utf8ncat(input_dst input_src input_n)
@@ -663,9 +709,11 @@ Source: [utf8.h:178](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -675,7 +723,7 @@ Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 
 
 **Native result:** `utf8_nonnull utf8_pure int`.
 
-**Call shape [`utf8ncmp`](../text.lm2#L10409):**
+**Call shape [`utf8ncmp`](../text.lm2#L11828):**
 
 ```lm2
 text\utf8\utf8ncmp(input_src1 input_src2 input_n)
@@ -693,9 +741,11 @@ Source: [utf8.h:185](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -705,7 +755,7 @@ Copy the utf8 string src onto the memory allocated in dst. Copies at most n byte
 
 **Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8ncpy`](../text.lm2#L10547):**
+**Call shape [`utf8ncpy`](../text.lm2#L11998):**
 
 ```lm2
 text\utf8\utf8ncpy(input_dst input_src input_n)
@@ -723,8 +773,10 @@ Source: [utf8.h:191](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
@@ -736,7 +788,7 @@ Returns a new string if successful, 0 otherwise
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8ndup`](../text.lm2#L10449):**
+**Call shape [`utf8ndup`](../text.lm2#L11842):**
 
 ```lm2
 text\utf8\utf8ndup(input_src input_n)
@@ -754,10 +806,12 @@ Source: [utf8.h:201](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
-| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
-| `user_data` | `@c.utf8_int8_t` | — |
+| `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | — |
+| `user_data` | `@utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -769,7 +823,7 @@ Returns a new string if successful, 0 otherwise.
 
 **Native result:** `utf8_weak utf8_int8_t *`.
 
-**Call shape [`utf8ndup_ex`](../text.lm2#L10499):**
+**Call shape [`utf8ndup_ex`](../text.lm2#L11892):**
 
 ```lm2
 text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
@@ -787,8 +841,10 @@ Source: [utf8.h:309](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )
@@ -798,7 +854,7 @@ Similar to utf8len, except that only at most n bytes of src are looked.
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8nlen`](../text.lm2#L10461):**
+**Call shape [`utf8nlen`](../text.lm2#L11866):**
 
 ```lm2
 text\utf8\utf8nlen(input_str input_n)
@@ -816,8 +872,10 @@ Source: [utf8.h:168](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )
@@ -827,7 +885,7 @@ Similar to utf8size, except that only at most n bytes of src are looked and the 
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8nsize_lazy`](../text.lm2#L10469):**
+**Call shape [`utf8nsize_lazy`](../text.lm2#L11874):**
 
 ```lm2
 text\utf8\utf8nsize_lazy(input_str input_n)
@@ -845,8 +903,10 @@ Source: [utf8.h:224](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )
@@ -856,7 +916,7 @@ Similar to utf8valid, except that only at most n bytes of src are looked.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8nvalid`](../text.lm2#L10481):**
+**Call shape [`utf8nvalid`](../text.lm2#L11854):**
 
 ```lm2
 text\utf8\utf8nvalid(input_str input_n)
@@ -874,8 +934,10 @@ Source: [utf8.h:248](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+| `accept` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )
@@ -885,7 +947,7 @@ Locates the first occurrence in the utf8 string str of any byte in the utf8 stri
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8pbrk`](../text.lm2#L10266):**
+**Call shape [`utf8pbrk`](../text.lm2#L12087):**
 
 ```lm2
 text\utf8\utf8pbrk(input_str input_accept)
@@ -903,8 +965,10 @@ Source: [utf8.h:207](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
 | `chr` | `int` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )
@@ -914,7 +978,7 @@ Find the last match of the utf8 codepoint chr in the utf8 string src.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8rchr`](../text.lm2#L10435):**
+**Call shape [`utf8rchr`](../text.lm2#L11803):**
 
 ```lm2
 text\utf8\utf8rchr(input_src input_chr)
@@ -932,8 +996,10 @@ Source: [utf8.h:212](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
-| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -943,7 +1009,7 @@ Sets out_codepoint to the current utf8 codepoint in str, and returns the address
 
 **Native result:** `utf8_nonnull utf8_int8_t *`.
 
-**Call shape [`utf8rcodepoint`](../text.lm2#L10521):**
+**Call shape [`utf8rcodepoint`](../text.lm2#L11790):**
 
 ```lm2
 text\utf8\utf8rcodepoint(input_str input_out_codepoint)
@@ -961,7 +1027,9 @@ Source: [utf8.h:295](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )
@@ -971,7 +1039,7 @@ Number of bytes in the utf8 string str, including the null terminating byte.
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8size`](../text.lm2#L10292):**
+**Call shape [`utf8size`](../text.lm2#L12123):**
 
 ```lm2
 text\utf8\utf8size(input_str)
@@ -989,7 +1057,9 @@ Source: [utf8.h:216](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )
@@ -999,7 +1069,7 @@ Similar to utf8size, except that the null terminating byte is excluded.
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8size_lazy`](../text.lm2#L10298):**
+**Call shape [`utf8size_lazy`](../text.lm2#L12129):**
 
 ```lm2
 text\utf8\utf8size_lazy(input_str)
@@ -1017,8 +1087,10 @@ Source: [utf8.h:220](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `accept` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )
@@ -1028,7 +1100,7 @@ Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 
 
 **Native result:** `utf8_nonnull utf8_pure size_t`.
 
-**Call shape [`utf8spn`](../text.lm2#L10229):**
+**Call shape [`utf8spn`](../text.lm2#L12050):**
 
 ```lm2
 text\utf8\utf8spn(input_src input_accept)
@@ -1046,8 +1118,10 @@ Source: [utf8.h:229](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `haystack` | `@const_utf8_int8_t` | — |
+| `needle` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -1057,7 +1131,7 @@ The position of the utf8 string needle in the utf8 string haystack.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8str`](../text.lm2#L10197):**
+**Call shape [`utf8str`](../text.lm2#L12018):**
 
 ```lm2
 text\utf8\utf8str(input_haystack input_needle)
@@ -1075,7 +1149,9 @@ Source: [utf8.h:234](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+
+**LMX result type:** `utf8_nonnull_utf8_weak_void`.
 
 ```c
 utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
@@ -1085,7 +1161,7 @@ Transform the given string into all uppercase codepoints.
 
 **Native result:** `utf8_nonnull utf8_weak void`.
 
-**Call shape [`utf8upr`](../text.lm2#L10325):**
+**Call shape [`utf8upr`](../text.lm2#L12249):**
 
 ```lm2
 text\utf8\utf8upr(input_str)
@@ -1103,7 +1179,9 @@ Source: [utf8.h:286](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cp` | `c.utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | — |
+
+**LMX result type:** `utf8_int32_t`.
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
@@ -1113,7 +1191,7 @@ Make a codepoint upper case if possible.
 
 **Native result:** `utf8_int32_t`.
 
-**Call shape [`utf8uprcodepoint`](../text.lm2#L10368):**
+**Call shape [`utf8uprcodepoint`](../text.lm2#L12202):**
 
 ```lm2
 text\utf8\utf8uprcodepoint(input_cp)
@@ -1131,7 +1209,9 @@ Source: [utf8.h:292](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**LMX result type:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )
@@ -1141,7 +1221,7 @@ Return 0 on success, or the position of the invalid utf8 codepoint on failure.
 
 **Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Call shape [`utf8valid`](../text.lm2#L10308):**
+**Call shape [`utf8valid`](../text.lm2#L12097):**
 
 ```lm2
 text\utf8\utf8valid(input_str)

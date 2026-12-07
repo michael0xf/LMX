@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `destination` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `destination` | `H3Index` | — |
 | `out` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
@@ -23,7 +25,7 @@ H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`areNeighborCells`](../geo.lm2#L2484):**
+**Call shape [`areNeighborCells`](../geo.lm2#L2867):**
 
 ```lm2
 geo\h3\areNeighborCells(input_origin input_destination input_out)
@@ -43,8 +45,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `out` | `@double` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellAreaKm2 ( H3Index h , double * out )
@@ -52,7 +56,7 @@ H3Error cellAreaKm2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaKm2`](../geo.lm2#L2826):**
+**Call shape [`cellAreaKm2`](../geo.lm2#L3252):**
 
 ```lm2
 geo\h3\cellAreaKm2(input_h input_out)
@@ -72,8 +76,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `out` | `@double` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellAreaM2 ( H3Index h , double * out )
@@ -81,7 +87,7 @@ H3Error cellAreaM2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaM2`](../geo.lm2#L2832):**
+**Call shape [`cellAreaM2`](../geo.lm2#L3258):**
 
 ```lm2
 geo\h3\cellAreaM2(input_h input_out)
@@ -101,8 +107,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `out` | `@double` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellAreaRads2 ( H3Index h , double * out )
@@ -110,7 +118,7 @@ H3Error cellAreaRads2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaRads2`](../geo.lm2#L2838):**
+**Call shape [`cellAreaRads2`](../geo.lm2#L3264):**
 
 ```lm2
 geo\h3\cellAreaRads2(input_h input_out)
@@ -130,8 +138,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
-| `gp` | `@c.CellBoundary` | — |
+| `h3` | `H3Index` | — |
+| `gp` | `@CellBoundary` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToBoundary ( H3Index h3 , CellBoundary * gp )
@@ -159,7 +169,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`cellToBoundary`](../geo.lm2#L2683):**
+**Call shape [`cellToBoundary`](../geo.lm2#L3093):**
 
 ```lm2
 geo\h3\cellToBoundary(input_h3 input_gp)
@@ -179,9 +189,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `child` | `@c.H3Index` | — |
+| `child` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
@@ -189,7 +201,7 @@ H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToCenterChild`](../geo.lm2#L2514):**
+**Call shape [`cellToCenterChild`](../geo.lm2#L2924):**
 
 ```lm2
 geo\h3\cellToCenterChild(input_h input_childRes input_child)
@@ -209,9 +221,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `c.H3Index` | — |
+| `child` | `H3Index` | — |
 | `parentRes` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
@@ -219,7 +233,7 @@ H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildPos`](../geo.lm2#L2633):**
+**Call shape [`cellToChildPos`](../geo.lm2#L3057):**
 
 ```lm2
 geo\h3\cellToChildPos(input_child input_parentRes input_out)
@@ -239,9 +253,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `children` | `@c.H3Index` | — |
+| `children` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
@@ -249,7 +265,7 @@ H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildren`](../geo.lm2#L2527):**
+**Call shape [`cellToChildren`](../geo.lm2#L2937):**
 
 ```lm2
 geo\h3\cellToChildren(input_h input_childRes input_children)
@@ -269,9 +285,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
@@ -279,7 +297,7 @@ H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildrenSize`](../geo.lm2#L2646):**
+**Call shape [`cellToChildrenSize`](../geo.lm2#L3070):**
 
 ```lm2
 geo\h3\cellToChildrenSize(input_h input_childRes input_out)
@@ -299,8 +317,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
-| `g` | `@c.LatLng` | — |
+| `h3` | `H3Index` | — |
+| `g` | `@LatLng` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToLatLng ( H3Index h3 , LatLng * g )
@@ -327,7 +347,7 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`cellToLatLng`](../geo.lm2#L2766):**
+**Call shape [`cellToLatLng`](../geo.lm2#L3176):**
 
 ```lm2
 geo\h3\cellToLatLng(input_h3 input_g)
@@ -347,10 +367,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `h3` | `c.H3Index` | — |
-| `mode` | `c.uint32_t` | — |
-| `out` | `@c.CoordIJ` | — |
+| `origin` | `H3Index` | — |
+| `h3` | `H3Index` | — |
+| `mode` | `uint32_t` | — |
+| `out` | `@CoordIJ` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * out )
@@ -358,7 +380,7 @@ H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * 
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToLocalIj`](../geo.lm2#L2416):**
+**Call shape [`cellToLocalIj`](../geo.lm2#L2910):**
 
 ```lm2
 geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
@@ -378,9 +400,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `parentRes` | `int` | — |
-| `parent` | `@c.H3Index` | — |
+| `parent` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
@@ -388,7 +412,7 @@ H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToParent`](../geo.lm2#L2540):**
+**Call shape [`cellToParent`](../geo.lm2#L2950):**
 
 ```lm2
 geo\h3\cellToParent(input_h input_parentRes input_parent)
@@ -408,9 +432,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `vertexNum` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
@@ -418,7 +444,7 @@ H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToVertex`](../geo.lm2#L2587):**
+**Call shape [`cellToVertex`](../geo.lm2#L2997):**
 
 ```lm2
 geo\h3\cellToVertex(input_origin input_vertexNum input_out)
@@ -438,8 +464,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `vertexes` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `vertexes` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
@@ -447,7 +475,7 @@ H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToVertexes`](../geo.lm2#L2740):**
+**Call shape [`cellToVertexes`](../geo.lm2#L3150):**
 
 ```lm2
 geo\h3\cellToVertexes(input_origin input_vertexes)
@@ -467,9 +495,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `destination` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `destination` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellsToDirectedEdge ( H3Index origin , H3Index destination , H3Index * out )
@@ -497,7 +527,7 @@ int main(int argc, char *argv[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`cellsToDirectedEdge`](../geo.lm2#L2430):**
+**Call shape [`cellsToDirectedEdge`](../geo.lm2#L2840):**
 
 ```lm2
 geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
@@ -517,9 +547,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3Set` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `numHexes` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
-| `out` | `@c.LinkedGeoPolygon` | — |
+| `h3Set` | `@const_H3Index` | — |
+| `numHexes` | `const_int` | — |
+| `out` | `@LinkedGeoPolygon` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes , LinkedGeoPolygon * out )
@@ -527,7 +559,7 @@ H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes ,
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellsToLinkedMultiPolygon`](../geo.lm2#L2967):**
+**Call shape [`cellsToLinkedMultiPolygon`](../geo.lm2#L3526):**
 
 ```lm2
 geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
@@ -547,10 +579,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `childPos` | `c.int64_t` | — |
-| `parent` | `c.H3Index` | — |
+| `childPos` | `int64_t` | — |
+| `parent` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `child` | `@c.H3Index` | — |
+| `child` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3Index * child )
@@ -558,7 +592,7 @@ H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3In
 
 **Native result:** `H3Error`.
 
-**Call shape [`childPosToCell`](../geo.lm2#L2872):**
+**Call shape [`childPosToCell`](../geo.lm2#L3310):**
 
 ```lm2
 geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
@@ -578,9 +612,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3Set` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `compactedSet` | `@c.H3Index` | — |
-| `numHexes` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
+| `h3Set` | `@const_H3Index` | — |
+| `compactedSet` | `@H3Index` | — |
+| `numHexes` | `const_int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error compactCells ( const H3Index * h3Set , H3Index * compactedSet , const int64_t numHexes )
@@ -608,7 +644,7 @@ for (int i = 0; i < inputSize; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`compactCells`](../geo.lm2#L2999):**
+**Call shape [`compactCells`](../geo.lm2#L3540):**
 
 ```lm2
 geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
@@ -630,8 +666,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `res` | `int` | — |
 | `baseCellNumber` | `int` | — |
-| `digits` | `c.lmx_geospatial_h3_readonly_int_097c4df644` | — |
-| `out` | `@c.H3Index` | — |
+| `digits` | `const_int_ptr` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3Index * out )
@@ -639,7 +677,7 @@ H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3In
 
 **Native result:** `H3Error`.
 
-**Call shape [`constructCell`](../geo.lm2#L3041):**
+**Call shape [`constructCell`](../geo.lm2#L3326):**
 
 ```lm2
 geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
@@ -660,6 +698,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `degrees` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double degsToRads ( double degrees )
@@ -687,7 +727,7 @@ int main(int argc, char *argv[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`degsToRads`](../geo.lm2#L2391):**
+**Call shape [`degsToRads`](../geo.lm2#L2817):**
 
 ```lm2
 geo\h3\degsToRads(input_degrees)
@@ -707,7 +747,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `c.H3Error` | — |
+| `err` | `H3Error` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * describeH3Error ( H3Error err )
@@ -715,7 +757,7 @@ const char * describeH3Error ( H3Error err )
 
 **Native result:** `const char *`.
 
-**Call shape [`describeH3Error`](../geo.lm2#L2304):**
+**Call shape [`describeH3Error`](../geo.lm2#L2684):**
 
 ```lm2
 geo\h3\describeH3Error(input_err)
@@ -735,7 +777,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `polygon` | `@c.LinkedGeoPolygon` | — |
+| `polygon` | `@LinkedGeoPolygon` | — |
 
 ```c
 void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
@@ -743,7 +785,7 @@ void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 
 **Native result:** `void`.
 
-**Call shape [`destroyLinkedMultiPolygon`](../geo.lm2#L3161):**
+**Call shape [`destroyLinkedMultiPolygon`](../geo.lm2#L3587):**
 
 ```lm2
 geo\h3\destroyLinkedMultiPolygon(input_polygon)
@@ -763,8 +805,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `gb` | `@c.CellBoundary` | — |
+| `edge` | `H3Index` | — |
+| `gb` | `@CellBoundary` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error directedEdgeToBoundary ( H3Index edge , CellBoundary * gb )
@@ -792,7 +836,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`directedEdgeToBoundary`](../geo.lm2#L2672):**
+**Call shape [`directedEdgeToBoundary`](../geo.lm2#L3082):**
 
 ```lm2
 geo\h3\directedEdgeToBoundary(input_edge input_gb)
@@ -812,8 +856,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `originDestination` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `originDestination` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
@@ -821,7 +867,7 @@ H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 
 **Native result:** `H3Error`.
 
-**Call shape [`directedEdgeToCells`](../geo.lm2#L2695):**
+**Call shape [`directedEdgeToCells`](../geo.lm2#L3105):**
 
 ```lm2
 geo\h3\directedEdgeToCells(input_edge input_originDestination)
@@ -841,8 +887,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
 | `length` | `@double` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error edgeLengthKm ( H3Index edge , double * length )
@@ -850,7 +898,7 @@ H3Error edgeLengthKm ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthKm`](../geo.lm2#L2803):**
+**Call shape [`edgeLengthKm`](../geo.lm2#L3229):**
 
 ```lm2
 geo\h3\edgeLengthKm(input_edge input_length)
@@ -870,8 +918,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
 | `length` | `@double` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error edgeLengthM ( H3Index edge , double * length )
@@ -879,7 +929,7 @@ H3Error edgeLengthM ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthM`](../geo.lm2#L2809):**
+**Call shape [`edgeLengthM`](../geo.lm2#L3235):**
 
 ```lm2
 geo\h3\edgeLengthM(input_edge input_length)
@@ -899,8 +949,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
 | `length` | `@double` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error edgeLengthRads ( H3Index edge , double * length )
@@ -908,7 +960,7 @@ H3Error edgeLengthRads ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthRads`](../geo.lm2#L2815):**
+**Call shape [`edgeLengthRads`](../geo.lm2#L3241):**
 
 ```lm2
 geo\h3\edgeLengthRads(input_edge input_length)
@@ -928,9 +980,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `v1` | `@c.H3Index` | — |
-| `v2` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `v1` | `@H3Index` | — |
+| `v2` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
@@ -938,7 +992,7 @@ H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeToVertexes`](../geo.lm2#L2754):**
+**Call shape [`edgeToVertexes`](../geo.lm2#L3164):**
 
 ```lm2
 geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
@@ -958,7 +1012,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int getBaseCellNumber ( H3Index h )
@@ -966,7 +1022,7 @@ int getBaseCellNumber ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`getBaseCellNumber`](../geo.lm2#L2323):**
+**Call shape [`getBaseCellNumber`](../geo.lm2#L2713):**
 
 ```lm2
 geo\h3\getBaseCellNumber(input_h)
@@ -986,8 +1042,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
@@ -995,7 +1053,7 @@ H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getDirectedEdgeDestination`](../geo.lm2#L2706):**
+**Call shape [`getDirectedEdgeDestination`](../geo.lm2#L3116):**
 
 ```lm2
 geo\h3\getDirectedEdgeDestination(input_edge input_out)
@@ -1015,8 +1073,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
@@ -1024,7 +1084,7 @@ H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getDirectedEdgeOrigin`](../geo.lm2#L2712):**
+**Call shape [`getDirectedEdgeOrigin`](../geo.lm2#L3122):**
 
 ```lm2
 geo\h3\getDirectedEdgeOrigin(input_edge input_out)
@@ -1047,13 +1107,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**LMX result type:** `H3Error`.
+
 ```c
 H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 ```
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonAreaAvgKm2`](../geo.lm2#L3094):**
+**Call shape [`getHexagonAreaAvgKm2`](../geo.lm2#L3350):**
 
 ```lm2
 geo\h3\getHexagonAreaAvgKm2(input_res input_out)
@@ -1076,13 +1138,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**LMX result type:** `H3Error`.
+
 ```c
 H3Error getHexagonAreaAvgM2 ( int res , double * out )
 ```
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonAreaAvgM2`](../geo.lm2#L3100):**
+**Call shape [`getHexagonAreaAvgM2`](../geo.lm2#L3356):**
 
 ```lm2
 geo\h3\getHexagonAreaAvgM2(input_res input_out)
@@ -1105,13 +1169,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**LMX result type:** `H3Error`.
+
 ```c
 H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 ```
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3106):**
+**Call shape [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3362):**
 
 ```lm2
 geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
@@ -1134,13 +1200,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**LMX result type:** `H3Error`.
+
 ```c
 H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 ```
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3112):**
+**Call shape [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3368):**
 
 ```lm2
 geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
@@ -1160,8 +1228,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
+| `h3` | `H3Index` | — |
 | `out` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getIcosahedronFaces ( H3Index h3 , int * out )
@@ -1169,7 +1239,7 @@ H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getIcosahedronFaces`](../geo.lm2#L2850):**
+**Call shape [`getIcosahedronFaces`](../geo.lm2#L3276):**
 
 ```lm2
 geo\h3\getIcosahedronFaces(input_h3 input_out)
@@ -1189,9 +1259,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `res` | `int` | — |
 | `out` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getIndexDigit ( H3Index h , int res , int * out )
@@ -1199,7 +1271,7 @@ H3Error getIndexDigit ( H3Index h , int res , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getIndexDigit`](../geo.lm2#L2660):**
+**Call shape [`getIndexDigit`](../geo.lm2#L3043):**
 
 ```lm2
 geo\h3\getIndexDigit(input_h input_res input_out)
@@ -1220,7 +1292,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getNumCells ( int res , int64_t * out )
@@ -1228,7 +1302,7 @@ H3Error getNumCells ( int res , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getNumCells`](../geo.lm2#L3082):**
+**Call shape [`getNumCells`](../geo.lm2#L3397):**
 
 ```lm2
 geo\h3\getNumCells(input_res input_out)
@@ -1249,7 +1323,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getPentagons ( int res , H3Index * out )
@@ -1257,7 +1333,7 @@ H3Error getPentagons ( int res , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getPentagons`](../geo.lm2#L3053):**
+**Call shape [`getPentagons`](../geo.lm2#L3338):**
 
 ```lm2
 geo\h3\getPentagons(input_res input_out)
@@ -1277,7 +1353,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error getRes0Cells ( H3Index * out )
@@ -1285,7 +1363,7 @@ H3Error getRes0Cells ( H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getRes0Cells`](../geo.lm2#L3152):**
+**Call shape [`getRes0Cells`](../geo.lm2#L3578):**
 
 ```lm2
 geo\h3\getRes0Cells(input_out)
@@ -1305,7 +1383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int getResolution ( H3Index h )
@@ -1313,7 +1393,7 @@ int getResolution ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`getResolution`](../geo.lm2#L2328):**
+**Call shape [`getResolution`](../geo.lm2#L2718):**
 
 ```lm2
 geo\h3\getResolution(input_h)
@@ -1333,8 +1413,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
-| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `a` | `@const_LatLng` | — |
+| `b` | `@const_LatLng` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
@@ -1342,7 +1424,7 @@ double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceKm`](../geo.lm2#L2369):**
+**Call shape [`greatCircleDistanceKm`](../geo.lm2#L3599):**
 
 ```lm2
 geo\h3\greatCircleDistanceKm(input_a input_b)
@@ -1362,8 +1444,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
-| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `a` | `@const_LatLng` | — |
+| `b` | `@const_LatLng` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
@@ -1371,7 +1455,7 @@ double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceM`](../geo.lm2#L2375):**
+**Call shape [`greatCircleDistanceM`](../geo.lm2#L3605):**
 
 ```lm2
 geo\h3\greatCircleDistanceM(input_a input_b)
@@ -1391,8 +1475,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
-| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `a` | `@const_LatLng` | — |
+| `b` | `@const_LatLng` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
@@ -1400,7 +1486,7 @@ double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceRads`](../geo.lm2#L2381):**
+**Call shape [`greatCircleDistanceRads`](../geo.lm2#L3611):**
 
 ```lm2
 geo\h3\greatCircleDistanceRads(input_a input_b)
@@ -1420,9 +1506,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDisk ( H3Index origin , int k , H3Index * out )
@@ -1450,7 +1538,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`gridDisk`](../geo.lm2#L2553):**
+**Call shape [`gridDisk`](../geo.lm2#L2963):**
 
 ```lm2
 geo\h3\gridDisk(input_origin input_k input_out)
@@ -1470,10 +1558,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
 | `distances` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * distances )
@@ -1481,7 +1571,7 @@ H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * dista
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistances`](../geo.lm2#L2603):**
+**Call shape [`gridDiskDistances`](../geo.lm2#L3013):**
 
 ```lm2
 geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
@@ -1501,10 +1591,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
 | `distances` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * distances )
@@ -1512,7 +1604,7 @@ H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * d
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistancesSafe`](../geo.lm2#L2611):**
+**Call shape [`gridDiskDistancesSafe`](../geo.lm2#L3021):**
 
 ```lm2
 geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
@@ -1532,10 +1624,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
 | `distances` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int * distances )
@@ -1543,7 +1637,7 @@ H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int *
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistancesUnsafe`](../geo.lm2#L2619):**
+**Call shape [`gridDiskDistancesUnsafe`](../geo.lm2#L3029):**
 
 ```lm2
 geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
@@ -1563,9 +1657,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
@@ -1573,7 +1669,7 @@ H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskUnsafe`](../geo.lm2#L2560):**
+**Call shape [`gridDiskUnsafe`](../geo.lm2#L2970):**
 
 ```lm2
 geo\h3\gridDiskUnsafe(input_origin input_k input_out)
@@ -1593,10 +1689,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3Set` | `@c.H3Index` | — |
+| `h3Set` | `@H3Index` | — |
 | `length` | `int` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
@@ -1604,7 +1702,7 @@ H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDisksUnsafe`](../geo.lm2#L3128):**
+**Call shape [`gridDisksUnsafe`](../geo.lm2#L3413):**
 
 ```lm2
 geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
@@ -1624,9 +1722,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `h3` | `c.H3Index` | — |
-| `distance` | `@c.int64_t` | — |
+| `origin` | `H3Index` | — |
+| `h3` | `H3Index` | — |
+| `distance` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridDistance ( H3Index origin , H3Index h3 , int64_t * distance )
@@ -1654,7 +1754,7 @@ printf(
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`gridDistance`](../geo.lm2#L2457):**
+**Call shape [`gridDistance`](../geo.lm2#L2881):**
 
 ```lm2
 geo\h3\gridDistance(input_origin input_h3 input_distance)
@@ -1674,9 +1774,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.H3Index` | — |
-| `end` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `start` | `H3Index` | — |
+| `end` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
@@ -1684,7 +1786,7 @@ H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridPathCells`](../geo.lm2#L2443):**
+**Call shape [`gridPathCells`](../geo.lm2#L2853):**
 
 ```lm2
 geo\h3\gridPathCells(input_start input_end input_out)
@@ -1704,9 +1806,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.H3Index` | — |
-| `end` | `c.H3Index` | — |
-| `size` | `@c.int64_t` | — |
+| `start` | `H3Index` | — |
+| `end` | `H3Index` | — |
+| `size` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
@@ -1714,7 +1818,7 @@ H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridPathCellsSize`](../geo.lm2#L2470):**
+**Call shape [`gridPathCellsSize`](../geo.lm2#L2894):**
 
 ```lm2
 geo\h3\gridPathCellsSize(input_start input_end input_size)
@@ -1734,9 +1838,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridRing ( H3Index origin , int k , H3Index * out )
@@ -1744,7 +1850,7 @@ H3Error gridRing ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridRing`](../geo.lm2#L2567):**
+**Call shape [`gridRing`](../geo.lm2#L2977):**
 
 ```lm2
 geo\h3\gridRing(input_origin input_k input_out)
@@ -1764,9 +1870,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
@@ -1774,7 +1882,7 @@ H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridRingUnsafe`](../geo.lm2#L2574):**
+**Call shape [`gridRingUnsafe`](../geo.lm2#L2984):**
 
 ```lm2
 geo\h3\gridRingUnsafe(input_origin input_k input_out)
@@ -1794,9 +1902,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `str` | `@char` | — |
 | `sz` | `size_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error h3ToString ( H3Index h , char * str , size_t sz )
@@ -1804,7 +1914,7 @@ H3Error h3ToString ( H3Index h , char * str , size_t sz )
 
 **Native result:** `H3Error`.
 
-**Call shape [`h3ToString`](../geo.lm2#L2791):**
+**Call shape [`h3ToString`](../geo.lm2#L3201):**
 
 ```lm2
 geo\h3\h3ToString(input_h input_str input_sz)
@@ -1824,7 +1934,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int isPentagon ( H3Index h )
@@ -1832,7 +1944,7 @@ int isPentagon ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isPentagon`](../geo.lm2#L2333):**
+**Call shape [`isPentagon`](../geo.lm2#L2723):**
 
 ```lm2
 geo\h3\isPentagon(input_h)
@@ -1852,7 +1964,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int isResClassIII ( H3Index h )
@@ -1860,7 +1974,7 @@ int isResClassIII ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isResClassIII`](../geo.lm2#L2338):**
+**Call shape [`isResClassIII`](../geo.lm2#L2728):**
 
 ```lm2
 geo\h3\isResClassIII(input_h)
@@ -1880,7 +1994,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int isValidCell ( H3Index h )
@@ -1888,7 +2004,7 @@ int isValidCell ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isValidCell`](../geo.lm2#L2343):**
+**Call shape [`isValidCell`](../geo.lm2#L2733):**
 
 ```lm2
 geo\h3\isValidCell(input_h)
@@ -1908,7 +2024,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int isValidDirectedEdge ( H3Index edge )
@@ -1916,7 +2034,7 @@ int isValidDirectedEdge ( H3Index edge )
 
 **Native result:** `int`.
 
-**Call shape [`isValidDirectedEdge`](../geo.lm2#L2314):**
+**Call shape [`isValidDirectedEdge`](../geo.lm2#L2704):**
 
 ```lm2
 geo\h3\isValidDirectedEdge(input_edge)
@@ -1936,7 +2054,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int isValidIndex ( H3Index h )
@@ -1944,7 +2064,7 @@ int isValidIndex ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isValidIndex`](../geo.lm2#L2348):**
+**Call shape [`isValidIndex`](../geo.lm2#L2738):**
 
 ```lm2
 geo\h3\isValidIndex(input_h)
@@ -1964,7 +2084,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vertex` | `c.H3Index` | — |
+| `vertex` | `H3Index` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int isValidVertex ( H3Index vertex )
@@ -1972,7 +2094,7 @@ int isValidVertex ( H3Index vertex )
 
 **Native result:** `int`.
 
-**Call shape [`isValidVertex`](../geo.lm2#L2357):**
+**Call shape [`isValidVertex`](../geo.lm2#L2747):**
 
 ```lm2
 geo\h3\isValidVertex(input_vertex)
@@ -1992,9 +2114,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `g` | `@const_LatLng` | — |
 | `res` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error latLngToCell ( const LatLng * g , int res , H3Index * out )
@@ -2022,7 +2146,7 @@ CellBoundary boundary;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`latLngToCell`](../geo.lm2#L3013):**
+**Call shape [`latLngToCell`](../geo.lm2#L3554):**
 
 ```lm2
 geo\h3\latLngToCell(input_g input_res input_out)
@@ -2042,10 +2166,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `ij` | `c.lmx_geospatial_h3_readonly_CoordIJ_0ce685c46e` | — |
-| `mode` | `c.uint32_t` | — |
-| `out` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `ij` | `@const_CoordIJ` | — |
+| `mode` | `uint32_t` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3Index * out )
@@ -2053,7 +2179,7 @@ H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3
 
 **Native result:** `H3Error`.
 
-**Call shape [`localIjToCell`](../geo.lm2#L2500):**
+**Call shape [`localIjToCell`](../geo.lm2#L3217):**
 
 ```lm2
 geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
@@ -2073,8 +2199,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
+| `h3` | `H3Index` | — |
 | `out` | `@int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error maxFaceCount ( H3Index h3 , int * out )
@@ -2082,7 +2210,7 @@ H3Error maxFaceCount ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxFaceCount`](../geo.lm2#L2856):**
+**Call shape [`maxFaceCount`](../geo.lm2#L3282):**
 
 ```lm2
 geo\h3\maxFaceCount(input_h3 input_out)
@@ -2103,7 +2231,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `k` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error maxGridDiskSize ( int k , int64_t * out )
@@ -2131,7 +2261,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`maxGridDiskSize`](../geo.lm2#L3065):**
+**Call shape [`maxGridDiskSize`](../geo.lm2#L3380):**
 
 ```lm2
 geo\h3\maxGridDiskSize(input_k input_out)
@@ -2152,7 +2282,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `k` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error maxGridRingSize ( int k , int64_t * out )
@@ -2160,7 +2292,7 @@ H3Error maxGridRingSize ( int k , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxGridRingSize`](../geo.lm2#L3071):**
+**Call shape [`maxGridRingSize`](../geo.lm2#L3386):**
 
 ```lm2
 geo\h3\maxGridRingSize(input_k input_out)
@@ -2180,10 +2312,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `geoPolygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `geoPolygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `out` | `@c.int64_t` | — |
+| `flags` | `uint32_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32_t flags , int64_t * out )
@@ -2191,7 +2325,7 @@ H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxPolygonToCellsSize`](../geo.lm2#L2904):**
+**Call shape [`maxPolygonToCellsSize`](../geo.lm2#L3463):**
 
 ```lm2
 geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
@@ -2211,10 +2345,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `polygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `polygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `out` | `@c.int64_t` | — |
+| `flags` | `uint32_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t * out )
@@ -2222,7 +2358,7 @@ H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L2919):**
+**Call shape [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3478):**
 
 ```lm2
 geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
@@ -2242,8 +2378,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `edges` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `edges` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
@@ -2251,7 +2389,7 @@ H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 
 **Native result:** `H3Error`.
 
-**Call shape [`originToDirectedEdges`](../geo.lm2#L2729):**
+**Call shape [`originToDirectedEdges`](../geo.lm2#L3139):**
 
 ```lm2
 geo\h3\originToDirectedEdges(input_origin input_edges)
@@ -2271,13 +2409,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int pentagonCount ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`pentagonCount`](../geo.lm2#L3137):**
+**Call shape [`pentagonCount`](../geo.lm2#L3563):**
 
 ```lm2
 geo\h3\pentagonCount()
@@ -2297,10 +2437,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `geoPolygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `geoPolygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `out` | `@c.H3Index` | — |
+| `flags` | `uint32_t` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flags , H3Index * out )
@@ -2308,7 +2450,7 @@ H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flag
 
 **Native result:** `H3Error`.
 
-**Call shape [`polygonToCells`](../geo.lm2#L2888):**
+**Call shape [`polygonToCells`](../geo.lm2#L3447):**
 
 ```lm2
 geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
@@ -2328,11 +2470,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `polygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `polygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `size` | `c.int64_t` | — |
-| `out` | `@c.H3Index` | — |
+| `flags` | `uint32_t` | — |
+| `size` | `int64_t` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t size , H3Index * out )
@@ -2340,7 +2484,7 @@ H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint
 
 **Native result:** `H3Error`.
 
-**Call shape [`polygonToCellsExperimental`](../geo.lm2#L2937):**
+**Call shape [`polygonToCellsExperimental`](../geo.lm2#L3431):**
 
 ```lm2
 geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
@@ -2361,6 +2505,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `radians` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double radsToDegs ( double radians )
@@ -2388,7 +2534,7 @@ double radsToDegs ( double radians )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`radsToDegs`](../geo.lm2#L2400):**
+**Call shape [`radsToDegs`](../geo.lm2#L2826):**
 
 ```lm2
 geo\h3\radsToDegs(input_radians)
@@ -2408,13 +2554,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int res0CellCount ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`res0CellCount`](../geo.lm2#L3142):**
+**Call shape [`res0CellCount`](../geo.lm2#L3568):**
 
 ```lm2
 geo\h3\res0CellCount()
@@ -2434,8 +2582,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
@@ -2443,7 +2593,7 @@ H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`reverseDirectedEdge`](../geo.lm2#L2718):**
+**Call shape [`reverseDirectedEdge`](../geo.lm2#L3128):**
 
 ```lm2
 geo\h3\reverseDirectedEdge(input_edge input_out)
@@ -2463,8 +2613,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_geospatial_h3_readonly_char_0d079e5d7c` | — |
-| `out` | `@c.H3Index` | — |
+| `str` | `const_char_ptr` | — |
+| `out` | `@H3Index` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error stringToH3 ( const char * str , H3Index * out )
@@ -2492,7 +2644,7 @@ int main(int argc, char *argv[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`stringToH3`](../geo.lm2#L3025):**
+**Call shape [`stringToH3`](../geo.lm2#L3294):**
 
 ```lm2
 geo\h3\stringToH3(input_str input_out)
@@ -2512,11 +2664,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compactedSet` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `numCompacted` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
-| `outSet` | `@c.H3Index` | — |
-| `numOut` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
-| `res` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
+| `compactedSet` | `@const_H3Index` | — |
+| `numCompacted` | `const_int64_t` | — |
+| `outSet` | `@H3Index` | — |
+| `numOut` | `const_int64_t` | — |
+| `res` | `const_int` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error uncompactCells ( const H3Index * compactedSet , const int64_t numCompacted , H3Index * outSet , const int64_t numOut , const int res )
@@ -2544,7 +2698,7 @@ printf("Uncompacted:\n");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`uncompactCells`](../geo.lm2#L2985):**
+**Call shape [`uncompactCells`](../geo.lm2#L3512):**
 
 ```lm2
 geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
@@ -2564,10 +2718,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compactedSet` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `numCompacted` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
-| `res` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
-| `out` | `@c.int64_t` | — |
+| `compactedSet` | `@const_H3Index` | — |
+| `numCompacted` | `const_int64_t` | — |
+| `res` | `const_int` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error uncompactCellsSize ( const H3Index * compactedSet , const int64_t numCompacted , const int res , int64_t * out )
@@ -2595,7 +2751,7 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-**Call shape [`uncompactCellsSize`](../geo.lm2#L2953):**
+**Call shape [`uncompactCellsSize`](../geo.lm2#L3494):**
 
 ```lm2
 geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
@@ -2615,8 +2771,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vertex` | `c.H3Index` | — |
-| `point` | `@c.LatLng` | — |
+| `vertex` | `H3Index` | — |
+| `point` | `@LatLng` | — |
+
+**LMX result type:** `H3Error`.
 
 ```c
 H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
@@ -2624,7 +2782,7 @@ H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 
 **Native result:** `H3Error`.
 
-**Call shape [`vertexToLatLng`](../geo.lm2#L2777):**
+**Call shape [`vertexToLatLng`](../geo.lm2#L3187):**
 
 ```lm2
 geo\h3\vertexToLatLng(input_vertex input_point)

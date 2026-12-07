@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/postgresql_postgresql_libpq.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql](../bindings/db.lm2#L18117).
+Адаптеры: [db\sql](../bindings/db.lm2#L21951).
 
 Версия: `18.7`.
 Записей: **203**; кандидатов вызова: **193**; scalar prototypes: **6**.

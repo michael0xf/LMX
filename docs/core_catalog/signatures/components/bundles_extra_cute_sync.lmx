@@ -29,82 +29,82 @@ C99SignatureData_bundles_extra_cute_sync:
 
 C99Signatures_bundles_extra_cute_sync:
     Facades:
-        cute_atomic_add :: os\thread\cute_sync\mixed_ref_c_cute_atomic_int_t_int\atomic_addend_to_int
-        cute_atomic_cas :: os\thread\cute_sync\mixed_ref_c_cute_atomic_int_t_int_int\atomic_expected_value_to_int
-        cute_atomic_get :: os\thread\cute_sync\ref_c_cute_atomic_int_t\atomic_to_int
+        cute_atomic_add :: os\thread\cute_sync\mixed_ref_cute_atomic_int_t_int\atomic_addend_to_int
+        cute_atomic_cas :: os\thread\cute_sync\mixed_ref_cute_atomic_int_t_int_int\atomic_expected_value_to_int
+        cute_atomic_get :: os\thread\cute_sync\ref_cute_atomic_int_t\atomic_to_int
         cute_atomic_ptr_cas :: os\thread\cute_sync\mixed_ref_ref__ref__ref_\atomic_expected_value_to_int
         cute_atomic_ptr_get :: os\thread\cute_sync\ref_ref_\atomic_to_ref_
         cute_atomic_ptr_set :: os\thread\cute_sync\mixed_ref_ref__ref_\atomic_value_to_ref_
-        cute_atomic_set :: os\thread\cute_sync\mixed_ref_c_cute_atomic_int_t_int\atomic_value_to_int
-        cute_cv_destroy :: os\thread\cute_sync\ref_c_cute_cv_t\cv_to_void
-        cute_cv_wait :: os\thread\cute_sync\mixed_ref_c_cute_cv_t_ref_c_cute_mutex_t\cv_mutex_to_int
-        cute_cv_wake_all :: os\thread\cute_sync\ref_c_cute_cv_t\cv_to_int
-        cute_cv_wake_one :: os\thread\cute_sync\ref_c_cute_cv_t\cv_to_int
-        cute_lock :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_int
-        cute_mutex_destroy :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_void
-        cute_read_lock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_read_unlock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_rw_lock_destroy :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_semaphore_create :: os\thread\cute_sync\int\initial_count_to_c_cute_semaphore_t
-        cute_semaphore_destroy :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_void
-        cute_semaphore_post :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_semaphore_try :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_semaphore_value :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_semaphore_wait :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_thread_create :: os\thread\cute_sync\mixed_c_cute_thread_fn_c_lmx_bundles_extra_cute_sync_readonly_char_232e6cf982_ref_\func_name_udata_to_ref_c_cute_thread_t
-        cute_thread_detach :: os\thread\cute_sync\ref_c_cute_thread_t\thread_to_void
-        cute_thread_get_id :: os\thread\cute_sync\ref_c_cute_thread_t\thread_to_c_cute_thread_id_t
-        cute_thread_wait :: os\thread\cute_sync\ref_c_cute_thread_t\thread_to_int
-        cute_threadpool_add_task :: os\thread\cute_sync\mixed_ref_c_cute_threadpool_t_c_lmx_bundles_extra_cute_sync_void_void_de52bd7e9a_ref_\pool_func_param_to_void
-        cute_threadpool_create :: os\thread\cute_sync\mixed_int_ref_\thread_count_mem_ctx_to_ref_c_cute_threadpool_t
-        cute_threadpool_destroy :: os\thread\cute_sync\ref_c_cute_threadpool_t\pool_to_void
-        cute_threadpool_kick :: os\thread\cute_sync\ref_c_cute_threadpool_t\pool_to_void
-        cute_threadpool_kick_and_wait :: os\thread\cute_sync\ref_c_cute_threadpool_t\pool_to_void
-        cute_trylock :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_int
-        cute_unlock :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_int
-        cute_write_lock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_write_unlock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
+        cute_atomic_set :: os\thread\cute_sync\mixed_ref_cute_atomic_int_t_int\atomic_value_to_int
+        cute_cv_destroy :: os\thread\cute_sync\ref_cute_cv_t\cv_to_void
+        cute_cv_wait :: os\thread\cute_sync\mixed_ref_cute_cv_t_ref_cute_mutex_t\cv_mutex_to_int
+        cute_cv_wake_all :: os\thread\cute_sync\ref_cute_cv_t\cv_to_int
+        cute_cv_wake_one :: os\thread\cute_sync\ref_cute_cv_t\cv_to_int
+        cute_lock :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_int
+        cute_mutex_destroy :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_void
+        cute_read_lock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_read_unlock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_rw_lock_destroy :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_semaphore_create :: os\thread\cute_sync\int\initial_count_to_cute_semaphore_t
+        cute_semaphore_destroy :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_void
+        cute_semaphore_post :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_semaphore_try :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_semaphore_value :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_semaphore_wait :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_thread_create :: os\thread\cute_sync\mixed_cute_thread_fn_const_char_ptr_ref_\func_name_udata_to_ref_cute_thread_t
+        cute_thread_detach :: os\thread\cute_sync\ref_cute_thread_t\thread_to_void
+        cute_thread_get_id :: os\thread\cute_sync\ref_cute_thread_t\thread_to_cute_thread_id_t
+        cute_thread_wait :: os\thread\cute_sync\ref_cute_thread_t\thread_to_int
+        cute_threadpool_add_task :: os\thread\cute_sync\mixed_ref_cute_threadpool_t_cute_threadpool_add_task_func_callback_ref_\pool_func_param_to_void
+        cute_threadpool_create :: os\thread\cute_sync\mixed_int_ref_\thread_count_mem_ctx_to_ref_cute_threadpool_t
+        cute_threadpool_destroy :: os\thread\cute_sync\ref_cute_threadpool_t\pool_to_void
+        cute_threadpool_kick :: os\thread\cute_sync\ref_cute_threadpool_t\pool_to_void
+        cute_threadpool_kick_and_wait :: os\thread\cute_sync\ref_cute_threadpool_t\pool_to_void
+        cute_trylock :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_int
+        cute_unlock :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_int
+        cute_write_lock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_write_unlock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
     Native:
-        cute_atomic_add :: os\thread\cute_sync\mixed_ref_c_cute_atomic_int_t_int\atomic_addend_to_int
-        cute_atomic_cas :: os\thread\cute_sync\mixed_ref_c_cute_atomic_int_t_int_int\atomic_expected_value_to_int
-        cute_atomic_get :: os\thread\cute_sync\ref_c_cute_atomic_int_t\atomic_to_int
+        cute_atomic_add :: os\thread\cute_sync\mixed_ref_cute_atomic_int_t_int\atomic_addend_to_int
+        cute_atomic_cas :: os\thread\cute_sync\mixed_ref_cute_atomic_int_t_int_int\atomic_expected_value_to_int
+        cute_atomic_get :: os\thread\cute_sync\ref_cute_atomic_int_t\atomic_to_int
         cute_atomic_ptr_cas :: os\thread\cute_sync\mixed_ref_ref__ref__ref_\atomic_expected_value_to_int
         cute_atomic_ptr_get :: os\thread\cute_sync\ref_ref_\atomic_to_ref_
         cute_atomic_ptr_set :: os\thread\cute_sync\mixed_ref_ref__ref_\atomic_value_to_ref_
-        cute_atomic_set :: os\thread\cute_sync\mixed_ref_c_cute_atomic_int_t_int\atomic_value_to_int
-        cute_cv_destroy :: os\thread\cute_sync\ref_c_cute_cv_t\cv_to_void
-        cute_cv_wait :: os\thread\cute_sync\mixed_ref_c_cute_cv_t_ref_c_cute_mutex_t\cv_mutex_to_int
-        cute_cv_wake_all :: os\thread\cute_sync\ref_c_cute_cv_t\cv_to_int
-        cute_cv_wake_one :: os\thread\cute_sync\ref_c_cute_cv_t\cv_to_int
+        cute_atomic_set :: os\thread\cute_sync\mixed_ref_cute_atomic_int_t_int\atomic_value_to_int
+        cute_cv_destroy :: os\thread\cute_sync\ref_cute_cv_t\cv_to_void
+        cute_cv_wait :: os\thread\cute_sync\mixed_ref_cute_cv_t_ref_cute_mutex_t\cv_mutex_to_int
+        cute_cv_wake_all :: os\thread\cute_sync\ref_cute_cv_t\cv_to_int
+        cute_cv_wake_one :: os\thread\cute_sync\ref_cute_cv_t\cv_to_int
         cute_free_aligned :: C99SignatureData_bundles_extra_cute_sync\d_683eabb185d40bc07839
-        cute_lock :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_int
+        cute_lock :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_int
         cute_malloc_aligned :: C99SignatureData_bundles_extra_cute_sync\d_99578f4dca1402367ee8
-        cute_mutex_destroy :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_void
+        cute_mutex_destroy :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_void
         cute_pthread_wrapper_internal :: C99SignatureData_bundles_extra_cute_sync\d_3b5e00b9905b21fe7147
-        cute_read_lock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_read_unlock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_rw_lock_destroy :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_semaphore_create :: os\thread\cute_sync\int\initial_count_to_c_cute_semaphore_t
-        cute_semaphore_destroy :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_void
-        cute_semaphore_post :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_semaphore_try :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_semaphore_value :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_semaphore_wait :: os\thread\cute_sync\ref_c_cute_semaphore_t\semaphore_to_int
-        cute_thread_create :: os\thread\cute_sync\mixed_c_cute_thread_fn_c_lmx_bundles_extra_cute_sync_readonly_char_232e6cf982_ref_\func_name_udata_to_ref_c_cute_thread_t
-        cute_thread_detach :: os\thread\cute_sync\ref_c_cute_thread_t\thread_to_void
-        cute_thread_get_id :: os\thread\cute_sync\ref_c_cute_thread_t\thread_to_c_cute_thread_id_t
-        cute_thread_wait :: os\thread\cute_sync\ref_c_cute_thread_t\thread_to_int
-        cute_threadpool_add_task :: os\thread\cute_sync\mixed_ref_c_cute_threadpool_t_c_lmx_bundles_extra_cute_sync_void_void_de52bd7e9a_ref_\pool_func_param_to_void
-        cute_threadpool_create :: os\thread\cute_sync\mixed_int_ref_\thread_count_mem_ctx_to_ref_c_cute_threadpool_t
-        cute_threadpool_destroy :: os\thread\cute_sync\ref_c_cute_threadpool_t\pool_to_void
-        cute_threadpool_kick :: os\thread\cute_sync\ref_c_cute_threadpool_t\pool_to_void
-        cute_threadpool_kick_and_wait :: os\thread\cute_sync\ref_c_cute_threadpool_t\pool_to_void
+        cute_read_lock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_read_unlock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_rw_lock_destroy :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_semaphore_create :: os\thread\cute_sync\int\initial_count_to_cute_semaphore_t
+        cute_semaphore_destroy :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_void
+        cute_semaphore_post :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_semaphore_try :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_semaphore_value :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_semaphore_wait :: os\thread\cute_sync\ref_cute_semaphore_t\semaphore_to_int
+        cute_thread_create :: os\thread\cute_sync\mixed_cute_thread_fn_const_char_ptr_ref_\func_name_udata_to_ref_cute_thread_t
+        cute_thread_detach :: os\thread\cute_sync\ref_cute_thread_t\thread_to_void
+        cute_thread_get_id :: os\thread\cute_sync\ref_cute_thread_t\thread_to_cute_thread_id_t
+        cute_thread_wait :: os\thread\cute_sync\ref_cute_thread_t\thread_to_int
+        cute_threadpool_add_task :: os\thread\cute_sync\mixed_ref_cute_threadpool_t_cute_threadpool_add_task_func_callback_ref_\pool_func_param_to_void
+        cute_threadpool_create :: os\thread\cute_sync\mixed_int_ref_\thread_count_mem_ctx_to_ref_cute_threadpool_t
+        cute_threadpool_destroy :: os\thread\cute_sync\ref_cute_threadpool_t\pool_to_void
+        cute_threadpool_kick :: os\thread\cute_sync\ref_cute_threadpool_t\pool_to_void
+        cute_threadpool_kick_and_wait :: os\thread\cute_sync\ref_cute_threadpool_t\pool_to_void
         cute_try_pop_task_internal :: C99SignatureData_bundles_extra_cute_sync\d_405fbab4296ea1c7c8fc
-        cute_trylock :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_int
-        cute_unlock :: os\thread\cute_sync\ref_c_cute_mutex_t\mutex_to_int
+        cute_trylock :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_int
+        cute_unlock :: os\thread\cute_sync\ref_cute_mutex_t\mutex_to_int
         cute_worker_thread_internal :: C99SignatureData_bundles_extra_cute_sync\d_ec7f06098cafa79973cf
-        cute_write_lock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
-        cute_write_unlock :: os\thread\cute_sync\ref_c_cute_rw_lock_t\rw_to_void
+        cute_write_lock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
+        cute_write_unlock :: os\thread\cute_sync\ref_cute_rw_lock_t\rw_to_void
         s_wait :: C99SignatureData_bundles_extra_cute_sync\d_8eb67b8aada7618a3781
     Callbacks:
         cute_thread_fn :: C99SignatureData_bundles_extra_cute_sync\d_ec7f06098cafa79973cf

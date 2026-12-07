@@ -13,6 +13,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 No arguments.
 
+**LMX result type:** `sg_backend`.
+
 ```c
 sg_backend lmx_sokol_compiled_backend ( void )
 ```
@@ -21,7 +23,7 @@ The compiled API, queryable before the host creates a context/device. Upstream s
 
 **Native result:** `sg_backend`.
 
-**Call shape [`lmx_sokol_compiled_backend`](../image.lm2#L54236):**
+**Call shape [`lmx_sokol_compiled_backend`](../image.lm2#L59194):**
 
 ```lm2
 image\gpu\sokol\lmx_sokol_compiled_backend()
@@ -39,6 +41,8 @@ Source: [lmx_sokol_backend.h:7](https://github.com/michael0xf/LMX/blob/43981fc23
 
 No arguments.
 
+**LMX result type:** `sapp_swapchain`.
+
 ```c
 SOKOL_APP_API_DECL sapp_swapchain sapp_acquire_swapchain ( void )
 ```
@@ -47,7 +51,7 @@ acquire swapchain info for the next swapchain render pass, call exactly once per
 
 **Native result:** `sapp_swapchain`.
 
-**Call shape [`sapp_acquire_swapchain`](../image.lm2#L54161):**
+**Call shape [`sapp_acquire_swapchain`](../image.lm2#L59119):**
 
 ```lm2
 image\gpu\sokol\sapp_acquire_swapchain()
@@ -65,6 +69,8 @@ Source: [sokol_app.h:2200](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_activity ( void )
 ```
@@ -73,7 +79,7 @@ Android: get native activity handle
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_android_get_native_activity`](../image.lm2#L53990):**
+**Call shape [`sapp_android_get_native_activity`](../image.lm2#L58768):**
 
 ```lm2
 image\gpu\sokol\sapp_android_get_native_activity()
@@ -91,6 +97,8 @@ Source: [sokol_app.h:2316](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_window ( void )
 ```
@@ -99,7 +107,7 @@ Android: get native window handle
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_android_get_native_window`](../image.lm2#L53996):**
+**Call shape [`sapp_android_get_native_window`](../image.lm2#L58774):**
 
 ```lm2
 image\gpu\sokol\sapp_android_get_native_window()
@@ -117,8 +125,10 @@ Source: [sokol_app.h:2318](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cursor` | `c.sapp_mouse_cursor` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sapp_image_desc_1d1b94502a` | — |
+| `cursor` | `sapp_mouse_cursor` | — |
+| `desc` | `@const_sapp_image_desc` | — |
+
+**LMX result type:** `sapp_mouse_cursor`.
 
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_cursor cursor , const sapp_image_desc * desc )
@@ -128,7 +138,7 @@ associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
 
 **Native result:** `sapp_mouse_cursor`.
 
-**Call shape [`sapp_bind_mouse_cursor_image`](../image.lm2#L53029):**
+**Call shape [`sapp_bind_mouse_cursor_image`](../image.lm2#L58269):**
 
 ```lm2
 image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
@@ -154,7 +164,7 @@ cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
 
 **Native result:** `void`.
 
-**Call shape [`sapp_cancel_quit`](../image.lm2#L54511):**
+**Call shape [`sapp_cancel_quit`](../image.lm2#L59356):**
 
 ```lm2
 image\gpu\sokol\sapp_cancel_quit()
@@ -172,6 +182,8 @@ Source: [sokol_app.h:2253](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sapp_pixel_format`.
+
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_color_format ( void )
 ```
@@ -180,7 +192,7 @@ get default framebuffer color pixel format
 
 **Native result:** `sapp_pixel_format`.
 
-**Call shape [`sapp_color_format`](../image.lm2#L54146):**
+**Call shape [`sapp_color_format`](../image.lm2#L59104):**
 
 ```lm2
 image\gpu\sokol\sapp_color_format()
@@ -206,7 +218,7 @@ call from inside event callback to consume the current event (don't forward to p
 
 **Native result:** `void`.
 
-**Call shape [`sapp_consume_event`](../image.lm2#L54517):**
+**Call shape [`sapp_consume_event`](../image.lm2#L59362):**
 
 ```lm2
 image\gpu\sokol\sapp_consume_event()
@@ -224,6 +236,8 @@ Source: [sokol_app.h:2257](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_d3d11_get_swap_chain ( void )
 ```
@@ -232,7 +246,7 @@ D3D11: get pointer to IDXGISwapChain object
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_d3d11_get_swap_chain`](../image.lm2#L54002):**
+**Call shape [`sapp_d3d11_get_swap_chain`](../image.lm2#L58780):**
 
 ```lm2
 image\gpu\sokol\sapp_d3d11_get_swap_chain()
@@ -250,6 +264,8 @@ Source: [sokol_app.h:2298](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sapp_pixel_format`.
+
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_depth_format ( void )
 ```
@@ -258,7 +274,7 @@ get default framebuffer depth pixel format
 
 **Native result:** `sapp_pixel_format`.
 
-**Call shape [`sapp_depth_format`](../image.lm2#L54152):**
+**Call shape [`sapp_depth_format`](../image.lm2#L59110):**
 
 ```lm2
 image\gpu\sokol\sapp_depth_format()
@@ -276,6 +292,8 @@ Source: [sokol_app.h:2215](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `float`.
+
 ```c
 SOKOL_APP_API_DECL float sapp_dpi_scale ( void )
 ```
@@ -284,7 +302,7 @@ returns the dpi scaling factor (window pixels to framebuffer pixels)
 
 **Native result:** `float`.
 
-**Call shape [`sapp_dpi_scale`](../image.lm2#L54414):**
+**Call shape [`sapp_dpi_scale`](../image.lm2#L58912):**
 
 ```lm2
 image\gpu\sokol\sapp_dpi_scale()
@@ -302,6 +320,8 @@ Source: [sokol_app.h:2221](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_context ( void )
 ```
@@ -310,7 +330,7 @@ EGL: get EGLContext object
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_egl_get_context`](../image.lm2#L54008):**
+**Call shape [`sapp_egl_get_context`](../image.lm2#L58786):**
 
 ```lm2
 image\gpu\sokol\sapp_egl_get_context()
@@ -328,6 +348,8 @@ Source: [sokol_app.h:2283](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_display ( void )
 ```
@@ -336,7 +358,7 @@ EGL: get EGLDisplay object
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_egl_get_display`](../image.lm2#L54014):**
+**Call shape [`sapp_egl_get_display`](../image.lm2#L58792):**
 
 ```lm2
 image\gpu\sokol\sapp_egl_get_display()
@@ -354,6 +376,8 @@ Source: [sokol_app.h:2281](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `uint64_t`.
+
 ```c
 SOKOL_APP_API_DECL uint64_t sapp_frame_count ( void )
 ```
@@ -362,7 +386,7 @@ get the current frame counter (for comparison with sapp_event.frame_count)
 
 **Native result:** `uint64_t`.
 
-**Call shape [`sapp_frame_count`](../image.lm2#L54385):**
+**Call shape [`sapp_frame_count`](../image.lm2#L59343):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_count()
@@ -380,6 +404,8 @@ Source: [sokol_app.h:2259](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration ( void )
 ```
@@ -388,7 +414,7 @@ get an averaged/smoothed frame duration in seconds
 
 **Native result:** `double`.
 
-**Call shape [`sapp_frame_duration`](../image.lm2#L54399):**
+**Call shape [`sapp_frame_duration`](../image.lm2#L58897):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_duration()
@@ -406,6 +432,8 @@ Source: [sokol_app.h:2261](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration_unfiltered ( void )
 ```
@@ -414,7 +442,7 @@ get 'raw' unfiltered frame duration in seconds
 
 **Native result:** `double`.
 
-**Call shape [`sapp_frame_duration_unfiltered`](../image.lm2#L54405):**
+**Call shape [`sapp_frame_duration_unfiltered`](../image.lm2#L58903):**
 
 ```lm2
 image\gpu\sokol\sapp_frame_duration_unfiltered()
@@ -432,6 +460,8 @@ Source: [sokol_app.h:2263](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_clipboard_string ( void )
 ```
@@ -440,7 +470,7 @@ read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
 **Native result:** `const char *`.
 
-**Call shape [`sapp_get_clipboard_string`](../image.lm2#L53981):**
+**Call shape [`sapp_get_clipboard_string`](../image.lm2#L58759):**
 
 ```lm2
 image\gpu\sokol\sapp_get_clipboard_string()
@@ -460,6 +490,8 @@ Source: [sokol_app.h:2267](https://github.com/floooh/sokol/blob/09558a10085705e6
 |---|---|---|
 | `index` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_dropped_file_path ( int index )
 ```
@@ -468,7 +500,7 @@ gets the dropped file paths
 
 **Native result:** `const char *`.
 
-**Call shape [`sapp_get_dropped_file_path`](../image.lm2#L52879):**
+**Call shape [`sapp_get_dropped_file_path`](../image.lm2#L57690):**
 
 ```lm2
 image\gpu\sokol\sapp_get_dropped_file_path(input_index)
@@ -486,6 +518,8 @@ Source: [sokol_app.h:2275](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sapp_environment`.
+
 ```c
 SOKOL_APP_API_DECL sapp_environment sapp_get_environment ( void )
 ```
@@ -494,7 +528,7 @@ get runtime environment information
 
 **Native result:** `sapp_environment`.
 
-**Call shape [`sapp_get_environment`](../image.lm2#L54128):**
+**Call shape [`sapp_get_environment`](../image.lm2#L59086):**
 
 ```lm2
 image\gpu\sokol\sapp_get_environment()
@@ -512,6 +546,8 @@ Source: [sokol_app.h:2198](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sapp_mouse_cursor`.
+
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_get_mouse_cursor ( void )
 ```
@@ -520,7 +556,7 @@ get current mouse cursor type
 
 **Native result:** `sapp_mouse_cursor`.
 
-**Call shape [`sapp_get_mouse_cursor`](../image.lm2#L54137):**
+**Call shape [`sapp_get_mouse_cursor`](../image.lm2#L59095):**
 
 ```lm2
 image\gpu\sokol\sapp_get_mouse_cursor()
@@ -538,6 +574,8 @@ Source: [sokol_app.h:2241](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_get_num_dropped_files ( void )
 ```
@@ -546,7 +584,7 @@ gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED ev
 
 **Native result:** `int`.
 
-**Call shape [`sapp_get_num_dropped_files`](../image.lm2#L54435):**
+**Call shape [`sapp_get_num_dropped_files`](../image.lm2#L58933):**
 
 ```lm2
 image\gpu\sokol\sapp_get_num_dropped_files()
@@ -564,6 +602,8 @@ Source: [sokol_app.h:2273](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_major_version ( void )
 ```
@@ -572,7 +612,7 @@ GL: get major version
 
 **Native result:** `int`.
 
-**Call shape [`sapp_gl_get_major_version`](../image.lm2#L54441):**
+**Call shape [`sapp_gl_get_major_version`](../image.lm2#L58939):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_get_major_version()
@@ -590,6 +630,8 @@ Source: [sokol_app.h:2304](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_minor_version ( void )
 ```
@@ -598,7 +640,7 @@ GL: get minor version
 
 **Native result:** `int`.
 
-**Call shape [`sapp_gl_get_minor_version`](../image.lm2#L54447):**
+**Call shape [`sapp_gl_get_minor_version`](../image.lm2#L58945):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_get_minor_version()
@@ -616,6 +658,8 @@ Source: [sokol_app.h:2306](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_gl_is_gles ( void )
 ```
@@ -624,7 +668,7 @@ GL: return true if the context is GLES
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_gl_is_gles`](../image.lm2#L53914):**
+**Call shape [`sapp_gl_is_gles`](../image.lm2#L59001):**
 
 ```lm2
 image\gpu\sokol\sapp_gl_is_gles()
@@ -642,6 +686,8 @@ Source: [sokol_app.h:2308](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_height ( void )
 ```
@@ -650,7 +696,7 @@ returns the current framebuffer height in pixels
 
 **Native result:** `int`.
 
-**Call shape [`sapp_height`](../image.lm2#L54453):**
+**Call shape [`sapp_height`](../image.lm2#L58951):**
 
 ```lm2
 image\gpu\sokol\sapp_height()
@@ -668,6 +714,8 @@ Source: [sokol_app.h:2209](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `float`.
+
 ```c
 SOKOL_APP_API_DECL float sapp_heightf ( void )
 ```
@@ -676,7 +724,7 @@ same as sapp_height(), but returns float
 
 **Native result:** `float`.
 
-**Call shape [`sapp_heightf`](../image.lm2#L54420):**
+**Call shape [`sapp_heightf`](../image.lm2#L58918):**
 
 ```lm2
 image\gpu\sokol\sapp_heightf()
@@ -694,6 +742,8 @@ Source: [sokol_app.h:2211](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_high_dpi ( void )
 ```
@@ -702,7 +752,7 @@ returns true when high_dpi was requested and actually running in a high-dpi scen
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_high_dpi`](../image.lm2#L53920):**
+**Call shape [`sapp_high_dpi`](../image.lm2#L59007):**
 
 ```lm2
 image\gpu\sokol\sapp_high_dpi()
@@ -720,7 +770,7 @@ Source: [sokol_app.h:2219](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ask` | `c.bool` | — |
+| `ask` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
@@ -730,7 +780,7 @@ HTML5: enable or disable the hardwired "Leave Site?" dialog box
 
 **Native result:** `void`.
 
-**Call shape [`sapp_html5_ask_leave_site`](../image.lm2#L50703):**
+**Call shape [`sapp_html5_ask_leave_site`](../image.lm2#L58725):**
 
 ```lm2
 image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
@@ -748,7 +798,7 @@ Source: [sokol_app.h:2286](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `request` | `c.lmx_graphics_sokol_readonly_sapp_html5_fetch_request_9561640eb5` | — |
+| `request` | `@const_sapp_html5_fetch_request` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_request * request )
@@ -758,7 +808,7 @@ HTML5: asynchronously load the content of a dropped file
 
 **Native result:** `void`.
 
-**Call shape [`sapp_html5_fetch_dropped_file`](../image.lm2#L50875):**
+**Call shape [`sapp_html5_fetch_dropped_file`](../image.lm2#L59614):**
 
 ```lm2
 image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
@@ -778,6 +828,8 @@ Source: [sokol_app.h:2290](https://github.com/floooh/sokol/blob/09558a10085705e6
 |---|---|---|
 | `index` | `int` | — |
 
+**LMX result type:** `uint32_t`.
+
 ```c
 SOKOL_APP_API_DECL uint32_t sapp_html5_get_dropped_file_size ( int index )
 ```
@@ -786,7 +838,7 @@ HTML5: get byte size of a dropped file
 
 **Native result:** `uint32_t`.
 
-**Call shape [`sapp_html5_get_dropped_file_size`](../image.lm2#L52901):**
+**Call shape [`sapp_html5_get_dropped_file_size`](../image.lm2#L57712):**
 
 ```lm2
 image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
@@ -804,6 +856,8 @@ Source: [sokol_app.h:2288](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_ios_get_window ( void )
 ```
@@ -812,7 +866,7 @@ iOS: get bridged pointer to iOS UIWindow
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_ios_get_window`](../image.lm2#L54020):**
+**Call shape [`sapp_ios_get_window`](../image.lm2#L58798):**
 
 ```lm2
 image\gpu\sokol\sapp_ios_get_window()
@@ -830,6 +884,8 @@ Source: [sokol_app.h:2295](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_is_fullscreen ( void )
 ```
@@ -838,7 +894,7 @@ query fullscreen mode
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_is_fullscreen`](../image.lm2#L53926):**
+**Call shape [`sapp_is_fullscreen`](../image.lm2#L59013):**
 
 ```lm2
 image\gpu\sokol\sapp_is_fullscreen()
@@ -856,6 +912,8 @@ Source: [sokol_app.h:2227](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_isvalid ( void )
 ```
@@ -864,7 +922,7 @@ returns true after sokol-app has been initialized
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_isvalid`](../image.lm2#L53932):**
+**Call shape [`sapp_isvalid`](../image.lm2#L59019):**
 
 ```lm2
 image\gpu\sokol\sapp_isvalid()
@@ -882,6 +940,8 @@ Source: [sokol_app.h:2203](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_keyboard_shown ( void )
 ```
@@ -890,7 +950,7 @@ return true if the mobile device onscreen keyboard is currently shown
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_keyboard_shown`](../image.lm2#L53938):**
+**Call shape [`sapp_keyboard_shown`](../image.lm2#L59025):**
 
 ```lm2
 image\gpu\sokol\sapp_keyboard_shown()
@@ -908,7 +968,7 @@ Source: [sokol_app.h:2225](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lock` | `c.bool` | — |
+| `lock` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
@@ -918,7 +978,7 @@ enable/disable mouse-pointer-lock mode
 
 **Native result:** `void`.
 
-**Call shape [`sapp_lock_mouse`](../image.lm2#L50712):**
+**Call shape [`sapp_lock_mouse`](../image.lm2#L58734):**
 
 ```lm2
 image\gpu\sokol\sapp_lock_mouse(input_lock)
@@ -936,6 +996,8 @@ Source: [sokol_app.h:2235](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_macos_get_window ( void )
 ```
@@ -944,7 +1006,7 @@ macOS: get bridged pointer to macOS NSWindow
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_macos_get_window`](../image.lm2#L54026):**
+**Call shape [`sapp_macos_get_window`](../image.lm2#L58804):**
 
 ```lm2
 image\gpu\sokol\sapp_macos_get_window()
@@ -962,6 +1024,8 @@ Source: [sokol_app.h:2293](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_locked ( void )
 ```
@@ -970,7 +1034,7 @@ return true if in mouse-pointer-lock mode (this may toggle a few frames later)
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_mouse_locked`](../image.lm2#L53944):**
+**Call shape [`sapp_mouse_locked`](../image.lm2#L59031):**
 
 ```lm2
 image\gpu\sokol\sapp_mouse_locked()
@@ -988,6 +1052,8 @@ Source: [sokol_app.h:2237](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_shown ( void )
 ```
@@ -996,7 +1062,7 @@ show or hide the mouse cursor
 
 **Native result:** `bool`.
 
-**Call shape [`sapp_mouse_shown`](../image.lm2#L53950):**
+**Call shape [`sapp_mouse_shown`](../image.lm2#L59037):**
 
 ```lm2
 image\gpu\sokol\sapp_mouse_shown()
@@ -1014,6 +1080,8 @@ Source: [sokol_app.h:2233](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sapp_desc`.
+
 ```c
 SOKOL_APP_API_DECL sapp_desc sapp_query_desc ( void )
 ```
@@ -1022,7 +1090,7 @@ return a copy of the sapp_desc structure
 
 **Native result:** `sapp_desc`.
 
-**Call shape [`sapp_query_desc`](../image.lm2#L54119):**
+**Call shape [`sapp_query_desc`](../image.lm2#L59077):**
 
 ```lm2
 image\gpu\sokol\sapp_query_desc()
@@ -1048,7 +1116,7 @@ initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQ
 
 **Native result:** `void`.
 
-**Call shape [`sapp_quit`](../image.lm2#L54523):**
+**Call shape [`sapp_quit`](../image.lm2#L59368):**
 
 ```lm2
 image\gpu\sokol\sapp_quit()
@@ -1074,7 +1142,7 @@ initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Native result:** `void`.
 
-**Call shape [`sapp_request_quit`](../image.lm2#L54529):**
+**Call shape [`sapp_request_quit`](../image.lm2#L59374):**
 
 ```lm2
 image\gpu\sokol\sapp_request_quit()
@@ -1092,7 +1160,7 @@ Source: [sokol_app.h:2251](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sapp_desc_55971cdac7` | — |
+| `desc` | `@const_sapp_desc` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
@@ -1102,7 +1170,7 @@ special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 
 **Native result:** `void`.
 
-**Call shape [`sapp_run`](../image.lm2#L50865):**
+**Call shape [`sapp_run`](../image.lm2#L59604):**
 
 ```lm2
 image\gpu\sokol\sapp_run(input_desc)
@@ -1120,6 +1188,8 @@ Source: [sokol_app.h:2278](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_sample_count ( void )
 ```
@@ -1128,7 +1198,7 @@ get default framebuffer sample count
 
 **Native result:** `int`.
 
-**Call shape [`sapp_sample_count`](../image.lm2#L54459):**
+**Call shape [`sapp_sample_count`](../image.lm2#L58957):**
 
 ```lm2
 image\gpu\sokol\sapp_sample_count()
@@ -1146,7 +1216,7 @@ Source: [sokol_app.h:2217](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
@@ -1156,7 +1226,7 @@ write string into clipboard
 
 **Native result:** `void`.
 
-**Call shape [`sapp_set_clipboard_string`](../image.lm2#L50805):**
+**Call shape [`sapp_set_clipboard_string`](../image.lm2#L56681):**
 
 ```lm2
 image\gpu\sokol\sapp_set_clipboard_string(input_str)
@@ -1174,7 +1244,7 @@ Source: [sokol_app.h:2265](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `icon_desc` | `c.lmx_graphics_sokol_readonly_sapp_icon_desc_73a5b89661` | — |
+| `icon_desc` | `@const_sapp_icon_desc` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
@@ -1184,7 +1254,7 @@ set the window icon (only on Windows and Linux)
 
 **Native result:** `void`.
 
-**Call shape [`sapp_set_icon`](../image.lm2#L50885):**
+**Call shape [`sapp_set_icon`](../image.lm2#L59624):**
 
 ```lm2
 image\gpu\sokol\sapp_set_icon(input_icon_desc)
@@ -1202,7 +1272,7 @@ Source: [sokol_app.h:2271](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cursor` | `c.sapp_mouse_cursor` | — |
+| `cursor` | `sapp_mouse_cursor` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
@@ -1212,7 +1282,7 @@ set mouse cursor type
 
 **Native result:** `void`.
 
-**Call shape [`sapp_set_mouse_cursor`](../image.lm2#L51300):**
+**Call shape [`sapp_set_mouse_cursor`](../image.lm2#L60079):**
 
 ```lm2
 image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
@@ -1230,7 +1300,7 @@ Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
@@ -1240,7 +1310,7 @@ set the window title (only on desktop platforms)
 
 **Native result:** `void`.
 
-**Call shape [`sapp_set_window_title`](../image.lm2#L50811):**
+**Call shape [`sapp_set_window_title`](../image.lm2#L56687):**
 
 ```lm2
 image\gpu\sokol\sapp_set_window_title(input_str)
@@ -1258,7 +1328,7 @@ Source: [sokol_app.h:2269](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `show` | `c.bool` | — |
+| `show` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
@@ -1268,7 +1338,7 @@ show or hide the mobile device onscreen keyboard
 
 **Native result:** `void`.
 
-**Call shape [`sapp_show_keyboard`](../image.lm2#L50721):**
+**Call shape [`sapp_show_keyboard`](../image.lm2#L58743):**
 
 ```lm2
 image\gpu\sokol\sapp_show_keyboard(input_show)
@@ -1286,7 +1356,7 @@ Source: [sokol_app.h:2223](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `show` | `c.bool` | — |
+| `show` | `native_bool` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
@@ -1296,7 +1366,7 @@ show or hide the mouse cursor
 
 **Native result:** `void`.
 
-**Call shape [`sapp_show_mouse`](../image.lm2#L50727):**
+**Call shape [`sapp_show_mouse`](../image.lm2#L58749):**
 
 ```lm2
 image\gpu\sokol\sapp_show_mouse(input_show)
@@ -1322,7 +1392,7 @@ toggle fullscreen mode
 
 **Native result:** `void`.
 
-**Call shape [`sapp_toggle_fullscreen`](../image.lm2#L54535):**
+**Call shape [`sapp_toggle_fullscreen`](../image.lm2#L59380):**
 
 ```lm2
 image\gpu\sokol\sapp_toggle_fullscreen()
@@ -1340,7 +1410,7 @@ Source: [sokol_app.h:2229](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cursor` | `c.sapp_mouse_cursor` | — |
+| `cursor` | `sapp_mouse_cursor` | — |
 
 ```c
 SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor cursor )
@@ -1350,7 +1420,7 @@ restore the sapp_mouse_cursor enum entry to it's default system appearance
 
 **Native result:** `void`.
 
-**Call shape [`sapp_unbind_mouse_cursor_image`](../image.lm2#L51306):**
+**Call shape [`sapp_unbind_mouse_cursor_image`](../image.lm2#L60085):**
 
 ```lm2
 image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
@@ -1368,6 +1438,8 @@ Source: [sokol_app.h:2245](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `@`.
+
 ```c
 SOKOL_APP_API_DECL void * sapp_userdata ( void )
 ```
@@ -1376,7 +1448,7 @@ return the userdata pointer optionally provided in sapp_desc
 
 **Native result:** `void *`.
 
-**Call shape [`sapp_userdata`](../image.lm2#L54503):**
+**Call shape [`sapp_userdata`](../image.lm2#L59068):**
 
 ```lm2
 image\gpu\sokol\sapp_userdata()
@@ -1394,6 +1466,8 @@ Source: [sokol_app.h:2247](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_APP_API_DECL int sapp_width ( void )
 ```
@@ -1402,7 +1476,7 @@ returns the current framebuffer width in pixels
 
 **Native result:** `int`.
 
-**Call shape [`sapp_width`](../image.lm2#L54465):**
+**Call shape [`sapp_width`](../image.lm2#L58963):**
 
 ```lm2
 image\gpu\sokol\sapp_width()
@@ -1420,6 +1494,8 @@ Source: [sokol_app.h:2205](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `float`.
+
 ```c
 SOKOL_APP_API_DECL float sapp_widthf ( void )
 ```
@@ -1428,7 +1504,7 @@ same as sapp_width(), but returns float
 
 **Native result:** `float`.
 
-**Call shape [`sapp_widthf`](../image.lm2#L54426):**
+**Call shape [`sapp_widthf`](../image.lm2#L58924):**
 
 ```lm2
 image\gpu\sokol\sapp_widthf()
@@ -1446,6 +1522,8 @@ Source: [sokol_app.h:2207](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_win32_get_hwnd ( void )
 ```
@@ -1454,7 +1532,7 @@ Win32: get the HWND window handle
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_win32_get_hwnd`](../image.lm2#L54032):**
+**Call shape [`sapp_win32_get_hwnd`](../image.lm2#L58810):**
 
 ```lm2
 image\gpu\sokol\sapp_win32_get_hwnd()
@@ -1472,6 +1550,8 @@ Source: [sokol_app.h:2301](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_display ( void )
 ```
@@ -1480,7 +1560,7 @@ X11: get Display
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_x11_get_display`](../image.lm2#L54038):**
+**Call shape [`sapp_x11_get_display`](../image.lm2#L58816):**
 
 ```lm2
 image\gpu\sokol\sapp_x11_get_display()
@@ -1498,6 +1578,8 @@ Source: [sokol_app.h:2313](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_window ( void )
 ```
@@ -1506,7 +1588,7 @@ X11: get Window
 
 **Native result:** `const void *`.
 
-**Call shape [`sapp_x11_get_window`](../image.lm2#L54044):**
+**Call shape [`sapp_x11_get_window`](../image.lm2#L58822):**
 
 ```lm2
 image\gpu\sokol\sapp_x11_get_window()
@@ -1524,7 +1606,9 @@ Source: [sokol_app.h:2311](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
@@ -1534,7 +1618,7 @@ return true if key's value is "true", "yes", "on" or an existing key has no valu
 
 **Native result:** `bool`.
 
-**Call shape [`sargs_boolean`](../image.lm2#L50750):**
+**Call shape [`sargs_boolean`](../image.lm2#L56646):**
 
 ```lm2
 image\gpu\sokol\sargs_boolean(input_key)
@@ -1552,8 +1636,10 @@ Source: [sokol_args.h:350](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `val` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+| `val` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
@@ -1563,7 +1649,7 @@ return true if val arg matches the value associated with key
 
 **Native result:** `bool`.
 
-**Call shape [`sargs_equals`](../image.lm2#L50788):**
+**Call shape [`sargs_equals`](../image.lm2#L56664):**
 
 ```lm2
 image\gpu\sokol\sargs_equals(input_key input_val)
@@ -1581,7 +1667,9 @@ Source: [sokol_args.h:348](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
@@ -1591,7 +1679,7 @@ test if an argument exists by key name
 
 **Native result:** `bool`.
 
-**Call shape [`sargs_exists`](../image.lm2#L50756):**
+**Call shape [`sargs_exists`](../image.lm2#L56652):**
 
 ```lm2
 image\gpu\sokol\sargs_exists(input_key)
@@ -1609,7 +1697,9 @@ Source: [sokol_args.h:342](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
@@ -1619,7 +1709,7 @@ get index of arg by key name, return -1 if not exists
 
 **Native result:** `int`.
 
-**Call shape [`sargs_find`](../image.lm2#L50776):**
+**Call shape [`sargs_find`](../image.lm2#L56636):**
 
 ```lm2
 image\gpu\sokol\sargs_find(input_key)
@@ -1637,6 +1727,8 @@ Source: [sokol_args.h:352](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_ARGS_API_DECL bool sargs_isvalid ( void )
 ```
@@ -1645,7 +1737,7 @@ true between sargs_setup() and sargs_shutdown()
 
 **Native result:** `bool`.
 
-**Call shape [`sargs_isvalid`](../image.lm2#L53956):**
+**Call shape [`sargs_isvalid`](../image.lm2#L59043):**
 
 ```lm2
 image\gpu\sokol\sargs_isvalid()
@@ -1665,6 +1757,8 @@ Source: [sokol_args.h:340](https://github.com/floooh/sokol/blob/09558a10085705e6
 |---|---|---|
 | `index` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_key_at ( int index )
 ```
@@ -1673,7 +1767,7 @@ get key name of argument at index, or empty string
 
 **Native result:** `const char *`.
 
-**Call shape [`sargs_key_at`](../image.lm2#L52885):**
+**Call shape [`sargs_key_at`](../image.lm2#L57696):**
 
 ```lm2
 image\gpu\sokol\sargs_key_at(input_index)
@@ -1691,6 +1785,8 @@ Source: [sokol_args.h:356](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_ARGS_API_DECL int sargs_num_args ( void )
 ```
@@ -1699,7 +1795,7 @@ get number of parsed arguments
 
 **Native result:** `int`.
 
-**Call shape [`sargs_num_args`](../image.lm2#L54471):**
+**Call shape [`sargs_num_args`](../image.lm2#L58969):**
 
 ```lm2
 image\gpu\sokol\sargs_num_args()
@@ -1717,7 +1813,7 @@ Source: [sokol_args.h:354](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sargs_desc_7aa471f577` | — |
+| `desc` | `@const_sargs_desc` | — |
 
 ```c
 SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
@@ -1727,7 +1823,7 @@ setup sokol-args
 
 **Native result:** `void`.
 
-**Call shape [`sargs_setup`](../image.lm2#L50895):**
+**Call shape [`sargs_setup`](../image.lm2#L59634):**
 
 ```lm2
 image\gpu\sokol\sargs_setup(input_desc)
@@ -1753,7 +1849,7 @@ shutdown sokol-args
 
 **Native result:** `void`.
 
-**Call shape [`sargs_shutdown`](../image.lm2#L54541):**
+**Call shape [`sargs_shutdown`](../image.lm2#L59386):**
 
 ```lm2
 image\gpu\sokol\sargs_shutdown()
@@ -1771,7 +1867,9 @@ Source: [sokol_args.h:338](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
@@ -1781,7 +1879,7 @@ get value by key name, return empty string if key doesn't exist or an existing k
 
 **Native result:** `const char *`.
 
-**Call shape [`sargs_value`](../image.lm2#L50766):**
+**Call shape [`sargs_value`](../image.lm2#L56614):**
 
 ```lm2
 image\gpu\sokol\sargs_value(input_key)
@@ -1801,6 +1899,8 @@ Source: [sokol_args.h:344](https://github.com/floooh/sokol/blob/09558a10085705e6
 |---|---|---|
 | `index` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_at ( int index )
 ```
@@ -1809,7 +1909,7 @@ get value string of argument at index, or empty string
 
 **Native result:** `const char *`.
 
-**Call shape [`sargs_value_at`](../image.lm2#L52891):**
+**Call shape [`sargs_value_at`](../image.lm2#L57702):**
 
 ```lm2
 image\gpu\sokol\sargs_value_at(input_index)
@@ -1827,8 +1927,10 @@ Source: [sokol_args.h:358](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `def` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `key` | `const_char_ptr` | — |
+| `def` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char * def )
@@ -1838,7 +1940,7 @@ get value by key name, return provided default if key doesn't exist or has no va
 
 **Native result:** `const char *`.
 
-**Call shape [`sargs_value_def`](../image.lm2#L50740):**
+**Call shape [`sargs_value_def`](../image.lm2#L56626):**
 
 ```lm2
 image\gpu\sokol\sargs_value_def(input_key input_def)
@@ -1856,8 +1958,8 @@ Source: [sokol_args.h:346](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `bindings` | `c.lmx_graphics_sokol_readonly_sg_bindings_a76120c609` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `bindings` | `@const_sg_bindings` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_bindings * bindings )
@@ -1867,7 +1969,7 @@ record apply bindings command
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_bindings`](../image.lm2#L53041):**
+**Call shape [`scb_apply_bindings`](../image.lm2#L58408):**
 
 ```lm2
 image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
@@ -1885,8 +1987,8 @@ Source: [sokol_cmdbuf.h:427](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `pip` | `c.sg_pipeline` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip )
@@ -1896,7 +1998,7 @@ record apply pipeline command
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_pipeline`](../image.lm2#L53075):**
+**Call shape [`scb_apply_pipeline`](../image.lm2#L58442):**
 
 ```lm2
 image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
@@ -1914,12 +2016,12 @@ Source: [sokol_cmdbuf.h:425](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
@@ -1929,7 +2031,7 @@ record apply-scissor-rect command (integer variant)
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_scissor_rect`](../image.lm2#L53171):**
+**Call shape [`scb_apply_scissor_rect`](../image.lm2#L58371):**
 
 ```lm2
 image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -1947,12 +2049,12 @@ Source: [sokol_cmdbuf.h:421](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
@@ -1962,7 +2064,7 @@ record apply-scissor-rect command (float variant)
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_scissor_rectf`](../image.lm2#L53095):**
+**Call shape [`scb_apply_scissor_rectf`](../image.lm2#L58289):**
 
 ```lm2
 image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -1980,9 +2082,9 @@ Source: [sokol_cmdbuf.h:423](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `ub_slot` | `int` | — |
-| `data` | `c.lmx_graphics_sokol_readonly_sg_range_43a32c6b6a` | — |
+| `data` | `@const_sg_range` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , const sg_range * data )
@@ -1992,7 +2094,7 @@ record apply uniforms command
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_uniforms`](../image.lm2#L53120):**
+**Call shape [`scb_apply_uniforms`](../image.lm2#L58396):**
 
 ```lm2
 image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
@@ -2010,12 +2112,12 @@ Source: [sokol_cmdbuf.h:429](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
@@ -2025,7 +2127,7 @@ record apply-viewport command (integer variant)
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_viewport`](../image.lm2#L53182):**
+**Call shape [`scb_apply_viewport`](../image.lm2#L58382):**
 
 ```lm2
 image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -2043,12 +2145,12 @@ Source: [sokol_cmdbuf.h:417](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
@@ -2058,7 +2160,7 @@ record apply-viewport command (float variant)
 
 **Native result:** `void`.
 
-**Call shape [`scb_apply_viewportf`](../image.lm2#L53106):**
+**Call shape [`scb_apply_viewportf`](../image.lm2#L58300):**
 
 ```lm2
 image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -2076,7 +2178,7 @@ Source: [sokol_cmdbuf.h:419](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
@@ -2086,7 +2188,7 @@ destroy cmdbuf object
 
 **Native result:** `void`.
 
-**Call shape [`scb_destroy_cmdbuf`](../image.lm2#L51336):**
+**Call shape [`scb_destroy_cmdbuf`](../image.lm2#L60145):**
 
 ```lm2
 image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
@@ -2104,7 +2206,7 @@ Source: [sokol_cmdbuf.h:410](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `num_groups_x` | `int` | — |
 | `num_groups_y` | `int` | — |
 | `num_groups_z` | `int` | — |
@@ -2117,7 +2219,7 @@ record dispatch command
 
 **Native result:** `void`.
 
-**Call shape [`scb_dispatch`](../image.lm2#L53151):**
+**Call shape [`scb_dispatch`](../image.lm2#L58331):**
 
 ```lm2
 image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -2135,8 +2237,8 @@ Source: [sokol_cmdbuf.h:437](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `buf` | `c.sg_buffer` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
@@ -2147,7 +2249,7 @@ record dispatch-indirect command
 
 **Native result:** `void`.
 
-**Call shape [`scb_dispatch_indirect`](../image.lm2#L53055):**
+**Call shape [`scb_dispatch_indirect`](../image.lm2#L58422):**
 
 ```lm2
 image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
@@ -2165,7 +2267,7 @@ Source: [sokol_cmdbuf.h:439](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `base_element` | `int` | — |
 | `num_elements` | `int` | — |
 | `num_instances` | `int` | — |
@@ -2178,7 +2280,7 @@ record draw command
 
 **Native result:** `void`.
 
-**Call shape [`scb_draw`](../image.lm2#L53136):**
+**Call shape [`scb_draw`](../image.lm2#L58316):**
 
 ```lm2
 image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
@@ -2196,7 +2298,7 @@ Source: [sokol_cmdbuf.h:431](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 | `base_element` | `int` | — |
 | `num_elements` | `int` | — |
 | `num_instances` | `int` | — |
@@ -2211,7 +2313,7 @@ record draw-ex command
 
 **Native result:** `void`.
 
-**Call shape [`scb_draw_ex`](../image.lm2#L53202):**
+**Call shape [`scb_draw_ex`](../image.lm2#L58351):**
 
 ```lm2
 image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
@@ -2229,8 +2331,8 @@ Source: [sokol_cmdbuf.h:433](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
-| `buf` | `c.sg_buffer` | — |
+| `cb` | `scb_cmdbuf` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
@@ -2241,7 +2343,7 @@ record draw-indirect command
 
 **Native result:** `void`.
 
-**Call shape [`scb_draw_indirect`](../image.lm2#L53063):**
+**Call shape [`scb_draw_indirect`](../image.lm2#L58430):**
 
 ```lm2
 image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
@@ -2259,7 +2361,9 @@ Source: [sokol_cmdbuf.h:435](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_scb_cmdbuf_desc_34629b9c6d` | — |
+| `desc` | `@const_scb_cmdbuf_desc` | — |
+
+**LMX result type:** `scb_cmdbuf`.
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc )
@@ -2269,7 +2373,7 @@ create a cmdbuf object
 
 **Native result:** `scb_cmdbuf`.
 
-**Call shape [`scb_make_cmdbuf`](../image.lm2#L50906):**
+**Call shape [`scb_make_cmdbuf`](../image.lm2#L59645):**
 
 ```lm2
 image\gpu\sokol\scb_make_cmdbuf(input_desc)
@@ -2287,7 +2391,9 @@ Source: [sokol_cmdbuf.h:408](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
+
+**LMX result type:** `scb_cmdbuf_info`.
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
@@ -2297,7 +2403,7 @@ query current command buffer properties
 
 **Native result:** `scb_cmdbuf_info`.
 
-**Call shape [`scb_query_cmdbuf_info`](../image.lm2#L51317):**
+**Call shape [`scb_query_cmdbuf_info`](../image.lm2#L60126):**
 
 ```lm2
 image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
@@ -2315,7 +2421,9 @@ Source: [sokol_cmdbuf.h:444](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
+
+**LMX result type:** `scb_resource_state`.
 
 ```c
 SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb )
@@ -2325,7 +2433,7 @@ query command buffer resource state (valid, failed, invalid)
 
 **Native result:** `scb_resource_state`.
 
-**Call shape [`scb_query_cmdbuf_state`](../image.lm2#L51327):**
+**Call shape [`scb_query_cmdbuf_state`](../image.lm2#L60136):**
 
 ```lm2
 image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
@@ -2343,7 +2451,7 @@ Source: [sokol_cmdbuf.h:442](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
@@ -2353,7 +2461,7 @@ reset a recorded command buffer, discarding its content
 
 **Native result:** `void`.
 
-**Call shape [`scb_reset`](../image.lm2#L51342):**
+**Call shape [`scb_reset`](../image.lm2#L60151):**
 
 ```lm2
 image\gpu\sokol\scb_reset(input_cb)
@@ -2371,7 +2479,7 @@ Source: [sokol_cmdbuf.h:414](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_scb_desc_a268548ee7` | — |
+| `desc` | `@const_scb_desc` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
@@ -2381,7 +2489,7 @@ setup sokol-cmdbuf
 
 **Native result:** `void`.
 
-**Call shape [`scb_setup`](../image.lm2#L50916):**
+**Call shape [`scb_setup`](../image.lm2#L59655):**
 
 ```lm2
 image\gpu\sokol\scb_setup(input_desc)
@@ -2407,7 +2515,7 @@ shutdown sokol-cmdbuf
 
 **Native result:** `void`.
 
-**Call shape [`scb_shutdown`](../image.lm2#L54547):**
+**Call shape [`scb_shutdown`](../image.lm2#L59392):**
 
 ```lm2
 image\gpu\sokol\scb_shutdown()
@@ -2425,7 +2533,7 @@ Source: [sokol_cmdbuf.h:405](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.scb_cmdbuf` | — |
+| `cb` | `scb_cmdbuf` | — |
 
 ```c
 SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
@@ -2435,7 +2543,7 @@ submit command buffer to sokol-gfx and rewind the command buffer (call inside a 
 
 **Native result:** `void`.
 
-**Call shape [`scb_submit`](../image.lm2#L51348):**
+**Call shape [`scb_submit`](../image.lm2#L60157):**
 
 ```lm2
 image\gpu\sokol\scb_submit(input_cb)
@@ -2464,7 +2572,7 @@ set a new virtual canvas size in screen pixels
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_canvas`](../image.lm2#L52576):**
+**Call shape [`sdtx_canvas`](../image.lm2#L57387):**
 
 ```lm2
 image\gpu\sokol\sdtx_canvas(input_w input_h)
@@ -2482,7 +2590,7 @@ Source: [sokol_debugtext.h:727](https://github.com/floooh/sokol/blob/09558a10085
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
@@ -2490,7 +2598,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_color1i`](../image.lm2#L52187):**
+**Call shape [`sdtx_color1i`](../image.lm2#L61806):**
 
 ```lm2
 image\gpu\sokol\sdtx_color1i(input_rgba)
@@ -2510,9 +2618,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -2522,7 +2630,7 @@ set the current text color
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_color3b`](../image.lm2#L52273):**
+**Call shape [`sdtx_color3b`](../image.lm2#L61892):**
 
 ```lm2
 image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
@@ -2550,7 +2658,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color3f ( float r , float g , float b )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_color3f`](../image.lm2#L52500):**
+**Call shape [`sdtx_color3f`](../image.lm2#L57311):**
 
 ```lm2
 image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
@@ -2570,10 +2678,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -2581,7 +2689,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b ,
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_color4b`](../image.lm2#L52332):**
+**Call shape [`sdtx_color4b`](../image.lm2#L61951):**
 
 ```lm2
 image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
@@ -2612,7 +2720,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4f ( float r , float g , float b , float
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_color4f`](../image.lm2#L52537):**
+**Call shape [`sdtx_color4f`](../image.lm2#L57348):**
 
 ```lm2
 image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
@@ -2632,7 +2740,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
@@ -2640,7 +2748,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_context_draw`](../image.lm2#L51357):**
+**Call shape [`sdtx_context_draw`](../image.lm2#L60196):**
 
 ```lm2
 image\gpu\sokol\sdtx_context_draw(input_ctx)
@@ -2660,7 +2768,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 | `layer_id` | `int` | — |
 
 ```c
@@ -2669,7 +2777,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw_layer ( sdtx_context ctx , int l
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_context_draw_layer`](../image.lm2#L53213):**
+**Call shape [`sdtx_context_draw_layer`](../image.lm2#L58453):**
 
 ```lm2
 image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
@@ -2695,7 +2803,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_crlf ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_crlf`](../image.lm2#L54552):**
+**Call shape [`sdtx_crlf`](../image.lm2#L59397):**
 
 ```lm2
 image\gpu\sokol\sdtx_crlf()
@@ -2715,13 +2823,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sdtx_context`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_default_context ( void )
 ```
 
 **Native result:** `sdtx_context`.
 
-**Call shape [`sdtx_default_context`](../image.lm2#L54169):**
+**Call shape [`sdtx_default_context`](../image.lm2#L59127):**
 
 ```lm2
 image\gpu\sokol\sdtx_default_context()
@@ -2741,7 +2851,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
@@ -2749,7 +2859,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_destroy_context`](../image.lm2#L51362):**
+**Call shape [`sdtx_destroy_context`](../image.lm2#L60201):**
 
 ```lm2
 image\gpu\sokol\sdtx_destroy_context(input_ctx)
@@ -2777,7 +2887,7 @@ drawing functions (call inside sokol-gfx render pass)
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_draw`](../image.lm2#L54558):**
+**Call shape [`sdtx_draw`](../image.lm2#L59403):**
 
 ```lm2
 image\gpu\sokol\sdtx_draw()
@@ -2803,7 +2913,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_draw_layer ( int layer_id )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_draw_layer`](../image.lm2#L52909):**
+**Call shape [`sdtx_draw_layer`](../image.lm2#L57720):**
 
 ```lm2
 image\gpu\sokol\sdtx_draw_layer(input_layer_id)
@@ -2833,7 +2943,7 @@ switch to a different font
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_font`](../image.lm2#L52869):**
+**Call shape [`sdtx_font`](../image.lm2#L57680):**
 
 ```lm2
 image\gpu\sokol\sdtx_font(input_font_index)
@@ -2851,13 +2961,15 @@ Source: [sokol_debugtext.h:724](https://github.com/floooh/sokol/blob/09558a10085
 
 No arguments.
 
+**LMX result type:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_c64 ( void )
 ```
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape [`sdtx_font_c64`](../image.lm2#L54182):**
+**Call shape [`sdtx_font_c64`](../image.lm2#L59140):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_c64()
@@ -2877,13 +2989,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_cpc ( void )
 ```
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape [`sdtx_font_cpc`](../image.lm2#L54187):**
+**Call shape [`sdtx_font_cpc`](../image.lm2#L59145):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_cpc()
@@ -2903,6 +3017,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc853 ( void )
 ```
@@ -2911,7 +3027,7 @@ builtin font data (use to populate sdtx_desc.font[])
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape [`sdtx_font_kc853`](../image.lm2#L54193):**
+**Call shape [`sdtx_font_kc853`](../image.lm2#L59151):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_kc853()
@@ -2929,13 +3045,15 @@ Source: [sokol_debugtext.h:700](https://github.com/floooh/sokol/blob/09558a10085
 
 No arguments.
 
+**LMX result type:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc854 ( void )
 ```
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape [`sdtx_font_kc854`](../image.lm2#L54198):**
+**Call shape [`sdtx_font_kc854`](../image.lm2#L59156):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_kc854()
@@ -2955,13 +3073,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_oric ( void )
 ```
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape [`sdtx_font_oric`](../image.lm2#L54203):**
+**Call shape [`sdtx_font_oric`](../image.lm2#L59161):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_oric()
@@ -2981,13 +3101,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sdtx_font_desc_t`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_z1013 ( void )
 ```
 
 **Native result:** `sdtx_font_desc_t`.
 
-**Call shape [`sdtx_font_z1013`](../image.lm2#L54208):**
+**Call shape [`sdtx_font_z1013`](../image.lm2#L59166):**
 
 ```lm2
 image\gpu\sokol\sdtx_font_z1013()
@@ -3007,6 +3129,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sdtx_range`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_range sdtx_get_cleared_fmt_buffer ( void )
 ```
@@ -3015,7 +3139,7 @@ language bindings helper: get the internal printf format buffer
 
 **Native result:** `sdtx_range`.
 
-**Call shape [`sdtx_get_cleared_fmt_buffer`](../image.lm2#L54217):**
+**Call shape [`sdtx_get_cleared_fmt_buffer`](../image.lm2#L59175):**
 
 ```lm2
 image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
@@ -3033,13 +3157,15 @@ Source: [sokol_debugtext.h:757](https://github.com/floooh/sokol/blob/09558a10085
 
 No arguments.
 
+**LMX result type:** `sdtx_context`.
+
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_get_context ( void )
 ```
 
 **Native result:** `sdtx_context`.
 
-**Call shape [`sdtx_get_context`](../image.lm2#L54174):**
+**Call shape [`sdtx_get_context`](../image.lm2#L59132):**
 
 ```lm2
 image\gpu\sokol\sdtx_get_context()
@@ -3067,7 +3193,7 @@ cursor movement functions (relative to origin in character grid coordinates)
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_home`](../image.lm2#L54564):**
+**Call shape [`sdtx_home`](../image.lm2#L59409):**
 
 ```lm2
 image\gpu\sokol\sdtx_home()
@@ -3095,7 +3221,7 @@ switch render layer
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_layer`](../image.lm2#L52915):**
+**Call shape [`sdtx_layer`](../image.lm2#L57726):**
 
 ```lm2
 image\gpu\sokol\sdtx_layer(input_layer_id)
@@ -3113,7 +3239,9 @@ Source: [sokol_debugtext.h:721](https://github.com/floooh/sokol/blob/09558a10085
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sdtx_context_desc_t_2f5ab10f29` | — |
+| `desc` | `@const_sdtx_context_desc_t` | — |
+
+**LMX result type:** `sdtx_context`.
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_desc_t * desc )
@@ -3123,7 +3251,7 @@ context functions
 
 **Native result:** `sdtx_context`.
 
-**Call shape [`sdtx_make_context`](../image.lm2#L50927):**
+**Call shape [`sdtx_make_context`](../image.lm2#L59666):**
 
 ```lm2
 image\gpu\sokol\sdtx_make_context(input_desc)
@@ -3150,7 +3278,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move ( float dx , float dy )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_move`](../image.lm2#L52384):**
+**Call shape [`sdtx_move`](../image.lm2#L57195):**
 
 ```lm2
 image\gpu\sokol\sdtx_move(input_dx input_dy)
@@ -3178,7 +3306,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_x ( float dx )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_move_x`](../image.lm2#L52392):**
+**Call shape [`sdtx_move_x`](../image.lm2#L57203):**
 
 ```lm2
 image\gpu\sokol\sdtx_move_x(input_dx)
@@ -3206,7 +3334,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_y ( float dy )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_move_y`](../image.lm2#L52400):**
+**Call shape [`sdtx_move_y`](../image.lm2#L57211):**
 
 ```lm2
 image\gpu\sokol\sdtx_move_y(input_dy)
@@ -3237,7 +3365,7 @@ set a new origin in character grid coordinates
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_origin`](../image.lm2#L52595):**
+**Call shape [`sdtx_origin`](../image.lm2#L57406):**
 
 ```lm2
 image\gpu\sokol\sdtx_origin(input_x input_y)
@@ -3264,7 +3392,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos ( float x , float y )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_pos`](../image.lm2#L52601):**
+**Call shape [`sdtx_pos`](../image.lm2#L57412):**
 
 ```lm2
 image\gpu\sokol\sdtx_pos(input_x input_y)
@@ -3292,7 +3420,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_x ( float x )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_pos_x`](../image.lm2#L52584):**
+**Call shape [`sdtx_pos_x`](../image.lm2#L57395):**
 
 ```lm2
 image\gpu\sokol\sdtx_pos_x(input_x)
@@ -3320,7 +3448,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_y ( float y )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_pos_y`](../image.lm2#L52831):**
+**Call shape [`sdtx_pos_y`](../image.lm2#L57642):**
 
 ```lm2
 image\gpu\sokol\sdtx_pos_y(input_y)
@@ -3340,10 +3468,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL int sdtx_printf ( const char * fmt , ... ) SOKOL_DEBUGTEXT_PRINTF_ATTR
@@ -3375,7 +3505,7 @@ text rendering
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_putc`](../image.lm2#L52350):**
+**Call shape [`sdtx_putc`](../image.lm2#L56603):**
 
 ```lm2
 image\gpu\sokol\sdtx_putc(input_c)
@@ -3393,7 +3523,7 @@ Source: [sokol_debugtext.h:750](https://github.com/floooh/sokol/blob/09558a10085
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `int` | — |
 
 ```c
@@ -3402,7 +3532,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_putr ( const char * str , int len )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_putr`](../image.lm2#L52983):**
+**Call shape [`sdtx_putr`](../image.lm2#L57759):**
 
 ```lm2
 image\gpu\sokol\sdtx_putr(input_str input_len)
@@ -3422,7 +3552,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
@@ -3430,7 +3560,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_puts`](../image.lm2#L50816):**
+**Call shape [`sdtx_puts`](../image.lm2#L56692):**
 
 ```lm2
 image\gpu\sokol\sdtx_puts(input_str)
@@ -3450,7 +3580,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sdtx_context` | — |
+| `ctx` | `sdtx_context` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
@@ -3458,7 +3588,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_set_context`](../image.lm2#L51367):**
+**Call shape [`sdtx_set_context`](../image.lm2#L60206):**
 
 ```lm2
 image\gpu\sokol\sdtx_set_context(input_ctx)
@@ -3478,7 +3608,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sdtx_desc_t_3fb37490ff` | — |
+| `desc` | `@const_sdtx_desc_t` | — |
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
@@ -3488,7 +3618,7 @@ initialization/shutdown
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_setup`](../image.lm2#L50937):**
+**Call shape [`sdtx_setup`](../image.lm2#L59676):**
 
 ```lm2
 image\gpu\sokol\sdtx_setup(input_desc)
@@ -3512,7 +3642,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sdtx_shutdown`](../image.lm2#L54569):**
+**Call shape [`sdtx_shutdown`](../image.lm2#L59414):**
 
 ```lm2
 image\gpu\sokol\sdtx_shutdown()
@@ -3532,8 +3662,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `args` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
@@ -3541,7 +3673,7 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
 
 **Native result:** `int`.
 
-**Call shape [`sdtx_vprintf`](../image.lm2#L52972):**
+**Call shape [`sdtx_vprintf`](../image.lm2#L57794):**
 
 ```lm2
 image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
@@ -3561,7 +3693,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
@@ -3571,7 +3703,7 @@ destroy framebuffer object
 
 **Native result:** `void`.
 
-**Call shape [`sfb_destroy_framebuffer`](../image.lm2#L51407):**
+**Call shape [`sfb_destroy_framebuffer`](../image.lm2#L60276):**
 
 ```lm2
 image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
@@ -3589,7 +3721,9 @@ Source: [sokol_framebuffer.h:538](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_framebuffer_desc_77e2c1b326` | — |
+| `desc` | `@const_sfb_framebuffer_desc` | — |
+
+**LMX result type:** `sfb_framebuffer`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_framebuffer_desc * desc )
@@ -3599,7 +3733,7 @@ create a framebuffer object
 
 **Native result:** `sfb_framebuffer`.
 
-**Call shape [`sfb_make_framebuffer`](../image.lm2#L50958):**
+**Call shape [`sfb_make_framebuffer`](../image.lm2#L59697):**
 
 ```lm2
 image\gpu\sokol\sfb_make_framebuffer(input_desc)
@@ -3617,7 +3751,9 @@ Source: [sokol_framebuffer.h:536](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
+
+**LMX result type:** `sfb_framebuffer_desc`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb_framebuffer fb )
@@ -3627,7 +3763,7 @@ query the framebuffer desc, with default values patched in
 
 **Native result:** `sfb_framebuffer_desc`.
 
-**Call shape [`sfb_query_framebuffer_desc`](../image.lm2#L51378):**
+**Call shape [`sfb_query_framebuffer_desc`](../image.lm2#L60247):**
 
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
@@ -3645,7 +3781,9 @@ Source: [sokol_framebuffer.h:553](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
+
+**LMX result type:** `sfb_framebuffer_info`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb_framebuffer fb )
@@ -3655,7 +3793,7 @@ query current framebuffer properties
 
 **Native result:** `sfb_framebuffer_info`.
 
-**Call shape [`sfb_query_framebuffer_info`](../image.lm2#L51388):**
+**Call shape [`sfb_query_framebuffer_info`](../image.lm2#L60257):**
 
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
@@ -3673,7 +3811,9 @@ Source: [sokol_framebuffer.h:551](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
+
+**LMX result type:** `sfb_resource_state`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_framebuffer fb )
@@ -3683,7 +3823,7 @@ query framebuffer resource state (valid or failed)
 
 **Native result:** `sfb_resource_state`.
 
-**Call shape [`sfb_query_framebuffer_state`](../image.lm2#L51398):**
+**Call shape [`sfb_query_framebuffer_state`](../image.lm2#L60267):**
 
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
@@ -3701,7 +3841,7 @@ Source: [sokol_framebuffer.h:549](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
+| `fb` | `sfb_framebuffer` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
@@ -3711,7 +3851,7 @@ draw framebuffer content with default shader (must be called inside a sokol-gfx 
 
 **Native result:** `void`.
 
-**Call shape [`sfb_render`](../image.lm2#L51413):**
+**Call shape [`sfb_render`](../image.lm2#L60282):**
 
 ```lm2
 image\gpu\sokol\sfb_render(input_fb)
@@ -3729,8 +3869,8 @@ Source: [sokol_framebuffer.h:544](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_render_desc_2a58c74cb5` | — |
+| `fb` | `sfb_framebuffer` | — |
+| `desc` | `@const_sfb_render_desc` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_render_desc * desc )
@@ -3740,7 +3880,7 @@ draw framebuffer content with injected shader (must be called inside a sokol-gfx
 
 **Native result:** `void`.
 
-**Call shape [`sfb_render_ex`](../image.lm2#L53225):**
+**Call shape [`sfb_render_ex`](../image.lm2#L58465):**
 
 ```lm2
 image\gpu\sokol\sfb_render_ex(input_fb input_desc)
@@ -3758,8 +3898,10 @@ Source: [sokol_framebuffer.h:546](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_resize_desc_523bcd4d90` | — |
+| `fb` | `sfb_framebuffer` | — |
+| `desc` | `@const_sfb_resize_desc` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resize_desc * desc )
@@ -3769,7 +3911,7 @@ resize internal images (no-op if resize isn't needed), return true when images h
 
 **Native result:** `bool`.
 
-**Call shape [`sfb_resize`](../image.lm2#L53238):**
+**Call shape [`sfb_resize`](../image.lm2#L58478):**
 
 ```lm2
 image\gpu\sokol\sfb_resize(input_fb input_desc)
@@ -3787,7 +3929,7 @@ Source: [sokol_framebuffer.h:540](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_desc_d9908c4820` | — |
+| `desc` | `@const_sfb_desc` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
@@ -3797,7 +3939,7 @@ setup sokol-framebuffer
 
 **Native result:** `void`.
 
-**Call shape [`sfb_setup`](../image.lm2#L50947):**
+**Call shape [`sfb_setup`](../image.lm2#L59686):**
 
 ```lm2
 image\gpu\sokol\sfb_setup(input_desc)
@@ -3823,7 +3965,7 @@ shutdown sokol-framebuffer
 
 **Native result:** `void`.
 
-**Call shape [`sfb_shutdown`](../image.lm2#L54575):**
+**Call shape [`sfb_shutdown`](../image.lm2#L59420):**
 
 ```lm2
 image\gpu\sokol\sfb_shutdown()
@@ -3841,8 +3983,8 @@ Source: [sokol_framebuffer.h:533](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fb` | `c.sfb_framebuffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sfb_update_desc_db872bdb1b` | — |
+| `fb` | `sfb_framebuffer` | — |
+| `desc` | `@const_sfb_update_desc` | — |
 
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_update_desc * desc )
@@ -3852,7 +3994,7 @@ update framebuffer and/or color palette content (must be called outside any soko
 
 **Native result:** `void`.
 
-**Call shape [`sfb_update`](../image.lm2#L53250):**
+**Call shape [`sfb_update`](../image.lm2#L58490):**
 
 ```lm2
 image\gpu\sokol\sfb_update(input_fb input_desc)
@@ -3870,8 +4012,8 @@ Source: [sokol_framebuffer.h:542](https://github.com/floooh/sokol/blob/09558a100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
-| `buffer` | `c.sfetch_range_t` | — |
+| `h` | `sfetch_handle_t` | — |
+| `buffer` | `sfetch_range_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_t buffer )
@@ -3881,7 +4023,7 @@ bind a data buffer to a request (request must not currently have a buffer bound,
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_bind_buffer`](../image.lm2#L53263):**
+**Call shape [`sfetch_bind_buffer`](../image.lm2#L58503):**
 
 ```lm2
 image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
@@ -3899,7 +4041,7 @@ Source: [sokol_fetch.h:1105](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
@@ -3909,7 +4051,7 @@ cancel a request that's in flight (will call response callback with .cancelled +
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_cancel`](../image.lm2#L51444):**
+**Call shape [`sfetch_cancel`](../image.lm2#L60363):**
 
 ```lm2
 image\gpu\sokol\sfetch_cancel(input_h)
@@ -3927,7 +4069,7 @@ Source: [sokol_fetch.h:1109](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
@@ -3937,7 +4079,7 @@ continue a paused request
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_continue`](../image.lm2#L51450):**
+**Call shape [`sfetch_continue`](../image.lm2#L60369):**
 
 ```lm2
 image\gpu\sokol\sfetch_continue(input_h)
@@ -3955,6 +4097,8 @@ Source: [sokol_fetch.h:1113](https://github.com/floooh/sokol/blob/09558a10085705
 
 No arguments.
 
+**LMX result type:** `sfetch_desc_t`.
+
 ```c
 SOKOL_FETCH_API_DECL sfetch_desc_t sfetch_desc ( void )
 ```
@@ -3963,7 +4107,7 @@ get the desc struct that was passed to sfetch_setup()
 
 **Native result:** `sfetch_desc_t`.
 
-**Call shape [`sfetch_desc`](../image.lm2#L54226):**
+**Call shape [`sfetch_desc`](../image.lm2#L59184):**
 
 ```lm2
 image\gpu\sokol\sfetch_desc()
@@ -3989,7 +4133,7 @@ do per-frame work, moves requests into and out of IO threads, and invokes respon
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_dowork`](../image.lm2#L54581):**
+**Call shape [`sfetch_dowork`](../image.lm2#L59426):**
 
 ```lm2
 image\gpu\sokol\sfetch_dowork()
@@ -4007,7 +4151,9 @@ Source: [sokol_fetch.h:1102](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
@@ -4017,7 +4163,7 @@ return true if a handle is valid *and* the request is alive
 
 **Native result:** `bool`.
 
-**Call shape [`sfetch_handle_valid`](../image.lm2#L51424):**
+**Call shape [`sfetch_handle_valid`](../image.lm2#L60343):**
 
 ```lm2
 image\gpu\sokol\sfetch_handle_valid(input_h)
@@ -4035,6 +4181,8 @@ Source: [sokol_fetch.h:1100](https://github.com/floooh/sokol/blob/09558a10085705
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_path ( void )
 ```
@@ -4043,7 +4191,7 @@ return the value of the SFETCH_MAX_PATH implementation config value
 
 **Native result:** `int`.
 
-**Call shape [`sfetch_max_path`](../image.lm2#L54477):**
+**Call shape [`sfetch_max_path`](../image.lm2#L58975):**
 
 ```lm2
 image\gpu\sokol\sfetch_max_path()
@@ -4061,6 +4209,8 @@ Source: [sokol_fetch.h:1095](https://github.com/floooh/sokol/blob/09558a10085705
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_userdata_bytes ( void )
 ```
@@ -4069,7 +4219,7 @@ return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * si
 
 **Native result:** `int`.
 
-**Call shape [`sfetch_max_userdata_bytes`](../image.lm2#L54483):**
+**Call shape [`sfetch_max_userdata_bytes`](../image.lm2#L58981):**
 
 ```lm2
 image\gpu\sokol\sfetch_max_userdata_bytes()
@@ -4087,7 +4237,7 @@ Source: [sokol_fetch.h:1093](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
@@ -4097,7 +4247,7 @@ pause a request (will call response callback each frame with .paused)
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_pause`](../image.lm2#L51456):**
+**Call shape [`sfetch_pause`](../image.lm2#L60375):**
 
 ```lm2
 image\gpu\sokol\sfetch_pause(input_h)
@@ -4115,7 +4265,9 @@ Source: [sokol_fetch.h:1111](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `request` | `c.lmx_graphics_sokol_readonly_sfetch_request_t_e9559b5bf5` | — |
+| `request` | `@const_sfetch_request_t` | — |
+
+**LMX result type:** `sfetch_handle_t`.
 
 ```c
 SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * request )
@@ -4125,7 +4277,7 @@ send a fetch-request, get handle to request back
 
 **Native result:** `sfetch_handle_t`.
 
-**Call shape [`sfetch_send`](../image.lm2#L50979):**
+**Call shape [`sfetch_send`](../image.lm2#L59718):**
 
 ```lm2
 image\gpu\sokol\sfetch_send(input_request)
@@ -4143,7 +4295,7 @@ Source: [sokol_fetch.h:1098](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sfetch_desc_t_e8fa3794b7` | — |
+| `desc` | `@const_sfetch_desc_t` | — |
 
 ```c
 SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
@@ -4153,7 +4305,7 @@ setup sokol-fetch (can be called on multiple threads)
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_setup`](../image.lm2#L50968):**
+**Call shape [`sfetch_setup`](../image.lm2#L59707):**
 
 ```lm2
 image\gpu\sokol\sfetch_setup(input_desc)
@@ -4179,7 +4331,7 @@ discard a sokol-fetch context
 
 **Native result:** `void`.
 
-**Call shape [`sfetch_shutdown`](../image.lm2#L54587):**
+**Call shape [`sfetch_shutdown`](../image.lm2#L59432):**
 
 ```lm2
 image\gpu\sokol\sfetch_shutdown()
@@ -4197,7 +4349,9 @@ Source: [sokol_fetch.h:1087](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.sfetch_handle_t` | — |
+| `h` | `sfetch_handle_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
@@ -4207,7 +4361,7 @@ clear the 'buffer binding' of a request, returns previous buffer pointer (can be
 
 **Native result:** `void *`.
 
-**Call shape [`sfetch_unbind_buffer`](../image.lm2#L51435):**
+**Call shape [`sfetch_unbind_buffer`](../image.lm2#L60354):**
 
 ```lm2
 image\gpu\sokol\sfetch_unbind_buffer(input_h)
@@ -4225,6 +4379,8 @@ Source: [sokol_fetch.h:1107](https://github.com/floooh/sokol/blob/09558a10085705
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_valid ( void )
 ```
@@ -4233,7 +4389,7 @@ return true if sokol-fetch has been setup
 
 **Native result:** `bool`.
 
-**Call shape [`sfetch_valid`](../image.lm2#L53962):**
+**Call shape [`sfetch_valid`](../image.lm2#L59049):**
 
 ```lm2
 image\gpu\sokol\sfetch_valid()
@@ -4251,7 +4407,9 @@ Source: [sokol_fetch.h:1089](https://github.com/floooh/sokol/blob/09558a10085705
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `c.sg_commit_listener` | — |
+| `listener` | `sg_commit_listener` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
@@ -4259,7 +4417,7 @@ SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
 
 **Native result:** `bool`.
 
-**Call shape [`sg_add_commit_listener`](../image.lm2#L51584):**
+**Call shape [`sg_add_commit_listener`](../image.lm2#L60583):**
 
 ```lm2
 image\gpu\sokol\sg_add_commit_listener(input_listener)
@@ -4279,6 +4437,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_buffer`.
+
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_alloc_buffer ( void )
 ```
@@ -4287,7 +4447,7 @@ separate resource allocation and initialization (for async setup)
 
 **Native result:** `sg_buffer`.
 
-**Call shape [`sg_alloc_buffer`](../image.lm2#L54250):**
+**Call shape [`sg_alloc_buffer`](../image.lm2#L59208):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_buffer()
@@ -4305,13 +4465,15 @@ Source: [sokol_gfx.h:6390](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sg_image`.
+
 ```c
 SOKOL_GFX_API_DECL sg_image sg_alloc_image ( void )
 ```
 
 **Native result:** `sg_image`.
 
-**Call shape [`sg_alloc_image`](../image.lm2#L54283):**
+**Call shape [`sg_alloc_image`](../image.lm2#L59241):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_image()
@@ -4331,13 +4493,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_pipeline`.
+
 ```c
 SOKOL_GFX_API_DECL sg_pipeline sg_alloc_pipeline ( void )
 ```
 
 **Native result:** `sg_pipeline`.
 
-**Call shape [`sg_alloc_pipeline`](../image.lm2#L54307):**
+**Call shape [`sg_alloc_pipeline`](../image.lm2#L59265):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_pipeline()
@@ -4357,13 +4521,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_sampler`.
+
 ```c
 SOKOL_GFX_API_DECL sg_sampler sg_alloc_sampler ( void )
 ```
 
 **Native result:** `sg_sampler`.
 
-**Call shape [`sg_alloc_sampler`](../image.lm2#L54315):**
+**Call shape [`sg_alloc_sampler`](../image.lm2#L59273):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_sampler()
@@ -4383,13 +4549,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_shader`.
+
 ```c
 SOKOL_GFX_API_DECL sg_shader sg_alloc_shader ( void )
 ```
 
 **Native result:** `sg_shader`.
 
-**Call shape [`sg_alloc_shader`](../image.lm2#L54323):**
+**Call shape [`sg_alloc_shader`](../image.lm2#L59281):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_shader()
@@ -4409,13 +4577,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_view`.
+
 ```c
 SOKOL_GFX_API_DECL sg_view sg_alloc_view ( void )
 ```
 
 **Native result:** `sg_view`.
 
-**Call shape [`sg_alloc_view`](../image.lm2#L54347):**
+**Call shape [`sg_alloc_view`](../image.lm2#L59305):**
 
 ```lm2
 image\gpu\sokol\sg_alloc_view()
@@ -4435,7 +4605,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bindings` | `c.lmx_graphics_sokol_readonly_sg_bindings_a76120c609` | — |
+| `bindings` | `@const_sg_bindings` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
@@ -4443,7 +4613,7 @@ SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_bindings`](../image.lm2#L50988):**
+**Call shape [`sg_apply_bindings`](../image.lm2#L59727):**
 
 ```lm2
 image\gpu\sokol\sg_apply_bindings(input_bindings)
@@ -4463,7 +4633,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
@@ -4471,7 +4641,7 @@ SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_pipeline`](../image.lm2#L51807):**
+**Call shape [`sg_apply_pipeline`](../image.lm2#L61076):**
 
 ```lm2
 image\gpu\sokol\sg_apply_pipeline(input_pip)
@@ -4495,7 +4665,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int height , bool origin_top_left )
@@ -4503,7 +4673,7 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int 
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_scissor_rect`](../image.lm2#L53827):**
+**Call shape [`sg_apply_scissor_rect`](../image.lm2#L58132):**
 
 ```lm2
 image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
@@ -4527,7 +4697,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width , float height , bool origin_top_left )
@@ -4535,7 +4705,7 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_scissor_rectf`](../image.lm2#L53609):**
+**Call shape [`sg_apply_scissor_rectf`](../image.lm2#L57903):**
 
 ```lm2
 image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
@@ -4556,7 +4726,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ub_slot` | `int` | — |
-| `data` | `c.lmx_graphics_sokol_readonly_sg_range_43a32c6b6a` | — |
+| `data` | `@const_sg_range` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data )
@@ -4564,7 +4734,7 @@ SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data 
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_uniforms`](../image.lm2#L53770):**
+**Call shape [`sg_apply_uniforms`](../image.lm2#L58167):**
 
 ```lm2
 image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
@@ -4588,7 +4758,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int height , bool origin_top_left )
@@ -4596,7 +4766,7 @@ SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int heig
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_viewport`](../image.lm2#L53836):**
+**Call shape [`sg_apply_viewport`](../image.lm2#L58141):**
 
 ```lm2
 image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
@@ -4620,7 +4790,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `width` | `float` | — |
 | `height` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , float height , bool origin_top_left )
@@ -4628,7 +4798,7 @@ SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , f
 
 **Native result:** `void`.
 
-**Call shape [`sg_apply_viewportf`](../image.lm2#L53618):**
+**Call shape [`sg_apply_viewportf`](../image.lm2#L57912):**
 
 ```lm2
 image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
@@ -4648,7 +4818,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pass` | `c.lmx_graphics_sokol_readonly_sg_pass_4e061e23ac` | — |
+| `pass` | `@const_sg_pass` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
@@ -4658,7 +4828,7 @@ render and compute functions
 
 **Native result:** `void`.
 
-**Call shape [`sg_begin_pass`](../image.lm2#L51075):**
+**Call shape [`sg_begin_pass`](../image.lm2#L59814):**
 
 ```lm2
 image\gpu\sokol\sg_begin_pass(input_pass)
@@ -4676,9 +4846,11 @@ Source: [sokol_gfx.h:6310](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `color_a` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
-| `color_b` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color_a` | `@const_sg_color` | — |
+| `color_b` | `@const_sg_color` | — |
 | `amount` | `float` | — |
+
+**LMX result type:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const sg_color * color_b , float amount )
@@ -4686,7 +4858,7 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const s
 
 **Native result:** `sg_color`.
 
-**Call shape [`sg_color_lerp`](../image.lm2#L52997):**
+**Call shape [`sg_color_lerp`](../image.lm2#L58193):**
 
 ```lm2
 image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
@@ -4706,9 +4878,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `color_a` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
-| `color_b` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color_a` | `@const_sg_color` | — |
+| `color_b` | `@const_sg_color` | — |
 | `amount` | `float` | — |
+
+**LMX result type:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a , const sg_color * color_b , float amount )
@@ -4716,7 +4890,7 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a ,
 
 **Native result:** `sg_color`.
 
-**Call shape [`sg_color_lerp_precise`](../image.lm2#L53004):**
+**Call shape [`sg_color_lerp_precise`](../image.lm2#L58200):**
 
 ```lm2
 image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
@@ -4736,8 +4910,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `color` | `c.lmx_graphics_sokol_readonly_sg_color_e4a829e9a2` | — |
+| `color` | `@const_sg_color` | — |
 | `scale` | `float` | — |
+
+**LMX result type:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float scale )
@@ -4745,7 +4921,7 @@ SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float
 
 **Native result:** `sg_color`.
 
-**Call shape [`sg_color_multiply`](../image.lm2#L53016):**
+**Call shape [`sg_color_multiply`](../image.lm2#L58179):**
 
 ```lm2
 image\gpu\sokol\sg_color_multiply(input_color input_scale)
@@ -4771,7 +4947,7 @@ SOKOL_GFX_API_DECL void sg_commit ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sg_commit`](../image.lm2#L54592):**
+**Call shape [`sg_commit`](../image.lm2#L59437):**
 
 ```lm2
 image\gpu\sokol\sg_commit()
@@ -4791,7 +4967,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_buffer_to_buffer_desc_03b5706a16` | — |
+| `desc` | `@const_sg_copy_buffer_to_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffer_desc * desc )
@@ -4799,7 +4975,7 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffe
 
 **Native result:** `void`.
 
-**Call shape [`sg_copy_buffer_to_buffer`](../image.lm2#L51018):**
+**Call shape [`sg_copy_buffer_to_buffer`](../image.lm2#L59757):**
 
 ```lm2
 image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
@@ -4819,7 +4995,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_buffer_to_image_desc_38bf6dd1f5` | — |
+| `desc` | `@const_sg_copy_buffer_to_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_desc * desc )
@@ -4827,7 +5003,7 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_
 
 **Native result:** `void`.
 
-**Call shape [`sg_copy_buffer_to_image`](../image.lm2#L51027):**
+**Call shape [`sg_copy_buffer_to_image`](../image.lm2#L59766):**
 
 ```lm2
 image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
@@ -4847,7 +5023,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_copy_image_to_image_desc_b3dfb80650` | — |
+| `desc` | `@const_sg_copy_image_to_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_desc * desc )
@@ -4855,7 +5031,7 @@ SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_de
 
 **Native result:** `void`.
 
-**Call shape [`sg_copy_image_to_image`](../image.lm2#L51036):**
+**Call shape [`sg_copy_image_to_image`](../image.lm2#L59775):**
 
 ```lm2
 image\gpu\sokol\sg_copy_image_to_image(input_desc)
@@ -4875,6 +5051,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device ( void )
 ```
@@ -4883,7 +5061,7 @@ D3D11: return ID3D11Device
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_d3d11_device`](../image.lm2#L54050):**
+**Call shape [`sg_d3d11_device`](../image.lm2#L58828):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_device()
@@ -4901,6 +5079,8 @@ Source: [sokol_gfx.h:6546](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device_context ( void )
 ```
@@ -4909,7 +5089,7 @@ D3D11: return ID3D11DeviceContext
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_d3d11_device_context`](../image.lm2#L54056):**
+**Call shape [`sg_d3d11_device_context`](../image.lm2#L58834):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_device_context()
@@ -4927,7 +5107,9 @@ Source: [sokol_gfx.h:6548](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_d3d11_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer buf )
@@ -4937,7 +5119,7 @@ D3D11: get internal buffer resource objects
 
 **Native result:** `sg_d3d11_buffer_info`.
 
-**Call shape [`sg_d3d11_query_buffer_info`](../image.lm2#L51496):**
+**Call shape [`sg_d3d11_query_buffer_info`](../image.lm2#L60445):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
@@ -4955,7 +5137,9 @@ Source: [sokol_gfx.h:6550](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_d3d11_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img )
@@ -4965,7 +5149,7 @@ D3D11: get internal image resource objects
 
 **Native result:** `sg_d3d11_image_info`.
 
-**Call shape [`sg_d3d11_query_image_info`](../image.lm2#L51600):**
+**Call shape [`sg_d3d11_query_image_info`](../image.lm2#L60778):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_image_info(input_img)
@@ -4983,7 +5167,9 @@ Source: [sokol_gfx.h:6552](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**LMX result type:** `sg_d3d11_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipeline pip )
@@ -4993,7 +5179,7 @@ D3D11: get internal pipeline resource objects
 
 **Native result:** `sg_d3d11_pipeline_info`.
 
-**Call shape [`sg_d3d11_query_pipeline_info`](../image.lm2#L51752):**
+**Call shape [`sg_d3d11_query_pipeline_info`](../image.lm2#L61021):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
@@ -5011,7 +5197,9 @@ Source: [sokol_gfx.h:6558](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_d3d11_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sampler smp )
@@ -5021,7 +5209,7 @@ D3D11: get internal sampler resource objects
 
 **Native result:** `sg_d3d11_sampler_info`.
 
-**Call shape [`sg_d3d11_query_sampler_info`](../image.lm2#L51848):**
+**Call shape [`sg_d3d11_query_sampler_info`](../image.lm2#L61177):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
@@ -5039,7 +5227,9 @@ Source: [sokol_gfx.h:6554](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_d3d11_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader shd )
@@ -5049,7 +5239,7 @@ D3D11: get internal shader resource objects
 
 **Native result:** `sg_d3d11_shader_info`.
 
-**Call shape [`sg_d3d11_query_shader_info`](../image.lm2#L51939):**
+**Call shape [`sg_d3d11_query_shader_info`](../image.lm2#L61298):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
@@ -5067,7 +5257,9 @@ Source: [sokol_gfx.h:6556](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_d3d11_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
@@ -5077,7 +5269,7 @@ D3D11: get internal view resource objects
 
 **Native result:** `sg_d3d11_view_info`.
 
-**Call shape [`sg_d3d11_query_view_info`](../image.lm2#L52039):**
+**Call shape [`sg_d3d11_query_view_info`](../image.lm2#L61478):**
 
 ```lm2
 image\gpu\sokol\sg_d3d11_query_view_info(input_view)
@@ -5095,7 +5287,7 @@ Source: [sokol_gfx.h:6560](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
@@ -5103,7 +5295,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dealloc_buffer`](../image.lm2#L51554):**
+**Call shape [`sg_dealloc_buffer`](../image.lm2#L60503):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_buffer(input_buf)
@@ -5123,7 +5315,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
@@ -5131,7 +5323,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dealloc_image`](../image.lm2#L51721):**
+**Call shape [`sg_dealloc_image`](../image.lm2#L60870):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_image(input_img)
@@ -5151,7 +5343,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
@@ -5159,7 +5351,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dealloc_pipeline`](../image.lm2#L51812):**
+**Call shape [`sg_dealloc_pipeline`](../image.lm2#L61081):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_pipeline(input_pip)
@@ -5179,7 +5371,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
@@ -5187,7 +5379,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dealloc_sampler`](../image.lm2#L51913):**
+**Call shape [`sg_dealloc_sampler`](../image.lm2#L61242):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_sampler(input_smp)
@@ -5207,7 +5399,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
@@ -5215,7 +5407,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dealloc_shader`](../image.lm2#L52004):**
+**Call shape [`sg_dealloc_shader`](../image.lm2#L61363):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_shader(input_shd)
@@ -5235,7 +5427,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
@@ -5243,7 +5435,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dealloc_view`](../image.lm2#L52112):**
+**Call shape [`sg_dealloc_view`](../image.lm2#L61551):**
 
 ```lm2
 image\gpu\sokol\sg_dealloc_view(input_view)
@@ -5263,7 +5455,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
@@ -5271,7 +5463,7 @@ SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape [`sg_destroy_buffer`](../image.lm2#L51559):**
+**Call shape [`sg_destroy_buffer`](../image.lm2#L60508):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_buffer(input_buf)
@@ -5291,7 +5483,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
@@ -5299,7 +5491,7 @@ SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape [`sg_destroy_image`](../image.lm2#L51726):**
+**Call shape [`sg_destroy_image`](../image.lm2#L60875):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_image(input_img)
@@ -5319,7 +5511,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
@@ -5327,7 +5519,7 @@ SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sg_destroy_pipeline`](../image.lm2#L51817):**
+**Call shape [`sg_destroy_pipeline`](../image.lm2#L61086):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_pipeline(input_pip)
@@ -5347,7 +5539,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
@@ -5355,7 +5547,7 @@ SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape [`sg_destroy_sampler`](../image.lm2#L51918):**
+**Call shape [`sg_destroy_sampler`](../image.lm2#L61247):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_sampler(input_smp)
@@ -5375,7 +5567,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
@@ -5383,7 +5575,7 @@ SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape [`sg_destroy_shader`](../image.lm2#L52009):**
+**Call shape [`sg_destroy_shader`](../image.lm2#L61368):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_shader(input_shd)
@@ -5403,7 +5595,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
@@ -5411,7 +5603,7 @@ SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape [`sg_destroy_view`](../image.lm2#L52117):**
+**Call shape [`sg_destroy_view`](../image.lm2#L61556):**
 
 ```lm2
 image\gpu\sokol\sg_destroy_view(input_view)
@@ -5437,7 +5629,7 @@ SOKOL_GFX_API_DECL void sg_disable_stats ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sg_disable_stats`](../image.lm2#L54597):**
+**Call shape [`sg_disable_stats`](../image.lm2#L59442):**
 
 ```lm2
 image\gpu\sokol\sg_disable_stats()
@@ -5467,7 +5659,7 @@ SOKOL_GFX_API_DECL void sg_dispatch ( int num_groups_x , int num_groups_y , int 
 
 **Native result:** `void`.
 
-**Call shape [`sg_dispatch`](../image.lm2#L52937):**
+**Call shape [`sg_dispatch`](../image.lm2#L57748):**
 
 ```lm2
 image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -5487,7 +5679,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
@@ -5496,7 +5688,7 @@ SOKOL_GFX_API_DECL void sg_dispatch_indirect ( sg_buffer buf , int offset )
 
 **Native result:** `void`.
 
-**Call shape [`sg_dispatch_indirect`](../image.lm2#L53285):**
+**Call shape [`sg_dispatch_indirect`](../image.lm2#L58514):**
 
 ```lm2
 image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
@@ -5526,7 +5718,7 @@ SOKOL_GFX_API_DECL void sg_draw ( int base_element , int num_elements , int num_
 
 **Native result:** `void`.
 
-**Call shape [`sg_draw`](../image.lm2#L52860):**
+**Call shape [`sg_draw`](../image.lm2#L57671):**
 
 ```lm2
 image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
@@ -5558,7 +5750,7 @@ SOKOL_GFX_API_DECL void sg_draw_ex ( int base_element , int num_elements , int n
 
 **Native result:** `void`.
 
-**Call shape [`sg_draw_ex`](../image.lm2#L52848):**
+**Call shape [`sg_draw_ex`](../image.lm2#L57659):**
 
 ```lm2
 image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
@@ -5578,7 +5770,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 | `offset` | `int` | — |
 
 ```c
@@ -5587,7 +5779,7 @@ SOKOL_GFX_API_DECL void sg_draw_indirect ( sg_buffer buf , int offset )
 
 **Native result:** `void`.
 
-**Call shape [`sg_draw_indirect`](../image.lm2#L53291):**
+**Call shape [`sg_draw_indirect`](../image.lm2#L58520):**
 
 ```lm2
 image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
@@ -5615,7 +5807,7 @@ frame and total stats
 
 **Native result:** `void`.
 
-**Call shape [`sg_enable_stats`](../image.lm2#L54603):**
+**Call shape [`sg_enable_stats`](../image.lm2#L59448):**
 
 ```lm2
 image\gpu\sokol\sg_enable_stats()
@@ -5639,7 +5831,7 @@ SOKOL_GFX_API_DECL void sg_end_pass ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sg_end_pass`](../image.lm2#L54608):**
+**Call shape [`sg_end_pass`](../image.lm2#L59453):**
 
 ```lm2
 image\gpu\sokol\sg_end_pass()
@@ -5659,7 +5851,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
@@ -5667,7 +5859,7 @@ SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape [`sg_fail_buffer`](../image.lm2#L51564):**
+**Call shape [`sg_fail_buffer`](../image.lm2#L60513):**
 
 ```lm2
 image\gpu\sokol\sg_fail_buffer(input_buf)
@@ -5687,7 +5879,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
@@ -5695,7 +5887,7 @@ SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape [`sg_fail_image`](../image.lm2#L51731):**
+**Call shape [`sg_fail_image`](../image.lm2#L60880):**
 
 ```lm2
 image\gpu\sokol\sg_fail_image(input_img)
@@ -5715,7 +5907,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
@@ -5723,7 +5915,7 @@ SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sg_fail_pipeline`](../image.lm2#L51822):**
+**Call shape [`sg_fail_pipeline`](../image.lm2#L61091):**
 
 ```lm2
 image\gpu\sokol\sg_fail_pipeline(input_pip)
@@ -5743,7 +5935,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
@@ -5751,7 +5943,7 @@ SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape [`sg_fail_sampler`](../image.lm2#L51923):**
+**Call shape [`sg_fail_sampler`](../image.lm2#L61252):**
 
 ```lm2
 image\gpu\sokol\sg_fail_sampler(input_smp)
@@ -5771,7 +5963,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
@@ -5779,7 +5971,7 @@ SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape [`sg_fail_shader`](../image.lm2#L52014):**
+**Call shape [`sg_fail_shader`](../image.lm2#L61373):**
 
 ```lm2
 image\gpu\sokol\sg_fail_shader(input_shd)
@@ -5799,7 +5991,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
@@ -5807,7 +5999,7 @@ SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape [`sg_fail_view`](../image.lm2#L52122):**
+**Call shape [`sg_fail_view`](../image.lm2#L61561):**
 
 ```lm2
 image\gpu\sokol\sg_fail_view(input_view)
@@ -5827,7 +6019,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_gl_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
@@ -5837,7 +6031,7 @@ GL: get internal buffer resource objects
 
 **Native result:** `sg_gl_buffer_info`.
 
-**Call shape [`sg_gl_query_buffer_info`](../image.lm2#L51506):**
+**Call shape [`sg_gl_query_buffer_info`](../image.lm2#L60455):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
@@ -5855,7 +6049,9 @@ Source: [sokol_gfx.h:6605](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_gl_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
@@ -5865,7 +6061,7 @@ GL: get internal image resource objects
 
 **Native result:** `sg_gl_image_info`.
 
-**Call shape [`sg_gl_query_image_info`](../image.lm2#L51610):**
+**Call shape [`sg_gl_query_image_info`](../image.lm2#L60788):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_image_info(input_img)
@@ -5883,7 +6079,9 @@ Source: [sokol_gfx.h:6607](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_gl_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp )
@@ -5893,7 +6091,7 @@ GL: get internal sampler resource objects
 
 **Native result:** `sg_gl_sampler_info`.
 
-**Call shape [`sg_gl_query_sampler_info`](../image.lm2#L51858):**
+**Call shape [`sg_gl_query_sampler_info`](../image.lm2#L61187):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
@@ -5911,7 +6109,9 @@ Source: [sokol_gfx.h:6609](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_gl_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
@@ -5921,7 +6121,7 @@ GL: get internal shader resource objects
 
 **Native result:** `sg_gl_shader_info`.
 
-**Call shape [`sg_gl_query_shader_info`](../image.lm2#L51949):**
+**Call shape [`sg_gl_query_shader_info`](../image.lm2#L61308):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_shader_info(input_shd)
@@ -5939,7 +6139,9 @@ Source: [sokol_gfx.h:6611](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_gl_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
@@ -5949,7 +6151,7 @@ GL: get internal view resource objects
 
 **Native result:** `sg_gl_view_info`.
 
-**Call shape [`sg_gl_query_view_info`](../image.lm2#L52049):**
+**Call shape [`sg_gl_query_view_info`](../image.lm2#L61488):**
 
 ```lm2
 image\gpu\sokol\sg_gl_query_view_info(input_view)
@@ -5967,8 +6169,8 @@ Source: [sokol_gfx.h:6613](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
+| `buf` | `sg_buffer` | — |
+| `desc` | `@const_sg_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * desc )
@@ -5976,7 +6178,7 @@ SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * 
 
 **Native result:** `void`.
 
-**Call shape [`sg_init_buffer`](../image.lm2#L53274):**
+**Call shape [`sg_init_buffer`](../image.lm2#L58531):**
 
 ```lm2
 image\gpu\sokol\sg_init_buffer(input_buf input_desc)
@@ -5996,8 +6198,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
+| `img` | `sg_image` | — |
+| `desc` | `@const_sg_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * desc )
@@ -6005,7 +6207,7 @@ SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * des
 
 **Native result:** `void`.
 
-**Call shape [`sg_init_image`](../image.lm2#L53302):**
+**Call shape [`sg_init_image`](../image.lm2#L58542):**
 
 ```lm2
 image\gpu\sokol\sg_init_image(input_img input_desc)
@@ -6025,8 +6227,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `pip` | `sg_pipeline` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_desc * desc )
@@ -6034,7 +6236,7 @@ SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_d
 
 **Native result:** `void`.
 
-**Call shape [`sg_init_pipeline`](../image.lm2#L53313):**
+**Call shape [`sg_init_pipeline`](../image.lm2#L58553):**
 
 ```lm2
 image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
@@ -6054,8 +6256,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smg` | `c.sg_sampler` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
+| `smg` | `sg_sampler` | — |
+| `desc` | `@const_sg_sampler_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc * desc )
@@ -6063,7 +6265,7 @@ SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc
 
 **Native result:** `void`.
 
-**Call shape [`sg_init_sampler`](../image.lm2#L53354):**
+**Call shape [`sg_init_sampler`](../image.lm2#L58594):**
 
 ```lm2
 image\gpu\sokol\sg_init_sampler(input_smg input_desc)
@@ -6083,8 +6285,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
+| `shd` | `sg_shader` | — |
+| `desc` | `@const_sg_shader_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * desc )
@@ -6092,7 +6294,7 @@ SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * 
 
 **Native result:** `void`.
 
-**Call shape [`sg_init_shader`](../image.lm2#L53365):**
+**Call shape [`sg_init_shader`](../image.lm2#L58605):**
 
 ```lm2
 image\gpu\sokol\sg_init_shader(input_shd input_desc)
@@ -6112,8 +6314,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
+| `view` | `sg_view` | — |
+| `desc` | `@const_sg_view_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc )
@@ -6121,7 +6323,7 @@ SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc 
 
 **Native result:** `void`.
 
-**Call shape [`sg_init_view`](../image.lm2#L53376):**
+**Call shape [`sg_init_view`](../image.lm2#L58616):**
 
 ```lm2
 image\gpu\sokol\sg_init_view(input_view input_desc)
@@ -6141,7 +6343,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `trace_hooks` | `c.lmx_graphics_sokol_readonly_sg_trace_hooks_ba162c1bec` | — |
+| `trace_hooks` | `@const_sg_trace_hooks` | — |
+
+**LMX result type:** `sg_trace_hooks`.
 
 ```c
 SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks * trace_hooks )
@@ -6149,7 +6353,7 @@ SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks 
 
 **Native result:** `sg_trace_hooks`.
 
-**Call shape [`sg_install_trace_hooks`](../image.lm2#L51152):**
+**Call shape [`sg_install_trace_hooks`](../image.lm2#L59891):**
 
 ```lm2
 image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
@@ -6169,13 +6373,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_GFX_API_DECL bool sg_isvalid ( void )
 ```
 
 **Native result:** `bool`.
 
-**Call shape [`sg_isvalid`](../image.lm2#L53967):**
+**Call shape [`sg_isvalid`](../image.lm2#L59054):**
 
 ```lm2
 image\gpu\sokol\sg_isvalid()
@@ -6195,7 +6401,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
+| `desc` | `@const_sg_buffer_desc` | — |
+
+**LMX result type:** `sg_buffer`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
@@ -6205,7 +6413,7 @@ resource creation and destruction
 
 **Native result:** `sg_buffer`.
 
-**Call shape [`sg_make_buffer`](../image.lm2#L50999):**
+**Call shape [`sg_make_buffer`](../image.lm2#L59738):**
 
 ```lm2
 image\gpu\sokol\sg_make_buffer(input_desc)
@@ -6223,10 +6431,12 @@ Source: [sokol_gfx.h:6296](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
+
+**LMX result type:** `sg_color`.
 
 ```c
 inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -6234,7 +6444,7 @@ inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 
 **Native result:** `sg_color`.
 
-**Call shape [`sg_make_color`](../image.lm2#L52295):**
+**Call shape [`sg_make_color`](../image.lm2#L61914):**
 
 ```lm2
 image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
@@ -6254,7 +6464,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
+
+**LMX result type:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
@@ -6262,7 +6474,7 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
 
 **Native result:** `sg_color`.
 
-**Call shape [`sg_make_color_1i`](../image.lm2#L52179):**
+**Call shape [`sg_make_color_1i`](../image.lm2#L61798):**
 
 ```lm2
 image\gpu\sokol\sg_make_color_1i(input_rgba)
@@ -6282,10 +6494,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
+
+**LMX result type:** `sg_color`.
 
 ```c
 SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -6293,7 +6507,7 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t
 
 **Native result:** `sg_color`.
 
-**Call shape [`sg_make_color_4b`](../image.lm2#L52303):**
+**Call shape [`sg_make_color_4b`](../image.lm2#L61922):**
 
 ```lm2
 image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
@@ -6313,7 +6527,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
+| `desc` | `@const_sg_image_desc` | — |
+
+**LMX result type:** `sg_image`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
@@ -6321,7 +6537,7 @@ SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
 
 **Native result:** `sg_image`.
 
-**Call shape [`sg_make_image`](../image.lm2#L51056):**
+**Call shape [`sg_make_image`](../image.lm2#L59795):**
 
 ```lm2
 image\gpu\sokol\sg_make_image(input_desc)
@@ -6341,7 +6557,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**LMX result type:** `sg_pipeline`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc )
@@ -6349,7 +6567,7 @@ SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc 
 
 **Native result:** `sg_pipeline`.
 
-**Call shape [`sg_make_pipeline`](../image.lm2#L51085):**
+**Call shape [`sg_make_pipeline`](../image.lm2#L59824):**
 
 ```lm2
 image\gpu\sokol\sg_make_pipeline(input_desc)
@@ -6369,7 +6587,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
+| `desc` | `@const_sg_sampler_desc` | — |
+
+**LMX result type:** `sg_sampler`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
@@ -6377,7 +6597,7 @@ SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
 
 **Native result:** `sg_sampler`.
 
-**Call shape [`sg_make_sampler`](../image.lm2#L51114):**
+**Call shape [`sg_make_sampler`](../image.lm2#L59853):**
 
 ```lm2
 image\gpu\sokol\sg_make_sampler(input_desc)
@@ -6397,7 +6617,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
+| `desc` | `@const_sg_shader_desc` | — |
+
+**LMX result type:** `sg_shader`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
@@ -6405,7 +6627,7 @@ SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
 
 **Native result:** `sg_shader`.
 
-**Call shape [`sg_make_shader`](../image.lm2#L51133):**
+**Call shape [`sg_make_shader`](../image.lm2#L59872):**
 
 ```lm2
 image\gpu\sokol\sg_make_shader(input_desc)
@@ -6425,7 +6647,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
+| `desc` | `@const_sg_view_desc` | — |
+
+**LMX result type:** `sg_view`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
@@ -6433,7 +6657,7 @@ SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
 
 **Native result:** `sg_view`.
 
-**Call shape [`sg_make_view`](../image.lm2#L51162):**
+**Call shape [`sg_make_view`](../image.lm2#L59901):**
 
 ```lm2
 image\gpu\sokol\sg_make_view(input_desc)
@@ -6453,6 +6677,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_command_queue ( void )
 ```
@@ -6461,7 +6687,7 @@ Metal: return __bridge-casted MTLCommandQueue
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_mtl_command_queue`](../image.lm2#L54062):**
+**Call shape [`sg_mtl_command_queue`](../image.lm2#L58840):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_command_queue()
@@ -6479,6 +6705,8 @@ Source: [sokol_gfx.h:6569](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_compute_command_encoder ( void )
 ```
@@ -6487,7 +6715,7 @@ Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass 
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_mtl_compute_command_encoder`](../image.lm2#L54068):**
+**Call shape [`sg_mtl_compute_command_encoder`](../image.lm2#L58846):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_compute_command_encoder()
@@ -6505,6 +6733,8 @@ Source: [sokol_gfx.h:6567](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_device ( void )
 ```
@@ -6513,7 +6743,7 @@ Metal: return __bridge-casted MTLDevice
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_mtl_device`](../image.lm2#L54074):**
+**Call shape [`sg_mtl_device`](../image.lm2#L58852):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_device()
@@ -6531,7 +6761,9 @@ Source: [sokol_gfx.h:6563](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_mtl_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
@@ -6541,7 +6773,7 @@ Metal: get internal __bridge-casted buffer resource objects
 
 **Native result:** `sg_mtl_buffer_info`.
 
-**Call shape [`sg_mtl_query_buffer_info`](../image.lm2#L51516):**
+**Call shape [`sg_mtl_query_buffer_info`](../image.lm2#L60465):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
@@ -6559,7 +6791,9 @@ Source: [sokol_gfx.h:6571](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_mtl_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
@@ -6569,7 +6803,7 @@ Metal: get internal __bridge-casted image resource objects
 
 **Native result:** `sg_mtl_image_info`.
 
-**Call shape [`sg_mtl_query_image_info`](../image.lm2#L51656):**
+**Call shape [`sg_mtl_query_image_info`](../image.lm2#L60834):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_image_info(input_img)
@@ -6587,7 +6821,9 @@ Source: [sokol_gfx.h:6573](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**LMX result type:** `sg_mtl_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline pip )
@@ -6597,7 +6833,7 @@ Metal: get internal __bridge-casted pipeline resource objects
 
 **Native result:** `sg_mtl_pipeline_info`.
 
-**Call shape [`sg_mtl_query_pipeline_info`](../image.lm2#L51762):**
+**Call shape [`sg_mtl_query_pipeline_info`](../image.lm2#L61031):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
@@ -6615,7 +6851,9 @@ Source: [sokol_gfx.h:6579](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_mtl_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler smp )
@@ -6625,7 +6863,7 @@ Metal: get internal __bridge-casted sampler resource objects
 
 **Native result:** `sg_mtl_sampler_info`.
 
-**Call shape [`sg_mtl_query_sampler_info`](../image.lm2#L51868):**
+**Call shape [`sg_mtl_query_sampler_info`](../image.lm2#L61197):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
@@ -6643,7 +6881,9 @@ Source: [sokol_gfx.h:6575](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_mtl_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
@@ -6653,7 +6893,7 @@ Metal: get internal __bridge-casted shader resource objects
 
 **Native result:** `sg_mtl_shader_info`.
 
-**Call shape [`sg_mtl_query_shader_info`](../image.lm2#L51959):**
+**Call shape [`sg_mtl_query_shader_info`](../image.lm2#L61318):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
@@ -6671,6 +6911,8 @@ Source: [sokol_gfx.h:6577](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_render_command_encoder ( void )
 ```
@@ -6679,7 +6921,7 @@ Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (o
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_mtl_render_command_encoder`](../image.lm2#L54080):**
+**Call shape [`sg_mtl_render_command_encoder`](../image.lm2#L58858):**
 
 ```lm2
 image\gpu\sokol\sg_mtl_render_command_encoder()
@@ -6703,7 +6945,7 @@ SOKOL_GFX_API_DECL void sg_pop_debug_group ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sg_pop_debug_group`](../image.lm2#L54613):**
+**Call shape [`sg_pop_debug_group`](../image.lm2#L59458):**
 
 ```lm2
 image\gpu\sokol\sg_pop_debug_group()
@@ -6723,7 +6965,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
@@ -6731,7 +6973,7 @@ SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
 
 **Native result:** `void`.
 
-**Call shape [`sg_push_debug_group`](../image.lm2#L50796):**
+**Call shape [`sg_push_debug_group`](../image.lm2#L56672):**
 
 ```lm2
 image\gpu\sokol\sg_push_debug_group(input_name)
@@ -6751,13 +6993,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_backend`.
+
 ```c
 SOKOL_GFX_API_DECL sg_backend sg_query_backend ( void )
 ```
 
 **Native result:** `sg_backend`.
 
-**Call shape [`sg_query_backend`](../image.lm2#L54241):**
+**Call shape [`sg_query_backend`](../image.lm2#L59199):**
 
 ```lm2
 image\gpu\sokol\sg_query_backend()
@@ -6777,7 +7021,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126` | — |
+| `desc` | `@const_sg_buffer_desc` | — |
+
+**LMX result type:** `sg_buffer_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_desc * desc )
@@ -6787,7 +7033,7 @@ get resource creation desc struct with their default values replaced
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape [`sg_query_buffer_defaults`](../image.lm2#L51009):**
+**Call shape [`sg_query_buffer_defaults`](../image.lm2#L59748):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_defaults(input_desc)
@@ -6805,7 +7051,9 @@ Source: [sokol_gfx.h:6368](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_buffer_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
@@ -6815,7 +7063,7 @@ get desc structs matching a specific resource (NOTE that not all creation attrib
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape [`sg_query_buffer_desc`](../image.lm2#L51467):**
+**Call shape [`sg_query_buffer_desc`](../image.lm2#L60416):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_desc(input_buf)
@@ -6833,7 +7081,9 @@ Source: [sokol_gfx.h:6361](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
@@ -6843,7 +7093,7 @@ get runtime information about a resource
 
 **Native result:** `sg_buffer_info`.
 
-**Call shape [`sg_query_buffer_info`](../image.lm2#L51477):**
+**Call shape [`sg_query_buffer_info`](../image.lm2#L60426):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_info(input_buf)
@@ -6861,7 +7111,9 @@ Source: [sokol_gfx.h:6354](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
@@ -6871,7 +7123,7 @@ assorted query functions
 
 **Native result:** `size_t`.
 
-**Call shape [`sg_query_buffer_size`](../image.lm2#L51546):**
+**Call shape [`sg_query_buffer_size`](../image.lm2#L60495):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_size(input_buf)
@@ -6889,7 +7141,9 @@ Source: [sokol_gfx.h:6375](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
@@ -6899,7 +7153,7 @@ get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
 **Native result:** `sg_resource_state`.
 
-**Call shape [`sg_query_buffer_state`](../image.lm2#L51526):**
+**Call shape [`sg_query_buffer_state`](../image.lm2#L60475):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_state(input_buf)
@@ -6917,7 +7171,9 @@ Source: [sokol_gfx.h:6347](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_buffer_usage`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
@@ -6925,7 +7181,7 @@ SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
 
 **Native result:** `sg_buffer_usage`.
 
-**Call shape [`sg_query_buffer_usage`](../image.lm2#L51486):**
+**Call shape [`sg_query_buffer_usage`](../image.lm2#L60435):**
 
 ```lm2
 image\gpu\sokol\sg_query_buffer_usage(input_buf)
@@ -6945,6 +7201,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_desc`.
+
 ```c
 SOKOL_GFX_API_DECL sg_desc sg_query_desc ( void )
 ```
@@ -6953,7 +7211,7 @@ getting information
 
 **Native result:** `sg_desc`.
 
-**Call shape [`sg_query_desc`](../image.lm2#L54259):**
+**Call shape [`sg_query_desc`](../image.lm2#L59217):**
 
 ```lm2
 image\gpu\sokol\sg_query_desc()
@@ -6971,13 +7229,15 @@ Source: [sokol_gfx.h:6338](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `sg_features`.
+
 ```c
 SOKOL_GFX_API_DECL sg_features sg_query_features ( void )
 ```
 
 **Native result:** `sg_features`.
 
-**Call shape [`sg_query_features`](../image.lm2#L54275):**
+**Call shape [`sg_query_features`](../image.lm2#L59233):**
 
 ```lm2
 image\gpu\sokol\sg_query_features()
@@ -6997,7 +7257,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193` | — |
+| `desc` | `@const_sg_image_desc` | — |
+
+**LMX result type:** `sg_image_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc * desc )
@@ -7005,7 +7267,7 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc *
 
 **Native result:** `sg_image_desc`.
 
-**Call shape [`sg_query_image_defaults`](../image.lm2#L51065):**
+**Call shape [`sg_query_image_defaults`](../image.lm2#L59804):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_defaults(input_desc)
@@ -7025,7 +7287,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_image_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
@@ -7033,7 +7297,7 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
 
 **Native result:** `sg_image_desc`.
 
-**Call shape [`sg_query_image_desc`](../image.lm2#L51619):**
+**Call shape [`sg_query_image_desc`](../image.lm2#L60797):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_desc(input_img)
@@ -7053,7 +7317,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
@@ -7061,7 +7327,7 @@ SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_image_height`](../image.lm2#L51693):**
+**Call shape [`sg_query_image_height`](../image.lm2#L60748):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_height(input_img)
@@ -7081,7 +7347,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
@@ -7089,7 +7357,7 @@ SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
 
 **Native result:** `sg_image_info`.
 
-**Call shape [`sg_query_image_info`](../image.lm2#L51628):**
+**Call shape [`sg_query_image_info`](../image.lm2#L60806):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_info(input_img)
@@ -7109,7 +7377,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
@@ -7117,7 +7387,7 @@ SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_image_num_mipmaps`](../image.lm2#L51698):**
+**Call shape [`sg_query_image_num_mipmaps`](../image.lm2#L60753):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
@@ -7137,7 +7407,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
@@ -7145,7 +7417,7 @@ SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_image_num_slices`](../image.lm2#L51703):**
+**Call shape [`sg_query_image_num_slices`](../image.lm2#L60758):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_num_slices(input_img)
@@ -7165,7 +7437,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_pixel_format`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
@@ -7173,7 +7447,7 @@ SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
 
 **Native result:** `sg_pixel_format`.
 
-**Call shape [`sg_query_image_pixelformat`](../image.lm2#L51665):**
+**Call shape [`sg_query_image_pixelformat`](../image.lm2#L60843):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_pixelformat(input_img)
@@ -7193,7 +7467,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
@@ -7201,7 +7477,7 @@ SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_image_sample_count`](../image.lm2#L51708):**
+**Call shape [`sg_query_image_sample_count`](../image.lm2#L60763):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_sample_count(input_img)
@@ -7221,7 +7497,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
@@ -7229,7 +7507,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape [`sg_query_image_state`](../image.lm2#L51674):**
+**Call shape [`sg_query_image_state`](../image.lm2#L60852):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_state(input_img)
@@ -7249,7 +7527,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_image_type`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
@@ -7257,7 +7537,7 @@ SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
 
 **Native result:** `sg_image_type`.
 
-**Call shape [`sg_query_image_type`](../image.lm2#L51637):**
+**Call shape [`sg_query_image_type`](../image.lm2#L60815):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_type(input_img)
@@ -7277,7 +7557,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_image_usage`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
@@ -7285,7 +7567,7 @@ SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
 
 **Native result:** `sg_image_usage`.
 
-**Call shape [`sg_query_image_usage`](../image.lm2#L51646):**
+**Call shape [`sg_query_image_usage`](../image.lm2#L60824):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_usage(input_img)
@@ -7305,7 +7587,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
@@ -7313,7 +7597,7 @@ SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_image_width`](../image.lm2#L51713):**
+**Call shape [`sg_query_image_width`](../image.lm2#L60768):**
 
 ```lm2
 image\gpu\sokol\sg_query_image_width(input_img)
@@ -7333,13 +7617,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_limits`.
+
 ```c
 SOKOL_GFX_API_DECL sg_limits sg_query_limits ( void )
 ```
 
 **Native result:** `sg_limits`.
 
-**Call shape [`sg_query_limits`](../image.lm2#L54291):**
+**Call shape [`sg_query_limits`](../image.lm2#L59249):**
 
 ```lm2
 image\gpu\sokol\sg_query_limits()
@@ -7359,13 +7645,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_pass_state`.
+
 ```c
 SOKOL_GFX_API_DECL sg_pass_state sg_query_pass_state ( void )
 ```
 
 **Native result:** `sg_pass_state`.
 
-**Call shape [`sg_query_pass_state`](../image.lm2#L54299):**
+**Call shape [`sg_query_pass_state`](../image.lm2#L59257):**
 
 ```lm2
 image\gpu\sokol\sg_query_pass_state()
@@ -7385,7 +7673,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**LMX result type:** `sg_pipeline_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeline_desc * desc )
@@ -7393,7 +7683,7 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeli
 
 **Native result:** `sg_pipeline_desc`.
 
-**Call shape [`sg_query_pipeline_defaults`](../image.lm2#L51094):**
+**Call shape [`sg_query_pipeline_defaults`](../image.lm2#L59833):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
@@ -7413,7 +7703,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**LMX result type:** `sg_pipeline_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
@@ -7421,7 +7713,7 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
 
 **Native result:** `sg_pipeline_desc`.
 
-**Call shape [`sg_query_pipeline_desc`](../image.lm2#L51771):**
+**Call shape [`sg_query_pipeline_desc`](../image.lm2#L61040):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_desc(input_pip)
@@ -7441,7 +7733,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**LMX result type:** `sg_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
@@ -7449,7 +7743,7 @@ SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
 
 **Native result:** `sg_pipeline_info`.
 
-**Call shape [`sg_query_pipeline_info`](../image.lm2#L51780):**
+**Call shape [`sg_query_pipeline_info`](../image.lm2#L61049):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_info(input_pip)
@@ -7469,7 +7763,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**LMX result type:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
@@ -7477,7 +7773,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape [`sg_query_pipeline_state`](../image.lm2#L51789):**
+**Call shape [`sg_query_pipeline_state`](../image.lm2#L61058):**
 
 ```lm2
 image\gpu\sokol\sg_query_pipeline_state(input_pip)
@@ -7497,7 +7793,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.sg_pixel_format` | — |
+| `fmt` | `sg_pixel_format` | — |
+
+**LMX result type:** `sg_pixelformat_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fmt )
@@ -7505,7 +7803,7 @@ SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fm
 
 **Native result:** `sg_pixelformat_info`.
 
-**Call shape [`sg_query_pixelformat`](../image.lm2#L51837):**
+**Call shape [`sg_query_pixelformat`](../image.lm2#L61136):**
 
 ```lm2
 image\gpu\sokol\sg_query_pixelformat(input_fmt)
@@ -7525,9 +7823,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.sg_pixel_format` | — |
+| `fmt` | `sg_pixel_format` | — |
 | `width` | `int` | — |
 | `row_align_bytes` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , int row_align_bytes )
@@ -7535,7 +7835,7 @@ SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , in
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_row_pitch`](../image.lm2#L53327):**
+**Call shape [`sg_query_row_pitch`](../image.lm2#L58567):**
 
 ```lm2
 image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
@@ -7555,7 +7855,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1` | — |
+| `desc` | `@const_sg_sampler_desc` | — |
+
+**LMX result type:** `sg_sampler_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_desc * desc )
@@ -7563,7 +7865,7 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_
 
 **Native result:** `sg_sampler_desc`.
 
-**Call shape [`sg_query_sampler_defaults`](../image.lm2#L51123):**
+**Call shape [`sg_query_sampler_defaults`](../image.lm2#L59862):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_defaults(input_desc)
@@ -7583,7 +7885,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_sampler_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
@@ -7591,7 +7895,7 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
 
 **Native result:** `sg_sampler_desc`.
 
-**Call shape [`sg_query_sampler_desc`](../image.lm2#L51886):**
+**Call shape [`sg_query_sampler_desc`](../image.lm2#L61215):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_desc(input_smp)
@@ -7611,7 +7915,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
@@ -7619,7 +7925,7 @@ SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
 
 **Native result:** `sg_sampler_info`.
 
-**Call shape [`sg_query_sampler_info`](../image.lm2#L51895):**
+**Call shape [`sg_query_sampler_info`](../image.lm2#L61224):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_info(input_smp)
@@ -7639,7 +7945,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
@@ -7647,7 +7955,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape [`sg_query_sampler_state`](../image.lm2#L51877):**
+**Call shape [`sg_query_sampler_state`](../image.lm2#L61206):**
 
 ```lm2
 image\gpu\sokol\sg_query_sampler_state(input_smp)
@@ -7667,7 +7975,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b` | — |
+| `desc` | `@const_sg_shader_desc` | — |
+
+**LMX result type:** `sg_shader_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_desc * desc )
@@ -7675,7 +7985,7 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_des
 
 **Native result:** `sg_shader_desc`.
 
-**Call shape [`sg_query_shader_defaults`](../image.lm2#L51142):**
+**Call shape [`sg_query_shader_defaults`](../image.lm2#L59881):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_defaults(input_desc)
@@ -7695,7 +8005,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_shader_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
@@ -7703,7 +8015,7 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
 
 **Native result:** `sg_shader_desc`.
 
-**Call shape [`sg_query_shader_desc`](../image.lm2#L51977):**
+**Call shape [`sg_query_shader_desc`](../image.lm2#L61336):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_desc(input_shd)
@@ -7723,7 +8035,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
@@ -7731,7 +8045,7 @@ SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
 
 **Native result:** `sg_shader_info`.
 
-**Call shape [`sg_query_shader_info`](../image.lm2#L51986):**
+**Call shape [`sg_query_shader_info`](../image.lm2#L61345):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_info(input_shd)
@@ -7751,7 +8065,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
@@ -7759,7 +8075,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape [`sg_query_shader_state`](../image.lm2#L51968):**
+**Call shape [`sg_query_shader_state`](../image.lm2#L61327):**
 
 ```lm2
 image\gpu\sokol\sg_query_shader_state(input_shd)
@@ -7779,13 +8095,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_stats`.
+
 ```c
 SOKOL_GFX_API_DECL sg_stats sg_query_stats ( void )
 ```
 
 **Native result:** `sg_stats`.
 
-**Call shape [`sg_query_stats`](../image.lm2#L54331):**
+**Call shape [`sg_query_stats`](../image.lm2#L59289):**
 
 ```lm2
 image\gpu\sokol\sg_query_stats()
@@ -7805,10 +8123,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.sg_pixel_format` | — |
+| `fmt` | `sg_pixel_format` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `row_align_bytes` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width , int height , int row_align_bytes )
@@ -7816,7 +8136,7 @@ SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width 
 
 **Native result:** `int`.
 
-**Call shape [`sg_query_surface_pitch`](../image.lm2#L53343):**
+**Call shape [`sg_query_surface_pitch`](../image.lm2#L58583):**
 
 ```lm2
 image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
@@ -7836,7 +8156,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_buffer`.
 
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
@@ -7844,7 +8166,7 @@ SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
 
 **Native result:** `sg_buffer`.
 
-**Call shape [`sg_query_view_buffer`](../image.lm2#L52029):**
+**Call shape [`sg_query_view_buffer`](../image.lm2#L61468):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_buffer(input_view)
@@ -7864,7 +8186,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22` | — |
+| `desc` | `@const_sg_view_desc` | — |
+
+**LMX result type:** `sg_view_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * desc )
@@ -7872,7 +8196,7 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * de
 
 **Native result:** `sg_view_desc`.
 
-**Call shape [`sg_query_view_defaults`](../image.lm2#L51171):**
+**Call shape [`sg_query_view_defaults`](../image.lm2#L59910):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_defaults(input_desc)
@@ -7892,7 +8216,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_view_desc`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
@@ -7900,7 +8226,7 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
 
 **Native result:** `sg_view_desc`.
 
-**Call shape [`sg_query_view_desc`](../image.lm2#L52076):**
+**Call shape [`sg_query_view_desc`](../image.lm2#L61515):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_desc(input_view)
@@ -7920,7 +8246,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_image`.
 
 ```c
 SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
@@ -7928,7 +8256,7 @@ SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
 
 **Native result:** `sg_image`.
 
-**Call shape [`sg_query_view_image`](../image.lm2#L52058):**
+**Call shape [`sg_query_view_image`](../image.lm2#L61497):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_image(input_view)
@@ -7948,7 +8276,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
@@ -7956,7 +8286,7 @@ SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
 
 **Native result:** `sg_view_info`.
 
-**Call shape [`sg_query_view_info`](../image.lm2#L52085):**
+**Call shape [`sg_query_view_info`](../image.lm2#L61524):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_info(input_view)
@@ -7976,7 +8306,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_resource_state`.
 
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
@@ -7984,7 +8316,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
 
 **Native result:** `sg_resource_state`.
 
-**Call shape [`sg_query_view_state`](../image.lm2#L52067):**
+**Call shape [`sg_query_view_state`](../image.lm2#L61506):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_state(input_view)
@@ -8004,7 +8336,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_view_type`.
 
 ```c
 SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
@@ -8012,7 +8346,7 @@ SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
 
 **Native result:** `sg_view_type`.
 
-**Call shape [`sg_query_view_type`](../image.lm2#L52094):**
+**Call shape [`sg_query_view_type`](../image.lm2#L61533):**
 
 ```lm2
 image\gpu\sokol\sg_query_view_type(input_view)
@@ -8032,7 +8366,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `listener` | `c.sg_commit_listener` | — |
+| `listener` | `sg_commit_listener` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener )
@@ -8040,7 +8376,7 @@ SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener 
 
 **Native result:** `bool`.
 
-**Call shape [`sg_remove_commit_listener`](../image.lm2#L51589):**
+**Call shape [`sg_remove_commit_listener`](../image.lm2#L60588):**
 
 ```lm2
 image\gpu\sokol\sg_remove_commit_listener(input_listener)
@@ -8066,7 +8402,7 @@ SOKOL_GFX_API_DECL void sg_reset_state_cache ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sg_reset_state_cache`](../image.lm2#L54618):**
+**Call shape [`sg_reset_state_cache`](../image.lm2#L59463):**
 
 ```lm2
 image\gpu\sokol\sg_reset_state_cache()
@@ -8086,7 +8422,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
@@ -8094,7 +8430,7 @@ SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape [`sg_seal_buffer`](../image.lm2#L51569):**
+**Call shape [`sg_seal_buffer`](../image.lm2#L60518):**
 
 ```lm2
 image\gpu\sokol\sg_seal_buffer(input_buf)
@@ -8114,7 +8450,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
@@ -8122,7 +8458,7 @@ SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape [`sg_seal_image`](../image.lm2#L51736):**
+**Call shape [`sg_seal_image`](../image.lm2#L60885):**
 
 ```lm2
 image\gpu\sokol\sg_seal_image(input_img)
@@ -8142,7 +8478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_desc_0e42ccd4da` | — |
+| `desc` | `@const_sg_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
@@ -8152,7 +8488,7 @@ setup and misc functions
 
 **Native result:** `void`.
 
-**Call shape [`sg_setup`](../image.lm2#L51046):**
+**Call shape [`sg_setup`](../image.lm2#L59785):**
 
 ```lm2
 image\gpu\sokol\sg_setup(input_desc)
@@ -8176,7 +8512,7 @@ SOKOL_GFX_API_DECL void sg_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sg_shutdown`](../image.lm2#L54623):**
+**Call shape [`sg_shutdown`](../image.lm2#L59468):**
 
 ```lm2
 image\gpu\sokol\sg_shutdown()
@@ -8196,13 +8532,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 SOKOL_GFX_API_DECL bool sg_stats_enabled ( void )
 ```
 
 **Native result:** `bool`.
 
-**Call shape [`sg_stats_enabled`](../image.lm2#L53972):**
+**Call shape [`sg_stats_enabled`](../image.lm2#L59059):**
 
 ```lm2
 image\gpu\sokol\sg_stats_enabled()
@@ -8222,7 +8560,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
@@ -8230,7 +8568,7 @@ SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
 
 **Native result:** `void`.
 
-**Call shape [`sg_uninit_buffer`](../image.lm2#L51574):**
+**Call shape [`sg_uninit_buffer`](../image.lm2#L60523):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_buffer(input_buf)
@@ -8250,7 +8588,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
@@ -8258,7 +8596,7 @@ SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
 
 **Native result:** `void`.
 
-**Call shape [`sg_uninit_image`](../image.lm2#L51741):**
+**Call shape [`sg_uninit_image`](../image.lm2#L60890):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_image(input_img)
@@ -8278,7 +8616,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
@@ -8286,7 +8624,7 @@ SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sg_uninit_pipeline`](../image.lm2#L51827):**
+**Call shape [`sg_uninit_pipeline`](../image.lm2#L61096):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_pipeline(input_pip)
@@ -8306,7 +8644,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
@@ -8314,7 +8652,7 @@ SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape [`sg_uninit_sampler`](../image.lm2#L51928):**
+**Call shape [`sg_uninit_sampler`](../image.lm2#L61257):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_sampler(input_smp)
@@ -8334,7 +8672,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
@@ -8342,7 +8680,7 @@ SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
 
 **Native result:** `void`.
 
-**Call shape [`sg_uninit_shader`](../image.lm2#L52019):**
+**Call shape [`sg_uninit_shader`](../image.lm2#L61378):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_shader(input_shd)
@@ -8362,7 +8700,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
@@ -8370,7 +8708,7 @@ SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
 
 **Native result:** `void`.
 
-**Call shape [`sg_uninit_view`](../image.lm2#L52127):**
+**Call shape [`sg_uninit_view`](../image.lm2#L61566):**
 
 ```lm2
 image\gpu\sokol\sg_uninit_view(input_view)
@@ -8390,6 +8728,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_command_encoder ( void )
 ```
@@ -8398,7 +8738,7 @@ WebGPU: return this frame's WGPUCommandEncoder
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_wgpu_command_encoder`](../image.lm2#L54086):**
+**Call shape [`sg_wgpu_command_encoder`](../image.lm2#L58864):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_command_encoder()
@@ -8416,6 +8756,8 @@ Source: [sokol_gfx.h:6586](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_compute_pass_encoder ( void )
 ```
@@ -8424,7 +8766,7 @@ WebGPU: return WGPUComputePassEncoder of current pass (returns 0 when outside pa
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_wgpu_compute_pass_encoder`](../image.lm2#L54092):**
+**Call shape [`sg_wgpu_compute_pass_encoder`](../image.lm2#L58870):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_compute_pass_encoder()
@@ -8442,6 +8784,8 @@ Source: [sokol_gfx.h:6590](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_device ( void )
 ```
@@ -8450,7 +8794,7 @@ WebGPU: return WGPUDevice object
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_wgpu_device`](../image.lm2#L54098):**
+**Call shape [`sg_wgpu_device`](../image.lm2#L58876):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_device()
@@ -8468,7 +8812,9 @@ Source: [sokol_gfx.h:6582](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.sg_buffer` | — |
+| `buf` | `sg_buffer` | — |
+
+**LMX result type:** `sg_wgpu_buffer_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf )
@@ -8478,7 +8824,7 @@ WebGPU: get internal buffer resource objects
 
 **Native result:** `sg_wgpu_buffer_info`.
 
-**Call shape [`sg_wgpu_query_buffer_info`](../image.lm2#L51536):**
+**Call shape [`sg_wgpu_query_buffer_info`](../image.lm2#L60485):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
@@ -8496,7 +8842,9 @@ Source: [sokol_gfx.h:6592](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.sg_image` | — |
+| `img` | `sg_image` | — |
+
+**LMX result type:** `sg_wgpu_image_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
@@ -8506,7 +8854,7 @@ WebGPU: get internal image resource objects
 
 **Native result:** `sg_wgpu_image_info`.
 
-**Call shape [`sg_wgpu_query_image_info`](../image.lm2#L51684):**
+**Call shape [`sg_wgpu_query_image_info`](../image.lm2#L60862):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_image_info(input_img)
@@ -8524,7 +8872,9 @@ Source: [sokol_gfx.h:6594](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sg_pipeline` | — |
+| `pip` | `sg_pipeline` | — |
+
+**LMX result type:** `sg_wgpu_pipeline_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeline pip )
@@ -8534,7 +8884,7 @@ WebGPU: get internal pipeline resource objects
 
 **Native result:** `sg_wgpu_pipeline_info`.
 
-**Call shape [`sg_wgpu_query_pipeline_info`](../image.lm2#L51799):**
+**Call shape [`sg_wgpu_query_pipeline_info`](../image.lm2#L61068):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
@@ -8552,7 +8902,9 @@ Source: [sokol_gfx.h:6600](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `smp` | `c.sg_sampler` | — |
+| `smp` | `sg_sampler` | — |
+
+**LMX result type:** `sg_wgpu_sampler_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler smp )
@@ -8562,7 +8914,7 @@ WebGPU: get internal sampler resource objects
 
 **Native result:** `sg_wgpu_sampler_info`.
 
-**Call shape [`sg_wgpu_query_sampler_info`](../image.lm2#L51905):**
+**Call shape [`sg_wgpu_query_sampler_info`](../image.lm2#L61234):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
@@ -8580,7 +8932,9 @@ Source: [sokol_gfx.h:6596](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shd` | `c.sg_shader` | — |
+| `shd` | `sg_shader` | — |
+
+**LMX result type:** `sg_wgpu_shader_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd )
@@ -8590,7 +8944,7 @@ WebGPU: get internal shader resource objects
 
 **Native result:** `sg_wgpu_shader_info`.
 
-**Call shape [`sg_wgpu_query_shader_info`](../image.lm2#L51996):**
+**Call shape [`sg_wgpu_query_shader_info`](../image.lm2#L61355):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
@@ -8608,7 +8962,9 @@ Source: [sokol_gfx.h:6598](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `c.sg_view` | — |
+| `view` | `sg_view` | — |
+
+**LMX result type:** `sg_wgpu_view_info`.
 
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
@@ -8618,7 +8974,7 @@ WebGPU: get internal view resource objects
 
 **Native result:** `sg_wgpu_view_info`.
 
-**Call shape [`sg_wgpu_query_view_info`](../image.lm2#L52104):**
+**Call shape [`sg_wgpu_query_view_info`](../image.lm2#L61543):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_query_view_info(input_view)
@@ -8636,6 +8992,8 @@ Source: [sokol_gfx.h:6602](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_queue ( void )
 ```
@@ -8644,7 +9002,7 @@ WebGPU: return WGPUQueue object
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_wgpu_queue`](../image.lm2#L54104):**
+**Call shape [`sg_wgpu_queue`](../image.lm2#L58882):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_queue()
@@ -8662,6 +9020,8 @@ Source: [sokol_gfx.h:6584](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 No arguments.
 
+**LMX result type:** `const_void_ptr`.
+
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_render_pass_encoder ( void )
 ```
@@ -8670,7 +9030,7 @@ WebGPU: return WGPURenderPassEncoder of current pass (returns 0 when outside pas
 
 **Native result:** `const void *`.
 
-**Call shape [`sg_wgpu_render_pass_encoder`](../image.lm2#L54110):**
+**Call shape [`sg_wgpu_render_pass_encoder`](../image.lm2#L58888):**
 
 ```lm2
 image\gpu\sokol\sg_wgpu_render_pass_encoder()
@@ -8688,7 +9048,7 @@ Source: [sokol_gfx.h:6588](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa` | — |
+| `desc` | `@const_sg_write_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc * desc )
@@ -8698,7 +9058,7 @@ resource update functions (wip new resource update api)
 
 **Native result:** `void`.
 
-**Call shape [`sg_write_buffer_transient`](../image.lm2#L51181):**
+**Call shape [`sg_write_buffer_transient`](../image.lm2#L59920):**
 
 ```lm2
 image\gpu\sokol\sg_write_buffer_transient(input_desc)
@@ -8716,7 +9076,7 @@ Source: [sokol_gfx.h:6327](https://github.com/floooh/sokol/blob/09558a10085705e6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa` | — |
+| `desc` | `@const_sg_write_buffer_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * desc )
@@ -8724,7 +9084,7 @@ SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * 
 
 **Native result:** `void`.
 
-**Call shape [`sg_write_buffer_unsealed`](../image.lm2#L51186):**
+**Call shape [`sg_write_buffer_unsealed`](../image.lm2#L59925):**
 
 ```lm2
 image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
@@ -8744,7 +9104,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6` | — |
+| `desc` | `@const_sg_write_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * desc )
@@ -8752,7 +9112,7 @@ SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * d
 
 **Native result:** `void`.
 
-**Call shape [`sg_write_image_transient`](../image.lm2#L51195):**
+**Call shape [`sg_write_image_transient`](../image.lm2#L59934):**
 
 ```lm2
 image\gpu\sokol\sg_write_image_transient(input_desc)
@@ -8772,7 +9132,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6` | — |
+| `desc` | `@const_sg_write_image_desc` | — |
 
 ```c
 SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * desc )
@@ -8780,7 +9140,7 @@ SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * de
 
 **Native result:** `void`.
 
-**Call shape [`sg_write_image_unsealed`](../image.lm2#L51200):**
+**Call shape [`sg_write_image_unsealed`](../image.lm2#L59939):**
 
 ```lm2
 image\gpu\sokol\sg_write_image_unsealed(input_desc)
@@ -8806,7 +9166,7 @@ SOKOL_GL_API_DECL void sgl_begin_line_strip ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_begin_line_strip`](../image.lm2#L54628):**
+**Call shape [`sgl_begin_line_strip`](../image.lm2#L59473):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_line_strip()
@@ -8832,7 +9192,7 @@ SOKOL_GL_API_DECL void sgl_begin_lines ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_begin_lines`](../image.lm2#L54633):**
+**Call shape [`sgl_begin_lines`](../image.lm2#L59478):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_lines()
@@ -8860,7 +9220,7 @@ define primitives, each begin/end is one draw command
 
 **Native result:** `void`.
 
-**Call shape [`sgl_begin_points`](../image.lm2#L54639):**
+**Call shape [`sgl_begin_points`](../image.lm2#L59484):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_points()
@@ -8884,7 +9244,7 @@ SOKOL_GL_API_DECL void sgl_begin_quads ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_begin_quads`](../image.lm2#L54644):**
+**Call shape [`sgl_begin_quads`](../image.lm2#L59489):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_quads()
@@ -8910,7 +9270,7 @@ SOKOL_GL_API_DECL void sgl_begin_triangle_strip ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_begin_triangle_strip`](../image.lm2#L54649):**
+**Call shape [`sgl_begin_triangle_strip`](../image.lm2#L59494):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_triangle_strip()
@@ -8936,7 +9296,7 @@ SOKOL_GL_API_DECL void sgl_begin_triangles ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_begin_triangles`](../image.lm2#L54654):**
+**Call shape [`sgl_begin_triangles`](../image.lm2#L59499):**
 
 ```lm2
 image\gpu\sokol\sgl_begin_triangles()
@@ -8956,7 +9316,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
@@ -8964,7 +9324,7 @@ SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_c1i`](../image.lm2#L52192):**
+**Call shape [`sgl_c1i`](../image.lm2#L61811):**
 
 ```lm2
 image\gpu\sokol\sgl_c1i(input_rgba)
@@ -8984,9 +9344,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -8994,7 +9354,7 @@ SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_c3b`](../image.lm2#L52280):**
+**Call shape [`sgl_c3b`](../image.lm2#L61899):**
 
 ```lm2
 image\gpu\sokol\sgl_c3b(input_r input_g input_b)
@@ -9024,7 +9384,7 @@ SOKOL_GL_API_DECL void sgl_c3f ( float r , float g , float b )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_c3f`](../image.lm2#L52507):**
+**Call shape [`sgl_c3f`](../image.lm2#L57318):**
 
 ```lm2
 image\gpu\sokol\sgl_c3f(input_r input_g input_b)
@@ -9044,10 +9404,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -9055,7 +9415,7 @@ SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_c4b`](../image.lm2#L52340):**
+**Call shape [`sgl_c4b`](../image.lm2#L61959):**
 
 ```lm2
 image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
@@ -9086,7 +9446,7 @@ SOKOL_GL_API_DECL void sgl_c4f ( float r , float g , float b , float a )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_c4f`](../image.lm2#L52545):**
+**Call shape [`sgl_c4f`](../image.lm2#L57356):**
 
 ```lm2
 image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
@@ -9106,7 +9466,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
@@ -9114,7 +9474,7 @@ SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_context_draw`](../image.lm2#L52145):**
+**Call shape [`sgl_context_draw`](../image.lm2#L61684):**
 
 ```lm2
 image\gpu\sokol\sgl_context_draw(input_ctx)
@@ -9134,7 +9494,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 | `layer_id` | `int` | — |
 
 ```c
@@ -9143,7 +9503,7 @@ SOKOL_GL_API_DECL void sgl_context_draw_layer ( sgl_context ctx , int layer_id )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_context_draw_layer`](../image.lm2#L53410):**
+**Call shape [`sgl_context_draw_layer`](../image.lm2#L58638):**
 
 ```lm2
 image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
@@ -9163,7 +9523,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
+
+**LMX result type:** `sgl_error_t`.
 
 ```c
 SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
@@ -9171,7 +9533,7 @@ SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
 
 **Native result:** `sgl_error_t`.
 
-**Call shape [`sgl_context_error`](../image.lm2#L52137):**
+**Call shape [`sgl_context_error`](../image.lm2#L61676):**
 
 ```lm2
 image\gpu\sokol\sgl_context_error(input_ctx)
@@ -9191,8 +9553,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `ctx` | `sgl_context` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**LMX result type:** `sgl_pipeline`.
 
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , const sg_pipeline_desc * desc )
@@ -9200,7 +9564,7 @@ SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , con
 
 **Native result:** `sgl_pipeline`.
 
-**Call shape [`sgl_context_make_pipeline`](../image.lm2#L53399):**
+**Call shape [`sgl_context_make_pipeline`](../image.lm2#L58650):**
 
 ```lm2
 image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
@@ -9220,13 +9584,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sgl_context`.
+
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_default_context ( void )
 ```
 
 **Native result:** `sgl_context`.
 
-**Call shape [`sgl_default_context`](../image.lm2#L54355):**
+**Call shape [`sgl_default_context`](../image.lm2#L59313):**
 
 ```lm2
 image\gpu\sokol\sgl_default_context()
@@ -9254,7 +9620,7 @@ render state functions
 
 **Native result:** `void`.
 
-**Call shape [`sgl_defaults`](../image.lm2#L54660):**
+**Call shape [`sgl_defaults`](../image.lm2#L59505):**
 
 ```lm2
 image\gpu\sokol\sgl_defaults()
@@ -9274,13 +9640,15 @@ Source: [sokol_gl.h:861](https://github.com/floooh/sokol/blob/09558a10085705e664
 |---|---|---|
 | `rad` | `float` | — |
 
+**LMX result type:** `float`.
+
 ```c
 SOKOL_GL_API_DECL float sgl_deg ( float rad )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`sgl_deg`](../image.lm2#L52475):**
+**Call shape [`sgl_deg`](../image.lm2#L57286):**
 
 ```lm2
 image\gpu\sokol\sgl_deg(input_rad)
@@ -9300,7 +9668,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
@@ -9308,7 +9676,7 @@ SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_destroy_context`](../image.lm2#L52150):**
+**Call shape [`sgl_destroy_context`](../image.lm2#L61689):**
 
 ```lm2
 image\gpu\sokol\sgl_destroy_context(input_ctx)
@@ -9328,7 +9696,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sgl_pipeline` | — |
+| `pip` | `sgl_pipeline` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
@@ -9336,7 +9704,7 @@ SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_destroy_pipeline`](../image.lm2#L52164):**
+**Call shape [`sgl_destroy_pipeline`](../image.lm2#L61723):**
 
 ```lm2
 image\gpu\sokol\sgl_destroy_pipeline(input_pip)
@@ -9362,7 +9730,7 @@ SOKOL_GL_API_DECL void sgl_disable_texture ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_disable_texture`](../image.lm2#L54665):**
+**Call shape [`sgl_disable_texture`](../image.lm2#L59510):**
 
 ```lm2
 image\gpu\sokol\sgl_disable_texture()
@@ -9390,7 +9758,7 @@ draw recorded commands (call inside a sokol-gfx render pass)
 
 **Native result:** `void`.
 
-**Call shape [`sgl_draw`](../image.lm2#L54671):**
+**Call shape [`sgl_draw`](../image.lm2#L59516):**
 
 ```lm2
 image\gpu\sokol\sgl_draw()
@@ -9416,7 +9784,7 @@ SOKOL_GL_API_DECL void sgl_draw_layer ( int layer_id )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_draw_layer`](../image.lm2#L52920):**
+**Call shape [`sgl_draw_layer`](../image.lm2#L57731):**
 
 ```lm2
 image\gpu\sokol\sgl_draw_layer(input_layer_id)
@@ -9442,7 +9810,7 @@ SOKOL_GL_API_DECL void sgl_enable_texture ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_enable_texture`](../image.lm2#L54676):**
+**Call shape [`sgl_enable_texture`](../image.lm2#L59521):**
 
 ```lm2
 image\gpu\sokol\sgl_enable_texture()
@@ -9468,7 +9836,7 @@ SOKOL_GL_API_DECL void sgl_end ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_end`](../image.lm2#L54681):**
+**Call shape [`sgl_end`](../image.lm2#L59526):**
 
 ```lm2
 image\gpu\sokol\sgl_end()
@@ -9488,13 +9856,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sgl_error_t`.
+
 ```c
 SOKOL_GL_API_DECL sgl_error_t sgl_error ( void )
 ```
 
 **Native result:** `sgl_error_t`.
 
-**Call shape [`sgl_error`](../image.lm2#L54368):**
+**Call shape [`sgl_error`](../image.lm2#L59326):**
 
 ```lm2
 image\gpu\sokol\sgl_error()
@@ -9527,7 +9897,7 @@ SOKOL_GL_API_DECL void sgl_frustum ( float l , float r , float b , float t , flo
 
 **Native result:** `void`.
 
-**Call shape [`sgl_frustum`](../image.lm2#L52456):**
+**Call shape [`sgl_frustum`](../image.lm2#L57267):**
 
 ```lm2
 image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
@@ -9547,13 +9917,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sgl_context`.
+
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_get_context ( void )
 ```
 
 **Native result:** `sgl_context`.
 
-**Call shape [`sgl_get_context`](../image.lm2#L54360):**
+**Call shape [`sgl_get_context`](../image.lm2#L59318):**
 
 ```lm2
 image\gpu\sokol\sgl_get_context()
@@ -9581,7 +9953,7 @@ SOKOL_GL_API_DECL void sgl_layer ( int layer_id )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_layer`](../image.lm2#L52925):**
+**Call shape [`sgl_layer`](../image.lm2#L57736):**
 
 ```lm2
 image\gpu\sokol\sgl_layer(input_layer_id)
@@ -9609,7 +9981,7 @@ pipeline stack functions
 
 **Native result:** `void`.
 
-**Call shape [`sgl_load_default_pipeline`](../image.lm2#L54687):**
+**Call shape [`sgl_load_default_pipeline`](../image.lm2#L59532):**
 
 ```lm2
 image\gpu\sokol\sgl_load_default_pipeline()
@@ -9633,7 +10005,7 @@ SOKOL_GL_API_DECL void sgl_load_identity ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_load_identity`](../image.lm2#L54692):**
+**Call shape [`sgl_load_identity`](../image.lm2#L59537):**
 
 ```lm2
 image\gpu\sokol\sgl_load_identity()
@@ -9653,7 +10025,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
@@ -9661,7 +10033,7 @@ SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_load_matrix`](../image.lm2#L50840):**
+**Call shape [`sgl_load_matrix`](../image.lm2#L56716):**
 
 ```lm2
 image\gpu\sokol\sgl_load_matrix(input_m)
@@ -9681,7 +10053,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pip` | `c.sgl_pipeline` | — |
+| `pip` | `sgl_pipeline` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
@@ -9689,7 +10061,7 @@ SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_load_pipeline`](../image.lm2#L52169):**
+**Call shape [`sgl_load_pipeline`](../image.lm2#L61728):**
 
 ```lm2
 image\gpu\sokol\sgl_load_pipeline(input_pip)
@@ -9709,7 +10081,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
@@ -9717,7 +10089,7 @@ SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_load_transpose_matrix`](../image.lm2#L50845):**
+**Call shape [`sgl_load_transpose_matrix`](../image.lm2#L56721):**
 
 ```lm2
 image\gpu\sokol\sgl_load_transpose_matrix(input_m)
@@ -9753,7 +10125,7 @@ SOKOL_GL_API_DECL void sgl_lookat ( float eye_x , float eye_y , float eye_z , fl
 
 **Native result:** `void`.
 
-**Call shape [`sgl_lookat`](../image.lm2#L52424):**
+**Call shape [`sgl_lookat`](../image.lm2#L57235):**
 
 ```lm2
 image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
@@ -9773,7 +10145,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sgl_context_desc_t_6918ff19c3` | — |
+| `desc` | `@const_sgl_context_desc_t` | — |
+
+**LMX result type:** `sgl_context`.
 
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc )
@@ -9783,7 +10157,7 @@ context functions
 
 **Native result:** `sgl_context`.
 
-**Call shape [`sgl_make_context`](../image.lm2#L51211):**
+**Call shape [`sgl_make_context`](../image.lm2#L59950):**
 
 ```lm2
 image\gpu\sokol\sgl_make_context(input_desc)
@@ -9801,7 +10175,9 @@ Source: [sokol_gl.h:839](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a` | — |
+| `desc` | `@const_sg_pipeline_desc` | — |
+
+**LMX result type:** `sgl_pipeline`.
 
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc )
@@ -9811,7 +10187,7 @@ create and destroy pipeline objects
 
 **Native result:** `sgl_pipeline`.
 
-**Call shape [`sgl_make_pipeline`](../image.lm2#L51104):**
+**Call shape [`sgl_make_pipeline`](../image.lm2#L59843):**
 
 ```lm2
 image\gpu\sokol\sgl_make_pipeline(input_desc)
@@ -9837,7 +10213,7 @@ matrix stack functions
 
 **Native result:** `void`.
 
-**Call shape [`sgl_matrix_mode_modelview`](../image.lm2#L54698):**
+**Call shape [`sgl_matrix_mode_modelview`](../image.lm2#L59543):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_modelview()
@@ -9861,7 +10237,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_projection ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_matrix_mode_projection`](../image.lm2#L54703):**
+**Call shape [`sgl_matrix_mode_projection`](../image.lm2#L59548):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_projection()
@@ -9887,7 +10263,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_texture ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_matrix_mode_texture`](../image.lm2#L54708):**
+**Call shape [`sgl_matrix_mode_texture`](../image.lm2#L59553):**
 
 ```lm2
 image\gpu\sokol\sgl_matrix_mode_texture()
@@ -9907,7 +10283,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
@@ -9915,7 +10291,7 @@ SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_mult_matrix`](../image.lm2#L50850):**
+**Call shape [`sgl_mult_matrix`](../image.lm2#L56726):**
 
 ```lm2
 image\gpu\sokol\sgl_mult_matrix(input_m)
@@ -9935,7 +10311,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
@@ -9943,7 +10319,7 @@ SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_mult_transpose_matrix`](../image.lm2#L50855):**
+**Call shape [`sgl_mult_transpose_matrix`](../image.lm2#L56731):**
 
 ```lm2
 image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
@@ -9963,13 +10339,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_GL_API_DECL int sgl_num_commands ( void )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`sgl_num_commands`](../image.lm2#L54488):**
+**Call shape [`sgl_num_commands`](../image.lm2#L58986):**
 
 ```lm2
 image\gpu\sokol\sgl_num_commands()
@@ -9989,6 +10367,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 SOKOL_GL_API_DECL int sgl_num_vertices ( void )
 ```
@@ -9997,7 +10377,7 @@ get information about recorded vertices and commands in current context
 
 **Native result:** `int`.
 
-**Call shape [`sgl_num_vertices`](../image.lm2#L54494):**
+**Call shape [`sgl_num_vertices`](../image.lm2#L58992):**
 
 ```lm2
 image\gpu\sokol\sgl_num_vertices()
@@ -10028,7 +10408,7 @@ SOKOL_GL_API_DECL void sgl_ortho ( float l , float r , float b , float t , float
 
 **Native result:** `void`.
 
-**Call shape [`sgl_ortho`](../image.lm2#L52466):**
+**Call shape [`sgl_ortho`](../image.lm2#L57277):**
 
 ```lm2
 image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
@@ -10059,7 +10439,7 @@ SOKOL_GL_API_DECL void sgl_perspective ( float fov_y , float aspect , float z_ne
 
 **Native result:** `void`.
 
-**Call shape [`sgl_perspective`](../image.lm2#L52438):**
+**Call shape [`sgl_perspective`](../image.lm2#L57249):**
 
 ```lm2
 image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
@@ -10087,7 +10467,7 @@ SOKOL_GL_API_DECL void sgl_point_size ( float s )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_point_size`](../image.lm2#L52553):**
+**Call shape [`sgl_point_size`](../image.lm2#L57364):**
 
 ```lm2
 image\gpu\sokol\sgl_point_size(input_s)
@@ -10113,7 +10493,7 @@ SOKOL_GL_API_DECL void sgl_pop_matrix ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_pop_matrix`](../image.lm2#L54713):**
+**Call shape [`sgl_pop_matrix`](../image.lm2#L59558):**
 
 ```lm2
 image\gpu\sokol\sgl_pop_matrix()
@@ -10139,7 +10519,7 @@ SOKOL_GL_API_DECL void sgl_pop_pipeline ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_pop_pipeline`](../image.lm2#L54718):**
+**Call shape [`sgl_pop_pipeline`](../image.lm2#L59563):**
 
 ```lm2
 image\gpu\sokol\sgl_pop_pipeline()
@@ -10165,7 +10545,7 @@ SOKOL_GL_API_DECL void sgl_push_matrix ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_push_matrix`](../image.lm2#L54723):**
+**Call shape [`sgl_push_matrix`](../image.lm2#L59568):**
 
 ```lm2
 image\gpu\sokol\sgl_push_matrix()
@@ -10191,7 +10571,7 @@ SOKOL_GL_API_DECL void sgl_push_pipeline ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_push_pipeline`](../image.lm2#L54728):**
+**Call shape [`sgl_push_pipeline`](../image.lm2#L59573):**
 
 ```lm2
 image\gpu\sokol\sgl_push_pipeline()
@@ -10213,13 +10593,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `deg` | `float` | — |
 
+**LMX result type:** `float`.
+
 ```c
 SOKOL_GL_API_DECL float sgl_rad ( float deg )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`sgl_rad`](../image.lm2#L52374):**
+**Call shape [`sgl_rad`](../image.lm2#L57185):**
 
 ```lm2
 image\gpu\sokol\sgl_rad(input_deg)
@@ -10250,7 +10632,7 @@ SOKOL_GL_API_DECL void sgl_rotate ( float angle_rad , float x , float y , float 
 
 **Native result:** `void`.
 
-**Call shape [`sgl_rotate`](../image.lm2#L52365):**
+**Call shape [`sgl_rotate`](../image.lm2#L57176):**
 
 ```lm2
 image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
@@ -10280,7 +10662,7 @@ SOKOL_GL_API_DECL void sgl_scale ( float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_scale`](../image.lm2#L52709):**
+**Call shape [`sgl_scale`](../image.lm2#L57520):**
 
 ```lm2
 image\gpu\sokol\sgl_scale(input_x input_y input_z)
@@ -10304,7 +10686,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool origin_top_left )
@@ -10312,7 +10694,7 @@ SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool o
 
 **Native result:** `void`.
 
-**Call shape [`sgl_scissor_rect`](../image.lm2#L53802):**
+**Call shape [`sgl_scissor_rect`](../image.lm2#L58107):**
 
 ```lm2
 image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
@@ -10336,7 +10718,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `w` | `float` | — |
 | `h` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h , bool origin_top_left )
@@ -10344,7 +10726,7 @@ SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h
 
 **Native result:** `void`.
 
-**Call shape [`sgl_scissor_rectf`](../image.lm2#L53584):**
+**Call shape [`sgl_scissor_rectf`](../image.lm2#L57878):**
 
 ```lm2
 image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
@@ -10364,7 +10746,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.sgl_context` | — |
+| `ctx` | `sgl_context` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
@@ -10372,7 +10754,7 @@ SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_set_context`](../image.lm2#L52155):**
+**Call shape [`sgl_set_context`](../image.lm2#L61694):**
 
 ```lm2
 image\gpu\sokol\sgl_set_context(input_ctx)
@@ -10392,7 +10774,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `desc` | `c.lmx_graphics_sokol_readonly_sgl_desc_t_9454b1aa23` | — |
+| `desc` | `@const_sgl_desc_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
@@ -10402,7 +10784,7 @@ setup/shutdown/misc
 
 **Native result:** `void`.
 
-**Call shape [`sgl_setup`](../image.lm2#L51221):**
+**Call shape [`sgl_setup`](../image.lm2#L59960):**
 
 ```lm2
 image\gpu\sokol\sgl_setup(input_desc)
@@ -10426,7 +10808,7 @@ SOKOL_GL_API_DECL void sgl_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_shutdown`](../image.lm2#L54733):**
+**Call shape [`sgl_shutdown`](../image.lm2#L59578):**
 
 ```lm2
 image\gpu\sokol\sgl_shutdown()
@@ -10457,7 +10839,7 @@ these functions only set the internal 'current texcoord / color / point size' (v
 
 **Native result:** `void`.
 
-**Call shape [`sgl_t2f`](../image.lm2#L52565):**
+**Call shape [`sgl_t2f`](../image.lm2#L57376):**
 
 ```lm2
 image\gpu\sokol\sgl_t2f(input_u input_v)
@@ -10475,8 +10857,8 @@ Source: [sokol_gl.h:897](https://github.com/floooh/sokol/blob/09558a10085705e664
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tex_view` | `c.sg_view` | — |
-| `smp` | `c.sg_sampler` | — |
+| `tex_view` | `sg_view` | — |
+| `smp` | `sg_sampler` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
@@ -10484,7 +10866,7 @@ SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_texture`](../image.lm2#L53387):**
+**Call shape [`sgl_texture`](../image.lm2#L58627):**
 
 ```lm2
 image\gpu\sokol\sgl_texture(input_tex_view input_smp)
@@ -10514,7 +10896,7 @@ SOKOL_GL_API_DECL void sgl_translate ( float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_translate`](../image.lm2#L52716):**
+**Call shape [`sgl_translate`](../image.lm2#L57527):**
 
 ```lm2
 image\gpu\sokol\sgl_translate(input_x input_y input_z)
@@ -10543,7 +10925,7 @@ SOKOL_GL_API_DECL void sgl_v2f ( float x , float y )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f`](../image.lm2#L52607):**
+**Call shape [`sgl_v2f`](../image.lm2#L57418):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f(input_x input_y)
@@ -10565,7 +10947,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `float` | — |
 | `y` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
@@ -10573,7 +10955,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_c1i`](../image.lm2#L53476):**
+**Call shape [`sgl_v2f_c1i`](../image.lm2#L58041):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
@@ -10595,9 +10977,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `float` | — |
 | `y` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g , uint8_t b )
@@ -10605,7 +10987,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_c3b`](../image.lm2#L53493):**
+**Call shape [`sgl_v2f_c3b`](../image.lm2#L58058):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
@@ -10637,7 +11019,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c3f ( float x , float y , float r , float g , flo
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_c3f`](../image.lm2#L52623):**
+**Call shape [`sgl_v2f_c3f`](../image.lm2#L57434):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
@@ -10659,10 +11041,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `x` | `float` | — |
 | `y` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -10670,7 +11052,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_c4b`](../image.lm2#L53512):**
+**Call shape [`sgl_v2f_c4b`](../image.lm2#L58077):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
@@ -10703,7 +11085,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c4f ( float x , float y , float r , float g , flo
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_c4f`](../image.lm2#L52641):**
+**Call shape [`sgl_v2f_c4f`](../image.lm2#L57452):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
@@ -10734,7 +11116,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f ( float x , float y , float u , float v )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_t2f`](../image.lm2#L52655):**
+**Call shape [`sgl_v2f_t2f`](../image.lm2#L57466):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
@@ -10758,7 +11140,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v , uint32_t rgba )
@@ -10766,7 +11148,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_t2f_c1i`](../image.lm2#L53635):**
+**Call shape [`sgl_v2f_t2f_c1i`](../image.lm2#L57929):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
@@ -10790,9 +11172,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v , uint8_t r , uint8_t g , uint8_t b )
@@ -10800,7 +11182,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_t2f_c3b`](../image.lm2#L53656):**
+**Call shape [`sgl_v2f_t2f_c3b`](../image.lm2#L57950):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g input_b)
@@ -10834,7 +11216,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3f ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_t2f_c3f`](../image.lm2#L52675):**
+**Call shape [`sgl_v2f_t2f_c3f`](../image.lm2#L57486):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g input_b)
@@ -10858,10 +11240,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -10869,7 +11251,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_t2f_c4b`](../image.lm2#L53679):**
+**Call shape [`sgl_v2f_t2f_c4b`](../image.lm2#L57973):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g input_b input_a)
@@ -10904,7 +11286,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4f ( float x , float y , float u , float v ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v2f_t2f_c4f`](../image.lm2#L52697):**
+**Call shape [`sgl_v2f_t2f_c4f`](../image.lm2#L57508):**
 
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g input_b input_a)
@@ -10934,7 +11316,7 @@ SOKOL_GL_API_DECL void sgl_v3f ( float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f`](../image.lm2#L52723):**
+**Call shape [`sgl_v3f`](../image.lm2#L57534):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f(input_x input_y input_z)
@@ -10957,7 +11339,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba )
@@ -10965,7 +11347,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_c1i`](../image.lm2#L53527):**
+**Call shape [`sgl_v3f_c1i`](../image.lm2#L57988):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
@@ -10988,9 +11370,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , uint8_t g , uint8_t b )
@@ -10998,7 +11380,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , u
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_c3b`](../image.lm2#L53546):**
+**Call shape [`sgl_v3f_c3b`](../image.lm2#L58007):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
@@ -11031,7 +11413,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c3f ( float x , float y , float z , float r , flo
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_c3f`](../image.lm2#L52741):**
+**Call shape [`sgl_v3f_c3f`](../image.lm2#L57552):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
@@ -11054,10 +11436,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `float` | — |
 | `y` | `float` | — |
 | `z` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -11065,7 +11447,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , u
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_c4b`](../image.lm2#L53567):**
+**Call shape [`sgl_v3f_c4b`](../image.lm2#L58028):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b input_a)
@@ -11099,7 +11481,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c4f ( float x , float y , float z , float r , flo
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_c4f`](../image.lm2#L52761):**
+**Call shape [`sgl_v3f_c4f`](../image.lm2#L57572):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b input_a)
@@ -11131,7 +11513,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f ( float x , float y , float z , float u , flo
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_t2f`](../image.lm2#L52777):**
+**Call shape [`sgl_v3f_t2f`](../image.lm2#L57588):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
@@ -11156,7 +11538,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `z` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `rgba` | `c.uint32_t` | — |
+| `rgba` | `uint32_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u , float v , uint32_t rgba )
@@ -11164,7 +11546,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_t2f_c1i`](../image.lm2#L53698):**
+**Call shape [`sgl_v3f_t2f_c1i`](../image.lm2#L57813):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rgba)
@@ -11189,9 +11571,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `z` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u , float v , uint8_t r , uint8_t g , uint8_t b )
@@ -11199,7 +11581,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_t2f_c3b`](../image.lm2#L53721):**
+**Call shape [`sgl_v3f_t2f_c3b`](../image.lm2#L57836):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r input_g input_b)
@@ -11234,7 +11616,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3f ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_t2f_c3f`](../image.lm2#L52799):**
+**Call shape [`sgl_v3f_t2f_c3f`](../image.lm2#L57610):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r input_g input_b)
@@ -11259,10 +11641,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `z` | `float` | — |
 | `u` | `float` | — |
 | `v` | `float` | — |
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u , float v , uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -11270,7 +11652,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_t2f_c4b`](../image.lm2#L53746):**
+**Call shape [`sgl_v3f_t2f_c4b`](../image.lm2#L57861):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
@@ -11306,7 +11688,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4f ( float x , float y , float z , float u ,
 
 **Native result:** `void`.
 
-**Call shape [`sgl_v3f_t2f_c4f`](../image.lm2#L52823):**
+**Call shape [`sgl_v3f_t2f_c4f`](../image.lm2#L57634):**
 
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
@@ -11330,7 +11712,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origin_top_left )
@@ -11338,7 +11720,7 @@ SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origi
 
 **Native result:** `void`.
 
-**Call shape [`sgl_viewport`](../image.lm2#L53811):**
+**Call shape [`sgl_viewport`](../image.lm2#L58116):**
 
 ```lm2
 image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
@@ -11362,7 +11744,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `y` | `float` | — |
 | `w` | `float` | — |
 | `h` | `float` | — |
-| `origin_top_left` | `c.bool` | — |
+| `origin_top_left` | `native_bool` | — |
 
 ```c
 SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , bool origin_top_left )
@@ -11370,7 +11752,7 @@ SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , b
 
 **Native result:** `void`.
 
-**Call shape [`sgl_viewportf`](../image.lm2#L53593):**
+**Call shape [`sgl_viewportf`](../image.lm2#L57887):**
 
 ```lm2
 image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
@@ -11390,13 +11772,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_environment`.
+
 ```c
 SOKOL_GLUE_API_DECL sg_environment sglue_environment ( void )
 ```
 
 **Native result:** `sg_environment`.
 
-**Call shape [`sglue_environment`](../image.lm2#L54267):**
+**Call shape [`sglue_environment`](../image.lm2#L59225):**
 
 ```lm2
 image\gpu\sokol\sglue_environment()
@@ -11416,13 +11800,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `sg_swapchain`.
+
 ```c
 SOKOL_GLUE_API_DECL sg_swapchain sglue_swapchain ( void )
 ```
 
 **Native result:** `sg_swapchain`.
 
-**Call shape [`sglue_swapchain`](../image.lm2#L54339):**
+**Call shape [`sglue_swapchain`](../image.lm2#L59297):**
 
 ```lm2
 image\gpu\sokol\sglue_swapchain()
@@ -11444,7 +11830,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `desc` | `c.lmx_graphics_sokol_readonly_slbx_letterbox_desc_31ddf76502` | — |
+| `desc` | `@const_slbx_letterbox_desc` | — |
+
+**LMX result type:** `slbx_viewport`.
 
 ```c
 SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height , const slbx_letterbox_desc * desc )
@@ -11454,7 +11842,7 @@ compute viewport for 'letterboxing' fixed-aspect content in a variable-aspect fr
 
 **Native result:** `slbx_viewport`.
 
-**Call shape [`slbx_letterbox`](../image.lm2#L53785):**
+**Call shape [`slbx_letterbox`](../image.lm2#L58156):**
 
 ```lm2
 image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
@@ -11472,12 +11860,12 @@ Source: [sokol_letterbox.h:173](https://github.com/floooh/sokol/blob/09558a10085
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `log_level` | `c.uint32_t` | — |
-| `log_item` | `c.uint32_t` | — |
-| `message` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
-| `line_nr` | `c.uint32_t` | — |
-| `filename` | `c.lmx_graphics_sokol_readonly_char_4349a02812` | — |
+| `tag` | `const_char_ptr` | — |
+| `log_level` | `uint32_t` | — |
+| `log_item` | `uint32_t` | — |
+| `message` | `const_char_ptr` | — |
+| `line_nr` | `uint32_t` | — |
+| `filename` | `const_char_ptr` | — |
 | `user_data` | `@` | — |
 
 ```c
@@ -11494,7 +11882,7 @@ saudio_setup(&(saudio_desc){
 
 **Native result:** `void`.
 
-**Call shape [`slog_func`](../image.lm2#L52960):**
+**Call shape [`slog_func`](../image.lm2#L57782):**
 
 ```lm2
 image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
@@ -11515,13 +11903,15 @@ Source: [sokol_log.h:124](https://github.com/floooh/sokol/blob/09558a10085705e66
 | `size` | `size_t` | — |
 | `user_data` | `@` | — |
 
+**LMX result type:** `@`.
+
 ```c
 SOKOL_MEMTRACK_API_DECL void * smemtrack_alloc ( size_t size , void * user_data )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`smemtrack_alloc`](../image.lm2#L53904):**
+**Call shape [`smemtrack_alloc`](../image.lm2#L58662):**
 
 ```lm2
 image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
@@ -11550,7 +11940,7 @@ SOKOL_MEMTRACK_API_DECL void smemtrack_free ( void * ptr , void * user_data )
 
 **Native result:** `void`.
 
-**Call shape [`smemtrack_free`](../image.lm2#L54749):**
+**Call shape [`smemtrack_free`](../image.lm2#L59594):**
 
 ```lm2
 image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
@@ -11570,13 +11960,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `smemtrack_info_t`.
+
 ```c
 SOKOL_MEMTRACK_API_DECL smemtrack_info_t smemtrack_info ( void )
 ```
 
 **Native result:** `smemtrack_info_t`.
 
-**Call shape [`smemtrack_info`](../image.lm2#L54376):**
+**Call shape [`smemtrack_info`](../image.lm2#L59334):**
 
 ```lm2
 image\gpu\sokol\smemtrack_info()
@@ -11597,7 +11989,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `argc` | `int` | — |
-| `argv` | `c.lmx_graphics_sokol_char_b7647c840a` | — |
+| `argv` | `char_ptr_array_parameter` | — |
+
+**LMX result type:** `sapp_desc`.
 
 ```c
 extern sapp_desc sokol_main ( int argc , char * argv [ ] )
@@ -11607,7 +12001,7 @@ this is just a stub so the linker doesn't complain
 
 **Native result:** `sapp_desc`.
 
-**Call shape [`sokol_main`](../image.lm2#L53759):**
+**Call shape [`sokol_main`](../image.lm2#L58090):**
 
 ```lm2
 image\gpu\sokol\sokol_main(input_argc input_argv)
@@ -11625,8 +12019,10 @@ Source: [sokol_app.h:14565](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tiles` | `c.uint32_t` | — |
+| `tiles` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**LMX result type:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t vertex_size )
@@ -11634,7 +12030,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t v
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape [`sshape_box_sizes`](../image.lm2#L53456):**
+**Call shape [`sshape_box_sizes`](../image.lm2#L58674):**
 
 ```lm2
 image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
@@ -11654,8 +12050,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_box_t_860a8fee72` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_box_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const sshape_box_t * params )
@@ -11663,7 +12059,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const ssha
 
 **Native result:** `void`.
 
-**Call shape [`sshape_build_box`](../image.lm2#L53847):**
+**Call shape [`sshape_build_box`](../image.lm2#L58211):**
 
 ```lm2
 image\gpu\sokol\sshape_build_box(input_state input_params)
@@ -11683,8 +12079,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_cylinder_t_197ea0e2e1` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_cylinder_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const sshape_cylinder_t * params )
@@ -11692,7 +12088,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const
 
 **Native result:** `void`.
 
-**Call shape [`sshape_build_cylinder`](../image.lm2#L53858):**
+**Call shape [`sshape_build_cylinder`](../image.lm2#L58222):**
 
 ```lm2
 image\gpu\sokol\sshape_build_cylinder(input_state input_params)
@@ -11712,8 +12108,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_plane_t_2d5f0260d2` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_plane_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const sshape_plane_t * params )
@@ -11723,7 +12119,7 @@ shape builder functions
 
 **Native result:** `void`.
 
-**Call shape [`sshape_build_plane`](../image.lm2#L53870):**
+**Call shape [`sshape_build_plane`](../image.lm2#L58234):**
 
 ```lm2
 image\gpu\sokol\sshape_build_plane(input_state input_params)
@@ -11741,8 +12137,8 @@ Source: [sokol_shape.h:529](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_sphere_t_3504b77cd1` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_sphere_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const sshape_sphere_t * params )
@@ -11750,7 +12146,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const s
 
 **Native result:** `void`.
 
-**Call shape [`sshape_build_sphere`](../image.lm2#L53881):**
+**Call shape [`sshape_build_sphere`](../image.lm2#L58245):**
 
 ```lm2
 image\gpu\sokol\sshape_build_sphere(input_state input_params)
@@ -11770,8 +12166,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@c.sshape_state_t` | — |
-| `params` | `c.lmx_graphics_sokol_readonly_sshape_torus_t_ab834feb38` | — |
+| `state` | `@sshape_state_t` | — |
+| `params` | `@const_sshape_torus_t` | — |
 
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const sshape_torus_t * params )
@@ -11779,7 +12175,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const ss
 
 **Native result:** `void`.
 
-**Call shape [`sshape_build_torus`](../image.lm2#L53892):**
+**Call shape [`sshape_build_torus`](../image.lm2#L58256):**
 
 ```lm2
 image\gpu\sokol\sshape_build_torus(input_state input_params)
@@ -11799,9 +12195,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t b )
@@ -11809,7 +12207,7 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t 
 
 **Native result:** `uint32_t`.
 
-**Call shape [`sshape_color_3b`](../image.lm2#L52260):**
+**Call shape [`sshape_color_3b`](../image.lm2#L61879):**
 
 ```lm2
 image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
@@ -11833,13 +12231,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `g` | `float` | — |
 | `b` | `float` | — |
 
+**LMX result type:** `uint32_t`.
+
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_3f ( float r , float g , float b )
 ```
 
 **Native result:** `uint32_t`.
 
-**Call shape [`sshape_color_3f`](../image.lm2#L52488):**
+**Call shape [`sshape_color_3f`](../image.lm2#L57299):**
 
 ```lm2
 image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
@@ -11859,10 +12259,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.uint8_t` | — |
-| `g` | `c.uint8_t` | — |
-| `b` | `c.uint8_t` | — |
-| `a` | `c.uint8_t` | — |
+| `r` | `uint8_t` | — |
+| `g` | `uint8_t` | — |
+| `b` | `uint8_t` | — |
+| `a` | `uint8_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
@@ -11870,7 +12272,7 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t 
 
 **Native result:** `uint32_t`.
 
-**Call shape [`sshape_color_4b`](../image.lm2#L52318):**
+**Call shape [`sshape_color_4b`](../image.lm2#L61937):**
 
 ```lm2
 image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
@@ -11895,6 +12297,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `b` | `float` | — |
 | `a` | `float` | — |
 
+**LMX result type:** `uint32_t`.
+
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4f ( float r , float g , float b , float a )
 ```
@@ -11903,7 +12307,7 @@ helper functions to build packed color value from floats or bytes
 
 **Native result:** `uint32_t`.
 
-**Call shape [`sshape_color_4f`](../image.lm2#L52523):**
+**Call shape [`sshape_color_4f`](../image.lm2#L57334):**
 
 ```lm2
 image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
@@ -11921,7 +12325,9 @@ Source: [sokol_shape.h:556](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const sshape_state_t * state )
@@ -11929,7 +12335,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape [`sshape_color_vertex_attr_state`](../image.lm2#L51256):**
+**Call shape [`sshape_color_vertex_attr_state`](../image.lm2#L59995):**
 
 ```lm2
 image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
@@ -11949,9 +12355,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `slices` | `c.uint32_t` | — |
-| `stacks` | `c.uint32_t` | — |
+| `slices` | `uint32_t` | — |
+| `stacks` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**LMX result type:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , uint32_t stacks , size_t vertex_size )
@@ -11959,7 +12367,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , ui
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape [`sshape_cylinder_sizes`](../image.lm2#L53437):**
+**Call shape [`sshape_cylinder_sizes`](../image.lm2#L58708):**
 
 ```lm2
 image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
@@ -11979,7 +12387,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sshape_element_range_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_state_t * state )
@@ -11989,7 +12399,7 @@ extract sokol-gfx desc structs and primitive ranges from build state
 
 **Native result:** `sshape_element_range_t`.
 
-**Call shape [`sshape_element_range`](../image.lm2#L51290):**
+**Call shape [`sshape_element_range`](../image.lm2#L60029):**
 
 ```lm2
 image\gpu\sokol\sshape_element_range(input_state)
@@ -12007,7 +12417,9 @@ Source: [sokol_shape.h:546](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_buffer_desc`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_state_t * state )
@@ -12015,7 +12427,7 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_stat
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape [`sshape_index_buffer_desc`](../image.lm2#L51242):**
+**Call shape [`sshape_index_buffer_desc`](../image.lm2#L59981):**
 
 ```lm2
 image\gpu\sokol\sshape_index_buffer_desc(input_state)
@@ -12035,7 +12447,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
+
+**LMX result type:** `sshape_mat4_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
@@ -12045,7 +12459,7 @@ adapter function for filling matrix struct from generic float[16] array
 
 **Native result:** `sshape_mat4_t`.
 
-**Call shape [`sshape_mat4`](../image.lm2#L50827):**
+**Call shape [`sshape_mat4`](../image.lm2#L56703):**
 
 ```lm2
 image\gpu\sokol\sshape_mat4(input_m)
@@ -12063,7 +12477,9 @@ Source: [sokol_shape.h:562](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_graphics_sokol_readonly_float_16_35237ab024` | — |
+| `m` | `const_float_array_16_parameter` | — |
+
+**LMX result type:** `sshape_mat4_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] )
@@ -12071,7 +12487,7 @@ SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] 
 
 **Native result:** `sshape_mat4_t`.
 
-**Call shape [`sshape_mat4_transpose`](../image.lm2#L50832):**
+**Call shape [`sshape_mat4_transpose`](../image.lm2#L56708):**
 
 ```lm2
 image\gpu\sokol\sshape_mat4_transpose(input_m)
@@ -12091,7 +12507,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( const sshape_state_t * state )
@@ -12099,7 +12517,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( cons
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape [`sshape_normal_vertex_attr_state`](../image.lm2#L51261):**
+**Call shape [`sshape_normal_vertex_attr_state`](../image.lm2#L60000):**
 
 ```lm2
 image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
@@ -12119,8 +12537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tiles` | `c.uint32_t` | — |
+| `tiles` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**LMX result type:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t vertex_size )
@@ -12130,7 +12550,7 @@ query required vertex- and index-buffer sizes in bytes
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape [`sshape_plane_sizes`](../image.lm2#L53463):**
+**Call shape [`sshape_plane_sizes`](../image.lm2#L58681):**
 
 ```lm2
 image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
@@ -12148,7 +12568,9 @@ Source: [sokol_shape.h:539](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( const sshape_state_t * state )
@@ -12156,7 +12578,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( co
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape [`sshape_position_vertex_attr_state`](../image.lm2#L51266):**
+**Call shape [`sshape_position_vertex_attr_state`](../image.lm2#L60005):**
 
 ```lm2
 image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
@@ -12176,9 +12598,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `slices` | `c.uint32_t` | — |
-| `stacks` | `c.uint32_t` | — |
+| `slices` | `uint32_t` | — |
+| `stacks` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**LMX result type:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint32_t stacks , size_t vertex_size )
@@ -12186,7 +12610,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape [`sshape_sphere_sizes`](../image.lm2#L53444):**
+**Call shape [`sshape_sphere_sizes`](../image.lm2#L58715):**
 
 ```lm2
 image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
@@ -12206,7 +12630,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_vertex_attr_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( const sshape_state_t * state )
@@ -12214,7 +12640,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( co
 
 **Native result:** `sg_vertex_attr_state`.
 
-**Call shape [`sshape_texcoord_vertex_attr_state`](../image.lm2#L51271):**
+**Call shape [`sshape_texcoord_vertex_attr_state`](../image.lm2#L60010):**
 
 ```lm2
 image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
@@ -12234,9 +12660,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sides` | `c.uint32_t` | — |
-| `rings` | `c.uint32_t` | — |
+| `sides` | `uint32_t` | — |
+| `rings` | `uint32_t` | — |
 | `vertex_size` | `size_t` | — |
+
+**LMX result type:** `sshape_sizes_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32_t rings , size_t vertex_size )
@@ -12244,7 +12672,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32
 
 **Native result:** `sshape_sizes_t`.
 
-**Call shape [`sshape_torus_sizes`](../image.lm2#L53424):**
+**Call shape [`sshape_torus_sizes`](../image.lm2#L58695):**
 
 ```lm2
 image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
@@ -12264,7 +12692,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_buffer_desc`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_state_t * state )
@@ -12272,7 +12702,7 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_sta
 
 **Native result:** `sg_buffer_desc`.
 
-**Call shape [`sshape_vertex_buffer_desc`](../image.lm2#L51247):**
+**Call shape [`sshape_vertex_buffer_desc`](../image.lm2#L59986):**
 
 ```lm2
 image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
@@ -12292,7 +12722,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1` | — |
+| `state` | `@const_sshape_state_t` | — |
+
+**LMX result type:** `sg_vertex_buffer_layout_state`.
 
 ```c
 SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_state ( const sshape_state_t * state )
@@ -12300,7 +12732,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_s
 
 **Native result:** `sg_vertex_buffer_layout_state`.
 
-**Call shape [`sshape_vertex_buffer_layout_state`](../image.lm2#L51280):**
+**Call shape [`sshape_vertex_buffer_layout_state`](../image.lm2#L60019):**
 
 ```lm2
 image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
@@ -12320,7 +12752,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `components` | `c.lmx_graphics_sokol_readonly_sshape_optional_components_t_8942165b94` | — |
+| `components` | `@const_sshape_optional_components_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_components_t * components )
@@ -12330,7 +12764,7 @@ compute size of vertex given optional components
 
 **Native result:** `size_t`.
 
-**Call shape [`sshape_vertex_size`](../image.lm2#L51232):**
+**Call shape [`sshape_vertex_size`](../image.lm2#L59971):**
 
 ```lm2
 image\gpu\sokol\sshape_vertex_size(input_components)
@@ -12348,8 +12782,10 @@ Source: [sokol_shape.h:536](https://github.com/floooh/sokol/blob/09558a10085705e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_ticks` | `c.uint64_t` | — |
-| `old_ticks` | `c.uint64_t` | — |
+| `new_ticks` | `uint64_t` | — |
+| `old_ticks` | `uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks )
@@ -12357,7 +12793,7 @@ SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks 
 
 **Native result:** `uint64_t`.
 
-**Call shape [`stm_diff`](../image.lm2#L52213):**
+**Call shape [`stm_diff`](../image.lm2#L61832):**
 
 ```lm2
 image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
@@ -12377,7 +12813,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `last_time` | `@c.uint64_t` | — |
+| `last_time` | `@uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
@@ -12385,7 +12823,7 @@ SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`stm_laptime`](../image.lm2#L54759):**
+**Call shape [`stm_laptime`](../image.lm2#L60039):**
 
 ```lm2
 image\gpu\sokol\stm_laptime(input_last_time)
@@ -12405,7 +12843,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
@@ -12413,7 +12853,7 @@ SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape [`stm_ms`](../image.lm2#L52231):**
+**Call shape [`stm_ms`](../image.lm2#L61850):**
 
 ```lm2
 image\gpu\sokol\stm_ms(input_ticks)
@@ -12433,13 +12873,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `uint64_t`.
+
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_now ( void )
 ```
 
 **Native result:** `uint64_t`.
 
-**Call shape [`stm_now`](../image.lm2#L54390):**
+**Call shape [`stm_now`](../image.lm2#L59348):**
 
 ```lm2
 image\gpu\sokol\stm_now()
@@ -12459,7 +12901,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
@@ -12467,7 +12911,7 @@ SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape [`stm_ns`](../image.lm2#L52236):**
+**Call shape [`stm_ns`](../image.lm2#L61855):**
 
 ```lm2
 image\gpu\sokol\stm_ns(input_ticks)
@@ -12487,7 +12931,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `frame_ticks` | `c.uint64_t` | — |
+| `frame_ticks` | `uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_ticks )
@@ -12495,7 +12941,7 @@ SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_t
 
 **Native result:** `uint64_t`.
 
-**Call shape [`stm_round_to_common_refresh_rate`](../image.lm2#L52202):**
+**Call shape [`stm_round_to_common_refresh_rate`](../image.lm2#L61821):**
 
 ```lm2
 image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
@@ -12515,7 +12961,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
@@ -12523,7 +12971,7 @@ SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape [`stm_sec`](../image.lm2#L52241):**
+**Call shape [`stm_sec`](../image.lm2#L61860):**
 
 ```lm2
 image\gpu\sokol\stm_sec(input_ticks)
@@ -12549,7 +12997,7 @@ SOKOL_TIME_API_DECL void stm_setup ( void )
 
 **Native result:** `void`.
 
-**Call shape [`stm_setup`](../image.lm2#L54738):**
+**Call shape [`stm_setup`](../image.lm2#L59583):**
 
 ```lm2
 image\gpu\sokol\stm_setup()
@@ -12569,7 +13017,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start_ticks` | `c.uint64_t` | — |
+| `start_ticks` | `uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
@@ -12577,7 +13027,7 @@ SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`stm_since`](../image.lm2#L52222):**
+**Call shape [`stm_since`](../image.lm2#L61841):**
 
 ```lm2
 image\gpu\sokol\stm_since(input_start_ticks)
@@ -12597,7 +13047,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ticks` | `c.uint64_t` | — |
+| `ticks` | `uint64_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
@@ -12605,7 +13057,7 @@ SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
 
 **Native result:** `double`.
 
-**Call shape [`stm_us`](../image.lm2#L52246):**
+**Call shape [`stm_us`](../image.lm2#L61865):**
 
 ```lm2
 image\gpu\sokol\stm_us(input_ticks)

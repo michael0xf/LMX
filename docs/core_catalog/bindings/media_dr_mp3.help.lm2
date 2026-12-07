@@ -4,6 +4,7 @@ C99Help_media_dr_mp3:
     []char: component "media:dr_mp3"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_dr_mp3.lmx"
     []char: methodGuide "help/media_dr_mp3.md#method-capi_decf731eafcbadf0"
     Brief:
@@ -54,15 +55,15 @@ C99Help_media_dr_mp3:
             []char: meaning "Writable drmp3dec_frame_info initialized to a sentinel state."
     ---
     Contracts:
-        ObserveDetectedLayer :: (@c.drmp3dec: input0; c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: input1; int: input2; @: input3; @c.drmp3dec_frame_info: input4; int: nativeResult; return: int)
+        ObserveDetectedLayer :: (@audio\dr_mp3\drmp3dec: input0; @audio\dr_mp3\const_drmp3_uint8: input1; int: input2; @: input3; @audio\dr_mp3\drmp3dec_frame_info: input4; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @c.drmp3dec: dec
-            c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: mp3
+            @audio\dr_mp3\drmp3dec: dec
+            @audio\dr_mp3\const_drmp3_uint8: mp3
             int: mp3_bytes
             @: pcm
-            @c.drmp3dec_frame_info: info
+            @audio\dr_mp3\drmp3dec_frame_info: info
             return: int
             run:
                 return: audio\drmp3dec_decode_frame(dec mp3 mp3_bytes pcm info)
@@ -80,21 +81,21 @@ C99Help_media_dr_mp3:
             []char: resultType "int"
             []char: expected "0"
         behavior:
-            @c.drmp3dec: dec
-            c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: mp3
+            @audio\dr_mp3\drmp3dec: dec
+            @audio\dr_mp3\const_drmp3_uint8: mp3
             int: mp3_bytes
             @: pcm
-            @c.drmp3dec_frame_info: info
+            @audio\dr_mp3\drmp3dec_frame_info: info
             @C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer: observeDetectedLayer
             return: int
             check:
                 throws: copy(@observeDetectedLayer\throws)
                 @C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer: savedDetectedLayer observeDetectedLayer
-                @c.drmp3dec: input00_00 dec
-                c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: input00_01 mp3
+                @audio\dr_mp3\drmp3dec: input00_00 dec
+                @audio\dr_mp3\const_drmp3_uint8: input00_01 mp3
                 int: input00_02 mp3_bytes
                 @: input00_03 pcm
-                @c.drmp3dec_frame_info: input00_04 info
+                @audio\dr_mp3\drmp3dec_frame_info: input00_04 info
                 int: actual00 C99Help_media_dr_mp3\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (0)
                     return: 0

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_olive.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L64831).
+Адаптеры: [image](../bindings/image.lm2#L73281).
 
 Версия: `e2a3edb585ea`.
 Записей: **34**; кандидатов вызова: **23**; scalar prototypes: **0**.

@@ -13,15 +13,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aseprite` | `@c.ase_t` | — |
+| `aseprite` | `@ase_t` | — |
 
 ```c
 void cute_aseprite_free ( ase_t * aseprite )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_aseprite_free`](../image.lm2#L67713):**
+**Форма вызова [`cute_aseprite_free`](../image.lm2#L76743):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
@@ -41,16 +41,18 @@ image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c` | — |
+| `path` | `const_char_ptr` | — |
 | `mem_ctx` | `@` | — |
+
+**Тип результата LMX:** `@ase_t`.
 
 ```c
 ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )
 ```
 
-**Native result:** `ase_t *`.
+**Нативный результат:** `ase_t *`.
 
-**Форма вызова [`cute_aseprite_load_from_file`](../image.lm2#L67690):**
+**Форма вызова [`cute_aseprite_load_from_file`](../image.lm2#L76720):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
@@ -70,17 +72,19 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `c.lmx_bundles_extra_cute_aseprite_readonly_void_dcf2a6eae8` | — |
+| `memory` | `const_void_ptr` | — |
 | `size` | `int` | — |
 | `mem_ctx` | `@` | — |
+
+**Тип результата LMX:** `@ase_t`.
 
 ```c
 ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void * mem_ctx )
 ```
 
-**Native result:** `ase_t *`.
+**Нативный результат:** `ase_t *`.
 
-**Форма вызова [`cute_aseprite_load_from_memory`](../image.lm2#L67704):**
+**Форма вызова [`cute_aseprite_load_from_memory`](../image.lm2#L76734):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)

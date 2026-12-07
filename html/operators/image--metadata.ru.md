@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L60178) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63513) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64831) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67588) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71783) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73281) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
 
 <a id="purpose-metadata"></a>
 ## Метаданные и части файла
@@ -31,11 +31,11 @@
 | `ctx`, `state` | Контекст PNG или описание метаданных, которое читается или изменяется. |
 | `chunk`, `chunks`, `n_chunks`, `type`, `length`, `chunk_size`, `data`, `cache_size`, `out`, `outsize`, `in`, `insize`, `pos`, `end` | Тип и содержимое PNG-частей, их количество, размер и границы в буфере. CRC вычисляется по данным выбранной части. |
 
-- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L63594)
+- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L71952)
 
   0: это один из критических type блоков, 1: это вспомогательный блок (см. стандарт PNG).
 
-  **Форма вызова [`lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L63594):**
+  **Форма вызова [`lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L71952):**
 
   ```lm2
   image\lodepng\lodepng_chunk_ancillary(input_chunk)
@@ -47,11 +47,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_20d0bd0545563b5b).
 
-- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L63938)
+- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L72307)
 
   Добавляет фрагмент к данным на выходе. Данный чанк уже должен иметь заголовок чанка. Переменная out и outsize обновляются, чтобы отразить новый перераспределенный buffer. Возвращает error code (0, если все прошло нормально)
 
-  **Форма вызова [`lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L63938):**
+  **Форма вызова [`lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L72307):**
 
   ```lm2
   image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
@@ -63,11 +63,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_95c30cd6def3ade7).
 
-- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L63616)
+- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L71974)
 
   возвращает 0, если crc правильный, 1, если он неправильный (0 для OK, как обычно!)
 
-  **Форма вызова [`lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L63616):**
+  **Форма вызова [`lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L71974):**
 
   ```lm2
   image\lodepng\lodepng_chunk_check_crc(input_chunk)
@@ -79,11 +79,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_857fc7f65c859625).
 
-- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L64019)
+- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L72466)
 
   Добавляет новый фрагмент в out. Добавляемый фрагмент задается путем отдельного указания его длины, type и данных. type представляет собой буквенную string 4. Переменная out и outsize обновляются, чтобы отразить новый перераспределенный buffer. Возвращает error code (0, если все прошло нормально)
 
-  **Форма вызова [`lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L64019):**
+  **Форма вызова [`lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L72466):**
 
   ```lm2
   image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
@@ -95,11 +95,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_4e58c8b740030ae3).
 
-- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L63649)
+- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L72868)
 
   получить pointer на данные фрагмента, где входные данные указывают на заголовок фрагмента
 
-  **Форма вызова [`lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L63649):**
+  **Форма вызова [`lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L72868):**
 
   ```lm2
   image\lodepng\lodepng_chunk_data(input_chunk)
@@ -111,9 +111,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_19309b1e0b661c57).
 
-- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584)
+- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L71931)
 
-  **Форма вызова [`lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L63584):**
+  **Форма вызова [`lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L71931):**
 
   ```lm2
   image\lodepng\lodepng_chunk_data_const(input_chunk)
@@ -125,11 +125,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_3a4f49f323c571e5).
 
-- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L63803)
+- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L72631)
 
   Находит первый чанк заданного type в диапазоне [chunk, end) или возвращает NULL, если не найден.
 
-  **Форма вызова [`lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L63803):**
+  **Форма вызова [`lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L72631):**
 
   ```lm2
   image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
@@ -141,9 +141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_856195355132512f).
 
-- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758)
+- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L72081)
 
-  **Форма вызова [`lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L63758):**
+  **Форма вызова [`lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L72081):**
 
   ```lm2
   image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
@@ -155,11 +155,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_837546cb5e998ca2).
 
-- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L63658)
+- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L72892)
 
   генерирует правильный CRC из данных и помещает его в последние byte 4 чанка
 
-  **Форма вызова [`lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L63658):**
+  **Форма вызова [`lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L72892):**
 
   ```lm2
   image\lodepng\lodepng_chunk_generate_crc(input_chunk)
@@ -171,11 +171,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_b62d3d83e03e107f).
 
-- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L63623)
+- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L71981)
 
   Получает длину данных фрагмента. Общая длина чанка на 12 byte больше. Для чтения должно быть не менее 4 byte. Если значение результата слишком велико, возможно, это поврежденные данные.
 
-  **Форма вызова [`lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L63623):**
+  **Форма вызова [`lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L71981):**
 
   ```lm2
   image\lodepng\lodepng_chunk_length(input_chunk)
@@ -187,11 +187,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e2c04f972e478c6c).
 
-- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L63639)
+- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L72883)
 
   Итерация к следующим фрагментам: позволяет перебирать все фрагменты файла PNG. Ввод должен находиться в начале фрагмента (результат предыдущего вызова lodepng_chunk_next или 8-го byte файла PNG, в котором всегда есть первый фрагмент) или, альтернативно, может указывать на первый byte файла PNG (который является не фрагментом, а магическим заголовком, function затем пропустит его и вернет первый реальный фрагмент). Выводит pointer на начало следующего фрагмента или на конец файла или за его пределами, если после этого фрагмента больше нет или, возможно, если фрагмент поврежден. Запустите этот процесс с 8-го byte файла PNG. В неповрежденном файле PNG последний фрагмент должен иметь имя "IEND".
 
-  **Форма вызова [`lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L63639):**
+  **Форма вызова [`lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L72883):**
 
   ```lm2
   image\lodepng\lodepng_chunk_next(input_chunk input_end)
@@ -203,9 +203,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_96866e22aa5c2733).
 
-- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575)
+- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L71942)
 
-  **Форма вызова [`lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L63575):**
+  **Форма вызова [`lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L71942):**
 
   ```lm2
   image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
@@ -217,11 +217,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_e0aa9647e31e651e).
 
-- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L63600)
+- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L71958)
 
   0: общедоступный, 1: частный (см. стандарт PNG)
 
-  **Форма вызова [`lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L63600):**
+  **Форма вызова [`lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L71958):**
 
   ```lm2
   image\lodepng\lodepng_chunk_private(input_chunk)
@@ -233,11 +233,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_76cbdbdd9beda4de).
 
-- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L63606)
+- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L71964)
 
   0: копировать чанк небезопасно, 1: копировать чанк безопасно (см. стандарт PNG).
 
-  **Форма вызова [`lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L63606):**
+  **Форма вызова [`lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L71964):**
 
   ```lm2
   image\lodepng\lodepng_chunk_safetocopy(input_chunk)
@@ -249,11 +249,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_2ea9e4e2560964af).
 
-- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L63683)
+- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L72006)
 
   помещает type byte 4 в string, завершающуюся нулем
 
-  **Форма вызова [`lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L63683):**
+  **Форма вызова [`lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L72006):**
 
   ```lm2
   image\lodepng\lodepng_chunk_type(input_type input_chunk)
@@ -265,11 +265,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_c2c4ffb24c61c247).
 
-- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L63744)
+- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L72067)
 
   проверьте, является ли type заданным type
 
-  **Форма вызова [`lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L63744):**
+  **Форма вызова [`lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L72067):**
 
   ```lm2
   image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
@@ -281,11 +281,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_ebfc725fa75d230c).
 
-- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L64308)
+- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L72274)
 
   Считывает один фрагмент метаданных (кроме IHDR, который обрабатывается lodepng_inspect) файла PNG и выводит прочитанное в состоянии. Возвращает error code в случае сбоя. Сначала используйте lodepng_inspect с новым состоянием, а затем, например. lodepng_chunk_find_const, чтобы найти нужный type фрагмента, и, если он не равен нулю, используйте lodepng_inspect_chunk (с chunk_pointer - start_of_file as pos). Поддерживает большинство фрагментов метаданных из стандарта PNG (gAMA, bKGD, tEXt, ...).  игнорирует неподдерживаемые, неизвестные, неметаданные или фрагменты IHDR (без ошибок). Требования: &in[pos] должен указывать на начало фрагмента, сначала необходимо использовать обычный lodepng_inspect, поскольку format большинства других фрагментов зависит от IHDR, и если есть чанк PLTE, его необходимо проверить перед tRNS или bKGD.
 
-  **Форма вызова [`lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L64308):**
+  **Форма вызова [`lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L72274):**
 
   ```lm2
   image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
@@ -297,9 +297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_948828f91e37bfec).
 
-- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851)
+- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L67836)
 
-  **Форма вызова [`spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60851):**
+  **Форма вызова [`spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L67836):**
 
   ```lm2
   image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -311,9 +311,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_320bdd9d66326134).
 
-- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614)
+- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68169)
 
-  **Форма вызова [`spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60614):**
+  **Форма вызова [`spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68169):**
 
   ```lm2
   image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -325,7 +325,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_d605b95fb618cd95).
 
-- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60865)
+- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L68235)
 
   **Фрагмент исходного примера:**
 
@@ -347,7 +347,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L60865):**
+  **Форма вызова [`spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L68235):**
 
   ```lm2
   image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -359,9 +359,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_c5cdda4b1ce8edfa).
 
-- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628)
+- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68183)
 
-  **Форма вызова [`spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L60628):**
+  **Форма вызова [`spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L68183):**
 
   ```lm2
   image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -383,11 +383,11 @@
 | `ctx`, `info`, `color` | Контекст PNG или описание метаданных, которое читается или изменяется. |
 | `key`, `text`, `n_text`, `langtag`, `transkey`, `str`, `font`, `code`, `oc`, `x`, `y`, `size` | Ключи и текстовые записи, язык и перевод ключа; у операций рисования текста — строка, шрифт, холст и положение. |
 
-- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L64229)
+- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L72197)
 
   отодвинуть тексты 4 чанка 1 сразу
 
-  **Форма вызова [`lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L64229):**
+  **Форма вызова [`lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L72197):**
 
   ```lm2
   image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
@@ -399,11 +399,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_26d5e7736706b048).
 
-- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L64244)
+- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L72178)
 
   отодвинуть оба текста одновременно
 
-  **Форма вызова [`lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L64244):**
+  **Форма вызова [`lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L72178):**
 
   ```lm2
   image\lodepng\lodepng_add_text(input_info input_key input_str)
@@ -415,11 +415,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_8bb31ea405765036).
 
-- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L64448)
+- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L72771)
 
   используйте это, чтобы снова очистить itexts после того, как вы их заполнили
 
-  **Форма вызова [`lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L64448):**
+  **Форма вызова [`lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L72771):**
 
   ```lm2
   image\lodepng\lodepng_clear_itext(input_info)
@@ -431,11 +431,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_750251b9d3ca687d).
 
-- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L64454)
+- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L72777)
 
   используйте это, чтобы снова очистить тексты после их заполнения
 
-  **Форма вызова [`lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L64454):**
+  **Форма вызова [`lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L72777):**
 
   ```lm2
   image\lodepng\lodepng_clear_text(input_info)
@@ -447,7 +447,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_a4bb3a5e32ae5d04).
 
-- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L64493)
+- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L72903)
 
   Возвращает английское описание числового error code.
 
@@ -471,7 +471,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-  **Форма вызова [`lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L64493):**
+  **Форма вызова [`lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L72903):**
 
   ```lm2
   image\lodepng\lodepng_error_text(input_code)
@@ -483,7 +483,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_239ae9440e2ecd14).
 
-- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L64850)
+- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L73330)
 
   **Фрагмент исходного примера:**
 
@@ -501,7 +501,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-  **Форма вызова [`olivec_text`](../../docs/core_catalog/bindings/image.lm2#L64850):**
+  **Форма вызова [`olivec_text`](../../docs/core_catalog/bindings/image.lm2#L73330):**
 
   ```lm2
   image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
@@ -513,7 +513,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_91dd8ebf683f2dd3).
 
-- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L60564)
+- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L68105)
 
   **Фрагмент исходного примера:**
 
@@ -535,7 +535,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: PNG-файл пользователя.
 
-  **Форма вызова [`spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L60564):**
+  **Форма вызова [`spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L68105):**
 
   ```lm2
   image\libspng\spng_get_text(input_ctx input_text input_n_text)
@@ -547,9 +547,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_85d86ee91fa46533).
 
-- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550)
+- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L68119)
 
-  **Форма вызова [`spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L60550):**
+  **Форма вызова [`spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L68119):**
 
   ```lm2
   image\libspng\spng_set_text(input_ctx input_text input_n_text)
@@ -571,9 +571,9 @@
 | `ctx` | Контекст PNG или описание метаданных, которое читается или изменяется. |
 | `bkgd`, `chrm`, `chrm_int`, `gama_int`, `gamma`, `iccp`, `n_splt`, `phys`, `rendering_intent`, `sbit`, `splt`, `trns` | Запись метаданных соответствующего PNG-типа: фон, цветность, gamma/ICC, палитра, прозрачность, EXIF или время. Get читает запись, Set передаёт новое значение. |
 
-- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307)
+- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67862)
 
-  **Форма вызова [`spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60307):**
+  **Форма вызова [`spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67862):**
 
   ```lm2
   image\libspng\spng_get_bkgd(input_ctx input_bkgd)
@@ -585,9 +585,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_6fb9848c8f91d4d8).
 
-- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325)
+- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L67880)
 
-  **Форма вызова [`spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L60325):**
+  **Форма вызова [`spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L67880):**
 
   ```lm2
   image\libspng\spng_get_chrm(input_ctx input_chrm)
@@ -599,9 +599,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_deaede90f813cb30).
 
-- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343)
+- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67898)
 
-  **Форма вызова [`spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60343):**
+  **Форма вызова [`spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67898):**
 
   ```lm2
   image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
@@ -613,9 +613,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_d63205329bc59ec6).
 
-- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823)
+- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L67808)
 
-  **Форма вызова [`spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L60823):**
+  **Форма вызова [`spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L67808):**
 
   ```lm2
   image\libspng\spng_get_gama(input_ctx input_gamma)
@@ -627,9 +627,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_eee11fabec716af0).
 
-- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785)
+- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68195)
 
-  **Форма вызова [`spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60785):**
+  **Форма вызова [`spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68195):**
 
   ```lm2
   image\libspng\spng_get_gama_int(input_ctx input_gama_int)
@@ -641,9 +641,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_b5d0a2e23610f60c).
 
-- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397)
+- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L67952)
 
-  **Форма вызова [`spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L60397):**
+  **Форма вызова [`spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L67952):**
 
   ```lm2
   image\libspng\spng_get_iccp(input_ctx input_iccp)
@@ -655,9 +655,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_9cc24b9f62e4ac59).
 
-- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453)
+- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L68008)
 
-  **Форма вызова [`spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L60453):**
+  **Форма вызова [`spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L68008):**
 
   ```lm2
   image\libspng\spng_get_phys(input_ctx input_phys)
@@ -669,9 +669,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_517f16e65effa478).
 
-- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502)
+- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L68057)
 
-  **Форма вызова [`spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L60502):**
+  **Форма вызова [`spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L68057):**
 
   ```lm2
   image\libspng\spng_get_sbit(input_ctx input_sbit)
@@ -683,9 +683,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_f47f9d8011342bcc).
 
-- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536)
+- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L68077)
 
-  **Форма вызова [`spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L60536):**
+  **Форма вызова [`spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L68077):**
 
   ```lm2
   image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
@@ -697,9 +697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_b2bc33c178583cec).
 
-- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811)
+- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L68221)
 
-  **Форма вызова [`spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L60811):**
+  **Форма вызова [`spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L68221):**
 
   ```lm2
   image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
@@ -711,9 +711,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_5d4f8083ddb456a8).
 
-- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594)
+- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L68149)
 
-  **Форма вызова [`spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L60594):**
+  **Форма вызова [`spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L68149):**
 
   ```lm2
   image\libspng\spng_get_trns(input_ctx input_trns)
@@ -725,9 +725,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_63204cdff044708e).
 
-- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313)
+- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67868)
 
-  **Форма вызова [`spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L60313):**
+  **Форма вызова [`spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L67868):**
 
   ```lm2
   image\libspng\spng_set_bkgd(input_ctx input_bkgd)
@@ -739,9 +739,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_20847bca5987fab3).
 
-- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331)
+- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L67886)
 
-  **Форма вызова [`spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L60331):**
+  **Форма вызова [`spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L67886):**
 
   ```lm2
   image\libspng\spng_set_chrm(input_ctx input_chrm)
@@ -753,9 +753,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_d165cf79c69697a7).
 
-- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349)
+- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67904)
 
-  **Форма вызова [`spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L60349):**
+  **Форма вызова [`spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L67904):**
 
   ```lm2
   image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
@@ -767,9 +767,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_ea4af888dd2f8b7f).
 
-- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678)
+- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L67687)
 
-  **Форма вызова [`spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L60678):**
+  **Форма вызова [`spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L67687):**
 
   ```lm2
   image\libspng\spng_set_gama(input_ctx input_gamma)
@@ -781,9 +781,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_872c65ae304a9c91).
 
-- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640)
+- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68247)
 
-  **Форма вызова [`spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L60640):**
+  **Форма вызова [`spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L68247):**
 
   ```lm2
   image\libspng\spng_set_gama_int(input_ctx input_gamma)
@@ -795,9 +795,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_76554bfab8ea74de).
 
-- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403)
+- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L67958)
 
-  **Форма вызова [`spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L60403):**
+  **Форма вызова [`spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L67958):**
 
   ```lm2
   image\libspng\spng_set_iccp(input_ctx input_iccp)
@@ -809,9 +809,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_4ad1202d5dfc8748).
 
-- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459)
+- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L68014)
 
-  **Форма вызова [`spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L60459):**
+  **Форма вызова [`spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L68014):**
 
   ```lm2
   image\libspng\spng_set_phys(input_ctx input_phys)
@@ -823,9 +823,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_bb795d9db1b20869).
 
-- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508)
+- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L68063)
 
-  **Форма вызова [`spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L60508):**
+  **Форма вызова [`spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L68063):**
 
   ```lm2
   image\libspng\spng_set_sbit(input_ctx input_sbit)
@@ -837,9 +837,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_8f430d3fee5d574c).
 
-- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522)
+- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L68091)
 
-  **Форма вызова [`spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L60522):**
+  **Форма вызова [`spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L68091):**
 
   ```lm2
   image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
@@ -851,9 +851,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_4e4b724b67114884).
 
-- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666)
+- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L68273)
 
-  **Форма вызова [`spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L60666):**
+  **Форма вызова [`spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L68273):**
 
   ```lm2
   image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
@@ -865,9 +865,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_584d1d5b95625ef9).
 
-- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600)
+- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L68155)
 
-  **Форма вызова [`spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L60600):**
+  **Форма вызова [`spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L68155):**
 
   ```lm2
   image\libspng\spng_set_trns(input_ctx input_trns)
@@ -889,11 +889,11 @@
 | `ctx`, `info` | Контекст PNG или описание метаданных, которое читается или изменяется. |
 | `hist`, `exif`, `exif_size`, `time` | Запись метаданных соответствующего PNG-типа: фон, цветность, gamma/ICC, палитра, прозрачность, EXIF или время. Get читает запись, Set передаёт новое значение. |
 
-- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L64436)
+- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L72759)
 
   используйте это, чтобы снова очистить метаданные exif после того, как вы их заполнили
 
-  **Форма вызова [`lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L64436):**
+  **Форма вызова [`lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L72759):**
 
   ```lm2
   image\lodepng\lodepng_clear_exif(input_info)
@@ -905,11 +905,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_8e2df04a927711c7).
 
-- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L64276)
+- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L72229)
 
   заменяет, если существует
 
-  **Форма вызова [`lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L64276):**
+  **Форма вызова [`lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L72229):**
 
   ```lm2
   image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
@@ -921,9 +921,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_a0534406bb2d535b).
 
-- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361)
+- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L67916)
 
-  **Форма вызова [`spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L60361):**
+  **Форма вызова [`spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L67916):**
 
   ```lm2
   image\libspng\spng_get_exif(input_ctx input_exif)
@@ -935,9 +935,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_933bb68d5148cb4a).
 
-- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379)
+- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L67934)
 
-  **Форма вызова [`spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L60379):**
+  **Форма вызова [`spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L67934):**
 
   ```lm2
   image\libspng\spng_get_hist(input_ctx input_hist)
@@ -949,9 +949,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_cd6e764b40429fae).
 
-- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576)
+- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L68131)
 
-  **Форма вызова [`spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L60576):**
+  **Форма вызова [`spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L68131):**
 
   ```lm2
   image\libspng\spng_get_time(input_ctx input_time)
@@ -963,9 +963,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_43883c54941048ea).
 
-- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367)
+- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L67922)
 
-  **Форма вызова [`spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L60367):**
+  **Форма вызова [`spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L67922):**
 
   ```lm2
   image\libspng\spng_set_exif(input_ctx input_exif)
@@ -977,9 +977,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_ef6e8b6578d40e63).
 
-- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385)
+- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L67940)
 
-  **Форма вызова [`spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L60385):**
+  **Форма вызова [`spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L67940):**
 
   ```lm2
   image\libspng\spng_set_hist(input_ctx input_hist)
@@ -991,9 +991,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_432676ad50ad00a4).
 
-- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582)
+- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L68137)
 
-  **Форма вызова [`spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L60582):**
+  **Форма вызова [`spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L68137):**
 
   ```lm2
   image\libspng\spng_set_time(input_ctx input_time)

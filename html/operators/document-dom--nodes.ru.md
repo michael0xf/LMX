@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L24451) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L26473) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 <a id="purpose-nodes"></a>
 ## Узлы и элементы
@@ -26,9 +26,9 @@
 | `list`, `length` | Коллекция, индекс/имя элемента и место для её длины. Classes с n_classes представляет массив имён классов элемента. |
 | `node`, `new_child`, `old_child`, `other`, `ref_child`, `deep` | Узлы вставки, замены и сравнения. Ref_child задаёт место перед существующим ребёнком, deep включает копирование вложенных узлов. |
 
-- [`document\dom\dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L25946)
+- [`document\dom\dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L36152)
 
-  **Форма вызова [`dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L25946):**
+  **Форма вызова [`dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L36152):**
 
   ```lm2
   document\dom\libdom\dom_node_append_child(input_node input_new_child input_result)
@@ -36,13 +36,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368)
+  Источник: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_571e8ede95aa0197).
 
-- [`document\dom\dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L25856)
+- [`document\dom\dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L35801)
 
-  **Форма вызова [`dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L25856):**
+  **Форма вызова [`dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L35801):**
 
   ```lm2
   document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
@@ -50,13 +50,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389)
+  Источник: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b36efe0bf5e2dcb2).
 
-- [`document\dom\dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L25868)
+- [`document\dom\dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L36097)
 
-  **Форма вызова [`dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L25868):**
+  **Форма вызова [`dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L36097):**
 
   ```lm2
   document\dom\libdom\dom_node_get_attributes(input_node input_result)
@@ -64,13 +64,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310)
+  Источник: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1d040cdf9138fd55).
 
-- [`document\dom\dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L26188)
+- [`document\dom\dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L36027)
 
-  **Форма вызова [`dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L26188):**
+  **Форма вызова [`dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L36027):**
 
   ```lm2
   document\dom\libdom\dom_node_get_base(input_node input_result)
@@ -78,13 +78,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458)
+  Источник: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_57e039b328d099c5).
 
-- [`document\dom\dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L25985)
+- [`document\dom\dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L36110)
 
-  **Форма вызова [`dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L25985):**
+  **Форма вызова [`dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L36110):**
 
   ```lm2
   document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
@@ -92,13 +92,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260)
+  Источник: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_080387c3722b13e5).
 
-- [`document\dom\dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L26035)
+- [`document\dom\dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L35904)
 
-  **Форма вызова [`dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L26035):**
+  **Форма вызова [`dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L35904):**
 
   ```lm2
   document\dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
@@ -106,13 +106,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548)
+  Источник: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa8f78be67036c4d).
 
-- [`document\dom\dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L26152)
+- [`document\dom\dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L35982)
 
-  **Форма вызова [`dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L26152):**
+  **Форма вызова [`dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L35982):**
 
   ```lm2
   document\dom\libdom\dom_node_get_first_child(input_node input_result)
@@ -120,13 +120,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:269](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269)
+  Источник: [node.h:269](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0cb5052cd6af8d82).
 
-- [`document\dom\dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L26158)
+- [`document\dom\dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L35990)
 
-  **Форма вызова [`dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L26158):**
+  **Форма вызова [`dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L35990):**
 
   ```lm2
   document\dom\libdom\dom_node_get_last_child(input_node input_result)
@@ -134,13 +134,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279)
+  Источник: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ab493a2295c1daad).
 
-- [`document\dom\dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L26194)
+- [`document\dom\dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L36034)
 
-  **Форма вызова [`dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L26194):**
+  **Форма вызова [`dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L36034):**
 
   ```lm2
   document\dom\libdom\dom_node_get_local_name(input_node input_result)
@@ -148,13 +148,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441)
+  Источник: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1b6d881c26fa5589).
 
-- [`document\dom\dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L26200)
+- [`document\dom\dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L36041)
 
-  **Форма вызова [`dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L26200):**
+  **Форма вызова [`dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L36041):**
 
   ```lm2
   document\dom\libdom\dom_node_get_namespace(input_node input_result)
@@ -162,13 +162,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:417](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417)
+  Источник: [node.h:417](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e71047728b35284c).
 
-- [`document\dom\dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L26164)
+- [`document\dom\dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L35998)
 
-  **Форма вызова [`dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L26164):**
+  **Форма вызова [`dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L35998):**
 
   ```lm2
   document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
@@ -176,15 +176,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300)
+  Источник: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_093a9868c9a72bb2).
 
-- [`document\dom\dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L26207)
+- [`document\dom\dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L36049)
 
   Все остальное виртуально.
 
-  **Форма вызова [`dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L26207):**
+  **Форма вызова [`dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L36049):**
 
   ```lm2
   document\dom\libdom\dom_node_get_node_name(input_node input_result)
@@ -196,9 +196,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_210eafb45f91a1c5).
 
-- [`document\dom\dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L26092)
+- [`document\dom\dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L35814)
 
-  **Форма вызова [`dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L26092):**
+  **Форма вызова [`dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L35814):**
 
   ```lm2
   document\dom\libdom\dom_node_get_node_type(input_node input_result)
@@ -206,13 +206,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241)
+  Источник: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_73715297532b9ccf).
 
-- [`document\dom\dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L26213)
+- [`document\dom\dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L36056)
 
-  **Форма вызова [`dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L26213):**
+  **Форма вызова [`dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L36056):**
 
   ```lm2
   document\dom\libdom\dom_node_get_node_value(input_node input_result)
@@ -220,13 +220,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223)
+  Источник: [node.h:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa3cabe12f7f5788).
 
-- [`document\dom\dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26170)
+- [`document\dom\dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L36006)
 
-  **Форма вызова [`dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26170):**
+  **Форма вызова [`dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L36006):**
 
   ```lm2
   document\dom\libdom\dom_node_get_parent_node(input_node input_result)
@@ -234,13 +234,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250)
+  Источник: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5a25f8615153a5fe).
 
-- [`document\dom\dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L26219)
+- [`document\dom\dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L36063)
 
-  **Форма вызова [`dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L26219):**
+  **Форма вызова [`dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L36063):**
 
   ```lm2
   document\dom\libdom\dom_node_get_prefix(input_node input_result)
@@ -248,13 +248,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:425](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425)
+  Источник: [node.h:425](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1ee5cc551640cbcc).
 
-- [`document\dom\dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L26176)
+- [`document\dom\dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L36014)
 
-  **Форма вызова [`dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L26176):**
+  **Форма вызова [`dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L36014):**
 
   ```lm2
   document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
@@ -262,13 +262,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289)
+  Источник: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f8d9980dde4276ee).
 
-- [`document\dom\dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L26225)
+- [`document\dom\dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L36070)
 
-  **Форма вызова [`dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L26225):**
+  **Форма вызова [`dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L36070):**
 
   ```lm2
   document\dom\libdom\dom_node_get_text_content(input_node input_result)
@@ -276,13 +276,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479)
+  Источник: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b8c3e80beea1d95b).
 
-- [`document\dom\dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L24729)
+- [`document\dom\dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L27547)
 
-  **Форма вызова [`dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L24729):**
+  **Форма вызова [`dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L27547):**
 
   ```lm2
   document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
@@ -290,13 +290,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570)
+  Источник: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0693377e376b43fe).
 
-- [`document\dom\dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L25997)
+- [`document\dom\dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L35961)
 
-  **Форма вызова [`dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L25997):**
+  **Форма вызова [`dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L35961):**
 
   ```lm2
   document\dom\libdom\dom_node_has_attributes(input_node input_result)
@@ -304,13 +304,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449)
+  Источник: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c606949e6cd29336).
 
-- [`document\dom\dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L26003)
+- [`document\dom\dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35968)
 
-  **Форма вызова [`dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L26003):**
+  **Форма вызова [`dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35968):**
 
   ```lm2
   document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
@@ -318,13 +318,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:380](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380)
+  Источник: [node.h:380](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_08e217eec0ca2921).
 
-- [`document\dom\dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L25932)
+- [`document\dom\dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L36207)
 
-  **Форма вызова [`dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L25932):**
+  **Форма вызова [`dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L36207):**
 
   ```lm2
   document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
@@ -332,13 +332,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328)
+  Источник: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_38b714e2c2f613c0).
 
-- [`document\dom\dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L26140)
+- [`document\dom\dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L35919)
 
-  **Форма вызова [`dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L26140):**
+  **Форма вызова [`dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L35919):**
 
   ```lm2
   document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
@@ -346,13 +346,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517)
+  Источник: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6256046e78004e45).
 
-- [`document\dom\dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L25894)
+- [`document\dom\dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L36126)
 
-  **Форма вызова [`dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L25894):**
+  **Форма вызова [`dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L36126):**
 
   ```lm2
   document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
@@ -360,13 +360,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537)
+  Источник: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9d2b6275dd0e2497).
 
-- [`document\dom\dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L25901)
+- [`document\dom\dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L36135)
 
-  **Форма вызова [`dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L25901):**
+  **Форма вызова [`dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L36135):**
 
   ```lm2
   document\dom\libdom\dom_node_is_same(input_node input_other input_result)
@@ -374,13 +374,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497)
+  Источник: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b39dfce6d99f001d).
 
-- [`document\dom\dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L26019)
+- [`document\dom\dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L35887)
 
-  **Форма вызова [`dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L26019):**
+  **Форма вызова [`dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L35887):**
 
   ```lm2
   document\dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
@@ -388,13 +388,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406)
+  Источник: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2c168c97ae03f719).
 
-- [`document\dom\dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L26062)
+- [`document\dom\dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L35948)
 
-  **Форма вызова [`dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L26062):**
+  **Форма вызова [`dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L35948):**
 
   ```lm2
   document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
@@ -402,13 +402,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528)
+  Источник: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a94184cedc083eb4).
 
-- [`document\dom\dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L26049)
+- [`document\dom\dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L35934)
 
-  **Форма вызова [`dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L26049):**
+  **Форма вызова [`dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L35934):**
 
   ```lm2
   document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
@@ -416,13 +416,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508)
+  Источник: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1b974f96c24c5b2f).
 
-- [`document\dom\dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L24545)
+- [`document\dom\dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L36815)
 
-  **Форма вызова [`dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L24545):**
+  **Форма вызова [`dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L36815):**
 
   ```lm2
   document\dom\libdom\dom_node_normalize(input_node)
@@ -430,15 +430,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399)
+  Источник: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2fbd6617412bfa2e).
 
-- [`document\dom\dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L33719)
+- [`document\dom\dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L36675)
 
   method ref/unref определяют
 
-  **Форма вызова [`dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L33719):**
+  **Форма вызова [`dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L36675):**
 
   ```lm2
   document\dom\libdom\dom_node_ref(input_node)
@@ -450,9 +450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_823b3836420dc3d7).
 
-- [`document\dom\dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L25959)
+- [`document\dom\dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L36168)
 
-  **Форма вызова [`dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L25959):**
+  **Форма вызова [`dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L36168):**
 
   ```lm2
   document\dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
@@ -460,13 +460,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356)
+  Источник: [node.h:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_19e327571e16c6d6).
 
-- [`document\dom\dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L25917)
+- [`document\dom\dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L36188)
 
-  **Форма вызова [`dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L25917):**
+  **Форма вызова [`dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L36188):**
 
   ```lm2
   document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
@@ -474,13 +474,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342)
+  Источник: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e02c5e957c94f6c1).
 
-- [`document\dom\dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L26126)
+- [`document\dom\dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L35851)
 
-  **Форма вызова [`dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L26126):**
+  **Форма вызова [`dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L35851):**
 
   ```lm2
   document\dom\libdom\dom_node_set_node_value(input_node input_value)
@@ -488,13 +488,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232)
+  Источник: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_88cb3652d4196b50).
 
-- [`document\dom\dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L26115)
+- [`document\dom\dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L35839)
 
-  **Форма вызова [`dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L26115):**
+  **Форма вызова [`dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L35839):**
 
   ```lm2
   document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
@@ -502,13 +502,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433)
+  Источник: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fdd8d890e9ca551b).
 
-- [`document\dom\dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L26104)
+- [`document\dom\dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L35827)
 
-  **Форма вызова [`dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L26104):**
+  **Форма вызова [`dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L35827):**
 
   ```lm2
   document\dom\libdom\dom_node_set_text_content(input_node input_content)
@@ -516,13 +516,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488)
+  Источник: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_55e6c234f11bfffb).
 
-- [`document\dom\dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L26080)
+- [`document\dom\dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L35870)
 
-  **Форма вызова [`dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L26080):**
+  **Форма вызова [`dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L35870):**
 
   ```lm2
   document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
@@ -530,13 +530,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558)
+  Источник: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_97fea49bd15a7131).
 
-- [`document\dom\dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L33728)
+- [`document\dom\dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L36685)
 
-  **Форма вызова [`dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L33728):**
+  **Форма вызова [`dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L36685):**
 
   ```lm2
   document\dom\libdom\dom_node_try_destroy(input_node)
@@ -544,13 +544,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188)
+  Источник: [node.h:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ade14346b2c68f1a).
 
-- [`document\dom\dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L33736)
+- [`document\dom\dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L36694)
 
-  **Форма вызова [`dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L33736):**
+  **Форма вызова [`dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L36694):**
 
   ```lm2
   document\dom\libdom\dom_node_unref(input_node)
@@ -558,13 +558,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195)
+  Источник: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_38cef618b3afd847).
 
-- [`document\dom\dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26237)
+- [`document\dom\dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L36235)
 
-  **Форма вызова [`dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26237):**
+  **Форма вызова [`dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L36235):**
 
   ```lm2
   document\dom\libdom\dom_nodelist_get_length(input_list input_length)
@@ -576,9 +576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b5511ea8dacd187f).
 
-- [`document\dom\dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L24554)
+- [`document\dom\dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L36824)
 
-  **Форма вызова [`dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L24554):**
+  **Форма вызова [`dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L36824):**
 
   ```lm2
   document\dom\libdom\dom_nodelist_ref(input_list)
@@ -590,9 +590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4acd69265d3223a8).
 
-- [`document\dom\dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L24559)
+- [`document\dom\dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L36829)
 
-  **Форма вызова [`dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L24559):**
+  **Форма вызова [`dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L36829):**
 
   ```lm2
   document\dom\libdom\dom_nodelist_unref(input_list)
@@ -612,9 +612,9 @@
 | `result`, `name`, `namespace`, `localname`, `value`, `qname` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `name`, `map`, `length`, `classes`, `n_classes` | Коллекция, индекс/имя элемента и место для её длины. Classes с n_classes представляет массив имён классов элемента. |
 
-- [`document\dom\dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L24770)
+- [`document\dom\dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L34698)
 
-  **Форма вызова [`dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L24770):**
+  **Форма вызова [`dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L34698):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
@@ -622,13 +622,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L86)
+  Источник: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L86) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0c3e374991e68880).
 
-- [`document\dom\dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L25570)
+- [`document\dom\dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L35466)
 
-  **Форма вызова [`dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L25570):**
+  **Форма вызова [`dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L35466):**
 
   ```lm2
   document\dom\libdom\dom_element_get_attribute(input_element input_name input_value)
@@ -636,13 +636,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110)
+  Источник: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_63b27f49a256f409).
 
-- [`document\dom\dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25469)
+- [`document\dom\dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35481)
 
-  **Форма вызова [`dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25469):**
+  **Форма вызова [`dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35481):**
 
   ```lm2
   document\dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
@@ -650,13 +650,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139)
+  Источник: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_506af204a507df65).
 
-- [`document\dom\dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L25513)
+- [`document\dom\dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L35419)
 
-  **Форма вызова [`dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L25513):**
+  **Форма вызова [`dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L35419):**
 
   ```lm2
   document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
@@ -664,13 +664,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224)
+  Источник: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a779cd9203e83f6d).
 
-- [`document\dom\dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25455)
+- [`document\dom\dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35402)
 
-  **Форма вызова [`dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25455):**
+  **Форма вызова [`dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35402):**
 
   ```lm2
   document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
@@ -678,13 +678,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186)
+  Источник: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bb9371a2e72ae775).
 
-- [`document\dom\dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L25658)
+- [`document\dom\dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L35539)
 
-  **Форма вызова [`dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L25658):**
+  **Форма вызова [`dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L35539):**
 
   ```lm2
   document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
@@ -692,13 +692,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L327)
+  Источник: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L327) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_97674c07cd1f7721).
 
-- [`document\dom\dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L25439)
+- [`document\dom\dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L35496)
 
-  **Форма вызова [`dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L25439):**
+  **Форма вызова [`dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L35496):**
 
   ```lm2
   document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
@@ -706,13 +706,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174)
+  Источник: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e7d4e7f1bedd051d).
 
-- [`document\dom\dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L25602)
+- [`document\dom\dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L35436)
 
-  **Форма вызова [`dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L25602):**
+  **Форма вызова [`dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L35436):**
 
   ```lm2
   document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
@@ -720,13 +720,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249)
+  Источник: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_178471c2c100863d).
 
-- [`document\dom\dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L25425)
+- [`document\dom\dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L35552)
 
-  **Форма вызова [`dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L25425):**
+  **Форма вызова [`dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L35552):**
 
   ```lm2
   document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
@@ -734,13 +734,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L282)
+  Источник: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L282) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_55fff20364cef41d).
 
-- [`document\dom\dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L25670)
+- [`document\dom\dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L35524)
 
-  **Форма вызова [`dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L25670):**
+  **Форма вызова [`dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L35524):**
 
   ```lm2
   document\dom\libdom\dom_element_get_tag_name(input_element input_name)
@@ -748,13 +748,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L101)
+  Источник: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L101) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f891be09c8fdb3a9).
 
-- [`document\dom\dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L25497)
+- [`document\dom\dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L35451)
 
-  **Форма вызова [`dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L25497):**
+  **Форма вызова [`dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L35451):**
 
   ```lm2
   document\dom\libdom\dom_element_has_attribute(input_element input_name input_result)
@@ -762,13 +762,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261)
+  Источник: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1e133bc47d52fd59).
 
-- [`document\dom\dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25586)
+- [`document\dom\dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35385)
 
-  **Форма вызова [`dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25586):**
+  **Форма вызова [`dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35385):**
 
   ```lm2
   document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
@@ -776,13 +776,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271)
+  Источник: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2a1592bf093689cb).
 
-- [`document\dom\dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L25483)
+- [`document\dom\dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L35511)
 
-  **Форма вызова [`dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L25483):**
+  **Форма вызова [`dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L35511):**
 
   ```lm2
   document\dom\libdom\dom_element_has_class(input_element input_name input_match)
@@ -790,17 +790,17 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L338)
+  Источник: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L338) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d6bc549fae862c4b).
 
-- [`document\dom\dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L26511)
+- [`document\dom\dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L27678)
 
   function для реализации некоторых callback выбора libcss. Обратите внимание, что они не принимают ссылку на возвращаемый элемент, поэтому они называются UNSAFE, если вам требуется, чтобы возвращаемый элемент продолжал существовать после следующего раза, когда DOM получит возможность измениться.
 
   **Результат:** DOM_NO_ERR.
 
-  **Форма вызова [`dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L26511):**
+  **Форма вызова [`dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L27678):**
 
   ```lm2
   document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
@@ -812,13 +812,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fab0ecfb28b3dca3).
 
-- [`document\dom\dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26526)
+- [`document\dom\dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L27693)
 
   Получить именованный родительский узел
 
   **Результат:** DOM_NO_ERR.
 
-  **Форма вызова [`dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26526):**
+  **Форма вызова [`dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L27693):**
 
   ```lm2
   document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
@@ -830,13 +830,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_777111b93bb54270).
 
-- [`document\dom\dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26540)
+- [`document\dom\dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L27707)
 
   Получить именованный родительский узел
 
   **Результат:** DOM_NO_ERR.
 
-  **Форма вызова [`dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26540):**
+  **Форма вызова [`dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L27707):**
 
   ```lm2
   document\dom\libdom\dom_element_parent_node(input_element input_parent)
@@ -848,9 +848,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_33c5b23bb0129325).
 
-- [`document\dom\dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L25614)
+- [`document\dom\dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L35290)
 
-  **Форма вызова [`dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L25614):**
+  **Форма вызова [`dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L35290):**
 
   ```lm2
   document\dom\libdom\dom_element_remove_attribute(input_element input_name)
@@ -858,13 +858,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130)
+  Источник: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7ad16409dcfd34ee).
 
-- [`document\dom\dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25399)
+- [`document\dom\dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35582)
 
-  **Форма вызова [`dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25399):**
+  **Форма вызова [`dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35582):**
 
   ```lm2
   document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
@@ -872,13 +872,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L161)
+  Источник: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L161) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_77a855e42aa6513a).
 
-- [`document\dom\dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25556)
+- [`document\dom\dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35334)
 
-  **Форма вызова [`dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25556):**
+  **Форма вызова [`dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35334):**
 
   ```lm2
   document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
@@ -886,13 +886,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211)
+  Источник: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4610e6cd31d21006).
 
-- [`document\dom\dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L25543)
+- [`document\dom\dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L35320)
 
-  **Форма вызова [`dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L25543):**
+  **Форма вызова [`dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L35320):**
 
   ```lm2
   document\dom\libdom\dom_element_set_attribute(input_element input_name input_value)
@@ -900,13 +900,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120)
+  Источник: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0d065530cba1f768).
 
-- [`document\dom\dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25406)
+- [`document\dom\dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35590)
 
-  **Форма вызова [`dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25406):**
+  **Форма вызова [`dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35590):**
 
   ```lm2
   document\dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
@@ -914,13 +914,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L150)
+  Источник: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L150) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b4802ee0d0c1a0a1).
 
-- [`document\dom\dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L25413)
+- [`document\dom\dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L35598)
 
-  **Форма вызова [`dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L25413):**
+  **Форма вызова [`dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L35598):**
 
   ```lm2
   document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
@@ -928,13 +928,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L237)
+  Источник: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L237) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d754cc492c3e88c7).
 
-- [`document\dom\dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25644)
+- [`document\dom\dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35368)
 
-  **Форма вызова [`dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25644):**
+  **Форма вызова [`dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35368):**
 
   ```lm2
   document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
@@ -942,13 +942,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198)
+  Источник: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d1b23f59e8844280).
 
-- [`document\dom\dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L25628)
+- [`document\dom\dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L35305)
 
-  **Форма вызова [`dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L25628):**
+  **Форма вызова [`dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L35305):**
 
   ```lm2
   document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
@@ -956,13 +956,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292)
+  Источник: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_85765c2336835ef0).
 
-- [`document\dom\dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25385)
+- [`document\dom\dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35567)
 
-  **Форма вызова [`dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L25385):**
+  **Форма вызова [`dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L35567):**
 
   ```lm2
   document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
@@ -970,13 +970,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L315)
+  Источник: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L315) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_be09fde8d9fc661d).
 
-- [`document\dom\dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25529)
+- [`document\dom\dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35351)
 
-  **Форма вызова [`dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L25529):**
+  **Форма вызова [`dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L35351):**
 
   ```lm2
   document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
@@ -984,13 +984,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303)
+  Источник: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_31ec81eed244b2f3).
 
-- [`document\dom\dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L25842)
+- [`document\dom\dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L35785)
 
-  **Форма вызова [`dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L25842):**
+  **Форма вызова [`dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L35785):**
 
   ```lm2
   document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
@@ -1002,9 +1002,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a47c62e8957481e9).
 
-- [`document\dom\dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L24530)
+- [`document\dom\dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L36799)
 
-  **Форма вызова [`dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L24530):**
+  **Форма вызова [`dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L36799):**
 
   ```lm2
   document\dom\libdom\dom_namednodemap_ref(input_map)
@@ -1016,9 +1016,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_67b8bb3e99d85297).
 
-- [`document\dom\dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L24535)
+- [`document\dom\dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L36804)
 
-  **Форма вызова [`dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L24535):**
+  **Форма вызова [`dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L36804):**
 
   ```lm2
   document\dom\libdom\dom_namednodemap_unref(input_map)
@@ -1038,9 +1038,9 @@
 | `data`, `result`, `text`, `content` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `offset`, `count`, `length` | Позиция и число символов в character data. При insert/delete/replace выбирают участок текста; length получает текущую длину. |
 
-- [`document\dom\dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L24914)
+- [`document\dom\dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L34722)
 
-  **Форма вызова [`dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L24914):**
+  **Форма вызова [`dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L34722):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
@@ -1052,9 +1052,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1d6d073720039507).
 
-- [`document\dom\dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L24860)
+- [`document\dom\dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L34780)
 
-  **Форма вызова [`dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L24860):**
+  **Форма вызова [`dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L34780):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
@@ -1066,9 +1066,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_94f5e5c5ccb9a247).
 
-- [`document\dom\dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L24902)
+- [`document\dom\dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L34752)
 
-  **Форма вызова [`dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L24902):**
+  **Форма вызова [`dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L34752):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
@@ -1080,9 +1080,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0af4432eb7753e86).
 
-- [`document\dom\dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L24932)
+- [`document\dom\dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L34740)
 
-  **Форма вызова [`dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L24932):**
+  **Форма вызова [`dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L34740):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
@@ -1094,9 +1094,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1194f2b573e84593).
 
-- [`document\dom\dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L24890)
+- [`document\dom\dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L34766)
 
-  **Форма вызова [`dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L24890):**
+  **Форма вызова [`dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L34766):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
@@ -1108,9 +1108,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d64ac7982c61ce89).
 
-- [`document\dom\dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L24876)
+- [`document\dom\dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L34796)
 
-  **Форма вызова [`dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L24876):**
+  **Форма вызова [`dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L34796):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
@@ -1122,9 +1122,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4f46d35ec78ba941).
 
-- [`document\dom\dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L24920)
+- [`document\dom\dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L34728)
 
-  **Форма вызова [`dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L24920):**
+  **Форма вызова [`dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L34728):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
@@ -1136,9 +1136,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2e0c709e54be2d98).
 
-- [`document\dom\dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L24846)
+- [`document\dom\dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L34812)
 
-  **Форма вызова [`dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L24846):**
+  **Форма вызова [`dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L34812):**
 
   ```lm2
   document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
@@ -1150,9 +1150,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5678a36a5da6eeb7).
 
-- [`document\dom\dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L26263)
+- [`document\dom\dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L36261)
 
-  **Форма вызова [`dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L26263):**
+  **Форма вызова [`dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L36261):**
 
   ```lm2
   document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
@@ -1164,9 +1164,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3f378121215aeb05).
 
-- [`document\dom\dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L26289)
+- [`document\dom\dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L36273)
 
-  **Форма вызова [`dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L26289):**
+  **Форма вызова [`dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L36273):**
 
   ```lm2
   document\dom\libdom\dom_text_get_whole_text(input_text input_result)
@@ -1178,9 +1178,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7c86af1b45672283).
 
-- [`document\dom\dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L26277)
+- [`document\dom\dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L36249)
 
-  **Форма вызова [`dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L26277):**
+  **Форма вызова [`dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L36249):**
 
   ```lm2
   document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
@@ -1192,9 +1192,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a8d42cd875f5abd9).
 
-- [`document\dom\dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L26251)
+- [`document\dom\dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L36287)
 
-  **Форма вызова [`dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L26251):**
+  **Форма вызова [`dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L36287):**
 
   ```lm2
   document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
@@ -1214,9 +1214,9 @@
 | `value` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `align`, `compact`, `size`, `width`, `type`, `color`, `face`, `height` | Свойства конкретного HTML-элемента; get читает, set меняет их. При обходе root/mask задают корень и набор узлов, cb/pw — обработчик и его состояние. |
 
-- [`document\dom\dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L27416)
+- [`document\dom\dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28570)
 
-  **Форма вызова [`dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L27416):**
+  **Форма вызова [`dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28570):**
 
   ```lm2
   document\dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
@@ -1228,9 +1228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0edc7dc2d3bcf1a1).
 
-- [`document\dom\dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L27427)
+- [`document\dom\dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28581)
 
-  **Форма вызова [`dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L27427):**
+  **Форма вызова [`dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28581):**
 
   ```lm2
   document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
@@ -1242,11 +1242,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_07d69b9359414724).
 
-- [`document\dom\dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L27404)
+- [`document\dom\dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28558)
 
   Получить свойство ширины
 
-  **Форма вызова [`dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L27404):**
+  **Форма вызова [`dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28558):**
 
   ```lm2
   document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
@@ -1258,9 +1258,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4bb710229128f42f).
 
-- [`document\dom\dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L27380)
+- [`document\dom\dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28534)
 
-  **Форма вызова [`dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L27380):**
+  **Форма вызова [`dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28534):**
 
   ```lm2
   document\dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
@@ -1272,9 +1272,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0a9aa90cf2bd5587).
 
-- [`document\dom\dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L27391)
+- [`document\dom\dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28545)
 
-  **Форма вызова [`dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L27391):**
+  **Форма вызова [`dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28545):**
 
   ```lm2
   document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
@@ -1286,11 +1286,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_74f486afd300f24d).
 
-- [`document\dom\dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L27368)
+- [`document\dom\dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28594)
 
   Установите свойство ширины
 
-  **Форма вызова [`dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L27368):**
+  **Форма вызова [`dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28594):**
 
   ```lm2
   document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
@@ -1302,9 +1302,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4f78f3014bcacf6b).
 
-- [`document\dom\dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L27585)
+- [`document\dom\dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L28752)
 
-  **Форма вызова [`dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L27585):**
+  **Форма вызова [`dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L28752):**
 
   ```lm2
   document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
@@ -1316,9 +1316,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_52f2fff9419da087).
 
-- [`document\dom\dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L27573)
+- [`document\dom\dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L28740)
 
-  **Форма вызова [`dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L27573):**
+  **Форма вызова [`dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L28740):**
 
   ```lm2
   document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
@@ -1330,9 +1330,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a59a8367e7a42c29).
 
-- [`document\dom\dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27763)
+- [`document\dom\dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L28930)
 
-  **Форма вызова [`dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27763):**
+  **Форма вызова [`dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L28930):**
 
   ```lm2
   document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
@@ -1344,11 +1344,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7506bc762961fdf0).
 
-- [`document\dom\dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27775)
+- [`document\dom\dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28942)
 
   API function
 
-  **Форма вызова [`dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27775):**
+  **Форма вызова [`dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28942):**
 
   ```lm2
   document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
@@ -1360,9 +1360,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3bdd9f33eab8b617).
 
-- [`document\dom\dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27740)
+- [`document\dom\dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L28907)
 
-  **Форма вызова [`dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27740):**
+  **Форма вызова [`dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L28907):**
 
   ```lm2
   document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
@@ -1374,9 +1374,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_43cb1eeaa0103340).
 
-- [`document\dom\dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27751)
+- [`document\dom\dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28918)
 
-  **Форма вызова [`dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27751):**
+  **Форма вызова [`dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28918):**
 
   ```lm2
   document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
@@ -1388,13 +1388,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1262434212fc57ac).
 
-- [`document\dom\dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L27849)
+- [`document\dom\dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L29016)
 
   Получите компактное свойство
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L27849):**
+  **Форма вызова [`dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L29016):**
 
   ```lm2
   document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
@@ -1406,13 +1406,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_30bb81c92eebf48d).
 
-- [`document\dom\dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L27835)
+- [`document\dom\dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L29002)
 
   Установите свойство компактности
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L27835):**
+  **Форма вызова [`dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L29002):**
 
   ```lm2
   document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
@@ -1424,9 +1424,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0541ef510d5f5a79).
 
-- [`document\dom\dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27873)
+- [`document\dom\dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29040)
 
-  **Форма вызова [`dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27873):**
+  **Форма вызова [`dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29040):**
 
   ```lm2
   document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
@@ -1438,9 +1438,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1034ffc9327b81f8).
 
-- [`document\dom\dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27861)
+- [`document\dom\dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29028)
 
-  **Форма вызова [`dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27861):**
+  **Форма вызова [`dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29028):**
 
   ```lm2
   document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
@@ -1452,13 +1452,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8b573cc7c1b2bf65).
 
-- [`document\dom\dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L27901)
+- [`document\dom\dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L29068)
 
   Получите компактное свойство
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L27901):**
+  **Форма вызова [`dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L29068):**
 
   ```lm2
   document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
@@ -1470,13 +1470,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7734260b7dfbc7c7).
 
-- [`document\dom\dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L27887)
+- [`document\dom\dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L29054)
 
   Установите свойство компактности
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L27887):**
+  **Форма вызова [`dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L29054):**
 
   ```lm2
   document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
@@ -1488,9 +1488,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0571ac96515a62ae).
 
-- [`document\dom\dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28131)
+- [`document\dom\dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L29298)
 
-  **Форма вызова [`dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28131):**
+  **Форма вызова [`dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L29298):**
 
   ```lm2
   document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
@@ -1502,9 +1502,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ccd0616aff9f3258).
 
-- [`document\dom\dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28142)
+- [`document\dom\dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L29309)
 
-  **Форма вызова [`dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28142):**
+  **Форма вызова [`dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L29309):**
 
   ```lm2
   document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
@@ -1516,9 +1516,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5d14c0149a7e3d9b).
 
-- [`document\dom\dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28153)
+- [`document\dom\dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29320)
 
-  **Форма вызова [`dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28153):**
+  **Форма вызова [`dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29320):**
 
   ```lm2
   document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
@@ -1530,9 +1530,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c6615621f33c405b).
 
-- [`document\dom\dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28097)
+- [`document\dom\dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L29264)
 
-  **Форма вызова [`dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28097):**
+  **Форма вызова [`dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L29264):**
 
   ```lm2
   document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
@@ -1544,9 +1544,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e47ac0d09da1a4d7).
 
-- [`document\dom\dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28108)
+- [`document\dom\dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L29275)
 
-  **Форма вызова [`dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28108):**
+  **Форма вызова [`dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L29275):**
 
   ```lm2
   document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
@@ -1558,9 +1558,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e8f7589cf5ffd6df).
 
-- [`document\dom\dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28119)
+- [`document\dom\dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29286)
 
-  **Форма вызова [`dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28119):**
+  **Форма вызова [`dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29286):**
 
   ```lm2
   document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
@@ -1572,9 +1572,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d3a50cd451e126ca).
 
-- [`document\dom\dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28559)
+- [`document\dom\dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29727)
 
-  **Форма вызова [`dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28559):**
+  **Форма вызова [`dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29727):**
 
   ```lm2
   document\dom\libdom\dom_html_heading_element_get_align(input_element input_align)
@@ -1586,9 +1586,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2d1656782be4e8c1).
 
-- [`document\dom\dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28547)
+- [`document\dom\dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29715)
 
-  **Форма вызова [`dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28547):**
+  **Форма вызова [`dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29715):**
 
   ```lm2
   document\dom\libdom\dom_html_heading_element_set_align(input_element input_align)
@@ -1600,9 +1600,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3a7a6024aa0629e6).
 
-- [`document\dom\dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28644)
+- [`document\dom\dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29812)
 
-  **Форма вызова [`dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28644):**
+  **Форма вызова [`dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29812):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
@@ -1614,13 +1614,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1abaed40a53ea318).
 
-- [`document\dom\dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28587)
+- [`document\dom\dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L29789)
 
   Получите свойство no_shade.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28587):**
+  **Форма вызова [`dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L29789):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
@@ -1632,9 +1632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2bff823caddce32d).
 
-- [`document\dom\dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28655)
+- [`document\dom\dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29823)
 
-  **Форма вызова [`dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28655):**
+  **Форма вызова [`dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29823):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
@@ -1646,9 +1646,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ec9ee0c6585beed3).
 
-- [`document\dom\dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28633)
+- [`document\dom\dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29801)
 
-  **Форма вызова [`dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28633):**
+  **Форма вызова [`dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29801):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
@@ -1660,9 +1660,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_12ea7eb98d1cfbc2).
 
-- [`document\dom\dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28621)
+- [`document\dom\dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29775)
 
-  **Форма вызова [`dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28621):**
+  **Форма вызова [`dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29775):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
@@ -1674,13 +1674,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6f954e5e74ae7a70).
 
-- [`document\dom\dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28573)
+- [`document\dom\dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L29741)
 
   Установите свойство no_shade.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28573):**
+  **Форма вызова [`dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L29741):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
@@ -1692,9 +1692,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c9827d1b750fce76).
 
-- [`document\dom\dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28599)
+- [`document\dom\dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29753)
 
-  **Форма вызова [`dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28599):**
+  **Форма вызова [`dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29753):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
@@ -1706,9 +1706,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6b2d5728f392a516).
 
-- [`document\dom\dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28610)
+- [`document\dom\dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29764)
 
-  **Форма вызова [`dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28610):**
+  **Форма вызова [`dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29764):**
 
   ```lm2
   document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
@@ -1720,9 +1720,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a84edb39711baccc).
 
-- [`document\dom\dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L29606)
+- [`document\dom\dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L30760)
 
-  **Форма вызова [`dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L29606):**
+  **Форма вызова [`dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L30760):**
 
   ```lm2
   document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
@@ -1734,9 +1734,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9293c2578e0adf88).
 
-- [`document\dom\dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L29594)
+- [`document\dom\dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L30748)
 
-  **Форма вызова [`dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L29594):**
+  **Форма вызова [`dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L30748):**
 
   ```lm2
   document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
@@ -1748,9 +1748,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f2f515a745ad74de).
 
-- [`document\dom\dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29715)
+- [`document\dom\dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30883)
 
-  **Форма вызова [`dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29715):**
+  **Форма вызова [`dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30883):**
 
   ```lm2
   document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
@@ -1762,9 +1762,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b409000bba9f9df5).
 
-- [`document\dom\dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29726)
+- [`document\dom\dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30894)
 
-  **Форма вызова [`dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29726):**
+  **Форма вызова [`dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30894):**
 
   ```lm2
   document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
@@ -1776,9 +1776,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e46ffbce9863e02a).
 
-- [`document\dom\dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29689)
+- [`document\dom\dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L30857)
 
-  **Форма вызова [`dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29689):**
+  **Форма вызова [`dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L30857):**
 
   ```lm2
   document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
@@ -1790,9 +1790,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_70b2d557b411a381).
 
-- [`document\dom\dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29678)
+- [`document\dom\dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30846)
 
-  **Форма вызова [`dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29678):**
+  **Форма вызова [`dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30846):**
 
   ```lm2
   document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
@@ -1804,9 +1804,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_36d3b3942eee1b96).
 
-- [`document\dom\dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29776)
+- [`document\dom\dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30944)
 
-  **Форма вызова [`dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29776):**
+  **Форма вызова [`dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30944):**
 
   ```lm2
   document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
@@ -1818,11 +1818,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bb6078bd07e44dbf).
 
-- [`document\dom\dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29752)
+- [`document\dom\dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30920)
 
   Получить значение свойства
 
-  **Форма вызова [`dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29752):**
+  **Форма вызова [`dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30920):**
 
   ```lm2
   document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
@@ -1834,9 +1834,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0521480ab0582fd7).
 
-- [`document\dom\dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L29764)
+- [`document\dom\dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30932)
 
-  **Форма вызова [`dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L29764):**
+  **Форма вызова [`dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30932):**
 
   ```lm2
   document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
@@ -1848,11 +1848,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2cab307926b1f108).
 
-- [`document\dom\dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29739)
+- [`document\dom\dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30907)
 
   Установите значение свойства
 
-  **Форма вызова [`dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29739):**
+  **Форма вызова [`dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30907):**
 
   ```lm2
   document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
@@ -1864,13 +1864,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0c1556691d23648a).
 
-- [`document\dom\dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30048)
+- [`document\dom\dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L31216)
 
   Получите компактное свойство
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30048):**
+  **Форма вызова [`dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L31216):**
 
   ```lm2
   document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
@@ -1882,13 +1882,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_31025f73f526ada3).
 
-- [`document\dom\dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30034)
+- [`document\dom\dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L31202)
 
   Установите свойство компактности
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30034):**
+  **Форма вызова [`dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L31202):**
 
   ```lm2
   document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
@@ -1900,9 +1900,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6b3e802bbe7b39a0).
 
-- [`document\dom\dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L30173)
+- [`document\dom\dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31341)
 
-  **Форма вызова [`dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L30173):**
+  **Форма вызова [`dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31341):**
 
   ```lm2
   document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
@@ -1914,9 +1914,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_83bb31acadd4ec2f).
 
-- [`document\dom\dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L30184)
+- [`document\dom\dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L31352)
 
-  **Форма вызова [`dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L30184):**
+  **Форма вызова [`dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L31352):**
 
   ```lm2
   document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
@@ -1928,9 +1928,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e19d3891d29e9588).
 
-- [`document\dom\dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L30150)
+- [`document\dom\dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31318)
 
-  **Форма вызова [`dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L30150):**
+  **Форма вызова [`dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31318):**
 
   ```lm2
   document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
@@ -1942,9 +1942,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b25532eca33301d4).
 
-- [`document\dom\dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L30161)
+- [`document\dom\dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L31329)
 
-  **Форма вызова [`dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L30161):**
+  **Форма вызова [`dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L31329):**
 
   ```lm2
   document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
@@ -1956,11 +1956,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c34e5c5b5f949d95).
 
-- [`document\dom\dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30627)
+- [`document\dom\dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L31821)
 
   Получите компактное свойство
 
-  **Форма вызова [`dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30627):**
+  **Форма вызова [`dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L31821):**
 
   ```lm2
   document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
@@ -1972,11 +1972,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_627845216757a3d8).
 
-- [`document\dom\dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L30640)
+- [`document\dom\dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L31796)
 
   Начало Недвижимость
 
-  **Форма вызова [`dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L30640):**
+  **Форма вызова [`dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L31796):**
 
   ```lm2
   document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
@@ -1988,9 +1988,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_23a36ed829811be4).
 
-- [`document\dom\dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30664)
+- [`document\dom\dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31833)
 
-  **Форма вызова [`dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30664):**
+  **Форма вызова [`dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31833):**
 
   ```lm2
   document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
@@ -2002,11 +2002,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_84c97fa240693846).
 
-- [`document\dom\dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30601)
+- [`document\dom\dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L31783)
 
   Установите компактное свойство
 
-  **Форма вызова [`dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30601):**
+  **Форма вызова [`dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L31783):**
 
   ```lm2
   document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
@@ -2018,11 +2018,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8608881e7ec0779b).
 
-- [`document\dom\dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L30614)
+- [`document\dom\dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L31770)
 
   Установите начальное свойство
 
-  **Форма вызова [`dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L30614):**
+  **Форма вызова [`dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L31770):**
 
   ```lm2
   document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
@@ -2034,9 +2034,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8edcbe65c25e0f9e).
 
-- [`document\dom\dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30652)
+- [`document\dom\dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31808)
 
-  **Форма вызова [`dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30652):**
+  **Форма вызова [`dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31808):**
 
   ```lm2
   document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
@@ -2048,13 +2048,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_56028b3332958680).
 
-- [`document\dom\dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30692)
+- [`document\dom\dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31873)
 
   Получить инвалидное имущество
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30692):**
+  **Форма вызова [`dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31873):**
 
   ```lm2
   document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
@@ -2066,9 +2066,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2809e42120f79bc3).
 
-- [`document\dom\dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30716)
+- [`document\dom\dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31885)
 
-  **Форма вызова [`dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30716):**
+  **Форма вызова [`dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31885):**
 
   ```lm2
   document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
@@ -2080,13 +2080,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4d80d1b6826934ae).
 
-- [`document\dom\dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30678)
+- [`document\dom\dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31847)
 
   Установить отключенное свойство
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30678):**
+  **Форма вызова [`dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31847):**
 
   ```lm2
   document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
@@ -2098,9 +2098,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_711d37fbaef524e9).
 
-- [`document\dom\dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30704)
+- [`document\dom\dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31859)
 
-  **Форма вызова [`dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30704):**
+  **Форма вызова [`dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31859):**
 
   ```lm2
   document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
@@ -2112,9 +2112,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0900db0ebfb5e66d).
 
-- [`document\dom\dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30974)
+- [`document\dom\dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32143)
 
-  **Форма вызова [`dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30974):**
+  **Форма вызова [`dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32143):**
 
   ```lm2
   document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
@@ -2126,9 +2126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d331d9a9e74d1387).
 
-- [`document\dom\dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30962)
+- [`document\dom\dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32131)
 
-  **Форма вызова [`dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30962):**
+  **Форма вызова [`dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32131):**
 
   ```lm2
   document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
@@ -2140,11 +2140,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_24853993c2922203).
 
-- [`document\dom\dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L31090)
+- [`document\dom\dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32259)
 
   Получить свойство ширины
 
-  **Форма вызова [`dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L31090):**
+  **Форма вызова [`dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32259):**
 
   ```lm2
   document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
@@ -2156,11 +2156,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_59e9bc499e30e9f1).
 
-- [`document\dom\dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31077)
+- [`document\dom\dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32246)
 
   Установите свойство ширины
 
-  **Форма вызова [`dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31077):**
+  **Форма вызова [`dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32246):**
 
   ```lm2
   document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
@@ -2172,9 +2172,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8e8e71714324d2a8).
 
-- [`document\dom\dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31114)
+- [`document\dom\dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L32283)
 
-  **Форма вызова [`dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31114):**
+  **Форма вызова [`dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L32283):**
 
   ```lm2
   document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
@@ -2186,9 +2186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bf03b70c1c4007fe).
 
-- [`document\dom\dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31102)
+- [`document\dom\dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L32271)
 
-  **Форма вызова [`dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31102):**
+  **Форма вызова [`dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L32271):**
 
   ```lm2
   document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
@@ -2200,11 +2200,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2e34944334faae38).
 
-- [`document\dom\dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L33175)
+- [`document\dom\dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L34356)
 
   Получите компактное свойство
 
-  **Форма вызова [`dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L33175):**
+  **Форма вызова [`dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L34356):**
 
   ```lm2
   document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
@@ -2216,9 +2216,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5a21269799c0bc0f).
 
-- [`document\dom\dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33199)
+- [`document\dom\dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L34368)
 
-  **Форма вызова [`dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33199):**
+  **Форма вызова [`dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L34368):**
 
   ```lm2
   document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
@@ -2230,11 +2230,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0b4dad24fbf5bdd1).
 
-- [`document\dom\dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L33162)
+- [`document\dom\dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L34331)
 
   Установите компактное свойство
 
-  **Форма вызова [`dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L33162):**
+  **Форма вызова [`dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L34331):**
 
   ```lm2
   document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
@@ -2246,9 +2246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_421dbc6c33a34347).
 
-- [`document\dom\dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L33187)
+- [`document\dom\dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L34343)
 
-  **Форма вызова [`dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L33187):**
+  **Форма вызова [`dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L34343):**
 
   ```lm2
   document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
@@ -2260,13 +2260,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_99a536cc6e6a2cc9).
 
-- [`document\dom\libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L24607)
+- [`document\dom\libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L27482)
 
   Пройдите по поддереву DOM.
 
   **Результат:** false для досрочного прекращения ходьбы, в противном случае — true.
 
-  **Форма вызова [`libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L24607):**
+  **Форма вызова [`libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L27482):**
 
   ```lm2
   document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)

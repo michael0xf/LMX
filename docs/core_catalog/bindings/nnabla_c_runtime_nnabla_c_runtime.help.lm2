@@ -4,6 +4,7 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
     []char: component "nnabla_c_runtime:nnabla_c_runtime"
     []char: revision "2026-12-06"
     []char: adapterFile "ml.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/nnabla_c_runtime_nnabla_c_runtime.lmx"
     []char: methodGuide "help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba13fbc7a4db6d45"
     Brief:
@@ -13,8 +14,8 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
         []char: nativeSymbol "rt_nnb_version"
         []char: cDeclaration "const int rt_nnb_version ( void )"
         []char: nativeResult "const int"
-        []char: resultModel "c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f"
-        []char: adapterResult "c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f"
+        []char: resultModel "const_int"
+        []char: adapterResult "const_int"
         []char: version "v1.38.0 (release tag); shipped NNabla header 1.34.0.dev1; C runtime 1.2.0.dev1_c1; NNB 2–3; compiled API level 44"
         []char: license "Apache-2.0"
         []char: nativeAvailability "selected_cpu_symbol_observed"
@@ -43,7 +44,7 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
     ---
     Examples:
         usage:
-            return: c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f
+            return: const_int
             run:
                 return: ml\nnabla\rt_nnb_version()
     ---
@@ -57,7 +58,7 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
         behavior:
             return: int
             check:
-                c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f: actual00 C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
+                const_int: actual00 C99Help_nnabla_c_runtime_nnabla_c_runtime\Examples\usage\run()
                 if: actual00 != (3)
                     return: 0
                 return: 1

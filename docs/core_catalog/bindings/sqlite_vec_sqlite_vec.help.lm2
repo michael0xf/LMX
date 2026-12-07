@@ -4,6 +4,7 @@ C99Help_sqlite_vec_sqlite_vec:
     []char: component "sqlite_vec:sqlite_vec"
     []char: revision "2026-12-06"
     []char: adapterFile "db.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/sqlite_vec_sqlite_vec.lmx"
     []char: methodGuide "help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f"
     Brief:
@@ -50,13 +51,13 @@ C99Help_sqlite_vec_sqlite_vec:
             []char: meaning "The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE_CORE static-link profile."
     ---
     Contracts:
-        ObserveVecDistanceL2SQLResult :: (@c.sqlite3: input0; @@char: input1; c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: input2; int: nativeResult; return: double)
+        ObserveVecDistanceL2SQLResult :: (@db\sql\vector\sqlite_vec\sqlite3: input0; @@char: input1; @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: input2; int: nativeResult; return: double)
     ---
     Examples:
         usage:
-            @c.sqlite3: db
+            @db\sql\vector\sqlite_vec\sqlite3: db
             @@char: pzErrMsg
-            c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
+            @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: pApi
             return: int
             run:
                 return: db\sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
@@ -74,17 +75,17 @@ C99Help_sqlite_vec_sqlite_vec:
             []char: resultType "double"
             []char: expected "5.0"
         behavior:
-            @c.sqlite3: db
+            @db\sql\vector\sqlite_vec\sqlite3: db
             @@char: pzErrMsg
-            c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
+            @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: pApi
             @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: observeVecDistanceL2SQLResult
             return: int
             check:
                 throws: copy(@observeVecDistanceL2SQLResult\throws)
                 @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: savedVecDistanceL2SQLResult observeVecDistanceL2SQLResult
-                @c.sqlite3: input00_00 db
+                @db\sql\vector\sqlite_vec\sqlite3: input00_00 db
                 @@char: input00_01 pzErrMsg
-                c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: input00_02 pApi
+                @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: input00_02 pApi
                 int: actual00 C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0

@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
 | `n` | `int` | [in] the dimension of the space. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the center of the ball. |
+| `center` | `double_array_parameter` | [in] the center of the ball. |
 | `r` | `double` | [in] the radius of the ball. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_f1_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
@@ -24,7 +26,7 @@ double lmx_stroud_ball_f1_nd ( double func ( int n , double x [ ] ) , int n , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_f1_nd`](../math.lm2#L5760):**
+**Call shape [`lmx_stroud_ball_f1_nd`](../math.lm2#L6386):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
@@ -42,10 +44,12 @@ Source: [lmx_stroud.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
 | `n` | `int` | [in] the dimension of the space. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the center of the ball. |
+| `center` | `double_array_parameter` | [in] the center of the ball. |
 | `r` | `double` | [in] the radius of the ball. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_f3_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
@@ -53,7 +57,7 @@ double lmx_stroud_ball_f3_nd ( double func ( int n , double x [ ] ) , int n , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_f3_nd`](../math.lm2#L5768):**
+**Call shape [`lmx_stroud_ball_f3_nd`](../math.lm2#L6395):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
@@ -72,8 +76,10 @@ Source: [lmx_stroud.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
-| `p` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents of X(1) through X(N) in the monomial. The exponents must be nonnegative. |
+| `p` | `int_array_parameter` | [in] the exponents of X(1) through X(N) in the monomial. The exponents must be nonnegative. |
 | `r` | `double` | [in] the radius of the ball. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_monomial_nd ( int n , int p [ ] , double r )
@@ -81,7 +87,7 @@ double lmx_stroud_ball_monomial_nd ( int n , int p [ ] , double r )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_monomial_nd`](../math.lm2#L6129):**
+**Call shape [`lmx_stroud_ball_monomial_nd`](../math.lm2#L7090):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
@@ -99,7 +105,9 @@ Source: [lmx_stroud.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+| `func` | `lmx_stroud_ball_unit_07_3d_func_callback` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_07_3d ( double func ( double x , double y , double z ) )
@@ -107,7 +115,7 @@ double lmx_stroud_ball_unit_07_3d ( double func ( double x , double y , double z
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_unit_07_3d`](../math.lm2#L4451):**
+**Call shape [`lmx_stroud_ball_unit_07_3d`](../math.lm2#L5434):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
@@ -125,7 +133,9 @@ Source: [lmx_stroud.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+| `func` | `lmx_stroud_ball_unit_14_3d_func_callback` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_14_3d ( double func ( double x , double y , double z ) )
@@ -133,7 +143,7 @@ double lmx_stroud_ball_unit_14_3d ( double func ( double x , double y , double z
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_unit_14_3d`](../math.lm2#L4456):**
+**Call shape [`lmx_stroud_ball_unit_14_3d`](../math.lm2#L5455):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
@@ -151,7 +161,9 @@ Source: [lmx_stroud.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+| `func` | `lmx_stroud_ball_unit_15_3d_func_callback` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_15_3d ( double func ( double x , double y , double z ) )
@@ -159,7 +171,7 @@ double lmx_stroud_ball_unit_15_3d ( double func ( double x , double y , double z
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_unit_15_3d`](../math.lm2#L4461):**
+**Call shape [`lmx_stroud_ball_unit_15_3d`](../math.lm2#L5476):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
@@ -177,8 +189,10 @@ Source: [lmx_stroud.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_f1_nd ( double func ( int n , double x [ ] ) , int n )
@@ -186,7 +200,7 @@ double lmx_stroud_ball_unit_f1_nd ( double func ( int n , double x [ ] ) , int n
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_unit_f1_nd`](../math.lm2#L5640):**
+**Call shape [`lmx_stroud_ball_unit_f1_nd`](../math.lm2#L6282):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
@@ -204,8 +218,10 @@ Source: [lmx_stroud.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which evaluates F at the N-vector X. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_ball_unit_f3_nd ( double func ( int n , double x [ ] ) , int n )
@@ -213,7 +229,7 @@ double lmx_stroud_ball_unit_f3_nd ( double func ( int n , double x [ ] ) , int n
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_unit_f3_nd`](../math.lm2#L5646):**
+**Call shape [`lmx_stroud_ball_unit_f3_nd`](../math.lm2#L6289):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
@@ -231,6 +247,8 @@ Source: [lmx_stroud.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ball_unit_volume_3d ( void )
 ```
@@ -245,7 +263,7 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 
 Source-grounded example from the component help. Expected result: 4.1887902047863905. Execution: NOT_RUN.
 
-**Call shape [`lmx_stroud_ball_unit_volume_3d`](../math.lm2#L6935):**
+**Call shape [`lmx_stroud_ball_unit_volume_3d`](../math.lm2#L8137):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
@@ -267,13 +285,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ball_unit_volume_nd ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_unit_volume_nd`](../math.lm2#L5013):**
+**Call shape [`lmx_stroud_ball_unit_volume_nd`](../math.lm2#L5297):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
@@ -293,13 +313,15 @@ Source: [lmx_stroud.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `r` | `double` | [in] the radius of the ball. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ball_volume_3d ( double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_volume_3d`](../math.lm2#L4566):**
+**Call shape [`lmx_stroud_ball_volume_3d`](../math.lm2#L4792):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
@@ -320,13 +342,15 @@ Source: [lmx_stroud.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the dimension of the space. |
 | `r` | `double` | [in] the radius of the ball. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ball_volume_nd ( int n , double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ball_volume_nd`](../math.lm2#L6227):**
+**Call shape [`lmx_stroud_ball_volume_nd`](../math.lm2#L6544):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
@@ -347,13 +371,15 @@ Source: [lmx_stroud.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the exponent of (1-X^2). - 1.0 < ALPHA. |
 | `expon` | `int` | [in] the exponent. 0 <= EXPON. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_c1_geg_monomial_integral ( double alpha , int expon )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_c1_geg_monomial_integral`](../math.lm2#L5874):**
+**Call shape [`lmx_stroud_c1_geg_monomial_integral`](../math.lm2#L6247):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
@@ -375,13 +401,15 @@ Source: [lmx_stroud.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `beta` | `double` | [in] the exponent of (1+X) in the weight factor. |
 | `expon` | `int` | [in] the exponent. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_c1_jac_monomial_integral ( double alpha , double beta , int expon )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_c1_jac_monomial_integral`](../math.lm2#L5862):**
+**Call shape [`lmx_stroud_c1_jac_monomial_integral`](../math.lm2#L6235):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
@@ -401,13 +429,15 @@ Source: [lmx_stroud.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `expon` | `int` | [in] the exponent. 0 <= EXPON. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_c1_leg_monomial_integral ( int expon )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_c1_leg_monomial_integral`](../math.lm2#L4818):**
+**Call shape [`lmx_stroud_c1_leg_monomial_integral`](../math.lm2#L5101):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
@@ -425,11 +455,13 @@ Source: [lmx_stroud.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function of two variables which is to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the circle. |
+| `func` | `lmx_stroud_circle_annulus_func_callback` | [in] the name of the user supplied function of two variables which is to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the circle. |
 | `radius1` | `double` | [in] the radii of the circles. (argument 1 of the source group `radius1, radius2`). |
 | `radius2` | `double` | [in] the radii of the circles. (argument 2 of the source group `radius1, radius2`). |
 | `nr` | `int` | [in] the order of the rule. This quantity specifies the number of distinct radii to use. The number of angles used will be 4*NR, for a total of 4*NR*NR points. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_circle_annulus ( double func ( double x , double y ) , double center [ 2 ] , double radius1 , double radius2 , int nr )
@@ -437,7 +469,7 @@ double lmx_stroud_circle_annulus ( double func ( double x , double y ) , double 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_annulus`](../math.lm2#L5247):**
+**Call shape [`lmx_stroud_circle_annulus`](../math.lm2#L7544):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
@@ -458,13 +490,15 @@ Source: [lmx_stroud.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `radius1` | `double` | [in] the radii of the circles. (argument 1 of the source group `radius1, radius2`). |
 | `radius2` | `double` | [in] the radii of the circles. (argument 2 of the source group `radius1, radius2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_circle_annulus_area_2d ( double radius1 , double radius2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_annulus_area_2d`](../math.lm2#L4689):**
+**Call shape [`lmx_stroud_circle_annulus_area_2d`](../math.lm2#L4921):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
@@ -482,13 +516,15 @@ Source: [lmx_stroud.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the circle. |
+| `func` | `lmx_stroud_circle_annulus_sector_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the circle. |
 | `radius1` | `double` | [in] the radii of the circles. (argument 1 of the source group `radius1, radius2`). |
 | `radius2` | `double` | [in] the radii of the circles. (argument 2 of the source group `radius1, radius2`). |
 | `theta1` | `double` | [in] the angles defining the sector. The sector is measured from THETA1 to THETA2. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles defining the sector. The sector is measured from THETA1 to THETA2. (argument 2 of the source group `theta1, theta2`). |
 | `nr` | `int` | [in] the order of the rule. This quantity specifies the number of distinct radii to use. The number of angles used will be 4*NR, for a total of 4*NR*NR points. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_circle_annulus_sector ( double func ( double x , double y ) , double center [ 2 ] , double radius1 , double radius2 , double theta1 , double theta2 , int nr )
@@ -496,7 +532,7 @@ double lmx_stroud_circle_annulus_sector ( double func ( double x , double y ) , 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_annulus_sector`](../math.lm2#L5229):**
+**Call shape [`lmx_stroud_circle_annulus_sector`](../math.lm2#L7569):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
@@ -519,13 +555,15 @@ Source: [lmx_stroud.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `theta1` | `double` | [in] the angles of the rays. Ordinarily, (THETA2-THETA1) is between 0 and 2*PI. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles of the rays. Ordinarily, (THETA2-THETA1) is between 0 and 2*PI. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_circle_annulus_sector_area_2d ( double radius1 , double radius2 , double theta1 , double theta2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_annulus_sector_area_2d`](../math.lm2#L4704):**
+**Call shape [`lmx_stroud_circle_annulus_sector_area_2d`](../math.lm2#L4938):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
@@ -545,13 +583,15 @@ Source: [lmx_stroud.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `r` | `double` | [in] the radius of the circle. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_circle_area_2d ( double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_area_2d`](../math.lm2#L4571):**
+**Call shape [`lmx_stroud_circle_area_2d`](../math.lm2#L4797):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
@@ -572,13 +612,15 @@ Source: [lmx_stroud.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r` | `double` | [in] the radius of the circle. |
 | `h` | `double` | [in] the "height" of the circle cap. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_circle_cap_area_2d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_cap_area_2d`](../math.lm2#L4715):**
+**Call shape [`lmx_stroud_circle_cap_area_2d`](../math.lm2#L4949):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
@@ -596,10 +638,12 @@ Source: [lmx_stroud.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the coordinates of the center of the circle. |
+| `func` | `lmx_stroud_circle_cum_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the coordinates of the center of the circle. |
 | `radius` | `double` | [in] the radius of the circle. |
 | `order` | `int` | [in] the number of points to use. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_circle_cum ( double func ( double x , double y ) , double center [ 2 ] , double radius , int order )
@@ -607,7 +651,7 @@ double lmx_stroud_circle_cum ( double func ( double x , double y ) , double cent
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_cum`](../math.lm2#L5331):**
+**Call shape [`lmx_stroud_circle_cum`](../math.lm2#L7585):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
@@ -629,10 +673,10 @@ Source: [lmx_stroud.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `nr` | `int` | [in] the number of R abscissas. |
 | `nt` | `int` | [in] the number of Theta abscissas. |
 | `nc` | `int` | [in] the number of center abscissas (0 or 1 ). |
-| `ra` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the R abscissas and weights. (argument 1 of the source group `ra, rw`). |
-| `rw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the R abscissas and weights. (argument 2 of the source group `ra, rw`). |
-| `ta` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the THETA abscissas and weights. (argument 1 of the source group `ta, tw`). |
-| `tw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the THETA abscissas and weights. (argument 2 of the source group `ta, tw`). |
+| `ra` | `double_array_parameter` | [out] the R abscissas and weights. (argument 1 of the source group `ra, rw`). |
+| `rw` | `double_array_parameter` | [out] the R abscissas and weights. (argument 2 of the source group `ra, rw`). |
+| `ta` | `double_array_parameter` | [out] the THETA abscissas and weights. (argument 1 of the source group `ta, tw`). |
+| `tw` | `double_array_parameter` | [out] the THETA abscissas and weights. (argument 2 of the source group `ta, tw`). |
 | `cw` | `@double` | — |
 
 ```c
@@ -641,7 +685,7 @@ void lmx_stroud_circle_rt_set ( int rule , int nr , int nt , int nc , double ra 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_circle_rt_set`](../math.lm2#L6886):**
+**Call shape [`lmx_stroud_circle_rt_set`](../math.lm2#L7509):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
@@ -670,7 +714,7 @@ void lmx_stroud_circle_rt_size ( int rule , int * nr , int * nt , int * nc )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_circle_rt_size`](../math.lm2#L6901):**
+**Call shape [`lmx_stroud_circle_rt_size`](../math.lm2#L7524):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
@@ -688,16 +732,18 @@ Source: [lmx_stroud.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the circle. |
+| `func` | `lmx_stroud_circle_rt_sum_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the circle. |
 | `radius` | `double` | [in] the radius of the circle. |
 | `nr` | `int` | [in] the number of R abscissas. |
-| `ra` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the R abscissas and weights. (argument 1 of the source group `ra, rw`). |
-| `rw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the R abscissas and weights. (argument 2 of the source group `ra, rw`). |
+| `ra` | `double_array_parameter` | [in] the R abscissas and weights. (argument 1 of the source group `ra, rw`). |
+| `rw` | `double_array_parameter` | [in] the R abscissas and weights. (argument 2 of the source group `ra, rw`). |
 | `nt` | `int` | [in] the number of Theta abscissas. |
-| `ta` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the THETA abscissas and weights. (argument 1 of the source group `ta, tw`). |
-| `tw` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the THETA abscissas and weights. (argument 2 of the source group `ta, tw`). |
+| `ta` | `double_array_parameter` | [in] the THETA abscissas and weights. (argument 1 of the source group `ta, tw`). |
+| `tw` | `double_array_parameter` | [in] the THETA abscissas and weights. (argument 2 of the source group `ta, tw`). |
 | `zw` | `double` | [in] the weight to use for the center. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_circle_rt_sum ( double func ( double x , double y ) , double center [ 2 ] , double radius , int nr , double ra [ ] , double rw [ ] , int nt , double ta [ ] , double tw [ ] , double zw )
@@ -705,7 +751,7 @@ double lmx_stroud_circle_rt_sum ( double func ( double x , double y ) , double c
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_rt_sum`](../math.lm2#L5359):**
+**Call shape [`lmx_stroud_circle_rt_sum`](../math.lm2#L7613):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
@@ -723,12 +769,14 @@ Source: [lmx_stroud.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the circle. |
+| `func` | `lmx_stroud_circle_sector_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the circle. |
 | `radius` | `double` | [in] the radius of the circle. |
 | `theta1` | `double` | [in] the angles defining the sector. The sector is measured from THETA1 to THETA2. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles defining the sector. The sector is measured from THETA1 to THETA2. (argument 2 of the source group `theta1, theta2`). |
 | `nr` | `int` | [in] the number of radial values used in the approximation of the integral. NR must be at least 1. Higher values improve the accuracy of the integration, at the cost of more function evaluations. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_circle_sector ( double func ( double x , double y ) , double center [ 2 ] , double radius , double theta1 , double theta2 , int nr )
@@ -736,7 +784,7 @@ double lmx_stroud_circle_sector ( double func ( double x , double y ) , double c
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_sector`](../math.lm2#L5207):**
+**Call shape [`lmx_stroud_circle_sector`](../math.lm2#L7636):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
@@ -758,13 +806,15 @@ Source: [lmx_stroud.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `theta1` | `double` | [in] the angles of the rays that delimit the sector. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles of the rays that delimit the sector. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_circle_sector_area_2d ( double r , double theta1 , double theta2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_sector_area_2d`](../math.lm2#L4664):**
+**Call shape [`lmx_stroud_circle_sector_area_2d`](../math.lm2#L4892):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
@@ -786,13 +836,15 @@ Source: [lmx_stroud.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `theta1` | `double` | [in] the angles of the rays that delimit the arc. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles of the rays that delimit the arc. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_circle_triangle_area_2d ( double r , double theta1 , double theta2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_triangle_area_2d`](../math.lm2#L4671):**
+**Call shape [`lmx_stroud_circle_triangle_area_2d`](../math.lm2#L4901):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
@@ -812,9 +864,9 @@ Source: [lmx_stroud.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `rule` | `int` | [in] the rule desired. 1, 1 point 1-st degree; 2, 4 point 3-rd degree, Stroud S2:3-1; 3, 4 point 3-rd degree, Lether #1; 4, 4 point 3-rd degree, Stroud S2:3-2; 5, 5 point 3-rd degree; 6, 7 point 5-th degree; 7, 9 point 5-th degree; 8, 9 point 5-th degree, Lether #2; 9, 12 point 7-th degree; 10, 16 point 7-th degree, Lether #3; 11, 21 point 9-th degree, Stroud S2:9-3; 12, 25 point 9-th degree, Lether #4 (after correcting error); 13, 64 point 15-th degree Gauss product rule. |
 | `order` | `int` | [in] the order of the desired rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the ORDER weights of the rule. |
+| `xtab` | `double_array_parameter` | [out] the abscissas of the rule. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [out] the abscissas of the rule. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [out] the ORDER weights of the rule. |
 
 ```c
 void lmx_stroud_circle_xy_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -822,7 +874,7 @@ void lmx_stroud_circle_xy_set ( int rule , int order , double xtab [ ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_circle_xy_set`](../math.lm2#L6689):**
+**Call shape [`lmx_stroud_circle_xy_set`](../math.lm2#L7310):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -842,13 +894,15 @@ Source: [lmx_stroud.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `rule` | `int` | [in] the rule desired. 1, 1 point 1-st degree; 2, 4 point 3-rd degree, Stroud S2:3-1; 3, 4 point 3-rd degree, Lether #1; 4, 4 point 3-rd degree, Stroud S2:3-2; 5, 5 point 3-rd degree; 6, 7 point 5-th degree; 7, 9 point 5-th degree; 8, 9 point 5-th degree, Lether #2; 9, 12 point 7-th degree; 10, 16 point 7-th degree, Lether #3; 11, 21 point 9-th degree, Stroud S2:9-3; 12, 25 point 9-th degree, Lether #4 (after correcting error); 13, 64 point 15-th degree Gauss product rule. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_circle_xy_size ( int rule )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_circle_xy_size`](../math.lm2#L5082):**
+**Call shape [`lmx_stroud_circle_xy_size`](../math.lm2#L5371):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
@@ -866,13 +920,15 @@ Source: [lmx_stroud.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the coordinates of the center of the circle. |
+| `func` | `lmx_stroud_circle_xy_sum_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the coordinates of the center of the circle. |
 | `r` | `double` | [in] the radius of the circle. |
 | `order` | `int` | [in] the order of the rule. The rule is assumed to be defined on the unit circle. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the XY coordinates of the abscissas of the quadrature rule for the unit circle. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the XY coordinates of the abscissas of the quadrature rule for the unit circle. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the XY coordinates of the abscissas of the quadrature rule for the unit circle. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the XY coordinates of the abscissas of the quadrature rule for the unit circle. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_circle_xy_sum ( double func ( double x , double y ) , double center [ 2 ] , double r , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -880,7 +936,7 @@ double lmx_stroud_circle_xy_sum ( double func ( double x , double y ) , double c
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_circle_xy_sum`](../math.lm2#L5293):**
+**Call shape [`lmx_stroud_circle_xy_sum`](../math.lm2#L7660):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -901,8 +957,8 @@ Source: [lmx_stroud.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_geg_00_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -910,7 +966,7 @@ void lmx_stroud_cn_geg_00_1 ( int n , double alpha , int o , double x [ ] , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_geg_00_1`](../math.lm2#L6443):**
+**Call shape [`lmx_stroud_cn_geg_00_1`](../math.lm2#L6948):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
@@ -931,13 +987,15 @@ Source: [lmx_stroud.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_00_1_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_geg_00_1_size`](../math.lm2#L6180):**
+**Call shape [`lmx_stroud_cn_geg_00_1_size`](../math.lm2#L6497):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
@@ -958,8 +1016,8 @@ Source: [lmx_stroud.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_geg_01_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -967,7 +1025,7 @@ void lmx_stroud_cn_geg_01_1 ( int n , double alpha , int o , double x [ ] , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_geg_01_1`](../math.lm2#L6452):**
+**Call shape [`lmx_stroud_cn_geg_01_1`](../math.lm2#L6957):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
@@ -988,13 +1046,15 @@ Source: [lmx_stroud.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_01_1_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_geg_01_1_size`](../math.lm2#L6186):**
+**Call shape [`lmx_stroud_cn_geg_01_1_size`](../math.lm2#L6503):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
@@ -1015,8 +1075,8 @@ Source: [lmx_stroud.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_geg_02_xiu ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -1024,7 +1084,7 @@ void lmx_stroud_cn_geg_02_xiu ( int n , double alpha , int o , double x [ ] , do
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_geg_02_xiu`](../math.lm2#L6461):**
+**Call shape [`lmx_stroud_cn_geg_02_xiu`](../math.lm2#L6966):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
@@ -1045,13 +1105,15 @@ Source: [lmx_stroud.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_02_xiu_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_geg_02_xiu_size`](../math.lm2#L6192):**
+**Call shape [`lmx_stroud_cn_geg_02_xiu_size`](../math.lm2#L6509):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
@@ -1072,8 +1134,8 @@ Source: [lmx_stroud.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_geg_03_xiu ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -1081,7 +1143,7 @@ void lmx_stroud_cn_geg_03_xiu ( int n , double alpha , int o , double x [ ] , do
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_geg_03_xiu`](../math.lm2#L6470):**
+**Call shape [`lmx_stroud_cn_geg_03_xiu`](../math.lm2#L6975):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
@@ -1102,13 +1164,15 @@ Source: [lmx_stroud.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the parameter. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_geg_03_xiu_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_geg_03_xiu_size`](../math.lm2#L6198):**
+**Call shape [`lmx_stroud_cn_geg_03_xiu_size`](../math.lm2#L6515):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
@@ -1128,7 +1192,9 @@ Source: [lmx_stroud.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of (1-X). -1.0 < ALPHA. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents. |
+| `expon` | `int_array_parameter` | [in] the exponents. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_cn_geg_monomial_integral ( int n , double alpha , int expon [ ] )
@@ -1136,7 +1202,7 @@ double lmx_stroud_cn_geg_monomial_integral ( int n , double alpha , int expon [ 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cn_geg_monomial_integral`](../math.lm2#L6247):**
+**Call shape [`lmx_stroud_cn_geg_monomial_integral`](../math.lm2#L6918):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
@@ -1158,8 +1224,8 @@ Source: [lmx_stroud.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha, beta`). |
 | `beta` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 2 of the source group `alpha, beta`). |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_jac_00_1 ( int n , double alpha , double beta , int o , double x [ ] , double w [ ] )
@@ -1167,7 +1233,7 @@ void lmx_stroud_cn_jac_00_1 ( int n , double alpha , double beta , int o , doubl
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_jac_00_1`](../math.lm2#L6406):**
+**Call shape [`lmx_stroud_cn_jac_00_1`](../math.lm2#L6882):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
@@ -1189,13 +1255,15 @@ Source: [lmx_stroud.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha, beta`). |
 | `beta` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 2 of the source group `alpha, beta`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_jac_00_1_size ( int n , double alpha , double beta )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_jac_00_1_size`](../math.lm2#L6294):**
+**Call shape [`lmx_stroud_cn_jac_00_1_size`](../math.lm2#L6764):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
@@ -1217,8 +1285,8 @@ Source: [lmx_stroud.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha, beta`). |
 | `beta` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 2 of the source group `alpha, beta`). |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_jac_01_1 ( int n , double alpha , double beta , int o , double x [ ] , double w [ ] )
@@ -1226,7 +1294,7 @@ void lmx_stroud_cn_jac_01_1 ( int n , double alpha , double beta , int o , doubl
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_jac_01_1`](../math.lm2#L6416):**
+**Call shape [`lmx_stroud_cn_jac_01_1`](../math.lm2#L6893):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
@@ -1248,13 +1316,15 @@ Source: [lmx_stroud.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha, beta`). |
 | `beta` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 2 of the source group `alpha, beta`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_jac_01_1_size ( int n , double alpha , double beta )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_jac_01_1_size`](../math.lm2#L6301):**
+**Call shape [`lmx_stroud_cn_jac_01_1_size`](../math.lm2#L6772):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
@@ -1276,8 +1346,8 @@ Source: [lmx_stroud.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha, beta`). |
 | `beta` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 2 of the source group `alpha, beta`). |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_jac_02_xiu ( int n , double alpha , double beta , int o , double x [ ] , double w [ ] )
@@ -1285,7 +1355,7 @@ void lmx_stroud_cn_jac_02_xiu ( int n , double alpha , double beta , int o , dou
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_jac_02_xiu`](../math.lm2#L6426):**
+**Call shape [`lmx_stroud_cn_jac_02_xiu`](../math.lm2#L6904):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
@@ -1307,13 +1377,15 @@ Source: [lmx_stroud.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `alpha` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha, beta`). |
 | `beta` | `double` | [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 2 of the source group `alpha, beta`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_jac_02_xiu_size ( int n , double alpha , double beta )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_jac_02_xiu_size`](../math.lm2#L6308):**
+**Call shape [`lmx_stroud_cn_jac_02_xiu_size`](../math.lm2#L6780):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
@@ -1334,7 +1406,9 @@ Source: [lmx_stroud.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of (1-X) in the weight factor. |
 | `beta` | `double` | [in] the exponent of (1+X) in the weight factor. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents. |
+| `expon` | `int_array_parameter` | [in] the exponents. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_cn_jac_monomial_integral ( int n , double alpha , double beta , int expon [ ] )
@@ -1342,7 +1416,7 @@ double lmx_stroud_cn_jac_monomial_integral ( int n , double alpha , double beta 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cn_jac_monomial_integral`](../math.lm2#L6371):**
+**Call shape [`lmx_stroud_cn_jac_monomial_integral`](../math.lm2#L6862):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
@@ -1362,8 +1436,8 @@ Source: [lmx_stroud.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_leg_01_1 ( int n , int o , double x [ ] , double w [ ] )
@@ -1371,7 +1445,7 @@ void lmx_stroud_cn_leg_01_1 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_leg_01_1`](../math.lm2#L6512):**
+**Call shape [`lmx_stroud_cn_leg_01_1`](../math.lm2#L7123):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
@@ -1391,13 +1465,15 @@ Source: [lmx_stroud.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_01_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_leg_01_1_size`](../math.lm2#L4869):**
+**Call shape [`lmx_stroud_cn_leg_01_1_size`](../math.lm2#L5152):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
@@ -1417,8 +1493,8 @@ Source: [lmx_stroud.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_leg_02_xiu ( int n , int o , double x [ ] , double w [ ] )
@@ -1426,7 +1502,7 @@ void lmx_stroud_cn_leg_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_leg_02_xiu`](../math.lm2#L6520):**
+**Call shape [`lmx_stroud_cn_leg_02_xiu`](../math.lm2#L7131):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
@@ -1446,13 +1522,15 @@ Source: [lmx_stroud.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_02_xiu_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_leg_02_xiu_size`](../math.lm2#L4874):**
+**Call shape [`lmx_stroud_cn_leg_02_xiu_size`](../math.lm2#L5157):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
@@ -1472,8 +1550,8 @@ Source: [lmx_stroud.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_leg_03_1 ( int n , int o , double x [ ] , double w [ ] )
@@ -1481,7 +1559,7 @@ void lmx_stroud_cn_leg_03_1 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_leg_03_1`](../math.lm2#L6528):**
+**Call shape [`lmx_stroud_cn_leg_03_1`](../math.lm2#L7139):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
@@ -1501,13 +1579,15 @@ Source: [lmx_stroud.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_03_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_leg_03_1_size`](../math.lm2#L4879):**
+**Call shape [`lmx_stroud_cn_leg_03_1_size`](../math.lm2#L5162):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
@@ -1527,8 +1607,8 @@ Source: [lmx_stroud.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_leg_03_xiu ( int n , int o , double x [ ] , double w [ ] )
@@ -1536,7 +1616,7 @@ void lmx_stroud_cn_leg_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_leg_03_xiu`](../math.lm2#L6536):**
+**Call shape [`lmx_stroud_cn_leg_03_xiu`](../math.lm2#L7147):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
@@ -1556,13 +1636,15 @@ Source: [lmx_stroud.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_03_xiu_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_leg_03_xiu_size`](../math.lm2#L4884):**
+**Call shape [`lmx_stroud_cn_leg_03_xiu_size`](../math.lm2#L5167):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
@@ -1583,8 +1665,8 @@ Source: [lmx_stroud.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `n` | `int` | [in] the spatial dimension. N must be 4, 5, or 6. |
 | `option` | `int` | [in] is only used in case N = 4 or 5. In that case, OPTION should be 1 or 2 to select the two available variants of the rule. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_leg_05_1 ( int n , int option , int o , double x [ ] , double w [ ] )
@@ -1592,7 +1674,7 @@ void lmx_stroud_cn_leg_05_1 ( int n , int option , int o , double x [ ] , double
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_leg_05_1`](../math.lm2#L6816):**
+**Call shape [`lmx_stroud_cn_leg_05_1`](../math.lm2#L7439):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
@@ -1612,13 +1694,15 @@ Source: [lmx_stroud.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_05_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_leg_05_1_size`](../math.lm2#L4889):**
+**Call shape [`lmx_stroud_cn_leg_05_1_size`](../math.lm2#L5172):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
@@ -1638,8 +1722,8 @@ Source: [lmx_stroud.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. N must be at least 2. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_cn_leg_05_2 ( int n , int o , double x [ ] , double w [ ] )
@@ -1647,7 +1731,7 @@ void lmx_stroud_cn_leg_05_2 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cn_leg_05_2`](../math.lm2#L6544):**
+**Call shape [`lmx_stroud_cn_leg_05_2`](../math.lm2#L7155):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
@@ -1667,13 +1751,15 @@ Source: [lmx_stroud.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_cn_leg_05_2_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_cn_leg_05_2_size`](../math.lm2#L4894):**
+**Call shape [`lmx_stroud_cn_leg_05_2_size`](../math.lm2#L5177):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
@@ -1692,7 +1778,9 @@ Source: [lmx_stroud.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents. |
+| `expon` | `int_array_parameter` | [in] the exponents. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_cn_leg_monomial_integral ( int n , int expon [ ] )
@@ -1700,7 +1788,7 @@ double lmx_stroud_cn_leg_monomial_integral ( int n , int expon [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cn_leg_monomial_integral`](../math.lm2#L6064):**
+**Call shape [`lmx_stroud_cn_leg_monomial_integral`](../math.lm2#L7025):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
@@ -1718,7 +1806,9 @@ Source: [lmx_stroud.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+| `func` | `lmx_stroud_cone_unit_3d_func_callback` | [in] the name of the user supplied function which evaluates F(X,Y,Z). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_cone_unit_3d ( double func ( double x , double y , double z ) )
@@ -1726,7 +1816,7 @@ double lmx_stroud_cone_unit_3d ( double func ( double x , double y , double z ) 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cone_unit_3d`](../math.lm2#L4466):**
+**Call shape [`lmx_stroud_cone_unit_3d`](../math.lm2#L5557):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
@@ -1747,13 +1837,15 @@ Source: [lmx_stroud.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r` | `double` | [in] the radius of the base of the cone. |
 | `h` | `double` | [in] the height of the cone. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_cone_volume_3d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cone_volume_3d`](../math.lm2#L4721):**
+**Call shape [`lmx_stroud_cone_volume_3d`](../math.lm2#L4955):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
@@ -1771,10 +1863,12 @@ Source: [lmx_stroud.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function. |
 | `n` | `int` | [in] the dimension of the space. |
 | `r1` | `double` | [in] the inner and outer radii of the cubical shell. The outer cube is of side 2*R2, the inner, missing cube of side 2*R1. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the inner and outer radii of the cubical shell. The outer cube is of side 2*R2, the inner, missing cube of side 2*R1. (argument 2 of the source group `r1, r2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_cube_shell_nd ( double func ( int n , double x [ ] ) , int n , double r1 , double r2 )
@@ -1782,7 +1876,7 @@ double lmx_stroud_cube_shell_nd ( double func ( int n , double x [ ] ) , int n ,
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cube_shell_nd`](../math.lm2#L5800):**
+**Call shape [`lmx_stroud_cube_shell_nd`](../math.lm2#L6449):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
@@ -1804,13 +1898,15 @@ Source: [lmx_stroud.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r1` | `double` | [in] the inner and outer radii of the cubic shell. The outer cube is of side 2*R2, the inner, missing cube of side 2*R1. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the inner and outer radii of the cubic shell. The outer cube is of side 2*R2, the inner, missing cube of side 2*R1. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_cube_shell_volume_nd ( int n , double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cube_shell_volume_nd`](../math.lm2#L6321):**
+**Call shape [`lmx_stroud_cube_shell_volume_nd`](../math.lm2#L6795):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
@@ -1828,7 +1924,9 @@ Source: [lmx_stroud.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied routine to evaluate F(X,Y,Z). |
+| `func` | `lmx_stroud_cube_unit_3d_func_callback` | [in] the name of the user supplied routine to evaluate F(X,Y,Z). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_cube_unit_3d ( double func ( double x , double y , double z ) )
@@ -1836,7 +1934,7 @@ double lmx_stroud_cube_unit_3d ( double func ( double x , double y , double z ) 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cube_unit_3d`](../math.lm2#L4471):**
+**Call shape [`lmx_stroud_cube_unit_3d`](../math.lm2#L5578):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
@@ -1854,9 +1952,9 @@ Source: [lmx_stroud.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
-| `qa` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] two sets of estimates for the integral. The QB entries are obtained from the QA entries by Richardson extrapolation, and QB(K) is the best estimate for the integral. (argument 1 of the source group `qa, qb`). |
-| `qb` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] two sets of estimates for the integral. The QB entries are obtained from the QA entries by Richardson extrapolation, and QB(K) is the best estimate for the integral. (argument 2 of the source group `qa, qb`). |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
+| `qa` | `double_array_parameter` | [out] two sets of estimates for the integral. The QB entries are obtained from the QA entries by Richardson extrapolation, and QB(K) is the best estimate for the integral. (argument 1 of the source group `qa, qb`). |
+| `qb` | `double_array_parameter` | [out] two sets of estimates for the integral. The QB entries are obtained from the QA entries by Richardson extrapolation, and QB(K) is the best estimate for the integral. (argument 2 of the source group `qa, qb`). |
 | `n` | `int` | [in] the dimension of the cube. |
 | `k` | `int` | [in] the highest order of integration, and the order of Richardson extrapolation. K can be no greater than 10. |
 
@@ -1866,7 +1964,7 @@ void lmx_stroud_cube_unit_nd ( double func ( int n , double x [ ] ) , double qa 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_cube_unit_nd`](../math.lm2#L5628):**
+**Call shape [`lmx_stroud_cube_unit_nd`](../math.lm2#L6269):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
@@ -1886,13 +1984,15 @@ Source: [lmx_stroud.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_cube_unit_volume_nd ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_cube_unit_volume_nd`](../math.lm2#L5018):**
+**Call shape [`lmx_stroud_cube_unit_volume_nd`](../math.lm2#L5302):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
@@ -1913,13 +2013,15 @@ Source: [lmx_stroud.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r1` | `double` | [in] the major and minor semi-axes. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the major and minor semi-axes. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ellipse_area_2d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ellipse_area_2d`](../math.lm2#L4602):**
+**Call shape [`lmx_stroud_ellipse_area_2d`](../math.lm2#L4828):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
@@ -1940,13 +2042,15 @@ Source: [lmx_stroud.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r1` | `double` | [in] the major and minor semi-axes. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the major and minor semi-axes. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ellipse_circumference_2d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ellipse_circumference_2d`](../math.lm2#L4608):**
+**Call shape [`lmx_stroud_ellipse_circumference_2d`](../math.lm2#L4834):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
@@ -1967,13 +2071,15 @@ Source: [lmx_stroud.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r1` | `double` | [in] the major and minor semi-axes. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the major and minor semi-axes. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ellipse_eccentricity_2d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ellipse_eccentricity_2d`](../math.lm2#L4614):**
+**Call shape [`lmx_stroud_ellipse_eccentricity_2d`](../math.lm2#L4840):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
@@ -1995,13 +2101,15 @@ Source: [lmx_stroud.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `r2` | `double` | [in] the semi-axes of the ellipsoid. (argument 2 of the source group `r1, r2, r3`). |
 | `r3` | `double` | [in] the semi-axes of the ellipsoid. (argument 3 of the source group `r1, r2, r3`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ellipsoid_volume_3d ( double r1 , double r2 , double r3 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ellipsoid_volume_3d`](../math.lm2#L4651):**
+**Call shape [`lmx_stroud_ellipsoid_volume_3d`](../math.lm2#L4877):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
@@ -2021,8 +2129,8 @@ Source: [lmx_stroud.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_01_1 ( int n , int o , double x [ ] , double w [ ] )
@@ -2030,7 +2138,7 @@ void lmx_stroud_en_r2_01_1 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_01_1`](../math.lm2#L6552):**
+**Call shape [`lmx_stroud_en_r2_01_1`](../math.lm2#L7163):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
@@ -2050,13 +2158,15 @@ Source: [lmx_stroud.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_01_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_01_1_size`](../math.lm2#L4899):**
+**Call shape [`lmx_stroud_en_r2_01_1_size`](../math.lm2#L5182):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
@@ -2076,8 +2186,8 @@ Source: [lmx_stroud.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_02_xiu ( int n , int o , double x [ ] , double w [ ] )
@@ -2085,7 +2195,7 @@ void lmx_stroud_en_r2_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_02_xiu`](../math.lm2#L6560):**
+**Call shape [`lmx_stroud_en_r2_02_xiu`](../math.lm2#L7171):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
@@ -2105,13 +2215,15 @@ Source: [lmx_stroud.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_02_xiu_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_02_xiu_size`](../math.lm2#L4904):**
+**Call shape [`lmx_stroud_en_r2_02_xiu_size`](../math.lm2#L5187):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
@@ -2131,8 +2243,8 @@ Source: [lmx_stroud.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_03_1 ( int n , int o , double x [ ] , double w [ ] )
@@ -2140,7 +2252,7 @@ void lmx_stroud_en_r2_03_1 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_03_1`](../math.lm2#L6568):**
+**Call shape [`lmx_stroud_en_r2_03_1`](../math.lm2#L7179):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
@@ -2160,13 +2272,15 @@ Source: [lmx_stroud.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_03_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_03_1_size`](../math.lm2#L4909):**
+**Call shape [`lmx_stroud_en_r2_03_1_size`](../math.lm2#L5192):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
@@ -2186,8 +2300,8 @@ Source: [lmx_stroud.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_03_2 ( int n , int o , double x [ ] , double w [ ] )
@@ -2195,7 +2309,7 @@ void lmx_stroud_en_r2_03_2 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_03_2`](../math.lm2#L6576):**
+**Call shape [`lmx_stroud_en_r2_03_2`](../math.lm2#L7187):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
@@ -2215,13 +2329,15 @@ Source: [lmx_stroud.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_03_2_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_03_2_size`](../math.lm2#L4914):**
+**Call shape [`lmx_stroud_en_r2_03_2_size`](../math.lm2#L5197):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
@@ -2241,8 +2357,8 @@ Source: [lmx_stroud.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_03_xiu ( int n , int o , double x [ ] , double w [ ] )
@@ -2250,7 +2366,7 @@ void lmx_stroud_en_r2_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_03_xiu`](../math.lm2#L6584):**
+**Call shape [`lmx_stroud_en_r2_03_xiu`](../math.lm2#L7195):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
@@ -2270,13 +2386,15 @@ Source: [lmx_stroud.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_03_xiu_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_03_xiu_size`](../math.lm2#L4919):**
+**Call shape [`lmx_stroud_en_r2_03_xiu_size`](../math.lm2#L5202):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
@@ -2297,8 +2415,8 @@ Source: [lmx_stroud.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. 2 <= N <= 7. |
 | `option` | `int` | [in] selects option 1 or 2. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_05_1 ( int n , int option , int o , double x [ ] , double w [ ] )
@@ -2306,7 +2424,7 @@ void lmx_stroud_en_r2_05_1 ( int n , int option , int o , double x [ ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_05_1`](../math.lm2#L6825):**
+**Call shape [`lmx_stroud_en_r2_05_1`](../math.lm2#L7448):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
@@ -2326,13 +2444,15 @@ Source: [lmx_stroud.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_05_1_size`](../math.lm2#L4924):**
+**Call shape [`lmx_stroud_en_r2_05_1_size`](../math.lm2#L5207):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
@@ -2352,8 +2472,8 @@ Source: [lmx_stroud.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_05_2 ( int n , int o , double x [ ] , double w [ ] )
@@ -2361,7 +2481,7 @@ void lmx_stroud_en_r2_05_2 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_05_2`](../math.lm2#L6592):**
+**Call shape [`lmx_stroud_en_r2_05_2`](../math.lm2#L7203):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
@@ -2381,13 +2501,15 @@ Source: [lmx_stroud.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_2_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_05_2_size`](../math.lm2#L4929):**
+**Call shape [`lmx_stroud_en_r2_05_2_size`](../math.lm2#L5212):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
@@ -2407,8 +2529,8 @@ Source: [lmx_stroud.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. 3 <= N. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_05_3 ( int n , int o , double x [ ] , double w [ ] )
@@ -2416,7 +2538,7 @@ void lmx_stroud_en_r2_05_3 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_05_3`](../math.lm2#L6600):**
+**Call shape [`lmx_stroud_en_r2_05_3`](../math.lm2#L7211):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
@@ -2436,13 +2558,15 @@ Source: [lmx_stroud.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_3_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_05_3_size`](../math.lm2#L4934):**
+**Call shape [`lmx_stroud_en_r2_05_3_size`](../math.lm2#L5217):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
@@ -2462,8 +2586,8 @@ Source: [lmx_stroud.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_05_4 ( int n , int o , double x [ ] , double w [ ] )
@@ -2471,7 +2595,7 @@ void lmx_stroud_en_r2_05_4 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_05_4`](../math.lm2#L6608):**
+**Call shape [`lmx_stroud_en_r2_05_4`](../math.lm2#L7219):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
@@ -2491,13 +2615,15 @@ Source: [lmx_stroud.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_4_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_05_4_size`](../math.lm2#L4939):**
+**Call shape [`lmx_stroud_en_r2_05_4_size`](../math.lm2#L5222):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
@@ -2517,8 +2643,8 @@ Source: [lmx_stroud.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_05_5 ( int n , int o , double x [ ] , double w [ ] )
@@ -2526,7 +2652,7 @@ void lmx_stroud_en_r2_05_5 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_05_5`](../math.lm2#L6616):**
+**Call shape [`lmx_stroud_en_r2_05_5`](../math.lm2#L7227):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
@@ -2546,13 +2672,15 @@ Source: [lmx_stroud.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_5_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_05_5_size`](../math.lm2#L4944):**
+**Call shape [`lmx_stroud_en_r2_05_5_size`](../math.lm2#L5227):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
@@ -2572,8 +2700,8 @@ Source: [lmx_stroud.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. 5 <= N. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_05_6 ( int n , int o , double x [ ] , double w [ ] )
@@ -2581,7 +2709,7 @@ void lmx_stroud_en_r2_05_6 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_05_6`](../math.lm2#L6624):**
+**Call shape [`lmx_stroud_en_r2_05_6`](../math.lm2#L7235):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
@@ -2601,13 +2729,15 @@ Source: [lmx_stroud.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_05_6_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_05_6_size`](../math.lm2#L4949):**
+**Call shape [`lmx_stroud_en_r2_05_6_size`](../math.lm2#L5232):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
@@ -2628,8 +2758,8 @@ Source: [lmx_stroud.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. N = 3, 4, 6 or 7. |
 | `option` | `int` | [in] chooses rule option 1 or 2. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_07_1 ( int n , int option , int o , double x [ ] , double w [ ] )
@@ -2637,7 +2767,7 @@ void lmx_stroud_en_r2_07_1 ( int n , int option , int o , double x [ ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_07_1`](../math.lm2#L6834):**
+**Call shape [`lmx_stroud_en_r2_07_1`](../math.lm2#L7457):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
@@ -2657,13 +2787,15 @@ Source: [lmx_stroud.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_07_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_07_1_size`](../math.lm2#L4954):**
+**Call shape [`lmx_stroud_en_r2_07_1_size`](../math.lm2#L5237):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
@@ -2683,8 +2815,8 @@ Source: [lmx_stroud.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. 3 <= N. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_07_2 ( int n , int o , double x [ ] , double w [ ] )
@@ -2692,7 +2824,7 @@ void lmx_stroud_en_r2_07_2 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_07_2`](../math.lm2#L6632):**
+**Call shape [`lmx_stroud_en_r2_07_2`](../math.lm2#L7243):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
@@ -2712,13 +2844,15 @@ Source: [lmx_stroud.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_07_2_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_07_2_size`](../math.lm2#L4959):**
+**Call shape [`lmx_stroud_en_r2_07_2_size`](../math.lm2#L5242):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
@@ -2739,8 +2873,8 @@ Source: [lmx_stroud.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. 3 <= N <= 6. |
 | `option` | `int` | [in] chooses rule option 1 or 2. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_07_3 ( int n , int option , int o , double x [ ] , double w [ ] )
@@ -2748,7 +2882,7 @@ void lmx_stroud_en_r2_07_3 ( int n , int option , int o , double x [ ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_07_3`](../math.lm2#L6843):**
+**Call shape [`lmx_stroud_en_r2_07_3`](../math.lm2#L7466):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
@@ -2768,13 +2902,15 @@ Source: [lmx_stroud.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_07_3_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_07_3_size`](../math.lm2#L4964):**
+**Call shape [`lmx_stroud_en_r2_07_3_size`](../math.lm2#L5247):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
@@ -2795,8 +2931,8 @@ Source: [lmx_stroud.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. 3 <= N <= 6. |
 | `option` | `int` | [in] chooses rule option 1 or 2. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_09_1 ( int n , int option , int o , double x [ ] , double w [ ] )
@@ -2804,7 +2940,7 @@ void lmx_stroud_en_r2_09_1 ( int n , int option , int o , double x [ ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_09_1`](../math.lm2#L6852):**
+**Call shape [`lmx_stroud_en_r2_09_1`](../math.lm2#L7475):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
@@ -2824,13 +2960,15 @@ Source: [lmx_stroud.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_09_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_09_1_size`](../math.lm2#L4969):**
+**Call shape [`lmx_stroud_en_r2_09_1_size`](../math.lm2#L5252):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
@@ -2851,8 +2989,8 @@ Source: [lmx_stroud.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. 3 <= N <= 5. |
 | `option` | `int` | [in] chooses rule option 1 or 2. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_en_r2_11_1 ( int n , int option , int o , double x [ ] , double w [ ] )
@@ -2860,7 +2998,7 @@ void lmx_stroud_en_r2_11_1 ( int n , int option , int o , double x [ ] , double 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_en_r2_11_1`](../math.lm2#L6861):**
+**Call shape [`lmx_stroud_en_r2_11_1`](../math.lm2#L7484):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
@@ -2880,13 +3018,15 @@ Source: [lmx_stroud.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_en_r2_11_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_en_r2_11_1_size`](../math.lm2#L4974):**
+**Call shape [`lmx_stroud_en_r2_11_1_size`](../math.lm2#L5257):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
@@ -2905,7 +3045,9 @@ Source: [lmx_stroud.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
-| `alpha` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the polynomial exponents. 0 <= ALPHA[*]. |
+| `alpha` | `int_array_parameter` | [in] the polynomial exponents. 0 <= ALPHA[*]. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_en_r2_monomial_integral ( int n , int alpha [ ] )
@@ -2913,7 +3055,7 @@ double lmx_stroud_en_r2_monomial_integral ( int n , int alpha [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_en_r2_monomial_integral`](../math.lm2#L6053):**
+**Call shape [`lmx_stroud_en_r2_monomial_integral`](../math.lm2#L7014):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
@@ -2934,13 +3076,15 @@ Source: [lmx_stroud.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `expon` | `int` | [in] the exponent. 0 <= EXPON. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ep1_glg_monomial_integral ( int expon , double alpha )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ep1_glg_monomial_integral`](../math.lm2#L6169):**
+**Call shape [`lmx_stroud_ep1_glg_monomial_integral`](../math.lm2#L6486):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
@@ -2960,13 +3104,15 @@ Source: [lmx_stroud.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `expon` | `int` | [in] the exponent. 0 <= EXPON. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_ep1_lag_monomial_integral ( int expon )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_ep1_lag_monomial_integral`](../math.lm2#L4823):**
+**Call shape [`lmx_stroud_ep1_lag_monomial_integral`](../math.lm2#L5106):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
@@ -2987,8 +3133,8 @@ Source: [lmx_stroud.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_epn_glg_00_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -2996,7 +3142,7 @@ void lmx_stroud_epn_glg_00_1 ( int n , double alpha , int o , double x [ ] , dou
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_epn_glg_00_1`](../math.lm2#L6479):**
+**Call shape [`lmx_stroud_epn_glg_00_1`](../math.lm2#L6984):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
@@ -3017,13 +3163,15 @@ Source: [lmx_stroud.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_epn_glg_00_1_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_epn_glg_00_1_size`](../math.lm2#L6204):**
+**Call shape [`lmx_stroud_epn_glg_00_1_size`](../math.lm2#L6521):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
@@ -3044,8 +3192,8 @@ Source: [lmx_stroud.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_epn_glg_01_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -3053,7 +3201,7 @@ void lmx_stroud_epn_glg_01_1 ( int n , double alpha , int o , double x [ ] , dou
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_epn_glg_01_1`](../math.lm2#L6488):**
+**Call shape [`lmx_stroud_epn_glg_01_1`](../math.lm2#L6993):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
@@ -3074,13 +3222,15 @@ Source: [lmx_stroud.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_epn_glg_01_1_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_epn_glg_01_1_size`](../math.lm2#L6210):**
+**Call shape [`lmx_stroud_epn_glg_01_1_size`](../math.lm2#L6527):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
@@ -3101,8 +3251,8 @@ Source: [lmx_stroud.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_epn_glg_02_xiu ( int n , double alpha , int o , double x [ ] , double w [ ] )
@@ -3110,7 +3260,7 @@ void lmx_stroud_epn_glg_02_xiu ( int n , double alpha , int o , double x [ ] , d
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_epn_glg_02_xiu`](../math.lm2#L6497):**
+**Call shape [`lmx_stroud_epn_glg_02_xiu`](../math.lm2#L7002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
@@ -3131,13 +3281,15 @@ Source: [lmx_stroud.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the spatial dimension. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_epn_glg_02_xiu_size ( int n , double alpha )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_epn_glg_02_xiu_size`](../math.lm2#L6216):**
+**Call shape [`lmx_stroud_epn_glg_02_xiu_size`](../math.lm2#L6533):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
@@ -3156,8 +3308,10 @@ Source: [lmx_stroud.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents. |
+| `expon` | `int_array_parameter` | [in] the exponents. |
 | `alpha` | `double` | [in] the exponent of X in the weight function. -1.0 < ALPHA. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_epn_glg_monomial_integral ( int n , int expon [ ] , double alpha )
@@ -3165,7 +3319,7 @@ double lmx_stroud_epn_glg_monomial_integral ( int n , int expon [ ] , double alp
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_epn_glg_monomial_integral`](../math.lm2#L6116):**
+**Call shape [`lmx_stroud_epn_glg_monomial_integral`](../math.lm2#L7077):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
@@ -3185,8 +3339,8 @@ Source: [lmx_stroud.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_epn_lag_00_1 ( int n , int o , double x [ ] , double w [ ] )
@@ -3194,7 +3348,7 @@ void lmx_stroud_epn_lag_00_1 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_epn_lag_00_1`](../math.lm2#L6640):**
+**Call shape [`lmx_stroud_epn_lag_00_1`](../math.lm2#L7251):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
@@ -3214,13 +3368,15 @@ Source: [lmx_stroud.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_epn_lag_00_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_epn_lag_00_1_size`](../math.lm2#L4979):**
+**Call shape [`lmx_stroud_epn_lag_00_1_size`](../math.lm2#L5262):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
@@ -3240,8 +3396,8 @@ Source: [lmx_stroud.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_epn_lag_01_1 ( int n , int o , double x [ ] , double w [ ] )
@@ -3249,7 +3405,7 @@ void lmx_stroud_epn_lag_01_1 ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_epn_lag_01_1`](../math.lm2#L6648):**
+**Call shape [`lmx_stroud_epn_lag_01_1`](../math.lm2#L7259):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
@@ -3269,13 +3425,15 @@ Source: [lmx_stroud.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_epn_lag_01_1_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_epn_lag_01_1_size`](../math.lm2#L4984):**
+**Call shape [`lmx_stroud_epn_lag_01_1_size`](../math.lm2#L5267):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
@@ -3295,8 +3453,8 @@ Source: [lmx_stroud.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 | `o` | `int` | [in] the order. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_epn_lag_02_xiu ( int n , int o , double x [ ] , double w [ ] )
@@ -3304,7 +3462,7 @@ void lmx_stroud_epn_lag_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_epn_lag_02_xiu`](../math.lm2#L6656):**
+**Call shape [`lmx_stroud_epn_lag_02_xiu`](../math.lm2#L7267):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
@@ -3324,13 +3482,15 @@ Source: [lmx_stroud.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_epn_lag_02_xiu_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_epn_lag_02_xiu_size`](../math.lm2#L4989):**
+**Call shape [`lmx_stroud_epn_lag_02_xiu_size`](../math.lm2#L5272):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
@@ -3349,7 +3509,9 @@ Source: [lmx_stroud.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents. |
+| `expon` | `int_array_parameter` | [in] the exponents. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_epn_lag_monomial_integral ( int n , int expon [ ] )
@@ -3357,7 +3519,7 @@ double lmx_stroud_epn_lag_monomial_integral ( int n , int expon [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_epn_lag_monomial_integral`](../math.lm2#L6070):**
+**Call shape [`lmx_stroud_epn_lag_monomial_integral`](../math.lm2#L7031):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
@@ -3381,8 +3543,8 @@ Source: [lmx_stroud.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `delta0` | `double` | [in] the ratio B0 / A0. |
 | `c1` | `double` | [in] the coefficient of P(0,X) in the definition of P(2,X). |
 | `volume_1d` | `double` | [in] the 1D integral of V(X). |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `x` | `double_array_parameter` | [out] the abscissas. |
+| `w` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_gw_02_xiu ( int n , int o , double gamma0 , double delta0 , double c1 , double volume_1d , double x [ ] , double w [ ] )
@@ -3390,7 +3552,7 @@ void lmx_stroud_gw_02_xiu ( int n , int o , double gamma0 , double delta0 , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_gw_02_xiu`](../math.lm2#L6799):**
+**Call shape [`lmx_stroud_gw_02_xiu`](../math.lm2#L7388):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
@@ -3410,13 +3572,15 @@ Source: [lmx_stroud.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the spatial dimension. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_gw_02_xiu_size ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_gw_02_xiu_size`](../math.lm2#L4994):**
+**Call shape [`lmx_stroud_gw_02_xiu_size`](../math.lm2#L5277):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
@@ -3436,13 +3600,15 @@ Source: [lmx_stroud.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `r` | `double` | [in] the radius of the hexagon. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_hexagon_area_2d ( double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_hexagon_area_2d`](../math.lm2#L4576):**
+**Call shape [`lmx_stroud_hexagon_area_2d`](../math.lm2#L4802):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
@@ -3460,13 +3626,15 @@ Source: [lmx_stroud.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function of two variables which is to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the hexagon. |
+| `func` | `lmx_stroud_hexagon_sum_func_callback` | [in] the name of the user supplied function of two variables which is to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the hexagon. |
 | `r` | `double` | [in] the radius of the hexagon. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_hexagon_sum ( double func ( double x , double y ) , double center [ 2 ] , double r , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -3474,7 +3642,7 @@ double lmx_stroud_hexagon_sum ( double func ( double x , double y ) , double cen
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_hexagon_sum`](../math.lm2#L5304):**
+**Call shape [`lmx_stroud_hexagon_sum`](../math.lm2#L7683):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -3492,13 +3660,15 @@ Source: [lmx_stroud.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_hexagon_unit_area_2d ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_hexagon_unit_area_2d`](../math.lm2#L6940):**
+**Call shape [`lmx_stroud_hexagon_unit_area_2d`](../math.lm2#L8142):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
@@ -3520,9 +3690,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `rule` | `int` | [in] the rule desired. 1, 1 point, degree 1; 2, 4 points, degree 3; 3, 7 points, degree 3; 4, 7 points, degree 5; |
 | `order` | `int` | [in] the order of the desired rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [out] the abscissas of the rule. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [out] the abscissas of the rule. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [out] the weights of the rule. |
 
 ```c
 void lmx_stroud_hexagon_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -3530,7 +3700,7 @@ void lmx_stroud_hexagon_unit_set ( int rule , int order , double xtab [ ] , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_hexagon_unit_set`](../math.lm2#L6698):**
+**Call shape [`lmx_stroud_hexagon_unit_set`](../math.lm2#L7320):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -3550,13 +3720,15 @@ Source: [lmx_stroud.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the rule desired. 1, 1 point, degree 1; 2, 4 points, degree 3; 3, 7 points, degree 3; 4, 7 points, degree 5; |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_hexagon_unit_size ( int rule )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_hexagon_unit_size`](../math.lm2#L5087):**
+**Call shape [`lmx_stroud_hexagon_unit_size`](../math.lm2#L5377):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
@@ -3576,13 +3748,15 @@ Source: [lmx_stroud.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the argument of the factorial function. 0 <= N. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_i4_factorial ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_i4_factorial`](../math.lm2#L4999):**
+**Call shape [`lmx_stroud_i4_factorial`](../math.lm2#L5282):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
@@ -3602,13 +3776,15 @@ Source: [lmx_stroud.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the argument of the double factorial function. If N is less than 1, I4_FACTORIAL2 is returned as 1. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_i4_factorial2 ( int n )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_i4_factorial2`](../math.lm2#L5004):**
+**Call shape [`lmx_stroud_i4_factorial2`](../math.lm2#L5288):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
@@ -3629,13 +3805,15 @@ Source: [lmx_stroud.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `i1` | `int` | [in] are two integers to be compared. (argument 1 of the source group `i1, i2`). |
 | `i2` | `int` | [in] are two integers to be compared. (argument 2 of the source group `i1, i2`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_i4_max ( int i1 , int i2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_i4_max`](../math.lm2#L4834):**
+**Call shape [`lmx_stroud_i4_max`](../math.lm2#L5117):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
@@ -3656,13 +3834,15 @@ Source: [lmx_stroud.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `i1` | `int` | [in] two integers to be compared. (argument 1 of the source group `i1, i2`). |
 | `i2` | `int` | [in] two integers to be compared. (argument 2 of the source group `i1, i2`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_i4_min ( int i1 , int i2 )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_i4_min`](../math.lm2#L4840):**
+**Call shape [`lmx_stroud_i4_min`](../math.lm2#L5123):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
@@ -3683,13 +3863,15 @@ Source: [lmx_stroud.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `i` | `int` | [in] the base and the power. J should be nonnegative. (argument 1 of the source group `i, j`). |
 | `j` | `int` | [in] the base and the power. J should be nonnegative. (argument 2 of the source group `i, j`). |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_i4_power ( int i , int j )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_i4_power`](../math.lm2#L4860):**
+**Call shape [`lmx_stroud_i4_power`](../math.lm2#L5143):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
@@ -3708,7 +3890,9 @@ Source: [lmx_stroud.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the vector to be summed. |
+| `a` | `int_array_parameter` | [in] the vector to be summed. |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_stroud_i4vec_sum ( int n , int a [ ] )
@@ -3716,7 +3900,7 @@ int lmx_stroud_i4vec_sum ( int n , int a [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_i4vec_sum`](../math.lm2#L6081):**
+**Call shape [`lmx_stroud_i4vec_sum`](../math.lm2#L7042):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
@@ -3735,7 +3919,7 @@ Source: [lmx_stroud.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [out] a vector of zeroes. |
+| `a` | `int_array_parameter` | [out] a vector of zeroes. |
 
 ```c
 void lmx_stroud_i4vec_zero ( int n , int a [ ] )
@@ -3743,7 +3927,7 @@ void lmx_stroud_i4vec_zero ( int n , int a [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_i4vec_zero`](../math.lm2#L6091):**
+**Call shape [`lmx_stroud_i4vec_zero`](../math.lm2#L7052):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
@@ -3763,7 +3947,7 @@ Source: [lmx_stroud.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the size of the set from which subsets are drawn. N must be positive. |
 | `k` | `int` | [in] the size of the desired subset. K must be between 0 and N. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | — |
+| `a` | `int_array_parameter` | — |
 | `in` | `@int` | [out] the element of the output subset which was not in the input set. Each new subset differs from the last one by adding one element and deleting another. |
 | `iout` | `@int` | [out] the element of the input subset which is not in the output subset. |
 
@@ -3773,7 +3957,7 @@ void lmx_stroud_ksub_next2 ( int n , int k , int a [ ] , int * in , int * iout )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_ksub_next2`](../math.lm2#L6776):**
+**Call shape [`lmx_stroud_ksub_next2`](../math.lm2#L7421):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
@@ -3792,8 +3976,8 @@ Source: [lmx_stroud.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `order` | `int` | [in] the order of the rule. N must be between 1 and 33, 63, 64, 65, 127 or 255. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights of the rule. The weights are positive, symmetric and should sum to 2. |
+| `xtab` | `double_array_parameter` | [out] the abscissas of the rule. |
+| `weight` | `double_array_parameter` | [out] the weights of the rule. The weights are positive, symmetric and should sum to 2. |
 
 ```c
 void lmx_stroud_legendre_set ( int order , double xtab [ ] , double weight [ ] )
@@ -3801,7 +3985,7 @@ void lmx_stroud_legendre_set ( int order , double xtab [ ] , double weight [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_legendre_set`](../math.lm2#L5987):**
+**Call shape [`lmx_stroud_legendre_set`](../math.lm2#L6675):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
@@ -3820,8 +4004,8 @@ Source: [lmx_stroud.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `order` | `int` | [in] the order of the rule. ORDER must be between 1 and 9. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [out] the abscissas of the rule. |
+| `weight` | `double_array_parameter` | [out] the weights of the rule. |
 
 ```c
 void lmx_stroud_legendre_set_x1 ( int order , double xtab [ ] , double weight [ ] )
@@ -3829,7 +4013,7 @@ void lmx_stroud_legendre_set_x1 ( int order , double xtab [ ] , double weight [ 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_legendre_set_x1`](../math.lm2#L5994):**
+**Call shape [`lmx_stroud_legendre_set_x1`](../math.lm2#L6682):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
@@ -3848,8 +4032,8 @@ Source: [lmx_stroud.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `order` | `int` | [in] the order of the rule. ORDER must be between 1 and 9. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas of the rule. |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [out] the abscissas of the rule. |
+| `weight` | `double_array_parameter` | [out] the weights of the rule. |
 
 ```c
 void lmx_stroud_legendre_set_x2 ( int order , double xtab [ ] , double weight [ ] )
@@ -3857,7 +4041,7 @@ void lmx_stroud_legendre_set_x2 ( int order , double xtab [ ] , double weight [ 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_legendre_set_x2`](../math.lm2#L6001):**
+**Call shape [`lmx_stroud_legendre_set_x2`](../math.lm2#L6689):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
@@ -3875,12 +4059,14 @@ Source: [lmx_stroud.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the circle. |
+| `func` | `lmx_stroud_lens_half_2d_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the circle. |
 | `r` | `double` | [in] the radius of the circle. |
 | `theta1` | `double` | [in] the angles of the rays that begin and end the arc. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles of the rays that begin and end the arc. (argument 2 of the source group `theta1, theta2`). |
 | `order` | `int` | [in] the order of the Gauss-Legendre rule to be used. Legal values include 1 through 20, 32 or 64. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_lens_half_2d ( double func ( double x , double y ) , double center [ 2 ] , double r , double theta1 , double theta2 , int order )
@@ -3888,7 +4074,7 @@ double lmx_stroud_lens_half_2d ( double func ( double x , double y ) , double ce
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_lens_half_2d`](../math.lm2#L5188):**
+**Call shape [`lmx_stroud_lens_half_2d`](../math.lm2#L7706):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
@@ -3910,13 +4096,15 @@ Source: [lmx_stroud.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `theta1` | `double` | [in] the angles of the rays that begin and end the arc. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the angles of the rays that begin and end the arc. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_lens_half_area_2d ( double r , double theta1 , double theta2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_lens_half_area_2d`](../math.lm2#L4678):**
+**Call shape [`lmx_stroud_lens_half_area_2d`](../math.lm2#L4910):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
@@ -3937,13 +4125,15 @@ Source: [lmx_stroud.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the circle. |
 | `h` | `double` | [in] the height of the half lens region. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_lens_half_h_area_2d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_lens_half_h_area_2d`](../math.lm2#L4727):**
+**Call shape [`lmx_stroud_lens_half_h_area_2d`](../math.lm2#L4961):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
@@ -3964,13 +4154,15 @@ Source: [lmx_stroud.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the circle. |
 | `w` | `double` | [in] the width of the half lens region. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_lens_half_w_area_2d ( double r , double w )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_lens_half_w_area_2d`](../math.lm2#L4768):**
+**Call shape [`lmx_stroud_lens_half_w_area_2d`](../math.lm2#L5002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
@@ -3990,8 +4182,10 @@ Source: [lmx_stroud.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `dim_num` | `int` | [in] the spatial dimension. |
 | `point_num` | `int` | [in] the number of points at which the monomial is to be evaluated. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the point coordinates. |
-| `expon` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents. |
+| `x` | `double_array_parameter` | [in] the point coordinates. |
+| `expon` | `int_array_parameter` | [in] the exponents. |
+
+**LMX result type:** `@double`.
 
 ```c
 double * lmx_stroud_monomial_value ( int dim_num , int point_num , double x [ ] , int expon [ ] )
@@ -3999,7 +4193,7 @@ double * lmx_stroud_monomial_value ( int dim_num , int point_num , double x [ ] 
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_monomial_value`](../math.lm2#L6672):**
+**Call shape [`lmx_stroud_monomial_value`](../math.lm2#L7365):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
@@ -4017,8 +4211,10 @@ Source: [lmx_stroud.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the octahedron. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_octahedron_unit_nd ( double func ( int n , double x [ ] ) , int n )
@@ -4026,7 +4222,7 @@ double lmx_stroud_octahedron_unit_nd ( double func ( int n , double x [ ] ) , in
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_octahedron_unit_nd`](../math.lm2#L5652):**
+**Call shape [`lmx_stroud_octahedron_unit_nd`](../math.lm2#L6295):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
@@ -4046,13 +4242,15 @@ Source: [lmx_stroud.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_octahedron_unit_volume_nd ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_octahedron_unit_volume_nd`](../math.lm2#L5023):**
+**Call shape [`lmx_stroud_octahedron_unit_volume_nd`](../math.lm2#L5307):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
@@ -4070,9 +4268,11 @@ Source: [lmx_stroud.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the coordinates of one corner of the parallelipiped, and its 3 immediate neighbors. (argument 1 of the source group `x, y, z`). |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the coordinates of one corner of the parallelipiped, and its 3 immediate neighbors. (argument 2 of the source group `x, y, z`). |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the coordinates of one corner of the parallelipiped, and its 3 immediate neighbors. (argument 3 of the source group `x, y, z`). |
+| `x` | `double_array_4_parameter` | [in] the coordinates of one corner of the parallelipiped, and its 3 immediate neighbors. (argument 1 of the source group `x, y, z`). |
+| `y` | `double_array_4_parameter` | [in] the coordinates of one corner of the parallelipiped, and its 3 immediate neighbors. (argument 2 of the source group `x, y, z`). |
+| `z` | `double_array_4_parameter` | [in] the coordinates of one corner of the parallelipiped, and its 3 immediate neighbors. (argument 3 of the source group `x, y, z`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_parallelipiped_volume_3d ( double x [ 4 ] , double y [ 4 ] , double z [ 4 ] )
@@ -4080,7 +4280,7 @@ double lmx_stroud_parallelipiped_volume_3d ( double x [ 4 ] , double y [ 4 ] , d
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_parallelipiped_volume_3d`](../math.lm2#L4434):**
+**Call shape [`lmx_stroud_parallelipiped_volume_3d`](../math.lm2#L5049):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
@@ -4099,7 +4299,9 @@ Source: [lmx_stroud.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
-| `v` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the N+1 columns of V contains the coordinates of the "corners" of the parallelipiped. |
+| `v` | `double_array_parameter` | [in] the N+1 columns of V contains the coordinates of the "corners" of the parallelipiped. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_parallelipiped_volume_nd ( int n , double v [ ] )
@@ -4107,7 +4309,7 @@ double lmx_stroud_parallelipiped_volume_nd ( int n , double v [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_parallelipiped_volume_nd`](../math.lm2#L5907):**
+**Call shape [`lmx_stroud_parallelipiped_volume_nd`](../math.lm2#L6583):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
@@ -4126,8 +4328,10 @@ Source: [lmx_stroud.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_polygon_1_2d ( int n , double x [ ] , double y [ ] )
@@ -4135,7 +4339,7 @@ double lmx_stroud_polygon_1_2d ( int n , double x [ ] , double y [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_polygon_1_2d`](../math.lm2#L5940):**
+**Call shape [`lmx_stroud_polygon_1_2d`](../math.lm2#L6618):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
@@ -4154,8 +4358,10 @@ Source: [lmx_stroud.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_polygon_x_2d ( int n , double x [ ] , double y [ ] )
@@ -4163,7 +4369,7 @@ double lmx_stroud_polygon_x_2d ( int n , double x [ ] , double y [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_polygon_x_2d`](../math.lm2#L5947):**
+**Call shape [`lmx_stroud_polygon_x_2d`](../math.lm2#L6627):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
@@ -4182,8 +4388,10 @@ Source: [lmx_stroud.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_polygon_xx_2d ( int n , double x [ ] , double y [ ] )
@@ -4191,7 +4399,7 @@ double lmx_stroud_polygon_xx_2d ( int n , double x [ ] , double y [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_polygon_xx_2d`](../math.lm2#L5954):**
+**Call shape [`lmx_stroud_polygon_xx_2d`](../math.lm2#L6636):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
@@ -4210,8 +4418,10 @@ Source: [lmx_stroud.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_polygon_xy_2d ( int n , double x [ ] , double y [ ] )
@@ -4219,7 +4429,7 @@ double lmx_stroud_polygon_xy_2d ( int n , double x [ ] , double y [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_polygon_xy_2d`](../math.lm2#L5961):**
+**Call shape [`lmx_stroud_polygon_xy_2d`](../math.lm2#L6645):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
@@ -4238,8 +4448,10 @@ Source: [lmx_stroud.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_polygon_y_2d ( int n , double x [ ] , double y [ ] )
@@ -4247,7 +4459,7 @@ double lmx_stroud_polygon_y_2d ( int n , double x [ ] , double y [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_polygon_y_2d`](../math.lm2#L5968):**
+**Call shape [`lmx_stroud_polygon_y_2d`](../math.lm2#L6654):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
@@ -4266,8 +4478,10 @@ Source: [lmx_stroud.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices of the polygon. These vertices should be given in counter-clockwise order. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_polygon_yy_2d ( int n , double x [ ] , double y [ ] )
@@ -4275,7 +4489,7 @@ double lmx_stroud_polygon_yy_2d ( int n , double x [ ] , double y [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_polygon_yy_2d`](../math.lm2#L5975):**
+**Call shape [`lmx_stroud_polygon_yy_2d`](../math.lm2#L6663):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
@@ -4297,13 +4511,15 @@ Source: [lmx_stroud.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `beta` | `int` | [in] the exponents of X, Y and Z in the monomial. (argument 2 of the source group `alpha, beta, gamma`). |
 | `gamma` | `int` | [in] the exponents of X, Y and Z in the monomial. (argument 3 of the source group `alpha, beta, gamma`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_pyramid_unit_monomial_3d ( int alpha , int beta , int gamma )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_monomial_3d`](../math.lm2#L4800):**
+**Call shape [`lmx_stroud_pyramid_unit_monomial_3d`](../math.lm2#L5083):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
@@ -4321,7 +4537,9 @@ Source: [lmx_stroud.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o01_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o01_3d ( double func ( double x , double y , double z ) )
@@ -4329,7 +4547,7 @@ double lmx_stroud_pyramid_unit_o01_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o01_3d`](../math.lm2#L4476):**
+**Call shape [`lmx_stroud_pyramid_unit_o01_3d`](../math.lm2#L5619):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
@@ -4347,7 +4565,9 @@ Source: [lmx_stroud.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o05_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o05_3d ( double func ( double x , double y , double z ) )
@@ -4355,7 +4575,7 @@ double lmx_stroud_pyramid_unit_o05_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o05_3d`](../math.lm2#L4481):**
+**Call shape [`lmx_stroud_pyramid_unit_o05_3d`](../math.lm2#L5640):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
@@ -4373,7 +4593,9 @@ Source: [lmx_stroud.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o06_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o06_3d ( double func ( double x , double y , double z ) )
@@ -4381,7 +4603,7 @@ double lmx_stroud_pyramid_unit_o06_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o06_3d`](../math.lm2#L4486):**
+**Call shape [`lmx_stroud_pyramid_unit_o06_3d`](../math.lm2#L5661):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
@@ -4399,7 +4621,9 @@ Source: [lmx_stroud.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o08_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o08_3d ( double func ( double x , double y , double z ) )
@@ -4407,7 +4631,7 @@ double lmx_stroud_pyramid_unit_o08_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o08_3d`](../math.lm2#L4491):**
+**Call shape [`lmx_stroud_pyramid_unit_o08_3d`](../math.lm2#L5682):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
@@ -4425,7 +4649,9 @@ Source: [lmx_stroud.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o08b_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o08b_3d ( double func ( double x , double y , double z ) )
@@ -4433,7 +4659,7 @@ double lmx_stroud_pyramid_unit_o08b_3d ( double func ( double x , double y , dou
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o08b_3d`](../math.lm2#L4496):**
+**Call shape [`lmx_stroud_pyramid_unit_o08b_3d`](../math.lm2#L5703):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
@@ -4451,7 +4677,9 @@ Source: [lmx_stroud.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o09_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o09_3d ( double func ( double x , double y , double z ) )
@@ -4459,7 +4687,7 @@ double lmx_stroud_pyramid_unit_o09_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o09_3d`](../math.lm2#L4501):**
+**Call shape [`lmx_stroud_pyramid_unit_o09_3d`](../math.lm2#L5724):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
@@ -4477,7 +4705,9 @@ Source: [lmx_stroud.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o13_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o13_3d ( double func ( double x , double y , double z ) )
@@ -4485,7 +4715,7 @@ double lmx_stroud_pyramid_unit_o13_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o13_3d`](../math.lm2#L4506):**
+**Call shape [`lmx_stroud_pyramid_unit_o13_3d`](../math.lm2#L5745):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
@@ -4503,7 +4733,9 @@ Source: [lmx_stroud.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o18_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o18_3d ( double func ( double x , double y , double z ) )
@@ -4511,7 +4743,7 @@ double lmx_stroud_pyramid_unit_o18_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o18_3d`](../math.lm2#L4511):**
+**Call shape [`lmx_stroud_pyramid_unit_o18_3d`](../math.lm2#L5766):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
@@ -4529,7 +4761,9 @@ Source: [lmx_stroud.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o27_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o27_3d ( double func ( double x , double y , double z ) )
@@ -4537,7 +4771,7 @@ double lmx_stroud_pyramid_unit_o27_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o27_3d`](../math.lm2#L4516):**
+**Call shape [`lmx_stroud_pyramid_unit_o27_3d`](../math.lm2#L5787):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
@@ -4555,7 +4789,9 @@ Source: [lmx_stroud.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `lmx_stroud_pyramid_unit_o48_3d_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_pyramid_unit_o48_3d ( double func ( double x , double y , double z ) )
@@ -4563,7 +4799,7 @@ double lmx_stroud_pyramid_unit_o48_3d ( double func ( double x , double y , doub
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_o48_3d`](../math.lm2#L4521):**
+**Call shape [`lmx_stroud_pyramid_unit_o48_3d`](../math.lm2#L5808):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
@@ -4581,13 +4817,15 @@ Source: [lmx_stroud.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_pyramid_unit_volume_3d ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_unit_volume_3d`](../math.lm2#L6945):**
+**Call shape [`lmx_stroud_pyramid_unit_volume_3d`](../math.lm2#L8147):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
@@ -4610,13 +4848,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `r` | `double` | [in] the "radius" of the pyramid, that is, half the length of one of the sides of the square base. |
 | `h` | `double` | [in] the height of the pyramid. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_pyramid_volume_3d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_pyramid_volume_3d`](../math.lm2#L4733):**
+**Call shape [`lmx_stroud_pyramid_volume_3d`](../math.lm2#L4967):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
@@ -4634,9 +4874,11 @@ Source: [lmx_stroud.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the cube. |
 | `nsub` | `int` | [in] the number of subdivisions (in each dimension). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_qmdpt ( double func ( int n , double x [ ] ) , int n , int nsub )
@@ -4644,7 +4886,7 @@ double lmx_stroud_qmdpt ( double func ( int n , double x [ ] ) , int n , int nsu
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_qmdpt`](../math.lm2#L5814):**
+**Call shape [`lmx_stroud_qmdpt`](../math.lm2#L6463):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
@@ -4662,9 +4904,11 @@ Source: [lmx_stroud.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | [in] the name of the user supplied function which evaluates F(X). |
+| `func` | `lmx_stroud_qmult_1d_func_callback` | [in] the name of the user supplied function which evaluates F(X). |
 | `a` | `double` | [in] the lower and upper limits of integration. (argument 1 of the source group `a, b`). |
 | `b` | `double` | [in] the lower and upper limits of integration. (argument 2 of the source group `a, b`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_qmult_1d ( double func ( double x ) , double a , double b )
@@ -4672,7 +4916,7 @@ double lmx_stroud_qmult_1d ( double func ( double x ) , double a , double b )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_qmult_1d`](../math.lm2#L5146):**
+**Call shape [`lmx_stroud_qmult_1d`](../math.lm2#L7720):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
@@ -4690,11 +4934,13 @@ Source: [lmx_stroud.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function which evaluates F(X,Y). |
+| `func` | `lmx_stroud_qmult_2d_func_callback` | [in] the name of the user supplied function which evaluates F(X,Y). |
 | `a` | `double` | [in] the lower and upper limits of X integration. (argument 1 of the source group `a, b`). |
 | `b` | `double` | [in] the lower and upper limits of X integration. (argument 2 of the source group `a, b`). |
-| `fup` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | [in] double FLO ( double x ), the names of the user supplied functions which evaluate the upper and lower limits of the Y integration. |
-| `flo` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | — |
+| `fup` | `lmx_stroud_qmult_2d_fup_callback` | [in] double FLO ( double x ), the names of the user supplied functions which evaluate the upper and lower limits of the Y integration. |
+| `flo` | `lmx_stroud_qmult_2d_flo_callback` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_qmult_2d ( double func ( double x , double y ) , double a , double b , double fup ( double x ) , double flo ( double x ) )
@@ -4702,7 +4948,7 @@ double lmx_stroud_qmult_2d ( double func ( double x , double y ) , double a , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_qmult_2d`](../math.lm2#L5401):**
+**Call shape [`lmx_stroud_qmult_2d`](../math.lm2#L7739):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
@@ -4720,13 +4966,15 @@ Source: [lmx_stroud.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied unction which evaluates F(X,Y,Z). |
+| `func` | `lmx_stroud_qmult_3d_func_callback` | [in] the name of the user supplied unction which evaluates F(X,Y,Z). |
 | `a` | `double` | [in] the lower and upper limits of X integration. (argument 1 of the source group `a, b`). |
 | `b` | `double` | [in] the lower and upper limits of X integration. (argument 2 of the source group `a, b`). |
-| `fup1` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | [in] double FLO1 ( double x ), the names of the user supplied functions which evaluate the upper and lower limits of the Y integration. |
-| `flo1` | `c.lmx_base_stroud_rule_double_double_x_189da26749` | — |
-| `fup2` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | — |
-| `flo2` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the names of the user supplied functions which evaluate the upper and lower limits of the Z integration. |
+| `fup1` | `lmx_stroud_qmult_3d_fup1_callback` | [in] double FLO1 ( double x ), the names of the user supplied functions which evaluate the upper and lower limits of the Y integration. |
+| `flo1` | `lmx_stroud_qmult_3d_flo1_callback` | — |
+| `fup2` | `lmx_stroud_qmult_3d_fup2_callback` | — |
+| `flo2` | `lmx_stroud_qmult_3d_flo2_callback` | [in] the names of the user supplied functions which evaluate the upper and lower limits of the Z integration. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_qmult_3d ( double func ( double x , double y , double z ) , double a , double b , double fup1 ( double x ) , double flo1 ( double x ) , double fup2 ( double x , double y ) , double flo2 ( double x , double y ) )
@@ -4734,7 +4982,7 @@ double lmx_stroud_qmult_3d ( double func ( double x , double y , double z ) , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_qmult_3d`](../math.lm2#L5565):**
+**Call shape [`lmx_stroud_qmult_3d`](../math.lm2#L7764):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
@@ -4754,13 +5002,15 @@ Source: [lmx_stroud.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `s` | `double` | [in] the argument. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_asin ( double s )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_asin`](../math.lm2#L4777):**
+**Call shape [`lmx_stroud_r8_asin`](../math.lm2#L5011):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
@@ -4781,13 +5031,15 @@ Source: [lmx_stroud.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the values of N and K. (argument 1 of the source group `n, k`). |
 | `k` | `int` | [in] the values of N and K. (argument 2 of the source group `n, k`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_choose ( int n , int k )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_choose`](../math.lm2#L5054):**
+**Call shape [`lmx_stroud_r8_choose`](../math.lm2#L5339):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
@@ -4807,13 +5059,15 @@ Source: [lmx_stroud.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the argument of the factorial function. If N is less than 1, the function value is returned as 1. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_factorial ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_factorial`](../math.lm2#L5028):**
+**Call shape [`lmx_stroud_r8_factorial`](../math.lm2#L5313):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
@@ -4836,13 +5090,15 @@ Source: [lmx_stroud.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `c` | `double` | [in] the arguments of the function. C must not be equal to a nonpositive integer. X < 1. (argument 3 of the source group `a, b, c, x`). |
 | `x` | `double` | [in] the arguments of the function. C must not be equal to a nonpositive integer. X < 1. (argument 4 of the source group `a, b, c, x`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_hyper_2f1 ( double a , double b , double c , double x )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_hyper_2f1`](../math.lm2#L4557):**
+**Call shape [`lmx_stroud_r8_hyper_2f1`](../math.lm2#L4783):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
@@ -4862,13 +5118,15 @@ Source: [lmx_stroud.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `i` | `int` | [in] the power of -1. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_mop ( int i )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_mop`](../math.lm2#L4849):**
+**Call shape [`lmx_stroud_r8_mop`](../math.lm2#L5132):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
@@ -4888,13 +5146,15 @@ Source: [lmx_stroud.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `xx` | `double` | [in] the argument of the function. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_psi ( double xx )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_psi`](../math.lm2#L4786):**
+**Call shape [`lmx_stroud_r8_psi`](../math.lm2#L5020):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
@@ -4921,7 +5181,7 @@ void lmx_stroud_r8_swap ( double * x , double * y )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_r8_swap`](../math.lm2#L6981):**
+**Call shape [`lmx_stroud_r8_swap`](../math.lm2#L8183):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
@@ -4949,7 +5209,7 @@ void lmx_stroud_r8_swap3 ( double * x , double * y , double * z )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_r8_swap3`](../math.lm2#L6993):**
+**Call shape [`lmx_stroud_r8_swap3`](../math.lm2#L8195):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
@@ -4969,13 +5229,15 @@ Source: [lmx_stroud.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `seed` | `@int` | [in] a seed for the random number generator. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8_uniform_01 ( int * seed )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8_uniform_01`](../math.lm2#L7003):**
+**Call shape [`lmx_stroud_r8_uniform_01`](../math.lm2#L8205):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
@@ -4994,8 +5256,10 @@ Source: [lmx_stroud.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the matrix. N must be positive. |
-| `a_lu` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the LU factors from R8GE_FA or R8GE_TRF. |
-| `pivot` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] as computed by R8GE_FA or R8GE_TRF. |
+| `a_lu` | `double_array_parameter` | [in] the LU factors from R8GE_FA or R8GE_TRF. |
+| `pivot` | `int_array_parameter` | [in] as computed by R8GE_FA or R8GE_TRF. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_r8ge_det ( int n , double a_lu [ ] , int pivot [ ] )
@@ -5003,7 +5267,7 @@ double lmx_stroud_r8ge_det ( int n , double a_lu [ ] , int pivot [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8ge_det`](../math.lm2#L6015):**
+**Call shape [`lmx_stroud_r8ge_det`](../math.lm2#L6703):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
@@ -5022,8 +5286,10 @@ Source: [lmx_stroud.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the matrix. N must be positive. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the matrix to be factored. |
-| `pivot` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [out] a vector of pivot indices. |
+| `a` | `double_array_parameter` | [in] the matrix to be factored. |
+| `pivot` | `int_array_parameter` | [out] a vector of pivot indices. |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_stroud_r8ge_fa ( int n , double a [ ] , int pivot [ ] )
@@ -5031,7 +5297,7 @@ int lmx_stroud_r8ge_fa ( int n , double a [ ] , int pivot [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_r8ge_fa`](../math.lm2#L6028):**
+**Call shape [`lmx_stroud_r8ge_fa`](../math.lm2#L6716):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
@@ -5050,8 +5316,10 @@ Source: [lmx_stroud.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vectors. |
-| `a1` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the two vectors to be considered. (argument 1 of the source group `a1, a2`). |
-| `a2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`). |
+| `a1` | `double_array_parameter` | [in] the two vectors to be considered. (argument 1 of the source group `a1, a2`). |
+| `a2` | `double_array_parameter` | [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
@@ -5059,7 +5327,7 @@ double lmx_stroud_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8vec_dot_product`](../math.lm2#L5927):**
+**Call shape [`lmx_stroud_r8vec_dot_product`](../math.lm2#L6603):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
@@ -5082,13 +5350,15 @@ Source: [lmx_stroud.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `xhi` | `double` | [in] the low and high values. (argument 2 of the source group `xlo, xhi`). |
 | `ival` | `int` | [in] the index of the desired point. IVAL is normally between 1 and N, but may be any integer value. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_r8vec_even_select ( int n , double xlo , double xhi , int ival )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_r8vec_even_select`](../math.lm2#L6387):**
+**Call shape [`lmx_stroud_r8vec_even_select`](../math.lm2#L6846):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
@@ -5107,7 +5377,9 @@ Source: [lmx_stroud.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] a vector of real numbers. |
+| `a` | `double_array_parameter` | [in] a vector of real numbers. |
+
+**LMX result type:** `int`.
 
 ```c
 int lmx_stroud_r8vec_mirror_next ( int n , double a [ ] )
@@ -5115,7 +5387,7 @@ int lmx_stroud_r8vec_mirror_next ( int n , double a [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_r8vec_mirror_next`](../math.lm2#L5886):**
+**Call shape [`lmx_stroud_r8vec_mirror_next`](../math.lm2#L6562):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
@@ -5134,7 +5406,7 @@ Source: [lmx_stroud.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of components of the vector. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the vector to be printed. |
+| `a` | `double_array_parameter` | [in] the vector to be printed. |
 | `title` | `@char` | [in] a title. |
 
 ```c
@@ -5143,7 +5415,7 @@ void lmx_stroud_r8vec_print ( int n , double a [ ] , char * title )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_r8vec_print`](../math.lm2#L6041):**
+**Call shape [`lmx_stroud_r8vec_print`](../math.lm2#L6729):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
@@ -5162,7 +5434,7 @@ Source: [lmx_stroud.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the number of entries in the vector. |
-| `a` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] a vector of zeroes. |
+| `a` | `double_array_parameter` | [out] a vector of zeroes. |
 
 ```c
 void lmx_stroud_r8vec_zero ( int n , double a [ ] )
@@ -5170,7 +5442,7 @@ void lmx_stroud_r8vec_zero ( int n , double a [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_r8vec_zero`](../math.lm2#L5896):**
+**Call shape [`lmx_stroud_r8vec_zero`](../math.lm2#L6572):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
@@ -5188,9 +5460,11 @@ Source: [lmx_stroud.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function. |
-| `a` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the lower and upper limits for X, Y and Z. (argument 1 of the source group `a, b`). |
-| `b` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the lower and upper limits for X, Y and Z. (argument 2 of the source group `a, b`). |
+| `func` | `lmx_stroud_rectangle_3d_func_callback` | [in] the name of the user supplied function. |
+| `a` | `double_array_3_parameter` | [in] the lower and upper limits for X, Y and Z. (argument 1 of the source group `a, b`). |
+| `b` | `double_array_3_parameter` | [in] the lower and upper limits for X, Y and Z. (argument 2 of the source group `a, b`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_rectangle_3d ( double func ( double x , double y , double z ) , double a [ 3 ] , double b [ 3 ] )
@@ -5198,7 +5472,7 @@ double lmx_stroud_rectangle_3d ( double func ( double x , double y , double z ) 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_rectangle_3d`](../math.lm2#L5543):**
+**Call shape [`lmx_stroud_rectangle_3d`](../math.lm2#L7778):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
@@ -5216,14 +5490,16 @@ Source: [lmx_stroud.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the function to be integrated. |
-| `xval` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the left and right X coordinates. |
-| `yval` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the lower and upper Y coordinates. |
-| `nsub` | `c.lmx_base_stroud_rule_int_2_2965778c4d` | [in] the number of subintervals to use in the X and Y directions. |
+| `func` | `lmx_stroud_rectangle_sub_2d_func_callback` | [in] the name of the function to be integrated. |
+| `xval` | `double_array_2_parameter` | [in] the left and right X coordinates. |
+| `yval` | `double_array_2_parameter` | [in] the lower and upper Y coordinates. |
+| `nsub` | `int_array_2_parameter` | [in] the number of subintervals to use in the X and Y directions. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_rectangle_sub_2d ( double func ( double x , double y ) , double xval [ 2 ] , double yval [ 2 ] , int nsub [ 2 ] , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -5231,7 +5507,7 @@ double lmx_stroud_rectangle_sub_2d ( double func ( double x , double y ) , doubl
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_rectangle_sub_2d`](../math.lm2#L5271):**
+**Call shape [`lmx_stroud_rectangle_sub_2d`](../math.lm2#L7802):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
@@ -5254,8 +5530,8 @@ Source: [lmx_stroud.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `c` | `double` | [in] the endpoints of the integration interval. (argument 1 of the source group `c, d`). |
 | `d` | `double` | [in] the endpoints of the integration interval. (argument 2 of the source group `c, d`). |
 | `order` | `int` | [in] the number of abscissas and weights. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas and weights. (argument 1 of the source group `x, w`). |
-| `w` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas and weights. (argument 2 of the source group `x, w`). |
+| `x` | `double_array_parameter` | [in] the abscissas and weights. (argument 1 of the source group `x, w`). |
+| `w` | `double_array_parameter` | [in] the abscissas and weights. (argument 2 of the source group `x, w`). |
 
 ```c
 void lmx_stroud_rule_adjust ( double a , double b , double c , double d , int order , double x [ ] , double w [ ] )
@@ -5263,7 +5539,7 @@ void lmx_stroud_rule_adjust ( double a , double b , double c , double d , int or
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_rule_adjust`](../math.lm2#L5835):**
+**Call shape [`lmx_stroud_rule_adjust`](../math.lm2#L6208):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
@@ -5283,13 +5559,15 @@ Source: [lmx_stroud.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `s` | `@char` | [in] a pointer to a string. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_s_len_trim ( char * s )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_s_len_trim`](../math.lm2#L6970):**
+**Call shape [`lmx_stroud_s_len_trim`](../math.lm2#L8172):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
@@ -5307,9 +5585,11 @@ Source: [lmx_stroud.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function which evaluates F(X). |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which evaluates F(X). |
 | `n` | `int` | [in] the dimension of the space. |
-| `v` | `c.lmx_base_stroud_rule_double_ddad5317ed` | — |
+| `v` | `double_array_parameter` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_simplex_nd ( double func ( int n , double x [ ] ) , int n , double v [ ] )
@@ -5317,7 +5597,7 @@ double lmx_stroud_simplex_nd ( double func ( int n , double x [ ] ) , int n , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_nd`](../math.lm2#L5744):**
+**Call shape [`lmx_stroud_simplex_nd`](../math.lm2#L6369):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
@@ -5335,8 +5615,10 @@ Source: [lmx_stroud.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_01_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5344,7 +5626,7 @@ double lmx_stroud_simplex_unit_01_nd ( double func ( int n , double x [ ] ) , in
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_unit_01_nd`](../math.lm2#L5658):**
+**Call shape [`lmx_stroud_simplex_unit_01_nd`](../math.lm2#L6301):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
@@ -5362,8 +5644,10 @@ Source: [lmx_stroud.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function which is to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function which is to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_03_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5371,7 +5655,7 @@ double lmx_stroud_simplex_unit_03_nd ( double func ( int n , double x [ ] ) , in
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_unit_03_nd`](../math.lm2#L5664):**
+**Call shape [`lmx_stroud_simplex_unit_03_nd`](../math.lm2#L6307):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
@@ -5389,8 +5673,10 @@ Source: [lmx_stroud.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_05_2_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5398,7 +5684,7 @@ double lmx_stroud_simplex_unit_05_2_nd ( double func ( int n , double x [ ] ) , 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_unit_05_2_nd`](../math.lm2#L5670):**
+**Call shape [`lmx_stroud_simplex_unit_05_2_nd`](../math.lm2#L6313):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
@@ -5416,8 +5702,10 @@ Source: [lmx_stroud.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function is to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function is to be integrated. |
 | `n` | `int` | [in] the dimension of the space. For this routine, it must be the case that 2 <= N <= 16. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_simplex_unit_05_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5425,7 +5713,7 @@ double lmx_stroud_simplex_unit_05_nd ( double func ( int n , double x [ ] ) , in
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_unit_05_nd`](../math.lm2#L5676):**
+**Call shape [`lmx_stroud_simplex_unit_05_nd`](../math.lm2#L6319):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
@@ -5445,13 +5733,15 @@ Source: [lmx_stroud.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_simplex_unit_volume_nd ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_unit_volume_nd`](../math.lm2#L5033):**
+**Call shape [`lmx_stroud_simplex_unit_volume_nd`](../math.lm2#L5318):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
@@ -5470,7 +5760,9 @@ Source: [lmx_stroud.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
-| `v` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices. |
+| `v` | `double_array_parameter` | [in] the coordinates of the vertices. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_simplex_volume_nd ( int n , double v [ ] )
@@ -5478,7 +5770,7 @@ double lmx_stroud_simplex_volume_nd ( int n , double v [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_simplex_volume_nd`](../math.lm2#L5913):**
+**Call shape [`lmx_stroud_simplex_volume_nd`](../math.lm2#L6589):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
@@ -5500,13 +5792,15 @@ Source: [lmx_stroud.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `b` | `double` | [in] the limits of integration. (argument 2 of the source group `a, b`). |
 | `n` | `int` | [in] the power of the sine function. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sin_power_int ( double a , double b , int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sin_power_int`](../math.lm2#L5849):**
+**Call shape [`lmx_stroud_sin_power_int`](../math.lm2#L6222):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
@@ -5524,10 +5818,12 @@ Source: [lmx_stroud.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the center of the sphere. |
+| `center` | `double_array_parameter` | [in] the center of the sphere. |
 | `r` | `double` | [in] the radius of the sphere. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_05_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
@@ -5535,7 +5831,7 @@ double lmx_stroud_sphere_05_nd ( double func ( int n , double x [ ] ) , int n , 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_05_nd`](../math.lm2#L5776):**
+**Call shape [`lmx_stroud_sphere_05_nd`](../math.lm2#L6403):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
@@ -5553,10 +5849,12 @@ Source: [lmx_stroud.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the center of the sphere. |
+| `center` | `double_array_parameter` | [in] the center of the sphere. |
 | `r` | `double` | [in] the radius of the sphere. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_07_1_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r )
@@ -5564,7 +5862,7 @@ double lmx_stroud_sphere_07_1_nd ( double func ( int n , double x [ ] ) , int n 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_07_1_nd`](../math.lm2#L5784):**
+**Call shape [`lmx_stroud_sphere_07_1_nd`](../math.lm2#L6411):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
@@ -5584,13 +5882,15 @@ Source: [lmx_stroud.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `r` | `double` | [in] the radius of the sphere. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_area_3d ( double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_area_3d`](../math.lm2#L4581):**
+**Call shape [`lmx_stroud_sphere_area_3d`](../math.lm2#L4807):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
@@ -5611,13 +5911,15 @@ Source: [lmx_stroud.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `n` | `int` | [in] the dimension of the space. |
 | `r` | `double` | [in] the radius of the sphere. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_area_nd ( int n , double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_area_nd`](../math.lm2#L6233):**
+**Call shape [`lmx_stroud_sphere_area_nd`](../math.lm2#L6550):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
@@ -5638,13 +5940,15 @@ Source: [lmx_stroud.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "height" of the spherical cap. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_area_2d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_cap_area_2d`](../math.lm2#L4739):**
+**Call shape [`lmx_stroud_sphere_cap_area_2d`](../math.lm2#L4973):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
@@ -5665,13 +5969,15 @@ Source: [lmx_stroud.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "height" of the spherical cap. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_area_3d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_cap_area_3d`](../math.lm2#L4745):**
+**Call shape [`lmx_stroud_sphere_cap_area_3d`](../math.lm2#L4979):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
@@ -5693,13 +5999,15 @@ Source: [lmx_stroud.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "thickness" of the spherical cap, which is normally between 0 and 2 * R. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_area_nd ( int dim_num , double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_cap_area_nd`](../math.lm2#L6274):**
+**Call shape [`lmx_stroud_sphere_cap_area_nd`](../math.lm2#L6743):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
@@ -5720,13 +6028,15 @@ Source: [lmx_stroud.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "height" of the spherical cap. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_volume_2d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_cap_volume_2d`](../math.lm2#L4751):**
+**Call shape [`lmx_stroud_sphere_cap_volume_2d`](../math.lm2#L4985):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
@@ -5747,13 +6057,15 @@ Source: [lmx_stroud.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "height" of the spherical cap. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_volume_3d ( double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_cap_volume_3d`](../math.lm2#L4757):**
+**Call shape [`lmx_stroud_sphere_cap_volume_3d`](../math.lm2#L4991):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
@@ -5775,13 +6087,15 @@ Source: [lmx_stroud.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r` | `double` | [in] the radius of the sphere. |
 | `h` | `double` | [in] the "thickness" of the spherical cap, which is normally between 0 and 2 * R. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_cap_volume_nd ( int dim_num , double r , double h )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_cap_volume_nd`](../math.lm2#L6281):**
+**Call shape [`lmx_stroud_sphere_cap_volume_nd`](../math.lm2#L6750):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
@@ -5801,13 +6115,15 @@ Source: [lmx_stroud.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_k ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_k`](../math.lm2#L5038):**
+**Call shape [`lmx_stroud_sphere_k`](../math.lm2#L5323):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
@@ -5827,7 +6143,9 @@ Source: [lmx_stroud.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 | `r` | `double` | [in] the radius of the sphere. |
-| `e` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents of X, Y and Z in the monomial. Each exponent must be nonnegative. |
+| `e` | `int_array_parameter` | [in] the exponents of X, Y and Z in the monomial. Each exponent must be nonnegative. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_monomial_int_nd ( int n , double r , int e [ ] )
@@ -5835,7 +6153,7 @@ double lmx_stroud_sphere_monomial_int_nd ( int n , double r , int e [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_monomial_int_nd`](../math.lm2#L6260):**
+**Call shape [`lmx_stroud_sphere_monomial_int_nd`](../math.lm2#L6931):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
@@ -5853,11 +6171,13 @@ Source: [lmx_stroud.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
-| `center` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the center of the spheres. |
+| `center` | `double_array_parameter` | [in] the center of the spheres. |
 | `r1` | `double` | [in] the inner and outer radiuses that define the spherical shell. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the inner and outer radiuses that define the spherical shell. (argument 2 of the source group `r1, r2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_shell_03_nd ( double func ( int n , double x [ ] ) , int n , double center [ ] , double r1 , double r2 )
@@ -5865,7 +6185,7 @@ double lmx_stroud_sphere_shell_03_nd ( double func ( int n , double x [ ] ) , in
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_shell_03_nd`](../math.lm2#L5730):**
+**Call shape [`lmx_stroud_sphere_shell_03_nd`](../math.lm2#L6431):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
@@ -5887,13 +6207,15 @@ Source: [lmx_stroud.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r1` | `double` | [in] the radiuses of the inner and outer spheres. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the radiuses of the inner and outer spheres. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_shell_volume_nd ( int n , double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_shell_volume_nd`](../math.lm2#L6328):**
+**Call shape [`lmx_stroud_sphere_shell_volume_nd`](../math.lm2#L6802):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
@@ -5911,8 +6233,10 @@ Source: [lmx_stroud.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_03_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5920,7 +6244,7 @@ double lmx_stroud_sphere_unit_03_nd ( double func ( int n , double x [ ] ) , int
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_03_nd`](../math.lm2#L5682):**
+**Call shape [`lmx_stroud_sphere_unit_03_nd`](../math.lm2#L6325):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
@@ -5938,8 +6262,10 @@ Source: [lmx_stroud.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_04_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5947,7 +6273,7 @@ double lmx_stroud_sphere_unit_04_nd ( double func ( int n , double x [ ] ) , int
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_04_nd`](../math.lm2#L5688):**
+**Call shape [`lmx_stroud_sphere_unit_04_nd`](../math.lm2#L6331):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
@@ -5965,8 +6291,10 @@ Source: [lmx_stroud.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_05_nd ( double func ( int n , double x [ ] ) , int n )
@@ -5974,7 +6302,7 @@ double lmx_stroud_sphere_unit_05_nd ( double func ( int n , double x [ ] ) , int
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_05_nd`](../math.lm2#L5694):**
+**Call shape [`lmx_stroud_sphere_unit_05_nd`](../math.lm2#L6337):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
@@ -5992,8 +6320,10 @@ Source: [lmx_stroud.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_07_1_nd ( double func ( int n , double x [ ] ) , int n )
@@ -6001,7 +6331,7 @@ double lmx_stroud_sphere_unit_07_1_nd ( double func ( int n , double x [ ] ) , i
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_07_1_nd`](../math.lm2#L5700):**
+**Call shape [`lmx_stroud_sphere_unit_07_1_nd`](../math.lm2#L6343):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
@@ -6019,8 +6349,10 @@ Source: [lmx_stroud.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_07_2_nd ( double func ( int n , double x [ ] ) , int n )
@@ -6028,7 +6360,7 @@ double lmx_stroud_sphere_unit_07_2_nd ( double func ( int n , double x [ ] ) , i
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_07_2_nd`](../math.lm2#L5706):**
+**Call shape [`lmx_stroud_sphere_unit_07_2_nd`](../math.lm2#L6349):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
@@ -6046,7 +6378,9 @@ Source: [lmx_stroud.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_sphere_unit_07_3d_func_callback` | [in] the name of the user supplied function to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_07_3d ( double func ( double x , double y , double z ) )
@@ -6054,7 +6388,7 @@ double lmx_stroud_sphere_unit_07_3d ( double func ( double x , double y , double
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_07_3d`](../math.lm2#L4526):**
+**Call shape [`lmx_stroud_sphere_unit_07_3d`](../math.lm2#L5939):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
@@ -6072,7 +6406,9 @@ Source: [lmx_stroud.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_sphere_unit_11_3d_func_callback` | [in] the name of the user supplied function to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_11_3d ( double func ( double x , double y , double z ) )
@@ -6080,7 +6416,7 @@ double lmx_stroud_sphere_unit_11_3d ( double func ( double x , double y , double
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_11_3d`](../math.lm2#L4531):**
+**Call shape [`lmx_stroud_sphere_unit_11_3d`](../math.lm2#L5960):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
@@ -6098,8 +6434,10 @@ Source: [lmx_stroud.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_int_n_double_x_c567c9086a` | [in] the name of the user supplied function to be integrated. |
+| `func` | `double_to_int_n_and_double_x_array` | [in] the name of the user supplied function to be integrated. |
 | `n` | `int` | [in] the dimension of the space. For this routine, it must be the case that 3 <= N <= 16. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_11_nd ( double func ( int n , double x [ ] ) , int n )
@@ -6107,7 +6445,7 @@ double lmx_stroud_sphere_unit_11_nd ( double func ( int n , double x [ ] ) , int
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_11_nd`](../math.lm2#L5712):**
+**Call shape [`lmx_stroud_sphere_unit_11_nd`](../math.lm2#L6355):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
@@ -6125,7 +6463,9 @@ Source: [lmx_stroud.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_sphere_unit_14_3d_func_callback` | [in] the name of the user supplied function to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_14_3d ( double func ( double x , double y , double z ) )
@@ -6133,7 +6473,7 @@ double lmx_stroud_sphere_unit_14_3d ( double func ( double x , double y , double
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_14_3d`](../math.lm2#L4536):**
+**Call shape [`lmx_stroud_sphere_unit_14_3d`](../math.lm2#L5981):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
@@ -6151,7 +6491,9 @@ Source: [lmx_stroud.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_sphere_unit_15_3d_func_callback` | [in] the name of the user supplied function to be integrated. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_15_3d ( double func ( double x , double y , double z ) )
@@ -6159,7 +6501,7 @@ double lmx_stroud_sphere_unit_15_3d ( double func ( double x , double y , double
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_15_3d`](../math.lm2#L4541):**
+**Call shape [`lmx_stroud_sphere_unit_15_3d`](../math.lm2#L6002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
@@ -6177,13 +6519,15 @@ Source: [lmx_stroud.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_unit_area_3d ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_area_3d`](../math.lm2#L6950):**
+**Call shape [`lmx_stroud_sphere_unit_area_3d`](../math.lm2#L8152):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
@@ -6205,13 +6549,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_unit_area_nd ( int n )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_area_nd`](../math.lm2#L5043):**
+**Call shape [`lmx_stroud_sphere_unit_area_nd`](../math.lm2#L5328):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
@@ -6239,7 +6585,7 @@ void lmx_stroud_sphere_unit_area_values ( int * n_data , int * n , double * area
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_sphere_unit_area_values`](../math.lm2#L6914):**
+**Call shape [`lmx_stroud_sphere_unit_area_values`](../math.lm2#L8116):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
@@ -6258,7 +6604,9 @@ Source: [lmx_stroud.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the dimension of the space. |
-| `p` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [in] the exponents of X(1) through X(N) in the monomial. The exponents P(N) must be nonnegative. |
+| `p` | `int_array_parameter` | [in] the exponents of X(1) through X(N) in the monomial. The exponents P(N) must be nonnegative. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_sphere_unit_monomial_nd ( int n , int p [ ] )
@@ -6266,7 +6614,7 @@ double lmx_stroud_sphere_unit_monomial_nd ( int n , int p [ ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_monomial_nd`](../math.lm2#L6102):**
+**Call shape [`lmx_stroud_sphere_unit_monomial_nd`](../math.lm2#L7063):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
@@ -6286,13 +6634,15 @@ Source: [lmx_stroud.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `dim_num` | `int` | [in] the dimension of the space. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_unit_volume_nd ( int dim_num )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_unit_volume_nd`](../math.lm2#L4809):**
+**Call shape [`lmx_stroud_sphere_unit_volume_nd`](../math.lm2#L5092):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
@@ -6320,7 +6670,7 @@ void lmx_stroud_sphere_unit_volume_values ( int * n_data , int * n , double * vo
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_sphere_unit_volume_values`](../math.lm2#L6926):**
+**Call shape [`lmx_stroud_sphere_unit_volume_values`](../math.lm2#L8128):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
@@ -6340,13 +6690,15 @@ Source: [lmx_stroud.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `r` | `double` | [in] the radius of the sphere. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_volume_2d ( double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_volume_2d`](../math.lm2#L4586):**
+**Call shape [`lmx_stroud_sphere_volume_2d`](../math.lm2#L4812):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
@@ -6366,13 +6718,15 @@ Source: [lmx_stroud.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `r` | `double` | [in] the radius of the sphere. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_volume_3d ( double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_volume_3d`](../math.lm2#L4591):**
+**Call shape [`lmx_stroud_sphere_volume_3d`](../math.lm2#L4817):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
@@ -6393,13 +6747,15 @@ Source: [lmx_stroud.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `dim_num` | `int` | [in] the dimension of the space. |
 | `r` | `double` | [in] the radius of the sphere. |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_sphere_volume_nd ( int dim_num , double r )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_sphere_volume_nd`](../math.lm2#L6158):**
+**Call shape [`lmx_stroud_sphere_volume_nd`](../math.lm2#L6475):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
@@ -6417,13 +6773,15 @@ Source: [lmx_stroud.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the function to be integrated. |
-| `center` | `c.lmx_base_stroud_rule_double_2_beecd7c1c1` | [in] the center of the square. |
+| `func` | `lmx_stroud_square_sum_func_callback` | [in] the name of the function to be integrated. |
+| `center` | `double_array_2_parameter` | [in] the center of the square. |
 | `r` | `double` | [in] the radius of the square. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas of the rule. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas of the rule. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas of the rule. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas of the rule. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_square_sum ( double func ( double x , double y ) , double center [ 2 ] , double r , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -6431,7 +6789,7 @@ double lmx_stroud_square_sum ( double func ( double x , double y ) , double cent
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_square_sum`](../math.lm2#L5315):**
+**Call shape [`lmx_stroud_square_sum`](../math.lm2#L7824):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -6451,9 +6809,9 @@ Source: [lmx_stroud.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the rule number. 1, order 1, degree 1 rule. 2, order 4, degree 3, rule. 3, order 9, degree 5 rule. 4, order 12 degree 7 rule, Stroud number C2:7-1. 5, order 13 degree 7 rule, Stroud number C2:7-3. 6, order 64 degree 15 product rule. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `xtab` | `double_array_parameter` | [out] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [out] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_square_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -6461,7 +6819,7 @@ void lmx_stroud_square_unit_set ( int rule , int order , double xtab [ ] , doubl
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_square_unit_set`](../math.lm2#L6707):**
+**Call shape [`lmx_stroud_square_unit_set`](../math.lm2#L7331):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -6481,13 +6839,15 @@ Source: [lmx_stroud.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the rule number. 1, a 1 point 1st degree rule. 2, a 4 point 3rd degree rule. 3, a 9 point 5th degree rule. 4, a 12 point 7-th degree rule, Stroud number C2:7-1. 5, a 13 point 7-th degree rule, Stroud number C2:7-3. 6, a 64 point 15-th degree product rule. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_square_unit_size ( int rule )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_square_unit_size`](../math.lm2#L5092):**
+**Call shape [`lmx_stroud_square_unit_size`](../math.lm2#L5384):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
@@ -6505,11 +6865,13 @@ Source: [lmx_stroud.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the function to be integrated. |
+| `func` | `lmx_stroud_square_unit_sum_func_callback` | [in] the name of the function to be integrated. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_square_unit_sum ( double func ( double x , double y ) , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -6517,7 +6879,7 @@ double lmx_stroud_square_unit_sum ( double func ( double x , double y ) , int or
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_square_unit_sum`](../math.lm2#L5419):**
+**Call shape [`lmx_stroud_square_unit_sum`](../math.lm2#L7842):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
@@ -6536,7 +6898,7 @@ Source: [lmx_stroud.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | [in] the order of the total set from which subsets will be drawn. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | — |
+| `a` | `int_array_parameter` | — |
 | `more` | `@int` | — |
 | `ncard` | `@int` | [in] the cardinality of the current set returned. |
 | `iadd` | `@int` | [out] the element which was added or removed to the previous subset to generate the current one. Exception: the empty set is returned on the first call, and IADD is set to -1. |
@@ -6547,7 +6909,7 @@ void lmx_stroud_subset_gray_next ( int n , int a [ ] , int * more , int * ncard 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_subset_gray_next`](../math.lm2#L6146):**
+**Call shape [`lmx_stroud_subset_gray_next`](../math.lm2#L7108):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
@@ -6565,10 +6927,12 @@ Source: [lmx_stroud.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
-| `x` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices. (argument 1 of the source group `x, y, z`). |
-| `y` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices. (argument 2 of the source group `x, y, z`). |
-| `z` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the vertices. (argument 3 of the source group `x, y, z`). |
+| `func` | `lmx_stroud_tetra_07_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `x` | `double_array_parameter` | [in] the coordinates of the vertices. (argument 1 of the source group `x, y, z`). |
+| `y` | `double_array_parameter` | [in] the coordinates of the vertices. (argument 2 of the source group `x, y, z`). |
+| `z` | `double_array_parameter` | [in] the coordinates of the vertices. (argument 3 of the source group `x, y, z`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_tetra_07 ( double func ( double x , double y , double z ) , double x [ ] , double y [ ] , double z [ ] )
@@ -6576,7 +6940,7 @@ double lmx_stroud_tetra_07 ( double func ( double x , double y , double z ) , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_tetra_07`](../math.lm2#L5529):**
+**Call shape [`lmx_stroud_tetra_07`](../math.lm2#L7859):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
@@ -6594,15 +6958,17 @@ Source: [lmx_stroud.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function which is to be integrated. |
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices. (argument 1 of the source group `x, y, z`). |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices. (argument 2 of the source group `x, y, z`). |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices. (argument 3 of the source group `x, y, z`). |
+| `func` | `lmx_stroud_tetra_sum_func_callback` | [in] the name of the user supplied function which is to be integrated. |
+| `x` | `double_array_4_parameter` | [in] the vertices. (argument 1 of the source group `x, y, z`). |
+| `y` | `double_array_4_parameter` | [in] the vertices. (argument 2 of the source group `x, y, z`). |
+| `z` | `double_array_4_parameter` | [in] the vertices. (argument 3 of the source group `x, y, z`). |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab, ztab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab, ztab`). |
-| `ztab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 3 of the source group `xtab, ytab, ztab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab, ztab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab, ztab`). |
+| `ztab` | `double_array_parameter` | [in] the abscissas. (argument 3 of the source group `xtab, ytab, ztab`). |
+| `weight` | `double_array_parameter` | [in] the weights. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_tetra_sum ( double func ( double x , double y , double z ) , double x [ 4 ] , double y [ 4 ] , double z [ 4 ] , int order , double xtab [ ] , double ytab [ ] , double ztab [ ] , double weight [ ] )
@@ -6610,7 +6976,7 @@ double lmx_stroud_tetra_sum ( double func ( double x , double y , double z ) , d
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_tetra_sum`](../math.lm2#L5591):**
+**Call shape [`lmx_stroud_tetra_sum`](../math.lm2#L7886):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
@@ -6628,11 +6994,13 @@ Source: [lmx_stroud.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_tetra_tproduct_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `order` | `int` | [in] the order of the basic quadrature rules. ORDER should be between 1 and 9. |
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices of the tetrahedron. (argument 1 of the source group `x, y, z`). |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices of the tetrahedron. (argument 2 of the source group `x, y, z`). |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices of the tetrahedron. (argument 3 of the source group `x, y, z`). |
+| `x` | `double_array_4_parameter` | [in] the vertices of the tetrahedron. (argument 1 of the source group `x, y, z`). |
+| `y` | `double_array_4_parameter` | [in] the vertices of the tetrahedron. (argument 2 of the source group `x, y, z`). |
+| `z` | `double_array_4_parameter` | [in] the vertices of the tetrahedron. (argument 3 of the source group `x, y, z`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_tetra_tproduct ( double func ( double x , double y , double z ) , int order , double x [ 4 ] , double y [ 4 ] , double z [ 4 ] )
@@ -6640,7 +7008,7 @@ double lmx_stroud_tetra_tproduct ( double func ( double x , double y , double z 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_tetra_tproduct`](../math.lm2#L5513):**
+**Call shape [`lmx_stroud_tetra_tproduct`](../math.lm2#L7905):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
@@ -6660,10 +7028,10 @@ Source: [lmx_stroud.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the index of the rule. 1, order 1, precision 0, Newton Cotes formula #0, Zienkiewicz #1. 2, order 4, precision 1, Newton Cotes formula #1. 3, order 4, precision 2, Zienkiewicz #2. 4, order 10, precision 2, Newton Cotes formula #2 5, order 5, precision 3, Zienkiewicz #3. 6, order 8, precision 3, Newton Cotes formula #3. 7, order 35, precision 4, Newton Cotes formula #4. 8, order 11, precision 4, a Keast rule. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] ZTAB[ORDER], the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] ZTAB[ORDER], the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `ztab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | — |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights. |
+| `xtab` | `double_array_parameter` | [out] ZTAB[ORDER], the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [out] ZTAB[ORDER], the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `ztab` | `double_array_parameter` | — |
+| `weight` | `double_array_parameter` | [out] the weights. |
 
 ```c
 void lmx_stroud_tetra_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double ztab [ ] , double weight [ ] )
@@ -6671,7 +7039,7 @@ void lmx_stroud_tetra_unit_set ( int rule , int order , double xtab [ ] , double
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_tetra_unit_set`](../math.lm2#L6744):**
+**Call shape [`lmx_stroud_tetra_unit_set`](../math.lm2#L7289):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
@@ -6691,13 +7059,15 @@ Source: [lmx_stroud.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the index of the rule. 1, order 1, precision 0, Newton Cotes formula #0, Zienkiewicz #1. 2, order 4, precision 1, Newton Cotes formula #1. 3, order 4, precision 2, Zienkiewicz #2. 4, order 10, precision 2, Newton Cotes formula #2 5, order 5, precision 3, Zienkiewicz #3. 6, order 8, precision 3, Newton Cotes formula #3. 7, order 35, precision 4, Newton Cotes formula #4. 8, order 11, precision 4, a Keast rule. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_tetra_unit_size ( int rule )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_tetra_unit_size`](../math.lm2#L5097):**
+**Call shape [`lmx_stroud_tetra_unit_size`](../math.lm2#L5392):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
@@ -6715,12 +7085,14 @@ Source: [lmx_stroud.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_tetra_unit_sum_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab, ztab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab, ztab`). |
-| `ztab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 3 of the source group `xtab, ytab, ztab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab, ztab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab, ztab`). |
+| `ztab` | `double_array_parameter` | [in] the abscissas. (argument 3 of the source group `xtab, ytab, ztab`). |
+| `weight` | `double_array_parameter` | [in] the weights. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_tetra_unit_sum ( double func ( double x , double y , double z ) , int order , double xtab [ ] , double ytab [ ] , double ztab [ ] , double weight [ ] )
@@ -6728,7 +7100,7 @@ double lmx_stroud_tetra_unit_sum ( double func ( double x , double y , double z 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_tetra_unit_sum`](../math.lm2#L5611):**
+**Call shape [`lmx_stroud_tetra_unit_sum`](../math.lm2#L7926):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
@@ -6746,13 +7118,15 @@ Source: [lmx_stroud.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_tetra_unit_volume ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_tetra_unit_volume`](../math.lm2#L6955):**
+**Call shape [`lmx_stroud_tetra_unit_volume`](../math.lm2#L8157):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
@@ -6772,9 +7146,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices. (argument 1 of the source group `x, y, z`). |
-| `y` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices. (argument 2 of the source group `x, y, z`). |
-| `z` | `c.lmx_base_stroud_rule_double_4_785828f524` | [in] the vertices. (argument 3 of the source group `x, y, z`). |
+| `x` | `double_array_4_parameter` | [in] the vertices. (argument 1 of the source group `x, y, z`). |
+| `y` | `double_array_4_parameter` | [in] the vertices. (argument 2 of the source group `x, y, z`). |
+| `z` | `double_array_4_parameter` | [in] the vertices. (argument 3 of the source group `x, y, z`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_tetra_volume ( double x [ 4 ] , double y [ 4 ] , double z [ 4 ] )
@@ -6782,7 +7158,7 @@ double lmx_stroud_tetra_volume ( double x [ 4 ] , double y [ 4 ] , double z [ 4 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_tetra_volume`](../math.lm2#L4441):**
+**Call shape [`lmx_stroud_tetra_volume`](../math.lm2#L5056):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
@@ -6800,10 +7176,12 @@ Source: [lmx_stroud.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_torus_1_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
 | `n` | `int` | [in] defines the degree of the formula used to approximate the integral. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_torus_1 ( double func ( double x , double y , double z ) , double r1 , double r2 , int n )
@@ -6811,7 +7189,7 @@ double lmx_stroud_torus_1 ( double func ( double x , double y , double z ) , dou
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_1`](../math.lm2#L5495):**
+**Call shape [`lmx_stroud_torus_1`](../math.lm2#L7958):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
@@ -6829,9 +7207,11 @@ Source: [lmx_stroud.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user function which is to be integrated. |
+| `func` | `lmx_stroud_torus_14s_func_callback` | [in] the name of the user function which is to be integrated. |
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_torus_14s ( double func ( double x , double y , double z ) , double r1 , double r2 )
@@ -6839,7 +7219,7 @@ double lmx_stroud_torus_14s ( double func ( double x , double y , double z ) , d
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_14s`](../math.lm2#L5451):**
+**Call shape [`lmx_stroud_torus_14s`](../math.lm2#L7941):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
@@ -6857,9 +7237,11 @@ Source: [lmx_stroud.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_torus_5s2_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_torus_5s2 ( double func ( double x , double y , double z ) , double r1 , double r2 )
@@ -6867,7 +7249,7 @@ double lmx_stroud_torus_5s2 ( double func ( double x , double y , double z ) , d
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_5s2`](../math.lm2#L5458):**
+**Call shape [`lmx_stroud_torus_5s2`](../math.lm2#L7973):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
@@ -6885,9 +7267,11 @@ Source: [lmx_stroud.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user defined function to be integrated. |
+| `func` | `lmx_stroud_torus_6s2_func_callback` | [in] the name of the user defined function to be integrated. |
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_torus_6s2 ( double func ( double x , double y , double z ) , double r1 , double r2 )
@@ -6895,7 +7279,7 @@ double lmx_stroud_torus_6s2 ( double func ( double x , double y , double z ) , d
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_6s2`](../math.lm2#L5465):**
+**Call shape [`lmx_stroud_torus_6s2`](../math.lm2#L7987):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
@@ -6916,13 +7300,15 @@ Source: [lmx_stroud.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_torus_area_3d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_area_3d`](../math.lm2#L4620):**
+**Call shape [`lmx_stroud_torus_area_3d`](../math.lm2#L4846):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
@@ -6940,9 +7326,11 @@ Source: [lmx_stroud.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_torus_square_14c_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `r1` | `double` | [in] the radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the radii that define the torus. (argument 2 of the source group `r1, r2`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_torus_square_14c ( double func ( double x , double y , double z ) , double r1 , double r2 )
@@ -6950,7 +7338,7 @@ double lmx_stroud_torus_square_14c ( double func ( double x , double y , double 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_square_14c`](../math.lm2#L5472):**
+**Call shape [`lmx_stroud_torus_square_14c`](../math.lm2#L8002):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
@@ -6968,9 +7356,11 @@ Source: [lmx_stroud.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_double_z_c886e02436` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_torus_square_5c2_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `r1` | `double` | [in] the primary radius of the torus. |
 | `r2` | `double` | [in] one-half the length of a side of the square cross-section. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_torus_square_5c2 ( double func ( double x , double y , double z ) , double r1 , double r2 )
@@ -6978,7 +7368,7 @@ double lmx_stroud_torus_square_5c2 ( double func ( double x , double y , double 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_square_5c2`](../math.lm2#L5479):**
+**Call shape [`lmx_stroud_torus_square_5c2`](../math.lm2#L8017):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
@@ -6999,13 +7389,15 @@ Source: [lmx_stroud.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_torus_square_area_3d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_square_area_3d`](../math.lm2#L4626):**
+**Call shape [`lmx_stroud_torus_square_area_3d`](../math.lm2#L4852):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
@@ -7026,13 +7418,15 @@ Source: [lmx_stroud.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_torus_square_volume_3d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_square_volume_3d`](../math.lm2#L4632):**
+**Call shape [`lmx_stroud_torus_square_volume_3d`](../math.lm2#L4858):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
@@ -7053,13 +7447,15 @@ Source: [lmx_stroud.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `r1` | `double` | [in] the two radii that define the torus. (argument 1 of the source group `r1, r2`). |
 | `r2` | `double` | [in] the two radii that define the torus. (argument 2 of the source group `r1, r2`). |
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_torus_volume_3d ( double r1 , double r2 )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_torus_volume_3d`](../math.lm2#L4638):**
+**Call shape [`lmx_stroud_torus_volume_3d`](../math.lm2#L4864):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
@@ -7077,15 +7473,15 @@ Source: [lmx_stroud.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the coordinates of the nodes. (argument 1 of the source group `xval, yval`). |
-| `yval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the coordinates of the nodes. (argument 2 of the source group `xval, yval`). |
+| `xval` | `double_array_3_parameter` | [in] the coordinates of the nodes. (argument 1 of the source group `xval, yval`). |
+| `yval` | `double_array_3_parameter` | [in] the coordinates of the nodes. (argument 2 of the source group `xval, yval`). |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas for the unit triangle. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas for the unit triangle. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights for the unit triangle. |
-| `xtab2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the adjusted abscissas. (argument 1 of the source group `xtab2, ytab2`). |
-| `ytab2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the adjusted abscissas. (argument 2 of the source group `xtab2, ytab2`). |
-| `weight2` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the adjusted weights. |
+| `xtab` | `double_array_parameter` | [in] the abscissas for the unit triangle. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas for the unit triangle. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights for the unit triangle. |
+| `xtab2` | `double_array_parameter` | [out] the adjusted abscissas. (argument 1 of the source group `xtab2, ytab2`). |
+| `ytab2` | `double_array_parameter` | [out] the adjusted abscissas. (argument 2 of the source group `xtab2, ytab2`). |
+| `weight2` | `double_array_parameter` | [out] the adjusted weights. |
 
 ```c
 void lmx_stroud_triangle_rule_adjust ( double xval [ 3 ] , double yval [ 3 ] , int order , double xtab [ ] , double ytab [ ] , double weight [ ] , double xtab2 [ ] , double ytab2 [ ] , double weight2 [ ] )
@@ -7093,7 +7489,7 @@ void lmx_stroud_triangle_rule_adjust ( double xval [ 3 ] , double yval [ 3 ] , i
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_triangle_rule_adjust`](../math.lm2#L5132):**
+**Call shape [`lmx_stroud_triangle_rule_adjust`](../math.lm2#L6187):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
@@ -7111,14 +7507,16 @@ Source: [lmx_stroud.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `xval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the coordinates of the triangle vertices. (argument 1 of the source group `xval, yval`). |
-| `yval` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the coordinates of the triangle vertices. (argument 2 of the source group `xval, yval`). |
+| `func` | `lmx_stroud_triangle_sub_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `xval` | `double_array_3_parameter` | [in] the coordinates of the triangle vertices. (argument 1 of the source group `xval, yval`). |
+| `yval` | `double_array_parameter` | [in] the coordinates of the triangle vertices. (argument 2 of the source group `xval, yval`). |
 | `nsub` | `int` | [in] the number of subdivisions of each side of the input triangle to be made. NSUB = 1 means no subdivisions are made. NSUB = 3 means that each side of the triangle is subdivided into three portions, and that the original triangle is subdivided into NSUB * NSUB triangles. NSUB must be at least 1. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_triangle_sub ( double func ( double x , double y ) , double xval [ 3 ] , double yval [ ] , int nsub , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -7126,7 +7524,7 @@ double lmx_stroud_triangle_sub ( double func ( double x , double y ) , double xv
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_triangle_sub`](../math.lm2#L5383):**
+**Call shape [`lmx_stroud_triangle_sub`](../math.lm2#L8045):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
@@ -7144,13 +7542,15 @@ Source: [lmx_stroud.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
-| `xval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the coordinates of the nodes. (argument 1 of the source group `xval, yval`). |
-| `yval` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the coordinates of the nodes. (argument 2 of the source group `xval, yval`). |
+| `func` | `lmx_stroud_triangle_sum_func_callback` | [in] the name of the user supplied function to be integrated. |
+| `xval` | `double_array_3_parameter` | [in] the coordinates of the nodes. (argument 1 of the source group `xval, yval`). |
+| `yval` | `double_array_3_parameter` | [in] the coordinates of the nodes. (argument 2 of the source group `xval, yval`). |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_triangle_sum ( double func ( double x , double y ) , double xval [ 3 ] , double yval [ 3 ] , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -7158,7 +7558,7 @@ double lmx_stroud_triangle_sum ( double func ( double x , double y ) , double xv
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_triangle_sum`](../math.lm2#L5168):**
+**Call shape [`lmx_stroud_triangle_sum`](../math.lm2#L8085):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
@@ -7176,11 +7576,13 @@ Source: [lmx_stroud.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_triangle_sum_adjusted_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_triangle_sum_adjusted ( double func ( double x , double y ) , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -7188,7 +7590,7 @@ double lmx_stroud_triangle_sum_adjusted ( double func ( double x , double y ) , 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_triangle_sum_adjusted`](../math.lm2#L5428):**
+**Call shape [`lmx_stroud_triangle_sum_adjusted`](../math.lm2#L8063):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
@@ -7208,9 +7610,9 @@ Source: [lmx_stroud.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the order of the 1D rule. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [out] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [out] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [out] the weights of the rule. |
 
 ```c
 void lmx_stroud_triangle_unit_product_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -7218,7 +7620,7 @@ void lmx_stroud_triangle_unit_product_set ( int rule , int order , double xtab [
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_triangle_unit_product_set`](../math.lm2#L6716):**
+**Call shape [`lmx_stroud_triangle_unit_product_set`](../math.lm2#L7340):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -7238,13 +7640,15 @@ Source: [lmx_stroud.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the order of the 1D rule. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_triangle_unit_product_size ( int rule )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_triangle_unit_product_size`](../math.lm2#L5102):**
+**Call shape [`lmx_stroud_triangle_unit_product_size`](../math.lm2#L5397):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
@@ -7264,9 +7668,9 @@ Source: [lmx_stroud.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the index of the rule. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [out] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [out] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [out] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [out] the weights of the rule. |
 
 ```c
 void lmx_stroud_triangle_unit_set ( int rule , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -7274,7 +7678,7 @@ void lmx_stroud_triangle_unit_set ( int rule , int order , double xtab [ ] , dou
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_triangle_unit_set`](../math.lm2#L6725):**
+**Call shape [`lmx_stroud_triangle_unit_set`](../math.lm2#L7349):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -7294,13 +7698,15 @@ Source: [lmx_stroud.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `rule` | `int` | [in] the index of the rule. 1, ORDER = 1, precision 1, Zienkiewicz #1. 2, ORDER = 2, precision 1, (the "vertex rule"). 3, ORDER = 3, precision 2, Strang and Fix formula #1. 4, ORDER = 3, precision 2, Strang and Fix formula #2, Zienkiewicz #2. 5, ORDER = 4, precision 3, Strang and Fix formula #3, Zienkiewicz #3. 6, ORDER = 6, precision 3, Strang and Fix formula #4. 7, ORDER = 6, precision 3, Stroud formula T2:3-1. 8, ORDER = 6, precision 4, Strang and Fix formula #5. 9, ORDER = 7, precision 4, Strang and Fix formula #6. 10, ORDER = 7, precision 5, Strang and Fix formula #7, Stroud formula T2:5-1, Zienkiewicz #4, Schwarz Table 2.2. 11, ORDER = 9, precision 6, Strang and Fix formula #8. 12, ORDER = 12, precision 6, Strang and Fix formula #9. 13, ORDER = 13, precision 7, Strang and Fix formula #10. 14, ORDER = 7, precision ?. 15, ORDER = 16, precision 7, conical product Gauss, Stroud formula T2:7-1. 16, ORDER = 64, precision 15, triangular product Gauss rule. 17, ORDER = 19, precision 8, from CUBTRI, ACM TOMS #584. 18, ORDER = 19, precision 9, from TRIEX, Lyness and Jespersen. 19, ORDER = 28, precision 11, from TRIEX, Lyness and Jespersen. 20, ORDER = 37, precision 13, from ACM TOMS #706. |
 
+**LMX result type:** `int`.
+
 ```c
 int lmx_stroud_triangle_unit_size ( int rule )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`lmx_stroud_triangle_unit_size`](../math.lm2#L5107):**
+**Call shape [`lmx_stroud_triangle_unit_size`](../math.lm2#L5413):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
@@ -7318,11 +7724,13 @@ Source: [lmx_stroud.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.lmx_base_stroud_rule_double_double_x_double_y_b0be330cde` | [in] the name of the user supplied function to be integrated. |
+| `func` | `lmx_stroud_triangle_unit_sum_func_callback` | [in] the name of the user supplied function to be integrated. |
 | `order` | `int` | [in] the order of the rule. |
-| `xtab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
-| `ytab` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
-| `weight` | `c.lmx_base_stroud_rule_double_ddad5317ed` | [in] the weights of the rule. |
+| `xtab` | `double_array_parameter` | [in] the abscissas. (argument 1 of the source group `xtab, ytab`). |
+| `ytab` | `double_array_parameter` | [in] the abscissas. (argument 2 of the source group `xtab, ytab`). |
+| `weight` | `double_array_parameter` | [in] the weights of the rule. |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_triangle_unit_sum ( double func ( double x , double y ) , int order , double xtab [ ] , double ytab [ ] , double weight [ ] )
@@ -7330,7 +7738,7 @@ double lmx_stroud_triangle_unit_sum ( double func ( double x , double y ) , int 
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_triangle_unit_sum`](../math.lm2#L5437):**
+**Call shape [`lmx_stroud_triangle_unit_sum`](../math.lm2#L8103):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
@@ -7348,13 +7756,15 @@ Source: [lmx_stroud.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double lmx_stroud_triangle_unit_volume ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_triangle_unit_volume`](../math.lm2#L6960):**
+**Call shape [`lmx_stroud_triangle_unit_volume`](../math.lm2#L8162):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
@@ -7374,8 +7784,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the vertices of the triangle. (argument 1 of the source group `x, y`). |
-| `y` | `c.lmx_base_stroud_rule_double_3_dfe068dc26` | [in] the vertices of the triangle. (argument 2 of the source group `x, y`). |
+| `x` | `double_array_3_parameter` | [in] the vertices of the triangle. (argument 1 of the source group `x, y`). |
+| `y` | `double_array_3_parameter` | [in] the vertices of the triangle. (argument 2 of the source group `x, y`). |
+
+**LMX result type:** `double`.
 
 ```c
 double lmx_stroud_triangle_volume ( double x [ 3 ] , double y [ 3 ] )
@@ -7383,7 +7795,7 @@ double lmx_stroud_triangle_volume ( double x [ 3 ] , double y [ 3 ] )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_stroud_triangle_volume`](../math.lm2#L4420):**
+**Call shape [`lmx_stroud_triangle_volume`](../math.lm2#L5032):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
@@ -7403,13 +7815,15 @@ Source: [lmx_stroud.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `nt` | `int` | [in] the number of values to compute. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even ( int nt )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_tvec_even`](../math.lm2#L5063):**
+**Call shape [`lmx_stroud_tvec_even`](../math.lm2#L5348):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
@@ -7429,13 +7843,15 @@ Source: [lmx_stroud.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `nt` | `int` | [in] the number of values to compute. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even2 ( int nt )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_tvec_even2`](../math.lm2#L5068):**
+**Call shape [`lmx_stroud_tvec_even2`](../math.lm2#L5353):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
@@ -7455,13 +7871,15 @@ Source: [lmx_stroud.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `nt` | `int` | [in] the number of values to compute. |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even3 ( int nt )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_tvec_even3`](../math.lm2#L5073):**
+**Call shape [`lmx_stroud_tvec_even3`](../math.lm2#L5358):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
@@ -7483,13 +7901,15 @@ Source: [lmx_stroud.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `theta1` | `double` | [in] the limiting angles. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the limiting angles. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even_bracket ( int nt , double theta1 , double theta2 )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_tvec_even_bracket`](../math.lm2#L6341):**
+**Call shape [`lmx_stroud_tvec_even_bracket`](../math.lm2#L6815):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
@@ -7511,13 +7931,15 @@ Source: [lmx_stroud.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `theta1` | `double` | [in] the limiting angles. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the limiting angles. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even_bracket2 ( int nt , double theta1 , double theta2 )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_tvec_even_bracket2`](../math.lm2#L6348):**
+**Call shape [`lmx_stroud_tvec_even_bracket2`](../math.lm2#L6822):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
@@ -7539,13 +7961,15 @@ Source: [lmx_stroud.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | `theta1` | `double` | [in] the limiting angles. (argument 1 of the source group `theta1, theta2`). |
 | `theta2` | `double` | [in] the limiting angles. (argument 2 of the source group `theta1, theta2`). |
 
+**LMX result type:** `@double`.
+
 ```c
 double * lmx_stroud_tvec_even_bracket3 ( int nt , double theta1 , double theta2 )
 ```
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_stroud_tvec_even_bracket3`](../math.lm2#L6355):**
+**Call shape [`lmx_stroud_tvec_even_bracket3`](../math.lm2#L6829):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
@@ -7565,7 +7989,7 @@ Source: [lmx_stroud.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `dim_num` | `int` | [in] the size of the vectors to be used. |
 | `base` | `int` | [in] the base to be used. BASE = 2 will give vectors of 0's and 1's, for instance. |
-| `a` | `c.lmx_base_stroud_rule_int_ea8f00b26f` | [out] the next vector. |
+| `a` | `int_array_parameter` | [out] the next vector. |
 | `more` | `@int` | — |
 
 ```c
@@ -7574,7 +7998,7 @@ void lmx_stroud_vec_lex_next ( int dim_num , int base , int a [ ] , int * more )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_stroud_vec_lex_next`](../math.lm2#L6759):**
+**Call shape [`lmx_stroud_vec_lex_next`](../math.lm2#L7403):**
 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)

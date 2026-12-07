@@ -4,6 +4,7 @@ C99Help_knowledge_extra_libtiff:
     []char: component "knowledge_extra:libtiff"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/knowledge_extra_libtiff.lmx"
     []char: methodGuide "help/knowledge_extra_libtiff.md#method-capi_a5bc24f63861b7ce"
     Brief:

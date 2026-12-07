@@ -13,7 +13,7 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | TinySoundFont | [Справка](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L14) | TinySoundFont синтезирует звук SoundFont; сопутствующий TinyMidiLoader разбирает MIDI-сообщения из памяти или потоков. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L40077) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-synthesis"></a>
 ## Синтез и музыкальные инструменты
@@ -29,9 +29,9 @@
 | `type`, `frequency`, `amplitude`, `dutyCycle`, `seed` | Форма волны/вид шума, частота в Hz, амплитуда, доля периода импульса и начальный seed шума. |
 | `pFramesOut`, `frameCount`, `pFramesRead`, `frameIndex` | Выходной PCM-буфер, запрошенное/полученное число кадров и позиция в кадрах. |
 
-- [`audio\ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40754)
+- [`audio\ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43478)
 
-  **Форма вызова [`ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40754):**
+  **Форма вызова [`ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43478):**
 
   ```lm2
   audio\miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
@@ -43,9 +43,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_39f3a812761e4cfe).
 
-- [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39980)
+- [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46252)
 
-  **Форма вызова [`ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L39980):**
+  **Форма вызова [`ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46252):**
 
   ```lm2
   audio\miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
@@ -53,13 +53,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10299)
+  Источник: [miniaudio.h:10299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10299) · [miniaudio.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4d1b4a52fac46de4).
 
-- [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L39954)
+- [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L46239)
 
-  **Форма вызова [`ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L39954):**
+  **Форма вызова [`ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L46239):**
 
   ```lm2
   audio\miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
@@ -67,13 +67,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10301)
+  Источник: [miniaudio.h:10301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10301) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b63af06c97c87273).
 
-- [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39968)
+- [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46222)
 
-  **Форма вызова [`ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L39968):**
+  **Форма вызова [`ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46222):**
 
   ```lm2
   audio\miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
@@ -81,13 +81,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10300)
+  Источник: [miniaudio.h:10300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10300) · [miniaudio.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d75ae6c6e28e6147).
 
-- [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44344)
+- [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49571)
 
-  **Форма вызова [`ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44344):**
+  **Форма вызова [`ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49571):**
 
   ```lm2
   audio\miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
@@ -95,13 +95,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10303)
+  Источник: [miniaudio.h:10303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10303) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2043e1b98b3b57b2).
 
-- [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44328)
+- [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49528)
 
-  **Форма вызова [`ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44328):**
+  **Форма вызова [`ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49528):**
 
   ```lm2
   audio\miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
@@ -109,13 +109,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10304)
+  Источник: [miniaudio.h:10304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10304) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5061d543b941e1bf).
 
-- [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L44304)
+- [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L49541)
 
-  **Форма вызова [`ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L44304):**
+  **Форма вызова [`ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L49541):**
 
   ```lm2
   audio\miniaudio\ma_noise_set_seed(input_pNoise input_seed)
@@ -123,13 +123,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10305)
+  Источник: [miniaudio.h:10305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10305) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f24c13d834a3ae71).
 
-- [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L44316)
+- [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49554)
 
-  **Форма вызова [`ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L44316):**
+  **Форма вызова [`ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49554):**
 
   ```lm2
   audio\miniaudio\ma_noise_set_type(input_pNoise input_type)
@@ -137,13 +137,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10306)
+  Источник: [miniaudio.h:10306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10306) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f914d289859ad340).
 
-- [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44292)
+- [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49584)
 
-  **Форма вызова [`ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44292):**
+  **Форма вызова [`ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49584):**
 
   ```lm2
   audio\miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
@@ -151,13 +151,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10302)
+  Источник: [miniaudio.h:10302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10302) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bc5fc8bb98bba6dd).
 
-- [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41053)
+- [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43625)
 
-  **Форма вызова [`ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41053):**
+  **Форма вызова [`ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43625):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
@@ -169,9 +169,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5e3dd68d78d68e24).
 
-- [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L40144)
+- [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L46420)
 
-  **Форма вызова [`ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L40144):**
+  **Форма вызова [`ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L46420):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
@@ -183,9 +183,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c88d38cc4dd9d0e9).
 
-- [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44758)
+- [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50018)
 
-  **Форма вызова [`ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44758):**
+  **Форма вызова [`ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50018):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
@@ -197,9 +197,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d95b41a6c83e81c1).
 
-- [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44708)
+- [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L50002)
 
-  **Форма вызова [`ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44708):**
+  **Форма вызова [`ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L50002):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
@@ -211,9 +211,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f490689842db5ed9).
 
-- [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44720)
+- [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49956)
 
-  **Форма вызова [`ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L44720):**
+  **Форма вызова [`ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49956):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
@@ -225,9 +225,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bea1be8423bd48ba).
 
-- [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L44731)
+- [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L49967)
 
-  **Форма вызова [`ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L44731):**
+  **Форма вызова [`ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L49967):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
@@ -239,9 +239,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_fea31f121856cbb0).
 
-- [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L44742)
+- [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49978)
 
-  **Форма вызова [`ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L44742):**
+  **Форма вызова [`ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49978):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
@@ -253,9 +253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a96626e101492f65).
 
-- [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L44696)
+- [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49990)
 
-  **Форма вызова [`ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L44696):**
+  **Форма вызова [`ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49990):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
@@ -267,9 +267,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8201a5286eb08bfe).
 
-- [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47887)
+- [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54345)
 
-  **Форма вызова [`ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47887):**
+  **Форма вызова [`ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54345):**
 
   ```lm2
   audio\miniaudio\ma_pulsewave_uninit(input_pWaveform)
@@ -281,7 +281,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d2f944f150cf1b45).
 
-- [`audio\ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40881)
+- [`audio\ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43837)
 
   **Фрагмент исходного примера:**
 
@@ -303,7 +303,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40881):**
+  **Форма вызова [`ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43837):**
 
   ```lm2
   audio\miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
@@ -315,7 +315,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_30a2834eef0f36b1).
 
-- [`audio\ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L40514)
+- [`audio\ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L46829)
 
   **Фрагмент исходного примера:**
 
@@ -337,7 +337,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L40514):**
+  **Форма вызова [`ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L46829):**
 
   ```lm2
   audio\miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
@@ -349,7 +349,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bfdcb24fd0614b79).
 
-- [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46928)
+- [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L52389)
 
   **Фрагмент исходного примера:**
 
@@ -371,7 +371,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46928):**
+  **Форма вызова [`ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L52389):**
 
   ```lm2
   audio\miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
@@ -383,9 +383,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_84ccfad02287a219).
 
-- [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46877)
+- [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L52359)
 
-  **Форма вызова [`ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46877):**
+  **Форма вызова [`ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L52359):**
 
   ```lm2
   audio\miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
@@ -393,13 +393,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10222)
+  Источник: [miniaudio.h:10222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10222) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_72fdfbde4ca0887d).
 
-- [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46901)
+- [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L52321)
 
-  **Форма вызова [`ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46901):**
+  **Форма вызова [`ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L52321):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
@@ -407,13 +407,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10223)
+  Источник: [miniaudio.h:10223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10223) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ad84aa0fa174d073).
 
-- [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L46912)
+- [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L52333)
 
-  **Форма вызова [`ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L46912):**
+  **Форма вызова [`ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L52333):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
@@ -421,13 +421,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10224)
+  Источник: [miniaudio.h:10224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10224) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b21cdb4b57877e97).
 
-- [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46865)
+- [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L52346)
 
-  **Форма вызова [`ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46865):**
+  **Форма вызова [`ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L52346):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
@@ -435,13 +435,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10226)
+  Источник: [miniaudio.h:10226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10226) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9e94555a637e9a31).
 
-- [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46889)
+- [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L52372)
 
-  **Форма вызова [`ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46889):**
+  **Форма вызова [`ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L52372):**
 
   ```lm2
   audio\miniaudio\ma_waveform_set_type(input_pWaveform input_type)
@@ -449,11 +449,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10225)
+  Источник: [miniaudio.h:10225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10225) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6c351ae7be280c68).
 
-- [`audio\ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48148)
+- [`audio\ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54638)
 
   **Фрагмент исходного примера:**
 
@@ -473,7 +473,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48148):**
+  **Форма вызова [`ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54638):**
 
   ```lm2
   audio\miniaudio\ma_waveform_uninit(input_pWaveform)
@@ -495,11 +495,11 @@
 | `used_channels`, `used_programs`, `total_notes`, `time_first_note`, `time_length` | Выходная статистика: каналы, программы, ноты; времена — в миллисекундах. |
 | `set_tempo_message` | Сообщение MIDI tempo; результат — микросекунды на четвертную ноту. |
 
-- [`audio\tml_free`](../../docs/core_catalog/bindings/audio.lm2#L584)
+- [`audio\tml_free`](../../docs/core_catalog/bindings/audio.lm2#L714)
 
   Освободите всю memory связанного списка сообщений (также можно вызвать free() вручную)
 
-  **Форма вызова [`tml_free`](../../docs/core_catalog/bindings/audio.lm2#L584):**
+  **Форма вызова [`tml_free`](../../docs/core_catalog/bindings/audio.lm2#L714):**
 
   ```lm2
   audio\TinySoundFont\tml_free(input_f)
@@ -511,11 +511,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_5afbbd2e0744d75a).
 
-- [`audio\tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L164)
+- [`audio\tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L252)
 
   Получите информацию об этом загруженном файле MIDI, возвращает количество нот. NULL может быть передан для любого pointer выходного значения, если он не нужен. (т. е. 1, если используется канал 15, а не другой)
 
-  **Форма вызова [`tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L164):**
+  **Форма вызова [`tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L252):**
 
   ```lm2
   audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
@@ -527,11 +527,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_4ad8a8d6d2152512).
 
-- [`audio\tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L594)
+- [`audio\tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L724)
 
   Считайте значение темпа (микросекунды на четвертную ноту) из сообщения type TML_SET_TEMPO.
 
-  **Форма вызова [`tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L594):**
+  **Форма вызова [`tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L724):**
 
   ```lm2
   audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
@@ -543,11 +543,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7a84557756d9192b).
 
-- [`audio\tml_load`](../../docs/core_catalog/bindings/audio.lm2#L55)
+- [`audio\tml_load`](../../docs/core_catalog/bindings/audio.lm2#L683)
 
   Общий method загрузки Midi с использованием приведенной выше structure stream.
 
-  **Форма вызова [`tml_load`](../../docs/core_catalog/bindings/audio.lm2#L55):**
+  **Форма вызова [`tml_load`](../../docs/core_catalog/bindings/audio.lm2#L683):**
 
   ```lm2
   audio\TinySoundFont\tml_load(input_stream)
@@ -559,11 +559,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ddc63b9a40b06947).
 
-- [`audio\tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L23)
+- [`audio\tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L103)
 
   Непосредственно загрузите файл MIDI по пути к файлу .mid.
 
-  **Форма вызова [`tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L23):**
+  **Форма вызова [`tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L103):**
 
   ```lm2
   audio\TinySoundFont\tml_load_filename(input_filename)
@@ -575,11 +575,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_c493c7a42dd2b68f).
 
-- [`audio\tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L130)
+- [`audio\tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L176)
 
   Загрузите файл MIDI из блока memory.
 
-  **Форма вызова [`tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L130):**
+  **Форма вызова [`tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L176):**
 
   ```lm2
   audio\TinySoundFont\tml_load_memory(input_buffer input_size)
@@ -591,9 +591,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_8f224458342e90f4).
 
-- [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L65)
+- [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693)
 
-  **Форма вызова [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L65):**
+  **Форма вызова [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693):**
 
   ```lm2
   audio\TinySoundFont\tml_load_tsf_stream(input_stream)
@@ -615,9 +615,9 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f: buffer
+        const_void_ptr: buffer
         int: size
-        return: c.lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
+        return: @audio\TinySoundFont\TMLDEF_tml_message
         run:
             return: audio\tml_load_memory(buffer size)
 ```
@@ -635,7 +635,7 @@ Examples:
 
 Проверка ожидает нативный результат: `NULL`.
 
-[Пример LMX](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L65)
+[Пример LMX](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L66)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -650,11 +650,11 @@ Examples:
 | `buffer`, `samples` | Выходной PCM-буфер и число кадров; размер буфера учитывает моно/стереорежим. |
 | `pan`, `pitch_range`, `pitch_wheel`, `tuning`, `volume` | Панорама (0–1), диапазон pitch bend в полутонах, значение pitch wheel, настройка строя и линейная громкость канала. |
 
-- [`audio\tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L605)
+- [`audio\tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L735)
 
   Возвращает количество активных голосов
 
-  **Форма вызова [`tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L605):**
+  **Форма вызова [`tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L735):**
 
   ```lm2
   audio\TinySoundFont\tsf_active_voice_count(input_f)
@@ -666,11 +666,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_f2e9ece13cafbdf3).
 
-- [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L117)
+- [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L230)
 
   Возвращает имя пресета по банку и номеру пресета.
 
-  **Форма вызова [`tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L117):**
+  **Форма вызова [`tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L230):**
 
   ```lm2
   audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
@@ -682,9 +682,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_85175a4c92ab2315).
 
-- [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L490)
+- [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L562)
 
-  **Форма вызова [`tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L490):**
+  **Форма вызова [`tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L562):**
 
   ```lm2
   audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
@@ -696,9 +696,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ffac70403c7a305e).
 
-- [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L538)
+- [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L626)
 
-  **Форма вызова [`tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L538):**
+  **Форма вызова [`tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L626):**
 
   ```lm2
   audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
@@ -710,9 +710,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ca5d802ff3da1cf9).
 
-- [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L206)
+- [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L294)
 
-  **Форма вызова [`tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L206):**
+  **Форма вызова [`tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L294):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
@@ -724,9 +724,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_b8797dd94873af92).
 
-- [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L212)
+- [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L300)
 
-  **Форма вызова [`tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L212):**
+  **Форма вызова [`tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L300):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
@@ -738,9 +738,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_0b936e162d73bae2).
 
-- [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L235)
+- [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L323)
 
-  **Форма вызова [`tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L235):**
+  **Форма вызова [`tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L323):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
@@ -752,9 +752,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7177723fd49006ad).
 
-- [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L241)
+- [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L329)
 
-  **Форма вызова [`tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L241):**
+  **Форма вызова [`tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L329):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
@@ -766,11 +766,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_c05fcbbcaabccced).
 
-- [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L248)
+- [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L336)
 
   Получить текущие значения, установленные на каналах
 
-  **Форма вызова [`tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L248):**
+  **Форма вызова [`tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L336):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
@@ -782,9 +782,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_e497da609bd35e47).
 
-- [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L254)
+- [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L342)
 
-  **Форма вызова [`tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L254):**
+  **Форма вызова [`tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L342):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
@@ -796,9 +796,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_054e2cf4591ee664).
 
-- [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L218)
+- [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L306)
 
-  **Форма вызова [`tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L218):**
+  **Форма вызова [`tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L306):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
@@ -810,9 +810,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_a22cdae3eeaf4418).
 
-- [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L224)
+- [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L312)
 
-  **Форма вызова [`tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L224):**
+  **Форма вызова [`tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L312):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
@@ -824,9 +824,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_4be8b14810c9ad54).
 
-- [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L520)
+- [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L592)
 
-  **Форма вызова [`tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L520):**
+  **Форма вызова [`tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L592):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
@@ -838,9 +838,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_c6546233be2c9254).
 
-- [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L378)
+- [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L466)
 
-  **Форма вызова [`tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L378):**
+  **Форма вызова [`tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L466):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
@@ -852,9 +852,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_194ec59560ebb39f).
 
-- [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L265)
+- [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L353)
 
-  **Форма вызова [`tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L265):**
+  **Форма вызова [`tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L353):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
@@ -866,11 +866,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_3c0f79d2ff75cf11).
 
-- [`audio\tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L456)
+- [`audio\tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L528)
 
   Запуск или остановка воспроизведения нот на канале (необходимо установить предустановку канала) (tsf_channel_note_on возвращает 0 в случае неудачи выделения нового голоса, в противном случае 1)
 
-  **Форма вызова [`tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L456):**
+  **Форма вызова [`tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L528):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
@@ -882,9 +882,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_b32accd926dcfba4).
 
-- [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L352)
+- [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L440)
 
-  **Форма вызова [`tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L352):**
+  **Форма вызова [`tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L440):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
@@ -896,9 +896,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_4e5ebb1de501f411).
 
-- [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L505)
+- [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L577)
 
-  **Форма вызова [`tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L505):**
+  **Форма вызова [`tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L577):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
@@ -910,9 +910,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_a524fcfe5fcab86e).
 
-- [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L299)
+- [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L387)
 
-  **Форма вызова [`tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L299):**
+  **Форма вызова [`tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L387):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
@@ -924,9 +924,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_04728fc46dade23e).
 
-- [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L312)
+- [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L400)
 
-  **Форма вызова [`tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L312):**
+  **Форма вызова [`tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L400):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
@@ -938,9 +938,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_85d6991570e2b95d).
 
-- [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L391)
+- [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L479)
 
-  **Форма вызова [`tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L391):**
+  **Форма вызова [`tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L479):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
@@ -952,11 +952,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_146b47c5e1f98ed6).
 
-- [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L408)
+- [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L496)
 
   function канала более высокого уровня, настройка parameter канала preset_number: номер пресета (альтернативно preset_index) flag_mididrums: 0  для обычных каналов, в противном случае примените MIDI правила канала ударных. Bank: номер банка инструментов (альтернативно preset_index). Pan: значение стереопанорамирования от 0.0 (слева) до 1.0. (справа) (по умолчанию 0.5 в центре) объем: линейный масштабный коэффициент объема (по умолчанию 1.0 полный) pitch_wheel: положение колеса шага от 0 до 16383 (по умолчанию 8192) без изменения высоты тона) pitch_range: диапазон pitch wheel в полутонах (по умолчанию 2.0, всего +/- 2 полутона) tuning: настройка всех звучащих voices в полутонах (по умолчанию 0.0, стандартная настройка (A440)) flag_sustain: 0 завершает notes, удерживаемые sustain, и отключает удержание sustain; иначе включает его (tsf_set_preset_number и set_bank_preset возвращают 0, если preset не существует, иначе 1) (tsf_channel_set_... возвращают 0, если новому channel требовалось allocation и оно не удалось, иначе 1)
 
-  **Форма вызова [`tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L408):**
+  **Форма вызова [`tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L496):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
@@ -968,9 +968,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_3516db733864dbaa).
 
-- [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L438)
+- [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L608)
 
-  **Форма вызова [`tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L438):**
+  **Форма вызова [`tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L608):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
@@ -982,9 +982,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_d6e4eae2c1006f2f).
 
-- [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L365)
+- [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L453)
 
-  **Форма вызова [`tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L365):**
+  **Форма вызова [`tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L453):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
@@ -996,9 +996,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_1bde72d49baceb0f).
 
-- [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L325)
+- [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L413)
 
-  **Форма вызова [`tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L325):**
+  **Форма вызова [`tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L413):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
@@ -1010,9 +1010,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_881b6b9fbdd9bf25).
 
-- [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L338)
+- [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L426)
 
-  **Форма вызова [`tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L338):**
+  **Форма вызова [`tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L426):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
@@ -1024,9 +1024,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_e0247e4e8de2c29a).
 
-- [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L271)
+- [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L359)
 
-  **Форма вызова [`tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L271):**
+  **Форма вызова [`tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L359):**
 
   ```lm2
   audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
@@ -1038,11 +1038,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_de912829bc4d2845).
 
-- [`audio\tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L627)
+- [`audio\tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L745)
 
   Освободите memory, связанную с этим instance tsf.
 
-  **Форма вызова [`tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L627):**
+  **Форма вызова [`tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L745):**
 
   ```lm2
   audio\TinySoundFont\tsf_close(input_f)
@@ -1054,11 +1054,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_25392c31f14654c5).
 
-- [`audio\tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L617)
+- [`audio\tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L769)
 
   Скопируйте instance tsf из существующего, также используйте tsf_close, чтобы закрыть его. Все скопированные instance tsf и их исходный instance связаны между собой и используют общий звуковой шрифт. Это позволяет загрузить звуковой шрифт только один раз, но использовать его для нескольких независимых воспроизведений. (Эта function не является thread-safe без блокировки.)
 
-  **Форма вызова [`tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L617):**
+  **Форма вызова [`tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L769):**
 
   ```lm2
   audio\TinySoundFont\tsf_copy(input_f)
@@ -1070,11 +1070,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_df9a966c4510b295).
 
-- [`audio\tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L44)
+- [`audio\tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L672)
 
   Возвращает количество пресетов в загруженном SoundFont.
 
-  **Форма вызова [`tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L44):**
+  **Форма вызова [`tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L672):**
 
   ```lm2
   audio\TinySoundFont\tsf_get_presetcount(input_f)
@@ -1086,11 +1086,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_1c8aa7870cef8a56).
 
-- [`audio\tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L103)
+- [`audio\tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L216)
 
   Возвращает index пресета из банка и номера пресета или -1, если он не существует в загруженном SoundFont.
 
-  **Форма вызова [`tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L103):**
+  **Форма вызова [`tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L216):**
 
   ```lm2
   audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
@@ -1102,11 +1102,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_486b056f147d2cf9).
 
-- [`audio\tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L88)
+- [`audio\tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L201)
 
   Возвращает имя предустановленного index >= 0 и < tsf_get_presetcount().
 
-  **Форма вызова [`tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L88):**
+  **Форма вызова [`tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L201):**
 
   ```lm2
   audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
@@ -1118,11 +1118,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_8a4eb5f102dd917f).
 
-- [`audio\tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L75)
+- [`audio\tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L703)
 
   Общий method загрузки SoundFont с использованием приведенной выше structure stream.
 
-  **Форма вызова [`tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L75):**
+  **Форма вызова [`tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L703):**
 
   ```lm2
   audio\TinySoundFont\tsf_load(input_stream)
@@ -1134,11 +1134,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_2d1cec361388f64c).
 
-- [`audio\tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L33)
+- [`audio\tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L113)
 
   Непосредственно загрузите SoundFont из пути к файлу .sf2.
 
-  **Форма вызова [`tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L33):**
+  **Форма вызова [`tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L113):**
 
   ```lm2
   audio\TinySoundFont\tsf_load_filename(input_filename)
@@ -1150,11 +1150,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_eff01f1da4cf7ae6).
 
-- [`audio\tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L142)
+- [`audio\tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L188)
 
   Загрузите SoundFont из блока memory
 
-  **Форма вызова [`tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L142):**
+  **Форма вызова [`tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L188):**
 
   ```lm2
   audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
@@ -1166,11 +1166,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_bc1551804c844b00).
 
-- [`audio\tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L422)
+- [`audio\tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L510)
 
   Остановить воспроизведение ноты (bank_note_off возвращает 0, если пресет не существует, в противном случае 1)
 
-  **Форма вызова [`tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L422):**
+  **Форма вызова [`tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L510):**
 
   ```lm2
   audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
@@ -1182,11 +1182,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_e7488aa46dd5910f).
 
-- [`audio\tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L633)
+- [`audio\tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L751)
 
   Остановить воспроизведение всех нот (завершить сустейном и отпустить)
 
-  **Форма вызова [`tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L633):**
+  **Форма вызова [`tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L751):**
 
   ```lm2
   audio\TinySoundFont\tsf_note_off_all(input_f)
@@ -1198,11 +1198,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7b29f6374cd9f265).
 
-- [`audio\tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L474)
+- [`audio\tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L546)
 
   Начало воспроизведения банка нот: номер банка инструментов (альтернативный номер предустановки preset_index) preset_number:  (альтернатива preset_index) (tsf_note_on  возвращает 0, если не удалось выделить новый голос, в противном случае 1) (tsf_bank_note_on  возвращает 0, если пресет не существует или выделение не удалось, в противном случае 1)
 
-  **Форма вызова [`tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L474):**
+  **Форма вызова [`tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L546):**
 
   ```lm2
   audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
@@ -1214,9 +1214,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ed4d04c2447d0540).
 
-- [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L573)
+- [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L642)
 
-  **Форма вызова [`tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L573):**
+  **Форма вызова [`tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L642):**
 
   ```lm2
   audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1228,11 +1228,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_eb73428d6a125c45).
 
-- [`audio\tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L557)
+- [`audio\tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L661)
 
   Рендеринг выходных выборок в buffer. Вы можете визуализировать либо как signed значения bit 16 (tsf_render_short), либо как значения bit 32 float (tsf_render_float) flag_mixing: , если 0 сначала очищает buffer, в противном случае смешивайте с существующими данными).
 
-  **Форма вызова [`tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L557):**
+  **Форма вызова [`tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L661):**
 
   ```lm2
   audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1244,11 +1244,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_35a64b7fc0b0dff8).
 
-- [`audio\tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L639)
+- [`audio\tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L757)
 
   Немедленно остановите воспроизведение всех нот и сбросьте все parameter канала.
 
-  **Форма вызова [`tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L639):**
+  **Форма вызова [`tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L757):**
 
   ```lm2
   audio\TinySoundFont\tsf_reset(input_f)
@@ -1260,11 +1260,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_67ce18d22980401c).
 
-- [`audio\tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L285)
+- [`audio\tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L373)
 
   Установите максимальное количество голосов для одновременного воспроизведения. В зависимости от звукового фонда одна нота может вызвать запуск множества новых голосов, поэтому не делайте это число слишком маленьким, иначе звуки могут не воспроизводиться. (tsf_set_max_voices возвращает 0, если выделение не удалось, в противном случае 1)
 
-  **Форма вызова [`tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L285):**
+  **Форма вызова [`tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L373):**
 
   ```lm2
   audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
@@ -1276,11 +1276,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_bcd2e06d1ba68838).
 
-- [`audio\tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L181)
+- [`audio\tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L269)
 
   Безопасность резьбы:
 
-  **Форма вызова [`tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L181):**
+  **Форма вызова [`tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L269):**
 
   ```lm2
   audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
@@ -1292,11 +1292,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7119b990a0e5d12c).
 
-- [`audio\tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L194)
+- [`audio\tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L282)
 
   Установите глобальный выигрыш как коэффициент объема
 
-  **Форма вызова [`tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L194):**
+  **Форма вызова [`tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L282):**
 
   ```lm2
   audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)

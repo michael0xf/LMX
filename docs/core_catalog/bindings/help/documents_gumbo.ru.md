@@ -13,8 +13,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0` | — |
-| `output` | `@c.GumboOutput` | — |
+| `options` | `@const_GumboOptions` | — |
+| `output` | `@GumboOutput` | — |
 
 ```c
 void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output )
@@ -22,7 +22,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 
 Освободите memory, используемую для дерева разбора и ошибок синтаксического анализа.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -39,7 +39,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
 
-**Форма вызова [`gumbo_destroy_output`](../document.lm2#L62220):**
+**Форма вызова [`gumbo_destroy_output`](../document.lm2#L68574):**
 
 ```lm2
 document\markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -57,8 +57,10 @@ document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attrs` | `c.lmx_documents_gumbo_readonly_GumboVector_8e434446de` | — |
-| `name` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
+| `attrs` | `@const_GumboVector` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@GumboAttribute`.
 
 ```c
 GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * name )
@@ -66,9 +68,9 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 
 Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
 
-**Native result:** `GumboAttribute *`.
+**Нативный результат:** `GumboAttribute *`.
 
-**Форма вызова [`gumbo_get_attribute`](../document.lm2#L62234):**
+**Форма вызова [`gumbo_get_attribute`](../document.lm2#L68588):**
 
 ```lm2
 document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -86,7 +88,9 @@ document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tagname` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
+| `tagname` | `@const_GumboStringPiece` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
@@ -94,9 +98,9 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 
 Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости. Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L62170):**
+**Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L68634):**
 
 ```lm2
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -114,7 +118,9 @@ document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `c.GumboTag` | — |
+| `tag` | `GumboTag` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * gumbo_normalized_tagname ( GumboTag tag )
@@ -122,9 +128,9 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 
 Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L62137):**
+**Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L68458):**
 
 ```lm2
 document\markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -142,7 +148,9 @@ document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
+| `buffer` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@GumboOutput`.
 
 ```c
 GumboOutput * gumbo_parse ( const char * buffer )
@@ -152,9 +160,9 @@ GumboOutput * gumbo_parse ( const char * buffer )
 
 Это не поддерживает buffer длиной более 4 гигабайт.
 
-**Native result:** `GumboOutput *`.
+**Нативный результат:** `GumboOutput *`.
 
-**Форма вызова [`gumbo_parse`](../document.lm2#L62182):**
+**Форма вызова [`gumbo_parse`](../document.lm2#L68510):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
@@ -172,9 +180,11 @@ document\markup\gumbo\gumbo_parse(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `options` | `c.lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0` | — |
-| `buffer` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
+| `options` | `@const_GumboOptions` | — |
+| `buffer` | `const_char_ptr` | — |
 | `buffer_length` | `size_t` | — |
+
+**Тип результата LMX:** `@GumboOutput`.
 
 ```c
 GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const char * buffer , size_t buffer_length )
@@ -182,7 +192,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 
 Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
 
-**Native result:** `GumboOutput *`.
+**Нативный результат:** `GumboOutput *`.
 
 **Фрагмент исходного примера:**
 
@@ -203,7 +213,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
 
-**Форма вызова [`gumbo_parse_with_options`](../document.lm2#L62208):**
+**Форма вызова [`gumbo_parse_with_options`](../document.lm2#L68562):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -221,8 +231,10 @@ document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
-| `str2` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
+| `str1` | `@const_GumboStringPiece` | — |
+| `str2` | `@const_GumboStringPiece` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
@@ -230,9 +242,9 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 
 Сравнивает два GumboStringPieces и возвращает true, если они равны, или false в противном случае.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`gumbo_string_equals`](../document.lm2#L62150):**
+**Форма вызова [`gumbo_string_equals`](../document.lm2#L68614):**
 
 ```lm2
 document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -250,8 +262,10 @@ document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str1` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
-| `str2` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
+| `str1` | `@const_GumboStringPiece` | — |
+| `str2` | `@const_GumboStringPiece` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
@@ -259,9 +273,9 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 
 Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L62157):**
+**Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L68621):**
 
 ```lm2
 document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -279,7 +293,9 @@ document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tagname` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
+| `tagname` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `GumboTag`.
 
 ```c
 GumboTag gumbo_tag_enum ( const char * tagname )
@@ -287,9 +303,9 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 
 Преобразует string имени тега (которая может быть в верхнем или смешанном регистре) в перечисление тегов. Версия `tag` предполагает, что `tagname` будет завершаться NULL.
 
-**Native result:** `GumboTag`.
+**Нативный результат:** `GumboTag`.
 
-**Форма вызова [`gumbo_tag_enum`](../document.lm2#L62193):**
+**Форма вызова [`gumbo_tag_enum`](../document.lm2#L68521):**
 
 ```lm2
 document\markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -307,7 +323,7 @@ document\markup\gumbo\gumbo_tag_enum(input_tagname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@c.GumboStringPiece` | — |
+| `text` | `@GumboStringPiece` | — |
 
 ```c
 void gumbo_tag_from_original_text ( GumboStringPiece * text )
@@ -315,9 +331,9 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 
 Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L62273):**
+**Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L68601):**
 
 ```lm2
 document\markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -335,16 +351,18 @@ document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tagname` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
-| `length` | `unsigned` | — |
+| `tagname` | `const_char_ptr` | — |
+| `length` | `uint` | — |
+
+**Тип результата LMX:** `GumboTag`.
 
 ```c
 GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 ```
 
-**Native result:** `GumboTag`.
+**Нативный результат:** `GumboTag`.
 
-**Форма вызова [`gumbo_tagn_enum`](../document.lm2#L62246):**
+**Форма вызова [`gumbo_tagn_enum`](../document.lm2#L68533):**
 
 ```lm2
 document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -364,8 +382,10 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@c.GumboVector` | — |
-| `element` | `c.lmx_documents_gumbo_readonly_void_5b3434fd67` | — |
+| `vector` | `@GumboVector` | — |
+| `element` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int gumbo_vector_index_of ( GumboVector * vector , const void * element )
@@ -373,9 +393,9 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 
 Возвращает первый index, по которому элемент появляется в этом векторе (проверка на равенство pointer), или -1, если он никогда не появляется.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gumbo_vector_index_of`](../document.lm2#L62260):**
+**Форма вызова [`gumbo_vector_index_of`](../document.lm2#L68547):**
 
 ```lm2
 document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)

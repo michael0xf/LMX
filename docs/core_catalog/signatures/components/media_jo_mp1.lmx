@@ -10,10 +10,10 @@ C99SignatureData_media_jo_mp1:
 
 C99Signatures_media_jo_mp1:
     Facades:
-        jo_read_mp1 :: audio\jo_mp1\mixed_c_lmx_media_jo_mp1_readonly_void_076ce333ff_int_ref_ref_c_shor_12eb89d2e1e9\input_inputSize_output_outputSize_hz_channels_to_c_bool
+        jo_read_mp1 :: audio\jo_mp1\mixed_const_void_ptr_int_ref_ref_short_ref_int_ref_int_ref_int\input_inputSize_output_outputSize_hz_channels_to_native_bool
     Native:
         jo_readBits :: C99SignatureData_media_jo_mp1\d_fc2f23a5bcfcc38a1a67
-        jo_read_mp1 :: audio\jo_mp1\mixed_c_lmx_media_jo_mp1_readonly_void_076ce333ff_int_ref_ref_c_shor_12eb89d2e1e9\input_inputSize_output_outputSize_hz_channels_to_c_bool
+        jo_read_mp1 :: audio\jo_mp1\mixed_const_void_ptr_int_ref_ref_short_ref_int_ref_int_ref_int\input_inputSize_output_outputSize_hz_channels_to_native_bool
 
 C99SignatureIndex_media_jo_mp1:
     []char: format "lmx.named-c-contracts.v1"

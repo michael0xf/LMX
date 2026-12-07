@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_matio.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\matrix](../bindings/document.lm2#L62522).
+Адаптеры: [document\matrix](../bindings/document.lm2#L68943).
 
 Версия: `1.6.0`.
 Записей: **67**; кандидатов вызова: **65**; scalar prototypes: **0**.

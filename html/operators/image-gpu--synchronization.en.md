@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-synchronization"></a>
 ## GPU synchronization
@@ -39,14 +39,14 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 | `srcName`, `dstName`, `texture`, `srcTarget`, `dstTarget`, `srcLevel`, `dstLevel`, `srcX`, `srcY`, `srcZ`, `dstX`, `dstY`, `dstZ`, `srcWidth`, `srcHeight`, `srcDepth` | Source/destination textures, mip levels and copied 3D regions. |
 | `pname`, `params`, `vsync` | Selected sync property or frame-swap synchronization interval. |
 
-- [`image\gpu\GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L43605)
+- [`image\gpu\GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L47833)
 
   Get VSync of the given renderer.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L43605):**
+  **Call shape [`SDL_GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L47833):**
 
   ```lm2
   image\gpu\sdl\GetRenderVSync(input_renderer input_vsync)
@@ -58,13 +58,13 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd3ded038299ddc4).
 
-- [`image\gpu\QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L42270)
+- [`image\gpu\QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L46397)
 
   Checks the status of a fence.
 
   **Result:** true if the fence is signaled, false if it is not.
 
-  **Call shape [`SDL_QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L42270):**
+  **Call shape [`SDL_QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L46397):**
 
   ```lm2
   image\gpu\sdl\QueryGPUFence(input_device input_fence)
@@ -76,11 +76,11 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d5883d15a951661).
 
-- [`image\gpu\ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L42281)
+- [`image\gpu\ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L46408)
 
   Releases a fence obtained from SDL_SubmitGPUCommandBufferAndAcquireFence.
 
-  **Call shape [`SDL_ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L42281):**
+  **Call shape [`SDL_ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L46408):**
 
   ```lm2
   image\gpu\sdl\ReleaseGPUFence(input_device input_fence)
@@ -92,14 +92,14 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b507c127b1692701).
 
-- [`image\gpu\SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L43136)
+- [`image\gpu\SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L47239)
 
   Toggle VSync of the given renderer.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L43136):**
+  **Call shape [`SDL_SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L47239):**
 
   ```lm2
   image\gpu\sdl\SetRenderVSync(input_renderer input_vsync)
@@ -111,14 +111,14 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec625bae9005c477).
 
-- [`image\gpu\SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L44535)
+- [`image\gpu\SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L48992)
 
   Submits a command buffer so its commands can be processed on the GPU, and acquires a fence associated with the command buffer.
 
   **Result:** a fence associated with the command buffer, or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L44535):**
+  **Call shape [`SDL_SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L48992):**
 
   ```lm2
   image\gpu\sdl\SubmitGPUCommandBufferAndAcquireFence(input_command_buffer)
@@ -130,14 +130,14 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f90c738c809e1114).
 
-- [`image\gpu\WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L42117)
+- [`image\gpu\WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L46345)
 
   Blocks the thread until the given fences are signaled.
 
   **Result:** true on success, false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L42117):**
+  **Call shape [`SDL_WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L46345):**
 
   ```lm2
   image\gpu\sdl\WaitForGPUFences(input_device input_wait_all input_fences input_num_fences)
@@ -149,14 +149,14 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79c4c761f353ac5f).
 
-- [`image\gpu\WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L44598)
+- [`image\gpu\WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L49066)
 
   Blocks the thread until the GPU is completely idle.
 
   **Result:** true on success, false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L44598):**
+  **Call shape [`SDL_WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L49066):**
 
   ```lm2
   image\gpu\sdl\WaitForGPUIdle(input_device)
@@ -168,9 +168,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d8d8e63618c2377).
 
-- [`image\gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L27410)
+- [`image\gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L31549)
 
-  **Call shape [`glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L27410):**
+  **Call shape [`glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L31549):**
 
   ```lm2
   image\gpu\sdl\glAsyncCopyBufferSubDataNVX(input_waitSemaphoreCount input_waitSemaphoreArray input_fenceValueArray input_readGpu input_writeGpuMask input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size input_signalSemaphoreCount input_signalSemaphoreArray input_signalValueArray)
@@ -182,9 +182,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c37fb1684d85df1a).
 
-- [`image\gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L27376)
+- [`image\gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L31603)
 
-  **Call shape [`glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L27376):**
+  **Call shape [`glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L31603):**
 
   ```lm2
   image\gpu\sdl\glAsyncCopyImageSubDataNVX(input_waitSemaphoreCount input_waitSemaphoreArray input_waitValueArray input_srcGpu input_dstGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth input_signalSemaphoreCount input_signalSemaphoreArray input_signalValueArray)
@@ -196,9 +196,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_01869a3192136318).
 
-- [`image\gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L27465)
+- [`image\gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L31515)
 
-  **Call shape [`glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L27465):**
+  **Call shape [`glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L31515):**
 
   ```lm2
   image\gpu\sdl\glClientWaitSemaphoreui64NVX(input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
@@ -210,9 +210,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1dde78b7df065e27).
 
-- [`image\gpu\glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L28021)
+- [`image\gpu\glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L31655)
 
-  **Call shape [`glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L28021):**
+  **Call shape [`glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L31655):**
 
   ```lm2
   image\gpu\sdl\glClientWaitSync(input_sync input_flags input_timeout)
@@ -224,9 +224,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d8287ad84c6b8f2).
 
-- [`image\gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28047)
+- [`image\gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31684)
 
-  **Call shape [`glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28047):**
+  **Call shape [`glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31684):**
 
   ```lm2
   image\gpu\sdl\glClientWaitSyncAPPLE(input_sync input_flags input_timeout)
@@ -238,9 +238,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e2baadba56e1526).
 
-- [`image\gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L44130)
+- [`image\gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L48576)
 
-  **Call shape [`glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L44130):**
+  **Call shape [`glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L48576):**
 
   ```lm2
   image\gpu\sdl\glCreateProgressFenceNVX()
@@ -252,9 +252,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b38b9560601b3d9e).
 
-- [`image\gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L41575)
+- [`image\gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L48462)
 
-  **Call shape [`glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L41575):**
+  **Call shape [`glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L48462):**
 
   ```lm2
   image\gpu\sdl\glCreateSyncFromCLeventARB(input_context input_event input_flags)
@@ -266,9 +266,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3845514b233af51).
 
-- [`image\gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27125)
+- [`image\gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31201)
 
-  **Call shape [`glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27125):**
+  **Call shape [`glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31201):**
 
   ```lm2
   image\gpu\sdl\glDeleteFencesAPPLE(input_n input_fences)
@@ -280,9 +280,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e5b24e08c02e939).
 
-- [`image\gpu\glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L27131)
+- [`image\gpu\glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L31207)
 
-  **Call shape [`glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L27131):**
+  **Call shape [`glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L31207):**
 
   ```lm2
   image\gpu\sdl\glDeleteFencesNV(input_n input_fences)
@@ -294,9 +294,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed45d876d7b71662).
 
-- [`image\gpu\glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L6287)
+- [`image\gpu\glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L8120)
 
-  **Call shape [`glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L6287):**
+  **Call shape [`glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L8120):**
 
   ```lm2
   image\gpu\sdl\glDeleteSync(input_sync)
@@ -308,9 +308,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24f7c1b582165854).
 
-- [`image\gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6305)
+- [`image\gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8138)
 
-  **Call shape [`glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6305):**
+  **Call shape [`glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8138):**
 
   ```lm2
   image\gpu\sdl\glDeleteSyncAPPLE(input_sync)
@@ -322,9 +322,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8944a9cbdbcdc032).
 
-- [`image\gpu\glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L11337)
+- [`image\gpu\glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L13154)
 
-  **Call shape [`glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L11337):**
+  **Call shape [`glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L13154):**
 
   ```lm2
   image\gpu\sdl\glFenceSync(input_condition input_flags)
@@ -336,9 +336,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6416908feadfea1d).
 
-- [`image\gpu\glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L11348)
+- [`image\gpu\glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L13168)
 
-  **Call shape [`glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L11348):**
+  **Call shape [`glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L13168):**
 
   ```lm2
   image\gpu\sdl\glFenceSyncAPPLE(input_condition input_flags)
@@ -350,9 +350,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e629a654f2c1acac).
 
-- [`image\gpu\glFinish`](../../docs/core_catalog/bindings/image.lm2#L44341)
+- [`image\gpu\glFinish`](../../docs/core_catalog/bindings/image.lm2#L48787)
 
-  **Call shape [`glFinish`](../../docs/core_catalog/bindings/image.lm2#L44341):**
+  **Call shape [`glFinish`](../../docs/core_catalog/bindings/image.lm2#L48787):**
 
   ```lm2
   image\gpu\sdl\glFinish()
@@ -364,9 +364,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d225714ffc798553).
 
-- [`image\gpu\glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L44478)
+- [`image\gpu\glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L48935)
 
-  **Call shape [`glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L44478):**
+  **Call shape [`glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L48935):**
 
   ```lm2
   image\gpu\sdl\glFinishAsyncSGIX(input_markerp)
@@ -378,9 +378,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7a69bb1e6d17610).
 
-- [`image\gpu\glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6615)
+- [`image\gpu\glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8574)
 
-  **Call shape [`glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6615):**
+  **Call shape [`glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8574):**
 
   ```lm2
   image\gpu\sdl\glFinishFenceAPPLE(input_fence)
@@ -392,9 +392,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f6ea32787d580d6).
 
-- [`image\gpu\glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L6620)
+- [`image\gpu\glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8579)
 
-  **Call shape [`glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L6620):**
+  **Call shape [`glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8579):**
 
   ```lm2
   image\gpu\sdl\glFinishFenceNV(input_fence)
@@ -406,9 +406,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6556beed8b0bf24).
 
-- [`image\gpu\glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L16916)
+- [`image\gpu\glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19543)
 
-  **Call shape [`glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L16916):**
+  **Call shape [`glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19543):**
 
   ```lm2
   image\gpu\sdl\glFinishObjectAPPLE(input_object input_name)
@@ -420,9 +420,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_33e9e1963239aacf).
 
-- [`image\gpu\glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L44213)
+- [`image\gpu\glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L48659)
 
-  **Call shape [`glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L44213):**
+  **Call shape [`glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L48659):**
 
   ```lm2
   image\gpu\sdl\glFinishTextureSUNX()
@@ -434,9 +434,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3f9d4a2a494d007).
 
-- [`image\gpu\glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27746)
+- [`image\gpu\glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L30739)
 
-  **Call shape [`glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27746):**
+  **Call shape [`glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L30739):**
 
   ```lm2
   image\gpu\sdl\glGenFencesAPPLE(input_n input_fences)
@@ -448,9 +448,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be6be9148e3d64d8).
 
-- [`image\gpu\glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L27752)
+- [`image\gpu\glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L30745)
 
-  **Call shape [`glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L27752):**
+  **Call shape [`glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L30745):**
 
   ```lm2
   image\gpu\sdl\glGenFencesNV(input_n input_fences)
@@ -462,9 +462,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56c366f9bbe60d83).
 
-- [`image\gpu\glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L32269)
+- [`image\gpu\glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L35804)
 
-  **Call shape [`glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L32269):**
+  **Call shape [`glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L35804):**
 
   ```lm2
   image\gpu\sdl\glGetFenceivNV(input_fence input_pname input_params)
@@ -476,9 +476,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3fc74e398218621b).
 
-- [`image\gpu\glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L28078)
+- [`image\gpu\glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L31716)
 
-  **Call shape [`glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L28078):**
+  **Call shape [`glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L31716):**
 
   ```lm2
   image\gpu\sdl\glGetSynciv(input_sync input_pname input_count input_length input_values)
@@ -490,9 +490,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80b959c6c7a899c2).
 
-- [`image\gpu\glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28095)
+- [`image\gpu\glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31733)
 
-  **Call shape [`glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28095):**
+  **Call shape [`glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31733):**
 
   ```lm2
   image\gpu\sdl\glGetSyncivAPPLE(input_sync input_pname input_count input_length input_values)
@@ -504,9 +504,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8eff852814ab9549).
 
-- [`image\gpu\glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L18969)
+- [`image\gpu\glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L21948)
 
-  **Call shape [`glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L18969):**
+  **Call shape [`glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L21948):**
 
   ```lm2
   image\gpu\sdl\glImportSyncEXT(input_external_sync_type input_external_sync input_flags)
@@ -518,9 +518,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2e96a99b126750c).
 
-- [`image\gpu\glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6591)
+- [`image\gpu\glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8550)
 
-  **Call shape [`glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6591):**
+  **Call shape [`glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8550):**
 
   ```lm2
   image\gpu\sdl\glIsFenceAPPLE(input_fence)
@@ -532,9 +532,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53ce13ac3fb14291).
 
-- [`image\gpu\glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L6596)
+- [`image\gpu\glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8555)
 
-  **Call shape [`glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L6596):**
+  **Call shape [`glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8555):**
 
   ```lm2
   image\gpu\sdl\glIsFenceNV(input_fence)
@@ -546,9 +546,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_33e416d268568d58).
 
-- [`image\gpu\glIsSync`](../../docs/core_catalog/bindings/image.lm2#L6278)
+- [`image\gpu\glIsSync`](../../docs/core_catalog/bindings/image.lm2#L8111)
 
-  **Call shape [`glIsSync`](../../docs/core_catalog/bindings/image.lm2#L6278):**
+  **Call shape [`glIsSync`](../../docs/core_catalog/bindings/image.lm2#L8111):**
 
   ```lm2
   image\gpu\sdl\glIsSync(input_sync)
@@ -560,9 +560,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84985c32d295f3c1).
 
-- [`image\gpu\glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6296)
+- [`image\gpu\glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8129)
 
-  **Call shape [`glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6296):**
+  **Call shape [`glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8129):**
 
   ```lm2
   image\gpu\sdl\glIsSyncAPPLE(input_sync)
@@ -574,9 +574,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f4c2a04cd4932c5).
 
-- [`image\gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L28219)
+- [`image\gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L31857)
 
-  **Call shape [`glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L28219):**
+  **Call shape [`glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L31857):**
 
   ```lm2
   image\gpu\sdl\glMulticastWaitSyncNV(input_signalGpu input_waitGpuMask)
@@ -588,9 +588,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd4c90ec1b73805a).
 
-- [`image\gpu\glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L44483)
+- [`image\gpu\glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L48940)
 
-  **Call shape [`glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L44483):**
+  **Call shape [`glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L48940):**
 
   ```lm2
   image\gpu\sdl\glPollAsyncSGIX(input_markerp)
@@ -602,9 +602,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e82c255be715d5b2).
 
-- [`image\gpu\glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6625)
+- [`image\gpu\glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8584)
 
-  **Call shape [`glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6625):**
+  **Call shape [`glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8584):**
 
   ```lm2
   image\gpu\sdl\glSetFenceAPPLE(input_fence)
@@ -616,9 +616,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afe76d1cad5a88fb).
 
-- [`image\gpu\glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L28728)
+- [`image\gpu\glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L32394)
 
-  **Call shape [`glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L28728):**
+  **Call shape [`glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L32394):**
 
   ```lm2
   image\gpu\sdl\glSetFenceNV(input_fence input_condition)
@@ -630,9 +630,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56381e6ac0a47750).
 
-- [`image\gpu\glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L7769)
+- [`image\gpu\glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8325)
 
-  **Call shape [`glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L7769):**
+  **Call shape [`glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8325):**
 
   ```lm2
   image\gpu\sdl\glSignalVkFenceNV(input_vkFence)
@@ -644,9 +644,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d4becd43e1c41a7).
 
-- [`image\gpu\glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L7539)
+- [`image\gpu\glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L9508)
 
-  **Call shape [`glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L7539):**
+  **Call shape [`glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L9508):**
 
   ```lm2
   image\gpu\sdl\glSyncTextureINTEL(input_texture)
@@ -658,9 +658,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53fcc9646a66f113).
 
-- [`image\gpu\glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6601)
+- [`image\gpu\glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8560)
 
-  **Call shape [`glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L6601):**
+  **Call shape [`glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8560):**
 
   ```lm2
   image\gpu\sdl\glTestFenceAPPLE(input_fence)
@@ -672,9 +672,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e63d464b67cca4f).
 
-- [`image\gpu\glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L6606)
+- [`image\gpu\glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8565)
 
-  **Call shape [`glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L6606):**
+  **Call shape [`glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8565):**
 
   ```lm2
   image\gpu\sdl\glTestFenceNV(input_fence)
@@ -686,9 +686,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3b6640c9167d1aa).
 
-- [`image\gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L39969)
+- [`image\gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L44398)
 
-  **Call shape [`glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L39969):**
+  **Call shape [`glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L44398):**
 
   ```lm2
   image\gpu\sdl\glWaitSemaphoreEXT(input_semaphore input_numBufferBarriers input_buffers input_numTextureBarriers input_textures input_srcLayouts)
@@ -700,9 +700,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5cbf25ce73fe466).
 
-- [`image\gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L37752)
+- [`image\gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L42340)
 
-  **Call shape [`glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L37752):**
+  **Call shape [`glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L42340):**
 
   ```lm2
   image\gpu\sdl\glWaitSemaphoreui64NVX(input_waitGpu input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
@@ -714,9 +714,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4966baa44c527f79).
 
-- [`image\gpu\glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L28034)
+- [`image\gpu\glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L31669)
 
-  **Call shape [`glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L28034):**
+  **Call shape [`glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L31669):**
 
   ```lm2
   image\gpu\sdl\glWaitSync(input_sync input_flags input_timeout)
@@ -728,9 +728,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7315b8b59e423072).
 
-- [`image\gpu\glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28060)
+- [`image\gpu\glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31698)
 
-  **Call shape [`glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28060):**
+  **Call shape [`glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L31698):**
 
   ```lm2
   image\gpu\sdl\glWaitSyncAPPLE(input_sync input_flags input_timeout)
@@ -742,9 +742,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb87643589046db5).
 
-- [`image\gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L7783)
+- [`image\gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8339)
 
-  **Call shape [`glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L7783):**
+  **Call shape [`glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8339):**
 
   ```lm2
   image\gpu\sdl\glWaitVkSemaphoreNV(input_vkSemaphore)
@@ -765,9 +765,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 | --- | --- |
 | `barriers` | Mask of subsequent access types that must observe preceding GPU writes. |
 
-- [`image\gpu\glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L44153)
+- [`image\gpu\glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L48599)
 
-  **Call shape [`glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L44153):**
+  **Call shape [`glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L48599):**
 
   ```lm2
   image\gpu\sdl\glBlendBarrierKHR()
@@ -779,9 +779,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecd3bc43c6586b68).
 
-- [`image\gpu\glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L44158)
+- [`image\gpu\glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L48604)
 
-  **Call shape [`glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L44158):**
+  **Call shape [`glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L48604):**
 
   ```lm2
   image\gpu\sdl\glBlendBarrierNV()
@@ -793,9 +793,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b02965e9348bc565).
 
-- [`image\gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L44233)
+- [`image\gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L48679)
 
-  **Call shape [`glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L44233):**
+  **Call shape [`glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L48679):**
 
   ```lm2
   image\gpu\sdl\glFramebufferFetchBarrierEXT()
@@ -807,9 +807,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db0899450df1e82a).
 
-- [`image\gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L44403)
+- [`image\gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L48849)
 
-  **Call shape [`glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L44403):**
+  **Call shape [`glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L48849):**
 
   ```lm2
   image\gpu\sdl\glFramebufferFetchBarrierQCOM()
@@ -821,9 +821,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f8ae60448c461adb).
 
-- [`image\gpu\glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L2400)
+- [`image\gpu\glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L3720)
 
-  **Call shape [`glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L2400):**
+  **Call shape [`glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L3720):**
 
   ```lm2
   image\gpu\sdl\glMemoryBarrier(input_barriers)
@@ -835,9 +835,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e51c87c76b9a82e1).
 
-- [`image\gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L2405)
+- [`image\gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L3725)
 
-  **Call shape [`glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L2405):**
+  **Call shape [`glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L3725):**
 
   ```lm2
   image\gpu\sdl\glMemoryBarrierByRegion(input_barriers)
@@ -849,9 +849,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24e9b54b4cdf9eca).
 
-- [`image\gpu\glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L2410)
+- [`image\gpu\glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L3730)
 
-  **Call shape [`glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L2410):**
+  **Call shape [`glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L3730):**
 
   ```lm2
   image\gpu\sdl\glMemoryBarrierEXT(input_barriers)
@@ -863,9 +863,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ead26341cc29adfe).
 
-- [`image\gpu\glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L44243)
+- [`image\gpu\glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L48689)
 
-  **Call shape [`glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L44243):**
+  **Call shape [`glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L48689):**
 
   ```lm2
   image\gpu\sdl\glMulticastBarrierNV()
@@ -877,9 +877,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c49fa53cf0fd73de).
 
-- [`image\gpu\glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L44308)
+- [`image\gpu\glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L48754)
 
-  **Call shape [`glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L44308):**
+  **Call shape [`glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L48754):**
 
   ```lm2
   image\gpu\sdl\glTextureBarrier()
@@ -891,9 +891,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d8c659e83f2c5bc).
 
-- [`image\gpu\glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L44313)
+- [`image\gpu\glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L48759)
 
-  **Call shape [`glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L44313):**
+  **Call shape [`glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L48759):**
 
   ```lm2
   image\gpu\sdl\glTextureBarrierNV()
@@ -919,9 +919,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 | `timeout` | Keyed-mutex wait limit in milliseconds. |
 | `signalGpu`, `pname`, `params` | Signaling GPU, or selected semaphore property and value. |
 
-- [`image\gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L38367)
+- [`image\gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L42677)
 
-  **Call shape [`glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L38367):**
+  **Call shape [`glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L42677):**
 
   ```lm2
   image\gpu\sdl\glAcquireKeyedMutexWin32EXT(input_memory input_key input_timeout)
@@ -933,9 +933,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8fdf1ecdac58bf9).
 
-- [`image\gpu\glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L27956)
+- [`image\gpu\glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L30949)
 
-  **Call shape [`glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L27956):**
+  **Call shape [`glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L30949):**
 
   ```lm2
   image\gpu\sdl\glCreateSemaphoresNV(input_n input_semaphores)
@@ -947,9 +947,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e2513879ee732df).
 
-- [`image\gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L27289)
+- [`image\gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L31365)
 
-  **Call shape [`glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L27289):**
+  **Call shape [`glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L31365):**
 
   ```lm2
   image\gpu\sdl\glDeleteSemaphoresEXT(input_n input_semaphores)
@@ -961,9 +961,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cf12405fe89ac66).
 
-- [`image\gpu\glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L27962)
+- [`image\gpu\glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L30955)
 
-  **Call shape [`glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L27962):**
+  **Call shape [`glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L30955):**
 
   ```lm2
   image\gpu\sdl\glGenSemaphoresEXT(input_n input_semaphores)
@@ -975,9 +975,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28598cf4a4153ac3).
 
-- [`image\gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L32582)
+- [`image\gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36168)
 
-  **Call shape [`glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L32582):**
+  **Call shape [`glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36168):**
 
   ```lm2
   image\gpu\sdl\glGetSemaphoreParameterivNV(input_semaphore input_pname input_params)
@@ -989,9 +989,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e41868ab01f308b1).
 
-- [`image\gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32903)
+- [`image\gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36559)
 
-  **Call shape [`glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32903):**
+  **Call shape [`glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36559):**
 
   ```lm2
   image\gpu\sdl\glGetSemaphoreParameterui64vEXT(input_semaphore input_pname input_params)
@@ -1003,9 +1003,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87bcf554adc2be08).
 
-- [`image\gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L29763)
+- [`image\gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L33538)
 
-  **Call shape [`glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L29763):**
+  **Call shape [`glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L33538):**
 
   ```lm2
   image\gpu\sdl\glImportSemaphoreFdEXT(input_semaphore input_handleType input_fd)
@@ -1017,9 +1017,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d21d9a0612e4fb2).
 
-- [`image\gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L32002)
+- [`image\gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L35493)
 
-  **Call shape [`glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L32002):**
+  **Call shape [`glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L35493):**
 
   ```lm2
   image\gpu\sdl\glImportSemaphoreWin32HandleEXT(input_semaphore input_handleType input_handle)
@@ -1031,9 +1031,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95094755149e0b87).
 
-- [`image\gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L31878)
+- [`image\gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L35369)
 
-  **Call shape [`glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L31878):**
+  **Call shape [`glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L35369):**
 
   ```lm2
   image\gpu\sdl\glImportSemaphoreWin32NameEXT(input_semaphore input_handleType input_name)
@@ -1045,9 +1045,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d72f1f47f959040).
 
-- [`image\gpu\glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L7419)
+- [`image\gpu\glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L9388)
 
-  **Call shape [`glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L7419):**
+  **Call shape [`glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L9388):**
 
   ```lm2
   image\gpu\sdl\glIsSemaphoreEXT(input_semaphore)
@@ -1059,9 +1059,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30020007aced7bd3).
 
-- [`image\gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L38175)
+- [`image\gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L42485)
 
-  **Call shape [`glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L38175):**
+  **Call shape [`glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L42485):**
 
   ```lm2
   image\gpu\sdl\glReleaseKeyedMutexWin32EXT(input_memory input_key)
@@ -1073,9 +1073,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00f568cabd94ab34).
 
-- [`image\gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L31757)
+- [`image\gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36854)
 
-  **Call shape [`glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L31757):**
+  **Call shape [`glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36854):**
 
   ```lm2
   image\gpu\sdl\glSemaphoreParameterivNV(input_semaphore input_pname input_params)
@@ -1087,9 +1087,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_093e54cdb1684882).
 
-- [`image\gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L31797)
+- [`image\gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36968)
 
-  **Call shape [`glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L31797):**
+  **Call shape [`glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36968):**
 
   ```lm2
   image\gpu\sdl\glSemaphoreParameterui64vEXT(input_semaphore input_pname input_params)
@@ -1101,9 +1101,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20c3784b6f26dc46).
 
-- [`image\gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L39950)
+- [`image\gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L44379)
 
-  **Call shape [`glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L39950):**
+  **Call shape [`glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L44379):**
 
   ```lm2
   image\gpu\sdl\glSignalSemaphoreEXT(input_semaphore input_numBufferBarriers input_buffers input_numTextureBarriers input_textures input_dstLayouts)
@@ -1115,9 +1115,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_782e294fe186541f).
 
-- [`image\gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L37737)
+- [`image\gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L42325)
 
-  **Call shape [`glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L37737):**
+  **Call shape [`glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L42325):**
 
   ```lm2
   image\gpu\sdl\glSignalSemaphoreui64NVX(input_signalGpu input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
@@ -1129,9 +1129,9 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d644db5c588b16c3).
 
-- [`image\gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L7778)
+- [`image\gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8334)
 
-  **Call shape [`glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L7778):**
+  **Call shape [`glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8334):**
 
   ```lm2
   image\gpu\sdl\glSignalVkSemaphoreNV(input_vkSemaphore)
@@ -1155,14 +1155,14 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 | `renderer` | Device, renderer, window or display that owns the resource. Use a resource with the device that created it. |
 | `buffer`, `target`, `offset`, `size`, `length`, `pointer` | Buffer or client-memory address and range whose changes are published/checked; offsets and lengths are bytes. |
 
-- [`image\gpu\FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L44684)
+- [`image\gpu\FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L49152)
 
   Force the rendering context to flush any pending commands and state.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L44684):**
+  **Call shape [`SDL_FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L49152):**
 
   ```lm2
   image\gpu\sdl\FlushRenderer(input_renderer)
@@ -1174,9 +1174,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e2474d3ab74699b).
 
-- [`image\gpu\glFlush`](../../docs/core_catalog/bindings/image.lm2#L44346)
+- [`image\gpu\glFlush`](../../docs/core_catalog/bindings/image.lm2#L48792)
 
-  **Call shape [`glFlush`](../../docs/core_catalog/bindings/image.lm2#L44346):**
+  **Call shape [`glFlush`](../../docs/core_catalog/bindings/image.lm2#L48792):**
 
   ```lm2
   image\gpu\sdl\glFlush()
@@ -1188,9 +1188,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4af6b23e50ed69e7).
 
-- [`image\gpu\glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L18983)
+- [`image\gpu\glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L21963)
 
-  **Call shape [`glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L18983):**
+  **Call shape [`glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L21963):**
 
   ```lm2
   image\gpu\sdl\glFlushMappedBufferRange(input_target input_offset input_length)
@@ -1202,9 +1202,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b170830eb9645a5d).
 
-- [`image\gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19009)
+- [`image\gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21991)
 
-  **Call shape [`glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19009):**
+  **Call shape [`glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21991):**
 
   ```lm2
   image\gpu\sdl\glFlushMappedBufferRangeAPPLE(input_target input_offset input_size)
@@ -1216,9 +1216,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35963741760eaf5e).
 
-- [`image\gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L18996)
+- [`image\gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L21977)
 
-  **Call shape [`glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L18996):**
+  **Call shape [`glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L21977):**
 
   ```lm2
   image\gpu\sdl\glFlushMappedBufferRangeEXT(input_target input_offset input_length)
@@ -1230,9 +1230,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22013129cd879b93).
 
-- [`image\gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L36437)
+- [`image\gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L40707)
 
-  **Call shape [`glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L36437):**
+  **Call shape [`glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L40707):**
 
   ```lm2
   image\gpu\sdl\glFlushMappedNamedBufferRange(input_buffer input_offset input_length)
@@ -1244,9 +1244,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8c42385f957c2b4).
 
-- [`image\gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L36444)
+- [`image\gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L40714)
 
-  **Call shape [`glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L36444):**
+  **Call shape [`glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L40714):**
 
   ```lm2
   image\gpu\sdl\glFlushMappedNamedBufferRangeEXT(input_buffer input_offset input_length)
@@ -1258,9 +1258,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_704e8e9b5dc342c2).
 
-- [`image\gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L3897)
+- [`image\gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L5454)
 
-  **Call shape [`glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L3897):**
+  **Call shape [`glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L5454):**
 
   ```lm2
   image\gpu\sdl\glFlushPixelDataRangeNV(input_target)
@@ -1272,9 +1272,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac3348e1e62e2af0).
 
-- [`image\gpu\glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L44218)
+- [`image\gpu\glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L48664)
 
-  **Call shape [`glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L44218):**
+  **Call shape [`glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L48664):**
 
   ```lm2
   image\gpu\sdl\glFlushRasterSGIX()
@@ -1286,9 +1286,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_188c49e1b698065a).
 
-- [`image\gpu\glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L3902)
+- [`image\gpu\glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L5459)
 
-  **Call shape [`glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L3902):**
+  **Call shape [`glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L5459):**
 
   ```lm2
   image\gpu\sdl\glFlushStaticDataIBM(input_target)
@@ -1300,9 +1300,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f4c4c8351e1a8aa).
 
-- [`image\gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27607)
+- [`image\gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L30600)
 
-  **Call shape [`glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27607):**
+  **Call shape [`glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L30600):**
 
   ```lm2
   image\gpu\sdl\glFlushVertexArrayRangeAPPLE(input_length input_pointer)
@@ -1314,9 +1314,9 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97afc7ed6ae92b43).
 
-- [`image\gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L44223)
+- [`image\gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L48669)
 
-  **Call shape [`glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L44223):**
+  **Call shape [`glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L48669):**
 
   ```lm2
   image\gpu\sdl\glFlushVertexArrayRangeNV()

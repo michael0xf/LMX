@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `adler` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
@@ -23,7 +25,7 @@ static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t bu
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`adler32`](../archive.lm2#L7338):**
+**Call shape [`adler32`](../archive.lm2#L8833):**
 
 ```lm2
 archive\miniz\adler32(input_adler input_ptr input_buf_len)
@@ -43,10 +45,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -54,7 +58,7 @@ static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`compress`](../archive.lm2#L7175):**
+**Call shape [`compress`](../archive.lm2#L9844):**
 
 ```lm2
 archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -74,11 +78,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
 | `level` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )
@@ -86,7 +92,7 @@ static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`compress2`](../archive.lm2#L7150):**
+**Call shape [`compress2`](../archive.lm2#L9888):**
 
 ```lm2
 archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -106,7 +112,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_len` | `c.mz_ulong` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 static mz_ulong compressBound ( mz_ulong source_len )
@@ -114,7 +122,7 @@ static mz_ulong compressBound ( mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`compressBound`](../archive.lm2#L6839):**
+**Call shape [`compressBound`](../archive.lm2#L10094):**
 
 ```lm2
 archive\miniz\compressBound(input_source_len)
@@ -134,9 +142,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `crc` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
@@ -144,7 +154,7 @@ static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_le
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`crc32`](../archive.lm2#L7359):**
+**Call shape [`crc32`](../archive.lm2#L8854):**
 
 ```lm2
 archive\miniz\crc32(input_crc input_ptr input_buf_len)
@@ -164,8 +174,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
+| `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int deflate ( mz_streamp pStream , int flush )
@@ -173,7 +185,7 @@ static int deflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`deflate`](../archive.lm2#L7233):**
+**Call shape [`deflate`](../archive.lm2#L8692):**
 
 ```lm2
 archive\miniz\deflate(input_pStream input_flush)
@@ -191,8 +203,10 @@ Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pStream` | `mz_streamp` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
@@ -200,7 +214,7 @@ static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`deflateBound`](../archive.lm2#L7213):**
+**Call shape [`deflateBound`](../archive.lm2#L8811):**
 
 ```lm2
 archive\miniz\deflateBound(input_pStream input_source_len)
@@ -220,7 +234,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int deflateEnd ( mz_streamp pStream )
@@ -228,7 +244,7 @@ static int deflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`deflateEnd`](../archive.lm2#L6776):**
+**Call shape [`deflateEnd`](../archive.lm2#L9971):**
 
 ```lm2
 archive\miniz\deflateEnd(input_pStream)
@@ -248,8 +264,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | must be between [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. level 1 enables a specially optimized compression function that's been optimized purely for performance, not ratio. (This special func. is currently only enabled when MINIZ_USE_UNALIGNED_LOADS_AND_STORES and MINIZ_LITTLE_ENDIAN are defined.) |
+
+**LMX result type:** `int`.
 
 ```c
 static int deflateInit ( mz_streamp pStream , int level )
@@ -259,7 +277,7 @@ Compatiblity with zlib API. See called functions for documentation
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit`](../archive.lm2#L7267):**
+**Call shape [`deflateInit`](../archive.lm2#L8740):**
 
 ```lm2
 archive\miniz\deflateInit(input_pStream input_level)
@@ -277,12 +295,14 @@ Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `window_bits` | `int` | — |
 | `mem_level` | `int` | — |
 | `strategy` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
@@ -290,7 +310,7 @@ static int deflateInit2 ( mz_streamp pStream , int level , int method , int wind
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit2`](../archive.lm2#L7313):**
+**Call shape [`deflateInit2`](../archive.lm2#L8788):**
 
 ```lm2
 archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -310,7 +330,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int deflateReset ( mz_streamp pStream )
@@ -318,7 +340,7 @@ static int deflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`deflateReset`](../archive.lm2#L6781):**
+**Call shape [`deflateReset`](../archive.lm2#L9976):**
 
 ```lm2
 archive\miniz\deflateReset(input_pStream)
@@ -338,8 +360,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
+| `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int inflate ( mz_streamp pStream , int flush )
@@ -347,7 +371,7 @@ static int inflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`inflate`](../archive.lm2#L7239):**
+**Call shape [`inflate`](../archive.lm2#L8703):**
 
 ```lm2
 archive\miniz\inflate(input_pStream input_flush)
@@ -365,7 +389,9 @@ Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int inflateEnd ( mz_streamp pStream )
@@ -373,7 +399,7 @@ static int inflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`inflateEnd`](../archive.lm2#L6786):**
+**Call shape [`inflateEnd`](../archive.lm2#L9981):**
 
 ```lm2
 archive\miniz\inflateEnd(input_pStream)
@@ -393,7 +419,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int inflateInit ( mz_streamp pStream )
@@ -403,7 +431,7 @@ Compatiblity with zlib API. See called functions for documentation
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit`](../archive.lm2#L6792):**
+**Call shape [`inflateInit`](../archive.lm2#L9987):**
 
 ```lm2
 archive\miniz\inflateInit(input_pStream)
@@ -421,8 +449,10 @@ Source: [miniz.h:541](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `window_bits` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int inflateInit2 ( mz_streamp pStream , int window_bits )
@@ -430,7 +460,7 @@ static int inflateInit2 ( mz_streamp pStream , int window_bits )
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit2`](../archive.lm2#L7285):**
+**Call shape [`inflateInit2`](../archive.lm2#L8760):**
 
 ```lm2
 archive\miniz\inflateInit2(input_pStream input_window_bits)
@@ -450,7 +480,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int inflateReset ( mz_streamp pStream )
@@ -458,7 +490,7 @@ static int inflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`inflateReset`](../archive.lm2#L6797):**
+**Call shape [`inflateReset`](../archive.lm2#L9992):**
 
 ```lm2
 archive\miniz\inflateReset(input_pStream)
@@ -482,13 +514,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `items` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`miniz_def_alloc_func`](../archive.lm2#L7426):**
+**Call shape [`miniz_def_alloc_func`](../archive.lm2#L8921):**
 
 ```lm2
 archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
@@ -517,7 +551,7 @@ extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`miniz_def_free_func`](../archive.lm2#L8370):**
+**Call shape [`miniz_def_free_func`](../archive.lm2#L10210):**
 
 ```lm2
 archive\miniz\miniz_def_free_func(input_opaque input_address)
@@ -542,13 +576,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `items` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * address , size_t items , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`miniz_def_realloc_func`](../archive.lm2#L7383):**
+**Call shape [`miniz_def_realloc_func`](../archive.lm2#L8878):**
 
 ```lm2
 archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
@@ -568,9 +604,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `adler` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
@@ -582,7 +620,7 @@ mz_adler32() returns the initial adler-32 value to use when called with ptr==NUL
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_adler32`](../archive.lm2#L7346):**
+**Call shape [`mz_adler32`](../archive.lm2#L8841):**
 
 ```lm2
 archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
@@ -600,10 +638,12 @@ Source: [miniz.c:38](https://github.com/richgel999/miniz/blob/77d0dce8627735138c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -613,7 +653,7 @@ Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure
 
 **Native result:** `int`.
 
-**Call shape [`mz_compress`](../archive.lm2#L7184):**
+**Call shape [`mz_compress`](../archive.lm2#L9853):**
 
 ```lm2
 archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -631,11 +671,13 @@ Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
 | `level` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )
@@ -643,7 +685,7 @@ MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , c
 
 **Native result:** `int`.
 
-**Call shape [`mz_compress2`](../archive.lm2#L7159):**
+**Call shape [`mz_compress2`](../archive.lm2#L9897):**
 
 ```lm2
 archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -663,7 +705,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_len` | `c.mz_ulong` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
@@ -673,7 +717,7 @@ mz_compressBound() returns a (very) conservative upper bound on the amount of da
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_compressBound`](../archive.lm2#L6846):**
+**Call shape [`mz_compressBound`](../archive.lm2#L10101):**
 
 ```lm2
 archive\miniz\mz_compressBound(input_source_len)
@@ -691,9 +735,11 @@ Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `crc` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
@@ -703,7 +749,7 @@ mz_crc32() returns the initial CRC-32 value to use when called with ptr==NULL.
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_crc32`](../archive.lm2#L7367):**
+**Call shape [`mz_crc32`](../archive.lm2#L8862):**
 
 ```lm2
 archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
@@ -721,8 +767,10 @@ Source: [miniz.h:253](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
+| `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
@@ -732,7 +780,7 @@ MZ_BUF_ERROR if no forward progress is possible because the input and/or output 
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflate`](../archive.lm2#L7247):**
+**Call shape [`mz_deflate`](../archive.lm2#L8713):**
 
 ```lm2
 archive\miniz\mz_deflate(input_pStream input_flush)
@@ -750,8 +798,10 @@ Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pStream` | `mz_streamp` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len )
@@ -761,7 +811,7 @@ mz_deflateBound() returns a (very) conservative upper bound on the amount of dat
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_deflateBound`](../archive.lm2#L7221):**
+**Call shape [`mz_deflateBound`](../archive.lm2#L8819):**
 
 ```lm2
 archive\miniz\mz_deflateBound(input_pStream input_source_len)
@@ -779,7 +829,9 @@ Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
@@ -789,7 +841,7 @@ MZ_STREAM_ERROR if the stream is bogus.
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateEnd`](../archive.lm2#L6803):**
+**Call shape [`mz_deflateEnd`](../archive.lm2#L9998):**
 
 ```lm2
 archive\miniz\mz_deflateEnd(input_pStream)
@@ -807,8 +859,10 @@ Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | must be between [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. level 1 enables a specially optimized compression function that's been optimized purely for performance, not ratio. (This special func. is currently only enabled when MINIZ_USE_UNALIGNED_LOADS_AND_STORES and MINIZ_LITTLE_ENDIAN are defined.) |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
@@ -818,7 +872,7 @@ MZ_MEM_ERROR on out of memory.
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateInit`](../archive.lm2#L7274):**
+**Call shape [`mz_deflateInit`](../archive.lm2#L8749):**
 
 ```lm2
 archive\miniz\mz_deflateInit(input_pStream input_level)
@@ -836,12 +890,14 @@ Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `window_bits` | `int` | — |
 | `mem_level` | `int` | — |
 | `strategy` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
@@ -851,7 +907,7 @@ mem_level must be between [1, 9] (it's checked but ignored by miniz.c)
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateInit2`](../archive.lm2#L7324):**
+**Call shape [`mz_deflateInit2`](../archive.lm2#L8799):**
 
 ```lm2
 archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -869,7 +925,9 @@ Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
@@ -879,7 +937,7 @@ Quickly resets a compressor without having to reallocate anything. Same as calli
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateReset`](../archive.lm2#L6810):**
+**Call shape [`mz_deflateReset`](../archive.lm2#L10005):**
 
 ```lm2
 archive\miniz\mz_deflateReset(input_pStream)
@@ -899,6 +957,8 @@ Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `err` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 MINIZ_EXPORT const char * mz_error ( int err )
 ```
@@ -907,7 +967,7 @@ Returns a string description of the specified error code, or NULL if the error c
 
 **Native result:** `const char *`.
 
-**Call shape [`mz_error`](../archive.lm2#L6867):**
+**Call shape [`mz_error`](../archive.lm2#L8431):**
 
 ```lm2
 archive\miniz\mz_error(input_err)
@@ -935,7 +995,7 @@ mz_free() internally uses the MZ_FREE() macro (which by default calls free() unl
 
 **Native result:** `void`.
 
-**Call shape [`mz_free`](../archive.lm2#L8380):**
+**Call shape [`mz_free`](../archive.lm2#L10220):**
 
 ```lm2
 archive\miniz\mz_free(input_p)
@@ -953,8 +1013,10 @@ Source: [miniz.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
+| `pStream` | `mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
@@ -964,7 +1026,7 @@ with more input data, or with more room in the output buffer (except when using 
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflate`](../archive.lm2#L7255):**
+**Call shape [`mz_inflate`](../archive.lm2#L8726):**
 
 ```lm2
 archive\miniz\mz_inflate(input_pStream input_flush)
@@ -982,7 +1044,9 @@ Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
@@ -992,7 +1056,7 @@ Deinitializes a decompressor.
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateEnd`](../archive.lm2#L6816):**
+**Call shape [`mz_inflateEnd`](../archive.lm2#L10011):**
 
 ```lm2
 archive\miniz\mz_inflateEnd(input_pStream)
@@ -1010,7 +1074,9 @@ Source: [miniz.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
@@ -1020,7 +1086,7 @@ Initializes a decompressor.
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateInit`](../archive.lm2#L6822):**
+**Call shape [`mz_inflateInit`](../archive.lm2#L10017):**
 
 ```lm2
 archive\miniz\mz_inflateInit(input_pStream)
@@ -1038,8 +1104,10 @@ Source: [miniz.h:412](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `window_bits` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
@@ -1049,7 +1117,7 @@ window_bits must be MZ_DEFAULT_WINDOW_BITS (to parse zlib header/footer) or -MZ_
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateInit2`](../archive.lm2#L7293):**
+**Call shape [`mz_inflateInit2`](../archive.lm2#L8768):**
 
 ```lm2
 archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
@@ -1067,7 +1135,9 @@ Source: [miniz.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
@@ -1077,7 +1147,7 @@ Quickly resets a compressor without having to reallocate anything. Same as calli
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateReset`](../archive.lm2#L6829):**
+**Call shape [`mz_inflateReset`](../archive.lm2#L10024):**
 
 ```lm2
 archive\miniz\mz_inflateReset(input_pStream)
@@ -1095,10 +1165,12 @@ Source: [miniz.h:419](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -1108,7 +1180,7 @@ Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure
 
 **Native result:** `int`.
 
-**Call shape [`mz_uncompress`](../archive.lm2#L7193):**
+**Call shape [`mz_uncompress`](../archive.lm2#L9862):**
 
 ```lm2
 archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -1126,10 +1198,12 @@ Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `pSource_len` | `@c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `pSource_len` | `@mz_ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )
@@ -1137,7 +1211,7 @@ MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len ,
 
 **Native result:** `int`.
 
-**Call shape [`mz_uncompress2`](../archive.lm2#L7124):**
+**Call shape [`mz_uncompress2`](../archive.lm2#L9913):**
 
 ```lm2
 archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -1157,6 +1231,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 MINIZ_EXPORT const char * mz_version ( void )
 ```
@@ -1165,7 +1241,7 @@ Returns the version string of miniz.c.
 
 **Native result:** `const char *`.
 
-**Call shape [`mz_version`](../archive.lm2#L8341):**
+**Call shape [`mz_version`](../archive.lm2#L10181):**
 
 ```lm2
 archive\miniz\mz_version()
@@ -1183,13 +1259,15 @@ Source: [miniz.h:351](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
@@ -1199,7 +1277,7 @@ TODO: Perhaps add an option to leave the existing central dir in place in case t
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L6927):**
+**Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L8495):**
 
 ```lm2
 archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
@@ -1217,14 +1295,16 @@ Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_zip_error * pErr )
@@ -1232,7 +1312,7 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * p
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L6951):**
+**Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L8519):**
 
 ```lm2
 archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
@@ -1252,7 +1332,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
@@ -1260,7 +1342,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_clear_last_error`](../archive.lm2#L8451):**
+**Call shape [`mz_zip_clear_last_error`](../archive.lm2#L10291):**
 
 ```lm2
 archive\miniz\mz_zip_clear_last_error(input_pZip)
@@ -1280,7 +1362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
@@ -1290,7 +1374,7 @@ Universal end function - calls either mz_zip_reader_end() or mz_zip_writer_end()
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_end`](../archive.lm2#L8391):**
+**Call shape [`mz_zip_end`](../archive.lm2#L10231):**
 
 ```lm2
 archive\miniz\mz_zip_end(input_pZip)
@@ -1308,10 +1392,12 @@ Source: [miniz_zip.h:352](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_filename , const char * pArchive_name , size_t * pSize , mz_uint flags )
@@ -1321,7 +1407,7 @@ Returns NULL on failure.
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L6903):**
+**Call shape [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L8536):**
 
 ```lm2
 archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
@@ -1339,12 +1425,14 @@ Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pComment` | `const_char_ptr` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_filename , const char * pArchive_name , const char * pComment , size_t * pSize , mz_uint flags , mz_zip_error * pErr )
@@ -1352,7 +1440,7 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_f
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L6971):**
+**Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L8470):**
 
 ```lm2
 archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
@@ -1372,7 +1460,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_uint64`.
 
 ```c
 MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * pZip )
@@ -1380,7 +1470,7 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * p
 
 **Native result:** `mz_uint64`.
 
-**Call shape [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L8437):**
+**Call shape [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L10277):**
 
 ```lm2
 archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
@@ -1400,7 +1490,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_uint64`.
 
 ```c
 MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
@@ -1408,7 +1500,7 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
 
 **Native result:** `mz_uint64`.
 
-**Call shape [`mz_zip_get_archive_size`](../archive.lm2#L8442):**
+**Call shape [`mz_zip_get_archive_size`](../archive.lm2#L10282):**
 
 ```lm2
 archive\miniz\mz_zip_get_archive_size(input_pZip)
@@ -1428,7 +1520,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
@@ -1438,7 +1532,7 @@ The current max supported size is <= MZ_UINT32_MAX.
 
 **Native result:** `size_t`.
 
-**Call shape [`mz_zip_get_central_dir_size`](../archive.lm2#L8499):**
+**Call shape [`mz_zip_get_central_dir_size`](../archive.lm2#L10339):**
 
 ```lm2
 archive\miniz\mz_zip_get_central_dir_size(input_pZip)
@@ -1456,7 +1550,9 @@ Source: [miniz_zip.h:289](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `@MZ_FILE`.
 
 ```c
 MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
@@ -1464,7 +1560,7 @@ MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
 
 **Native result:** `MZ_FILE *`.
 
-**Call shape [`mz_zip_get_cfile`](../archive.lm2#L8489):**
+**Call shape [`mz_zip_get_cfile`](../archive.lm2#L10329):**
 
 ```lm2
 archive\miniz\mz_zip_get_cfile(input_pZip)
@@ -1484,7 +1580,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mz_err` | `c.mz_zip_error` | — |
+| `mz_err` | `mz_zip_error` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
@@ -1492,7 +1590,7 @@ MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
 
 **Native result:** `const char *`.
 
-**Call shape [`mz_zip_get_error_string`](../archive.lm2#L6856):**
+**Call shape [`mz_zip_get_error_string`](../archive.lm2#L10141):**
 
 ```lm2
 archive\miniz\mz_zip_get_error_string(input_mz_err)
@@ -1512,7 +1610,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
@@ -1520,7 +1620,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_get_last_error`](../archive.lm2#L8456):**
+**Call shape [`mz_zip_get_last_error`](../archive.lm2#L10296):**
 
 ```lm2
 archive\miniz\mz_zip_get_last_error(input_pZip)
@@ -1540,7 +1640,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_zip_mode`.
 
 ```c
 MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
@@ -1550,7 +1652,7 @@ MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_mode`.
 
-**Call shape [`mz_zip_get_mode`](../archive.lm2#L8471):**
+**Call shape [`mz_zip_get_mode`](../archive.lm2#L10311):**
 
 ```lm2
 archive\miniz\mz_zip_get_mode(input_pZip)
@@ -1568,7 +1670,9 @@ Source: [miniz_zip.c:4671](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_zip_type`.
 
 ```c
 MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
@@ -1576,7 +1680,7 @@ MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_type`.
 
-**Call shape [`mz_zip_get_type`](../archive.lm2#L8480):**
+**Call shape [`mz_zip_get_type`](../archive.lm2#L10320):**
 
 ```lm2
 archive\miniz\mz_zip_get_type(input_pZip)
@@ -1596,7 +1700,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
@@ -1608,7 +1714,7 @@ Note: Just because the archive is not zip64 doesn't necessarily mean it doesn't 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_is_zip64`](../archive.lm2#L8398):**
+**Call shape [`mz_zip_is_zip64`](../archive.lm2#L10238):**
 
 ```lm2
 archive\miniz\mz_zip_is_zip64(input_pZip)
@@ -1626,7 +1732,9 @@ Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
@@ -1634,7 +1742,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_peek_last_error`](../archive.lm2#L8461):**
+**Call shape [`mz_zip_peek_last_error`](../archive.lm2#L10301):**
 
 ```lm2
 archive\miniz\mz_zip_peek_last_error(input_pZip)
@@ -1654,10 +1762,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_ofs` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_ofs` | `mz_uint64` | — |
 | `pBuf` | `@` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64 file_ofs , void * pBuf , size_t n )
@@ -1667,7 +1777,7 @@ Reads n bytes of raw archive data, starting at file offset file_ofs, to pBuf.
 
 **Native result:** `size_t`.
 
-**Call shape [`mz_zip_read_archive_data`](../archive.lm2#L7957):**
+**Call shape [`mz_zip_read_archive_data`](../archive.lm2#L9454):**
 
 ```lm2
 archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
@@ -1685,7 +1795,9 @@ Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
@@ -1695,7 +1807,7 @@ Ends archive reading, freeing all allocations, and closing the input archive fil
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_end`](../archive.lm2#L8405):**
+**Call shape [`mz_zip_reader_end`](../archive.lm2#L10245):**
 
 ```lm2
 archive\miniz\mz_zip_reader_end(input_pZip)
@@ -1713,9 +1825,11 @@ Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `@mz_zip_reader_extract_iter_state`.
 
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_new ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )
@@ -1723,7 +1837,7 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_
 
 **Native result:** `mz_zip_reader_extract_iter_state *`.
 
-**Call shape [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L7466):**
+**Call shape [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L9171):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
@@ -1743,11 +1857,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pCallback` | `c.mz_file_write_func` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `pCallback` | `mz_file_write_func` | — |
 | `pOpaque` | `@` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * pZip , const char * pFilename , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
@@ -1755,7 +1871,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * p
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L7718):**
+**Call shape [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L9144):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
@@ -1775,10 +1891,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pFile` | `@c.MZ_FILE` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_filename` | `const_char_ptr` | — |
+| `pFile` | `@MZ_FILE` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip , const char * pArchive_filename , MZ_FILE * pFile , mz_uint flags )
@@ -1786,7 +1904,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L7528):**
+**Call shape [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L9251):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
@@ -1806,10 +1924,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pDst_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_filename` | `const_char_ptr` | — |
+| `pDst_filename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip , const char * pArchive_filename , const char * pDst_filename , mz_uint flags )
@@ -1817,7 +1937,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L7622):**
+**Call shape [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L8973):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
@@ -1837,10 +1957,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip , const char * pFilename , size_t * pSize , mz_uint flags )
@@ -1848,7 +1970,7 @@ MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip ,
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L7512):**
+**Call shape [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L9340):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
@@ -1868,11 +1990,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags )
@@ -1880,7 +2004,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L7787):**
+**Call shape [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L9302):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
@@ -1900,13 +2024,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
 | `pUser_read_buf` | `@` | — |
 | `user_read_buf_size` | `size_t` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
@@ -1914,7 +2040,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L7568):**
+**Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L9324):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -1934,7 +2060,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pState` | `@c.mz_zip_reader_extract_iter_state` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_iter_state * pState )
@@ -1942,7 +2070,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_ite
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_iter_free`](../archive.lm2#L8518):**
+**Call shape [`mz_zip_reader_extract_iter_free`](../archive.lm2#L10358):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
@@ -1962,9 +2090,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `@mz_zip_reader_extract_iter_state`.
 
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
@@ -1974,7 +2104,7 @@ Extract a file iteratively
 
 **Native result:** `mz_zip_reader_extract_iter_state *`.
 
-**Call shape [`mz_zip_reader_extract_iter_new`](../archive.lm2#L8023):**
+**Call shape [`mz_zip_reader_extract_iter_new`](../archive.lm2#L9520):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
@@ -1992,9 +2122,11 @@ Source: [miniz_zip.h:311](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pState` | `@c.mz_zip_reader_extract_iter_state` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | — |
 | `pvBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter_state * pState , void * pvBuf , size_t buf_size )
@@ -2002,7 +2134,7 @@ MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter
 
 **Native result:** `size_t`.
 
-**Call shape [`mz_zip_reader_extract_iter_read`](../archive.lm2#L8252):**
+**Call shape [`mz_zip_reader_extract_iter_read`](../archive.lm2#L9749):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
@@ -2022,11 +2154,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `pCallback` | `c.mz_file_write_func` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `pCallback` | `mz_file_write_func` | — |
 | `pOpaque` | `@` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip , mz_uint file_index , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
@@ -2036,7 +2170,7 @@ Extracts a archive file using a callback function to output the file's data.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_callback`](../archive.lm2#L7993):**
+**Call shape [`mz_zip_reader_extract_to_callback`](../archive.lm2#L9490):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
@@ -2054,10 +2188,12 @@ Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `File` | `@c.MZ_FILE` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `File` | `@MZ_FILE` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz_uint file_index , MZ_FILE * File , mz_uint flags )
@@ -2067,7 +2203,7 @@ Extracts a archive file starting at the current position in the destination FILE
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L8082):**
+**Call shape [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L9537):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
@@ -2085,10 +2221,12 @@ Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `pDst_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `pDst_filename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_uint file_index , const char * pDst_filename , mz_uint flags )
@@ -2098,7 +2236,7 @@ This function only extracts files, not archive directory records.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_file`](../archive.lm2#L7974):**
+**Call shape [`mz_zip_reader_extract_to_file`](../archive.lm2#L9471):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
@@ -2116,10 +2254,12 @@ Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_uint file_index , size_t * pSize , mz_uint flags )
@@ -2129,7 +2269,7 @@ Returns NULL and sets the last error on failure.
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_reader_extract_to_heap`](../archive.lm2#L8132):**
+**Call shape [`mz_zip_reader_extract_to_heap`](../archive.lm2#L9629):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
@@ -2147,11 +2287,13 @@ Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags )
@@ -2161,7 +2303,7 @@ Extracts a archive file to a memory buffer.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_mem`](../archive.lm2#L8042):**
+**Call shape [`mz_zip_reader_extract_to_mem`](../archive.lm2#L9556):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
@@ -2179,13 +2321,15 @@ Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
 | `pUser_read_buf` | `@` | — |
 | `user_read_buf_size` | `size_t` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
@@ -2195,7 +2339,7 @@ There must be at least enough room on the stack to store the inflator's state (~
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L8065):**
+**Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L9579):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -2213,9 +2357,11 @@ Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `pStat` | `@c.mz_zip_archive_file_stat` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `pStat` | `@mz_zip_archive_file_stat` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint file_index , mz_zip_archive_file_stat * pStat )
@@ -2225,7 +2371,7 @@ Returns detailed information about an archive file entry.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_file_stat`](../archive.lm2#L8097):**
+**Call shape [`mz_zip_reader_file_stat`](../archive.lm2#L9612):**
 
 ```lm2
 archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
@@ -2243,10 +2389,12 @@ Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pFilename` | `@char` | — |
-| `filename_buf_size` | `c.mz_uint` | — |
+| `filename_buf_size` | `mz_uint` | — |
+
+**LMX result type:** `mz_uint`.
 
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uint file_index , char * pFilename , mz_uint filename_buf_size )
@@ -2256,7 +2404,7 @@ Returns the number of bytes written to pFilename, or if filename_buf_size is 0 t
 
 **Native result:** `mz_uint`.
 
-**Call shape [`mz_zip_reader_get_filename`](../archive.lm2#L8115):**
+**Call shape [`mz_zip_reader_get_filename`](../archive.lm2#L9597):**
 
 ```lm2
 archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
@@ -2274,7 +2422,9 @@ Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_uint`.
 
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
@@ -2284,7 +2434,7 @@ Returns the total number of files in the archive.
 
 **Native result:** `mz_uint`.
 
-**Call shape [`mz_zip_reader_get_num_files`](../archive.lm2#L8428):**
+**Call shape [`mz_zip_reader_get_num_files`](../archive.lm2#L10268):**
 
 ```lm2
 archive\miniz\mz_zip_reader_get_num_files(input_pZip)
@@ -2302,9 +2452,11 @@ Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `size` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size , mz_uint flags )
@@ -2314,7 +2466,7 @@ These functions read and validate the archive's central directory.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init`](../archive.lm2#L7940):**
+**Call shape [`mz_zip_reader_init`](../archive.lm2#L9437):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
@@ -2332,10 +2484,12 @@ Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFile` | `@c.MZ_FILE` | — |
-| `archive_size` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFile` | `@MZ_FILE` | — |
+| `archive_size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint64 archive_size , mz_uint flags )
@@ -2345,7 +2499,7 @@ The FILE will NOT be closed when mz_zip_reader_end() is called.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_cfile`](../archive.lm2#L8176):**
+**Call shape [`mz_zip_reader_init_cfile`](../archive.lm2#L9673):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
@@ -2363,9 +2517,11 @@ Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint32` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint32` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint32 flags )
@@ -2375,7 +2531,7 @@ actual_archive_size is the true total size of the archive, which may be smaller 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_file`](../archive.lm2#L7482):**
+**Call shape [`mz_zip_reader_init_file`](../archive.lm2#L9187):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
@@ -2393,11 +2549,13 @@ Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
-| `file_start_ofs` | `c.mz_uint64` | — |
-| `archive_size` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+| `file_start_ofs` | `mz_uint64` | — |
+| `archive_size` | `mz_uint64` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags , mz_uint64 file_start_ofs , mz_uint64 archive_size )
@@ -2405,7 +2563,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_file_v2`](../archive.lm2#L7546):**
+**Call shape [`mz_zip_reader_init_file_v2`](../archive.lm2#L9235):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
@@ -2425,10 +2583,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pMem` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pMem` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void * pMem , size_t size , mz_uint flags )
@@ -2436,7 +2596,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_mem`](../archive.lm2#L7859):**
+**Call shape [`mz_zip_reader_init_mem`](../archive.lm2#L9356):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
@@ -2456,8 +2616,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2467,7 +2629,7 @@ MZ_TRUE if the archive file entry is a directory entry.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L7872):**
+**Call shape [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L9369):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
@@ -2485,8 +2647,10 @@ Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2496,7 +2660,7 @@ MZ_TRUE if the file is encrypted/strong encrypted.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L7879):**
+**Call shape [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L9376):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
@@ -2514,8 +2678,10 @@ Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2525,7 +2691,7 @@ MZ_TRUE if the compression method is supported, and the file is not encrypted, a
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_is_file_supported`](../archive.lm2#L7887):**
+**Call shape [`mz_zip_reader_is_file_supported`](../archive.lm2#L9384):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
@@ -2543,10 +2709,12 @@ Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pName` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pName` | `const_char_ptr` | — |
+| `pComment` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags )
@@ -2556,7 +2724,7 @@ Returns -1 if the file cannot be found.
 
 **Native result:** `int`.
 
-**Call shape [`mz_zip_reader_locate_file`](../archive.lm2#L7638):**
+**Call shape [`mz_zip_reader_locate_file`](../archive.lm2#L8989):**
 
 ```lm2
 archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
@@ -2574,11 +2742,13 @@ Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pName` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
-| `file_index` | `@c.mz_uint32` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pName` | `const_char_ptr` | — |
+| `pComment` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+| `file_index` | `@mz_uint32` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags , mz_uint32 * file_index )
@@ -2586,7 +2756,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , cons
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_locate_file_v2`](../archive.lm2#L7769):**
+**Call shape [`mz_zip_reader_locate_file_v2`](../archive.lm2#L9007):**
 
 ```lm2
 archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
@@ -2606,8 +2776,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `err_num` | `c.mz_zip_error` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `err_num` | `mz_zip_error` | — |
+
+**LMX result type:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip_error err_num )
@@ -2617,7 +2789,7 @@ Note that the m_last_error functionality is not thread safe.
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_set_last_error`](../archive.lm2#L8145):**
+**Call shape [`mz_zip_set_last_error`](../archive.lm2#L9642):**
 
 ```lm2
 archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
@@ -2635,8 +2807,10 @@ Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint flags )
@@ -2646,7 +2820,7 @@ Validates an entire archive by calling mz_zip_validate_file() on each file.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_archive`](../archive.lm2#L7899):**
+**Call shape [`mz_zip_validate_archive`](../archive.lm2#L9396):**
 
 ```lm2
 archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
@@ -2664,9 +2838,11 @@ Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
@@ -2676,7 +2852,7 @@ It also validates that each file can be successfully uncompressed unless the MZ_
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_file`](../archive.lm2#L8009):**
+**Call shape [`mz_zip_validate_file`](../archive.lm2#L9506):**
 
 ```lm2
 archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
@@ -2694,9 +2870,11 @@ Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_uint flags , mz_zip_error * pErr )
@@ -2704,7 +2882,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_file_archive`](../archive.lm2#L6985):**
+**Call shape [`mz_zip_validate_file_archive`](../archive.lm2#L8550):**
 
 ```lm2
 archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
@@ -2724,10 +2902,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMem` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pMem` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t size , mz_uint flags , mz_zip_error * pErr )
@@ -2737,7 +2917,7 @@ Misc utils/helpers, valid for ZIP reading or writing
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_mem_archive`](../archive.lm2#L7062):**
+**Call shape [`mz_zip_validate_mem_archive`](../archive.lm2#L8627):**
 
 ```lm2
 archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
@@ -2755,18 +2935,20 @@ Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pSrc_file` | `@c.MZ_FILE` | — |
-| `max_size` | `c.mz_uint64` | — |
-| `pFile_time` | `c.lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_local_len` | `c.mz_uint` | — |
-| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_central_len` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pSrc_file` | `@MZ_FILE` | — |
+| `max_size` | `mz_uint64` | — |
+| `pFile_time` | `@const_MZ_TIME_T` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `user_extra_data_local` | `const_char_ptr` | — |
+| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central_len` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const char * pArchive_name , MZ_FILE * pSrc_file , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2776,7 +2958,7 @@ Like mz_zip_writer_add_file(), except the file data is read from the specified F
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_cfile`](../archive.lm2#L7751):**
+**Call shape [`mz_zip_writer_add_cfile`](../archive.lm2#L9284):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -2794,12 +2976,14 @@ Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pSrc_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pSrc_filename` | `const_char_ptr` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char * pArchive_name , const char * pSrc_filename , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
@@ -2809,7 +2993,7 @@ level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSIO
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_file`](../archive.lm2#L7590):**
+**Call shape [`mz_zip_writer_add_file`](../archive.lm2#L8957):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
@@ -2827,9 +3011,11 @@ Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pSource_zip` | `@c.mz_zip_archive` | — |
-| `src_file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pSource_zip` | `@mz_zip_archive` | — |
+| `src_file_index` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip , mz_zip_archive * pSource_zip , mz_uint src_file_index )
@@ -2841,7 +3027,7 @@ TODO: This func is now pretty freakin complex due to zip64, split it up?
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L8193):**
+**Call shape [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L9690):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
@@ -2859,11 +3045,13 @@ Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `level_and_flags` | `c.mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
+| `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , mz_uint level_and_flags )
@@ -2875,7 +3063,7 @@ TODO: pArchive_name is a terrible name here!
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_mem`](../archive.lm2#L7807):**
+**Call shape [`mz_zip_writer_add_mem`](../archive.lm2#L9091):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
@@ -2893,15 +3081,17 @@ Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `uncomp_size` | `c.mz_uint64` | — |
-| `uncomp_crc32` | `c.mz_uint32` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `uncomp_size` | `mz_uint64` | — |
+| `uncomp_crc32` | `mz_uint32` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 )
@@ -2911,7 +3101,7 @@ uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag i
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_mem_ex`](../archive.lm2#L7665):**
+**Call shape [`mz_zip_writer_add_mem_ex`](../archive.lm2#L9034):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
@@ -2929,20 +3119,22 @@ Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `uncomp_size` | `c.mz_uint64` | — |
-| `uncomp_crc32` | `c.mz_uint32` | — |
-| `last_modified` | `@c.MZ_TIME_T` | — |
-| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_local_len` | `c.mz_uint` | — |
-| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_central_len` | `c.mz_uint` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `uncomp_size` | `mz_uint64` | — |
+| `uncomp_crc32` | `mz_uint32` | — |
+| `last_modified` | `@MZ_TIME_T` | — |
+| `user_extra_data_local` | `const_char_ptr` | — |
+| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central_len` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 , MZ_TIME_T * last_modified , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2950,7 +3142,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L7843):**
+**Call shape [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L9070):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -2970,19 +3162,21 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `read_callback` | `c.mz_file_read_func` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `read_callback` | `mz_file_read_func` | — |
 | `callback_opaque` | `@` | — |
-| `max_size` | `c.mz_uint64` | — |
-| `pFile_time` | `c.lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_local_len` | `c.mz_uint` | — |
-| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_central_len` | `c.mz_uint` | — |
+| `max_size` | `mz_uint64` | — |
+| `pFile_time` | `@const_MZ_TIME_T` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `user_extra_data_local` | `const_char_ptr` | — |
+| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central_len` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip , const char * pArchive_name , mz_file_read_func read_callback , void * callback_opaque , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2992,7 +3186,7 @@ File data is supplied via a read callback function. User mz_zip_writer_add_(c)fi
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L7700):**
+**Call shape [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L9126):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -3010,7 +3204,9 @@ Source: [miniz_zip.h:398](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
@@ -3020,7 +3216,7 @@ Note for the archive to be valid, it *must* have been finalized before ending (t
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_end`](../archive.lm2#L8412):**
+**Call shape [`mz_zip_writer_end`](../archive.lm2#L10252):**
 
 ```lm2
 archive\miniz\mz_zip_writer_end(input_pZip)
@@ -3038,7 +3234,9 @@ Source: [miniz_zip.h:428](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
@@ -3048,7 +3246,7 @@ An archive must be manually finalized by calling this function for it to be vali
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_finalize_archive`](../archive.lm2#L8418):**
+**Call shape [`mz_zip_writer_finalize_archive`](../archive.lm2#L10258):**
 
 ```lm2
 archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
@@ -3066,9 +3264,11 @@ Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 | `ppBuf` | `@@` | — |
 | `pSize` | `@size_t` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip , void * * ppBuf , size_t * pSize )
@@ -3078,7 +3278,7 @@ The heap block will be allocated using the mz_zip_archive's alloc/realloc callba
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L8208):**
+**Call shape [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L9705):**
 
 ```lm2
 archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
@@ -3096,8 +3296,10 @@ Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `existing_size` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `existing_size` | `mz_uint64` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 existing_size )
@@ -3107,7 +3309,7 @@ The output is streamable, i.e. file_ofs in mz_file_write_func always increases o
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init`](../archive.lm2#L7912):**
+**Call shape [`mz_zip_writer_init`](../archive.lm2#L9409):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
@@ -3125,9 +3327,11 @@ Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFile` | `@c.MZ_FILE` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFile` | `@MZ_FILE` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint flags )
@@ -3135,7 +3339,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_cfile`](../archive.lm2#L8159):**
+**Call shape [`mz_zip_writer_init_cfile`](../archive.lm2#L9656):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
@@ -3155,9 +3359,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `size_to_reserve_at_beginning` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning )
@@ -3165,7 +3371,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const cha
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_file`](../archive.lm2#L7496):**
+**Call shape [`mz_zip_writer_init_file`](../archive.lm2#L9201):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
@@ -3185,10 +3391,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `size_to_reserve_at_beginning` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning , mz_uint flags )
@@ -3196,7 +3404,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_file_v2`](../archive.lm2#L7606):**
+**Call shape [`mz_zip_writer_init_file_v2`](../archive.lm2#L9217):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
@@ -3216,8 +3424,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , const char * pFilename )
@@ -3227,7 +3437,7 @@ the archive is finalized the file's central directory will be hosed.
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_from_reader`](../archive.lm2#L7439):**
+**Call shape [`mz_zip_writer_init_from_reader`](../archive.lm2#L8934):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
@@ -3245,9 +3455,11 @@ Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )
@@ -3255,7 +3467,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L7453):**
+**Call shape [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L9158):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
@@ -3275,9 +3487,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 | `size_to_reserve_at_beginning` | `size_t` | — |
 | `initial_allocation_size` | `size_t` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size )
@@ -3285,7 +3499,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t si
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_heap`](../archive.lm2#L8222):**
+**Call shape [`mz_zip_writer_init_heap`](../archive.lm2#L9719):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
@@ -3305,10 +3519,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 | `size_to_reserve_at_beginning` | `size_t` | — |
 | `initial_allocation_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size , mz_uint flags )
@@ -3316,7 +3532,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_heap_v2`](../archive.lm2#L8238):**
+**Call shape [`mz_zip_writer_init_heap_v2`](../archive.lm2#L9735):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
@@ -3336,9 +3552,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `existing_size` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `existing_size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 existing_size , mz_uint flags )
@@ -3346,7 +3564,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 e
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_v2`](../archive.lm2#L7926):**
+**Call shape [`mz_zip_writer_init_v2`](../archive.lm2#L9423):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
@@ -3366,7 +3584,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
@@ -3376,7 +3594,7 @@ Important: This must be done before passing the struct to any mz_zip functions.
 
 **Native result:** `void`.
 
-**Call shape [`mz_zip_zero_struct`](../archive.lm2#L8508):**
+**Call shape [`mz_zip_zero_struct`](../archive.lm2#L10348):**
 
 ```lm2
 archive\miniz\mz_zip_zero_struct(input_pZip)
@@ -3394,12 +3612,14 @@ Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
-| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `d` | `@tdefl_compressor` | — |
+| `pIn_buf` | `const_void_ptr` | — |
 | `pIn_buf_size` | `@size_t` | — |
 | `pOut_buf` | `@` | — |
 | `pOut_buf_size` | `@size_t` | — |
-| `flush` | `c.tdefl_flush` | — |
+| `flush` | `tdefl_flush` | — |
+
+**LMX result type:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * pIn_buf , size_t * pIn_buf_size , void * pOut_buf , size_t * pOut_buf_size , tdefl_flush flush )
@@ -3409,7 +3629,7 @@ Compresses a block of data, consuming as much of the specified input buffer as p
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_compress`](../archive.lm2#L8274):**
+**Call shape [`tdefl_compress`](../archive.lm2#L9771):**
 
 ```lm2
 archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
@@ -3427,10 +3647,12 @@ Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
-| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `d` | `@tdefl_compressor` | — |
+| `pIn_buf` | `const_void_ptr` | — |
 | `in_buf_size` | `size_t` | — |
-| `flush` | `c.tdefl_flush` | — |
+| `flush` | `tdefl_flush` | — |
+
+**LMX result type:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const void * pIn_buf , size_t in_buf_size , tdefl_flush flush )
@@ -3440,7 +3662,7 @@ tdefl_compress_buffer() always consumes the entire input buffer.
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_compress_buffer`](../archive.lm2#L8291):**
+**Call shape [`tdefl_compress_buffer`](../archive.lm2#L9788):**
 
 ```lm2
 archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
@@ -3458,10 +3680,12 @@ Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | Pointer and size of source block to compress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
+| `pSrc_buf` | `const_void_ptr` | Pointer and size of source block to compress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
 | `src_buf_len` | `size_t` | Pointer and size of source block to compress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
 | `pOut_len` | `@size_t` | — |
 | `flags` | `int` | The max match finder probes (default is 128) logically OR'd against the above flags. Higher probes are slower but improve compression. |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
@@ -3471,7 +3695,7 @@ The caller must free() the returned block when it's no longer needed.
 
 **Native result:** `void *`.
 
-**Call shape [`tdefl_compress_mem_to_heap`](../archive.lm2#L7099):**
+**Call shape [`tdefl_compress_mem_to_heap`](../archive.lm2#L8647):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3491,9 +3715,11 @@ Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `pOut_buf` | `@` | — |
 | `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pSrc_buf` | `const_void_ptr` | — |
 | `src_buf_len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
@@ -3503,7 +3729,7 @@ Returns 0 on failure.
 
 **Native result:** `size_t`.
 
-**Call shape [`tdefl_compress_mem_to_mem`](../archive.lm2#L7402):**
+**Call shape [`tdefl_compress_mem_to_mem`](../archive.lm2#L8897):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -3521,11 +3747,13 @@ Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_len` | `size_t` | — |
-| `pPut_buf_func` | `c.tdefl_put_buf_func_ptr` | — |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t buf_len , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
@@ -3535,7 +3763,7 @@ tdefl_compress_mem_to_output() compresses a block to an output stream. The above
 
 **Native result:** `mz_bool`.
 
-**Call shape [`tdefl_compress_mem_to_output`](../archive.lm2#L7082):**
+**Call shape [`tdefl_compress_mem_to_output`](../archive.lm2#L8678):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3553,6 +3781,8 @@ Source: [miniz_tdef.h:78](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 No arguments.
 
+**LMX result type:** `@tdefl_compressor`.
+
 ```c
 MINIZ_EXPORT tdefl_compressor * tdefl_compressor_alloc ( void )
 ```
@@ -3561,7 +3791,7 @@ structure size and allocation mechanism.
 
 **Native result:** `tdefl_compressor *`.
 
-**Call shape [`tdefl_compressor_alloc`](../archive.lm2#L8350):**
+**Call shape [`tdefl_compressor_alloc`](../archive.lm2#L10190):**
 
 ```lm2
 archive\miniz\tdefl_compressor_alloc()
@@ -3579,7 +3809,7 @@ Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pComp` | `@c.tdefl_compressor` | — |
+| `pComp` | `@tdefl_compressor` | — |
 
 ```c
 MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
@@ -3587,7 +3817,7 @@ MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
 
 **Native result:** `void`.
 
-**Call shape [`tdefl_compressor_free`](../archive.lm2#L8545):**
+**Call shape [`tdefl_compressor_free`](../archive.lm2#L10385):**
 
 ```lm2
 archive\miniz\tdefl_compressor_free(input_pComp)
@@ -3611,6 +3841,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `window_bits` | `int` | — |
 | `strategy` | `int` | — |
 
+**LMX result type:** `mz_uint`.
+
 ```c
 MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int window_bits , int strategy )
 ```
@@ -3621,7 +3853,7 @@ level may actually range from [0,10] (10 is a "hidden" max level, where we want 
 
 **Native result:** `mz_uint`.
 
-**Call shape [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L6886):**
+**Call shape [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L8450):**
 
 ```lm2
 archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
@@ -3639,7 +3871,9 @@ Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | — |
+
+**LMX result type:** `mz_uint32`.
 
 ```c
 MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
@@ -3647,7 +3881,7 @@ MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
 
 **Native result:** `mz_uint32`.
 
-**Call shape [`tdefl_get_adler32`](../archive.lm2#L8528):**
+**Call shape [`tdefl_get_adler32`](../archive.lm2#L10368):**
 
 ```lm2
 archive\miniz\tdefl_get_adler32(input_d)
@@ -3667,7 +3901,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | — |
+
+**LMX result type:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )
@@ -3675,7 +3911,7 @@ MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_get_prev_return_status`](../archive.lm2#L8537):**
+**Call shape [`tdefl_get_prev_return_status`](../archive.lm2#L10377):**
 
 ```lm2
 archive\miniz\tdefl_get_prev_return_status(input_d)
@@ -3695,10 +3931,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
-| `pPut_buf_func` | `c.tdefl_put_buf_func_ptr` | — |
+| `d` | `@tdefl_compressor` | — |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | See the above enums (TDEFL_HUFFMAN_ONLY, TDEFL_WRITE_ZLIB_HEADER, etc.) |
+
+**LMX result type:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
@@ -3706,7 +3944,7 @@ MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_init`](../archive.lm2#L8307):**
+**Call shape [`tdefl_init`](../archive.lm2#L9804):**
 
 ```lm2
 archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3724,11 +3962,13 @@ Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pImage` | `const_void_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `num_chans` | `int` | — |
 | `pLen_out` | `@size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out )
@@ -3736,7 +3976,7 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImag
 
 **Native result:** `void *`.
 
-**Call shape [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L7027):**
+**Call shape [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L8568):**
 
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
@@ -3756,13 +3996,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pImage` | `const_void_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `num_chans` | `int` | — |
 | `pLen_out` | `@size_t` | — |
-| `level` | `c.mz_uint` | — |
-| `flip` | `c.mz_bool` | — |
+| `level` | `mz_uint` | — |
+| `flip` | `mz_bool` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out , mz_uint level , mz_bool flip )
@@ -3776,7 +4018,7 @@ This is actually a modification of Alex's original code so PNG files generated b
 
 **Native result:** `void *`.
 
-**Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L7009):**
+**Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L8592):**
 
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
@@ -3794,13 +4036,15 @@ Source: [miniz_tdef.c:1487](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.tinfl_decompressor` | — |
-| `pIn_buf_next` | `c.lmx_systems_miniz_readonly_mz_uint8_b22770d641` | — |
+| `r` | `@tinfl_decompressor` | — |
+| `pIn_buf_next` | `@const_mz_uint8` | — |
 | `pIn_buf_size` | `@size_t` | — |
-| `pOut_buf_start` | `@c.mz_uint8` | — |
-| `pOut_buf_next` | `@c.mz_uint8` | — |
+| `pOut_buf_start` | `@mz_uint8` | — |
+| `pOut_buf_next` | `@mz_uint8` | — |
 | `pOut_buf_size` | `@size_t` | — |
-| `decomp_flags` | `c.lmx_systems_miniz_readonly_mz_uint32_d6dbb22a77` | — |
+| `decomp_flags` | `const_mz_uint32` | — |
+
+**LMX result type:** `tinfl_status`.
 
 ```c
 MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_uint8 * pIn_buf_next , size_t * pIn_buf_size , mz_uint8 * pOut_buf_start , mz_uint8 * pOut_buf_next , size_t * pOut_buf_size , const mz_uint32 decomp_flags )
@@ -3810,7 +4054,7 @@ This is a universal API, i.e. it can be used as a building block to build any de
 
 **Native result:** `tinfl_status`.
 
-**Call shape [`tinfl_decompress`](../archive.lm2#L8331):**
+**Call shape [`tinfl_decompress`](../archive.lm2#L9828):**
 
 ```lm2
 archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
@@ -3828,11 +4072,13 @@ Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pIn_buf` | `const_void_ptr` | — |
 | `pIn_buf_size` | `@size_t` | — |
-| `pPut_buf_func` | `c.tinfl_put_buf_func_ptr` | — |
+| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_t * pIn_buf_size , tinfl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
@@ -3840,7 +4086,7 @@ MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_
 
 **Native result:** `int`.
 
-**Call shape [`tinfl_decompress_mem_to_callback`](../archive.lm2#L7045):**
+**Call shape [`tinfl_decompress_mem_to_callback`](../archive.lm2#L8610):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3860,10 +4106,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | Pointer and size of the Deflate or zlib source data to decompress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
+| `pSrc_buf` | `const_void_ptr` | Pointer and size of the Deflate or zlib source data to decompress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
 | `src_buf_len` | `size_t` | Pointer and size of the Deflate or zlib source data to decompress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
 | `pOut_len` | `@size_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
@@ -3875,7 +4123,7 @@ Higher level helper functions.
 
 **Native result:** `void *`.
 
-**Call shape [`tinfl_decompress_mem_to_heap`](../archive.lm2#L7108):**
+**Call shape [`tinfl_decompress_mem_to_heap`](../archive.lm2#L8658):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3895,9 +4143,11 @@ Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627
 |---|---|---|
 | `pOut_buf` | `@` | — |
 | `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pSrc_buf` | `const_void_ptr` | — |
 | `src_buf_len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
@@ -3907,7 +4157,7 @@ Returns TINFL_DECOMPRESS_MEM_TO_MEM_FAILED on failure, or the number of bytes wr
 
 **Native result:** `size_t`.
 
-**Call shape [`tinfl_decompress_mem_to_mem`](../archive.lm2#L7412):**
+**Call shape [`tinfl_decompress_mem_to_mem`](../archive.lm2#L8907):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -3925,6 +4175,8 @@ Source: [miniz_tinfl.h:35](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 No arguments.
 
+**LMX result type:** `@tinfl_decompressor`.
+
 ```c
 MINIZ_EXPORT tinfl_decompressor * tinfl_decompressor_alloc ( void )
 ```
@@ -3933,7 +4185,7 @@ structure size and allocation mechanism.
 
 **Native result:** `tinfl_decompressor *`.
 
-**Call shape [`tinfl_decompressor_alloc`](../archive.lm2#L8359):**
+**Call shape [`tinfl_decompressor_alloc`](../archive.lm2#L10199):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_alloc()
@@ -3951,7 +4203,7 @@ Source: [miniz_tinfl.h:50](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDecomp` | `@c.tinfl_decompressor` | — |
+| `pDecomp` | `@tinfl_decompressor` | — |
 
 ```c
 MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
@@ -3959,7 +4211,7 @@ MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
 
 **Native result:** `void`.
 
-**Call shape [`tinfl_decompressor_free`](../archive.lm2#L8554):**
+**Call shape [`tinfl_decompressor_free`](../archive.lm2#L10394):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_free(input_pDecomp)
@@ -3979,10 +4231,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -3990,7 +4244,7 @@ static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const uns
 
 **Native result:** `int`.
 
-**Call shape [`uncompress`](../archive.lm2#L7201):**
+**Call shape [`uncompress`](../archive.lm2#L9870):**
 
 ```lm2
 archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -4010,10 +4264,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `pSource_len` | `@c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `pSource_len` | `@mz_ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )
@@ -4021,7 +4277,7 @@ static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const un
 
 **Native result:** `int`.
 
-**Call shape [`uncompress2`](../archive.lm2#L7132):**
+**Call shape [`uncompress2`](../archive.lm2#L9921):**
 
 ```lm2
 archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -4043,13 +4299,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `err` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 static const char * zError ( int err )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`zError`](../archive.lm2#L6872):**
+**Call shape [`zError`](../archive.lm2#L8436):**
 
 ```lm2
 archive\miniz\zError(input_err)

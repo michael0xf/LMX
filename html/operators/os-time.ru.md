@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11347) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11142) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11305) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11359) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14016) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13731) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13964) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14038) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -38,13 +38,13 @@
 
 Методы чтения часов вызываются без аргументов. SDL_GetTicks/SDL_GetTicksNS возвращают миллисекунды/наносекунды с инициализации SDL. Разность SDL_GetPerformanceCounter делят на SDL_GetPerformanceFrequency, чтобы получить секунды. apr_time_now возвращает микросекунды от начала эпохи Unix; gb_time_now — показание высокоточных часов в секундах, пригодное для вычисления интервала по разности.
 
-- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L11494)
+- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14273)
 
   Вызовите callback в будущем.
 
   **Результат:** таймер ID или 0 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L11494):**
+  **Форма вызова [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14273):**
 
   ```lm2
   os\time\sdl\AddTimer(input_interval input_callback input_userdata)
@@ -56,13 +56,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3bf12b1989356ab).
 
-- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L11510)
+- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14289)
 
   Вызовите callback в будущем.
 
   **Результат:** таймер ID или 0 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L11510):**
+  **Форма вызова [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14289):**
 
   ```lm2
   os\time\sdl\AddTimerNS(input_interval input_callback input_userdata)
@@ -74,11 +74,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f4d504457f74755).
 
-- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L11392)
+- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14151)
 
   Подождите указанное количество миллисекунд, прежде чем вернуться.
 
-  **Форма вызова [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L11392):**
+  **Форма вызова [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L14151):**
 
   ```lm2
   os\time\sdl\Delay(input_ms)
@@ -90,11 +90,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2b23fe8bba21011).
 
-- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L11402)
+- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14171)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
 
-  **Форма вызова [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L11402):**
+  **Форма вызова [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14171):**
 
   ```lm2
   os\time\sdl\DelayNS(input_ns)
@@ -106,11 +106,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1c6747d77230be93).
 
-- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L11408)
+- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14177)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
 
-  **Форма вызова [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L11408):**
+  **Форма вызова [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14177):**
 
   ```lm2
   os\time\sdl\DelayPrecise(input_ns)
@@ -122,13 +122,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_973e356b3d09498b).
 
-- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L11549)
+- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14328)
 
   Получите текущее значение счетчика высокого разрешения.
 
   **Результат:** текущее значение счетчика.
 
-  **Форма вызова [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L11549):**
+  **Форма вызова [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14328):**
 
   ```lm2
   os\time\sdl\GetPerformanceCounter()
@@ -140,13 +140,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bb413ce873e9c02).
 
-- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L11556)
+- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14335)
 
   Получите счетчик в секунду счетчика высокого разрешения.
 
   **Результат:** счетчик в секунду зависит от платформы.
 
-  **Форма вызова [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L11556):**
+  **Форма вызова [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14335):**
 
   ```lm2
   os\time\sdl\GetPerformanceFrequency()
@@ -158,13 +158,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2819ceea3baf7ee2).
 
-- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L11564)
+- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14343)
 
   Получите количество миллисекунд, прошедших с момента инициализации библиотеки SDL.
 
   **Результат:** unsigned integer 64, представляющее количество миллисекунд, прошедших с момента инициализации библиотеки SDL (обычно посредством вызова SDL_Init).
 
-  **Форма вызова [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L11564):**
+  **Форма вызова [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14343):**
 
   ```lm2
   os\time\sdl\GetTicks()
@@ -176,13 +176,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b2f3e40e04eb624).
 
-- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L11571)
+- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14350)
 
   Получите количество наносекунд с момента инициализации библиотеки SDL.
 
   **Результат:** unsigned битовое значение 64, представляющее количество наносекунд с момента инициализации библиотеки SDL.
 
-  **Форма вызова [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L11571):**
+  **Форма вызова [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14350):**
 
   ```lm2
   os\time\sdl\GetTicksNS()
@@ -194,13 +194,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3fde2fa3172db35).
 
-- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L11369)
+- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14118)
 
   Удалите таймер, созданный с помощью SDL_AddTimer().
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L11369):**
+  **Форма вызова [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14118):**
 
   ```lm2
   os\time\sdl\RemoveTimer(input_id)
@@ -212,11 +212,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d29de24a6119a60).
 
-- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L11281)
+- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13940)
 
   Улучшите разрешение часов на время существования данного пула. Обычно это желательно только для бенчмаркинга и других очень чувствительных ко времени приложений и не оказывает никакого влияния на большинство платформ.
 
-  **Форма вызова [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L11281):**
+  **Форма вызова [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13940):**
 
   ```lm2
   os\time\apr\time_clock_hires(input_p)
@@ -228,11 +228,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ed2162fe7a0e0f9e).
 
-- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L11270)
+- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13929)
 
   **Результат:** текущее время
 
-  **Форма вызова [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L11270):**
+  **Форма вызова [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L13929):**
 
   ```lm2
   os\time\apr\time_now()
@@ -244,9 +244,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec5bf39100b0e76b).
 
-- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L11354)
+- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L14033)
 
-  **Форма вызова [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L11354):**
+  **Форма вызова [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L14033):**
 
   ```lm2
   os\time\gb\time_now()
@@ -274,13 +274,13 @@
 | `date` | Входная строка для apr_date_parse_http или apr_date_parse_rfc. Результат — время APR в микросекундах; 0 означает недопустимую дату или выход за диапазон. |
 | `data`, `mask` | Проверяемая строка и маска apr_date_checkmask: @ — заглавная буква, $ — строчная, & — шестнадцатеричная цифра, # — цифра, ~ — цифра или пробел, * — остаток строки. Остальные символы сравниваются буквально; результат равен 1 при совпадении и 0 иначе. |
 
-- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L11524)
+- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14317)
 
   Преобразует календарное время в SDL_Time в наносекундах с начала эпохи.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L11524):**
+  **Форма вызова [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14317):**
 
   ```lm2
   os\time\sdl\DateTimeToTime(input_dt input_ticks)
@@ -292,13 +292,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f331d2e63dcccbe8).
 
-- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L11538)
+- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14303)
 
   Получает текущий предпочтительный format даты и времени для языкового стандарта системы.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L11538):**
+  **Форма вызова [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14303):**
 
   ```lm2
   os\time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
@@ -310,13 +310,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babd77ff8381c511).
 
-- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L11464)
+- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14243)
 
   Преобразует SDL_Time в наносекундах с начала эпохи в календарное время в format SDL_DateTime.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L11464):**
+  **Форма вызова [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14243):**
 
   ```lm2
   os\time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
@@ -328,11 +328,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c549fd1ba9cd3131).
 
-- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L11233)
+- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13892)
 
   apr_ctime эффективно форматирует даты в format ctime(). Это format фиксированной длины, для которого требуется APR_CTIME_LEN byte памяти, включая завершающий терминатор NUL. В отличие от ANSI/ISO C ctime(), apr_ctime() не включает \\n в конце string.
 
-  **Форма вызова [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L11233):**
+  **Форма вызова [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L13892):**
 
   ```lm2
   os\time\apr\ctime(input_date_str input_t)
@@ -344,13 +344,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb65e57320ae16da).
 
-- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L11318)
+- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13987)
 
   Сравнение string с mask. mask проверяет точное совпадение любого другого символа.
 
   **Результат:** 1, если string совпадает, 0 в противном случае.
 
-  **Форма вызова [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L11318):**
+  **Форма вызова [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13987):**
 
   ```lm2
   os\time\apr_util\date_checkmask(input_data input_mask)
@@ -362,13 +362,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c811f3898dfb9c57).
 
-- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L11330)
+- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13999)
 
   Анализирует дату HTTP в одной из трех стандартных форм:
 
   **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-  **Форма вызова [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L11330):**
+  **Форма вызова [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13999):**
 
   ```lm2
   os\time\apr_util\date_parse_http(input_date)
@@ -380,13 +380,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6b368021b454eb48).
 
-- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L11339)
+- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L14008)
 
   Анализирует string, похожую на RFC 822 date. Это сделано для облегчения анализа дат. Следовательно, это будет анализировать более широкий диапазон дат, чем apr_date_parse_http.
 
   **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-  **Форма вызова [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L11339):**
+  **Форма вызова [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L14008):**
 
   ```lm2
   os\time\apr_util\date_parse_rfc(input_date)
@@ -398,11 +398,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6bc8f1e28e0ba5d1).
 
-- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L11241)
+- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13900)
 
   apr_rfc822_date эффективно форматирует даты в format RFC822. Это format фиксированной длины, для которого требуется APR_RFC822_DATA_LEN byte памяти, включая завершающий терминатор NUL.
 
-  **Форма вызова [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L11241):**
+  **Форма вызова [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13900):**
 
   ```lm2
   os\time\apr\rfc822_date(input_date_str input_t)
@@ -414,11 +414,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3376efedcb637eec).
 
-- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L11260)
+- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13919)
 
   Форматирует развернутое время в соответствии с указанным format.
 
-  **Форма вызова [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L11260):**
+  **Форма вызова [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L13919):**
 
   ```lm2
   os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
@@ -430,11 +430,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6e56d70812d582f8).
 
-- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L11163)
+- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13822)
 
   Преобразуйте время в его удобочитаемые компоненты (GMT).
 
-  **Форма вызова [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L11163):**
+  **Форма вызова [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13822):**
 
   ```lm2
   os\time\apr\time_exp_gmt(input_result input_input)
@@ -446,11 +446,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_adc89d8f25415d8c).
 
-- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L11218)
+- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13864)
 
   Преобразуйте значение времени из удобочитаемого format в числовое значение apr_time_t, которое всегда представляет GMT.
 
-  **Форма вызова [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L11218):**
+  **Форма вызова [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13864):**
 
   ```lm2
   os\time\apr\time_exp_gmt_get(input_result input_input)
@@ -476,13 +476,13 @@
 | `input`, `result` | apr_time_ansi_put читает time_t и записывает время APR. apr_time_exp_get читает календарную структуру и записывает числовое время; apr_time_exp_lt и apr_time_exp_tz читают числовое время и заполняют календарную структуру. result всегда обозначает выходное место; числовое время APR измеряется в микросекундах от эпохи Unix. |
 | `offs` | Смещение от GMT в секундах для apr_time_exp_tz; положительное значение задаёт часовой пояс восточнее UTC. apr_time_exp_lt выбирает местный часовой пояс без этого аргумента. |
 
-- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L11584)
+- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14363)
 
   Получает текущее значение системных часов реального времени в наносекундах с января 1, 1970  по всемирному координированному времени (UTC).
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L11584):**
+  **Форма вызова [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14363):**
 
   ```lm2
   os\time\sdl\GetCurrentTime(input_ticks)
@@ -494,13 +494,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58c79cf81c6945f7).
 
-- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L11438)
+- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14217)
 
   Получите день недели для календарной даты.
 
   **Результат:** значение между 0 и 6 (0  означает воскресенье), если дата действительна, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L11438):**
+  **Форма вызова [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14217):**
 
   ```lm2
   os\time\sdl\GetDayOfWeek(input_year input_month input_day)
@@ -512,13 +512,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_23a8169279f48bde).
 
-- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L11447)
+- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14226)
 
   Получите день года для календарной даты.
 
   **Результат:** день года [0-365] , если дата действительна, или -1 в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L11447):**
+  **Форма вызова [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14226):**
 
   ```lm2
   os\time\sdl\GetDayOfYear(input_year input_month input_day)
@@ -530,13 +530,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12f235b24ecd6e20).
 
-- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L11422)
+- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14201)
 
   Получить количество дней в месяце для данного года.
 
   **Результат:** количество дней в запрошенном месяце или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L11422):**
+  **Форма вызова [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14201):**
 
   ```lm2
   os\time\sdl\GetDaysInMonth(input_year input_month)
@@ -548,13 +548,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b6b34a096f4c7c7).
 
-- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L11383)
+- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14142)
 
   Преобразует наносекундные интервалы Windows FILETIME (100- с января 1, 1601)  во время SDL.
 
   **Результат:** преобразованное время SDL.
 
-  **Форма вызова [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L11383):**
+  **Форма вызова [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14142):**
 
   ```lm2
   os\time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
@@ -566,11 +566,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce8458c3fc93a838).
 
-- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L11478)
+- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14257)
 
   Преобразует время SDL в интервалы времени Windows FILETIME (100-наносекунды с января 1, 1601)..
 
-  **Форма вызова [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L11478):**
+  **Форма вызова [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14257):**
 
   ```lm2
   os\time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
@@ -582,11 +582,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a60710deae84b656).
 
-- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L11150)
+- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13759)
 
   Сон на указанное количество микросекунд.
 
-  **Форма вызова [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L11150):**
+  **Форма вызова [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L13759):**
 
   ```lm2
   os\time\apr\sleep(input_t)
@@ -598,11 +598,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_157454e1a40ae3f8).
 
-- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L11198)
+- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13877)
 
   Преобразование ansi time_t в apr_time_t.
 
-  **Форма вызова [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L11198):**
+  **Форма вызова [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13877):**
 
   ```lm2
   os\time\apr\time_ansi_put(input_result input_input)
@@ -614,11 +614,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4e36f93219853dcb).
 
-- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L11211)
+- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13857)
 
   Преобразование значения времени из удобочитаемого format в числовое значение apr_time_t (микросекунды, прошедшие с эпохи).
 
-  **Форма вызова [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L11211):**
+  **Форма вызова [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13857):**
 
   ```lm2
   os\time\apr\time_exp_get(input_result input_input)
@@ -630,11 +630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fc31fd26b23c19cf).
 
-- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L11170)
+- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13829)
 
   Преобразуйте время в его удобочитаемые компоненты в местном часовом поясе.
 
-  **Форма вызова [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L11170):**
+  **Форма вызова [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13829):**
 
   ```lm2
   os\time\apr\time_exp_lt(input_result input_input)
@@ -646,11 +646,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f0d846bd4809ec2f).
 
-- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L11185)
+- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13844)
 
   Преобразуйте время в его удобочитаемые компоненты, используя offset от GMT.
 
-  **Форма вызова [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L11185):**
+  **Форма вызова [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13844):**
 
   ```lm2
   os\time\apr\time_exp_tz(input_result input_input input_offs)

@@ -15,11 +15,13 @@
 |---|---|---|
 | `n` | `int` | [in] Измеряемый integer. N должен быть неотрицательным. Если N неположителен, I4_BIT_HI1 всегда равен 0. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sobol_i4_bit_hi1 ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Пример LMX:**
 
@@ -29,7 +31,7 @@ random\sobol\lmx_sobol_i4_bit_hi1(1024)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 11. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`lmx_sobol_i4_bit_hi1`](../random.lm2#L2992):**
+**Форма вызова [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3291):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_hi1(input_n)
@@ -49,13 +51,15 @@ random\sobol\lmx_sobol_i4_bit_hi1(input_n)
 |---|---|---|
 | `n` | `int` | [in] Измеряемый integer. N должен быть неотрицательным. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sobol_i4_bit_lo0 ( int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_i4_bit_lo0`](../random.lm2#L2997):**
+**Форма вызова [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3296):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_lo0(input_n)
@@ -75,15 +79,15 @@ random\sobol\lmx_sobol_i4_bit_lo0(input_n)
 |---|---|---|
 | `dim_num` | `int` | — |
 | `seed` | `@int` | — |
-| `quasi` | `c.lmx_base_sobol_float_2198e14e15` | — |
+| `quasi` | `float_array_parameter` | — |
 
 ```c
 void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sobol_i4_sobol`](../random.lm2#L3066):**
+**Форма вызова [`lmx_sobol_i4_sobol`](../random.lm2#L3370):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
@@ -107,13 +111,15 @@ random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 | `n` | `int` | — |
 | `skip` | `int` | — |
 
+**Тип результата LMX:** `@float`.
+
 ```c
 float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`lmx_sobol_i4_sobol_generate`](../random.lm2#L2983):**
+**Форма вызова [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3281):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
@@ -137,13 +143,15 @@ random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 | `c` | `int` | [in] Границы interval. (Аргумент 2 исходной группы `a, b`.) |
 | `seed` | `@int` | [in,out] Значение "seed", которое НЕ должно быть 0. На выходе SEED обновлён. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_i4_uniform`](../random.lm2#L3053):**
+**Форма вызова [`lmx_sobol_i4_uniform`](../random.lm2#L3357):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
@@ -161,15 +169,17 @@ random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `n` | `longlong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_sobol_i8_bit_hi1 ( long long int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_i8_bit_hi1`](../random.lm2#L2922):**
+**Форма вызова [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3323):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_bit_hi1(input_n)
@@ -189,15 +199,17 @@ random\sobol\lmx_sobol_i8_bit_hi1(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `n` | `longlong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_sobol_i8_bit_lo0 ( long long int n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_i8_bit_lo0`](../random.lm2#L2927):**
+**Форма вызова [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3328):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_bit_lo0(input_n)
@@ -217,16 +229,18 @@ random\sobol\lmx_sobol_i8_bit_lo0(input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i1` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
-| `i2` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `i1` | `longlong` | — |
+| `i2` | `longlong` | — |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 ```
 
-**Native result:** `long long int`.
+**Нативный результат:** `long long int`.
 
-**Форма вызова [`lmx_sobol_i8_max`](../random.lm2#L2907):**
+**Форма вызова [`lmx_sobol_i8_max`](../random.lm2#L3308):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
@@ -246,16 +260,18 @@ random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i1` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
-| `i2` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `i1` | `longlong` | — |
+| `i2` | `longlong` | — |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 ```
 
-**Native result:** `long long int`.
+**Нативный результат:** `long long int`.
 
-**Форма вызова [`lmx_sobol_i8_min`](../random.lm2#L2913):**
+**Форма вызова [`lmx_sobol_i8_min`](../random.lm2#L3314):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
@@ -276,16 +292,16 @@ random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dim_num` | `int` | — |
-| `seed` | `c.lmx_base_sobol_long_long_int_62532b666f` | — |
-| `quasi` | `c.lmx_base_sobol_double_0738b3c8e5` | — |
+| `seed` | `@longlong` | — |
+| `quasi` | `double_array_parameter` | — |
 
 ```c
 void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sobol_i8_sobol`](../random.lm2#L3039):**
+**Форма вызова [`lmx_sobol_i8_sobol`](../random.lm2#L3383):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
@@ -309,13 +325,15 @@ random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 | `n` | `int` | — |
 | `skip` | `int` | — |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`lmx_sobol_i8_sobol_generate`](../random.lm2#L2970):**
+**Форма вызова [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3268):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
@@ -335,17 +353,19 @@ random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
-| `c` | `c.lmx_base_sobol_long_long_int_6042f5167c` | — |
+| `b` | `longlong` | — |
+| `c` | `longlong` | — |
 | `seed` | `@int` | [in,out] Значение "seed", которое НЕ должно быть 0. На выходе SEED обновлён. |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * seed )
 ```
 
-**Native result:** `long long int`.
+**Нативный результат:** `long long int`.
 
-**Форма вызова [`lmx_sobol_i8_uniform`](../random.lm2#L3011):**
+**Форма вызова [`lmx_sobol_i8_uniform`](../random.lm2#L3397):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
@@ -365,13 +385,15 @@ random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
 |---|---|---|
 | `x` | `float` | [in] Значение. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sobol_r4_nint ( float x )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_r4_nint`](../random.lm2#L2947):**
+**Форма вызова [`lmx_sobol_r4_nint`](../random.lm2#L3245):**
 
 ```lm2
 random\sobol\lmx_sobol_r4_nint(input_x)
@@ -391,13 +413,15 @@ random\sobol\lmx_sobol_r4_nint(input_x)
 |---|---|---|
 | `seed` | `@int` | [in,out] Значение "seed". Обычно оно не должно быть 0. На выходе SEED обновлён. |
 
+**Тип результата LMX:** `float`.
+
 ```c
 float lmx_sobol_r4_uniform_01 ( int * seed )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`lmx_sobol_r4_uniform_01`](../random.lm2#L3085):**
+**Форма вызова [`lmx_sobol_r4_uniform_01`](../random.lm2#L3418):**
 
 ```lm2
 random\sobol\lmx_sobol_r4_uniform_01(input_seed)
@@ -417,13 +441,15 @@ random\sobol\lmx_sobol_r4_uniform_01(input_seed)
 |---|---|---|
 | `x` | `double` | [in] Значение. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sobol_r8_nint ( double x )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_r8_nint`](../random.lm2#L2937):**
+**Форма вызова [`lmx_sobol_r8_nint`](../random.lm2#L3235):**
 
 ```lm2
 random\sobol\lmx_sobol_r8_nint(input_x)
@@ -443,13 +469,15 @@ random\sobol\lmx_sobol_r8_nint(input_x)
 |---|---|---|
 | `seed` | `@int` | [in,out] Значение "seed". Обычно оно не должно быть 0. На выходе SEED обновлён. |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_sobol_r8_uniform_01 ( int * seed )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_sobol_r8_uniform_01`](../random.lm2#L3076):**
+**Форма вызова [`lmx_sobol_r8_uniform_01`](../random.lm2#L3408):**
 
 ```lm2
 random\sobol\lmx_sobol_r8_uniform_01(input_seed)
@@ -467,18 +495,18 @@ random\sobol\lmx_sobol_r8_uniform_01(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_filename` | `c.lmx_base_sobol_readonly_char_e1e8393f87` | [in] Имя выходного файла. |
+| `output_filename` | `const_char_ptr` | [in] Имя выходного файла. |
 | `m` | `int` | [in] Размерность пространства. |
 | `n` | `int` | [in] количество очков. |
-| `table` | `c.lmx_base_sobol_double_0738b3c8e5` | [in] Данные table. |
+| `table` | `double_array_parameter` | [in] Данные table. |
 
 ```c
 void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , double table [ ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_sobol_r8mat_write`](../random.lm2#L3026):**
+**Форма вызова [`lmx_sobol_r8mat_write`](../random.lm2#L3343):**
 
 ```lm2
 random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
@@ -498,13 +526,15 @@ random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_t
 |---|---|---|
 | `dim_num` | `int` | [in] Spatial dimension. Полезные ответы получаются только для значений от 1 до 13. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_sobol_tau_sobol ( int dim_num )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_sobol_tau_sobol`](../random.lm2#L2957):**
+**Форма вызова [`lmx_sobol_tau_sobol`](../random.lm2#L3255):**
 
 ```lm2
 random\sobol\lmx_sobol_tau_sobol(input_dim_num)

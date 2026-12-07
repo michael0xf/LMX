@@ -4,6 +4,7 @@ C99Help_storage_extra_heatshrink:
     []char: component "storage_extra:heatshrink"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/storage_extra_heatshrink.lmx"
     []char: methodGuide "help/storage_extra_heatshrink.md#method-capi_0789c79a656d9661"
     Brief:
@@ -13,8 +14,8 @@ C99Help_storage_extra_heatshrink:
         []char: nativeSymbol "heatshrink_decoder_finish"
         []char: cDeclaration "HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )"
         []char: nativeResult "HSD_finish_res"
-        []char: resultModel "c.HSD_finish_res"
-        []char: adapterResult "c.HSD_finish_res"
+        []char: resultModel "HSD_finish_res"
+        []char: adapterResult "HSD_finish_res"
         []char: version "0.4.1"
         []char: license "ISC"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -44,13 +45,13 @@ C99Help_storage_extra_heatshrink:
             []char: meaning "A reset decoder with window_sz2=8 and lookahead_sz2=4, successfully sunk with both bytes 0xA0,0x80 and not yet polled."
     ---
     Contracts:
-        ObserveLaterDrainedOutput :: (@c.heatshrink_decoder: input0; c.HSD_finish_res: nativeResult; return: []u8)
-        ObserveDrainedFinishStatus :: (@c.heatshrink_decoder: input0; c.HSD_finish_res: nativeResult; return: int)
+        ObserveLaterDrainedOutput :: (@archive\heatshrink\heatshrink_decoder: input0; archive\heatshrink\HSD_finish_res: nativeResult; return: []uint8_t)
+        ObserveDrainedFinishStatus :: (@archive\heatshrink\heatshrink_decoder: input0; archive\heatshrink\HSD_finish_res: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @c.heatshrink_decoder: hsd
-            return: c.HSD_finish_res
+            @archive\heatshrink\heatshrink_decoder: hsd
+            return: archive\heatshrink\HSD_finish_res
             run:
                 return: archive\heatshrink_decoder_finish(hsd)
     ---
@@ -64,7 +65,7 @@ C99Help_storage_extra_heatshrink:
         observationLaterDrainedOutput:
             []char: argument "observeLaterDrainedOutput"
             []char: meaning "After the pending-result assertion, synchronously poll and drain the SAME decoder used by this request, respecting produced and consumed byte counts. Publish the resulting one-byte output as a live LMX []u8 array and retain the final finish status for the next observer. Do not poll before the selected finish call."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[65]"
         observationDrainedFinishStatus:
             []char: argument "observeDrainedFinishStatus"
@@ -72,7 +73,7 @@ C99Help_storage_extra_heatshrink:
             []char: resultType "int"
             []char: expected "0"
         behavior:
-            @c.heatshrink_decoder: hsd
+            @archive\heatshrink\heatshrink_decoder: hsd
             @C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput: observeLaterDrainedOutput
             @C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus: observeDrainedFinishStatus
             return: int
@@ -80,11 +81,11 @@ C99Help_storage_extra_heatshrink:
                 throws: copy(@observeLaterDrainedOutput\throws) copy(@observeDrainedFinishStatus\throws)
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput: savedLaterDrainedOutput observeLaterDrainedOutput
                 @C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus: savedDrainedFinishStatus observeDrainedFinishStatus
-                @c.heatshrink_decoder: input00_00 hsd
-                c.HSD_finish_res: actual00 C99Help_storage_extra_heatshrink\Examples\usage\run(input00_00)
+                @archive\heatshrink\heatshrink_decoder: input00_00 hsd
+                archive\heatshrink\HSD_finish_res: actual00 C99Help_storage_extra_heatshrink\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
-                []u8: observed0LaterDrainedOutput savedLaterDrainedOutput(input00_00 actual00)
+                []uint8_t: observed0LaterDrainedOutput savedLaterDrainedOutput(input00_00 actual00)
                 if: length(observed0LaterDrainedOutput) != 1
                     return: 0
                 if: observed0LaterDrainedOutput[0] != 65

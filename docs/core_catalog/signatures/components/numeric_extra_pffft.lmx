@@ -3,93 +3,93 @@
 
 C99Signatures_numeric_extra_pffft:
     Facades:
-        pffastconv_apply :: math\transform\pffft\mixed_ref_c_PFFASTCONV_Setup_c_lmx_numeric_extra_pffft_readonly_floa_119944b73e19\s_input_inputLen_output_applyFlush_to_int
-        pffastconv_destroy_setup :: math\transform\pffft\ref_c_PFFASTCONV_Setup\arg1_to_void
+        pffastconv_apply :: math\transform\pffft\mixed_ref_PFFASTCONV_Setup_const_float_ptr_int_ref_float_int\s_input_inputLen_output_applyFlush_to_int
+        pffastconv_destroy_setup :: math\transform\pffft\ref_PFFASTCONV_Setup\arg1_to_void
         pffastconv_free :: math\transform\pffft\ref_\arg1_to_void
         pffastconv_malloc :: math\transform\pffft\size_t\nb_bytes_to_ref_
-        pffastconv_new_setup :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe_int_ref_int_int\filterCoeffs_filterLen_blockLen_flags_to_ref_c_PFFASTCONV_Setup
+        pffastconv_new_setup :: math\transform\pffft\mixed_const_float_ptr_int_ref_int_int\filterCoeffs_filterLen_blockLen_flags_to_ref_PFFASTCONV_Setup
         pffft_aligned_free :: math\transform\pffft\ref_\arg1_to_void
         pffft_aligned_malloc :: math\transform\pffft\size_t\nb_bytes_to_ref_
-        pffft_destroy_setup :: math\transform\pffft\ref_c_PFFFT_Setup\arg1_to_void
+        pffft_destroy_setup :: math\transform\pffft\ref_PFFFT_Setup\arg1_to_void
         pffft_is_power_of_two :: math\transform\pffft\int\N
-        pffft_is_valid_size :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_cplx
-        pffft_min_fft_size :: math\transform\pffft\c_pffft_transform_t\transform_to_int
-        pffft_nearest_transform_size :: math\transform\pffft\mixed_int_c_pffft_transform_t_int\N_cplx_higher
-        pffft_new_setup :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_transform_to_ref_c_PFFFT_Setup
+        pffft_is_valid_size :: math\transform\pffft\mixed_int_pffft_transform_t\N_cplx
+        pffft_min_fft_size :: math\transform\pffft\pffft_transform_t_arguments\transform_to_int
+        pffft_nearest_transform_size :: math\transform\pffft\mixed_int_pffft_transform_t_int\N_cplx_higher
+        pffft_new_setup :: math\transform\pffft\mixed_int_pffft_transform_t\N_transform_to_ref_PFFFT_Setup
         pffft_next_power_of_two :: math\transform\pffft\int\N
-        pffft_simd_arch :: math\transform\pffft\none\empty_to_c_lmx_numeric_extra_pffft_readonly_char_42fa51ed09
+        pffft_simd_arch :: math\transform\pffft\none\empty_to_const_char_ptr
         pffft_simd_size :: math\transform\pffft\none\empty_to_int
-        pffft_transform :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_18bf52d3dfb6\setup_input_output_work_direction_to_void
-        pffft_transform_ordered :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_18bf52d3dfb6\setup_input_output_work_direction_to_void
-        pffft_zconvert_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_e8fdf22fa79e\setup_in_out_scaling_to_int
-        pffft_zconvolve :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_fd6deecda8e9\setup_dft_a_dft_b_dft_ab_to_void
-        pffft_zconvolve_accumulate :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_65afa6fb7a24\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffft_zconvolve_no_accu :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_65afa6fb7a24\setup_dft_a_dft_b_dft_ab_scaling_to_c_lmx_numeric_extra_pffft_void_P_1ad65a1624d8
-        pffft_zconvolve_scale :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_65afa6fb7a24\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffft_zconvolve_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_fd6deecda8e9\setup_dft_x_dft_hzp_dft_ab_to_int
-        pffft_zreorder :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_23446deb1c05\setup_input_output_direction_to_void
+        pffft_transform :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_ref_float_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffft_transform_ordered :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_ref_float_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffft_zconvert_zp :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_float\setup_in_out_scaling_to_int
+        pffft_zconvolve :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float\setup_dft_a_dft_b_dft_ab_to_void
+        pffft_zconvolve_accumulate :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float_float\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffft_zconvolve_no_accu :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float_float\setup_dft_a_dft_b_dft_ab_scaling_to_void_PFFFT_DEPRECATED
+        pffft_zconvolve_scale :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float_float\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffft_zconvolve_zp :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float\setup_dft_x_dft_hzp_dft_ab_to_int
+        pffft_zreorder :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_pffft_direction_t\setup_input_output_direction_to_void
         pffftd_aligned_free :: math\transform\pffft\ref_\arg1_to_void
         pffftd_aligned_malloc :: math\transform\pffft\size_t\nb_bytes_to_ref_
-        pffftd_destroy_setup :: math\transform\pffft\ref_c_PFFFTD_Setup\arg1_to_void
+        pffftd_destroy_setup :: math\transform\pffft\ref_PFFFTD_Setup\arg1_to_void
         pffftd_is_power_of_two :: math\transform\pffft\int\N
-        pffftd_is_valid_size :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_cplx
-        pffftd_min_fft_size :: math\transform\pffft\c_pffft_transform_t\transform_to_int
-        pffftd_nearest_transform_size :: math\transform\pffft\mixed_int_c_pffft_transform_t_int\N_cplx_higher
-        pffftd_new_setup :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_transform_to_ref_c_PFFFTD_Setup
+        pffftd_is_valid_size :: math\transform\pffft\mixed_int_pffft_transform_t\N_cplx
+        pffftd_min_fft_size :: math\transform\pffft\pffft_transform_t_arguments\transform_to_int
+        pffftd_nearest_transform_size :: math\transform\pffft\mixed_int_pffft_transform_t_int\N_cplx_higher
+        pffftd_new_setup :: math\transform\pffft\mixed_int_pffft_transform_t\N_transform_to_ref_PFFFTD_Setup
         pffftd_next_power_of_two :: math\transform\pffft\int\N
-        pffftd_transform :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_1d14d5b8bba9\setup_input_output_work_direction_to_void
-        pffftd_transform_ordered :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_1d14d5b8bba9\setup_input_output_work_direction_to_void
-        pffftd_zconvert_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_09f046d02763\setup_in_out_scaling_to_int
-        pffftd_zconvolve :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_67ab740e339f\setup_dft_a_dft_b_dft_ab_to_void
-        pffftd_zconvolve_accumulate :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_82a575b3c1a1\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffftd_zconvolve_no_accu :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_82a575b3c1a1\setup_dft_a_dft_b_dft_ab_scaling_to_c_lmx_numeric_extra_pffft_void_P_1ad65a1624d8
-        pffftd_zconvolve_scale :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_82a575b3c1a1\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffftd_zconvolve_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_67ab740e339f\setup_dft_x_dft_hzp_dft_ab_to_int
-        pffftd_zreorder :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_c87c3ed3f85e\setup_input_output_direction_to_void
+        pffftd_transform :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_ref_double_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffftd_transform_ordered :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_ref_double_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffftd_zconvert_zp :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_double\setup_in_out_scaling_to_int
+        pffftd_zconvolve :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double\setup_dft_a_dft_b_dft_ab_to_void
+        pffftd_zconvolve_accumulate :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double_double\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffftd_zconvolve_no_accu :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double_double\setup_dft_a_dft_b_dft_ab_scaling_to_void_PFFFT_DEPRECATED
+        pffftd_zconvolve_scale :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double_double\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffftd_zconvolve_zp :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double\setup_dft_x_dft_hzp_dft_ab_to_int
+        pffftd_zreorder :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_pffft_direction_t\setup_input_output_direction_to_void
     Native:
-        pffastconv_apply :: math\transform\pffft\mixed_ref_c_PFFASTCONV_Setup_c_lmx_numeric_extra_pffft_readonly_floa_119944b73e19\s_input_inputLen_output_applyFlush_to_int
-        pffastconv_destroy_setup :: math\transform\pffft\ref_c_PFFASTCONV_Setup\arg1_to_void
+        pffastconv_apply :: math\transform\pffft\mixed_ref_PFFASTCONV_Setup_const_float_ptr_int_ref_float_int\s_input_inputLen_output_applyFlush_to_int
+        pffastconv_destroy_setup :: math\transform\pffft\ref_PFFASTCONV_Setup\arg1_to_void
         pffastconv_free :: math\transform\pffft\ref_\arg1_to_void
         pffastconv_malloc :: math\transform\pffft\size_t\nb_bytes_to_ref_
-        pffastconv_new_setup :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe_int_ref_int_int\filterCoeffs_filterLen_blockLen_flags_to_ref_c_PFFASTCONV_Setup
+        pffastconv_new_setup :: math\transform\pffft\mixed_const_float_ptr_int_ref_int_int\filterCoeffs_filterLen_blockLen_flags_to_ref_PFFASTCONV_Setup
         pffft_aligned_free :: math\transform\pffft\ref_\arg1_to_void
         pffft_aligned_malloc :: math\transform\pffft\size_t\nb_bytes_to_ref_
-        pffft_destroy_setup :: math\transform\pffft\ref_c_PFFFT_Setup\arg1_to_void
+        pffft_destroy_setup :: math\transform\pffft\ref_PFFFT_Setup\arg1_to_void
         pffft_is_power_of_two :: math\transform\pffft\int\N
-        pffft_is_valid_size :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_cplx
-        pffft_min_fft_size :: math\transform\pffft\c_pffft_transform_t\transform_to_int
-        pffft_nearest_transform_size :: math\transform\pffft\mixed_int_c_pffft_transform_t_int\N_cplx_higher
-        pffft_new_setup :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_transform_to_ref_c_PFFFT_Setup
+        pffft_is_valid_size :: math\transform\pffft\mixed_int_pffft_transform_t\N_cplx
+        pffft_min_fft_size :: math\transform\pffft\pffft_transform_t_arguments\transform_to_int
+        pffft_nearest_transform_size :: math\transform\pffft\mixed_int_pffft_transform_t_int\N_cplx_higher
+        pffft_new_setup :: math\transform\pffft\mixed_int_pffft_transform_t\N_transform_to_ref_PFFFT_Setup
         pffft_next_power_of_two :: math\transform\pffft\int\N
-        pffft_simd_arch :: math\transform\pffft\none\empty_to_c_lmx_numeric_extra_pffft_readonly_char_42fa51ed09
+        pffft_simd_arch :: math\transform\pffft\none\empty_to_const_char_ptr
         pffft_simd_size :: math\transform\pffft\none\empty_to_int
-        pffft_transform :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_18bf52d3dfb6\setup_input_output_work_direction_to_void
-        pffft_transform_ordered :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_18bf52d3dfb6\setup_input_output_work_direction_to_void
-        pffft_zconvert_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_e8fdf22fa79e\setup_in_out_scaling_to_int
-        pffft_zconvolve :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_fd6deecda8e9\setup_dft_a_dft_b_dft_ab_to_void
-        pffft_zconvolve_accumulate :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_65afa6fb7a24\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffft_zconvolve_no_accu :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_65afa6fb7a24\setup_dft_a_dft_b_dft_ab_scaling_to_c_lmx_numeric_extra_pffft_void_P_1ad65a1624d8
-        pffft_zconvolve_scale :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_65afa6fb7a24\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffft_zconvolve_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_fd6deecda8e9\setup_dft_x_dft_hzp_dft_ab_to_int
-        pffft_zreorder :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3_c_lm_23446deb1c05\setup_input_output_direction_to_void
+        pffft_transform :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_ref_float_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffft_transform_ordered :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_ref_float_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffft_zconvert_zp :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_float\setup_in_out_scaling_to_int
+        pffft_zconvolve :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float\setup_dft_a_dft_b_dft_ab_to_void
+        pffft_zconvolve_accumulate :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float_float\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffft_zconvolve_no_accu :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float_float\setup_dft_a_dft_b_dft_ab_scaling_to_void_PFFFT_DEPRECATED
+        pffft_zconvolve_scale :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float_float\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffft_zconvolve_zp :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_const_float_ptr_ref_float\setup_dft_x_dft_hzp_dft_ab_to_int
+        pffft_zreorder :: math\transform\pffft\mixed_ref_const_PFFFT_Setup_const_float_ptr_ref_float_pffft_direction_t\setup_input_output_direction_to_void
         pffftd_aligned_free :: math\transform\pffft\ref_\arg1_to_void
         pffftd_aligned_malloc :: math\transform\pffft\size_t\nb_bytes_to_ref_
-        pffftd_destroy_setup :: math\transform\pffft\ref_c_PFFFTD_Setup\arg1_to_void
+        pffftd_destroy_setup :: math\transform\pffft\ref_PFFFTD_Setup\arg1_to_void
         pffftd_is_power_of_two :: math\transform\pffft\int\N
-        pffftd_is_valid_size :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_cplx
-        pffftd_min_fft_size :: math\transform\pffft\c_pffft_transform_t\transform_to_int
-        pffftd_nearest_transform_size :: math\transform\pffft\mixed_int_c_pffft_transform_t_int\N_cplx_higher
-        pffftd_new_setup :: math\transform\pffft\mixed_int_c_pffft_transform_t\N_transform_to_ref_c_PFFFTD_Setup
+        pffftd_is_valid_size :: math\transform\pffft\mixed_int_pffft_transform_t\N_cplx
+        pffftd_min_fft_size :: math\transform\pffft\pffft_transform_t_arguments\transform_to_int
+        pffftd_nearest_transform_size :: math\transform\pffft\mixed_int_pffft_transform_t_int\N_cplx_higher
+        pffftd_new_setup :: math\transform\pffft\mixed_int_pffft_transform_t\N_transform_to_ref_PFFFTD_Setup
         pffftd_next_power_of_two :: math\transform\pffft\int\N
-        pffftd_transform :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_1d14d5b8bba9\setup_input_output_work_direction_to_void
-        pffftd_transform_ordered :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_1d14d5b8bba9\setup_input_output_work_direction_to_void
-        pffftd_zconvert_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_09f046d02763\setup_in_out_scaling_to_int
-        pffftd_zconvolve :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_67ab740e339f\setup_dft_a_dft_b_dft_ab_to_void
-        pffftd_zconvolve_accumulate :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_82a575b3c1a1\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffftd_zconvolve_no_accu :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_82a575b3c1a1\setup_dft_a_dft_b_dft_ab_scaling_to_c_lmx_numeric_extra_pffft_void_P_1ad65a1624d8
-        pffftd_zconvolve_scale :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_82a575b3c1a1\setup_dft_a_dft_b_dft_ab_scaling_to_void
-        pffftd_zconvolve_zp :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_67ab740e339f\setup_dft_x_dft_hzp_dft_ab_to_int
-        pffftd_zreorder :: math\transform\pffft\mixed_c_lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb_c_l_c87c3ed3f85e\setup_input_output_direction_to_void
+        pffftd_transform :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_ref_double_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffftd_transform_ordered :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_ref_double_pffft_direction_t\setup_input_output_work_direction_to_void
+        pffftd_zconvert_zp :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_double\setup_in_out_scaling_to_int
+        pffftd_zconvolve :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double\setup_dft_a_dft_b_dft_ab_to_void
+        pffftd_zconvolve_accumulate :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double_double\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffftd_zconvolve_no_accu :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double_double\setup_dft_a_dft_b_dft_ab_scaling_to_void_PFFFT_DEPRECATED
+        pffftd_zconvolve_scale :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double_double\setup_dft_a_dft_b_dft_ab_scaling_to_void
+        pffftd_zconvolve_zp :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_const_double_ptr_ref_double\setup_dft_x_dft_hzp_dft_ab_to_int
+        pffftd_zreorder :: math\transform\pffft\mixed_ref_const_PFFFTD_Setup_const_double_ptr_ref_double_pffft_direction_t\setup_input_output_direction_to_void
 
 C99SignatureIndex_numeric_extra_pffft:
     []char: format "lmx.named-c-contracts.v1"

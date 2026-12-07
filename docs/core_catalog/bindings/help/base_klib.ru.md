@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | Обработчик файла BGZF открыт для чтения |
+| `fp` | `@BGZF` | Обработчик файла BGZF открыт для чтения |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_check_EOF ( BGZF * fp )
@@ -23,7 +25,7 @@ int bgzf_check_EOF ( BGZF * fp )
 
 **Результат:** 1, если присутствует EOF; 0, если нет или ошибка ввода-вывода
 
-**Форма вызова [`bgzf_check_EOF`](../seq.lm2#L3632):**
+**Форма вызова [`bgzf_check_EOF`](../seq.lm2#L4324):**
 
 ```lm2
 seq\klib\bgzf_check_EOF(input_fp)
@@ -41,7 +43,9 @@ seq\klib\bgzf_check_EOF(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_close ( BGZF * fp )
@@ -51,7 +55,7 @@ int bgzf_close ( BGZF * fp )
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-**Форма вызова [`bgzf_close`](../seq.lm2#L3639):**
+**Форма вызова [`bgzf_close`](../seq.lm2#L4331):**
 
 ```lm2
 seq\klib\bgzf_close(input_fp)
@@ -70,7 +74,9 @@ seq\klib\bgzf_close(input_fp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `int` | file descriptor |
-| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | соответствие режима /[rwu0-9]+/: 'r'  для чтения, 'w' для записи, а цифра указывает уровень сжатия zlib; если присутствуют оба 'r' и 'w', 'w' игнорируется. |
+| `mode` | `const_char_ptr` | соответствие режима /[rwu0-9]+/: 'r'  для чтения, 'w' для записи, а цифра указывает уровень сжатия zlib; если присутствуют оба 'r' и 'w', 'w' игнорируется. |
+
+**Тип результата LMX:** `@BGZF`.
 
 ```c
 BGZF * bgzf_dopen ( int fd , const char * mode )
@@ -80,7 +86,7 @@ BGZF * bgzf_dopen ( int fd , const char * mode )
 
 **Результат:** обработчик файлов BGZF; 0 при ошибке
 
-**Форма вызова [`bgzf_dopen`](../seq.lm2#L2907):**
+**Форма вызова [`bgzf_dopen`](../seq.lm2#L3307):**
 
 ```lm2
 seq\klib\bgzf_dopen(input_fd input_mode)
@@ -98,7 +104,9 @@ seq\klib\bgzf_dopen(input_fd input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | — |
+| `fp` | `@BGZF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_flush ( BGZF * fp )
@@ -106,9 +114,9 @@ int bgzf_flush ( BGZF * fp )
 
 Запишите данные из buffer в файл.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bgzf_flush`](../seq.lm2#L3645):**
+**Форма вызова [`bgzf_flush`](../seq.lm2#L4337):**
 
 ```lm2
 seq\klib\bgzf_flush(input_fp)
@@ -126,8 +134,10 @@ seq\klib\bgzf_flush(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | — |
-| `size` | `c.ssize_t` | — |
+| `fp` | `@BGZF` | — |
+| `size` | `native_ssize_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_flush_try ( BGZF * fp , ssize_t size )
@@ -135,9 +145,9 @@ int bgzf_flush_try ( BGZF * fp , ssize_t size )
 
 Сбросить файл, если оставшийся размер buffer меньше _size_.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bgzf_flush_try`](../seq.lm2#L3202):**
+**Форма вызова [`bgzf_flush_try`](../seq.lm2#L3590):**
 
 ```lm2
 seq\klib\bgzf_flush_try(input_fp input_size)
@@ -155,7 +165,9 @@ seq\klib\bgzf_flush_try(input_fp input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_getc ( BGZF * fp )
@@ -165,7 +177,7 @@ int bgzf_getc ( BGZF * fp )
 
 **Результат:** чтение byte; -1 о конце файла или ошибке
 
-**Форма вызова [`bgzf_getc`](../seq.lm2#L3652):**
+**Форма вызова [`bgzf_getc`](../seq.lm2#L4344):**
 
 ```lm2
 seq\klib\bgzf_getc(input_fp)
@@ -183,9 +195,11 @@ seq\klib\bgzf_getc(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
 | `delim` | `int` | разделитель |
-| `str` | `@c.kstring_t` | string для записи; должен быть инициализирован |
+| `str` | `@kstring_t` | string для записи; должен быть инициализирован |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
@@ -195,7 +209,7 @@ int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 
 **Результат:** длина string; 0 в конце файла; отрицательный результат по ошибке
 
-**Форма вызова [`bgzf_getline`](../seq.lm2#L3230):**
+**Форма вызова [`bgzf_getline`](../seq.lm2#L3577):**
 
 ```lm2
 seq\klib\bgzf_getline(input_fp input_delim input_str)
@@ -213,7 +227,9 @@ seq\klib\bgzf_getline(input_fp input_delim input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | имя файла |
+| `fn` | `const_char_ptr` | имя файла |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_is_bgzf ( const char * fn )
@@ -223,7 +239,7 @@ int bgzf_is_bgzf ( const char * fn )
 
 **Результат:** 1, если _fn_ равен BGZF; 0 , если нет или ошибка ввода-вывода
 
-**Форма вызова [`bgzf_is_bgzf`](../seq.lm2#L2154):**
+**Форма вызова [`bgzf_is_bgzf`](../seq.lm2#L2564):**
 
 ```lm2
 seq\klib\bgzf_is_bgzf(input_fn)
@@ -241,8 +257,10 @@ seq\klib\bgzf_is_bgzf(input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `path` | `const_char_ptr` | — |
+| `mode` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@BGZF`.
 
 ```c
 BGZF * bgzf_open ( const char * path , const char * mode )
@@ -250,9 +268,9 @@ BGZF * bgzf_open ( const char * path , const char * mode )
 
 Откройте указанный файл для чтения или записи.
 
-**Native result:** `BGZF *`.
+**Нативный результат:** `BGZF *`.
 
-**Форма вызова [`bgzf_open`](../seq.lm2#L2175):**
+**Форма вызова [`bgzf_open`](../seq.lm2#L2585):**
 
 ```lm2
 seq\klib\bgzf_open(input_path input_mode)
@@ -270,9 +288,11 @@ seq\klib\bgzf_open(input_path input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
 | `data` | `@` | array данных для чтения |
-| `length` | `c.ssize_t` | размер данных для чтения |
+| `length` | `native_ssize_t` | размер данных для чтения |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
@@ -282,7 +302,7 @@ ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 
 **Результат:** количество фактически прочитанных byte; 0 при конце файла и -1 при ошибке.
 
-**Форма вызова [`bgzf_read`](../seq.lm2#L3246):**
+**Форма вызова [`bgzf_read`](../seq.lm2#L3606):**
 
 ```lm2
 seq\klib\bgzf_read(input_fp input_data input_length)
@@ -300,7 +320,9 @@ seq\klib\bgzf_read(input_fp input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | — |
+| `fp` | `@BGZF` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int bgzf_read_block ( BGZF * fp )
@@ -308,9 +330,9 @@ int bgzf_read_block ( BGZF * fp )
 
 Прочтите следующий блок BGZF.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`bgzf_read_block`](../seq.lm2#L3658):**
+**Форма вызова [`bgzf_read_block`](../seq.lm2#L4350):**
 
 ```lm2
 seq\klib\bgzf_read_block(input_fp)
@@ -328,9 +350,11 @@ seq\klib\bgzf_read_block(input_fp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
-| `pos` | `c.int64_t` | offset виртуального файла, возвращаемое bgzf_tell() |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
+| `pos` | `int64_t` | offset виртуального файла, возвращаемое bgzf_tell() |
 | `whence` | `int` | должно быть SEEK_SET |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
@@ -340,7 +364,7 @@ int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-**Форма вызова [`bgzf_seek`](../seq.lm2#L3173):**
+**Форма вызова [`bgzf_seek`](../seq.lm2#L3561):**
 
 ```lm2
 seq\klib\bgzf_seek(input_fp input_pos input_whence)
@@ -358,7 +382,7 @@ seq\klib\bgzf_seek(input_fp input_pos input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
 | `size` | `int` | размер cache в byte; 0 для отключения кэширования (по умолчанию) |
 
 ```c
@@ -367,9 +391,9 @@ void bgzf_set_cache_size ( BGZF * fp , int size )
 
 Установите размер cache. Эффективен только при компиляции с -DBGZF_CACHE.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`bgzf_set_cache_size`](../seq.lm2#L3214):**
+**Форма вызова [`bgzf_set_cache_size`](../seq.lm2#L3545):**
 
 ```lm2
 seq\klib\bgzf_set_cache_size(input_fp input_size)
@@ -387,9 +411,11 @@ seq\klib\bgzf_set_cache_size(input_fp input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.BGZF` | BGZF обработчик файлов |
-| `data` | `c.lmx_base_klib_readonly_void_c7148274e8` | array данных для записи |
-| `length` | `c.ssize_t` | размер данных для записи |
+| `fp` | `@BGZF` | BGZF обработчик файлов |
+| `data` | `const_void_ptr` | array данных для записи |
+| `length` | `native_ssize_t` | размер данных для записи |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
@@ -399,7 +425,7 @@ ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 
 **Результат:** количество фактически записанных byte; -1 при ошибке
 
-**Форма вызова [`bgzf_write`](../seq.lm2#L3189):**
+**Форма вызова [`bgzf_write`](../seq.lm2#L3533):**
 
 ```lm2
 seq\klib\bgzf_write(input_fp input_data input_length)
@@ -421,13 +447,15 @@ seq\klib\bgzf_write(input_fp input_data input_length)
 | `n_col` | `int` | — |
 | `size` | `int` | — |
 
+**Тип результата LMX:** `@@`.
+
 ```c
 static inline void * * calloc2 ( int n_row , int n_col , int size )
 ```
 
-**Native result:** `void * *`.
+**Нативный результат:** `void * *`.
 
-**Форма вызова [`calloc2`](../seq.lm2#L2381):**
+**Форма вызова [`calloc2`](../seq.lm2#L2812):**
 
 ```lm2
 seq\klib\calloc2(input_n_row input_n_col input_size)
@@ -447,8 +475,10 @@ seq\klib\calloc2(input_n_row input_n_col input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `he` | `c.lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `he` | `@const_hmm_exp_t` | — |
+
+**Тип результата LMX:** `FLOAT`.
 
 ```c
 FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
@@ -458,9 +488,9 @@ function Q, которая должна быть максимизирована 
 
 function EM-Q
 
-**Native result:** `FLOAT`.
+**Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_Q`](../seq.lm2#L2623):**
+**Форма вызова [`hmm_Q`](../seq.lm2#L3786):**
 
 ```lm2
 seq\klib\hmm_Q(input_hp input_he)
@@ -478,16 +508,18 @@ seq\klib\hmm_Q(input_hp input_he)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `he` | `@c.hmm_exp_t` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `he` | `@hmm_exp_t` | — |
+
+**Тип результата LMX:** `FLOAT`.
 
 ```c
 FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 ```
 
-**Native result:** `FLOAT`.
+**Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_Q0`](../seq.lm2#L2686):**
+**Форма вызова [`hmm_Q0`](../seq.lm2#L3836):**
 
 ```lm2
 seq\klib\hmm_Q0(input_hp input_he)
@@ -507,8 +539,10 @@ seq\klib\hmm_Q0(input_hp input_he)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `hd` | `@c.hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `hd` | `@hmm_data_t` | — |
+
+**Тип результата LMX:** `FLOAT`.
 
 ```c
 FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -518,9 +552,9 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 
 Алгоритм Витерби
 
-**Native result:** `FLOAT`.
+**Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_Viterbi`](../seq.lm2#L2649):**
+**Форма вызова [`hmm_Viterbi`](../seq.lm2#L3799):**
 
 ```lm2
 seq\klib\hmm_Viterbi(input_hp input_hd)
@@ -538,8 +572,8 @@ seq\klib\hmm_Viterbi(input_hp input_hd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `he0` | `c.lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff` | — |
-| `he1` | `@c.hmm_exp_t` | — |
+| `he0` | `@const_hmm_exp_t` | — |
+| `he1` | `@hmm_exp_t` | — |
 
 ```c
 void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
@@ -549,9 +583,9 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 
 добавить he0 к he1
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_add_expect`](../seq.lm2#L2580):**
+**Форма вызова [`hmm_add_expect`](../seq.lm2#L3730):**
 
 ```lm2
 seq\klib\hmm_add_expect(input_he0 input_he1)
@@ -569,8 +603,8 @@ seq\klib\hmm_add_expect(input_he0 input_he1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `hd` | `@c.hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `hd` | `@hmm_data_t` | — |
 
 ```c
 void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -578,9 +612,9 @@ void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 обратный алгоритм
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_backward`](../seq.lm2#L2660):**
+**Форма вызова [`hmm_backward`](../seq.lm2#L3810):**
 
 ```lm2
 seq\klib\hmm_backward(input_hp input_hd)
@@ -598,15 +632,15 @@ seq\klib\hmm_backward(input_hp input_hd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hd` | `@c.hmm_data_t` | — |
+| `hd` | `@hmm_data_t` | — |
 
 ```c
 void hmm_delete_data ( hmm_data_t * hd )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_delete_data`](../seq.lm2#L3667):**
+**Форма вызова [`hmm_delete_data`](../seq.lm2#L4429):**
 
 ```lm2
 seq\klib\hmm_delete_data(input_hd)
@@ -626,15 +660,15 @@ seq\klib\hmm_delete_data(input_hd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `he` | `@c.hmm_exp_t` | — |
+| `he` | `@hmm_exp_t` | — |
 
 ```c
 void hmm_delete_exp ( hmm_exp_t * he )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_delete_exp`](../seq.lm2#L3676):**
+**Форма вызова [`hmm_delete_exp`](../seq.lm2#L4438):**
 
 ```lm2
 seq\klib\hmm_delete_exp(input_he)
@@ -654,15 +688,15 @@ seq\klib\hmm_delete_exp(input_he)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `@c.hmm_par_t` | — |
+| `hp` | `@hmm_par_t` | — |
 
 ```c
 void hmm_delete_par ( hmm_par_t * hp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_delete_par`](../seq.lm2#L3685):**
+**Форма вызова [`hmm_delete_par`](../seq.lm2#L4447):**
 
 ```lm2
 seq\klib\hmm_delete_par(input_hp)
@@ -682,8 +716,10 @@ seq\klib\hmm_delete_par(input_hp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `hd` | `@const_hmm_data_t` | — |
+
+**Тип результата LMX:** `@hmm_exp_t`.
 
 ```c
 hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
@@ -693,9 +729,9 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 
 ожидаемое количество
 
-**Native result:** `hmm_exp_t *`.
+**Нативный результат:** `hmm_exp_t *`.
 
-**Форма вызова [`hmm_expect`](../seq.lm2#L2610):**
+**Форма вызова [`hmm_expect`](../seq.lm2#L3756):**
 
 ```lm2
 seq\klib\hmm_expect(input_hp input_hd)
@@ -713,8 +749,8 @@ seq\klib\hmm_expect(input_hp input_hd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `hd` | `@c.hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `hd` | `@hmm_data_t` | — |
 
 ```c
 void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -722,9 +758,9 @@ void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 прямой алгоритм
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_forward`](../seq.lm2#L2667):**
+**Форма вызова [`hmm_forward`](../seq.lm2#L3817):**
 
 ```lm2
 seq\klib\hmm_forward(input_hp input_hd)
@@ -742,7 +778,9 @@ seq\klib\hmm_forward(input_hp input_hd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
+| `hd` | `@const_hmm_data_t` | — |
+
+**Тип результата LMX:** `FLOAT`.
 
 ```c
 FLOAT hmm_lk ( const hmm_data_t * hd )
@@ -752,9 +790,9 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 
 логарифмическое правдоподобие наблюдения
 
-**Native result:** `FLOAT`.
+**Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_lk`](../seq.lm2#L2197):**
+**Форма вызова [`hmm_lk`](../seq.lm2#L4361):**
 
 ```lm2
 seq\klib\hmm_lk(input_hd)
@@ -773,8 +811,10 @@ seq\klib\hmm_lk(input_hd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `L` | `int` | — |
-| `seq` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `seq` | `const_char_ptr` | — |
+| `hp` | `@const_hmm_par_t` | — |
+
+**Тип результата LMX:** `@hmm_data_t`.
 
 ```c
 hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
@@ -784,9 +824,9 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 
 новый/удалить hmm_data_t
 
-**Native result:** `hmm_data_t *`.
+**Нативный результат:** `hmm_data_t *`.
 
-**Форма вызова [`hmm_new_data`](../seq.lm2#L2934):**
+**Форма вызова [`hmm_new_data`](../seq.lm2#L3334):**
 
 ```lm2
 seq\klib\hmm_new_data(input_L input_seq input_hp)
@@ -804,7 +844,9 @@ seq\klib\hmm_new_data(input_L input_seq input_hp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hp` | `@const_hmm_par_t` | — |
+
+**Тип результата LMX:** `@hmm_exp_t`.
 
 ```c
 hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
@@ -814,9 +856,9 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 
 новый/удалить hmm_exp_t
 
-**Native result:** `hmm_exp_t *`.
+**Нативный результат:** `hmm_exp_t *`.
 
-**Форма вызова [`hmm_new_exp`](../seq.lm2#L2208):**
+**Форма вызова [`hmm_new_exp`](../seq.lm2#L4372):**
 
 ```lm2
 seq\klib\hmm_new_exp(input_hp)
@@ -837,6 +879,8 @@ seq\klib\hmm_new_exp(input_hp)
 | `m` | `int` | — |
 | `n` | `int` | — |
 
+**Тип результата LMX:** `@hmm_par_t`.
+
 ```c
 hmm_par_t * hmm_new_par ( int m , int n )
 ```
@@ -845,9 +889,9 @@ hmm_par_t * hmm_new_par ( int m , int n )
 
 новый/удалить hmm_par_t
 
-**Native result:** `hmm_par_t *`.
+**Нативный результат:** `hmm_par_t *`.
 
-**Форма вызова [`hmm_new_par`](../seq.lm2#L2368):**
+**Форма вызова [`hmm_new_par`](../seq.lm2#L2799):**
 
 ```lm2
 seq\klib\hmm_new_par(input_m input_n)
@@ -865,8 +909,8 @@ seq\klib\hmm_new_par(input_m input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `hd` | `@c.hmm_data_t` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `hd` | `@hmm_data_t` | — |
 
 ```c
 void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -874,9 +918,9 @@ void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 
 апостериорное декодирование
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_post_decode`](../seq.lm2#L2674):**
+**Форма вызова [`hmm_post_decode`](../seq.lm2#L3824):**
 
 ```lm2
 seq\klib\hmm_post_decode(input_hp input_hd)
@@ -894,10 +938,12 @@ seq\klib\hmm_post_decode(input_hp input_hd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
-| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
+| `hp` | `@const_hmm_par_t` | — |
+| `hd` | `@const_hmm_data_t` | — |
 | `u` | `int` | — |
-| `prob` | `@c.FLOAT` | — |
+| `prob` | `@FLOAT` | — |
+
+**Тип результата LMX:** `FLOAT`.
 
 ```c
 FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FLOAT * prob )
@@ -907,9 +953,9 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 
 апостериорная вероятность состояний
 
-**Native result:** `FLOAT`.
+**Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_post_state`](../seq.lm2#L2597):**
+**Форма вызова [`hmm_post_state`](../seq.lm2#L3773):**
 
 ```lm2
 seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
@@ -927,7 +973,7 @@ seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `@c.hmm_par_t` | — |
+| `hp` | `@hmm_par_t` | — |
 
 ```c
 void hmm_pre_backward ( hmm_par_t * hp )
@@ -935,9 +981,9 @@ void hmm_pre_backward ( hmm_par_t * hp )
 
 предварительно рассчитать hp->ae
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`hmm_pre_backward`](../seq.lm2#L3691):**
+**Форма вызова [`hmm_pre_backward`](../seq.lm2#L4453):**
 
 ```lm2
 seq\klib\hmm_pre_backward(input_hp)
@@ -955,8 +1001,10 @@ seq\klib\hmm_pre_backward(input_hp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hp` | `@const_hmm_par_t` | — |
 | `L` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * hmm_simulate ( const hmm_par_t * hp , int L )
@@ -966,9 +1014,9 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 
 симулировать последовательность
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`hmm_simulate`](../seq.lm2#L2636):**
+**Форма вызова [`hmm_simulate`](../seq.lm2#L3743):**
 
 ```lm2
 seq\klib\hmm_simulate(input_hp input_L)
@@ -987,8 +1035,10 @@ seq\klib\hmm_simulate(input_hp input_L)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `kba` | `@` | — |
-| `len` | `unsigned` | размер memory, которую нужно выделить |
-| `aln` | `unsigned` | alignment; должна быть степенью 2 |
+| `len` | `uint` | размер memory, которую нужно выделить |
+| `aln` | `uint` | alignment; должна быть степенью 2 |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * kba_alloc ( void * kba , unsigned len , unsigned aln )
@@ -998,7 +1048,7 @@ void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 
 **Результат:** pointer на memory об успехе; NULL при недостаточности memory или когда len превышает длину блока
 
-**Форма вызова [`kba_alloc`](../seq.lm2#L3157):**
+**Форма вызова [`kba_alloc`](../seq.lm2#L3701):**
 
 ```lm2
 seq\klib\kba_alloc(input_kba input_len input_aln)
@@ -1016,7 +1066,9 @@ seq\klib\kba_alloc(input_kba input_len input_aln)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ba_` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `ba_` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t kba_capacity ( const void * ba_ )
@@ -1024,9 +1076,9 @@ size_t kba_capacity ( const void * ba_ )
 
 Получить емкость в byte
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`kba_capacity`](../seq.lm2#L2267):**
+**Форма вызова [`kba_capacity`](../seq.lm2#L2687):**
 
 ```lm2
 seq\klib\kba_capacity(input_ba_)
@@ -1052,9 +1104,9 @@ void kba_destroy ( void * kba )
 
 Уничтожить заблокированную arena
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kba_destroy`](../seq.lm2#L3575):**
+**Форма вызова [`kba_destroy`](../seq.lm2#L4267):**
 
 ```lm2
 seq\klib\kba_destroy(input_kba)
@@ -1072,7 +1124,9 @@ seq\klib\kba_destroy(input_kba)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blen` | `unsigned` | длина блока в byte |
+| `blen` | `uint` | длина блока в byte |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * kba_init ( unsigned blen )
@@ -1082,7 +1136,7 @@ void * kba_init ( unsigned blen )
 
 **Результат:** pointer на заблокированную arena
 
-**Форма вызова [`kba_init`](../seq.lm2#L3815):**
+**Форма вызова [`kba_init`](../seq.lm2#L4577):**
 
 ```lm2
 seq\klib\kba_init(input_blen)
@@ -1102,15 +1156,17 @@ seq\klib\kba_init(input_blen)
 |---|---|---|
 | `kba` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int kba_restore ( void * kba )
 ```
 
 Восстановить состояние (эффективно освободить всю memory, выделенную после сохранения сопряжения)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kba_restore`](../seq.lm2#L3560):**
+**Форма вызова [`kba_restore`](../seq.lm2#L4252):**
 
 ```lm2
 seq\klib\kba_restore(input_kba)
@@ -1130,15 +1186,17 @@ seq\klib\kba_restore(input_kba)
 |---|---|---|
 | `kba` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int kba_save ( void * kba )
 ```
 
 Сохранить состояние
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kba_save`](../seq.lm2#L3566):**
+**Форма вызова [`kba_save`](../seq.lm2#L4258):**
 
 ```lm2
 seq\klib\kba_save(input_kba)
@@ -1156,16 +1214,18 @@ seq\klib\kba_save(input_kba)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y` | `c.uint64_t` | — |
+| `y` | `uint64_t` | — |
 | `c` | `int` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kbi_DNAcount64`](../seq.lm2#L2892):**
+**Форма вызова [`kbi_DNAcount64`](../seq.lm2#L4188):**
 
 ```lm2
 seq\klib\kbi_DNAcount64(input_y input_c)
@@ -1185,15 +1245,17 @@ seq\klib\kbi_DNAcount64(input_y input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y` | `c.uint64_t` | — |
+| `y` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 static inline uint64_t kbi_popcount64 ( uint64_t y )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kbi_popcount64`](../seq.lm2#L2294):**
+**Форма вызова [`kbi_popcount64`](../seq.lm2#L4605):**
 
 ```lm2
 seq\klib\kbi_popcount64(input_y)
@@ -1217,13 +1279,15 @@ seq\klib\kbi_popcount64(input_y)
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * kcalloc ( void * km , size_t count , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kcalloc`](../seq.lm2#L3141):**
+**Форма вызова [`kcalloc`](../seq.lm2#L3685):**
 
 ```lm2
 seq\klib\kcalloc(input_km input_count input_size)
@@ -1245,13 +1309,15 @@ seq\klib\kcalloc(input_km input_count input_size)
 |---|---|---|
 | `handle` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int kclose ( void * handle )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kclose`](../seq.lm2#L3550):**
+**Форма вызова [`kclose`](../seq.lm2#L4242):**
 
 ```lm2
 seq\klib\kclose(input_handle)
@@ -1279,6 +1345,8 @@ seq\klib\kclose(input_handle)
 | `eps` | `double` | точность |
 | `l` | `int` | максимальное количество итераций |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , double eps , int l )
 ```
@@ -1287,7 +1355,7 @@ int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , d
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-**Форма вызова [`ke_core_sstq`](../seq.lm2#L3062):**
+**Форма вызова [`ke_core_sstq`](../seq.lm2#L3438):**
 
 ```lm2
 seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
@@ -1316,9 +1384,9 @@ void ke_core_strq ( int n , double * q , double * b , double * c )
 
 Преобразуйте действительную симметричную матрицу в трехдиагональную матрицу
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ke_core_strq`](../seq.lm2#L3038):**
+**Форма вызова [`ke_core_strq`](../seq.lm2#L3414):**
 
 ```lm2
 seq\klib\ke_core_strq(input_n input_q input_b input_c)
@@ -1336,7 +1404,7 @@ seq\klib\ke_core_strq(input_n input_q input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
+| `ke` | `@kexpr_t` | — |
 
 ```c
 void ke_destroy ( kexpr_t * ke )
@@ -1344,9 +1412,9 @@ void ke_destroy ( kexpr_t * ke )
 
 свободная memory, выделяемая во время синтаксического анализа
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ke_destroy`](../seq.lm2#L3720):**
+**Форма вызова [`ke_destroy`](../seq.lm2#L4482):**
 
 ```lm2
 seq\klib\ke_destroy(input_ke)
@@ -1371,6 +1439,8 @@ seq\klib\ke_destroy(input_ke)
 | `eps` | `double` | точность (<= 0 по умолчанию) |
 | `max_iter` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , int max_iter )
 ```
@@ -1379,7 +1449,7 @@ int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , in
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-**Форма вызова [`ke_eigen_sd`](../seq.lm2#L3022):**
+**Форма вызова [`ke_eigen_sd`](../seq.lm2#L3398):**
 
 ```lm2
 seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
@@ -1397,11 +1467,13 @@ seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_it
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
-| `_i` | `@c.int64_t` | — |
+| `ke` | `@const_kexpr_t` | — |
+| `_i` | `@int64_t` | — |
 | `_r` | `@double` | — |
-| `_s` | `c.lmx_base_klib_readonly_char_e6deb4d55d` | — |
+| `_s` | `const_char_ptr_ptr` | — |
 | `ret_type` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _s , int * ret_type )
@@ -1409,9 +1481,9 @@ int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _
 
 оценить выражение; вернуть error code; окончательное значение возвращается через pointer
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_eval`](../seq.lm2#L2705):**
+**Форма вызова [`ke_eval`](../seq.lm2#L3878):**
 
 ```lm2
 seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
@@ -1429,16 +1501,18 @@ seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `ke` | `@const_kexpr_t` | — |
 | `err` | `@int` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 ```
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`ke_eval_int`](../seq.lm2#L2717):**
+**Форма вызова [`ke_eval_int`](../seq.lm2#L3859):**
 
 ```lm2
 seq\klib\ke_eval_int(input_ke input_err)
@@ -1458,16 +1532,18 @@ seq\klib\ke_eval_int(input_ke input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `ke` | `@const_kexpr_t` | — |
 | `err` | `@int` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double ke_eval_real ( const kexpr_t * ke , int * err )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`ke_eval_real`](../seq.lm2#L2728):**
+**Форма вызова [`ke_eval_real`](../seq.lm2#L3848):**
 
 ```lm2
 seq\klib\ke_eval_real(input_ke input_err)
@@ -1487,8 +1563,10 @@ seq\klib\ke_eval_real(input_ke input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_s` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `_s` | `const_char_ptr` | — |
 | `err` | `@int` | — |
+
+**Тип результата LMX:** `@kexpr_t`.
 
 ```c
 kexpr_t * ke_parse ( const char * _s , int * err )
@@ -1496,9 +1574,9 @@ kexpr_t * ke_parse ( const char * _s , int * err )
 
 проанализировать выражение и вернуть ошибки в $err
 
-**Native result:** `kexpr_t *`.
+**Нативный результат:** `kexpr_t *`.
 
-**Форма вызова [`ke_parse`](../seq.lm2#L2543):**
+**Форма вызова [`ke_parse`](../seq.lm2#L3168):**
 
 ```lm2
 seq\klib\ke_parse(input__s input_err)
@@ -1516,7 +1594,7 @@ seq\klib\ke_parse(input__s input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `ke` | `@const_kexpr_t` | — |
 
 ```c
 void ke_print ( const kexpr_t * ke )
@@ -1524,9 +1602,9 @@ void ke_print ( const kexpr_t * ke )
 
 напечатайте выражение в обратной польской записи (RPN)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ke_print`](../seq.lm2#L2218):**
+**Форма вызова [`ke_print`](../seq.lm2#L4382):**
 
 ```lm2
 seq\klib\ke_print(input_ke)
@@ -1544,7 +1622,9 @@ seq\klib\ke_print(input_ke)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
+| `ke` | `@kexpr_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_set_default_func ( kexpr_t * ke )
@@ -1552,9 +1632,9 @@ int ke_set_default_func ( kexpr_t * ke )
 
 установить математические function по умолчанию
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_default_func`](../seq.lm2#L3711):**
+**Форма вызова [`ke_set_default_func`](../seq.lm2#L4473):**
 
 ```lm2
 seq\klib\ke_set_default_func(input_ke)
@@ -1572,9 +1652,11 @@ seq\klib\ke_set_default_func(input_ke)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
-| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `x` | `c.int64_t` | — |
+| `ke` | `@kexpr_t` | — |
+| `var` | `const_char_ptr` | — |
+| `x` | `int64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
@@ -1582,9 +1664,9 @@ int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 
 установите для переменной integer значение и верните вхождение переменной
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_int`](../seq.lm2#L3284):**
+**Форма вызова [`ke_set_int`](../seq.lm2#L3983):**
 
 ```lm2
 seq\klib\ke_set_int(input_ke input_var input_x)
@@ -1602,9 +1684,11 @@ seq\klib\ke_set_int(input_ke input_var input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
-| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `ke` | `@kexpr_t` | — |
+| `var` | `const_char_ptr` | — |
 | `x` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_set_real ( kexpr_t * ke , const char * var , double x )
@@ -1612,9 +1696,9 @@ int ke_set_real ( kexpr_t * ke , const char * var , double x )
 
 установите для переменной реальное значение и верните вхождение переменной
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_real`](../seq.lm2#L3343):**
+**Форма вызова [`ke_set_real`](../seq.lm2#L3968):**
 
 ```lm2
 seq\klib\ke_set_real(input_ke input_var input_x)
@@ -1632,9 +1716,11 @@ seq\klib\ke_set_real(input_ke input_var input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
-| `name` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `func` | `c.lmx_base_klib_double_double_5943730e29` | — |
+| `ke` | `@kexpr_t` | — |
+| `name` | `const_char_ptr` | — |
+| `func` | `ke_set_real_func1_func_callback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( double ) )
@@ -1642,9 +1728,9 @@ int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 установить пользовательскую function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_real_func1`](../seq.lm2#L3314):**
+**Форма вызова [`ke_set_real_func1`](../seq.lm2#L3998):**
 
 ```lm2
 seq\klib\ke_set_real_func1(input_ke input_name input_func)
@@ -1662,17 +1748,19 @@ seq\klib\ke_set_real_func1(input_ke input_name input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
-| `name` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `func` | `c.lmx_base_klib_double_double_double_9fc8727e15` | — |
+| `ke` | `@kexpr_t` | — |
+| `name` | `const_char_ptr` | — |
+| `func` | `ke_set_real_func2_func_callback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( double , double ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_real_func2`](../seq.lm2#L3328):**
+**Форма вызова [`ke_set_real_func2`](../seq.lm2#L4012):**
 
 ```lm2
 seq\klib\ke_set_real_func2(input_ke input_name input_func)
@@ -1692,9 +1780,11 @@ seq\klib\ke_set_real_func2(input_ke input_name input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `@c.kexpr_t` | — |
-| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `x` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `ke` | `@kexpr_t` | — |
+| `var` | `const_char_ptr` | — |
+| `x` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
@@ -1702,9 +1792,9 @@ int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 
 установите переменную в строковое значение и верните вхождение переменной
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_str`](../seq.lm2#L3299):**
+**Форма вызова [`ke_set_str`](../seq.lm2#L3953):**
 
 ```lm2
 seq\klib\ke_set_str(input_ke input_var input_x)
@@ -1722,7 +1812,7 @@ seq\klib\ke_set_str(input_ke input_var input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `@c.kexpr_t` | — |
+| `e` | `@kexpr_t` | — |
 
 ```c
 void ke_unset ( kexpr_t * e )
@@ -1730,9 +1820,9 @@ void ke_unset ( kexpr_t * e )
 
 отметить все переменные как неустановленные
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ke_unset`](../seq.lm2#L3701):**
+**Форма вызова [`ke_unset`](../seq.lm2#L4463):**
 
 ```lm2
 seq\klib\ke_unset(input_e)
@@ -1750,12 +1840,14 @@ seq\klib\ke_unset(input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.ketopt_t` | статус; должен быть инициализирован KETOPT_INIT при первом вызове |
+| `s` | `@ketopt_t` | статус; должен быть инициализирован KETOPT_INIT при первом вызове |
 | `argc` | `int` | длина argv[] |
-| `argv` | `c.lmx_base_klib_char_b69bd15ae6` | список argument командной строки; argv[0] игнорируется |
+| `argv` | `char_ptr_array_parameter` | список argument командной строки; argv[0] игнорируется |
 | `permute` | `int` | ненулевое значение, чтобы переместить параметры перед argument, не являющимися опциями. |
-| `ostr` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | string опции |
-| `longopts` | `c.lmx_base_klib_readonly_ko_longopt_t_58c4d61677` | длинные варианты |
+| `ostr` | `const_char_ptr` | string опции |
+| `longopts` | `@const_ko_longopt_t` | длинные варианты |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , const char * ostr , const ko_longopt_t * longopts )
@@ -1767,7 +1859,7 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 
 **Результат:** ASCII для короткого опциона; ko_longopt_t::val для длинного варианта; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
-**Форма вызова [`ketopt`](../seq.lm2#L3269):**
+**Форма вызова [`ketopt`](../seq.lm2#L3938):**
 
 ```lm2
 seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
@@ -1785,7 +1877,7 @@ seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_lon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `c.lmx_base_klib_char_b69bd15ae6` | — |
+| `argv` | `char_ptr_array_parameter` | — |
 | `j` | `int` | — |
 | `n` | `int` | — |
 
@@ -1793,9 +1885,9 @@ seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_lon
 static void ketopt_permute ( char * argv [ ] , int j , int n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ketopt_permute`](../seq.lm2#L2446):**
+**Форма вызова [`ketopt_permute`](../seq.lm2#L3095):**
 
 ```lm2
 seq\klib\ketopt_permute(input_argv input_j input_n)
@@ -1819,13 +1911,15 @@ seq\klib\ketopt_permute(input_argv input_j input_n)
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kf_betai ( double a , double b , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kf_betai`](../seq.lm2#L2308):**
+**Форма вызова [`kf_betai`](../seq.lm2#L2709):**
 
 ```lm2
 seq\klib\kf_betai(input_a input_b input_x)
@@ -1847,13 +1941,15 @@ seq\klib\kf_betai(input_a input_b input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kf_erfc ( double x )
 ```
 
 дополнительная function ошибок {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/66
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -1863,7 +1959,7 @@ seq\klib\kf_erfc(0.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`kf_erfc`](../seq.lm2#L2336):**
+**Форма вызова [`kf_erfc`](../seq.lm2#L2737):**
 
 ```lm2
 seq\klib\kf_erfc(input_x)
@@ -1884,13 +1980,15 @@ seq\klib\kf_erfc(input_x)
 | `s` | `double` | — |
 | `z` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kf_gammap ( double s , double z )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kf_gammap`](../seq.lm2#L2319):**
+**Форма вызова [`kf_gammap`](../seq.lm2#L2720):**
 
 ```lm2
 seq\klib\kf_gammap(input_s input_z)
@@ -1913,13 +2011,15 @@ seq\klib\kf_gammap(input_s input_z)
 | `s` | `double` | — |
 | `z` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kf_gammaq ( double s , double z )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kf_gammaq`](../seq.lm2#L2325):**
+**Форма вызова [`kf_gammaq`](../seq.lm2#L2726):**
 
 ```lm2
 seq\klib\kf_gammaq(input_s input_z)
@@ -1941,6 +2041,8 @@ seq\klib\kf_gammaq(input_s input_z)
 |---|---|---|
 | `z` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kf_lgamma ( double z )
 ```
@@ -1949,9 +2051,9 @@ double kf_lgamma ( double z )
 
 Логарифм гамма-function {\Gamma(z)} AS245, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/245
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kf_lgamma`](../seq.lm2#L2346):**
+**Форма вызова [`kf_lgamma`](../seq.lm2#L2747):**
 
 ```lm2
 seq\klib\kf_lgamma(input_z)
@@ -1976,9 +2078,9 @@ seq\klib\kf_lgamma(input_z)
 void kfree ( void * km , void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kfree`](../seq.lm2#L3585):**
+**Форма вызова [`kfree`](../seq.lm2#L4277):**
 
 ```lm2
 seq\klib\kfree(input_km input_ptr)
@@ -1998,17 +2100,19 @@ seq\klib\kfree(input_km input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
-| `fgets` | `@c.kgets_func` | — |
+| `s` | `@kstring_t` | — |
+| `fgets` | `@kgets_func` | — |
 | `fp` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kgetline`](../seq.lm2#L3427):**
+**Форма вызова [`kgetline`](../seq.lm2#L4096):**
 
 ```lm2
 seq\klib\kgetline(input_s input_fgets input_fp)
@@ -2029,15 +2133,17 @@ seq\klib\kgetline(input_s input_fgets input_fp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `int` | — |
-| `s` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
+| `s` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `kh_inline_khint_t`.
 
 ```c
 static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 ```
 
-**Native result:** `kh_inline khint_t`.
+**Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_bytes`](../seq.lm2#L2946):**
+**Форма вызова [`kh_hash_bytes`](../seq.lm2#L3346):**
 
 ```lm2
 seq\klib\kh_hash_bytes(input_len input_s)
@@ -2057,15 +2163,17 @@ seq\klib\kh_hash_bytes(input_len input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.kh_cstr_t` | — |
+| `s` | `kh_cstr_t` | — |
+
+**Тип результата LMX:** `kh_inline_khint_t`.
 
 ```c
 static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 ```
 
-**Native result:** `kh_inline khint_t`.
+**Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_str`](../seq.lm2#L2109):**
+**Форма вызова [`kh_hash_str`](../seq.lm2#L2891):**
 
 ```lm2
 seq\klib\kh_hash_str(input_s)
@@ -2085,7 +2193,9 @@ seq\klib\kh_hash_str(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.khint_t` | — |
+| `x` | `khint_t` | — |
+
+**Тип результата LMX:** `kh_inline_khint_t`.
 
 ```c
 static kh_inline khint_t kh_hash_uint32 ( khint_t x )
@@ -2093,9 +2203,9 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 
 *********************************** Общие function хеширования и равенства * *************************************
 
-**Native result:** `kh_inline khint_t`.
+**Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_uint32`](../seq.lm2#L2130):**
+**Форма вызова [`kh_hash_uint32`](../seq.lm2#L2942):**
 
 ```lm2
 seq\klib\kh_hash_uint32(input_x)
@@ -2113,15 +2223,17 @@ seq\klib\kh_hash_uint32(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.khint64_t` | — |
+| `x` | `khint64_t` | — |
+
+**Тип результата LMX:** `kh_inline_khint_t`.
 
 ```c
 static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 ```
 
-**Native result:** `kh_inline khint_t`.
+**Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_uint64`](../seq.lm2#L2119):**
+**Форма вызова [`kh_hash_uint64`](../seq.lm2#L2921):**
 
 ```lm2
 seq\klib\kh_hash_uint64(input_x)
@@ -2147,9 +2259,9 @@ seq\klib\kh_hash_uint64(input_x)
 void km_destroy ( void * km )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`km_destroy`](../seq.lm2#L3593):**
+**Форма вызова [`km_destroy`](../seq.lm2#L4285):**
 
 ```lm2
 seq\klib\km_destroy(input_km)
@@ -2169,13 +2281,15 @@ seq\klib\km_destroy(input_km)
 
 Без аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * km_init ( void )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`km_init`](../seq.lm2#L3525):**
+**Форма вызова [`km_init`](../seq.lm2#L4217):**
 
 ```lm2
 seq\klib\km_init()
@@ -2198,13 +2312,15 @@ seq\klib\km_init()
 | `km_par` | `@` | — |
 | `min_core_size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * km_init2 ( void * km_par , size_t min_core_size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`km_init2`](../seq.lm2#L3116):**
+**Форма вызова [`km_init2`](../seq.lm2#L3660):**
 
 ```lm2
 seq\klib\km_init2(input_km_par input_min_core_size)
@@ -2224,16 +2340,16 @@ seq\klib\km_init2(input_km_par input_min_core_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_km` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
-| `s` | `@c.km_stat_t` | — |
+| `_km` | `const_void_ptr` | — |
+| `s` | `@km_stat_t` | — |
 
 ```c
 void km_stat ( const void * _km , km_stat_t * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`km_stat`](../seq.lm2#L2840):**
+**Форма вызова [`km_stat`](../seq.lm2#L3292):**
 
 ```lm2
 seq\klib\km_stat(input__km input_s)
@@ -2253,15 +2369,15 @@ seq\klib\km_stat(input__km input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `km` | `const_void_ptr` | — |
 
 ```c
 void km_stat_print ( const void * km )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`km_stat_print`](../seq.lm2#L2275):**
+**Форма вызова [`km_stat_print`](../seq.lm2#L2695):**
 
 ```lm2
 seq\klib\km_stat_print(input_km)
@@ -2284,13 +2400,15 @@ seq\klib\km_stat_print(input_km)
 | `km` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * kmalloc ( void * km , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kmalloc`](../seq.lm2#L3127):**
+**Форма вызова [`kmalloc`](../seq.lm2#L3671):**
 
 ```lm2
 seq\klib\kmalloc(input_km input_size)
@@ -2310,19 +2428,21 @@ seq\klib\kmalloc(input_km input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_str` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `_str` | `const_void_ptr` | — |
 | `n` | `int` | — |
-| `_pat` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `_pat` | `const_void_ptr` | — |
 | `m` | `int` | — |
 | `_prep` | `@@int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * * _prep )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kmemmem`](../seq.lm2#L2815):**
+**Форма вызова [`kmemmem`](../seq.lm2#L3267):**
 
 ```lm2
 seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
@@ -2342,12 +2462,14 @@ seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.kmin1_f` | — |
+| `func` | `kmin1_f` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `data` | `@` | — |
 | `tol` | `double` | — |
 | `xmin` | `@double` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double kmin_brent ( kmin1_f func , double a , double b , void * data , double tol , double * xmin )
@@ -2355,9 +2477,9 @@ double kmin_brent ( kmin1_f func , double a , double b , void * data , double to
 
 Эту function я скопировал где-то несколько лет назад с некоторыми своими модификациями, но забыл исходник.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kmin_brent`](../seq.lm2#L2411):**
+**Форма вызова [`kmin_brent`](../seq.lm2#L3483):**
 
 ```lm2
 seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
@@ -2375,7 +2497,7 @@ seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.kmin_f` | — |
+| `func` | `kmin_f` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
 | `data` | `@` | — |
@@ -2383,13 +2505,15 @@ seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 | `eps` | `double` | — |
 | `max_calls` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , double eps , int max_calls )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kmin_hj`](../seq.lm2#L2433):**
+**Форма вызова [`kmin_hj`](../seq.lm2#L3505):**
 
 ```lm2
 seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
@@ -2411,13 +2535,15 @@ seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_m
 |---|---|---|
 | `mp` | `@` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * kmp_alloc ( void * mp )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kmp_alloc`](../seq.lm2#L3602):**
+**Форма вызова [`kmp_alloc`](../seq.lm2#L4294):**
 
 ```lm2
 seq\klib\kmp_alloc(input_mp)
@@ -2443,9 +2569,9 @@ seq\klib\kmp_alloc(input_mp)
 void kmp_destroy ( void * mp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kmp_destroy`](../seq.lm2#L3620):**
+**Форма вызова [`kmp_destroy`](../seq.lm2#L4312):**
 
 ```lm2
 seq\klib\kmp_destroy(input_mp)
@@ -2472,9 +2598,9 @@ seq\klib\kmp_destroy(input_mp)
 void kmp_free ( void * mp , void * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kmp_free`](../seq.lm2#L3612):**
+**Форма вызова [`kmp_free`](../seq.lm2#L4304):**
 
 ```lm2
 seq\klib\kmp_free(input_mp input_p)
@@ -2494,15 +2620,17 @@ seq\klib\kmp_free(input_mp input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `unsigned` | — |
+| `sz` | `uint` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * kmp_init ( unsigned sz )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kmp_init`](../seq.lm2#L3824):**
+**Форма вызова [`kmp_init`](../seq.lm2#L4586):**
 
 ```lm2
 seq\klib\kmp_init(input_sz)
@@ -2522,17 +2650,17 @@ seq\klib\kmp_init(input_sz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.lmx_base_klib_readonly_knhx1_t_3ca39cd54d` | — |
+| `node` | `@const_knhx1_t` | — |
 | `root` | `int` | — |
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
 
 ```c
 void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kn_format`](../seq.lm2#L2741):**
+**Форма вызова [`kn_format`](../seq.lm2#L3891):**
 
 ```lm2
 seq\klib\kn_format(input_node input_root input_s)
@@ -2552,17 +2680,19 @@ seq\klib\kn_format(input_node input_root input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nhx` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `nhx` | `const_char_ptr` | — |
 | `_n` | `@int` | — |
 | `_error` | `@int` | — |
+
+**Тип результата LMX:** `@knhx1_t`.
 
 ```c
 knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 ```
 
-**Native result:** `knhx1_t *`.
+**Нативный результат:** `knhx1_t *`.
 
-**Форма вызова [`kn_parse`](../seq.lm2#L2568):**
+**Форма вызова [`kn_parse`](../seq.lm2#L3193):**
 
 ```lm2
 seq\klib\kn_parse(input_nhx input__n input__error)
@@ -2582,15 +2712,17 @@ seq\klib\kn_parse(input_nhx input__n input__error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.knetFile` | — |
+| `fp` | `@knetFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int knet_close ( knetFile * fp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`knet_close`](../seq.lm2#L3730):**
+**Форма вызова [`knet_close`](../seq.lm2#L4492):**
 
 ```lm2
 seq\klib\knet_close(input_fp)
@@ -2611,7 +2743,9 @@ seq\klib\knet_close(input_fp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `int` | — |
-| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `mode` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@knetFile`.
 
 ```c
 knetFile * knet_dopen ( int fd , const char * mode )
@@ -2619,9 +2753,9 @@ knetFile * knet_dopen ( int fd , const char * mode )
 
 Это работает только с локальными файлами.
 
-**Native result:** `knetFile *`.
+**Нативный результат:** `knetFile *`.
 
-**Форма вызова [`knet_dopen`](../seq.lm2#L2919):**
+**Форма вызова [`knet_dopen`](../seq.lm2#L3319):**
 
 ```lm2
 seq\klib\knet_dopen(input_fd input_mode)
@@ -2639,8 +2773,10 @@ seq\klib\knet_dopen(input_fd input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `fn` | `const_char_ptr` | — |
+| `mode` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@knetFile`.
 
 ```c
 knetFile * knet_open ( const char * fn , const char * mode )
@@ -2648,9 +2784,9 @@ knetFile * knet_open ( const char * fn , const char * mode )
 
 ***************** Общие процедуры * *******************
 
-**Native result:** `knetFile *`.
+**Нативный результат:** `knetFile *`.
 
-**Форма вызова [`knet_open`](../seq.lm2#L2143):**
+**Форма вызова [`knet_open`](../seq.lm2#L2553):**
 
 ```lm2
 seq\klib\knet_open(input_fn input_mode)
@@ -2668,9 +2804,11 @@ seq\klib\knet_open(input_fn input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.knetFile` | — |
+| `fp` | `@knetFile` | — |
 | `buf` | `@` | — |
-| `len` | `c.off_t` | — |
+| `len` | `off_t` | — |
+
+**Тип результата LMX:** `off_t`.
 
 ```c
 off_t knet_read ( knetFile * fp , void * buf , off_t len )
@@ -2678,9 +2816,9 @@ off_t knet_read ( knetFile * fp , void * buf , off_t len )
 
 Если ->is_ready==0, эта процедура обновляет ->fd; в противном случае он просто читает из ->fd.
 
-**Native result:** `off_t`.
+**Нативный результат:** `off_t`.
 
-**Форма вызова [`knet_read`](../seq.lm2#L3373):**
+**Форма вызова [`knet_read`](../seq.lm2#L4042):**
 
 ```lm2
 seq\klib\knet_read(input_fp input_buf input_len)
@@ -2698,9 +2836,11 @@ seq\klib\knet_read(input_fp input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.knetFile` | — |
-| `off` | `c.int64_t` | — |
+| `fp` | `@knetFile` | — |
+| `off` | `int64_t` | — |
 | `whence` | `int` | — |
+
+**Тип результата LMX:** `off_t`.
 
 ```c
 off_t knet_seek ( knetFile * fp , int64_t off , int whence )
@@ -2708,9 +2848,9 @@ off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 
 Эта процедура устанавливает только ->offset и ->is_ready=0. . Она не взаимодействует с сервером FTP.
 
-**Native result:** `off_t`.
+**Нативный результат:** `off_t`.
 
-**Форма вызова [`knet_seek`](../seq.lm2#L3358):**
+**Форма вызова [`knet_seek`](../seq.lm2#L4027):**
 
 ```lm2
 seq\klib\knet_seek(input_fp input_off input_whence)
@@ -2732,7 +2872,7 @@ C-объявление не задаёт прототип аргументов.
 void knet_win32_destroy ( )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `knet_win32_destroy`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -2748,11 +2888,13 @@ void knet_win32_destroy ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int knet_win32_init ( )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `knet_win32_init`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -2768,16 +2910,18 @@ int knet_win32_init ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `filename` | `const_char_ptr` | — |
 | `fd` | `@int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * kopen ( const char * filename , int * fd )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kopen`](../seq.lm2#L2554):**
+**Форма вызова [`kopen`](../seq.lm2#L3179):**
 
 ```lm2
 seq\klib\kopen(input_filename input_fd)
@@ -2798,15 +2942,17 @@ seq\klib\kopen(input_filename input_fd)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `int` | — |
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputc ( int c , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputc`](../seq.lm2#L2988):**
+**Форма вызова [`kputc`](../seq.lm2#L3450):**
 
 ```lm2
 seq\klib\kputc(input_c input_s)
@@ -2827,15 +2973,17 @@ seq\klib\kputc(input_c input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `int` | — |
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputc_ ( int c , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputc_`](../seq.lm2#L2994):**
+**Форма вызова [`kputc_`](../seq.lm2#L3456):**
 
 ```lm2
 seq\klib\kputc_(input_c input_s)
@@ -2855,16 +3003,18 @@ seq\klib\kputc_(input_c input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.long` | — |
-| `s` | `@c.kstring_t` | — |
+| `c` | `long` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputl ( long c , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputl`](../seq.lm2#L2880):**
+**Форма вызова [`kputl`](../seq.lm2#L3517):**
 
 ```lm2
 seq\klib\kputl(input_c input_s)
@@ -2884,16 +3034,18 @@ seq\klib\kputl(input_c input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `s` | `@c.kstring_t` | — |
+| `p` | `const_char_ptr` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputs ( const char * p , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputs`](../seq.lm2#L2518):**
+**Форма вызова [`kputs`](../seq.lm2#L3205):**
 
 ```lm2
 seq\klib\kputs(input_p input_s)
@@ -2913,17 +3065,19 @@ seq\klib\kputs(input_p input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `p` | `const_char_ptr` | — |
 | `l` | `int` | — |
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputsn ( const char * p , int l , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputsn`](../seq.lm2#L2506):**
+**Форма вызова [`kputsn`](../seq.lm2#L3155):**
 
 ```lm2
 seq\klib\kputsn(input_p input_l input_s)
@@ -2943,17 +3097,19 @@ seq\klib\kputsn(input_p input_l input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `p` | `const_void_ptr` | — |
 | `l` | `int` | — |
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputsn_`](../seq.lm2#L2829):**
+**Форма вызова [`kputsn_`](../seq.lm2#L3281):**
 
 ```lm2
 seq\klib\kputsn_(input_p input_l input_s)
@@ -2973,16 +3129,18 @@ seq\klib\kputsn_(input_p input_l input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `unsigned` | — |
-| `s` | `@c.kstring_t` | — |
+| `c` | `uint` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputuw ( unsigned c , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputuw`](../seq.lm2#L3508):**
+**Форма вызова [`kputuw`](../seq.lm2#L4200):**
 
 ```lm2
 seq\klib\kputuw(input_c input_s)
@@ -3003,15 +3161,17 @@ seq\klib\kputuw(input_c input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `int` | — |
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int kputw ( int c , kstring_t * s )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kputw`](../seq.lm2#L3000):**
+**Форма вызова [`kputw`](../seq.lm2#L3462):**
 
 ```lm2
 seq\klib\kputw(input_c input_s)
@@ -3031,15 +3191,17 @@ seq\klib\kputw(input_c input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.krng_t` | — |
+| `r` | `@krng_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static inline double kr_drand_r ( krng_t * r )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`kr_drand_r`](../seq.lm2#L3749):**
+**Форма вызова [`kr_drand_r`](../seq.lm2#L4502):**
 
 ```lm2
 seq\klib\kr_drand_r(input_r)
@@ -3059,15 +3221,15 @@ seq\klib\kr_drand_r(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.krng_t` | — |
+| `r` | `@krng_t` | — |
 
 ```c
 static inline void kr_jump_r ( krng_t * r )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kr_jump_r`](../seq.lm2#L3757):**
+**Форма вызова [`kr_jump_r`](../seq.lm2#L4519):**
 
 ```lm2
 seq\klib\kr_jump_r(input_r)
@@ -3087,15 +3249,17 @@ seq\klib\kr_jump_r(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.krng_t` | — |
+| `r` | `@krng_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 static inline uint64_t kr_rand_r ( krng_t * r )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kr_rand_r`](../seq.lm2#L3740):**
+**Форма вызова [`kr_rand_r`](../seq.lm2#L4511):**
 
 ```lm2
 seq\klib\kr_rand_r(input_r)
@@ -3115,15 +3279,17 @@ seq\klib\kr_rand_r(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.uint64_t` | — |
+| `x` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 static inline uint64_t kr_splitmix64 ( uint64_t x )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kr_splitmix64`](../seq.lm2#L2285):**
+**Форма вызова [`kr_splitmix64`](../seq.lm2#L4596):**
 
 ```lm2
 seq\klib\kr_splitmix64(input_x)
@@ -3143,16 +3309,16 @@ seq\klib\kr_splitmix64(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.krng_t` | — |
-| `seed` | `c.uint64_t` | — |
+| `r` | `@krng_t` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kr_srand_r`](../seq.lm2#L3384):**
+**Форма вызова [`kr_srand_r`](../seq.lm2#L4053):**
 
 ```lm2
 seq\klib\kr_srand_r(input_r input_seed)
@@ -3176,13 +3342,15 @@ seq\klib\kr_srand_r(input_r input_seed)
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * krealloc ( void * km , void * ptr , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`krealloc`](../seq.lm2#L3104):**
+**Форма вызова [`krealloc`](../seq.lm2#L3648):**
 
 ```lm2
 seq\klib\krealloc(input_km input_ptr input_size)
@@ -3206,13 +3374,15 @@ seq\klib\krealloc(input_km input_ptr input_size)
 | `ap` | `@` | — |
 | `n_bytes` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * krelocate ( void * km , void * ap , size_t n_bytes )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`krelocate`](../seq.lm2#L3091):**
+**Форма вызова [`krelocate`](../seq.lm2#L3635):**
 
 ```lm2
 seq\klib\krelocate(input_km input_ap input_n_bytes)
@@ -3232,15 +3402,17 @@ seq\klib\krelocate(input_km input_ap input_n_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t ks_len ( kstring_t * s )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`ks_len`](../seq.lm2#L3793):**
+**Форма вызова [`ks_len`](../seq.lm2#L4555):**
 
 ```lm2
 seq\klib\ks_len(input_s)
@@ -3260,7 +3432,9 @@ seq\klib\ks_len(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 static inline char * ks_release ( kstring_t * s )
@@ -3268,9 +3442,9 @@ static inline char * ks_release ( kstring_t * s )
 
 Передайте право владения базовым buffer чему-то другому (сделав это чем-то другим ответственным за его освобождение), оставив kstring_t пустым и готовым к использованию снова или готовым выйти за пределы области действия без необходимости использования free(str.s) для предотвращения утечки memory.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`ks_release`](../seq.lm2#L3779):**
+**Форма вызова [`ks_release`](../seq.lm2#L4541):**
 
 ```lm2
 seq\klib\ks_release(input_s)
@@ -3288,16 +3462,18 @@ seq\klib\ks_release(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int ks_resize ( kstring_t * s , size_t size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ks_resize`](../seq.lm2#L3439):**
+**Форма вызова [`ks_resize`](../seq.lm2#L4108):**
 
 ```lm2
 seq\klib\ks_resize(input_s input_size)
@@ -3317,15 +3493,17 @@ seq\klib\ks_resize(input_s input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 static inline char * ks_str ( kstring_t * s )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`ks_str`](../seq.lm2#L3784):**
+**Форма вызова [`ks_str`](../seq.lm2#L4546):**
 
 ```lm2
 seq\klib\ks_str(input_s)
@@ -3345,17 +3523,19 @@ seq\klib\ks_str(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_base_klib_unsigned_char_2fbb32064b` | — |
+| `text` | `@uchar` | — |
 | `n` | `int` | — |
 | `k` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ksa_bwt ( unsigned char * text , int n , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ksa_bwt`](../seq.lm2#L2868):**
+**Форма вызова [`ksa_bwt`](../seq.lm2#L4176):**
 
 ```lm2
 seq\klib\ksa_bwt(input_text input_n input_k)
@@ -3375,17 +3555,19 @@ seq\klib\ksa_bwt(input_text input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_base_klib_unsigned_char_2fbb32064b` | — |
-| `n` | `c.int64_t` | — |
+| `text` | `@uchar` | — |
+| `n` | `int64_t` | — |
 | `k` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ksa_bwt64`](../seq.lm2#L2854):**
+**Форма вызова [`ksa_bwt64`](../seq.lm2#L4162):**
 
 ```lm2
 seq\klib\ksa_bwt64(input_text input_n input_k)
@@ -3405,18 +3587,20 @@ seq\klib\ksa_bwt64(input_text input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
+| `text` | `const_uchar_ptr` | — |
 | `suffix_array` | `@int` | — |
 | `n` | `int` | — |
 | `k` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ksa_sa`](../seq.lm2#L2797):**
+**Форма вызова [`ksa_sa`](../seq.lm2#L3249):**
 
 ```lm2
 seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
@@ -3436,18 +3620,20 @@ seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
-| `suffix_array` | `@c.int64_t` | — |
-| `n` | `c.int64_t` | — |
+| `text` | `const_uchar_ptr` | — |
+| `suffix_array` | `@int64_t` | — |
+| `n` | `int64_t` | — |
 | `k` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n , int k )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ksa_sa64`](../seq.lm2#L2781):**
+**Форма вызова [`ksa_sa64`](../seq.lm2#L3233):**
 
 ```lm2
 seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
@@ -3467,16 +3653,18 @@ seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
-| `i` | `c.long` | — |
+| `p` | `@const_kson_node_t` | — |
+| `i` | `long` | — |
+
+**Тип результата LMX:** `@const_kson_node_t`.
 
 ```c
 static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i )
 ```
 
-**Native result:** `const kson_node_t *`.
+**Нативный результат:** `const kson_node_t *`.
 
-**Форма вызова [`kson_by_index`](../seq.lm2#L2765):**
+**Форма вызова [`kson_by_index`](../seq.lm2#L3915):**
 
 ```lm2
 seq\klib\kson_by_index(input_p input_i)
@@ -3496,16 +3684,18 @@ seq\klib\kson_by_index(input_p input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
-| `key` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `p` | `@const_kson_node_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@const_kson_node_t`.
 
 ```c
 static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const char * key )
 ```
 
-**Native result:** `const kson_node_t *`.
+**Нативный результат:** `const kson_node_t *`.
 
-**Форма вызова [`kson_by_key`](../seq.lm2#L2753):**
+**Форма вызова [`kson_by_key`](../seq.lm2#L3903):**
 
 ```lm2
 seq\klib\kson_by_key(input_p input_key)
@@ -3525,17 +3715,19 @@ seq\klib\kson_by_key(input_p input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `root` | `@const_kson_node_t` | — |
 | `path_len` | `int` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
+**Тип результата LMX:** `@const_kson_node_t`.
+
 ```c
 const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ... )
 ```
 
-**Native result:** `const kson_node_t *`.
+**Нативный результат:** `const kson_node_t *`.
 
 **Форма вызова `kson_by_path`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3551,15 +3743,15 @@ const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ...
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kson` | `@c.kson_t` | — |
+| `kson` | `@kson_t` | — |
 
 ```c
 void kson_destroy ( kson_t * kson )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kson_destroy`](../seq.lm2#L3766):**
+**Форма вызова [`kson_destroy`](../seq.lm2#L4528):**
 
 ```lm2
 seq\klib\kson_destroy(input_kson)
@@ -3579,15 +3771,15 @@ seq\klib\kson_destroy(input_kson)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `root` | `@const_kson_node_t` | — |
 
 ```c
 void kson_format ( const kson_node_t * root )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kson_format`](../seq.lm2#L2227):**
+**Форма вызова [`kson_format`](../seq.lm2#L4391):**
 
 ```lm2
 seq\klib\kson_format(input_root)
@@ -3607,15 +3799,17 @@ seq\klib\kson_format(input_root)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `json` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@kson_t`.
 
 ```c
 kson_t * kson_parse ( const char * json )
 ```
 
-**Native result:** `kson_t *`.
+**Нативный результат:** `kson_t *`.
 
-**Форма вызова [`kson_parse`](../seq.lm2#L2163):**
+**Форма вызова [`kson_parse`](../seq.lm2#L2573):**
 
 ```lm2
 seq\klib\kson_parse(input_json)
@@ -3635,9 +3829,11 @@ seq\klib\kson_parse(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
+| `s` | `@kstring_t` | — |
 | `delimiter` | `int` | — |
 | `n` | `@int` | — |
+
+**Тип результата LMX:** `@int`.
 
 ```c
 static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
@@ -3645,9 +3841,9 @@ static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 
 Возвращает 's', разделенный разделителем, где *n — количество компонентов; NULL при сбое.
 
-**Native result:** `int *`.
+**Нативный результат:** `int *`.
 
-**Форма вызова [`ksplit`](../seq.lm2#L3413):**
+**Форма вызова [`ksplit`](../seq.lm2#L4082):**
 
 ```lm2
 seq\klib\ksplit(input_s input_delimiter input_n)
@@ -3670,15 +3866,17 @@ seq\klib\ksplit(input_s input_delimiter input_n)
 | `_max` | `@int` | — |
 | `_offsets` | `@@int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 ```
 
 s должна быть string BE, завершающейся нулем; л = strlen(s)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ksplit_core`](../seq.lm2#L3496):**
+**Форма вызова [`ksplit_core`](../seq.lm2#L3718):**
 
 ```lm2
 seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
@@ -3696,17 +3894,19 @@ seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
-| `fmt` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `s` | `@kstring_t` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `ksprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3722,18 +3922,20 @@ int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `pat` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `str` | `const_char_ptr` | — |
+| `pat` | `const_char_ptr` | — |
 | `n` | `int` | — |
 | `_prep` | `@@int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`kstrnstr`](../seq.lm2#L2492):**
+**Форма вызова [`kstrnstr`](../seq.lm2#L3111):**
 
 ```lm2
 seq\klib\kstrnstr(input_str input_pat input_n input__prep)
@@ -3753,17 +3955,19 @@ seq\klib\kstrnstr(input_str input_pat input_n input__prep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `pat` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `str` | `const_char_ptr` | — |
+| `pat` | `const_char_ptr` | — |
 | `_prep` | `@@int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * kstrstr ( const char * str , const char * pat , int * * _prep )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`kstrstr`](../seq.lm2#L2476):**
+**Форма вызова [`kstrstr`](../seq.lm2#L3141):**
 
 ```lm2
 seq\klib\kstrstr(input_str input_pat input__prep)
@@ -3783,9 +3987,11 @@ seq\klib\kstrstr(input_str input_pat input__prep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `sep` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `aux` | `@c.ks_tokaux_t` | — |
+| `str` | `const_char_ptr` | — |
+| `sep` | `const_char_ptr` | — |
+| `aux` | `@ks_tokaux_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
@@ -3793,9 +3999,9 @@ char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 
 kstrtok() аналогичен strtok_r(), за исключением того, что строка не изменяется, а строка и sep могут быть NULL. В целях эффективности рекомендуется установить для обоих значение NULL в последующих вызовах, если sep не изменен.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`kstrtok`](../seq.lm2#L2462):**
+**Форма вызова [`kstrtok`](../seq.lm2#L3127):**
 
 ```lm2
 seq\klib\kstrtok(input_str input_sep input_aux)
@@ -3814,17 +4020,17 @@ seq\klib\kstrtok(input_str input_sep input_aux)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n_threads` | `int` | — |
-| `func` | `c.lmx_base_klib_void_void_long_int_eea24fe8c7` | — |
+| `func` | `kt_for_func_callback` | — |
 | `data` | `@` | — |
-| `n` | `c.long` | — |
+| `n` | `long` | — |
 
 ```c
 void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * data , long n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kt_for`](../seq.lm2#L2976):**
+**Форма вызова [`kt_for`](../seq.lm2#L3361):**
 
 ```lm2
 seq\klib\kt_for(input_n_threads input_func input_data input_n)
@@ -3845,17 +4051,17 @@ seq\klib\kt_for(input_n_threads input_func input_data input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `_fp` | `@` | — |
-| `func` | `c.lmx_base_klib_void_void_long_int_eea24fe8c7` | — |
+| `func` | `kt_forpool_func_callback` | — |
 | `data` | `@` | — |
-| `n` | `c.long` | — |
+| `n` | `long` | — |
 
 ```c
 void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * data , long n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kt_forpool`](../seq.lm2#L3077):**
+**Форма вызова [`kt_forpool`](../seq.lm2#L3621):**
 
 ```lm2
 seq\klib\kt_forpool(input__fp input_func input_data input_n)
@@ -3881,9 +4087,9 @@ seq\klib\kt_forpool(input__fp input_func input_data input_n)
 void kt_forpool_destroy ( void * _fp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kt_forpool_destroy`](../seq.lm2#L3541):**
+**Форма вызова [`kt_forpool_destroy`](../seq.lm2#L4233):**
 
 ```lm2
 seq\klib\kt_forpool_destroy(input__fp)
@@ -3905,13 +4111,15 @@ seq\klib\kt_forpool_destroy(input__fp)
 |---|---|---|
 | `n_threads` | `int` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * kt_forpool_init ( int n_threads )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`kt_forpool_init`](../seq.lm2#L2390):**
+**Форма вызова [`kt_forpool_init`](../seq.lm2#L2821):**
 
 ```lm2
 seq\klib\kt_forpool_init(input_n_threads)
@@ -3932,7 +4140,7 @@ seq\klib\kt_forpool_init(input_n_threads)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n_threads` | `int` | — |
-| `func` | `c.lmx_base_klib_void_void_int_void_cba89b112e` | — |
+| `func` | `kt_pipeline_func_callback` | — |
 | `shared_data` | `@` | — |
 | `n_steps` | `int` | — |
 
@@ -3940,9 +4148,9 @@ seq\klib\kt_forpool_init(input_n_threads)
 void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) , void * shared_data , int n_steps )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kt_pipeline`](../seq.lm2#L2961):**
+**Форма вызова [`kt_pipeline`](../seq.lm2#L3376):**
 
 ```lm2
 seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
@@ -3962,16 +4170,18 @@ seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `@c.kurl_t` | — |
+| `ku` | `@kurl_t` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kurl_buflen ( kurl_t * ku , int len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kurl_buflen`](../seq.lm2#L3465):**
+**Форма вызова [`kurl_buflen`](../seq.lm2#L4120):**
 
 ```lm2
 seq\klib\kurl_buflen(input_ku input_len)
@@ -3991,15 +4201,17 @@ seq\klib\kurl_buflen(input_ku input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `@c.kurl_t` | — |
+| `ku` | `@kurl_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kurl_close ( kurl_t * ku )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kurl_close`](../seq.lm2#L3803):**
+**Форма вызова [`kurl_close`](../seq.lm2#L4565):**
 
 ```lm2
 seq\klib\kurl_close(input_ku)
@@ -4023,9 +4235,9 @@ seq\klib\kurl_close(input_ku)
 void kurl_destroy ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`kurl_destroy`](../seq.lm2#L3532):**
+**Форма вызова [`kurl_destroy`](../seq.lm2#L4224):**
 
 ```lm2
 seq\klib\kurl_destroy()
@@ -4047,13 +4259,15 @@ seq\klib\kurl_destroy()
 |---|---|---|
 | `fd` | `int` | — |
 
+**Тип результата LMX:** `@kurl_t`.
+
 ```c
 kurl_t * kurl_dopen ( int fd )
 ```
 
-**Native result:** `kurl_t *`.
+**Нативный результат:** `kurl_t *`.
 
-**Форма вызова [`kurl_dopen`](../seq.lm2#L2356):**
+**Форма вызова [`kurl_dopen`](../seq.lm2#L2787):**
 
 ```lm2
 seq\klib\kurl_dopen(input_fd)
@@ -4073,15 +4287,17 @@ seq\klib\kurl_dopen(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
+| `ku` | `@const_kurl_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kurl_eof ( const kurl_t * ku )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kurl_eof`](../seq.lm2#L2246):**
+**Форма вызова [`kurl_eof`](../seq.lm2#L4401):**
 
 ```lm2
 seq\klib\kurl_eof(input_ku)
@@ -4101,15 +4317,17 @@ seq\klib\kurl_eof(input_ku)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
+| `ku` | `@const_kurl_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kurl_error ( const kurl_t * ku )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kurl_error`](../seq.lm2#L2251):**
+**Форма вызова [`kurl_error`](../seq.lm2#L4406):**
 
 ```lm2
 seq\klib\kurl_error(input_ku)
@@ -4129,15 +4347,17 @@ seq\klib\kurl_error(input_ku)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
+| `ku` | `@const_kurl_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kurl_fileno ( const kurl_t * ku )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kurl_fileno`](../seq.lm2#L2256):**
+**Форма вызова [`kurl_fileno`](../seq.lm2#L4411):**
 
 ```lm2
 seq\klib\kurl_fileno(input_ku)
@@ -4157,13 +4377,15 @@ seq\klib\kurl_fileno(input_ku)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int kurl_init ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kurl_init`](../seq.lm2#L3517):**
+**Форма вызова [`kurl_init`](../seq.lm2#L4209):**
 
 ```lm2
 seq\klib\kurl_init()
@@ -4183,16 +4405,18 @@ seq\klib\kurl_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `opt` | `@c.kurl_opt_t` | — |
+| `url` | `const_char_ptr` | — |
+| `opt` | `@kurl_opt_t` | — |
+
+**Тип результата LMX:** `@kurl_t`.
 
 ```c
 kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 ```
 
-**Native result:** `kurl_t *`.
+**Нативный результат:** `kurl_t *`.
 
-**Форма вызова [`kurl_open`](../seq.lm2#L2530):**
+**Форма вызова [`kurl_open`](../seq.lm2#L3217):**
 
 ```lm2
 seq\klib\kurl_open(input_url input_opt)
@@ -4212,17 +4436,19 @@ seq\klib\kurl_open(input_url input_opt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `@c.kurl_t` | — |
+| `ku` | `@kurl_t` | — |
 | `buf` | `@` | — |
 | `nbytes` | `size_t` | — |
+
+**Тип результата LMX:** `native_ssize_t`.
 
 ```c
 ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 ```
 
-**Native result:** `ssize_t`.
+**Нативный результат:** `ssize_t`.
 
-**Форма вызова [`kurl_read`](../seq.lm2#L3479):**
+**Форма вызова [`kurl_read`](../seq.lm2#L4148):**
 
 ```lm2
 seq\klib\kurl_read(input_ku input_buf input_nbytes)
@@ -4242,17 +4468,19 @@ seq\klib\kurl_read(input_ku input_buf input_nbytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `@c.kurl_t` | — |
-| `offset` | `c.off_t` | — |
+| `ku` | `@kurl_t` | — |
+| `offset` | `off_t` | — |
 | `whence` | `int` | — |
+
+**Тип результата LMX:** `off_t`.
 
 ```c
 off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 ```
 
-**Native result:** `off_t`.
+**Нативный результат:** `off_t`.
 
-**Форма вызова [`kurl_seek`](../seq.lm2#L3453):**
+**Форма вызова [`kurl_seek`](../seq.lm2#L4134):**
 
 ```lm2
 seq\klib\kurl_seek(input_ku input_offset input_whence)
@@ -4272,15 +4500,17 @@ seq\klib\kurl_seek(input_ku input_offset input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
+| `ku` | `@const_kurl_t` | — |
+
+**Тип результата LMX:** `off_t`.
 
 ```c
 off_t kurl_tell ( const kurl_t * ku )
 ```
 
-**Native result:** `off_t`.
+**Нативный результат:** `off_t`.
 
-**Форма вызова [`kurl_tell`](../seq.lm2#L2237):**
+**Форма вызова [`kurl_tell`](../seq.lm2#L4420):**
 
 ```lm2
 seq\klib\kurl_tell(input_ku)
@@ -4300,17 +4530,19 @@ seq\klib\kurl_tell(input_ku)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.kstring_t` | — |
-| `fmt` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
-| `ap` | `c.va_list` | — |
+| `s` | `@kstring_t` | — |
+| `fmt` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF ( 2 , 0 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`kvsprintf`](../seq.lm2#L3398):**
+**Форма вызова [`kvsprintf`](../seq.lm2#L4067):**
 
 ```lm2
 seq\klib\kvsprintf(input_s input_fmt input_ap)
@@ -4330,7 +4562,9 @@ seq\klib\kvsprintf(input_s input_fmt input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 static char * lmx_klib_strdup ( const char * s )
@@ -4338,9 +4572,9 @@ static char * lmx_klib_strdup ( const char * s )
 
 Адаптер LMX, MIT. Частная замена ISO C99  для вызовов strdup POSIX. Исходный код восходящего потока включается оболочкой только после стандартных заголовков.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_klib_strdup`](../seq.lm2#L2186):**
+**Форма вызова [`lmx_klib_strdup`](../seq.lm2#L2596):**
 
 ```lm2
 seq\klib\lmx_klib_strdup(input_s)

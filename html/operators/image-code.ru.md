@@ -10,8 +10,8 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1558) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1806) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1808) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2106) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -35,11 +35,11 @@ QR можно построить из текста, бинарных данны�
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Массив результата и рабочая память кодера. Для qrcodegen размеры выбираются по максимальной разрешённой версии QR. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Уровень исправления ошибок, разрешение его повышения, диапазон версий QR и маска модулей. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1764)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2068)
 
   Кодирует заданные двоичные данные в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
-  **Форма вызова [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1764):**
+  **Форма вызова [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2068):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -51,7 +51,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_65187046eaffcf92).
 
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1705)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
 
@@ -75,7 +75,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1705):**
+  **Форма вызова [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -87,11 +87,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d3a76b5635b38a20).
 
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1685)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
-  **Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1685):**
+  **Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -103,7 +103,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_7f218d1787f90060).
 
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1631)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931)
 
   Кодирует данную текстовую string в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
@@ -127,7 +127,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1631):**
+  **Форма вызова [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -139,7 +139,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_8accdad006b01311).
 
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1657)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
   Возвращает сегмент, представляющий данную текстовую string, закодированную в буквенно-цифровом режиме. Допустимые символы: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
@@ -163,7 +163,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1657):**
+  **Форма вызова [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -175,7 +175,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_b8f00c94c4a07583).
 
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1738)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012)
 
   Возвращает сегмент, представляющий заданные двоичные данные, закодированные в байтовом режиме. Все входные array byte приемлемы. Любая текстовая string может быть преобразована в UTF-8 bytes и закодирована как сегмент байтового режима.
 
@@ -199,7 +199,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1738):**
+  **Форма вызова [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -211,11 +211,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_0fd95e0845734005).
 
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1778)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042)
 
   Возвращает сегмент, представляющий указатель расширенной интерпретации канала (ECI) с заданным значением назначения.
 
-  **Форма вызова [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1778):**
+  **Форма вызова [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -227,7 +227,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_56f12dbc5a34ae1f).
 
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1644)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892)
 
   Возвращает сегмент, представляющий заданную string десятичных цифр, закодированную в числовом режиме.
 
@@ -251,7 +251,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1644):**
+  **Форма вызова [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
@@ -278,7 +278,7 @@ QR можно построить из текста, бинарных данны�
 | `w`, `h` | Размеры изображения распознавателя. |
 | `mode`, `numChars` | Режим сегмента и число символов для расчёта размера. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1605)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028)
 
   Возвращает количество byte (uint8_t), необходимое для buffer данных сегмента, содержащего заданное количество символов, в данном режиме. Примечания: - В случае ошибки возвращает SIZE_MAX, т. е. numChars > INT16_MAX , или внутренний расчет количества необходимых bit превышает INT16_MAX (т. е. 32767). - В противном случае все действительные результаты находятся в диапазоне [0, ceil(INT16_MAX / 8)], i.e. не более 4096. - Пользователь может выделить для buffer больше byte, чем необходимо. - Для байтового режима numChars измеряет количество byte, а не кодовых точек Unicode. - Для В режиме ECI numChars должен быть 0, и возвращается наихудшее количество byte. Фактический сегмент ECI может иметь более короткие данные. Для режимов, отличных от ECI, результат будет точным.
 
@@ -302,7 +302,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1605):**
+  **Форма вызова [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -314,7 +314,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_32335b1553244aae).
 
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1722)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996)
 
   Возвращает цвет модуля (пикселя) по заданным координатам, который является ложным для светлого или истинным для темного. В верхнем левом углу указаны координаты (x=0, y=0). Если данные координаты выходят за пределы, возвращается false (свет).
 
@@ -336,7 +336,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1722):**
+  **Форма вызова [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -348,7 +348,7 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_a122e965b5e2274b).
 
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1589)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849)
 
   Возвращает длину стороны заданного кода QR, предполагая, что кодирование прошло успешно. Результат находится в диапазоне [21, 177]. . Обратите внимание, что длина buffer array связана с длиной стороны: каждый 'uint8_t qrcode[]' должен иметь длину не менее qrcodegen_BUFFER_LEN_FOR_VERSION(версия), что равно ceil(size^2 / 8 + 1).
 
@@ -372,7 +372,7 @@ QR можно построить из текста, бинарных данны�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-  **Форма вызова [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1589):**
+  **Форма вызова [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -384,11 +384,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_be22a293de9daf6d).
 
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L1893)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166)
 
   Измените размер распознавателя кода QR. Размер изображения должен быть указан перед анализом кодов.
 
-  **Форма вызова [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L1893):**
+  **Форма вызова [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166):**
 
   ```lm2
   image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -414,11 +414,11 @@ QR можно построить из текста, бинарных данны�
 | `text` | Проверяемый текст для выбора режима QR. |
 | `err` | Код ошибки, преобразуемый в сообщение. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1569)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1819)
 
   Проверяет, может ли данная string быть закодирована как сегмент в буквенно-цифровом режиме. string является кодируемой, если каждый символ находится в следующем наборе: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
-  **Форма вызова [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1569):**
+  **Форма вызова [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1819):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -430,11 +430,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_afdcdccab64f388a).
 
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1576)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826)
 
   Проверяет, может ли данная string быть закодирована как сегмент в числовом режиме. string является кодируемой, если каждый символ находится в диапазоне от 0 до 9.
 
-  **Форма вызова [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1576):**
+  **Форма вызова [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -446,11 +446,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b).
 
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L1910)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183)
 
   Эти function используются для обработки изображений для распознавания QR-кода. Сначала необходимо вызвать quirc_begin(), чтобы получить доступ к buffer, в который должно быть помещено входное изображение. При желании можно вернуть текущую ширину и высоту.
 
-  **Форма вызова [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L1910):**
+  **Форма вызова [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183):**
 
   ```lm2
   image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -462,11 +462,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_03f6ef7bc55621cb).
 
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L1815)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234)
 
   Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
 
-  **Форма вызова [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L1815):**
+  **Форма вызова [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234):**
 
   ```lm2
   image\code\quirc\quirc_count(input_q)
@@ -478,11 +478,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17).
 
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L1878)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137)
 
   Декодируйте код QR, возвращая payload.
 
-  **Форма вызова [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L1878):**
+  **Форма вызова [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137):**
 
   ```lm2
   image\code\quirc\quirc_decode(input_code input_data)
@@ -494,11 +494,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_e61edb7fe7deb593).
 
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L1825)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244)
 
   Уничтожьте распознаватель кода QR.
 
-  **Форма вызова [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L1825):**
+  **Форма вызова [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244):**
 
   ```lm2
   image\code\quirc\quirc_destroy(input_q)
@@ -510,9 +510,9 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_4138438764bdc40f).
 
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249)
 
-  **Форма вызова [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830):**
+  **Форма вызова [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249):**
 
   ```lm2
   image\code\quirc\quirc_end(input_q)
@@ -524,11 +524,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8de134e55c0f39b8).
 
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L1865)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151)
 
   Извлеките код QR, указанный по данному index.
 
-  **Форма вызова [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L1865):**
+  **Форма вызова [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151):**
 
   ```lm2
   image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -540,11 +540,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_924cbcce0b44151b).
 
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L1840)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259)
 
   Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
 
-  **Форма вызова [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L1840):**
+  **Форма вызова [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259):**
 
   ```lm2
   image\code\quirc\quirc_flip(input_code)
@@ -556,11 +556,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8965102ceee75c04).
 
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L1929)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202)
 
   Создайте новый распознаватель кода QR. Эта function вернет NULL, если не удалось выделить достаточно memory.
 
-  **Форма вызова [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L1929):**
+  **Форма вызова [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202):**
 
   ```lm2
   image\code\quirc\quirc_new()
@@ -572,11 +572,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_10f25b8a0ab13248).
 
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L1851)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
 
   Возвращает строковое сообщение об ошибке для error code.
 
-  **Форма вызова [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L1851):**
+  **Форма вызова [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223):**
 
   ```lm2
   image\code\quirc\quirc_strerror(input_err)
@@ -588,11 +588,11 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b0acb2607813b0a1).
 
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L1920)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193)
 
   Получите string версии библиотеки.
 
-  **Форма вызова [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L1920):**
+  **Форма вызова [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193):**
 
   ```lm2
   image\code\quirc\quirc_version()
@@ -614,8 +614,8 @@ QR можно построить из текста, бинарных данны�
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_qrcodegen_readonly_char_e2ed270516: text
-        return: c.bool
+        const_char_ptr: text
+        return: native_bool
         run:
             return: image\code\qrcodegen_isNumeric(text)
 ```
@@ -628,7 +628,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -642,7 +642,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: q
+        @image\code\quirc\const_struct_quirc: q
         return: int
         run:
             return: image\code\quirc_count(q)
@@ -660,6 +660,6 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.

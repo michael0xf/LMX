@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| hiredis | [Справка](../../docs/core_catalog/bindings/databases_hiredis.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L14005) | Форматирование Redis/RESP, пошаговый разбор и операции соединения. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L13635) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| hiredis | [Справка](../../docs/core_catalog/bindings/databases_hiredis.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L17109) | Форматирование Redis/RESP, пошаговый разбор и операции соединения. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L16609) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 ## Содержание
 
@@ -36,7 +36,7 @@
 | `tv`, `timeout`, `usec`, `options`, `revents` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 | `privdata`, `fn`, `userdata` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 
-- [`db\redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L14624)
+- [`db\redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17889)
 
   **Фрагмент исходного примера:**
 
@@ -58,7 +58,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Форма вызова [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L14624):**
+  **Форма вызова [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17889):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -70,9 +70,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0c4e7861afb94ae4).
 
-- [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657)
+- [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922)
 
-  **Форма вызова [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657):**
+  **Форма вызова [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -84,9 +84,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_83edad76e9bec3a1).
 
-- [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664)
+- [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17929)
 
-  **Форма вызова [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664):**
+  **Форма вызова [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17929):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -98,9 +98,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_09de4a221fa36d19).
 
-- [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083)
+- [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267)
 
-  **Форма вызова [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083):**
+  **Форма вызова [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -112,11 +112,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ecfffa584a16868).
 
-- [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14117)
+- [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20054)
 
   function, прокси-сервер для Hiredis
 
-  **Форма вызова [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14117):**
+  **Форма вызова [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20054):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -128,7 +128,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6ec48896532c5ceb).
 
-- [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L16612)
+- [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L20148)
 
   Пытается полностью отключиться от Redis, то есть останавливает выдачу новых команд, но пытается очистить output buffer и выполнить callback для всех оставшихся ответов. Когда эта function вызывается из callback, ответов может быть больше, и мы можем безопасно отложить отключение до redisProcessCallbacks(). В противном случае мы сможем немедленно отключиться только тогда, когда нет ожидающих callback.
 
@@ -152,7 +152,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Форма вызова [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L16612):**
+  **Форма вызова [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L20148):**
 
   ```lm2
   db\redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -164,9 +164,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_58e2fd3c29629174).
 
-- [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631)
+- [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167)
 
-  **Форма вызова [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631):**
+  **Форма вызова [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167):**
 
   ```lm2
   db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -178,7 +178,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4c8f658626d0a607).
 
-- [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15425)
+- [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18487)
 
   **Фрагмент исходного примера:**
 
@@ -200,7 +200,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Форма вызова [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15425):**
+  **Форма вызова [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18487):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -212,9 +212,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ef18b315062a682b).
 
-- [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437)
+- [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499)
 
-  **Форма вызова [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437):**
+  **Форма вызова [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -226,7 +226,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dd0ed4396cfc86f6).
 
-- [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15449)
+- [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18511)
 
   **Фрагмент исходного примера:**
 
@@ -248,7 +248,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Форма вызова [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15449):**
+  **Форма вызова [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18511):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -260,9 +260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_06aaf1ab1be2401e).
 
-- [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305)
+- [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559)
 
-  **Форма вызова [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305):**
+  **Форма вызова [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -274,7 +274,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2e09b5ef036246fd).
 
-- [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14612)
+- [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17877)
 
   **Фрагмент исходного примера:**
 
@@ -296,7 +296,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-  **Форма вызова [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14612):**
+  **Форма вызова [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17877):**
 
   ```lm2
   db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -308,7 +308,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b8a2746a2ea4b2f).
 
-- [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14698)
+- [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17983)
 
   **Фрагмент исходного примера:**
 
@@ -330,7 +330,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-  **Форма вызова [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14698):**
+  **Форма вызова [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17983):**
 
   ```lm2
   db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -342,9 +342,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_13bae3d6d987b06a).
 
-- [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736)
+- [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834)
 
-  **Форма вызова [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736):**
+  **Форма вызова [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834):**
 
   ```lm2
   db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -356,9 +356,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b9af3248c2275f09).
 
-- [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569)
+- [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18667)
 
-  **Форма вызова [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569):**
+  **Форма вызова [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18667):**
 
   ```lm2
   db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -370,9 +370,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_08d3713f7c867bd6).
 
-- [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035)
+- [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185)
 
-  **Форма вызова [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035):**
+  **Форма вызова [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185):**
 
   ```lm2
   db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
@@ -384,9 +384,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_54cea881b9a358c0).
 
-- [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486)
+- [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L18096)
 
-  **Форма вызова [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486):**
+  **Форма вызова [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L18096):**
 
   ```lm2
   db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
@@ -398,9 +398,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b3e309904b2c4613).
 
-- [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041)
+- [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
-  **Форма вызова [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041):**
+  **Форма вызова [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191):**
 
   ```lm2
   db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
@@ -412,9 +412,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_11c24d239d2f500f).
 
-- [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047)
+- [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18197)
 
-  **Форма вызова [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047):**
+  **Форма вызова [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18197):**
 
   ```lm2
   db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
@@ -426,9 +426,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_078c112a5b96652b).
 
-- [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576)
+- [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112)
 
-  **Форма вызова [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576):**
+  **Форма вызова [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112):**
 
   ```lm2
   db\redis\hiredis\redisLibhvTimeout(input_timer)
@@ -440,9 +440,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f74289522acbe4c3).
 
-- [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069)
+- [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18219)
 
-  **Форма вызова [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069):**
+  **Форма вызова [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18219):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
@@ -454,9 +454,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ed609415ae2b81f).
 
-- [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797)
+- [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960)
 
-  **Форма вызова [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797):**
+  **Форма вызова [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
@@ -468,9 +468,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_02bca6d5c05d6513).
 
-- [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053)
+- [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
-  **Форма вызова [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053):**
+  **Форма вызова [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203):**
 
   ```lm2
   db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
@@ -482,9 +482,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2525806e8b941f68).
 
-- [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885)
+- [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046)
 
-  **Форма вызова [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885):**
+  **Форма вызова [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046):**
 
   ```lm2
   db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
@@ -496,9 +496,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_51f37cf36ff3fa1f).
 
-- [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059)
+- [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209)
 
-  **Форма вызова [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059):**
+  **Форма вызова [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209):**
 
   ```lm2
   db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
@@ -510,9 +510,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a9e5f631d07221ae).
 
-- [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137)
+- [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133)
 
-  **Форма вызова [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137):**
+  **Форма вызова [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133):**
 
   ```lm2
   db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
@@ -524,11 +524,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5e9bf1dc624607b2).
 
-- [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15743)
+- [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18841)
 
   Установите опцию socket TCP_USER_TIMEOUT.
 
-  **Форма вызова [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15743):**
+  **Форма вызова [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18841):**
 
   ```lm2
   db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -540,11 +540,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fab36c0cf739fdb4).
 
-- [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15576)
+- [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18674)
 
   Установите timeout чтения/записи для блокирующего socket.
 
-  **Форма вызова [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15576):**
+  **Форма вызова [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18674):**
 
   ```lm2
   db\redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -564,9 +564,9 @@
 | `ip`, `port`, `source_addr`, `path`, `fd` | Адрес сервера, локальный адрес или путь Unix-сокета. fd/sockfd передают уже открытый сокет; addrlen задаёт размер структуры адреса. |
 | `options` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 
-- [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690)
+- [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18749)
 
-  **Форма вызова [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690):**
+  **Форма вызова [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18749):**
 
   ```lm2
   db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -578,11 +578,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5f8b85a8c33b2c87).
 
-- [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L14637)
+- [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17902)
 
   Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
 
-  **Форма вызова [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L14637):**
+  **Форма вызова [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17902):**
 
   ```lm2
   db\redis\hiredis\redisConnect(input_ip input_port)
@@ -594,9 +594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0f369f836396b201).
 
-- [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677)
+- [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942)
 
-  **Форма вызова [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677):**
+  **Форма вызова [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942):**
 
   ```lm2
   db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -608,9 +608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8056b9b91dddc767).
 
-- [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684)
+- [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17949)
 
-  **Форма вызова [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684):**
+  **Форма вызова [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17949):**
 
   ```lm2
   db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -622,9 +622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_99d77ffa2485b14b).
 
-- [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201)
+- [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600)
 
-  **Форма вызова [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201):**
+  **Форма вызова [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600):**
 
   ```lm2
   db\redis\hiredis\redisConnectFd(input_fd)
@@ -636,9 +636,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_94582831454d18d9).
 
-- [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643)
+- [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17908)
 
-  **Форма вызова [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643):**
+  **Форма вызова [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17908):**
 
   ```lm2
   db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -650,9 +650,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2df90ea392573b13).
 
-- [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092)
+- [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276)
 
-  **Форма вызова [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092):**
+  **Форма вызова [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276):**
 
   ```lm2
   db\redis\hiredis\redisConnectUnix(input_path)
@@ -664,9 +664,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7eb0d7c9a7b51076).
 
-- [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097)
+- [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281)
 
-  **Форма вызова [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097):**
+  **Форма вызова [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281):**
 
   ```lm2
   db\redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -678,7 +678,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9e08f133778f5b47).
 
-- [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14126)
+- [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20063)
 
   **Фрагмент исходного примера:**
 
@@ -700,7 +700,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis 6+ с RESP3, без обязательных TLS и аутентификации; тестовые key:* будут изменены.
 
-  **Форма вызова [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14126):**
+  **Форма вызова [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20063):**
 
   ```lm2
   db\redis\hiredis\redisConnectWithOptions(input_options)
@@ -712,11 +712,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_56cc03626d7bd5c0).
 
-- [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L15589)
+- [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18822)
 
   Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
 
-  **Форма вызова [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L15589):**
+  **Форма вызова [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18822):**
 
   ```lm2
   db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -728,11 +728,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_881242c51dc4465a).
 
-- [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L15664)
+- [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18787)
 
   Запустите SSL на существующем redisContext.
 
-  **Форма вызова [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L15664):**
+  **Форма вызова [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18787):**
 
   ```lm2
   db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -744,11 +744,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bbf6dab8cef20c5c).
 
-- [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L16693)
+- [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L20211)
 
   Восстановите данный context, используя сохраненную информацию.
 
-  **Форма вызова [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L16693):**
+  **Форма вызова [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L20211):**
 
   ```lm2
   db\redis\hiredis\redisReconnect(input_c)
@@ -769,9 +769,9 @@
 | `timeout`, `options` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 | `error`, `cacert_filename`, `capath`, `cert_filename`, `private_key_filename`, `server_name` | Файлы доверенных сертификатов, сертификат и ключ клиента, проверяемое имя сервера; error принимает диагностический код настройки TLS. |
 
-- [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543)
+- [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L18593)
 
-  **Форма вызова [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543):**
+  **Форма вызова [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L18593):**
 
   ```lm2
   db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -783,9 +783,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2d3ce92b3f6ff183).
 
-- [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525)
+- [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575)
 
-  **Форма вызова [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525):**
+  **Форма вызова [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575):**
 
   ```lm2
   db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -797,9 +797,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_755dc136337c847d).
 
-- [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557)
+- [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
-  **Форма вызова [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557):**
+  **Форма вызова [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607):**
 
   ```lm2
   db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -811,11 +811,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c80eaa03ef3b2bda).
 
-- [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L14570)
+- [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17772)
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL.
 
-  **Форма вызова [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L14570):**
+  **Форма вызова [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17772):**
 
   ```lm2
   db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -827,11 +827,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_128bca8e69906960).
 
-- [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L15783)
+- [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18881)
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL. Это более расширяемая версия redisCreateSSLContext().
 
-  **Форма вызова [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L15783):**
+  **Форма вызова [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18881):**
 
   ```lm2
   db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -843,11 +843,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45a93c32c3d73347).
 
-- [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L16759)
+- [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L20295)
 
   Освободите ранее созданный context OpenSSL.
 
-  **Форма вызова [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L16759):**
+  **Форма вызова [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L20295):**
 
   ```lm2
   db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -859,11 +859,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fbc98851836ec6dd).
 
-- [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L16172)
+- [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19479)
 
   Вспомогательная function для инициализации библиотеки OpenSSL.
 
-  **Форма вызова [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L16172):**
+  **Форма вызова [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19479):**
 
   ```lm2
   db\redis\hiredis\redisInitOpenSSL()
@@ -875,11 +875,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5b6ff81e5e32a64c).
 
-- [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L14212)
+- [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L19681)
 
   Возвращает сообщение об ошибке, соответствующее указанному error code.
 
-  **Форма вызова [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L14212):**
+  **Форма вызова [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L19681):**
 
   ```lm2
   db\redis\hiredis\redisSSLContextGetError(input_error)
@@ -891,9 +891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_568167b3f322b8d6).
 
-- [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327)
+- [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730)
 
-  **Форма вызова [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327):**
+  **Форма вызова [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730):**
 
   ```lm2
   db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -905,9 +905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d8ac9ee770ed0bec).
 
-- [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334)
+- [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737)
 
-  **Форма вызова [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334):**
+  **Форма вызова [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737):**
 
   ```lm2
   db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -939,9 +939,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_17e4234e0279bd7a).
 
-- [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623)
+- [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708)
 
-  **Форма вызова [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623):**
+  **Форма вызова [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708):**
 
   ```lm2
   db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -953,11 +953,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_61a4b4b1d14d8b7a).
 
-- [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15509)
+- [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
   Запишите отформатированную команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
-  **Форма вызова [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15509):**
+  **Форма вызова [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18623):**
 
   ```lm2
   db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -997,9 +997,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b1ee0ce1c286c18).
 
-- [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413)
+- [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475)
 
-  **Форма вызова [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413):**
+  **Форма вызова [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475):**
 
   ```lm2
   db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1011,9 +1011,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a431c12dac94a1fb).
 
-- [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373)
+- [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435)
 
-  **Форма вызова [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373):**
+  **Форма вызова [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435):**
 
   ```lm2
   db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -1053,7 +1053,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_180454d543fad9c2).
 
-- [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15638)
+- [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18723)
 
   **Фрагмент исходного примера:**
 
@@ -1075,7 +1075,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-  **Форма вызова [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15638):**
+  **Форма вызова [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18723):**
 
   ```lm2
   db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1095,11 +1095,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2d3cb82f2fc80432).
 
-- [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15935)
+- [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
   Отформатируйте команду в соответствии с протоколом Redis. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
-  **Форма вызова [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15935):**
+  **Форма вызова [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18915):**
 
   ```lm2
   db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -1111,11 +1111,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b605fa0d5546549d).
 
-- [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15844)
+- [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18991)
 
   Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
-  **Форма вызова [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15844):**
+  **Форма вызова [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18991):**
 
   ```lm2
   db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -1127,9 +1127,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4a84191e1a0e863d).
 
-- [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782)
+- [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043)
 
-  **Форма вызова [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782):**
+  **Форма вызова [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043):**
 
   ```lm2
   db\redis\hiredis\redisFreeCommand(input_cmd)
@@ -1141,9 +1141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2f2e9b9f58f0ccdd).
 
-- [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221)
+- [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357)
 
-  **Форма вызова [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221):**
+  **Форма вызова [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357):**
 
   ```lm2
   db\redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -1155,11 +1155,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4b805eb7ae50ca2a).
 
-- [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L15476)
+- [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18638)
 
   Запишите команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
-  **Форма вызова [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L15476):**
+  **Форма вызова [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18638):**
 
   ```lm2
   db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -1171,11 +1171,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dbfbe2817adb86ab).
 
-- [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L15393)
+- [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L18455)
 
   Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
 
-  **Форма вызова [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L15393):**
+  **Форма вызова [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L18455):**
 
   ```lm2
   db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -1187,11 +1187,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22af62533c2900ae).
 
-- [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L15493)
+- [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18655)
 
   Отправьте команду Redis. В context блокировки это идентично вызову redisAppendCommand, за которым следует redisGetReply. function вернет NULL, если при выполнении запроса произошла ошибка, в противном случае она вернет ответ. В неблокирующем context это идентично вызову redisAppendCommand и всегда возвращает NULL.
 
-  **Форма вызова [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L15493):**
+  **Форма вызова [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18655):**
 
   ```lm2
   db\redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -1203,11 +1203,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7574b3cb7b6069d2).
 
-- [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L15916)
+- [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18896)
 
   function форматирования команды согласно протоколу.
 
-  **Форма вызова [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L15916):**
+  **Форма вызова [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18896):**
 
   ```lm2
   db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -1229,11 +1229,11 @@
 ```lm2
 Examples:
     usage:
-        @c.sds: target
+        @db\redis\hiredis\sds: target
         int: argc
-        c.lmx_databases_hiredis_readonly_char_5cf187b9a7: argv
-        c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
-        return: c.lmx_databases_hiredis_long_long_ab8c7467e7
+        const_char_ptr_ptr: argv
+        const_size_t_ptr: argvlen
+        return: longlong
         run:
             return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
 ```
@@ -1259,7 +1259,7 @@ Examples:
 | --- | --- |
 | Read the bytes produced in target. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[42, 49, 13, 10, 36, 52, 13, 10, 80, 73, 78, 71, 13, 10]` |
 
-[Пример LMX](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L64) · [Проверка LMX](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L86)
+[Пример LMX](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L65) · [Проверка LMX](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L87)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1274,9 +1274,9 @@ RESP-парсер принимает порции байтов и собирае
 | --- | --- |
 | `len`, `input`, `base`, `out`, `outcome`, `s`, `start`, `end` | Разбираемый диапазон текста, основание счисления и место результата. out/outcome возвращают значение и сведения о ходе преобразования; start/end задают границы диапазона. |
 
-- [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122)
+- [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L19397)
 
-  **Форма вызова [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122):**
+  **Форма вызова [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L19397):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
@@ -1288,11 +1288,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_40b401407505a808).
 
-- [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L16093)
+- [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-  **Форма вызова [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L16093):**
+  **Форма вызова [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L19413):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
@@ -1304,9 +1304,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1d9bc786dd3ccf3f).
 
-- [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136)
+- [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442)
 
-  **Форма вызова [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136):**
+  **Форма вызова [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
@@ -1318,11 +1318,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1f91e9b907ca0bc7).
 
-- [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L16108)
+- [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L19428)
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-  **Форма вызова [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L16108):**
+  **Форма вызова [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L19428):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
@@ -1334,9 +1334,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_51d67e7a15bf968f).
 
-- [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029)
+- [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335)
 
-  **Форма вызова [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029):**
+  **Форма вызова [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
@@ -1348,9 +1348,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c414a583cbf0fbd3).
 
-- [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966)
+- [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L19272)
 
-  **Форма вызова [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966):**
+  **Форма вызова [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L19272):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
@@ -1362,9 +1362,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_486ca6eb613bbb8b).
 
-- [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045)
+- [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351)
 
-  **Форма вызова [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045):**
+  **Форма вызова [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
@@ -1376,11 +1376,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44a0be4da138442c).
 
-- [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L15983)
+- [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L19289)
 
   Упрощенный API; в случае ошибки результатом будет 0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
-  **Форма вызова [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L15983):**
+  **Форма вызова [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L19289):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
@@ -1392,9 +1392,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_155d64650e0de4f0).
 
-- [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584)
+- [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835)
 
-  **Форма вызова [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584):**
+  **Форма вызова [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -1406,11 +1406,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2ad69eaf16e0f6e6).
 
-- [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L16146)
+- [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L19470)
 
   раздел: разбор
 
-  **Форма вызова [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L16146):**
+  **Форма вызова [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L19470):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_options_default()
@@ -1422,9 +1422,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_47c6178c8c2bca40).
 
-- [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061)
+- [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367)
 
-  **Форма вызова [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061):**
+  **Форма вызова [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
@@ -1436,9 +1436,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d416b928c9cdea1d).
 
-- [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998)
+- [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L19304)
 
-  **Форма вызова [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998):**
+  **Форма вызова [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L19304):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
@@ -1450,9 +1450,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_184dd47bcb413711).
 
-- [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077)
+- [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383)
 
-  **Форма вызова [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077):**
+  **Форма вызова [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
@@ -1464,9 +1464,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_014edf9043f2ce65).
 
-- [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013)
+- [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319)
 
-  **Форма вызова [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013):**
+  **Форма вызова [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
@@ -1485,9 +1485,9 @@ RESP-парсер принимает порции байтов и собирае
 | `r` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `buf`, `len`, `reply`, `fn` | Порция входных байтов с длиной; reply принимает сформированный ответ. fn задаёт фабрику объектов ответа, bufcap ограничивает доступный буфер. |
 
-- [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186)
+- [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L19493)
 
-  **Форма вызова [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186):**
+  **Форма вызова [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L19493):**
 
   ```lm2
   db\redis\hiredis\redisReaderCreate()
@@ -1499,11 +1499,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_24f2ad1183e3ec27).
 
-- [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L16749)
+- [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L20285)
 
   Публичный API для анализатора протокола.
 
-  **Форма вызова [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L16749):**
+  **Форма вызова [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L20285):**
 
   ```lm2
   db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -1515,9 +1515,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b43120338b695dd9).
 
-- [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757)
+- [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855)
 
-  **Форма вызова [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757):**
+  **Форма вызова [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855):**
 
   ```lm2
   db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -1529,9 +1529,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c5165d3c00919540).
 
-- [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738)
+- [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274)
 
-  **Форма вызова [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738):**
+  **Форма вызова [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274):**
 
   ```lm2
   db\redis\hiredis\redisReaderFree(input_r)
@@ -1543,9 +1543,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4d82c0eef00b0154).
 
-- [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769)
+- [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
-  **Форма вызова [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769):**
+  **Форма вызова [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867):**
 
   ```lm2
   db\redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -1565,7 +1565,7 @@ RESP-парсер принимает порции байтов и собирае
 | `privdata`, `data`, `userdata`, `arg`, `watcher`, `el` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 | `reply`, `buf`, `bufcap` | Порция входных байтов с длиной; reply принимает сформированный ответ. fn задаёт фабрику объектов ответа, bufcap ограничивает доступный буфер. |
 
-- [`db\redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L16471)
+- [`db\redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19968)
 
   function освобождения object ответа Hiredis возвращается по умолчанию.
 
@@ -1589,7 +1589,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-  **Форма вызова [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L16471):**
+  **Форма вызова [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19968):**
 
   ```lm2
   db\redis\hiredis\freeReplyObject(input_reply)
@@ -1601,9 +1601,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_622ed1acc07f52ac).
 
-- [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244)
+- [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741)
 
-  **Форма вызова [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244):**
+  **Форма вызова [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741):**
 
   ```lm2
   db\redis\hiredis\redisAeAddRead(input_privdata)
@@ -1615,9 +1615,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7662d148aeb4ac9f).
 
-- [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259)
+- [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L19756)
 
-  **Форма вызова [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259):**
+  **Форма вызова [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L19756):**
 
   ```lm2
   db\redis\hiredis\redisAeDelRead(input_privdata)
@@ -1629,9 +1629,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ab61925b09a6219d).
 
-- [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152)
+- [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234)
 
-  **Форма вызова [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152):**
+  **Форма вызова [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234):**
 
   ```lm2
   db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
@@ -1643,11 +1643,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7475fa512fa446ec).
 
-- [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L16626)
+- [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L20162)
 
   Обрабатывать события чтения/записи.
 
-  **Форма вызова [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L16626):**
+  **Форма вызова [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L20162):**
 
   ```lm2
   db\redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -1659,9 +1659,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3ec6cf1138b5bda5).
 
-- [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641)
+- [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177)
 
-  **Форма вызова [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641):**
+  **Форма вызова [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177):**
 
   ```lm2
   db\redis\hiredis\redisAsyncRead(input_ac)
@@ -1673,11 +1673,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e069a9fa84543ce1).
 
-- [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L16676)
+- [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L20194)
 
   Используйте эту function для обработки события чтения дескриптора. Он попытается прочитать несколько byte из socket и передать их анализатору ответа.
 
-  **Форма вызова [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L16676):**
+  **Форма вызова [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L20194):**
 
   ```lm2
   db\redis\hiredis\redisBufferRead(input_c)
@@ -1689,11 +1689,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0105c75108213bcd).
 
-- [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L15717)
+- [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18802)
 
   В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
 
-  **Форма вызова [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L15717):**
+  **Форма вызова [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18802):**
 
   ```lm2
   db\redis\hiredis\redisGetReply(input_c input_reply)
@@ -1705,11 +1705,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f7ac7d2f306ce3e6).
 
-- [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L15724)
+- [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
   Получите ответ от нашего читателя или укажите ошибку в context.
 
-  **Форма вызова [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L15724):**
+  **Форма вызова [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18809):**
 
   ```lm2
   db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -1721,9 +1721,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fa0c23fefdb1d5e7).
 
-- [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269)
+- [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766)
 
-  **Форма вызова [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269):**
+  **Форма вызова [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766):**
 
   ```lm2
   db\redis\hiredis\redisIvykisAddRead(input_privdata)
@@ -1735,9 +1735,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6d2b8c8fc8f22c10).
 
-- [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284)
+- [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L19781)
 
-  **Форма вызова [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284):**
+  **Форма вызова [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L19781):**
 
   ```lm2
   db\redis\hiredis\redisIvykisDelRead(input_privdata)
@@ -1749,9 +1749,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f15ba7c54ba3f3dd).
 
-- [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203)
+- [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700)
 
-  **Форма вызова [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203):**
+  **Форма вызова [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700):**
 
   ```lm2
   db\redis\hiredis\redisIvykisReadEvent(input_arg)
@@ -1763,9 +1763,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dc3a8b21b9b1293c).
 
-- [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294)
+- [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L19791)
 
-  **Форма вызова [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294):**
+  **Форма вызова [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L19791):**
 
   ```lm2
   db\redis\hiredis\redisLibevAddRead(input_privdata)
@@ -1777,9 +1777,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_02a4049c28ffb981).
 
-- [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309)
+- [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806)
 
-  **Форма вызова [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309):**
+  **Форма вызова [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806):**
 
   ```lm2
   db\redis\hiredis\redisLibevDelRead(input_privdata)
@@ -1791,9 +1791,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc3a4bc04700f739).
 
-- [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469)
+- [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18079)
 
-  **Форма вызова [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469):**
+  **Форма вызова [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18079):**
 
   ```lm2
   db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
@@ -1805,9 +1805,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8556d3d5c1bc4691).
 
-- [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324)
+- [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821)
 
-  **Форма вызова [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324):**
+  **Форма вызова [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821):**
 
   ```lm2
   db\redis\hiredis\redisLibeventAddRead(input_privdata)
@@ -1819,9 +1819,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5c09ff19cea7bfc0).
 
-- [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339)
+- [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19836)
 
-  **Форма вызова [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339):**
+  **Форма вызова [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19836):**
 
   ```lm2
   db\redis\hiredis\redisLibeventDelRead(input_privdata)
@@ -1833,9 +1833,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bfd091d35727bf0c).
 
-- [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349)
+- [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846)
 
-  **Форма вызова [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349):**
+  **Форма вызова [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846):**
 
   ```lm2
   db\redis\hiredis\redisLibhvAddRead(input_privdata)
@@ -1847,9 +1847,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0fa11ede812434e4).
 
-- [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364)
+- [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19861)
 
-  **Форма вызова [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364):**
+  **Форма вызова [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19861):**
 
   ```lm2
   db\redis\hiredis\redisLibhvDelRead(input_privdata)
@@ -1861,9 +1861,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7422f34038b6941d).
 
-- [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479)
+- [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976)
 
-  **Форма вызова [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479):**
+  **Форма вызова [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
@@ -1875,9 +1875,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_39983d8dd78b434c).
 
-- [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494)
+- [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19991)
 
-  **Форма вызова [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494):**
+  **Форма вызова [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19991):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
@@ -1889,9 +1889,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc13878078c43c12).
 
-- [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374)
+- [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871)
 
-  **Форма вызова [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374):**
+  **Форма вызова [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871):**
 
   ```lm2
   db\redis\hiredis\redisLibuvAddRead(input_privdata)
@@ -1903,9 +1903,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_11147d9c163b7a08).
 
-- [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389)
+- [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19886)
 
-  **Форма вызова [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389):**
+  **Форма вызова [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19886):**
 
   ```lm2
   db\redis\hiredis\redisLibuvDelRead(input_privdata)
@@ -1917,9 +1917,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_19d5e8b55e0611ec).
 
-- [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399)
+- [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896)
 
-  **Форма вызова [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399):**
+  **Форма вызова [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAddRead(input_privdata)
@@ -1931,9 +1931,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_93e33681b3af9750).
 
-- [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414)
+- [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19911)
 
-  **Форма вызова [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414):**
+  **Форма вызова [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19911):**
 
   ```lm2
   db\redis\hiredis\redisMacOSDelRead(input_privdata)
@@ -1945,9 +1945,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c0622d992e302e6d).
 
-- [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424)
+- [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921)
 
-  **Форма вызова [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424):**
+  **Форма вызова [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921):**
 
   ```lm2
   db\redis\hiredis\redisModuleAddRead(input_privdata)
@@ -1959,9 +1959,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ad03d3962b1d439).
 
-- [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439)
+- [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19936)
 
-  **Форма вызова [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439):**
+  **Форма вызова [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19936):**
 
   ```lm2
   db\redis\hiredis\redisModuleDelRead(input_privdata)
@@ -1973,9 +1973,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_058c456774b376fc).
 
-- [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007)
+- [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061)
 
-  **Форма вызова [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007):**
+  **Форма вызова [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061):**
 
   ```lm2
   db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
@@ -1987,9 +1987,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6a2392adc836261a).
 
-- [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678)
+- [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18737)
 
-  **Форма вызова [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678):**
+  **Форма вызова [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18737):**
 
   ```lm2
   db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -2001,9 +2001,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_596f8725306fd670).
 
-- [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216)
+- [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713)
 
-  **Форма вызова [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216):**
+  **Форма вызова [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713):**
 
   ```lm2
   db\redis\hiredis\redisPollAddRead(input_data)
@@ -2015,9 +2015,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_43dd209abb78b890).
 
-- [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231)
+- [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L19728)
 
-  **Форма вызова [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231):**
+  **Форма вызова [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L19728):**
 
   ```lm2
   db\redis\hiredis\redisPollDelRead(input_data)
@@ -2029,9 +2029,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9a7aa526e2cc8594).
 
-- [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022)
+- [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525)
 
-  **Форма вызова [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022):**
+  **Форма вызова [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525):**
 
   ```lm2
   db\redis\hiredis\redis_source_add_read(input_data)
@@ -2043,9 +2043,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e21ced71d3f77542).
 
-- [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037)
+- [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540)
 
-  **Форма вызова [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037):**
+  **Форма вызова [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540):**
 
   ```lm2
   db\redis\hiredis\redis_source_del_read(input_data)
@@ -2068,9 +2068,9 @@ RESP-парсер принимает порции байтов и собирае
 | `timeout`, `tv`, `events`, `revents` | Настройки соединения и ожидания. tv/timeout используют предусмотренную API структуру времени, interval_ms — миллисекунды, usec — микросекунды; маски событий выбирают чтение/запись. |
 | `privdata`, `data`, `userdata`, `fn`, `arg`, `watcher`, `el`, `base` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 
-- [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768)
+- [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L20323)
 
-  **Форма вызова [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768):**
+  **Форма вызова [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L20323):**
 
   ```lm2
   db\redis\hiredis\on_handle_close(input_handle)
@@ -2082,9 +2082,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7fd1700a46455e14).
 
-- [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160)
+- [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242)
 
-  **Форма вызова [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160):**
+  **Форма вызова [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242):**
 
   ```lm2
   db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
@@ -2096,11 +2096,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5638c67dfc8c135e).
 
-- [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L16620)
+- [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L20156)
 
   Освободите асинхронный context. Когда эта function вызывается из callback, управление необходимо вернуть в redisProcessCallbacks() перед фактическим освобождением. Для этого в context устанавливается flag, который подхватывается function redisProcessCallbacks(). В противном случае context немедленно освобождается.
 
-  **Форма вызова [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L16620):**
+  **Форма вызова [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L20156):**
 
   ```lm2
   db\redis\hiredis\redisAsyncFree(input_ac)
@@ -2112,9 +2112,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_90ab66d82a8938c0).
 
-- [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636)
+- [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172)
 
-  **Форма вызова [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636):**
+  **Форма вызова [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172):**
 
   ```lm2
   db\redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -2126,9 +2126,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d0b3b4254736f724).
 
-- [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355)
+- [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18417)
 
-  **Форма вызова [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355):**
+  **Форма вызова [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18417):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2140,9 +2140,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a64d0373cb5c13d2).
 
-- [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646)
+- [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182)
 
-  **Форма вызова [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646):**
+  **Форма вызова [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182):**
 
   ```lm2
   db\redis\hiredis\redisAsyncWrite(input_ac)
@@ -2154,9 +2154,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a69c5aa3d3c638dc).
 
-- [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208)
+- [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L19705)
 
-  **Форма вызова [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208):**
+  **Форма вызова [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L19705):**
 
   ```lm2
   db\redis\hiredis\redisIvykisWriteEvent(input_arg)
@@ -2168,9 +2168,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_930d0977ca12c002).
 
-- [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475)
+- [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085)
 
-  **Форма вызова [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475):**
+  **Форма вызова [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085):**
 
   ```lm2
   db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
@@ -2182,9 +2182,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cd6cf4616ddb9db4).
 
-- [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329)
+- [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19826)
 
-  **Форма вызова [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329):**
+  **Форма вызова [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19826):**
 
   ```lm2
   db\redis\hiredis\redisLibeventAddWrite(input_privdata)
@@ -2196,9 +2196,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_af62d21f7f06c418).
 
-- [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281)
+- [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523)
 
-  **Форма вызова [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281):**
+  **Форма вызова [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523):**
 
   ```lm2
   db\redis\hiredis\redisLibeventAttach(input_ac input_base)
@@ -2210,9 +2210,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c6e4e6e5477893e9).
 
-- [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334)
+- [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19831)
 
-  **Форма вызова [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334):**
+  **Форма вызова [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19831):**
 
   ```lm2
   db\redis\hiredis\redisLibeventCleanup(input_privdata)
@@ -2224,9 +2224,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c42ca7051f0207bf).
 
-- [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344)
+- [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841)
 
-  **Форма вызова [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344):**
+  **Форма вызова [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841):**
 
   ```lm2
   db\redis\hiredis\redisLibeventDelWrite(input_privdata)
@@ -2238,9 +2238,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_acc6f5d049aaac6a).
 
-- [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720)
+- [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20256)
 
-  **Форма вызова [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720):**
+  **Форма вызова [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20256):**
 
   ```lm2
   db\redis\hiredis\redisLibeventDestroy(input_e)
@@ -2252,9 +2252,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7ee98ea449cf96e8).
 
-- [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441)
+- [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036)
 
-  **Форма вызова [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441):**
+  **Форма вызова [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036):**
 
   ```lm2
   db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
@@ -2266,9 +2266,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6831c51d87ce20ec).
 
-- [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082)
+- [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L18146)
 
-  **Форма вызова [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082):**
+  **Форма вызова [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L18146):**
 
   ```lm2
   db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
@@ -2280,9 +2280,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f5c3504e33072eee).
 
-- [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556)
+- [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092)
 
-  **Форма вызова [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556):**
+  **Форма вызова [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092):**
 
   ```lm2
   db\redis\hiredis\redisLibhvHandleEvents(input_io)
@@ -2294,9 +2294,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a68bcc66ed08af3e).
 
-- [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484)
+- [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19981)
 
-  **Форма вызова [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484):**
+  **Форма вызова [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19981):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
@@ -2308,9 +2308,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_757142c2eface892).
 
-- [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293)
+- [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535)
 
-  **Форма вызова [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293):**
+  **Форма вызова [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
@@ -2322,9 +2322,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0213ccb5fa33199a).
 
-- [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489)
+- [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19986)
 
-  **Форма вызова [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489):**
+  **Форма вызова [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19986):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
@@ -2336,9 +2336,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a7ce0a505eccb1aa).
 
-- [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499)
+- [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996)
 
-  **Форма вызова [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499):**
+  **Форма вызова [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
@@ -2350,9 +2350,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bf028fa7dbefae66).
 
-- [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729)
+- [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20265)
 
-  **Форма вызова [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729):**
+  **Форма вызова [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20265):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventDestroy(input_e)
@@ -2364,9 +2364,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3eee01950962774b).
 
-- [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813)
+- [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946)
 
-  **Форма вызова [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813):**
+  **Форма вызова [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
@@ -2378,9 +2378,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_47223b057b754518).
 
-- [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874)
+- [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L19035)
 
-  **Форма вызова [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874):**
+  **Форма вызова [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L19035):**
 
   ```lm2
   db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
@@ -2392,9 +2392,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_afd9b90c2c11f934).
 
-- [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458)
+- [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636)
 
-  **Форма вызова [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458):**
+  **Форма вызова [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
@@ -2406,9 +2406,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ba029d60e4b996f1).
 
-- [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014)
+- [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18068)
 
-  **Форма вызова [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014):**
+  **Форма вызова [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18068):**
 
   ```lm2
   db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
@@ -2420,9 +2420,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1bceb9a0ad00e5ed).
 
-- [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221)
+- [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718)
 
-  **Форма вызова [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221):**
+  **Форма вызова [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718):**
 
   ```lm2
   db\redis\hiredis\redisPollAddWrite(input_data)
@@ -2434,7 +2434,7 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b8ee4f1a9f53c0f8).
 
-- [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L16591)
+- [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L20127)
 
   **Фрагмент исходного примера:**
 
@@ -2456,7 +2456,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Форма вызова [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L16591):**
+  **Форма вызова [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L20127):**
 
   ```lm2
   db\redis\hiredis\redisPollAttach(input_ac)
@@ -2468,9 +2468,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_da040babca26d447).
 
-- [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226)
+- [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723)
 
-  **Форма вызова [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226):**
+  **Форма вызова [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723):**
 
   ```lm2
   db\redis\hiredis\redisPollCleanup(input_data)
@@ -2482,9 +2482,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e473b63e32f63b44).
 
-- [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236)
+- [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19733)
 
-  **Форма вызова [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236):**
+  **Форма вызова [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19733):**
 
   ```lm2
   db\redis\hiredis\redisPollDelWrite(input_data)
@@ -2496,9 +2496,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b4470f35adac0394).
 
-- [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163)
+- [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461)
 
-  **Форма вызова [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163):**
+  **Форма вызова [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461):**
 
   ```lm2
   db\redis\hiredis\redisPollGetNow()
@@ -2510,9 +2510,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_747b5fe698787578).
 
-- [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025)
+- [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175)
 
-  **Форма вызова [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025):**
+  **Форма вызова [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175):**
 
   ```lm2
   db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
@@ -2524,7 +2524,7 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2bfe5df84cc577d6).
 
-- [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L15319)
+- [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L18381)
 
   Опрос io, обработка любых ожидающих callback. argument timeout может быть положительным для ожидания максимального заданного времени для IO, нулевым для опроса или отрицательным для бесконечного ожидания.
 
@@ -2544,7 +2544,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Форма вызова [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L15319):**
+  **Форма вызова [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L18381):**
 
   ```lm2
   db\redis\hiredis\redisPollTick(input_ac input_timeout)
@@ -2556,9 +2556,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84c7c7d74a5b2376).
 
-- [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191)
+- [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314)
 
-  **Форма вызова [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191):**
+  **Форма вызова [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314):**
 
   ```lm2
   db\redis\hiredis\redisPollTimevalToDouble(input_tv)
@@ -2570,11 +2570,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8e22746b40b4a3f1).
 
-- [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15651)
+- [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18774)
 
   Установите предоставленный пользователем RESP3 PUSH handler и верните любой старый набор.
 
-  **Форма вызова [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15651):**
+  **Форма вызова [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18774):**
 
   ```lm2
   db\redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -2586,9 +2586,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_689f3fd55904c3b9).
 
-- [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772)
+- [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022)
 
-  **Форма вызова [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772):**
+  **Форма вызова [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022):**
 
   ```lm2
   db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -2613,11 +2613,11 @@ RESP-парсер принимает порции байтов и собирае
 | `argc`, `argv`, `sep`, `seplen`, `count`, `tokens`, `start`, `end` | Аргументы объединения и разделитель с длиной; split возвращает tokens/count. start/end выбирают диапазон, from/to задают таблицу замены символов. |
 | `fmt`, `varargs`, `ap`, `value` | Формат и значения для добавления форматированного текста либо число для преобразования в SDS. |
 
-- [`db\redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L14243)
+- [`db\redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L20379)
 
   Возвращает pointer фактического выделения SDS (обычно на string SDS ссылается начало строкового buffer).
 
-  **Форма вызова [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L14243):**
+  **Форма вызова [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L20379):**
 
   ```lm2
   db\redis\hiredis\sdsAllocPtr(input_s)
@@ -2629,11 +2629,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5ea7d1363dddcc81).
 
-- [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L14254)
+- [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L20390)
 
   Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
 
-  **Форма вызова [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L14254):**
+  **Форма вызова [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L20390):**
 
   ```lm2
   db\redis\hiredis\sdsAllocSize(input_s)
@@ -2645,11 +2645,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c372b436a49df255).
 
-- [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L14930)
+- [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L19186)
 
   Увеличьте длину sds и уменьшите левое свободное пространство в конце string в соответствии с 'incr'. Также установите нулевой термин в новом конце string.
 
-  **Форма вызова [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L14930):**
+  **Форма вызова [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L19186):**
 
   ```lm2
   db\redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -2661,11 +2661,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d65909a53c2109f9).
 
-- [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L14943)
+- [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L19217)
 
   function низкого уровня, доступные пользователю API
 
-  **Форма вызова [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L14943):**
+  **Форма вызова [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L19217):**
 
   ```lm2
   db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -2677,11 +2677,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_625857ea8da979dd).
 
-- [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L14232)
+- [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L20368)
 
   Перераспределите string sds, чтобы в конце не было свободного места. Содержащаяся string остается неизменной, но следующие операции конкатенации потребуют перераспределения.
 
-  **Форма вызова [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L14232):**
+  **Форма вызова [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L20368):**
 
   ```lm2
   db\redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -2693,9 +2693,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0e8553d2517efa63).
 
-- [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994)
+- [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048)
 
-  **Форма вызова [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994):**
+  **Форма вызова [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048):**
 
   ```lm2
   db\redis\hiredis\sdsTest(input_argc input_argv)
@@ -2707,9 +2707,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3140008981a5ca51).
 
-- [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462)
+- [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959)
 
-  **Форма вызова [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462):**
+  **Форма вызова [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959):**
 
   ```lm2
   db\redis\hiredis\sds_free(input_ptr)
@@ -2721,11 +2721,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cff81671f128a4bf).
 
-- [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L16811)
+- [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L20455)
 
   Экспортируйте allocator, используемый SDS, в программу, используя SDS. Иногда программа SDS, с которой связана ссылка, может использовать другой набор allocator, но может захотеть выделить или освободить вещи, которые SDS соответственно освободит или выделит.
 
-  **Форма вызова [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L16811):**
+  **Форма вызова [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L20455):**
 
   ```lm2
   db\redis\hiredis\sds_malloc(input_size)
@@ -2737,9 +2737,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1195bd3f70855df0).
 
-- [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100)
+- [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164)
 
-  **Форма вызова [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100):**
+  **Форма вызова [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164):**
 
   ```lm2
   db\redis\hiredis\sds_realloc(input_ptr input_size)
@@ -2751,11 +2751,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d5f2eea9b536de88).
 
-- [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L14162)
+- [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L17346)
 
   sdsalloc() = sdsavail() + sdslen()
 
-  **Форма вызова [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L14162):**
+  **Форма вызова [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L17346):**
 
   ```lm2
   db\redis\hiredis\sdsalloc(input_s)
@@ -2767,9 +2767,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a07f1f7b78e3037c).
 
-- [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167)
+- [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351)
 
-  **Форма вызова [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167):**
+  **Форма вызова [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351):**
 
   ```lm2
   db\redis\hiredis\sdsavail(input_s)
@@ -2781,11 +2781,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6f092252bab7e64b).
 
-- [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L14798)
+- [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L19072)
 
   Добавьте указанную string C с нулевым термином к string sds 's'.
 
-  **Форма вызова [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L14798):**
+  **Форма вызова [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L19072):**
 
   ```lm2
   db\redis\hiredis\sdscat(input_s input_t)
@@ -2805,11 +2805,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ea1817eabf280a90).
 
-- [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L14899)
+- [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
   Добавьте указанную двоичную string, на которую указывает 't' byte 'len', в конец указанной string SDS 's'.
 
-  **Форма вызова [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L14899):**
+  **Форма вызова [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L19173):**
 
   ```lm2
   db\redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -2829,11 +2829,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22804c7b2d8d47ab).
 
-- [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L14855)
+- [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L19114)
 
   Добавьте к string sds "s" экранированное строковое представление, в котором все непечатаемые символы (проверенные с помощью isprint()) преобразуются в escape-символы в форме "\n\r\a...." или "\x<hex-number>".
 
-  **Форма вызова [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L14855):**
+  **Форма вызова [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L19114):**
 
   ```lm2
   db\redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -2845,11 +2845,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_15a8ebc275173bed).
 
-- [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L14883)
+- [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L19157)
 
   Добавьте указанный SDS 't' к существующему SDS 's'.
 
-  **Форма вызова [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L14883):**
+  **Форма вызова [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L19157):**
 
   ```lm2
   db\redis\hiredis\sdscatsds(input_s input_t)
@@ -2861,11 +2861,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1219456f18aa2970).
 
-- [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L14839)
+- [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L19144)
 
   Похож на sdscatprintf(), но получает va_list вместо вариативного значения.
 
-  **Форма вызова [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L14839):**
+  **Форма вызова [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L19144):**
 
   ```lm2
   db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -2877,11 +2877,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_36effcd5d7e6769b).
 
-- [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L14265)
+- [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L20401)
 
   Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
 
-  **Форма вызова [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L14265):**
+  **Форма вызова [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L20401):**
 
   ```lm2
   db\redis\hiredis\sdsclear(input_s)
@@ -2893,7 +2893,7 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_904e39db26b10c4f).
 
-- [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L14142)
+- [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L17326)
 
   Сравните две string SDS s1 и s2 с помощью memcmp().
 
@@ -2903,7 +2903,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Если две string имеют один и тот же префикс, но одна из двух содержит дополнительные символы, считается, что более длинная string больше, чем меньшая.
 
-  **Форма вызова [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L14142):**
+  **Форма вызова [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L17326):**
 
   ```lm2
   db\redis\hiredis\sdscmp(input_s1 input_s2)
@@ -2915,11 +2915,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eb5f7451e448fa2e).
 
-- [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L14806)
+- [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L19080)
 
   Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
 
-  **Форма вызова [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L14806):**
+  **Форма вызова [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L19080):**
 
   ```lm2
   db\redis\hiredis\sdscpy(input_s input_t)
@@ -2931,11 +2931,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b4ce178c3dd22948).
 
-- [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L14870)
+- [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L19129)
 
   Деструктивно измените string sds 's', чтобы она содержала указанную двоичную безопасную string, указанную 't', длиной 'len' byte.
 
-  **Форма вызова [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L14870):**
+  **Форма вызова [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L19129):**
 
   ```lm2
   db\redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -2947,11 +2947,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_208fff52ff97d2c0).
 
-- [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L14152)
+- [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L17336)
 
   Дублируйте string SDS.
 
-  **Форма вызова [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L14152):**
+  **Форма вызова [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L17336):**
 
   ```lm2
   db\redis\hiredis\sdsdup(input_s)
@@ -2963,11 +2963,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2573fd0ba47db05c).
 
-- [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L16155)
+- [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L19502)
 
   Создайте пустую (нулевой длины) string SDS. Даже в этом случае string всегда содержит неявный нулевой термин.
 
-  **Форма вызова [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L16155):**
+  **Форма вызова [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L19502):**
 
   ```lm2
   db\redis\hiredis\sdsempty()
@@ -2979,11 +2979,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_71b9a254666d4ec2).
 
-- [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L14271)
+- [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L20407)
 
   Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
 
-  **Форма вызова [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L14271):**
+  **Форма вызова [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L20407):**
 
   ```lm2
   db\redis\hiredis\sdsfree(input_s)
@@ -2995,11 +2995,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_571e7a3d75625160).
 
-- [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L15825)
+- [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18972)
 
   Освободите результат, возвращаемый функцией sdssplitlen(), или ничего не делайте, если 'tokens' равен NULL.
 
-  **Форма вызова [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L15825):**
+  **Форма вызова [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18972):**
 
   ```lm2
   db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -3011,11 +3011,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6070977ddb5dcee7).
 
-- [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L14063)
+- [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L17619)
 
   Создайте string sds из длинного значения. Это намного быстрее, чем:
 
-  **Форма вызова [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L14063):**
+  **Форма вызова [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L17619):**
 
   ```lm2
   db\redis\hiredis\sdsfromlonglong(input_value)
@@ -3027,11 +3027,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7bc95fdc5e030697).
 
-- [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L14966)
+- [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L19240)
 
   Увеличьте sds до указанной длины. byte, которые не были частью исходной длины SD, будут установлены в ноль.
 
-  **Форма вызова [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L14966):**
+  **Форма вызова [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L19240):**
 
   ```lm2
   db\redis\hiredis\sdsgrowzero(input_s input_len)
@@ -3043,9 +3043,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e28f98ce51d45b5a).
 
-- [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953)
+- [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227)
 
-  **Форма вызова [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953):**
+  **Форма вызова [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227):**
 
   ```lm2
   db\redis\hiredis\sdsinclen(input_s input_inc)
@@ -3057,11 +3057,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ac4646f1a3f022cb).
 
-- [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L15950)
+- [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
   Объедините array string C, используя указанный разделитель (также string C). Возвращает результат в виде string SDS.
 
-  **Форма вызова [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L15950):**
+  **Форма вызова [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18930):**
 
   ```lm2
   db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -3073,11 +3073,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_62cc635fee6ac47e).
 
-- [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L15861)
+- [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
   Аналогично sdsjoin, но объединяет array string SDS.
 
-  **Форма вызова [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L15861):**
+  **Форма вызова [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L19008):**
 
   ```lm2
   db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -3089,9 +3089,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1aeb3ac667375cb6).
 
-- [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172)
+- [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356)
 
-  **Форма вызова [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172):**
+  **Форма вызова [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356):**
 
   ```lm2
   db\redis\hiredis\sdslen(input_s)
@@ -3103,11 +3103,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7c33f7f035161c35).
 
-- [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L14824)
+- [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
   Измените string, заменив все вхождения набора символов, указанного в string 'from', на соответствующий символ в array 'to'.
 
-  **Форма вызова [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L14824):**
+  **Форма вызова [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L19098):**
 
   ```lm2
   db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -3119,11 +3119,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cb6a6d6763f47f98).
 
-- [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L14074)
+- [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L17258)
 
   Создайте новую string sds, начиная с string C с нулевым завершением.
 
-  **Форма вызова [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L14074):**
+  **Форма вызова [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L17258):**
 
   ```lm2
   db\redis\hiredis\sdsnew(input_init)
@@ -3135,11 +3135,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_de12b44eb4bf15d6).
 
-- [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L14758)
+- [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L18023)
 
   Создайте новую string sds с содержимым, указанным pointer 'init' и 'initlen'. Если NULL используется вместо 'init', string инициализируется нулевыми byte.
 
-  **Форма вызова [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L14758):**
+  **Форма вызова [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L18023):**
 
   ```lm2
   db\redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -3151,7 +3151,7 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_de7fa1cce642e54b).
 
-- [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L14917)
+- [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
   Превратите string в меньшую (или равную) string, содержащую только подстроку, указанную index 'start' и 'end'.
 
@@ -3162,7 +3162,7 @@ RESP-парсер принимает порции байтов и собирае
 
   s = sdsnew("Hello World"); sdsrange(s,1,-1); => "ello World"
 
-  **Форма вызова [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L14917):**
+  **Форма вызова [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L19204):**
 
   ```lm2
   db\redis\hiredis\sdsrange(input_s input_start input_end)
@@ -3174,9 +3174,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_89268329fd5df91a).
 
-- [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976)
+- [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250)
 
-  **Форма вызова [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976):**
+  **Форма вызова [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250):**
 
   ```lm2
   db\redis\hiredis\sdssetalloc(input_s input_newlen)
@@ -3188,9 +3188,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b8a0ebd788edd852).
 
-- [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982)
+- [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256)
 
-  **Форма вызова [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982):**
+  **Форма вызова [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256):**
 
   ```lm2
   db\redis\hiredis\sdssetlen(input_s input_newlen)
@@ -3202,11 +3202,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ef63e9b3ad0032a).
 
-- [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L14731)
+- [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17996)
 
   Разделите строку на argument, где каждый argument может быть в следующей форме, подобной языку программирования REPL:
 
-  **Форма вызова [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L14731):**
+  **Форма вызова [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17996):**
 
   ```lm2
   db\redis\hiredis\sdssplitargs(input_line input_argc)
@@ -3218,11 +3218,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ecdf24d0dd115d4).
 
-- [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L14718)
+- [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17969)
 
   Разделить 's' с помощью разделителя в 'sep'. Возвращается array string SDS. *count будет установлен в зависимости от количества возвращенных token.
 
-  **Форма вызова [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L14718):**
+  **Форма вызова [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17969):**
 
   ```lm2
   db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -3234,11 +3234,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b17891cf6ecd908).
 
-- [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L14277)
+- [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L20413)
 
   Примените tolower() к каждому символу string SDS 's'.
 
-  **Форма вызова [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L14277):**
+  **Форма вызова [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L20413):**
 
   ```lm2
   db\redis\hiredis\sdstolower(input_s)
@@ -3250,11 +3250,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dcd2fb8040cfc31d).
 
-- [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L14283)
+- [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L20419)
 
   Примените toupper() к каждому символу string SDS 's'.
 
-  **Форма вызова [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L14283):**
+  **Форма вызова [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L20419):**
 
   ```lm2
   db\redis\hiredis\sdstoupper(input_s)
@@ -3266,11 +3266,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6c891d56da70276e).
 
-- [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L14786)
+- [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L19060)
 
   Удалите часть string слева и справа, состоящую только из смежных символов, найденных в 'cset', то есть string C с нулевым завершением.
 
-  **Форма вызова [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L14786):**
+  **Форма вызова [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L19060):**
 
   ```lm2
   db\redis\hiredis\sdstrim(input_s input_cset)
@@ -3282,11 +3282,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b44087a60a6b5ad).
 
-- [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L14290)
+- [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L20426)
 
   Установите длину string sds равной длине, полученной с помощью strlen(), чтобы считать содержимым только до первого символа нулевого термина.
 
-  **Форма вызова [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L14290):**
+  **Форма вызова [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L20426):**
 
   ```lm2
   db\redis\hiredis\sdsupdatelen(input_s)
@@ -3305,9 +3305,9 @@ RESP-парсер принимает порции байтов и собирае
 | `c` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `size`, `ptr`, `nmemb`, `str`, `ha`, `res` | Освобождаемая/изменяемая область, размер выделения или число элементов. ha задаёт набор согласованных аллокаторов hiredis. |
 
-- [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527)
+- [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L20034)
 
-  **Форма вызова [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527):**
+  **Форма вызова [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L20034):**
 
   ```lm2
   db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
@@ -3319,9 +3319,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_488d49dfcff1691e).
 
-- [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794)
+- [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438)
 
-  **Форма вызова [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794):**
+  **Форма вызова [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438):**
 
   ```lm2
   db\redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -3333,9 +3333,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bdfd54abc10f2e40).
 
-- [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457)
+- [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19954)
 
-  **Форма вызова [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457):**
+  **Форма вызова [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L19954):**
 
   ```lm2
   db\redis\hiredis\hi_free(input_ptr)
@@ -3347,9 +3347,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d7b9f5be111eda8f).
 
-- [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803)
+- [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447)
 
-  **Форма вызова [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803):**
+  **Форма вызова [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447):**
 
   ```lm2
   db\redis\hiredis\hi_malloc(input_size)
@@ -3361,9 +3361,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_db3d2228f8aae427).
 
-- [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094)
+- [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L18158)
 
-  **Форма вызова [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094):**
+  **Форма вызова [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L18158):**
 
   ```lm2
   db\redis\hiredis\hi_realloc(input_ptr input_size)
@@ -3375,9 +3375,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5ee611f80c09ef31).
 
-- [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106)
+- [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290)
 
-  **Форма вызова [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106):**
+  **Форма вызова [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290):**
 
   ```lm2
   db\redis\hiredis\hi_strdup(input_str)
@@ -3389,11 +3389,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_561f2934b320712c).
 
-- [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16194)
+- [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19510)
 
   Сбросить allocator для использования значений по умолчанию в libc
 
-  **Форма вызова [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16194):**
+  **Форма вызова [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19510):**
 
   ```lm2
   db\redis\hiredis\hiredisResetAllocators()
@@ -3405,11 +3405,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5f2e7f93f9abcdca).
 
-- [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16567)
+- [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L20103)
 
   Переопределить allocator Hiredis теми, которые предоставлены пользователем.
 
-  **Форма вызова [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16567):**
+  **Форма вызова [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L20103):**
 
   ```lm2
   db\redis\hiredis\hiredisSetAllocators(input_ha)
@@ -3421,7 +3421,7 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1deb0c51eaec7ca4).
 
-- [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L16706)
+- [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L20242)
 
   **Фрагмент исходного примера:**
 
@@ -3443,7 +3443,7 @@ RESP-парсер принимает порции байтов и собирае
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Redis по host/port либо через socket Unix; по умолчанию 127.0.0.1:6379.
 
-  **Форма вызова [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L16706):**
+  **Форма вызова [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L20242):**
 
   ```lm2
   db\redis\hiredis\redisFree(input_c)
@@ -3455,9 +3455,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_14aab942ef923835).
 
-- [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656)
+- [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234)
 
-  **Форма вызова [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656):**
+  **Форма вызова [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234):**
 
   ```lm2
   db\redis\hiredis\redisFreeKeepFd(input_c)
@@ -3469,9 +3469,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a5f503659de112ca).
 
-- [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181)
+- [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304)
 
-  **Форма вызова [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181):**
+  **Форма вызова [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304):**
 
   ```lm2
   db\redis\hiredis\win32_freeaddrinfo(input_res)
@@ -3490,11 +3490,11 @@ RESP-парсер принимает порции байтов и собирае
 | `c` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `done` | Место для признака завершения redisBufferWrite: после вызова показывает, полностью ли отправлен выходной буфер. |
 
-- [`db\redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L15702)
+- [`db\redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18761)
 
   Запишите output buffer в socket.
 
-  **Форма вызова [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L15702):**
+  **Форма вызова [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18761):**
 
   ```lm2
   db\redis\hiredis\redisBufferWrite(input_c input_done)
@@ -3521,11 +3521,11 @@ RESP-парсер принимает порции байтов и собирае
 | `key`, `data`, `data_len`, `data_size`, `inc`, `new_value`, `values`, `stats` | Ключ, данные и их длина; inc изменяет численный счётчик, new_value получает обновлённое значение. values/stats принимают набор ответов или статистику. |
 | `baton`, `p`, `data_pool`, `temp_pool`, `min`, `smax`, `max`, `ttl` | Пулы памяти и пользовательское состояние; min/smax/max и ttl ограничивают пул соединений, rwto задаёт таймаут чтения/записи. |
 
-- [`db\redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L13951)
+- [`db\redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L17055)
 
   Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
-  **Форма вызова [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L13951):**
+  **Форма вызова [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L17055):**
 
   ```lm2
   db\redis\apr_util\redis_add_server(input_rc input_server)
@@ -3537,11 +3537,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_02111ffbc879e844).
 
-- [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L13688)
+- [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16792)
 
   Создает новый клиентский object redisd.
 
-  **Форма вызова [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L13688):**
+  **Форма вызова [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L16792):**
 
   ```lm2
   db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
@@ -3553,11 +3553,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d0e1566f5fa06fc1).
 
-- [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L13819)
+- [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16888)
 
   Уменьшает значение
 
-  **Форма вызова [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L13819):**
+  **Форма вызова [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16888):**
 
   ```lm2
   db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
@@ -3569,11 +3569,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eaa565f194e81e59).
 
-- [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L13860)
+- [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16928)
 
   Удаляет ключ с сервера
 
-  **Форма вызова [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L13860):**
+  **Форма вызова [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16928):**
 
   ```lm2
   db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
@@ -3585,11 +3585,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_58d75b1a88e7f02f).
 
-- [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L13932)
+- [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L17036)
 
   Отключить сервер
 
-  **Форма вызова [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L13932):**
+  **Форма вызова [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L17036):**
 
   ```lm2
   db\redis\apr_util\redis_disable_server(input_rc input_rs)
@@ -3601,11 +3601,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0a3d190135de4c7e).
 
-- [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L13939)
+- [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L17043)
 
   Позволяет снова использовать сервер
 
-  **Форма вызова [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L13939):**
+  **Форма вызова [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L17043):**
 
   ```lm2
   db\redis\apr_util\redis_enable_server(input_rc input_rs)
@@ -3617,13 +3617,13 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_adb2913a005881ce).
 
-- [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L13783)
+- [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16913)
 
   Находит object сервера на основе пары имя хоста/порт.
 
   **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-  **Форма вызова [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L13783):**
+  **Форма вызова [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16913):**
 
   ```lm2
   db\redis\apr_util\redis_find_server(input_rc input_host input_port)
@@ -3635,13 +3635,13 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6c9ccb4c518c0e89).
 
-- [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L13767)
+- [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16871)
 
   Выбирает сервер на основе хеша
 
   **Результат:** сервер, который контролирует указанный хэш
 
-  **Форма вызова [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L13767):**
+  **Форма вызова [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16871):**
 
   ```lm2
   db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
@@ -3653,11 +3653,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0ea96f1bf90f2e84).
 
-- [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13671)
+- [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16775)
 
   выбор сервера, совместимого со стандартным клиентом Perl.
 
-  **Форма вызова [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13671):**
+  **Форма вызова [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16775):**
 
   ```lm2
   db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
@@ -3669,11 +3669,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a13472fb8435ba91).
 
-- [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L13902)
+- [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L17006)
 
   Получает значение с сервера, распределяя значение из p
 
-  **Форма вызова [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L13902):**
+  **Форма вызова [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L17006):**
 
   ```lm2
   db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
@@ -3685,13 +3685,13 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f21095fc223f0872).
 
-- [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L13845)
+- [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16945)
 
   Создает хеш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами Redisd.
 
   **Результат:** crc32 хеш данных
 
-  **Форма вызова [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L13845):**
+  **Форма вызова [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16945):**
 
   ```lm2
   db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
@@ -3703,11 +3703,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b24fb25c54aac5c7).
 
-- [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L13648)
+- [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16752)
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
 
-  **Форма вызова [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L13648):**
+  **Форма вызова [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16752):**
 
   ```lm2
   db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
@@ -3719,11 +3719,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4505ddcc0ec4daa8).
 
-- [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13656)
+- [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16760)
 
   хэш, совместимый со стандартным клиентом Perl.
 
-  **Форма вызова [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13656):**
+  **Форма вызова [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16760):**
 
   ```lm2
   db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
@@ -3735,11 +3735,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_960531d96badc468).
 
-- [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L13828)
+- [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
   Увеличивает значение
 
-  **Форма вызова [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L13828):**
+  **Форма вызова [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16897):**
 
   ```lm2
   db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
@@ -3751,11 +3751,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ef8ec22de442f1ba).
 
-- [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L13745)
+- [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
   Запросить INFO сервера
 
-  **Форма вызова [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L13745):**
+  **Форма вызова [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L16849):**
 
   ```lm2
   db\redis\apr_util\redis_info(input_rs input_p input_baton)
@@ -3767,11 +3767,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_38172d803dec10d1).
 
-- [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L13919)
+- [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L17023)
 
   Получает несколько значений с сервера, распределяя значения из p
 
-  **Форма вызова [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L13919):**
+  **Форма вызова [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L17023):**
 
   ```lm2
   db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
@@ -3783,11 +3783,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b6263fa623c9a745).
 
-- [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L13962)
+- [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L17066)
 
   Пингует сервер
 
-  **Форма вызова [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L13962):**
+  **Форма вызова [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L17066):**
 
   ```lm2
   db\redis\apr_util\redis_ping(input_rs)
@@ -3799,11 +3799,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_11ab2d4c063bdbd4).
 
-- [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L13715)
+- [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16819)
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
-  **Форма вызова [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L13715):**
+  **Форма вызова [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16819):**
 
   ```lm2
   db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
@@ -3815,11 +3815,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_412f78c8ad3acb3e).
 
-- [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L13802)
+- [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16964)
 
   Устанавливает значение по ключу на сервере
 
-  **Форма вызова [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L13802):**
+  **Форма вызова [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L16964):**
 
   ```lm2
   db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
@@ -3831,11 +3831,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_80c8ecce28d0e018).
 
-- [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L13881)
+- [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16985)
 
   Устанавливает значение по ключу на сервере
 
-  **Форма вызова [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L13881):**
+  **Форма вызова [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16985):**
 
   ```lm2
   db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
@@ -3847,11 +3847,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0a2ec092cfb05510).
 
-- [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L13730)
+- [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16834)
 
   Запросить сервер для получения статистики
 
-  **Форма вызова [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L13730):**
+  **Форма вызова [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16834):**
 
   ```lm2
   db\redis\apr_util\redis_stats(input_rs input_p input_stats)
@@ -3863,11 +3863,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_583fa44a8e49f382).
 
-- [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L13753)
+- [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16857)
 
   Запросить версию сервера
 
-  **Форма вызова [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L13753):**
+  **Форма вызова [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L16857):**
 
   ```lm2
   db\redis\apr_util\redis_version(input_rs input_p input_baton)
@@ -3885,11 +3885,11 @@ RESP-парсер принимает порции байтов и собирае
 | --- | --- |
 | `start`, `end`, `out`, `options` | Start/end ограничивают читаемый диапазон символов, out получает разобранное число float/double. Options задаёт правила распознавания численной записи. |
 
-- [`db\redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L14549)
+- [`db\redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17805)
 
   При включении из модуля трансляции FFC_IMPL function критического пути API объявляются always_inline, поэтому GCC встраивает их в сайты вызовов в тот же TU. В TU, отличных от FFC_IMPL, объявления являются простыми extern.
 
-  **Форма вызова [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L14549):**
+  **Форма вызова [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17805):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
@@ -3901,9 +3901,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c20f64d947d812e6).
 
-- [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519)
+- [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821)
 
-  **Форма вызова [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519):**
+  **Форма вызова [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
@@ -3915,9 +3915,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9f6bb8556ee14c00).
 
-- [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533)
+- [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17849)
 
-  **Форма вызова [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533):**
+  **Форма вызова [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17849):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -3929,9 +3929,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84adb41ef766db8e).
 
-- [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600)
+- [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865)
 
-  **Форма вызова [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600):**
+  **Форма вызова [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
@@ -3950,9 +3950,9 @@ RESP-парсер принимает порции байтов и собирае
 | `ac` | Объект выбранного API: синхронный/асинхронный клиент, RESP-reader, клиент/сервер APR Redis или итератор. Он хранит состояние между вызовами. |
 | `privdata`, `loop` | Callback, его пользовательские данные и цикл событий. Асинхронный клиент вызывает обработчик после события или получения ответа. |
 
-- [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249)
+- [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19746)
 
-  **Форма вызова [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249):**
+  **Форма вызова [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19746):**
 
   ```lm2
   db\redis\hiredis\redisAeAddWrite(input_privdata)
@@ -3964,9 +3964,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a729ce022c8e7f65).
 
-- [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172)
+- [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254)
 
-  **Форма вызова [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172):**
+  **Форма вызова [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254):**
 
   ```lm2
   db\redis\hiredis\redisAeAttach(input_loop input_ac)
@@ -3978,9 +3978,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_52bd84af92e0f68e).
 
-- [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254)
+- [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L19751)
 
-  **Форма вызова [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254):**
+  **Форма вызова [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L19751):**
 
   ```lm2
   db\redis\hiredis\redisAeCleanup(input_privdata)
@@ -3992,9 +3992,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_061c000d7963d72d).
 
-- [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264)
+- [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761)
 
-  **Форма вызова [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264):**
+  **Форма вызова [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761):**
 
   ```lm2
   db\redis\hiredis\redisAeDelWrite(input_privdata)
@@ -4006,9 +4006,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bae0f1fffd9ea52f).
 
-- [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274)
+- [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19771)
 
-  **Форма вызова [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274):**
+  **Форма вызова [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19771):**
 
   ```lm2
   db\redis\hiredis\redisIvykisAddWrite(input_privdata)
@@ -4020,9 +4020,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5344a5e34dddbe7a).
 
-- [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586)
+- [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122)
 
-  **Форма вызова [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586):**
+  **Форма вызова [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122):**
 
   ```lm2
   db\redis\hiredis\redisIvykisAttach(input_ac)
@@ -4034,9 +4034,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_803804b828958406).
 
-- [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279)
+- [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L19776)
 
-  **Форма вызова [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279):**
+  **Форма вызова [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L19776):**
 
   ```lm2
   db\redis\hiredis\redisIvykisCleanup(input_privdata)
@@ -4048,9 +4048,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ad04ea2705820db9).
 
-- [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289)
+- [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786)
 
-  **Форма вызова [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289):**
+  **Форма вызова [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786):**
 
   ```lm2
   db\redis\hiredis\redisIvykisDelWrite(input_privdata)
@@ -4062,9 +4062,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2a420727fbda1435).
 
-- [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299)
+- [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19796)
 
-  **Форма вызова [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299):**
+  **Форма вызова [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19796):**
 
   ```lm2
   db\redis\hiredis\redisLibevAddWrite(input_privdata)
@@ -4076,9 +4076,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0f5f29223203528c).
 
-- [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052)
+- [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006)
 
-  **Форма вызова [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052):**
+  **Форма вызова [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006):**
 
   ```lm2
   db\redis\hiredis\redisLibevAttach(input_ac)
@@ -4090,9 +4090,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d697c81ed25abb1d).
 
-- [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304)
+- [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L19801)
 
-  **Форма вызова [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304):**
+  **Форма вызова [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L19801):**
 
   ```lm2
   db\redis\hiredis\redisLibevCleanup(input_privdata)
@@ -4104,9 +4104,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9d87d56092f09fcd).
 
-- [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314)
+- [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811)
 
-  **Форма вызова [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314):**
+  **Форма вызова [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811):**
 
   ```lm2
   db\redis\hiredis\redisLibevDelWrite(input_privdata)
@@ -4118,9 +4118,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fa768db5a9553699).
 
-- [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319)
+- [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19816)
 
-  **Форма вызова [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319):**
+  **Форма вызова [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19816):**
 
   ```lm2
   db\redis\hiredis\redisLibevStopTimer(input_privdata)
@@ -4132,9 +4132,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d7e12583337ca943).
 
-- [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354)
+- [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851)
 
-  **Форма вызова [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354):**
+  **Форма вызова [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851):**
 
   ```lm2
   db\redis\hiredis\redisLibhvAddWrite(input_privdata)
@@ -4146,9 +4146,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6964d195f2d3ff73).
 
-- [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343)
+- [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L18405)
 
-  **Форма вызова [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343):**
+  **Форма вызова [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L18405):**
 
   ```lm2
   db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
@@ -4160,9 +4160,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_512c7fb10db7b3e9).
 
-- [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359)
+- [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856)
 
-  **Форма вызова [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359):**
+  **Форма вызова [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856):**
 
   ```lm2
   db\redis\hiredis\redisLibhvCleanup(input_privdata)
@@ -4174,9 +4174,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_182d170259738625).
 
-- [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369)
+- [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19866)
 
-  **Форма вызова [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369):**
+  **Форма вызова [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19866):**
 
   ```lm2
   db\redis\hiredis\redisLibhvDelWrite(input_privdata)
@@ -4188,9 +4188,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a83fa4edba7662e2).
 
-- [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379)
+- [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876)
 
-  **Форма вызова [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379):**
+  **Форма вызова [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876):**
 
   ```lm2
   db\redis\hiredis\redisLibuvAddWrite(input_privdata)
@@ -4202,9 +4202,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ee686d3535eca00).
 
-- [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461)
+- [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L18547)
 
-  **Форма вызова [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461):**
+  **Форма вызова [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L18547):**
 
   ```lm2
   db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
@@ -4216,9 +4216,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0903a6bfd11a53df).
 
-- [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384)
+- [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881)
 
-  **Форма вызова [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384):**
+  **Форма вызова [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881):**
 
   ```lm2
   db\redis\hiredis\redisLibuvCleanup(input_privdata)
@@ -4230,9 +4230,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_876b7bc4111d9397).
 
-- [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394)
+- [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891)
 
-  **Форма вызова [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394):**
+  **Форма вызова [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891):**
 
   ```lm2
   db\redis\hiredis\redisLibuvDelWrite(input_privdata)
@@ -4262,9 +4262,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cafc2c3b84540eff).
 
-- [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901)
+- [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270)
 
-  **Форма вызова [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901):**
+  **Форма вызова [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270):**
 
   ```lm2
   db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
@@ -4276,11 +4276,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45d67b73f59a1b65).
 
-- [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L15248)
+- [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L18333)
 
   Добавить элемент в целевую hash table
 
-  **Форма вызова [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L15248):**
+  **Форма вызова [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L18333):**
 
   ```lm2
   db\redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -4292,11 +4292,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6c985de3d60a1217).
 
-- [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L15196)
+- [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L18294)
 
   Создайте новую hash table
 
-  **Форма вызова [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L15196):**
+  **Форма вызова [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L18294):**
 
   ```lm2
   db\redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -4308,11 +4308,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b88b58751d0c0b8d).
 
-- [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L15209)
+- [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L18307)
 
   Найти и удалить элемент
 
-  **Форма вызова [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L15209):**
+  **Форма вызова [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L18307):**
 
   ```lm2
   db\redis\hiredis\dictDelete(input_ht input_key)
@@ -4324,11 +4324,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84f36d21d82a24e4).
 
-- [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L15233)
+- [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L18355)
 
   Разверните или создайте хеш-таблицу
 
-  **Форма вызова [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L15233):**
+  **Форма вызова [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L18355):**
 
   ```lm2
   db\redis\hiredis\dictExpand(input_ht input_size)
@@ -4340,9 +4340,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eab6179b517c14eb).
 
-- [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220)
+- [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318)
 
-  **Форма вызова [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220):**
+  **Форма вызова [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318):**
 
   ```lm2
   db\redis\hiredis\dictFind(input_ht input_key)
@@ -4354,11 +4354,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44143ce98ef4e967).
 
-- [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L14744)
+- [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L18009)
 
   API
 
-  **Форма вызова [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L14744):**
+  **Форма вызова [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L18009):**
 
   ```lm2
   db\redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -4370,9 +4370,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b61fc4bffd70b419).
 
-- [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183)
+- [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281)
 
-  **Форма вызова [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183):**
+  **Форма вызова [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281):**
 
   ```lm2
   db\redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -4384,9 +4384,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8674c7657b82480d).
 
-- [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547)
+- [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083)
 
-  **Форма вызова [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547):**
+  **Форма вызова [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083):**
 
   ```lm2
   db\redis\hiredis\dictNext(input_iter)
@@ -4398,11 +4398,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1222f651ba47fe69).
 
-- [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L16537)
+- [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L20073)
 
   Очистить и освободить hash table
 
-  **Форма вызова [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L16537):**
+  **Форма вызова [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L20073):**
 
   ```lm2
   db\redis\hiredis\dictRelease(input_ht)
@@ -4414,11 +4414,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eec8535436eb8863).
 
-- [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L15257)
+- [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
   Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
 
-  **Форма вызова [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L15257):**
+  **Форма вызова [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L18342):**
 
   ```lm2
   db\redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -4430,9 +4430,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0afef6809a7fa0e).
 
-- [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773)
+- [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328)
 
-  **Форма вызова [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773):**
+  **Форма вызова [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328):**
 
   ```lm2
   db\redis\hiredis\on_timer_close(input_handle)
@@ -4444,9 +4444,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0726c60d4af8a88).
 
-- [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681)
+- [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199)
 
-  **Форма вызова [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681):**
+  **Форма вызова [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199):**
 
   ```lm2
   db\redis\hiredis\redisCheckSocketError(input_c)
@@ -4458,11 +4458,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_559ad4b4f88b4b10).
 
-- [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L16687)
+- [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L20205)
 
   Включите соединение KeepAlive.
 
-  **Форма вызова [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L16687):**
+  **Форма вызова [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L20205):**
 
   ```lm2
   db\redis\hiredis\redisEnableKeepAlive(input_c)
@@ -4474,9 +4474,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_955be16b68d646f4).
 
-- [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601)
+- [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
-  **Форма вызова [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601):**
+  **Форма вызова [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686):**
 
   ```lm2
   db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -4488,9 +4488,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7f76854790dd2ded).
 
-- [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607)
+- [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18692)
 
-  **Форма вызова [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607):**
+  **Форма вызова [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18692):**
 
   ```lm2
   db\redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -4502,9 +4502,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1a890f2e8ae171a5).
 
-- [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404)
+- [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901)
 
-  **Форма вызова [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404):**
+  **Форма вызова [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAddWrite(input_privdata)
@@ -4516,9 +4516,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2695bb2b37d2fcd6).
 
-- [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269)
+- [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L18367)
 
-  **Форма вызова [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269):**
+  **Форма вызова [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L18367):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
@@ -4530,9 +4530,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_16f3d21c09ed15a4).
 
-- [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409)
+- [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906)
 
-  **Форма вызова [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409):**
+  **Форма вызова [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906):**
 
   ```lm2
   db\redis\hiredis\redisMacOSCleanup(input_privdata)
@@ -4544,9 +4544,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2a6f21834bd8d1de).
 
-- [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419)
+- [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19916)
 
-  **Форма вызова [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419):**
+  **Форма вызова [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19916):**
 
   ```lm2
   db\redis\hiredis\redisMacOSDelWrite(input_privdata)
@@ -4558,9 +4558,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cf81fd622f32f667).
 
-- [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429)
+- [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926)
 
-  **Форма вызова [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429):**
+  **Форма вызова [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926):**
 
   ```lm2
   db\redis\hiredis\redisModuleAddWrite(input_privdata)
@@ -4572,9 +4572,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9eb677e93dfe3e5e).
 
-- [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331)
+- [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L18393)
 
-  **Форма вызова [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331):**
+  **Форма вызова [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L18393):**
 
   ```lm2
   db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
@@ -4586,9 +4586,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0f05508d838d2e2).
 
-- [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434)
+- [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931)
 
-  **Форма вызова [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434):**
+  **Форма вызова [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931):**
 
   ```lm2
   db\redis\hiredis\redisModuleCleanup(input_privdata)
@@ -4600,11 +4600,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_57cf7dc4da8adab9).
 
-- [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L16178)
+- [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L19485)
 
   Проверьте, совместима ли версия Redis с адаптером.
 
-  **Форма вызова [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L16178):**
+  **Форма вызова [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L19485):**
 
   ```lm2
   db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -4616,9 +4616,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_512bbb171abeae85).
 
-- [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444)
+- [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941)
 
-  **Форма вызова [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444):**
+  **Форма вызова [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941):**
 
   ```lm2
   db\redis\hiredis\redisModuleDelWrite(input_privdata)
@@ -4630,9 +4630,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e1f7947ecaa73fd3).
 
-- [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449)
+- [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19946)
 
-  **Форма вызова [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449):**
+  **Форма вызова [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19946):**
 
   ```lm2
   db\redis\hiredis\redisModuleStopTimer(input_privdata)
@@ -4644,9 +4644,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b45cf12e162eb917).
 
-- [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711)
+- [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247)
 
-  **Форма вызова [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711):**
+  **Форма вызова [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247):**
 
   ```lm2
   db\redis\hiredis\redisNetClose(input_c)
@@ -4658,9 +4658,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c8c1f4162486ba59).
 
-- [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665)
+- [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L20225)
 
-  **Форма вызова [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665):**
+  **Форма вызова [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L20225):**
 
   ```lm2
   db\redis\hiredis\redisNetWrite(input_c)
@@ -4672,9 +4672,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_34fec9fb989d494c).
 
-- [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698)
+- [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216)
 
-  **Форма вызова [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698):**
+  **Форма вызова [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216):**
 
   ```lm2
   db\redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -4686,9 +4686,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45f0944409996f9b).
 
-- [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027)
+- [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L17530)
 
-  **Форма вызова [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027):**
+  **Форма вызова [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L17530):**
 
   ```lm2
   db\redis\hiredis\redis_source_add_write(input_data)
@@ -4700,9 +4700,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4add2314b4811bfb).
 
-- [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509)
+- [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016)
 
-  **Форма вызова [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509):**
+  **Форма вызова [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016):**
 
   ```lm2
   db\redis\hiredis\redis_source_check(input_source)
@@ -4714,9 +4714,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d79dc39de175364d).
 
-- [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032)
+- [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L17535)
 
-  **Форма вызова [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032):**
+  **Форма вызова [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L17535):**
 
   ```lm2
   db\redis\hiredis\redis_source_cleanup(input_data)
@@ -4728,9 +4728,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_34b877c2c0ab18a9).
 
-- [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042)
+- [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545)
 
-  **Форма вызова [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042):**
+  **Форма вызова [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545):**
 
   ```lm2
   db\redis\hiredis\redis_source_del_write(input_data)
@@ -4742,9 +4742,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c447784ef3bbdf40).
 
-- [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114)
+- [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L18110)
 
-  **Форма вызова [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114):**
+  **Форма вызова [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L18110):**
 
   ```lm2
   db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
@@ -4756,9 +4756,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d6ba2717bf01f030).
 
-- [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517)
+- [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024)
 
-  **Форма вызова [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517):**
+  **Форма вызова [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024):**
 
   ```lm2
   db\redis\hiredis\redis_source_finalize(input_source)
@@ -4770,9 +4770,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_058192825da3ede6).
 
-- [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600)
+- [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L20136)
 
-  **Форма вызова [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600):**
+  **Форма вызова [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L20136):**
 
   ```lm2
   db\redis\hiredis\redis_source_new(input_ac)
@@ -4784,9 +4784,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ff9f3f142ed2ba79).
 
-- [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126)
+- [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122)
 
-  **Форма вызова [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126):**
+  **Форма вызова [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122):**
 
   ```lm2
   db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
@@ -4798,9 +4798,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_93d55d746da9d125).
 
-- [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013)
+- [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L17237)
 
-  **Форма вызова [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013):**
+  **Форма вызова [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L17237):**
 
   ```lm2
   db\redis\hiredis\win32_close(input_fd)
@@ -4812,9 +4812,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a7762eb72fa5f09e).
 
-- [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313)
+- [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608)
 
-  **Форма вызова [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313):**
+  **Форма вызова [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608):**
 
   ```lm2
   db\redis\hiredis\win32_gai_strerror(input_errcode)
@@ -4826,11 +4826,11 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6a67ff95e916f58c).
 
-- [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14503)
+- [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17789)
 
   Эмулируем те части socket BSD API, которые нам нужны (переопределяем подписи Winsock).
 
-  **Форма вызова [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14503):**
+  **Форма вызова [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17789):**
 
   ```lm2
   db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -4842,9 +4842,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5101ecdadc8fa69f).
 
-- [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412)
+- [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700)
 
-  **Форма вызова [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412):**
+  **Форма вызова [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700):**
 
   ```lm2
   db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -4856,9 +4856,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b181a98bef1d52c).
 
-- [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364)
+- [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17751)
 
-  **Форма вызова [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364):**
+  **Форма вызова [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17751):**
 
   ```lm2
   db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -4870,9 +4870,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c7627eb20901d8dc).
 
-- [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428)
+- [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716)
 
-  **Форма вызова [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428):**
+  **Форма вызова [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716):**
 
   ```lm2
   db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -4884,9 +4884,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fec60fdb93692e5e).
 
-- [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376)
+- [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17664)
 
-  **Форма вызова [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376):**
+  **Форма вызова [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17664):**
 
   ```lm2
   db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -4898,9 +4898,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6cafc390fc89a60a).
 
-- [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350)
+- [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652)
 
-  **Форма вызова [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350):**
+  **Форма вызова [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652):**
 
   ```lm2
   db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -4912,9 +4912,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3494eb43032b7283).
 
-- [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394)
+- [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17682)
 
-  **Форма вызова [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394):**
+  **Форма вызова [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17682):**
 
   ```lm2
   db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -4926,9 +4926,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_397aa8afc2818807).
 
-- [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304)
+- [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599)
 
-  **Форма вызова [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304):**
+  **Форма вызова [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599):**
 
   ```lm2
   db\redis\hiredis\win32_socket(input_domain input_type input_protocol)

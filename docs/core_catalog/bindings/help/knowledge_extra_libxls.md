@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
@@ -25,7 +27,7 @@ Convert BIFF5 string or compressed BIFF8 string to the encoding desired by the w
 
 **Native result:** `char *`.
 
-**Call shape [`codepage_decode`](../document.lm2#L94730):**
+**Call shape [`codepage_decode`](../document.lm2#L105262):**
 
 ```lm2
 document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
@@ -43,10 +45,12 @@ Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `is2` | `c.BYTE` | — |
-| `pWB` | `@c.xlsWorkBook` | — |
+| `is2` | `BYTE` | — |
+| `pWB` | `@xlsWorkBook` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
@@ -56,7 +60,7 @@ Read and decode string
 
 **Native result:** `char *`.
 
-**Call shape [`get_string`](../document.lm2#L94714):**
+**Call shape [`get_string`](../document.lm2#L105246):**
 
 ```lm2
 document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
@@ -74,8 +78,10 @@ Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * transcode_utf16_to_utf8 ( const char * s , size_t len )
@@ -85,7 +91,7 @@ Convert unicode string to UTF-8
 
 **Native result:** `char *`.
 
-**Call shape [`transcode_utf16_to_utf8`](../document.lm2#L94697):**
+**Call shape [`transcode_utf16_to_utf8`](../document.lm2#L105229):**
 
 ```lm2
 document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
@@ -103,9 +109,11 @@ Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
@@ -115,7 +123,7 @@ Convert unicode string to the encoding desired by the workbook
 
 **Native result:** `char *`.
 
-**Call shape [`unicode_decode`](../document.lm2#L94738):**
+**Call shape [`unicode_decode`](../document.lm2#L105270):**
 
 ```lm2
 document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
@@ -143,7 +151,7 @@ Display string if in debug mode
 
 **Native result:** `void`.
 
-**Call shape [`verbose`](../document.lm2#L94914):**
+**Call shape [`verbose`](../document.lm2#L105376):**
 
 ```lm2
 document\sheet\libxls\verbose(input_str)
@@ -163,13 +171,15 @@ Source: [xlstool.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `debug` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int xls ( int debug )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`xls`](../document.lm2#L94657):**
+**Call shape [`xls`](../document.lm2#L105189):**
 
 ```lm2
 document\sheet\libxls\xls(input_debug)
@@ -189,9 +199,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@c.xlsWorkSheet` | — |
-| `cellRow` | `c.WORD` | — |
-| `cellCol` | `c.WORD` | — |
+| `pWS` | `@xlsWorkSheet` | — |
+| `cellRow` | `WORD` | — |
+| `cellCol` | `WORD` | — |
+
+**LMX result type:** `@xlsCell`.
 
 ```c
 xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
@@ -199,7 +211,7 @@ xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
 
 **Native result:** `xlsCell *`.
 
-**Call shape [`xls_cell`](../document.lm2#L94807):**
+**Call shape [`xls_cell`](../document.lm2#L105339):**
 
 ```lm2
 document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
@@ -219,7 +231,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
 
 ```c
 void xls_close_WB ( xlsWorkBook * pWB )
@@ -227,7 +239,7 @@ void xls_close_WB ( xlsWorkBook * pWB )
 
 **Native result:** `void`.
 
-**Call shape [`xls_close_WB`](../document.lm2#L94881):**
+**Call shape [`xls_close_WB`](../document.lm2#L105459):**
 
 ```lm2
 document\sheet\libxls\xls_close_WB(input_pWB)
@@ -247,7 +259,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@c.xlsWorkSheet` | — |
+| `pWS` | `@xlsWorkSheet` | — |
 
 ```c
 void xls_close_WS ( xlsWorkSheet * pWS )
@@ -255,7 +267,7 @@ void xls_close_WS ( xlsWorkSheet * pWS )
 
 **Native result:** `void`.
 
-**Call shape [`xls_close_WS`](../document.lm2#L94904):**
+**Call shape [`xls_close_WS`](../document.lm2#L105482):**
 
 ```lm2
 document\sheet\libxls\xls_close_WS(input_pWS)
@@ -275,7 +287,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSI` | `@c.xlsSummaryInfo` | — |
+| `pSI` | `@xlsSummaryInfo` | — |
 
 ```c
 void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
@@ -283,7 +295,7 @@ void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
 
 **Native result:** `void`.
 
-**Call shape [`xls_close_summaryInfo`](../document.lm2#L94843):**
+**Call shape [`xls_close_summaryInfo`](../document.lm2#L105430):**
 
 ```lm2
 document\sheet\libxls\xls_close_summaryInfo(input_pSI)
@@ -303,7 +315,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * xls_getCSS ( xlsWorkBook * pWB )
@@ -311,7 +325,7 @@ char * xls_getCSS ( xlsWorkBook * pWB )
 
 **Native result:** `char *`.
 
-**Call shape [`xls_getCSS`](../document.lm2#L94873):**
+**Call shape [`xls_getCSS`](../document.lm2#L105440):**
 
 ```lm2
 document\sheet\libxls\xls_getCSS(input_pWB)
@@ -331,8 +345,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `color` | `c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980` | — |
-| `def` | `c.WORD` | — |
+| `color` | `const_WORD` | — |
+| `def` | `WORD` | — |
+
+**LMX result type:** `DWORD`.
 
 ```c
 DWORD xls_getColor ( const WORD color , WORD def )
@@ -340,7 +356,7 @@ DWORD xls_getColor ( const WORD color , WORD def )
 
 **Native result:** `DWORD`.
 
-**Call shape [`xls_getColor`](../document.lm2#L94669):**
+**Call shape [`xls_getColor`](../document.lm2#L105201):**
 
 ```lm2
 document\sheet\libxls\xls_getColor(input_color input_def)
@@ -360,7 +376,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.xls_error_t` | — |
+| `code` | `xls_error_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * xls_getError ( xls_error_t code )
@@ -368,7 +386,7 @@ const char * xls_getError ( xls_error_t code )
 
 **Native result:** `const char *`.
 
-**Call shape [`xls_getError`](../document.lm2#L94638):**
+**Call shape [`xls_getError`](../document.lm2#L105611):**
 
 ```lm2
 document\sheet\libxls\xls_getError(input_code)
@@ -388,13 +406,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * xls_getVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`xls_getVersion`](../document.lm2#L94816):**
+**Call shape [`xls_getVersion`](../document.lm2#L105348):**
 
 ```lm2
 document\sheet\libxls\xls_getVersion()
@@ -414,8 +434,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
 | `num` | `int` | — |
+
+**LMX result type:** `@xlsWorkSheet`.
 
 ```c
 xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
@@ -423,7 +445,7 @@ xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
 
 **Native result:** `xlsWorkSheet *`.
 
-**Call shape [`xls_getWorkSheet`](../document.lm2#L94780):**
+**Call shape [`xls_getWorkSheet`](../document.lm2#L105298):**
 
 ```lm2
 document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
@@ -443,9 +465,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
-| `cell` | `c.lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772` | — |
-| `label` | `@c.BYTE` | — |
+| `pWB` | `@xlsWorkBook` | — |
+| `cell` | `@struct_st_cell_data` | — |
+| `label` | `@BYTE` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * label )
@@ -453,7 +477,7 @@ char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * la
 
 **Native result:** `char *`.
 
-**Call shape [`xls_getfcell`](../document.lm2#L94768):**
+**Call shape [`xls_getfcell`](../document.lm2#L105312):**
 
 ```lm2
 document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
@@ -473,8 +497,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
-| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
+| `file` | `const_char_ptr` | — |
+| `charset` | `const_char_ptr` | — |
+
+**LMX result type:** `@xlsWorkBook`.
 
 ```c
 xlsWorkBook * xls_open ( const char * file , const char * charset )
@@ -484,7 +510,7 @@ Historical API
 
 **Native result:** `xlsWorkBook *`.
 
-**Call shape [`xls_open`](../document.lm2#L94583):**
+**Call shape [`xls_open`](../document.lm2#L105179):**
 
 ```lm2
 document\sheet\libxls\xls_open(input_file input_charset)
@@ -502,10 +528,12 @@ Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_knowledge_extra_libxls_readonly_unsigned_char_9a23fc4b98` | — |
+| `data` | `const_uchar_ptr` | — |
 | `data_len` | `size_t` | — |
-| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
-| `outError` | `@c.xls_error_t` | — |
+| `charset` | `const_char_ptr` | — |
+| `outError` | `@xls_error_t` | — |
+
+**LMX result type:** `@xlsWorkBook`.
 
 ```c
 xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , const char * charset , xls_error_t * outError )
@@ -513,7 +541,7 @@ xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , c
 
 **Native result:** `xlsWorkBook *`.
 
-**Call shape [`xls_open_buffer`](../document.lm2#L94754):**
+**Call shape [`xls_open_buffer`](../document.lm2#L105286):**
 
 ```lm2
 document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
@@ -533,9 +561,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | — |
-| `charset` | `c.lmx_knowledge_extra_libxls_readonly_char_5d23915cda` | convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default) |
-| `outError` | `@c.xls_error_t` | — |
+| `file` | `const_char_ptr` | — |
+| `charset` | `const_char_ptr` | convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default) |
+| `outError` | `@xls_error_t` | — |
+
+**LMX result type:** `@xlsWorkBook`.
 
 ```c
 xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_error_t * outError )
@@ -545,7 +575,7 @@ Preferred API charset - convert 16bit strings within the spread sheet to this 8-
 
 **Native result:** `xlsWorkBook *`.
 
-**Call shape [`xls_open_file`](../document.lm2#L94684):**
+**Call shape [`xls_open_file`](../document.lm2#L105216):**
 
 ```lm2
 document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
@@ -563,7 +593,9 @@ Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
+
+**LMX result type:** `xls_error_t`.
 
 ```c
 xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
@@ -571,7 +603,7 @@ xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
 
 **Native result:** `xls_error_t`.
 
-**Call shape [`xls_parseWorkBook`](../document.lm2#L94853):**
+**Call shape [`xls_parseWorkBook`](../document.lm2#L105473):**
 
 ```lm2
 document\sheet\libxls\xls_parseWorkBook(input_pWB)
@@ -591,7 +623,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@c.xlsWorkSheet` | — |
+| `pWS` | `@xlsWorkSheet` | — |
+
+**LMX result type:** `xls_error_t`.
 
 ```c
 xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
@@ -599,7 +633,7 @@ xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
 
 **Native result:** `xls_error_t`.
 
-**Call shape [`xls_parseWorkSheet`](../document.lm2#L94896):**
+**Call shape [`xls_parseWorkSheet`](../document.lm2#L105491):**
 
 ```lm2
 document\sheet\libxls\xls_parseWorkSheet(input_pWS)
@@ -619,8 +653,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWS` | `@c.xlsWorkSheet` | — |
-| `cellRow` | `c.WORD` | — |
+| `pWS` | `@xlsWorkSheet` | — |
+| `cellRow` | `WORD` | — |
+
+**LMX result type:** `@xlsRow`.
 
 ```c
 xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )
@@ -630,7 +666,7 @@ utility function
 
 **Native result:** `xlsRow *`.
 
-**Call shape [`xls_row`](../document.lm2#L94793):**
+**Call shape [`xls_row`](../document.lm2#L105325):**
 
 ```lm2
 document\sheet\libxls\xls_row(input_pWS input_cellRow)
@@ -648,7 +684,7 @@ Source: [xls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `c.xls_formula_handler` | — |
+| `handler` | `xls_formula_handler` | — |
 
 ```c
 void xls_set_formula_hander ( xls_formula_handler handler )
@@ -656,7 +692,7 @@ void xls_set_formula_hander ( xls_formula_handler handler )
 
 **Native result:** `void`.
 
-**Call shape [`xls_set_formula_hander`](../document.lm2#L94647):**
+**Call shape [`xls_set_formula_hander`](../document.lm2#L105630):**
 
 ```lm2
 document\sheet\libxls\xls_set_formula_hander(input_handler)
@@ -676,7 +712,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bof` | `@c.BOF` | — |
+| `bof` | `@BOF` | — |
 
 ```c
 void xls_showBOF ( BOF * bof )
@@ -684,7 +720,7 @@ void xls_showBOF ( BOF * bof )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showBOF`](../document.lm2#L94825):**
+**Call shape [`xls_showBOF`](../document.lm2#L105357):**
 
 ```lm2
 document\sheet\libxls\xls_showBOF(input_bof)
@@ -704,7 +740,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
 
 ```c
 void xls_showBookInfo ( xlsWorkBook * pWB )
@@ -712,7 +748,7 @@ void xls_showBookInfo ( xlsWorkBook * pWB )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showBookInfo`](../document.lm2#L94886):**
+**Call shape [`xls_showBookInfo`](../document.lm2#L105464):**
 
 ```lm2
 document\sheet\libxls\xls_showBookInfo(input_pWB)
@@ -732,7 +768,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `c.lmx_knowledge_extra_libxls_struct_st_cell_data_78c6ffd772` | — |
+| `cell` | `@struct_st_cell_data` | — |
 
 ```c
 void xls_showCell ( struct st_cell_data * cell )
@@ -740,7 +776,7 @@ void xls_showCell ( struct st_cell_data * cell )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showCell`](../document.lm2#L94592):**
+**Call shape [`xls_showCell`](../document.lm2#L105385):**
 
 ```lm2
 document\sheet\libxls\xls_showCell(input_cell)
@@ -760,7 +796,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `c.lmx_knowledge_extra_libxls_struct_st_colinfo_data_ddf227b408` | — |
+| `col` | `@struct_st_colinfo_data` | — |
 
 ```c
 void xls_showColinfo ( struct st_colinfo_data * col )
@@ -768,7 +804,7 @@ void xls_showColinfo ( struct st_colinfo_data * col )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showColinfo`](../document.lm2#L94601):**
+**Call shape [`xls_showColinfo`](../document.lm2#L105394):**
 
 ```lm2
 document\sheet\libxls\xls_showColinfo(input_col)
@@ -788,7 +824,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_knowledge_extra_libxls_struct_st_font_data_939199766d` | — |
+| `font` | `@struct_st_font_data` | — |
 
 ```c
 void xls_showFont ( struct st_font_data * font )
@@ -796,7 +832,7 @@ void xls_showFont ( struct st_font_data * font )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showFont`](../document.lm2#L94610):**
+**Call shape [`xls_showFont`](../document.lm2#L105403):**
 
 ```lm2
 document\sheet\libxls\xls_showFont(input_font)
@@ -816,7 +852,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_libxls_struct_st_format_data_2695ed5f82` | — |
+| `format` | `@struct_st_format_data` | — |
 
 ```c
 void xls_showFormat ( struct st_format_data * format )
@@ -824,7 +860,7 @@ void xls_showFormat ( struct st_format_data * format )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showFormat`](../document.lm2#L94619):**
+**Call shape [`xls_showFormat`](../document.lm2#L105412):**
 
 ```lm2
 document\sheet\libxls\xls_showFormat(input_format)
@@ -844,7 +880,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `row` | `c.lmx_knowledge_extra_libxls_struct_st_row_data_ca2b42d1fd` | — |
+| `row` | `@struct_st_row_data` | — |
 
 ```c
 void xls_showROW ( struct st_row_data * row )
@@ -852,7 +888,7 @@ void xls_showROW ( struct st_row_data * row )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showROW`](../document.lm2#L94628):**
+**Call shape [`xls_showROW`](../document.lm2#L105421):**
 
 ```lm2
 document\sheet\libxls\xls_showROW(input_row)
@@ -872,7 +908,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `xf` | `@c.XF8` | — |
+| `xf` | `@XF8` | — |
 
 ```c
 void xls_showXF ( XF8 * xf )
@@ -880,7 +916,7 @@ void xls_showXF ( XF8 * xf )
 
 **Native result:** `void`.
 
-**Call shape [`xls_showXF`](../document.lm2#L94834):**
+**Call shape [`xls_showXF`](../document.lm2#L105366):**
 
 ```lm2
 document\sheet\libxls\xls_showXF(input_xf)
@@ -900,7 +936,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWB` | `@c.xlsWorkBook` | — |
+| `pWB` | `@xlsWorkBook` | — |
+
+**LMX result type:** `@xlsSummaryInfo`.
 
 ```c
 xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )
@@ -910,7 +948,7 @@ http://poi.apache.org/hpsf/internals.html or google "DocumentSummaryInformation 
 
 **Native result:** `xlsSummaryInfo *`.
 
-**Call shape [`xls_summaryInfo`](../document.lm2#L94864):**
+**Call shape [`xls_summaryInfo`](../document.lm2#L105451):**
 
 ```lm2
 document\sheet\libxls\xls_summaryInfo(input_pWB)

@@ -4,6 +4,7 @@ C99Help_base_zlib:
     []char: component "base:zlib"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_zlib.lmx"
     []char: methodGuide "help/base_zlib.md#method-capi_c96172ff21b7735e"
     Brief:
@@ -13,8 +14,8 @@ C99Help_base_zlib:
         []char: nativeSymbol "compressBound"
         []char: cDeclaration "ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )"
         []char: nativeResult "uLong"
-        []char: resultModel "c.uLong"
-        []char: adapterResult "c.uLong"
+        []char: resultModel "uLong"
+        []char: adapterResult "uLong"
         []char: version "1.4"
         []char: license "zlib; LICENSE retained"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -45,8 +46,8 @@ C99Help_base_zlib:
     ---
     Examples:
         usage:
-            c.uLong: sourceLen
-            return: c.uLong
+            archive\zlib\uLong: sourceLen
+            return: archive\zlib\uLong
             run:
                 return: archive\zlib\compressBound(sourceLen)
     ---
@@ -58,11 +59,11 @@ C99Help_base_zlib:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the conservative output capacity for 100 source bytes."
         behavior:
-            c.uLong: sourceLen
+            archive\zlib\uLong: sourceLen
             return: int
             check:
-                c.uLong: input00_00 sourceLen
-                c.uLong: actual00 C99Help_base_zlib\Examples\usage\run(input00_00)
+                archive\zlib\uLong: input00_00 sourceLen
+                archive\zlib\uLong: actual00 C99Help_base_zlib\Examples\usage\run(input00_00)
                 if: actual00 != (113)
                     return: 0
                 return: 1

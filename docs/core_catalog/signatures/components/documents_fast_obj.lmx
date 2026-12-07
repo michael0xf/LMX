@@ -111,14 +111,14 @@ C99SignatureData_documents_fast_obj:
 
 C99Signatures_documents_fast_obj:
     Facades:
-        fast_obj_destroy :: image\scene\fast_obj\ref_c_fastObjMesh\mesh_to_void
-        fast_obj_read :: image\scene\fast_obj\c_lmx_documents_fast_obj_readonly_char_e97410b82a\path_to_ref_c_fastObjMesh
-        fast_obj_read_with_callbacks :: image\scene\fast_obj\mixed_c_lmx_documents_fast_obj_readonly_char_e97410b82a_c_lmx_docume_776f844ddc30\path_callbacks_user_data_to_ref_c_fastObjMesh
+        fast_obj_destroy :: image\scene\fast_obj\ref_fastObjMesh\mesh_to_void
+        fast_obj_read :: image\scene\fast_obj\const_char_ptr\path_to_ref_fastObjMesh
+        fast_obj_read_with_callbacks :: image\scene\fast_obj\mixed_const_char_ptr_ref_const_fastObjCallbacks_ref_\path_callbacks_user_data_to_ref_fastObjMesh
     Native:
         array_realloc :: C99SignatureData_documents_fast_obj\d_a5b4854ec51aebe1980e
-        fast_obj_destroy :: image\scene\fast_obj\ref_c_fastObjMesh\mesh_to_void
-        fast_obj_read :: image\scene\fast_obj\c_lmx_documents_fast_obj_readonly_char_e97410b82a\path_to_ref_c_fastObjMesh
-        fast_obj_read_with_callbacks :: image\scene\fast_obj\mixed_c_lmx_documents_fast_obj_readonly_char_e97410b82a_c_lmx_docume_776f844ddc30\path_callbacks_user_data_to_ref_c_fastObjMesh
+        fast_obj_destroy :: image\scene\fast_obj\ref_fastObjMesh\mesh_to_void
+        fast_obj_read :: image\scene\fast_obj\const_char_ptr\path_to_ref_fastObjMesh
+        fast_obj_read_with_callbacks :: image\scene\fast_obj\mixed_const_char_ptr_ref_const_fastObjCallbacks_ref_\path_callbacks_user_data_to_ref_fastObjMesh
         file_close_1a5575762b8b691f :: C99SignatureData_documents_fast_obj\d_7d73d45827f6e2c015be
         file_open_0b6f68ac33f75d63 :: C99SignatureData_documents_fast_obj\d_5306f64f9dddcfe1c510
         file_read_859756dda1fbfba1 :: C99SignatureData_documents_fast_obj\d_1704f99b81d9323fafdf

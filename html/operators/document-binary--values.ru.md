@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L604) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2466) | Чтение и запись MessagePack, теги и деревья. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L14374) | Перестановка байтов чисел фиксированной ширины. |
-| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7817) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
-| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L14425) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L644) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2566) | Чтение и запись MessagePack, теги и деревья. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L15034) | Перестановка байтов чисел фиксированной ширины. |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L8297) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
+| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L15115) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
 
 <a id="purpose-values"></a>
 ## Типы и значения
@@ -29,9 +29,9 @@
 | `buffer`, `buffer_size` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 | `num`, `d`, `arg1`, `i`, `x`, `b`, `f`, `u` | Скаляр, из которого строится тег, или число для перестановки байтов. В SDL_Swap* arg1 — само число, а не адрес массива. |
 
-- [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L14382)
+- [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L15052)
 
-  **Форма вызова [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L14382):**
+  **Форма вызова [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L15052):**
 
   ```lm2
   document\binary\sdl\Swap16(input_arg1)
@@ -43,9 +43,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dd0247853a9ed5b4).
 
-- [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L14392)
+- [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L15072)
 
-  **Форма вызова [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L14392):**
+  **Форма вызова [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L15072):**
 
   ```lm2
   document\binary\sdl\Swap32(input_arg1)
@@ -57,9 +57,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1c31924966645fd).
 
-- [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L14402)
+- [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L15092)
 
-  **Форма вызова [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L14402):**
+  **Форма вызова [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L15092):**
 
   ```lm2
   document\binary\sdl\Swap64(input_arg1)
@@ -71,13 +71,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eaea77c5039271de).
 
-- [`document\binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L14414)
+- [`document\binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15104)
 
   Поменять byte числа с плавающей запятой.
 
   **Результат:** x, с byte в обратном порядке.
 
-  **Форма вызова [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L14414):**
+  **Форма вызова [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15104):**
 
   ```lm2
   document\binary\sdl\SwapFloat(input_x)
@@ -89,11 +89,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe01c7bc3ced75fa).
 
-- [`document\binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L14504)
+- [`document\binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16118)
 
   логические значения
 
-  **Форма вызова [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L14504):**
+  **Форма вызова [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16118):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_boolean(input_value)
@@ -105,9 +105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_2ac31514c16c4bb6).
 
-- [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L14515)
+- [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16129)
 
-  **Форма вызова [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L14515):**
+  **Форма вызова [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16129):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_double(input_value)
@@ -119,9 +119,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_32d87554f8cac0c0).
 
-- [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L14520)
+- [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16134)
 
-  **Форма вызова [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L14520):**
+  **Форма вызова [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16134):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_float(input_value)
@@ -133,11 +133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_f2ffd961da556af2).
 
-- [`document\binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L14526)
+- [`document\binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16140)
 
   floating point
 
-  **Форма вызова [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L14526):**
+  **Форма вызова [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16140):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_half_float(input_value)
@@ -149,11 +149,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_0f41aa2e09f7fe52).
 
-- [`document\binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L14532)
+- [`document\binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16146)
 
   integer
 
-  **Форма вызова [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L14532):**
+  **Форма вызова [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16146):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_integer(input_value)
@@ -165,9 +165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_774c9801f967b7b7).
 
-- [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L14547)
+- [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16161)
 
-  **Форма вызова [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L14547):**
+  **Форма вызова [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16161):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
@@ -179,9 +179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_21099cffbce46150).
 
-- [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L14580)
+- [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16194)
 
-  **Форма вызова [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L14580):**
+  **Форма вызова [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16194):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
@@ -193,9 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_a152960d8960cc9f).
 
-- [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L720)
+- [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2064)
 
-  **Форма вызова [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L720):**
+  **Форма вызова [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2064):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_bool(input_obj input_b)
@@ -207,9 +207,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_20e4b5ec0be71f3b).
 
-- [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L883)
+- [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L1972)
 
-  **Форма вызова [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L883):**
+  **Форма вызова [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L1972):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_double(input_obj input_d)
@@ -221,9 +221,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_f663c09d77551222).
 
-- [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L895)
+- [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L1984)
 
-  **Форма вызова [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L895):**
+  **Форма вызова [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L1984):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_float(input_obj input_f)
@@ -235,9 +235,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_6b360e7e2776082f).
 
-- [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L744)
+- [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2008)
 
-  **Форма вызова [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L744):**
+  **Форма вызова [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2008):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_int(input_obj input_i)
@@ -249,9 +249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d80f076aa2057ba9).
 
-- [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L762)
+- [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2026)
 
-  **Форма вызова [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L762):**
+  **Форма вызова [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2026):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
@@ -263,9 +263,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_442eb744dfa1c7d2).
 
-- [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L812)
+- [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2088)
 
-  **Форма вызова [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L812):**
+  **Форма вызова [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2088):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_uint(input_obj input_i)
@@ -277,9 +277,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_883053314cf11aa8).
 
-- [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L853)
+- [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2129)
 
-  **Форма вызова [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L853):**
+  **Форма вызова [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2129):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
@@ -291,9 +291,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_fdcd079d931ab1d3).
 
-- [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L622)
+- [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2228)
 
-  **Форма вызова [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L622):**
+  **Форма вызова [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2228):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_bool(input_obj)
@@ -305,9 +305,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_00fbcc382aa185d3).
 
-- [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L632)
+- [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2238)
 
-  **Форма вызова [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L632):**
+  **Форма вызова [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2238):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_double(input_obj)
@@ -319,9 +319,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_56eefb40807336ef).
 
-- [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L642)
+- [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2248)
 
-  **Форма вызова [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L642):**
+  **Форма вызова [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2248):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_float(input_obj)
@@ -333,9 +333,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_92faedb4bd201a55).
 
-- [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L647)
+- [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2253)
 
-  **Форма вызова [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L647):**
+  **Форма вызова [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2253):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_int(input_obj)
@@ -347,9 +347,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_17b1de9630b7c7c5).
 
-- [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L678)
+- [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2284)
 
-  **Форма вызова [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L678):**
+  **Форма вызова [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2284):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_sinteger(input_obj)
@@ -361,9 +361,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_41246de74ca34323).
 
-- [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L693)
+- [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2299)
 
-  **Форма вызова [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L693):**
+  **Форма вызова [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2299):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_uint(input_obj)
@@ -375,9 +375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b0b69161659ae720).
 
-- [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L698)
+- [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2304)
 
-  **Форма вызова [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L698):**
+  **Форма вызова [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2304):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_uinteger(input_obj)
@@ -389,11 +389,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_a63029ee591e75fe).
 
-- [`document\binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L2694)
+- [`document\binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5741)
 
   Возвращает значение bool узла. Если этот узел имеет неправильный type, возвращается false и возникает mpack_error_type.
 
-  **Форма вызова [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L2694):**
+  **Форма вызова [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5741):**
 
   ```lm2
   document\binary\mpack\mpack_node_bool(input_node)
@@ -405,11 +405,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ce02b7a2c86b3c41).
 
-- [`document\binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L2906)
+- [`document\binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5599)
 
   Возвращает значение double узла. Базовое значение может быть integer float или double; значение преобразуется в double.
 
-  **Форма вызова [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L2906):**
+  **Форма вызова [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5599):**
 
   ```lm2
   document\binary\mpack\mpack_node_double(input_node)
@@ -421,11 +421,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6aac51c75d0f5278).
 
-- [`document\binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L2913)
+- [`document\binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5606)
 
   Возвращает значение double узла. Базовое значение должно быть float или double, а не integer. Это гарантирует отсутствие потери точности.
 
-  **Форма вызова [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L2913):**
+  **Форма вызова [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5606):**
 
   ```lm2
   document\binary\mpack\mpack_node_double_strict(input_node)
@@ -437,11 +437,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6bb53feff265e377).
 
-- [`document\binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L2924)
+- [`document\binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5617)
 
   Возвращает значение float узла. Базовое значение может быть integer float или double; значение преобразуется в float.
 
-  **Форма вызова [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L2924):**
+  **Форма вызова [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5617):**
 
   ```lm2
   document\binary\mpack\mpack_node_float(input_node)
@@ -453,11 +453,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_af0b15b7790bbe91).
 
-- [`document\binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L2931)
+- [`document\binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5624)
 
   Возвращает значение float узла. Базовое значение должно быть float, а не double или integer. Это гарантирует отсутствие потери точности.
 
-  **Форма вызова [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L2931):**
+  **Форма вызова [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5624):**
 
   ```lm2
   document\binary\mpack\mpack_node_float_strict(input_node)
@@ -469,11 +469,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4b04ad0b331df716).
 
-- [`document\binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L2717)
+- [`document\binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5645)
 
   Возвращает значение узла со знаком 16-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L2717):**
+  **Форма вызова [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5645):**
 
   ```lm2
   document\binary\mpack\mpack_node_i16(input_node)
@@ -485,11 +485,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a7ed9dadfaab1940).
 
-- [`document\binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L2728)
+- [`document\binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5656)
 
   Возвращает значение узла со знаком 32-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L2728):**
+  **Форма вызова [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5656):**
 
   ```lm2
   document\binary\mpack\mpack_node_i32(input_node)
@@ -501,11 +501,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7630c3d72d5f80c0).
 
-- [`document\binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L2739)
+- [`document\binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5667)
 
   Возвращает значение узла со знаком 64-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L2739):**
+  **Форма вызова [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5667):**
 
   ```lm2
   document\binary\mpack\mpack_node_i64(input_node)
@@ -517,11 +517,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_12a442d19496eb1d).
 
-- [`document\binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L2762)
+- [`document\binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5690)
 
   Возвращает значение узла со знаком 8-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L2762):**
+  **Форма вызова [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5690):**
 
   ```lm2
   document\binary\mpack\mpack_node_i8(input_node)
@@ -533,11 +533,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ae4c26f8b0f7656c).
 
-- [`document\binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L2941)
+- [`document\binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5634)
 
   Возвращает значение int узла.
 
-  **Форма вызова [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L2941):**
+  **Форма вызова [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5634):**
 
   ```lm2
   document\binary\mpack\mpack_node_int(input_node)
@@ -549,11 +549,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cd7a806da6e72490).
 
-- [`document\binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3334)
+- [`document\binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3040)
 
   Возвращает true, если данная карта узла содержит ровно одну запись с заданным integer ключом.
 
-  **Форма вызова [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3334):**
+  **Форма вызова [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3040):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
@@ -565,11 +565,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_49d24221fa5ea29c).
 
-- [`document\binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3500)
+- [`document\binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3247)
 
   Возвращает true, если данная карта узла содержит ровно одну запись с данным integer ключом без знака.
 
-  **Форма вызова [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3500):**
+  **Форма вызова [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3247):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
@@ -581,13 +581,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cc8771a224cf82b3).
 
-- [`document\binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3312)
+- [`document\binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3018)
 
   Возвращает узел значения в данной карте для данного integer ключа.
 
   **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3312):**
+  **Форма вызова [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3018):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_int(input_node input_num)
@@ -599,13 +599,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_267a029e11ae0277).
 
-- [`document\binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3322)
+- [`document\binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3028)
 
   Возвращает узел значения в данной карте для данного integer ключа или отсутствующий узел, если карта не содержит заданный ключ.
 
   **Результат:** Узел значения для данного ключа или отсутствующий узел, если ключ не существует, или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3322):**
+  **Форма вызова [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3028):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
@@ -617,13 +617,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_14c75f56627f68b5).
 
-- [`document\binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3478)
+- [`document\binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3225)
 
   Возвращает узел значения в данной карте для данного integer ключа без знака.
 
   **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3478):**
+  **Форма вызова [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3225):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_uint(input_node input_num)
@@ -635,13 +635,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_29dfc06e65708c01).
 
-- [`document\binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3488)
+- [`document\binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3235)
 
   Возвращает узел значения в данной карте для данного integer ключа без знака или отсутствующий узел, если карта не содержит заданный ключ.
 
   **Результат:** Узел значения для данного ключа или отсутствующий узел, если ключ не существует, или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3488):**
+  **Форма вызова [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3235):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
@@ -653,11 +653,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_52ed19c92f1e2d73).
 
-- [`document\binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L3020)
+- [`document\binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L5903)
 
   Устарело.
 
-  **Форма вызова [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L3020):**
+  **Форма вызова [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L5903):**
 
   ```lm2
   document\binary\mpack\mpack_node_print(input_node)
@@ -669,11 +669,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e76dfc26f5fe8800).
 
-- [`document\binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3527)
+- [`document\binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3094)
 
   Преобразует узел в псевдо-string JSON для целей отладки, помещая результат в заданный buffer с нулевым знаком завершения.
 
-  **Форма вызова [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3527):**
+  **Форма вызова [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3094):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
@@ -685,11 +685,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2851b6ad43af7e3c).
 
-- [`document\binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3464)
+- [`document\binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3067)
 
   Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3464):**
+  **Форма вызова [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3067):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
@@ -701,11 +701,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3ba239ecef69a9a5).
 
-- [`document\binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3512)
+- [`document\binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3079)
 
   Преобразует узел в псевдо-JSON для целей отладки и печатает его в заданный файл.
 
-  **Форма вызова [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3512):**
+  **Форма вызова [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3079):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_file(input_node input_file)
@@ -717,11 +717,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2acf1e6dcb89e3d6).
 
-- [`document\binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3026)
+- [`document\binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L5909)
 
   Преобразует узел в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
-  **Форма вызова [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3026):**
+  **Форма вызова [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L5909):**
 
   ```lm2
   document\binary\mpack\mpack_node_print_to_stdout(input_node)
@@ -733,11 +733,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_70c1eb797761d023).
 
-- [`document\binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L2877)
+- [`document\binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5846)
 
   Возвращает значение double узла в виде необработанного uint64_t. Базовое значение должно быть double, а не float или integer.
 
-  **Форма вызова [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L2877):**
+  **Форма вызова [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5846):**
 
   ```lm2
   document\binary\mpack\mpack_node_raw_double(input_node)
@@ -749,11 +749,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a819f082658d0cf9).
 
-- [`document\binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L2852)
+- [`document\binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5821)
 
   Возвращает значение float узла в виде необработанного uint32_t. Базовое значение должно быть float, а не double или integer.
 
-  **Форма вызова [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L2852):**
+  **Форма вызова [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5821):**
 
   ```lm2
   document\binary\mpack\mpack_node_raw_float(input_node)
@@ -765,11 +765,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_20cdfb6b3cc0bdbd).
 
-- [`document\binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L2835)
+- [`document\binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5804)
 
   Возвращает unsigned значение 16-bit узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L2835):**
+  **Форма вызова [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5804):**
 
   ```lm2
   document\binary\mpack\mpack_node_u16(input_node)
@@ -781,11 +781,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_73c41ffaea13c991).
 
-- [`document\binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L2866)
+- [`document\binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5835)
 
   Возвращает unsigned значение 32-bit узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L2866):**
+  **Форма вызова [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5835):**
 
   ```lm2
   document\binary\mpack\mpack_node_u32(input_node)
@@ -797,11 +797,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_73cc9837de91176b).
 
-- [`document\binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L2884)
+- [`document\binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L5853)
 
   Возвращает 64-битное unsigned значение узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L2884):**
+  **Форма вызова [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L5853):**
 
   ```lm2
   document\binary\mpack\mpack_node_u64(input_node)
@@ -813,11 +813,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fa11fb96ebcf9c2c).
 
-- [`document\binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L2895)
+- [`document\binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L5864)
 
   Возвращает 8-битное unsigned значение узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-  **Форма вызова [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L2895):**
+  **Форма вызова [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L5864):**
 
   ```lm2
   document\binary\mpack\mpack_node_u8(input_node)
@@ -829,11 +829,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5e5a3dff5f1d9352).
 
-- [`document\binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L2981)
+- [`document\binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5793)
 
   Возвращает unsigned значение int узла.
 
-  **Форма вызова [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L2981):**
+  **Форма вызова [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5793):**
 
   ```lm2
   document\binary\mpack\mpack_node_uint(input_node)
@@ -845,11 +845,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b568e7f7aa5d815).
 
-- [`document\binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L3115)
+- [`document\binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6917)
 
   Выполняет ручное преобразование сокращения необработанного битового представления 64 double. Это полезно для анализа двойных чисел на платформах, поддерживающих только числа с плавающей запятой (например, AVR).
 
-  **Форма вызова [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L3115):**
+  **Форма вызова [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6917):**
 
   ```lm2
   document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
@@ -861,9 +861,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_847b2dbd2ac695ee).
 
-- [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L2474)
+- [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6163)
 
-  **Форма вызова [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L2474):**
+  **Форма вызова [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6163):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bool(input_value)
@@ -875,11 +875,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_caf86b5385a99251).
 
-- [`document\binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6274)
+- [`document\binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6566)
 
   Получает boolean значение тега type bool. Тег должен иметь type @ref mpack_type_bool.
 
-  **Форма вызова [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6274):**
+  **Форма вызова [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6566):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bool_value(input_tag)
@@ -891,9 +891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5d1fbdd6b9a35e90).
 
-- [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L3140)
+- [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2712)
 
-  **Форма вызова [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L3140):**
+  **Форма вызова [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2712):**
 
   ```lm2
   document\binary\mpack\mpack_tag_double(input_value)
@@ -905,9 +905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_62a311f8283fbbd0).
 
-- [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L3150)
+- [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2722)
 
-  **Форма вызова [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L3150):**
+  **Форма вызова [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2722):**
 
   ```lm2
   document\binary\mpack\mpack_tag_float(input_value)
@@ -919,9 +919,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f2a08b00038e367b).
 
-- [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2519)
+- [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2761)
 
-  **Форма вызова [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2519):**
+  **Форма вызова [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2761):**
 
   ```lm2
   document\binary\mpack\mpack_tag_int(input_value)
@@ -933,11 +933,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4e55c5905d5c51a7).
 
-- [`document\binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6284)
+- [`document\binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6536)
 
   Получает integer значение со знаком тега type int.
 
-  **Форма вызова [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6284):**
+  **Форма вызова [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6536):**
 
   ```lm2
   document\binary\mpack\mpack_tag_int_value(input_tag)
@@ -949,11 +949,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3ba1f55bc3aebff7).
 
-- [`document\binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L2480)
+- [`document\binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6169)
 
   Создает тег bool.
 
-  **Форма вызова [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L2480):**
+  **Форма вызова [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6169):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_bool(input_value)
@@ -965,11 +965,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_dc4fb3e1a2c63181).
 
-- [`document\binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2525)
+- [`document\binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2767)
 
   Создает подписанный тег int.
 
-  **Форма вызова [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2525):**
+  **Форма вызова [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2767):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_int(input_value)
@@ -1001,11 +1001,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d228c55915d190b9).
 
-- [`document\binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L3125)
+- [`document\binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6927)
 
   Создает unsigned тег int.
 
-  **Форма вызова [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L3125):**
+  **Форма вызова [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6927):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_uint(input_value)
@@ -1033,9 +1033,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_035698215d372cec).
 
-- [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L3130)
+- [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6932)
 
-  **Форма вызова [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L3130):**
+  **Форма вызова [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6932):**
 
   ```lm2
   document\binary\mpack\mpack_tag_uint(input_value)
@@ -1047,11 +1047,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0e5fb588f15ceb00).
 
-- [`document\binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6354)
+- [`document\binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6616)
 
   Получает unsigned целое значение тега type uint.
 
-  **Форма вызова [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6354):**
+  **Форма вызова [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6616):**
 
   ```lm2
   document\binary\mpack\mpack_tag_uint_value(input_tag)
@@ -1071,11 +1071,11 @@
 | `node`, `it`, `obj`, `value`, `tag`, `map`, `element`, `child` | Узел, значение или тег формата. Итератор выбирает текущий элемент, а child/element задаёт вложенный элемент при обходе. |
 | `count`, `size`, `buffer`, `index`, `maxsize`, `length`, `bufsize`, `out` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 
-- [`document\binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L15370)
+- [`document\binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16013)
 
   Перемещает значение CBOR `it` на один элемент, пропуская контейнеры. В отличие от cbor_value_advance_fixed(), эту function можно вызвать для значения CBOR любого type. Однако, если type является контейнер (карта или array) или string с фрагментированной payload, эта function не будет выполняться за постоянное время и будет рекурсивно обращаться к самой себе (она будет выполняться за время O(n) для количества элементов или фрагментов и будет использовать memory O(n) для количества вложенных контейнеров).
 
-  **Форма вызова [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L15370):**
+  **Форма вызова [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16013):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_advance(input_it)
@@ -1087,11 +1087,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_2937b388cc5104b3).
 
-- [`document\binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L15377)
+- [`document\binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16020)
 
   Перемещает значение CBOR `it` на одну позицию фиксированного размера. К type фиксированного размера относятся: integer, теги, простые type (включая boolean, нулевые и неопределенные значения) и type с плавающей запятой.
 
-  **Форма вызова [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L15377):**
+  **Форма вызова [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16020):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_advance_fixed(input_it)
@@ -1103,11 +1103,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_784ecb09187f3ec5).
 
-- [`document\binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L14787)
+- [`document\binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15727)
 
   Создает iterator CborValue, указывающий на первый элемент контейнера, представленный `it`, и сохраняет его в `recursed.`. object контейнера `it` необходимо сохранить и снова передать в cbor_value_leave_container(), чтобы продолжить обход этого контейнера.
 
-  **Форма вызова [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L14787):**
+  **Форма вызова [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15727):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
@@ -1119,11 +1119,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_2c632f573490ee80).
 
-- [`document\binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L14498)
+- [`document\binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16112)
 
   Карты и array
 
-  **Форма вызова [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L14498):**
+  **Форма вызова [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16112):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_array(input_value)
@@ -1135,9 +1135,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_8f3aa4c4a6a23c81).
 
-- [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L14470)
+- [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16093)
 
-  **Форма вызова [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L14470):**
+  **Форма вызова [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16093):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_container(input_it)
@@ -1149,9 +1149,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_3aa2c0b16a842617).
 
-- [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L14542)
+- [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16156)
 
-  **Форма вызова [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L14542):**
+  **Форма вызова [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16156):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_map(input_value)
@@ -1163,11 +1163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_abfe3251c653b054).
 
-- [`document\binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15300)
+- [`document\binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15570)
 
   Обновляет `it`, чтобы он указывал на следующий элемент после контейнера. Рекурсивный object \a должен указывать на элемент, полученный либо путем перемещения последнего элемента контейнера (через cbor_value_advance(), cbor_value_advance_fixed(), a, вложенный cbor_value_leave_container(), либо pointer \c next из cbor_value_copy_string() или cbor_value_dup_string()).
 
-  **Форма вызова [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15300):**
+  **Форма вызова [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15570):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
@@ -1179,11 +1179,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_76f4677539275bad).
 
-- [`document\binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L14669)
+- [`document\binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15656)
 
   Пытается найти значение в карте `map`, соответствующее записи текстовой string `string.`. Если iterator `value` не указывает на карту CBOR, поведение не определено, поэтому рекомендуется выполнить проверку с помощью `cbor_value_get_type` или \ref cbor_value_is_map.
 
-  **Форма вызова [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L14669):**
+  **Форма вызова [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15656):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
@@ -1195,11 +1195,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_1d91494299aeb24a).
 
-- [`document\binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15326)
+- [`document\binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15584)
 
   Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
 
-  **Форма вызова [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15326):**
+  **Форма вызова [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15584):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
@@ -1211,11 +1211,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_e28bd8f6a1c33db7).
 
-- [`document\binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15341)
+- [`document\binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15599)
 
   Для следующего API требуется размещенная реализация C (используется FILE*).
 
-  **Форма вызова [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15341):**
+  **Форма вызова [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15599):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
@@ -1227,9 +1227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_4a8e7fb84e3628b4).
 
-- [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L823)
+- [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2099)
 
-  **Форма вызова [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L823):**
+  **Форма вызова [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2099):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_array(input_obj input_size)
@@ -1241,9 +1241,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_a349d6df85ff3434).
 
-- [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L835)
+- [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2111)
 
-  **Форма вызова [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L835):**
+  **Форма вызова [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2111):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_map(input_obj input_size)
@@ -1255,9 +1255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1b573a2e8fa7660f).
 
-- [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L612)
+- [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2218)
 
-  **Форма вызова [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L612):**
+  **Форма вызова [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2218):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_array(input_obj)
@@ -1269,9 +1269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_91b77528e98c2eed).
 
-- [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L663)
+- [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2269)
 
-  **Форма вызова [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L663):**
+  **Форма вызова [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2269):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_map(input_obj)
@@ -1283,11 +1283,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_21d879cc75dcaa27).
 
-- [`document\binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3601)
+- [`document\binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3168)
 
   Возвращает узел данного array по заданному index. Если узел не является array, возникает `mpack_error_type` и возвращается нулевой узел. Если данный index выходит за пределы, возникает `mpack_error_data` и возвращается нулевой узел.
 
-  **Форма вызова [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3601):**
+  **Форма вызова [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3168):**
 
   ```lm2
   document\binary\mpack\mpack_node_array_at(input_node input_index)
@@ -1299,11 +1299,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_79df40cf6e596f3c).
 
-- [`document\binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L2952)
+- [`document\binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5764)
 
   Возвращает длину данного узла array. Вызывает mpack_error_type и возвращает 0, если данный узел не является array.
 
-  **Форма вызова [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L2952):**
+  **Форма вызова [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5764):**
 
   ```lm2
   document\binary\mpack\mpack_node_array_length(input_node)
@@ -1315,11 +1315,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7dae45329ca425ed).
 
-- [`document\binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L2772)
+- [`document\binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5576)
 
   Возвращает pointer на данные, содержащиеся в этом узле интервала.
 
-  **Форма вызова [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L2772):**
+  **Форма вызова [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5576):**
 
   ```lm2
   document\binary\mpack\mpack_node_bin_data(input_node)
@@ -1331,11 +1331,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93f14c8e733b5d77).
 
-- [`document\binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2958)
+- [`document\binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5770)
 
   Возвращает количество byte в данном узле интервала.
 
-  **Форма вызова [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2958):**
+  **Форма вызова [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5770):**
 
   ```lm2
   document\binary\mpack\mpack_node_bin_size(input_node)
@@ -1347,11 +1347,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_af3c39b2306fc97e).
 
-- [`document\binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L2990)
+- [`document\binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L5873)
 
   Проверяет, что данный узел содержит действительную string UTF-8 .
 
-  **Форма вызова [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L2990):**
+  **Форма вызова [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L5873):**
 
   ```lm2
   document\binary\mpack\mpack_node_check_utf8(input_node)
@@ -1363,11 +1363,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b2b9103f80b2e8fb).
 
-- [`document\binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L2996)
+- [`document\binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5879)
 
   Проверяет, что данный узел содержит действительную string UTF-8  без byte NUL.
 
-  **Форма вызова [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L2996):**
+  **Форма вызова [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5879):**
 
   ```lm2
   document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
@@ -1379,9 +1379,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cb484e513fece29f).
 
-- [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3587)
+- [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3154)
 
-  **Форма вызова [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3587):**
+  **Форма вызова [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3154):**
 
   ```lm2
   document\binary\mpack\mpack_node_child(input_node input_child)
@@ -1393,11 +1393,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_00d8b877bd248087).
 
-- [`document\binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3566)
+- [`document\binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3133)
 
   Проверяет, что данный узел содержит string без byte NUL, копирует string в заданный buffer и добавляет нулевой признак завершения.
 
-  **Форма вызова [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3566):**
+  **Форма вызова [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3133):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
@@ -1409,13 +1409,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ffdfde5972b41143).
 
-- [`document\binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3542)
+- [`document\binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3109)
 
   Копирует byte, содержащиеся в этом узле, в заданный buffer, возвращая количество byte в узле.
 
   **Результат:** Число byte в узле или ноль в случае возникновения ошибки.
 
-  **Форма вызова [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3542):**
+  **Форма вызова [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3109):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
@@ -1427,13 +1427,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c8a4f37271c30ed7).
 
-- [`document\binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3552)
+- [`document\binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3119)
 
   Проверяет, что данный узел содержит действительную string UTF-8 , и копирует string в заданный buffer, возвращая количество byte в string.
 
   **Результат:** Число byte в узле или ноль в случае возникновения ошибки.
 
-  **Форма вызова [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3552):**
+  **Форма вызова [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3119):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
@@ -1445,11 +1445,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8f9c982eb98e40a3).
 
-- [`document\binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3575)
+- [`document\binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3142)
 
   Проверяет, что данный узел содержит действительную string UTF-8  без byte NUL, копирует string в заданный buffer и добавляет нулевой признак завершения.
 
-  **Форма вызова [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3575):**
+  **Форма вызова [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3142):**
 
   ```lm2
   document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
@@ -1461,13 +1461,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_480aa80db5d7062f).
 
-- [`document\binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3628)
+- [`document\binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3195)
 
   Выделяет новую string с нулевым завершением с помощью MPACK_MALLOC() со string, содержащейся в этом узле.
 
   **Результат:** Выделенная string или NULL в случае возникновения ошибки.
 
-  **Форма вызова [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3628):**
+  **Форма вызова [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3195):**
 
   ```lm2
   document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
@@ -1479,11 +1479,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8d0c2fe08085358d).
 
-- [`document\binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L2778)
+- [`document\binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5582)
 
   Возвращает pointer на данные, содержащиеся в этом узле.
 
-  **Форма вызова [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L2778):**
+  **Форма вызова [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5582):**
 
   ```lm2
   document\binary\mpack\mpack_node_data(input_node)
@@ -1495,13 +1495,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f4196c915908a2a7).
 
-- [`document\binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3636)
+- [`document\binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3203)
 
   Выделяет новый фрагмент данных с помощью MPACK_MALLOC() с byte, содержащимися в этом узле.
 
   **Результат:** Выделенные данные или NULL в случае возникновения ошибки.
 
-  **Форма вызова [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3636):**
+  **Форма вызова [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3203):**
 
   ```lm2
   document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
@@ -1513,11 +1513,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ccd7288e2051b7f7).
 
-- [`document\binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L2845)
+- [`document\binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5814)
 
   Возвращает длину заданного узла str, bin или ext.
 
-  **Форма вызова [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L2845):**
+  **Форма вызова [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5814):**
 
   ```lm2
   document\binary\mpack\mpack_node_data_len(input_node)
@@ -1529,7 +1529,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_20f98a896add7a56).
 
-- [`document\binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3427)
+- [`document\binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L2953)
 
   Ищет в заданном array string string, соответствующую данному узлу, и возвращает ее index.
 
@@ -1546,7 +1546,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3427):**
+  **Форма вызова [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L2953):**
 
   ```lm2
   document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
@@ -1558,7 +1558,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_16ca5f6cda78d682).
 
-- [`document\binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3437)
+- [`document\binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L2963)
 
   Ищет в заданном array string string, соответствующую данному узлу, возвращая его index или `count`, если ни одна string не соответствует.
 
@@ -1575,7 +1575,7 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3437):**
+  **Форма вызова [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L2963):**
 
   ```lm2
   document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
@@ -1587,11 +1587,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6f94fe316114a355).
 
-- [`document\binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L2794)
+- [`document\binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5700)
 
   Возвращает состояние ошибки дерева узла.
 
-  **Форма вызова [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L2794):**
+  **Форма вызова [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5700):**
 
   ```lm2
   document\binary\mpack\mpack_node_error(input_node)
@@ -1603,11 +1603,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_530e32f60811d25b).
 
-- [`document\binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L2755)
+- [`document\binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5683)
 
   Возвращает type расширения данного узла ext.
 
-  **Форма вызова [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L2755):**
+  **Форма вызова [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5683):**
 
   ```lm2
   document\binary\mpack\mpack_node_exttype(input_node)
@@ -1619,11 +1619,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_16da897cde454de5).
 
-- [`document\binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L3002)
+- [`document\binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L5885)
 
   Проверяет, имеет ли данный узел type bool со значением false, в противном случае вызывает mpack_error_type.
 
-  **Форма вызова [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L3002):**
+  **Форма вызова [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L5885):**
 
   ```lm2
   document\binary\mpack\mpack_node_false(input_node)
@@ -1635,11 +1635,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_164f4814c9a716d7).
 
-- [`document\binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3449)
+- [`document\binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3052)
 
   Помещает дерево узла в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3449):**
+  **Форма вызова [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3052):**
 
   ```lm2
   document\binary\mpack\mpack_node_flag_error(input_node input_error)
@@ -1651,11 +1651,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_287311ae38ac5d6a).
 
-- [`document\binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L2700)
+- [`document\binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5747)
 
   Возвращает true, если данный handle узла указывает на отсутствующий узел; ложь в противном случае.
 
-  **Форма вызова [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L2700):**
+  **Форма вызова [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5747):**
 
   ```lm2
   document\binary\mpack\mpack_node_is_missing(input_node)
@@ -1667,11 +1667,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_80aa5a21cf072030).
 
-- [`document\binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2706)
+- [`document\binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5753)
 
   Возвращает true, если данный узел является нулевым узлом; ложь в противном случае.
 
-  **Форма вызова [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2706):**
+  **Форма вызова [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5753):**
 
   ```lm2
   document\binary\mpack\mpack_node_is_nil(input_node)
@@ -1683,11 +1683,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e215a315c702297c).
 
-- [`document\binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3370)
+- [`document\binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L2937)
 
   Возвращает true, если данная карта узлов содержит ровно одну запись с заданным строковым ключом, завершающимся нулем.
 
-  **Форма вызова [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3370):**
+  **Форма вызова [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L2937):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
@@ -1699,11 +1699,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7aee2ef055431f3a).
 
-- [`document\binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3411)
+- [`document\binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3004)
 
   Возвращает true, если данная карта узла содержит ровно одну запись с заданным строковым ключом.
 
-  **Форма вызова [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3411):**
+  **Форма вызова [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3004):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
@@ -1715,11 +1715,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b48f7ccf16fea57).
 
-- [`document\binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L2965)
+- [`document\binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5777)
 
   Возвращает количество пар ключ/значение в данном узле карты. Вызывает mpack_error_type и возвращает 0, если данный узел не является картой.
 
-  **Форма вызова [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L2965):**
+  **Форма вызова [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5777):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_count(input_node)
@@ -1731,13 +1731,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1688af0beb96e2f).
 
-- [`document\binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3348)
+- [`document\binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L2915)
 
   Возвращает узел значения в данной карте для заданного строкового ключа, завершающегося нулем.
 
   **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3348):**
+  **Форма вызова [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L2915):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
@@ -1749,13 +1749,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_62e5d3015c2fde2a).
 
-- [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3358)
+- [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925)
 
   Возвращает узел значения в данной карте для заданного строкового ключа, завершающегося нулем, или отсутствующий узел, если карта не содержит заданный ключ.
 
   **Результат:** Узел значения для данного ключа или отсутствующий узел, если ключ не существует, или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3358):**
+  **Форма вызова [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
@@ -1767,11 +1767,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5dbf72629ba11efd).
 
-- [`document\binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3608)
+- [`document\binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3175)
 
   Возвращает ключевой узел на данной карте по заданному index.
 
-  **Форма вызова [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3608):**
+  **Форма вызова [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3175):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_key_at(input_node input_index)
@@ -1783,13 +1783,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_50280feed42a49a1).
 
-- [`document\binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3386)
+- [`document\binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L2979)
 
   Возвращает узел значения в данной карте для данного строкового ключа.
 
   **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3386):**
+  **Форма вызова [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L2979):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
@@ -1801,13 +1801,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_be5967df3d5709d6).
 
-- [`document\binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3397)
+- [`document\binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L2990)
 
   Возвращает узел значения в данной карте для данного строкового ключа или отсутствующий узел, если карта не содержит заданный ключ.
 
   **Результат:** Узел значения для данного ключа или отсутствующий узел, если ключ не существует, или нулевой узел в случае ошибки.
 
-  **Форма вызова [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3397):**
+  **Форма вызова [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L2990):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
@@ -1819,11 +1819,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3bc6b4d00a11c600).
 
-- [`document\binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3615)
+- [`document\binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3182)
 
   Возвращает узел значения на данной карте по заданному index.
 
-  **Форма вызова [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3615):**
+  **Форма вызова [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3182):**
 
   ```lm2
   document\binary\mpack\mpack_node_map_value_at(input_node input_index)
@@ -1835,11 +1835,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7e696fc0231a534e).
 
-- [`document\binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L3008)
+- [`document\binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L5891)
 
   Проверяет, что данный узел указывает на отсутствующий узел, в противном случае вызывает @ref mpack_error_type.
 
-  **Форма вызова [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L3008):**
+  **Форма вызова [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L5891):**
 
   ```lm2
   document\binary\mpack\mpack_node_missing(input_node)
@@ -1851,11 +1851,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2ac2e5d68a7d174d).
 
-- [`document\binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L3014)
+- [`document\binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L5897)
 
   Проверяет, что данный узел имеет нулевой type, в противном случае вызывает `mpack_error_type`.
 
-  **Форма вызова [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L3014):**
+  **Форма вызова [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L5897):**
 
   ```lm2
   document\binary\mpack\mpack_node_nil(input_node)
@@ -1867,11 +1867,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_33554f47e6c5a28f).
 
-- [`document\binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L2784)
+- [`document\binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5588)
 
   Возвращает pointer на данные, содержащиеся в этом узле, гарантируя, что узел является string.
 
-  **Форма вызова [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L2784):**
+  **Форма вызова [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5588):**
 
   ```lm2
   document\binary\mpack\mpack_node_str(input_node)
@@ -1883,11 +1883,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2a24971eefa6d957).
 
-- [`document\binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L2971)
+- [`document\binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5783)
 
   Возвращает длину в byte данного узла string. Это не включает нулевой терминатор.
 
-  **Форма вызова [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L2971):**
+  **Форма вызова [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5783):**
 
   ```lm2
   document\binary\mpack\mpack_node_strlen(input_node)
@@ -1899,11 +1899,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0d4c2e1e347c765).
 
-- [`document\binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L2804)
+- [`document\binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5710)
 
   Возвращает тег, описывающий данный узел, или нулевой тег, если дерево находится в состоянии ошибки.
 
-  **Форма вызова [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L2804):**
+  **Форма вызова [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5710):**
 
   ```lm2
   document\binary\mpack\mpack_node_tag(input_node)
@@ -1915,11 +1915,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7656a7bc88de37c1).
 
-- [`document\binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L2814)
+- [`document\binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5720)
 
   Возвращает метку времени.
 
-  **Форма вызова [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L2814):**
+  **Форма вызова [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5720):**
 
   ```lm2
   document\binary\mpack\mpack_node_timestamp(input_node)
@@ -1931,13 +1931,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f6d20468db03edfc).
 
-- [`document\binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L2859)
+- [`document\binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5828)
 
   Возвращает дополнительные наносекунды метки времени.
 
   **Результат:** Отсчет наносекунд между 0 и 999,999,999  включительно.
 
-  **Форма вызова [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L2859):**
+  **Форма вызова [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5828):**
 
   ```lm2
   document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
@@ -1949,11 +1949,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0a65e8900c78fc0e).
 
-- [`document\binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L2745)
+- [`document\binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5673)
 
   Возвращает (со знаком) секунды с момента 1970-01-01T00:00:00Z.
 
-  **Форма вызова [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L2745):**
+  **Форма вызова [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5673):**
 
   ```lm2
   document\binary\mpack\mpack_node_timestamp_seconds(input_node)
@@ -1965,11 +1965,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6aa02392b4941388).
 
-- [`document\binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L3032)
+- [`document\binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L5915)
 
   Проверяет, имеет ли данный узел type bool со значением true, в противном случае вызывает mpack_error_type.
 
-  **Форма вызова [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L3032):**
+  **Форма вызова [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L5915):**
 
   ```lm2
   document\binary\mpack\mpack_node_true(input_node)
@@ -1981,11 +1981,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1fb98c999c4a5648).
 
-- [`document\binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L2824)
+- [`document\binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5730)
 
   Возвращает type узла.
 
-  **Форма вызова [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L2824):**
+  **Форма вызова [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5730):**
 
   ```lm2
   document\binary\mpack\mpack_node_type(input_node)
@@ -1997,13 +1997,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7de0e2ff9825e9f5).
 
-- [`document\binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3644)
+- [`document\binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3211)
 
   Выделяет новую string с нулевым завершением с помощью MPACK_MALLOC() со string UTF-8 , содержащейся в этом узле.
 
   **Результат:** Выделенная string или NULL в случае возникновения ошибки.
 
-  **Форма вызова [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3644):**
+  **Форма вызова [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3211):**
 
   ```lm2
   document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
@@ -2015,9 +2015,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b23aef466c03bc40).
 
-- [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2490)
+- [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2732)
 
-  **Форма вызова [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2490):**
+  **Форма вызова [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2732):**
 
   ```lm2
   document\binary\mpack\mpack_tag_array(input_count)
@@ -2029,11 +2029,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ab0a9b87d158aeeb).
 
-- [`document\binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6314)
+- [`document\binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6576)
 
   Получает количество элементов в теге array.
 
-  **Форма вызова [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6314):**
+  **Форма вызова [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6576):**
 
   ```lm2
   document\binary\mpack\mpack_tag_array_count(input_tag)
@@ -2045,11 +2045,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_16462462601c975c).
 
-- [`document\binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L3081)
+- [`document\binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6883)
 
   Создает тег array.
 
-  **Форма вызова [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L3081):**
+  **Форма вызова [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6883):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_array(input_count)
@@ -2061,11 +2061,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25667c6f7a638ca4).
 
-- [`document\binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L3087)
+- [`document\binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6889)
 
   Создает тег карты.
 
-  **Форма вызова [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L3087):**
+  **Форма вызова [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6889):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_map(input_count)
@@ -2077,9 +2077,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fa7175142e48da1b).
 
-- [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2495)
+- [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2737)
 
-  **Форма вызова [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2495):**
+  **Форма вызова [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2737):**
 
   ```lm2
   document\binary\mpack\mpack_tag_map(input_count)
@@ -2091,11 +2091,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d8276d3be225a146).
 
-- [`document\binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6338)
+- [`document\binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6600)
 
   Получает количество пар ключ-значение в теге карты.
 
-  **Форма вызова [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6338):**
+  **Форма вызова [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6600):**
 
   ```lm2
   document\binary\mpack\mpack_tag_map_count(input_tag)
@@ -2117,8 +2117,8 @@
 ```lm2
 Examples:
     usage:
-        @c.mpack_tag_t: tag
-        return: c.uint32_t
+        @document\binary\mpack\mpack_tag_t: tag
+        return: uint32_t
         run:
             return: document\binary\mpack_tag_array_count(tag)
 ```
@@ -2135,7 +2135,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2148,9 +2148,9 @@ Examples:
 | `length`, `buffer`, `buflen`, `next`, `size`, `result` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 | `data`, `type`, `exttype`, `string`, `flags` | Строка/байты и их тип, код extension или семантический тег. Флаги и пределы выбирают представление и допустимый диапазон. |
 
-- [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15399)
+- [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16042)
 
-  **Форма вызова [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15399):**
+  **Форма вызова [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16042):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
@@ -2162,11 +2162,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_aad7518bc060bdde).
 
-- [`document\binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L14947)
+- [`document\binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L15889)
 
   Вычисляет длину byte или текстовой string, на которую указывает `value`, и сохраняет ее в `len.`. Если iterator `value` не указывает на текстовую string или string byte, поведение не определено, поэтому проверка осуществляется с помощью \ref cbor_value_get_type, с помощью `cbor_value_is_text_string` или \ref. Рекомендуется cbor_value_is_byte_string.
 
-  **Форма вызова [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L14947):**
+  **Форма вызова [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L15889):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
@@ -2178,9 +2178,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_096c8c82958c03c6).
 
-- [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14878)
+- [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15953)
 
-  **Форма вызова [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14878):**
+  **Форма вызова [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15953):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
@@ -2192,9 +2192,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_05cab97bd7031e86).
 
-- [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L14744)
+- [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15743)
 
-  **Форма вызова [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L14744):**
+  **Форма вызова [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15743):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
@@ -2206,9 +2206,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_d0c93f6cd720fd8a).
 
-- [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14728)
+- [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15863)
 
-  **Форма вызова [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14728):**
+  **Форма вызова [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15863):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
@@ -2220,9 +2220,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_e9508f1d1f19ca9e).
 
-- [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L14760)
+- [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15847)
 
-  **Форма вызова [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L14760):**
+  **Форма вызова [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15847):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
@@ -2234,11 +2234,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_02b53f8dda3c1959).
 
-- [`document\binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14510)
+- [`document\binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16124)
 
   Струны
 
-  **Форма вызова [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14510):**
+  **Форма вызова [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16124):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_byte_string(input_value)
@@ -2250,9 +2250,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_a67b2cea9c83f642).
 
-- [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L14570)
+- [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16184)
 
-  **Форма вызова [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L14570):**
+  **Форма вызова [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16184):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_text_string(input_value)
@@ -2264,9 +2264,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_ca664bb3647a78a4).
 
-- [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L14590)
+- [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16204)
 
-  **Форма вызова [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L14590):**
+  **Форма вызова [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16204):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
@@ -2278,11 +2278,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_015f229ff25f7b26).
 
-- [`document\binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L14652)
+- [`document\binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15672)
 
   Сравнивает запись `value` со string `string` и сохраняет результат в `result.`. Если значение отличается от `string` `result` , будет содержать `false.`.
 
-  **Форма вызова [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L14652):**
+  **Форма вызова [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15672):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
@@ -2294,11 +2294,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_71903a288229a3c0).
 
-- [`document\binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L14608)
+- [`document\binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15251)
 
   Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream, вызывая `streamFunction.`. В случае возникновения ошибки эта function возвращает error code, аналогичный CborParsing.
 
-  **Форма вызова [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L14608):**
+  **Форма вызова [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15251):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
@@ -2310,9 +2310,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_2074081b3bf81f81).
 
-- [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L829)
+- [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2105)
 
-  **Форма вызова [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L829):**
+  **Форма вызова [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2105):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_bin(input_obj input_size)
@@ -2324,9 +2324,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3f4e9f8a777e8c8f).
 
-- [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L788)
+- [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2052)
 
-  **Форма вызова [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L788):**
+  **Форма вызова [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2052):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
@@ -2338,9 +2338,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_099616cade140962).
 
-- [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L841)
+- [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2117)
 
-  **Форма вызова [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L841):**
+  **Форма вызова [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2117):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_str(input_obj input_size)
@@ -2352,9 +2352,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_fa39518565586329).
 
-- [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L617)
+- [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2223)
 
-  **Форма вызова [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L617):**
+  **Форма вызова [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2223):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_bin(input_obj)
@@ -2366,9 +2366,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_f72b4aa6c9a1cfce).
 
-- [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L637)
+- [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2243)
 
-  **Форма вызова [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L637):**
+  **Форма вызова [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2243):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_ext(input_obj)
@@ -2380,9 +2380,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_01aefe347850432f).
 
-- [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L683)
+- [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2289)
 
-  **Форма вызова [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L683):**
+  **Форма вызова [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2289):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_str(input_obj)
@@ -2394,9 +2394,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1ac5dff37f26a81e).
 
-- [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1270)
+- [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1253)
 
-  **Форма вызова [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1270):**
+  **Форма вызова [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1253):**
 
   ```lm2
   document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
@@ -2408,9 +2408,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_e546ee344773b4e7).
 
-- [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1286)
+- [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1269)
 
-  **Форма вызова [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1286):**
+  **Форма вызова [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1269):**
 
   ```lm2
   document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
@@ -2422,9 +2422,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_052002edec359ef7).
 
-- [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2504)
+- [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2746)
 
-  **Форма вызова [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2504):**
+  **Форма вызова [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2746):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bin(input_length)
@@ -2436,11 +2436,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_45a6f9a1a3683af5).
 
-- [`document\binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6320)
+- [`document\binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6582)
 
   Получает длину в byte тега type bin.
 
-  **Форма вызова [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6320):**
+  **Форма вызова [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6582):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bin_length(input_tag)
@@ -2452,11 +2452,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ddda060de90c8e35).
 
-- [`document\binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6326)
+- [`document\binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6588)
 
   Получает длину в byte тега type str, bin или ext.
 
-  **Форма вызова [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6326):**
+  **Форма вызова [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6588):**
 
   ```lm2
   document\binary\mpack\mpack_tag_bytes(input_tag)
@@ -2468,9 +2468,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_11dc1d7811d71460).
 
-- [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3162)
+- [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L2888)
 
-  **Форма вызова [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3162):**
+  **Форма вызова [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L2888):**
 
   ```lm2
   document\binary\mpack\mpack_tag_ext(input_exttype input_length)
@@ -2482,11 +2482,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cc52c2d0211f2529).
 
-- [`document\binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6294)
+- [`document\binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6546)
 
   Получает type расширения (exttype) тега ext-type.
 
-  **Форма вызова [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6294):**
+  **Форма вызова [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6546):**
 
   ```lm2
   document\binary\mpack\mpack_tag_ext_exttype(input_tag)
@@ -2498,11 +2498,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_45c40b305d178bf6).
 
-- [`document\binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6332)
+- [`document\binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6594)
 
   Получает длину в byte тега type ext.
 
-  **Форма вызова [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6332):**
+  **Форма вызова [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6594):**
 
   ```lm2
   document\binary\mpack\mpack_tag_ext_length(input_tag)
@@ -2514,11 +2514,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b413c11326296a00).
 
-- [`document\binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L3097)
+- [`document\binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6899)
 
   Генерирует тег bin.
 
-  **Форма вызова [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L3097):**
+  **Форма вызова [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6899):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_bin(input_length)
@@ -2530,11 +2530,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6fa76d440c8a4648).
 
-- [`document\binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3175)
+- [`document\binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L2901)
 
   Создает тег ext.
 
-  **Форма вызова [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3175):**
+  **Форма вызова [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L2901):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
@@ -2546,11 +2546,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e42ccc50ac8d0c5c).
 
-- [`document\binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L3103)
+- [`document\binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6905)
 
   Создает тег str.
 
-  **Форма вызова [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L3103):**
+  **Форма вызова [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6905):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_str(input_length)
@@ -2562,9 +2562,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9e5a20e66dc63617).
 
-- [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2509)
+- [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2751)
 
-  **Форма вызова [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2509):**
+  **Форма вызова [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2751):**
 
   ```lm2
   document\binary\mpack\mpack_tag_str(input_length)
@@ -2576,11 +2576,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_28f0124a4cd12f88).
 
-- [`document\binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6344)
+- [`document\binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6606)
 
   Получает длину в byte тега type str.
 
-  **Форма вызова [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6344):**
+  **Форма вызова [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6606):**
 
   ```lm2
   document\binary\mpack\mpack_tag_str_length(input_tag)
@@ -2592,11 +2592,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_525e780db4f15c6a).
 
-- [`document\binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L3070)
+- [`document\binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6103)
 
   Преобразует type MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
-  **Форма вызова [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L3070):**
+  **Форма вызова [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6103):**
 
   ```lm2
   document\binary\mpack\mpack_type_to_string(input_type)
@@ -2617,7 +2617,7 @@ Examples:
 | `buffer`, `buffer_size`, `out` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 | `data`, `uValue`, `prefix`, `prefix_size`, `limit`, `flags` | Строка/байты и их тип, код extension или семантический тег. Флаги и пределы выбирают представление и допустимый диапазон. |
 
-- [`document\binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L7868)
+- [`document\binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8497)
 
   Проверьте, пуст ли `UsefulBuf` или нет.
 
@@ -2627,7 +2627,7 @@ Examples:
 
   Во многих случаях не требуется четко отличать `NULL` @ref UsefulBuf от пустого, и они могут иметь `ptr` `NULL`  и
 
-  **Форма вызова [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L7868):**
+  **Форма вызова [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8497):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
@@ -2639,13 +2639,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_240580e68d9c26ab).
 
-- [`document\binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7907)
+- [`document\binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8468)
 
   Проверьте, пуст ли `UsefulBufC` или нет.
 
   **Результат:** 1, если он пуст, 0, если нет.
 
-  **Форма вызова [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7907):**
+  **Форма вызова [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8468):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
@@ -2657,13 +2657,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_e14c215edcdfe043).
 
-- [`document\binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L7875)
+- [`document\binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8504)
 
   Проверьте, является ли `UsefulBuf` `NULLUsefulBuf` или нет.
 
   **Результат:** 1, если это `NULLUsefulBuf`, 0 , если нет.
 
-  **Форма вызова [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L7875):**
+  **Форма вызова [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8504):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
@@ -2675,13 +2675,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_ff1bab28f9e7be11).
 
-- [`document\binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L7914)
+- [`document\binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8475)
 
   Проверьте, является ли `UsefulBufC` `NULLUsefulBufC` или нет.
 
   **Результат:** 1, если это `NULLUsefulBufC`, 0 , если нет.
 
-  **Форма вызова [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L7914):**
+  **Форма вызова [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8475):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
@@ -2693,13 +2693,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_c1c0284a609bdf33).
 
-- [`document\binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L7882)
+- [`document\binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8511)
 
   Проверьте, является ли `UsefulBuf` `NULLUsefulBuf` или пустым.
 
   **Результат:** 1, если он `NULLUsefulBuf` или пустой, 0, если нет.
 
-  **Форма вызова [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L7882):**
+  **Форма вызова [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8511):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
@@ -2711,13 +2711,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d8e717f5f0a78fda).
 
-- [`document\binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7921)
+- [`document\binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8482)
 
   Проверьте, является ли `UsefulBufC` `NULLUsefulBufC` или пустым.
 
   **Результат:** 1, если он `NULLUsefulBufC` или пустой, 0, если нет.
 
-  **Форма вызова [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7921):**
+  **Форма вызова [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8482):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
@@ -2729,13 +2729,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_4958fcbcba68b184).
 
-- [`document\binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8295)
+- [`document\binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8824)
 
   Найдите первый byte, который не является конкретным значением byte.
 
   **Результат:** offset первого byte, отличное от `uValue` или
 
-  **Форма вызова [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8295):**
+  **Форма вызова [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8824):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
@@ -2747,7 +2747,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_740c9239e8013182).
 
-- [`document\binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13587)
+- [`document\binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14221)
 
   Возвращает 1, если buffer, переданный в UsefulOutBuf_Init(), был `NULL.`.
 
@@ -2755,7 +2755,7 @@ Examples:
 
   Передача output buffer `NULL` функции UsefulOutBuf_Init() используется при простом вычислении длины закодированных данных.
 
-  **Форма вызова [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13587):**
+  **Форма вызова [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14221):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
@@ -2767,9 +2767,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_18ecc524cbac5131).
 
-- [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L14465)
+- [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16088)
 
-  **Форма вызова [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L14465):**
+  **Форма вызова [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16088):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_at_end(input_it)
@@ -2781,9 +2781,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_1af0653482f65322).
 
-- [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L14537)
+- [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16151)
 
-  **Форма вызова [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L14537):**
+  **Форма вызова [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16151):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_length_known(input_value)
@@ -2795,11 +2795,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_c1957140e474c03a).
 
-- [`document\binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L14553)
+- [`document\binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16167)
 
   Нулевой и неопределенный type
 
-  **Форма вызова [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L14553):**
+  **Форма вызова [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16167):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_null(input_value)
@@ -2811,11 +2811,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_af63011461e99dd4).
 
-- [`document\binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14559)
+- [`document\binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16173)
 
   Простые type
 
-  **Форма вызова [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14559):**
+  **Форма вызова [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16173):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_simple_type(input_value)
@@ -2827,11 +2827,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_ebcbf7e0173784de).
 
-- [`document\binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L14565)
+- [`document\binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16179)
 
   Теги
 
-  **Форма вызова [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L14565):**
+  **Форма вызова [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16179):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_tag(input_value)
@@ -2843,9 +2843,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_71b4abcc695ccfdd).
 
-- [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L14575)
+- [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16189)
 
-  **Форма вызова [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L14575):**
+  **Форма вызова [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16189):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_undefined(input_value)
@@ -2857,9 +2857,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_c9809536c609ebe4).
 
-- [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L14585)
+- [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16199)
 
-  **Форма вызова [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L14585):**
+  **Форма вызова [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16199):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_is_valid(input_value)
@@ -2871,11 +2871,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_e5d715e8e5b394f8).
 
-- [`document\binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L15383)
+- [`document\binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16026)
 
   const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
-  **Форма вызова [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L15383):**
+  **Форма вызова [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16026):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_reparse(input_it)
@@ -2887,11 +2887,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_fe7dea9d4c6a1870).
 
-- [`document\binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L15390)
+- [`document\binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16033)
 
   Перемещает значение CBOR `it` до тех пор, пока оно не перестанет указывать на тег. Если `it` уже не указывает на тег, то эта function возвращает его без изменений.
 
-  **Форма вызова [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L15390):**
+  **Форма вызова [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16033):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_skip_tag(input_it)
@@ -2903,9 +2903,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_87b6c7149ae690cc).
 
-- [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15312)
+- [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15611)
 
-  **Форма вызова [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15312):**
+  **Форма вызова [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15611):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
@@ -2917,11 +2917,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_49b1d2618442d29d).
 
-- [`document\binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L14700)
+- [`document\binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L15968)
 
   Выполняет полную проверку, управляемую параметрами `flags`, stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких ошибок.
 
-  **Форма вызова [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L14700):**
+  **Форма вызова [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L15968):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_validate(input_it input_flags)
@@ -2933,11 +2933,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_d1d1b3736292a29c).
 
-- [`document\binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L14456)
+- [`document\binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16070)
 
   Выполняет базовую проверку stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких других ошибок.
 
-  **Форма вызова [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L14456):**
+  **Форма вызова [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16070):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_validate_basic(input_it)
@@ -2949,9 +2949,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_f6842a0b06e031f2).
 
-- [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L774)
+- [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2038)
 
-  **Форма вызова [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L774):**
+  **Форма вызова [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2038):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_char(input_obj input_c)
@@ -2963,9 +2963,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b55fc75e15ec4e10).
 
-- [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L756)
+- [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2020)
 
-  **Форма вызова [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L756):**
+  **Форма вызова [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2020):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_long(input_obj input_d)
@@ -2977,9 +2977,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_0fc31368ad0faa54).
 
-- [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L732)
+- [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L1996)
 
-  **Форма вызова [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L732):**
+  **Форма вызова [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L1996):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_short(input_obj input_s)
@@ -2991,9 +2991,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d654b1afb8f02b91).
 
-- [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L871)
+- [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2147)
 
-  **Форма вызова [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L871):**
+  **Форма вызова [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2147):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
@@ -3005,9 +3005,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3007fc834a02c3ff).
 
-- [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L859)
+- [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2135)
 
-  **Форма вызова [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L859):**
+  **Форма вызова [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2135):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
@@ -3019,9 +3019,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_6d6babbc95cdf40b).
 
-- [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L800)
+- [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2076)
 
-  **Форма вызова [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L800):**
+  **Форма вызова [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2076):**
 
   ```lm2
   document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
@@ -3033,9 +3033,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_6a6599d19c1ae86e).
 
-- [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L627)
+- [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2233)
 
-  **Форма вызова [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L627):**
+  **Форма вызова [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2233):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_char(input_obj)
@@ -3047,7 +3047,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ad8d08967e7cc141).
 
-- [`document\binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L658)
+- [`document\binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2264)
 
   Проверьте тег type уже декодированного object MessagePack. Предикат принимает integer кодировки со знаком NEGATIVE_FIXNUM, SINT8, SINT16, SINT32  и SINT64. Он не считывает byte из stream и не преобразует сохраненное значение.
 
@@ -3064,7 +3064,7 @@ Examples:
 
   Пример использования на основе закреплённой реализации и открытого описания field object. Все читаемые field инициализированы. В рамках проверок адаптеров LMX пример не запускался.
 
-  **Форма вызова [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L658):**
+  **Форма вызова [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2264):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_long(input_obj)
@@ -3076,9 +3076,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_46221a274e9be8e1).
 
-- [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L668)
+- [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2274)
 
-  **Форма вызова [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L668):**
+  **Форма вызова [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2274):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_nil(input_obj)
@@ -3090,9 +3090,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_6a53fb22002fd686).
 
-- [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L673)
+- [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2279)
 
-  **Форма вызова [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L673):**
+  **Форма вызова [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2279):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_short(input_obj)
@@ -3104,9 +3104,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b1f5869b26b1c635).
 
-- [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L688)
+- [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2294)
 
-  **Форма вызова [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L688):**
+  **Форма вызова [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2294):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_uchar(input_obj)
@@ -3118,9 +3118,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_7bba487c44e95017).
 
-- [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L703)
+- [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2309)
 
-  **Форма вызова [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L703):**
+  **Форма вызова [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2309):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_ulong(input_obj)
@@ -3132,9 +3132,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ff0157105cb8d1d3).
 
-- [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L708)
+- [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2314)
 
-  **Форма вызова [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L708):**
+  **Форма вызова [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2314):**
 
   ```lm2
   document\binary\cmp\cmp_object_is_ushort(input_obj)
@@ -3146,11 +3146,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d1e4a15e0b84f446).
 
-- [`document\binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1652)
+- [`document\binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1191)
 
   Пропускает следующий object из серверной части. Если этот object является array или картой, эта function: - Если `obj` не `NULL`, заполните `obj` этим object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Верните `true`
 
-  **Форма вызова [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1652):**
+  **Форма вызова [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1191):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object(input_ctx input_obj)
@@ -3162,11 +3162,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_5b63fc542c28038f).
 
-- [`document\binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1662)
+- [`document\binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1201)
 
   Это похоже на `cmp_skip_object`, за исключением того, что он допускает плоские array и карты. Если при пропуске такого array или карты эта function встретит другой array/карту, она: - Если `obj` не `NULL`, заполните `obj` этим (вложенным) object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Возврат `true`
 
-  **Форма вызова [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1662):**
+  **Форма вызова [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1201):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
@@ -3178,11 +3178,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_493d9dc6212d2306).
 
-- [`document\binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1677)
+- [`document\binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1216)
 
   предупреждение: этот FUNCTION IS  устарел AND WILL BE REMOVED IN A FUTURE RELEASE
 
-  **Форма вызова [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1677):**
+  **Форма вызова [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1216):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
@@ -3194,11 +3194,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9526864fafb9fcc2).
 
-- [`document\binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2186)
+- [`document\binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2190)
 
   Это похоже на `cmp_skip_object`, за исключением того, что он постоянно пропускает вложенные structure данных.
 
-  **Форма вызова [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2186):**
+  **Форма вызова [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2190):**
 
   ```lm2
   document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
@@ -3210,11 +3210,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_0db799b62e5aa7c1).
 
-- [`document\binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5181)
+- [`document\binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L4894)
 
   внутренние function
 
-  **Форма вызова [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5181):**
+  **Форма вызова [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L4894):**
 
   ```lm2
   document\binary\mpack\mpack_node(input_tree input_data)
@@ -3226,11 +3226,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9ba97b3760a75dc0).
 
-- [`document\binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L3059)
+- [`document\binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6009)
 
   Сравнивает два тега с произвольным фиксированным порядком. Возвращает 0, если теги равны, отрицательное integer, если левое идет раньше правого, или положительное integer в противном случае.
 
-  **Форма вызова [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L3059):**
+  **Форма вызова [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6009):**
 
   ```lm2
   document\binary\mpack\mpack_tag_cmp(input_left input_right)
@@ -3242,11 +3242,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bbc083addf5f7e75).
 
-- [`document\binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3658)
+- [`document\binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3261)
 
   Генерирует описание string отладки данного тега в указанный buffer.
 
-  **Форма вызова [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3658):**
+  **Форма вызова [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3261):**
 
   ```lm2
   document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
@@ -3258,11 +3258,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a667dfe9e86dceb4).
 
-- [`document\binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3676)
+- [`document\binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3279)
 
   Генерирует JSON-описание отладки данного тега в заданный buffer.
 
-  **Форма вызова [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3676):**
+  **Форма вызова [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3279):**
 
   ```lm2
   document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
@@ -3274,11 +3274,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cf9a7b54e64b30b9).
 
-- [`document\binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L3046)
+- [`document\binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6022)
 
   Сравнивает два тега на равенство. Теги считаются равными, если type совместимы и значения (для несоставных type) равны.
 
-  **Форма вызова [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L3046):**
+  **Форма вызова [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6022):**
 
   ```lm2
   document\binary\mpack\mpack_tag_equal(input_left input_right)
@@ -3290,9 +3290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8496173febf5ce3e).
 
-- [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L5916)
+- [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6178)
 
-  **Форма вызова [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L5916):**
+  **Форма вызова [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6178):**
 
   ```lm2
   document\binary\mpack\mpack_tag_false()
@@ -3304,11 +3304,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3e3b359fa1ff6edb).
 
-- [`document\binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L5922)
+- [`document\binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6184)
 
   Создает тег bool со значением false.
 
-  **Форма вызова [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L5922):**
+  **Форма вызова [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6184):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_false()
@@ -3320,11 +3320,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_37ccd14beaa52601).
 
-- [`document\binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L5928)
+- [`document\binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6190)
 
   Генерирует нулевой тег.
 
-  **Форма вызова [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L5928):**
+  **Форма вызова [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6190):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_nil()
@@ -3336,11 +3336,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c9bee7f0232b73dc).
 
-- [`document\binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L5934)
+- [`document\binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6196)
 
   Создает тег bool со значением true.
 
-  **Форма вызова [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L5934):**
+  **Форма вызова [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6196):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_true()
@@ -3352,9 +3352,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7dff2d38203a9da4).
 
-- [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L5939)
+- [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6201)
 
-  **Форма вызова [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L5939):**
+  **Форма вызова [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6201):**
 
   ```lm2
   document\binary\mpack\mpack_tag_nil()
@@ -3366,9 +3366,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_697b1e7ee1fb1eb2).
 
-- [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L5944)
+- [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6206)
 
-  **Форма вызова [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L5944):**
+  **Форма вызова [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6206):**
 
   ```lm2
   document\binary\mpack\mpack_tag_true()
@@ -3380,11 +3380,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_644e65908d26219e).
 
-- [`document\binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6304)
+- [`document\binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6556)
 
   Получает type тега.
 
-  **Форма вызова [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6304):**
+  **Форма вызова [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6556):**
 
   ```lm2
   document\binary\mpack\mpack_tag_type(input_tag)
@@ -3396,9 +3396,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_36bb2744bc542fe2).
 
-- [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6412)
+- [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6664)
 
-  **Форма вызова [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6412):**
+  **Форма вызова [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6664):**
 
   ```lm2
   document\binary\mpack\mpack_tree_missing_node(input_tree)
@@ -3410,9 +3410,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_40a8a008a7b13620).
 
-- [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6417)
+- [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6669)
 
-  **Форма вызова [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6417):**
+  **Форма вызова [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6669):**
 
   ```lm2
   document\binary\mpack\mpack_tree_nil_node(input_tree)
